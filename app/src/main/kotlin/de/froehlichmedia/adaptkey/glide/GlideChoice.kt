@@ -14,9 +14,6 @@ object GlideChoice {
     /** In key pitches: a word whose shape fits worse than the best one by more than this is no close case. */
     private const val MAX_SHAPE_GAP = 0.15
     
-    /** The model has to prefer another word this clearly, as a difference of log probabilities. */
-    private const val MIN_LEAD = 4f
-    
     /**
      * @param candidates the words of the stroke, the best one first
      * @param keyPitch the smallest distance of two keys
@@ -43,13 +40,15 @@ object GlideChoice {
     /**
      * @param words the words from [closeWords]
      * @param scores the model's score of every spelling from [spellings]
+     * @param lead how clearly the model has to prefer another word, see
+     *        [de.froehlichmedia.adaptkey.language.LanguageRules.llmGlideLead]
      *
      * @return the word to take instead of the first one, or null to keep that
      */
-    fun better(words: List<String>, scores: Map<String, Float>): String? {
+    fun better(words: List<String>, scores: Map<String, Float>, lead: Float): String? {
         val byWord = words.map { maxOf(scores.getValue(it), scores.getValue(small(it))) }
         val best = byWord.indices.maxBy { byWord[it] }
-        return if (byWord[best] - byWord[0] >= MIN_LEAD) words[best] else null
+        return if (byWord[best] - byWord[0] >= lead) words[best] else null
     }
     
     private fun small(word: String): String = word.replaceFirstChar { it.lowercaseChar() }

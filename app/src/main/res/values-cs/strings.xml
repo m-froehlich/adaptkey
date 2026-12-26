@@ -209,12 +209,12 @@
     <string name="c10_title">Žádný začátek věty po řádku s čárkou</string>
     <string name="c10_summary">Po řádku končícím čárkou (např. oslovení v e-mailu) další řádek nezačíná velkým písmenem.</string>
     <string name="c06_model_pref_title">Mini-LLM (úroveň 3)</string>
-    <string name="c06_model_pref_summary">Dává navrhovaná slova do tvaru, který se hodí do věty. Zatím jen pro němčinu.</string>
+    <string name="c06_model_pref_summary">Při psaní tahem a u automatických oprav ověřuje, které slovo se hodí do věty. V němčině vybírá i tvar slova.</string>
     <string name="c06_model_pref_ready">Připraveno</string>
     <string name="c06_model_pref_setup_now">Nastavit nyní</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM podrobně</string>
-    <string name="c06_model_details">V němčině závisí tvar slova na větě: „mit dem Kind“, ale „mit den Kindern“. Slovník zná všechny tvary, ale neví, který se právě hodí.\n\nMini-LLM čte text před kurzorem a vybírá z těchto tvarů ten vhodný, pro další slova i pro doplňování. Písmena, která změnilo, jsou <annotation style="amber">jantarová</annotation>. Nevymýšlí slova a nemění napsaný text.\n\nPři psaní tahem rozhoduje mezi slovy téměř stejného tvaru. U automatických oprav jen brání tomu, aby bylo vzácné, ale vhodné slovo nahrazeno.\n\nVaše vlastní texty mají přednost: co jste napsali dost často, je známo i bez Mini-LLM. Je tedy potřeba čím dál méně.\n\nZatím funguje jen pro němčinu. Spotřebovává baterii a při psaní zabírá asi 0,5 GB paměti. V polích pro hesla a v úsporném režimu zůstává vypnuté a můžete je kdykoli vypnout.\n\nModel se jednou stáhne v prohlížeči a importuje. Potom vše běží v zařízení, bez internetu.</string>
+    <string name="c06_model_details">V němčině závisí tvar slova na větě: „mit dem Kind“, ale „mit den Kindern“. Slovník zná všechny tvary, ale neví, který se právě hodí.\n\nMini-LLM čte text před kurzorem a vybírá z těchto tvarů ten vhodný, pro další slova i pro doplňování. Písmena, která změnilo, jsou <annotation style="amber">jantarová</annotation>. Nevymýšlí slova a nemění napsaný text.\n\nPři psaní tahem rozhoduje mezi slovy téměř stejného tvaru. U automatických oprav jen brání tomu, aby bylo vzácné, ale vhodné slovo nahrazeno.\n\nVaše vlastní texty mají přednost: co jste napsali dost často, je známo i bez Mini-LLM. Je tedy potřeba čím dál méně.\n\nTvary slov zatím vybírá jen v němčině. Při psaní tahem a u automatických oprav pomáhá i v mnoha dalších jazycích. Krátká jantarová čárka na mezerníku ukazuje, kde pracuje. Spotřebovává baterii a při psaní zabírá asi 0,5 GB paměti. V polích pro hesla a v úsporném režimu zůstává vypnuté a můžete je kdykoli vypnout.\n\nModel se jednou stáhne v prohlížeči a importuje. Potom vše běží v zařízení, bez internetu.</string>
     <string name="c06_model_intro">Tier-3 mini-LLM (C-06) je volitelné. Model (~378 MB, Qwen3 GGUF) není v aplikaci obsažen. Jednou si jej stáhněte a poté importujte - poté aplikace dál funguje plně offline. Model zabírá, když klávesnice běží, zhruba 0,5 GB paměti.</string>
     <string name="c06_model_present">Model nainstalován.</string>
     <string name="c06_model_absent">Není nainstalován žádný model. Úroveň 3 je neaktivní; klávesnice funguje jako obvykle.</string>
@@ -265,7 +265,7 @@
     <string name="onboarding_language_action">Přidat jazyk</string>
     <string name="onboarding_language_action_suggested">Stáhnout %1$s</string>
     <string name="onboarding_model_title">Volitelná mini-AI</string>
-    <string name="onboarding_model_body">Volitelně dává malá AI (mini-LLM) navrhovaná německá slova do tvaru, který se hodí do věty - zcela v zařízení. Model (~378 MB, Qwen3 GGUF) není obsažen: jednou si jej stáhnete přes prohlížeč a importujete. Poté vše zůstává offline. Tento krok můžete nyní přeskočit a kdykoli později dohnat.</string>
+    <string name="onboarding_model_body">Volitelně malá AI (mini-LLM) při psaní tahem a u automatických oprav ověřuje, které slovo se hodí do věty, a v němčině vybírá i tvar slova - zcela v zařízení. Model (~378 MB, Qwen3 GGUF) není obsažen: jednou si jej stáhnete přes prohlížeč a importujete. Poté vše zůstává offline. Tento krok můžete nyní přeskočit a kdykoli později dohnat.</string>
     <string name="onboarding_model_action">Nastavit model</string>
     <string name="onboarding_calibration_title">Jak píšete?</string>
     <string name="onboarding_calibration_body">Nakonec řekněte AdaptKey, jak obvykle píšete. Hned nastaví realistické zóny dotyku pro vaše prsty a pak je při psaní jemně zpřesňuje. Volitelné a kdykoli změnitelné.</string>

@@ -29,7 +29,7 @@ class GlideChoiceTest {
     @Test
     fun `another word needs a clear lead`() {
         val words = listOf("doch", "dich", "dach")
-        fun better(vararg scores: Float) = GlideChoice.better(words, words.zip(scores.toList()).toMap())
+        fun better(vararg scores: Float) = GlideChoice.better(words, words.zip(scores.toList()).toMap(), 4f)
         assertEquals("dich", better(-9f, -5f, -8f))
         assertNull(better(-9f, -5.1f, -8f))
         assertNull(better(-3f, -5f, -8f))
@@ -40,6 +40,6 @@ class GlideChoiceTest {
         val words = listOf("Glaube", "Gaube")
         assertEquals(listOf("Glaube", "glaube", "Gaube", "gaube"), GlideChoice.spellings(words))
         assertEquals(listOf("doch"), GlideChoice.spellings(listOf("doch")))
-        assertNull(GlideChoice.better(words, mapOf("Glaube" to -12f, "glaube" to -2f, "Gaube" to -7f, "gaube" to -15f)))
+        assertNull(GlideChoice.better(words, mapOf("Glaube" to -12f, "glaube" to -2f, "Gaube" to -7f, "gaube" to -15f), 4f))
     }
 }

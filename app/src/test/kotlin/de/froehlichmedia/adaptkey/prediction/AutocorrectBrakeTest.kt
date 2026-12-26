@@ -12,7 +12,7 @@ class AutocorrectBrakeTest {
     
     private fun keeps(vararg scores: Pair<String, Float>): Boolean {
         val all = AutocorrectBrake.spellings("haltes", "halten").associateWith { -30f } + scores
-        return AutocorrectBrake.keeps("haltes", "halten", all)
+        return AutocorrectBrake.keeps("haltes", "halten", all, 4f)
     }
     
     @Test
@@ -32,5 +32,12 @@ class AutocorrectBrakeTest {
     fun `every word counts in its better spelling`() {
         assertTrue(keeps("Haltes" to -12f, "halten" to -10f))
         assertFalse(keeps("haltes" to -20f, "Halten" to -10f))
+    }
+    
+    @Test
+    fun `with a smaller lead fewer typed words stay`() {
+        val all = mapOf("haltes" to -20f, "Haltes" to -30f, "halten" to -17f, "Halten" to -30f)
+        assertTrue(AutocorrectBrake.keeps("haltes", "halten", all, 4f))
+        assertFalse(AutocorrectBrake.keeps("haltes", "halten", all, 2f))
     }
 }

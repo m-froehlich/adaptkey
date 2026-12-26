@@ -50,4 +50,6 @@ object DutchRules : LanguageRules {
     
     /** Dutch writes decimals with a comma ("3,14"), like German/French/Spanish/Portuguese/Italian. */
     override fun decimalCommaGluesDigits(): Boolean = true
+    
+    override fun llmBrakeLead(): Float = 4f
 }

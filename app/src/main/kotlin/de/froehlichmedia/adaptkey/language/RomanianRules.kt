@@ -39,4 +39,8 @@ object RomanianRules : LanguageRules {
     
     /** Romanian writes decimals with a comma ("3,14"), like every other implemented language here. */
     override fun decimalCommaGluesDigits(): Boolean = true
+    
+    override fun llmGlideLead(): Float = 6f
+    
+    override fun llmBrakeLead(): Float = 4f
 }

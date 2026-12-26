@@ -48,4 +48,8 @@ object PortugueseRules : LanguageRules {
      * Spanish - this app has no per-region Portuguese variant to target separately.
      */
     override fun decimalCommaGluesDigits(): Boolean = true
+    
+    override fun llmGlideLead(): Float = 4f
+    
+    override fun llmBrakeLead(): Float = 4f
 }

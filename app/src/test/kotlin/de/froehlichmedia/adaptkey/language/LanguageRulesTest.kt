@@ -64,8 +64,12 @@ class LanguageRulesTest {
     }
     
     @Test
-    fun `every other bundled language resolves to the no-op default`() {
-        assertSame(NoOpLanguageRules, LanguageRulesRegistry.rulesFor(Language.GREEK))
+    fun `Greek resolves to GreekRules`() {
+        assertSame(GreekRules, LanguageRulesRegistry.rulesFor(Language.GREEK))
+    }
+    
+    @Test
+    fun `an unknown language resolves to the no-op default`() {
         assertSame(NoOpLanguageRules, LanguageRulesRegistry.rulesFor(Language.UNKNOWN))
     }
     
@@ -1079,5 +1083,24 @@ class LanguageRulesTest {
         assertEquals("neu", LanguageRulesRegistry.rulesFor(Language.GERMAN).caseProbe()?.adjective)
         assertNull(LanguageRulesRegistry.rulesFor(Language.GREEK).caseProbe())
         assertNull(LanguageRulesRegistry.rulesFor(Language.ENGLISH).caseProbe())
+    }
+    
+    @Test
+    fun `the mini-LLM chooses glide words only where it has been measured to help`() {
+        val leads = Language.entries.associateWith { LanguageRulesRegistry.rulesFor(it).llmGlideLead() }.filterValues { it != null }
+        val clear = listOf(Language.GERMAN, Language.ENGLISH, Language.GREEK, Language.FRENCH, Language.ITALIAN, Language.PORTUGUESE)
+        val careful = listOf(Language.SPANISH, Language.ROMANIAN, Language.INDONESIAN)
+        assertEquals(clear.associateWith { 4f } + careful.associateWith { 6f }, leads)
+    }
+    
+    @Test
+    fun `the mini-LLM brakes autocorrect only where it has been measured to help`() {
+        fun with(lead: Float?): Set<Language> = Language.entries.filter { LanguageRulesRegistry.rulesFor(it).llmBrakeLead() == lead }.toSet()
+        assertEquals(setOf(Language.DANISH, Language.SLOVAK, Language.SERBIAN, Language.LATVIAN, Language.LITHUANIAN), with(2f))
+        assertEquals(
+            setOf(Language.ESTONIAN, Language.UZBEK, Language.TAGALOG, Language.SWAHILI, Language.MALAY, Language.BOSNIAN, Language.UNKNOWN),
+            with(null)
+        )
+        assertEquals(Language.entries.size - 12, with(4f).size)
     }
 }

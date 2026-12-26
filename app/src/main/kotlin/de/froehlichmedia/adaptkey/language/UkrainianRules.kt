@@ -46,4 +46,6 @@ object UkrainianRules : LanguageRules {
     
     /** Ukraine writes decimals with a comma ("3,14"), the standard DSTU convention - verified, not assumed. */
     override fun decimalCommaGluesDigits(): Boolean = true
+    
+    override fun llmBrakeLead(): Float = 4f
 }

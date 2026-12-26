@@ -44,4 +44,8 @@ object ItalianRules : LanguageRules {
     
     /** Italian writes decimals with a comma ("3,14"), like German/French/Spanish/Portuguese. */
     override fun decimalCommaGluesDigits(): Boolean = true
+    
+    override fun llmGlideLead(): Float = 4f
+    
+    override fun llmBrakeLead(): Float = 4f
 }

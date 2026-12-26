@@ -826,4 +826,6 @@ Conventions:
 
 | D-696 | Dictionary Gaps | 14,950 everyday German words that were missing and were therefore changed by autocorrect ("drinnen" to "dringen"): uninflected words, participles, and words the frequency limit of D-688 had left out; then the same for 24 other languages, with tools that find and fill such gaps | ← Measurement of D-695, user approval 2026-12-26, journal `AdaptKey-Dictionary.md` |
 
-**Next free number: D-697.** (Highest assigned: D-696.)
+| D-697 | LLM in Further Languages | the mini-LLM's choice between glide words and its brake for autocorrect also work outside German, each language with its own measured limit: glide typing in 8 more languages, the brake in 25; the case of nouns stays German only, since the bar got worse in the ten languages measured | ← User question "should that not be universal?" 2026-12-26, plan `llm-autocorrect-glide.md` |
+
+**Next free number: D-698.** (Highest assigned: D-697.)

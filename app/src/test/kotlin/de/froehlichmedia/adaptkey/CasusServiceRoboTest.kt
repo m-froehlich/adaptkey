@@ -254,9 +254,12 @@ class CasusServiceRoboTest {
         call("updateSpaceLabel")
         assertFalse(view.llmRunning)
         inject(AdaptKeyService::class.java, "isPasswordField", false)
+        inject(AdaptKeyService::class.java, "activeLanguage", Language.MALAY)
+        call("updateSpaceLabel")
+        assertFalse("not measured", view.llmRunning)
         inject(AdaptKeyService::class.java, "activeLanguage", Language.ENGLISH)
         call("updateSpaceLabel")
-        assertFalse(view.llmRunning)
+        assertTrue("no word forms, but the other tasks", view.llmRunning)
         inject(AdaptKeyService::class.java, "activeLanguage", Language.GERMAN)
         call("updateSpaceLabel")
         assertTrue(view.llmRunning)
@@ -266,13 +269,13 @@ class CasusServiceRoboTest {
         assertFalse(view.llmRunning)
     }
     
-    /** Types "wir gehen diesig" with "riesig" in the dictionary, pauses, and ends the word. */
+    /** Types "wir gehen tiesig" with "riesig" in the dictionary, pauses, and ends the word. */
     private fun typeUnknownWord(preferred: String): String {
         native.preferred = setOf(preferred)
         val store = field("dictionaryStore") as de.froehlichmedia.adaptkey.dictionary.DictionaryStore
         type("wir gehen ")
         listOf(store, field("dictionaryStore")).distinct().forEach { (it as InMemoryDictionaryStore).putWord(WordEntry("riesig", 9000L)) }
-        type("diesig")
+        type("tiesig")
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
         settle()
         shadowOf(Looper.getMainLooper()).idle()
@@ -288,7 +291,38 @@ class CasusServiceRoboTest {
     
     @Test
     fun `an unknown word that fits the sentence stays as typed`() {
-        assertEquals("diesig", typeUnknownWord("diesig"))
+        assertEquals("tiesig", typeUnknownWord("tiesig"))
+    }
+    
+    /** Types an unknown word into the English dictionary, which has no word forms. */
+    private fun typeInEnglish(preferred: String): String {
+        val english = InMemoryDictionaryStore()
+        for (word in listOf("we", "are", "going")) {
+            english.putWord(WordEntry(word, 1000L))
+        }
+        call("installStores", mapOf(Language.ENGLISH to english))
+        inject(AdaptKeyService::class.java, "activeLanguage", Language.ENGLISH)
+        native.preferred = setOf(preferred)
+        type("we are going ")
+        assertEquals("nothing is asked about the case", emptyList<String>(), native.asked)
+        english.putWord(WordEntry("round", 9000L))
+        type("rounf")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
+        settle()
+        shadowOf(Looper.getMainLooper()).idle()
+        type(" ")
+        return connection.editable.toString().trim().substringAfterLast(' ')
+    }
+    
+    @Test
+    fun `English has the brake but no question about the case`() {
+        assertEquals("rounf", typeInEnglish("rounf"))
+        assertTrue(native.asked.isNotEmpty() && native.asked.all { it.endsWith("|rounf") })
+    }
+    
+    @Test
+    fun `a better correction is made in English too`() {
+        assertEquals("round", typeInEnglish("round"))
     }
     
     @Test

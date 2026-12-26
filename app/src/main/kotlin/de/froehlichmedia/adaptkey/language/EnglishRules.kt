@@ -51,6 +51,10 @@ object EnglishRules : LanguageRules {
     /** English writes decimals with a point ("3.14"), not a comma. */
     override fun decimalCommaGluesDigits(): Boolean = false
     
+    override fun llmGlideLead(): Float = 4f
+    
+    override fun llmBrakeLead(): Float = 4f
+    
     /**
      * D-572: English's function words after which D-503's n-gram pinning is switched off entirely -
      * see [LanguageRules.pinnedContinuationStopwords] for the mechanism and the rationale.

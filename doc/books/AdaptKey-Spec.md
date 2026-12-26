@@ -4640,7 +4640,7 @@ The mini-LLM never writes a word. It is asked which form of a few probe words fi
 "Männer", ... and "neu", "neue", ...); from the best form follows the grammatical function of the next word, and the
 dictionary's word families (D-688) supply the form of any other word for it. The probe words are language data
 (`LanguageRules.caseProbe`); a language without them, or a dictionary without word families, works as if there were no mini-LLM.
-So far that is every language but German.
+So far that is every language but German; in ten others the bar got worse with it (D-697).
 
 - **What the article excludes** is dropped first ("des" allows only the genitive singular). Adjectives between article and word
   are skipped. If the article excludes every form of a noun, the noun stays as it is.
@@ -4680,6 +4680,10 @@ So far that is every language but German.
   with the correction in the sentence. Unless the correction is clearly better, the typed word stays, is not split either, and the bar
   no longer announces a correction. It is asked in the background once the letters are no longer the beginning of a known word, or after
   a short pause. A word boundary never waits: without an answer the correction is made as before. Restored umlauts are exempt.
+- **Other languages** (D-697): glide typing and the brake need no word forms, but the model knows the languages differently well. Each
+  language has its own measured limits (`LanguageRules.llmGlideLead`, `llmBrakeLead`); null switches the task off. Glide typing: German,
+  English, Greek, French, Italian, Portuguese, Spanish, Romanian, Indonesian. The brake: all languages except Estonian, Uzbek, Tagalog,
+  Swahili, and Malay and Bosnian, which could not be measured. The amber line in the space bar shows if at least one task is available.
 - **Limits:** an answer after 600 ms is dropped, after a jump into a word 1.5 s. After five late answers in a row the mini-LLM
   pauses until the keyboard restarts, and the model screen says so.
 - **Memory:** the model is loaded when typing starts (0.5 s) and given back after five minutes without a question or when the

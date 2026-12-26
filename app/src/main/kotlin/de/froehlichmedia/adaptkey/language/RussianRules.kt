@@ -46,4 +46,6 @@ object RussianRules : LanguageRules {
     
     /** Russia writes decimals with a comma ("3,14"), the standard GOST 8.417 convention - verified, not assumed. */
     override fun decimalCommaGluesDigits(): Boolean = true
+    
+    override fun llmBrakeLead(): Float = 4f
 }

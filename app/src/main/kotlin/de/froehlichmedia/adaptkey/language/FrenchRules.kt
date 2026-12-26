@@ -53,4 +53,8 @@ object FrenchRules : LanguageRules {
     
     /** French, like German, writes decimals with a comma ("3,14"), not a point. */
     override fun decimalCommaGluesDigits(): Boolean = true
+    
+    override fun llmGlideLead(): Float = 4f
+    
+    override fun llmBrakeLead(): Float = 4f
 }

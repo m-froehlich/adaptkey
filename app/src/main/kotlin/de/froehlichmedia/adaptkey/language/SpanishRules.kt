@@ -52,4 +52,8 @@ object SpanishRules : LanguageRules {
      * but this app has no per-region Spanish variant to target separately.
      */
     override fun decimalCommaGluesDigits(): Boolean = true
+    
+    override fun llmGlideLead(): Float = 6f
+    
+    override fun llmBrakeLead(): Float = 4f
 }

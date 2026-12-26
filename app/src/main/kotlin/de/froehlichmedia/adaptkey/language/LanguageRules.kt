@@ -149,6 +149,23 @@ interface LanguageRules {
      * @return the probe words, or null for a language in which the words keep their form (the default)
      */
     fun caseProbe(): CaseProbe? = null
+    
+    /**
+     * D-697: how clearly the mini-LLM has to prefer another word of nearly the same glide shape, as a difference of log
+     * probabilities, see [de.froehlichmedia.adaptkey.glide.GlideChoice]. The model knows the languages differently well.
+     *
+     * @return the measured lead, or null where the choice does not find more of the meant words or has not been measured
+     */
+    fun llmGlideLead(): Float? = null
+    
+    /**
+     * D-697: how much more likely than the typed word a correction has to be for the mini-LLM to let it pass, as a difference of
+     * log probabilities, see [de.froehlichmedia.adaptkey.prediction.AutocorrectBrake]. A larger lead keeps more right words, but
+     * also more typing errors.
+     *
+     * @return the measured lead, or null where too many typing errors would stay or nothing has been measured
+     */
+    fun llmBrakeLead(): Float? = null
 }
 
 /** D-410: the default - no language-specific grammar/orthography rule applies. */
@@ -173,6 +190,7 @@ object LanguageRulesRegistry {
     private val RULES: Map<Language, LanguageRules> = mapOf(
         Language.GERMAN to GermanRules,
         Language.ENGLISH to EnglishRules,
+        Language.GREEK to GreekRules,
         Language.FRENCH to FrenchRules,
         Language.SPANISH to SpanishRules,
         Language.PORTUGUESE to PortugueseRules,

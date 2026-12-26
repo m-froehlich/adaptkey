@@ -149,6 +149,7 @@ import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.language.LanguageClassifier
 import de.froehlichmedia.adaptkey.language.LanguageCycle
 import de.froehlichmedia.adaptkey.language.LanguageProfileLoader
+import de.froehlichmedia.adaptkey.language.LanguageRules
 import de.froehlichmedia.adaptkey.language.LanguageRulesRegistry
 import de.froehlichmedia.adaptkey.language.SuggestedLanguages
 import de.froehlichmedia.adaptkey.language.SpaceInstallFlashStore
@@ -430,6 +431,7 @@ class AdaptKeyService : InputMethodService() {
     @Volatile
     private var llmLoadFailed = false
     private var llmWarm = false
+    private var llmWarmLanguage: Language? = null
     private val llmIdleRunnable = Runnable {
         runLlm {
             if (llmSession.releaseIfIdle()) {
@@ -1421,12 +1423,18 @@ class AdaptKeyService : InputMethodService() {
         return answer
     }
     
-    /** Whether the mini-LLM may be used for the current field and word. */
-    private fun canAskLlm(): Boolean {
+    /**
+     * Whether the mini-LLM may be used for the current field and word.
+     *
+     * @param task whether it can do the task in question in a language, see [LanguageRules]
+     */
+    private fun canAskLlm(task: (LanguageRules) -> Boolean): Boolean {
         return settings.llmEnabled && llmModelStamp != 0L && !llmLoadFailed && !llmGenerationSuspended && !llmSession.isPaused &&
-            !isPasswordField && LanguageRulesRegistry.rulesFor(activeLanguage).caseProbe() != null &&
+            !isPasswordField && task(LanguageRulesRegistry.rulesFor(activeLanguage)) &&
             (getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isPowerSaveMode != true
     }
+    
+    private fun canAskForCase(): Boolean = canAskLlm { it.caseProbe() != null }
     
     /** Counts the words that are new in the bar, and those of them the mini-LLM changed. */
     private fun countChips(items: List<SuggestionController.DisplayItem>) {
@@ -1450,9 +1458,10 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun askBrake(typed: String, correction: String) {
         val folding = diacriticFoldingFor(activeLanguage)
-        if (composing.toString() != typed || !canAskLlm() || folding.fold(typed.lowercase()) == folding.fold(correction.lowercase())) {
+        if (composing.toString() != typed || !canAskLlm { it.llmBrakeLead() != null } || folding.fold(typed.lowercase()) == folding.fold(correction.lowercase())) {
             return
         }
+        val lead = LanguageRulesRegistry.rulesFor(activeLanguage).llmBrakeLead() ?: return
         val question = BrakeQuestion(textBeforeToken() ?: return, typed, correction)
         if (question == brakeQuestion) {
             return
@@ -1463,7 +1472,7 @@ class AdaptKeyService : InputMethodService() {
             if (brakeQuestion === question) {
                 val spellings = AutocorrectBrake.spellings(typed, correction)
                 val scores = (scoreForms(question.text, spellings, LlamaNwpEngine.SCORE_LIMIT_MS) as? FormScores.Scored)?.values
-                val keeps = scores != null && AutocorrectBrake.keeps(typed, correction, spellings.zip(scores).toMap())
+                val keeps = scores != null && AutocorrectBrake.keeps(typed, correction, spellings.zip(scores).toMap(), lead)
                 handler.post { onBrakeAnswer(question, keeps) }
             }
         }
@@ -1496,13 +1505,14 @@ class AdaptKeyService : InputMethodService() {
     private fun keepLlmWarm() {
         handler.removeCallbacks(llmIdleRunnable)
         handler.postDelayed(llmIdleRunnable, LlmSession.IDLE_MS + 1000L)
-        if (!llmWarm) {
+        if (!llmWarm || llmWarmLanguage != activeLanguage) {
             llmWarm = true
+            llmWarmLanguage = activeLanguage
             val engine = casusEngine()
             runLlm {
                 val casusEngine = engine()
+                loadLlm()
                 if (casusEngine != null) {
-                    loadLlm()
                     val startedAt = SystemClock.elapsedRealtime()
                     casusEngine.prepareUnknownNouns()
                     diag("AdaptKeySuggest") { "casus: endings ms=${SystemClock.elapsedRealtime() - startedAt}" }
@@ -1533,7 +1543,11 @@ class AdaptKeyService : InputMethodService() {
     private fun casusWhileTyping(input: String): CasusEngine.Answer? {
         val asked = casus.currentText?.takeIf { CasusContext.isSamePlace(it, tokenContextBefore) }
         asked?.let { casus.answerFor(it) }?.let { return it }
-        if (!canAskLlm()) {
+        if (!canAskForCase()) {
+            // The other tasks begin in the middle of a word. The model is loaded now, so that they need not wait for it.
+            if (canAskLlm { it.llmBrakeLead() != null }) {
+                keepLlmWarm()
+            }
             return null
         }
         keepLlmWarm()
@@ -4516,7 +4530,7 @@ class AdaptKeyService : InputMethodService() {
      * battery-saver mode, for a language without the mini-LLM, or after it has paused. Checked anew with every field and word.
      */
     private fun showWhetherLlmRuns() {
-        keyboardView?.llmRunning = canAskLlm()
+        keyboardView?.llmRunning = canAskLlm { it.caseProbe() != null || it.llmGlideLead() != null || it.llmBrakeLead() != null }
     }
     
     /** D-694: gives the model's memory back when the system runs short; the next word loads it again. */
@@ -5358,7 +5372,7 @@ class AdaptKeyService : InputMethodService() {
         resetWordEndShift()
         reclaimSurroundingWord(ic, null)
         glideRecognizer = glideLayout?.let { GlideRecognizer(dictionaryStore, it, diacriticFoldingFor(activeLanguage)) }
-        glideText = if (canAskLlm()) textBeforeToken() else null
+        glideText = if (canAskLlm { it.llmGlideLead() != null }) textBeforeToken() else null
         glideText?.let { text ->
             // Lets the model read the text while the finger is still moving; at the release only the words are left to compare.
             keepLlmWarm()
@@ -5595,7 +5609,8 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun askAboutGlide(pass: GlideFinalPass, close: List<String>) {
         val text = pass.text
-        if (close.isEmpty() || text == null || glideFinalPass !== pass) {
+        val lead = LanguageRulesRegistry.rulesFor(activeLanguage).llmGlideLead()
+        if (close.isEmpty() || text == null || lead == null || glideFinalPass !== pass) {
             settleGlideFinalPass(pass)
             return
         }
@@ -5603,7 +5618,7 @@ class AdaptKeyService : InputMethodService() {
         runLlm {
             val spellings = GlideChoice.spellings(close)
             val scores = (scoreForms(text, spellings, LlamaNwpEngine.SCORE_LIMIT_MS) as? FormScores.Scored)?.values
-            val choice = scores?.let { GlideChoice.better(close, spellings.zip(it).toMap()) }
+            val choice = scores?.let { GlideChoice.better(close, spellings.zip(it).toMap(), lead) }
             handler.post { onGlideChoice(pass, choice) }
         }
     }
@@ -10477,7 +10492,7 @@ class AdaptKeyService : InputMethodService() {
         )
         // D-694: the question about the case of the next word. Its answer also serves the completions of that word.
         val casusText = beforeCursor?.takeIf { previous != null && !atSentenceStart }?.let { CasusContext.of(it) }
-        if (casusText != null && canAskLlm()) {
+        if (casusText != null && canAskForCase()) {
             keepLlmWarm()
             casus.ask(casusText, casusEngine(), 0L, LlamaNwpEngine.SCORE_LIMIT_MS, useLearned = !incognitoEffective)
         }
@@ -10487,7 +10502,7 @@ class AdaptKeyService : InputMethodService() {
     /** Fills the bar with next-word predictions, in the right form as far as it is known. Called again when the answer arrives. */
     private fun showNextWords(words: NextWords) {
         nextWords = words
-        val answer = words.text?.takeIf { canAskLlm() }?.let { casus.answerFor(it) }
+        val answer = words.text?.takeIf { canAskForCase() }?.let { casus.answerFor(it) }
         val predictions = fitCasus(answer, words.continuations, "") + words.extras
         controller.clear()
         controller.update("", predictions, null)

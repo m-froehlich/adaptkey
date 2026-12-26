@@ -1,7 +1,8 @@
 # AdaptKey — Plan: the mini-LLM decides close cases of glide typing and autocorrect
 
 **Status: OPEN, D-695 (LLM Choice for Glide). Stage 1 (glide) is implemented in version 1.6.7; feedback comes from the community. Stage
-2 (a brake for autocorrect) is implemented in 1.6.8 and waits for its device test. Stage 3 is a proposal the user has not approved yet.** This is the plan announced under M6 of `llm-integration.md`, which owns the
+2 (a brake for autocorrect) is implemented in 1.6.8, device test passed on 2026-12-26. Both work in further languages since 1.6.10 (D-697, §7).
+Stage 3 is a proposal the user has not approved yet.** This is the plan announced under M6 of `llm-integration.md`, which owns the
 model, the queue, the time limits and the LLM switch.
 
 ## 1. Idea
@@ -65,11 +66,11 @@ the absolute rate.
 ### 3.3 Open
 - Real strokes, time (`AdaptKeyGlide`: "final: ms=", "llm: choice=") and battery. The user does not glide well enough to judge it, so this has to
   come from the community after the release (2026-12-26).
-- Other languages need a measurement of their own.
+- Other languages: see §7.
 
 ## 4. Stage 2: a brake for autocorrect
 
-**Implemented (2026-12-26, version 1.6.8); device test open.**
+**Implemented (2026-12-26, version 1.6.8); device test passed on 2026-12-26.**
 
 The dictionary does not know every word. "gestelzt" became "gestellt", "hier drinnen" became "hier dringen". Before such a correction
 the LLM compares both words in the sentence. If the correction is not better by 4 (log probability), the typed word stays.
@@ -101,3 +102,90 @@ Measured: 66 typos of 3480 corrected better, 3 worse (38.9 → 40.7 %). The smal
 
 ## 6. Found on the way, without the LLM
 Swapped letters are hardly repaired: 63 of 855 ("nahc" becomes "nahm" instead of "nach"). Worth a task of its own.
+
+## 7. Further languages (D-697)
+
+**Implemented (2026-12-26, version 1.6.10); device test passed on 2026-12-26 (not for glide typing).** The model knows the languages differently well, so each one was measured
+on the desktop with the app's own dictionaries and rules, on sentences of the Universal Dependencies treebanks (39 to 900 per language).
+Malay and Bosnian have no such texts and stay without the LLM. The lead is language data (`LanguageRules.llmGlideLead`, `llmBrakeLead`).
+
+### 7.1 Glide
+Two samples with different strokes. The first (59 to 220 strokes per language, 44 for Swahili, 28 languages) chose the candidates, the
+second (311 to 751 strokes, 14 languages) decided. A language is switched on if the LLM repairs at least four words for every one it spoils, in the second
+sample and in both together. Results of the second sample:
+
+| Language | strokes | without LLM | better / worse, lead 4 | lead 6 | decision |
+|---|---|---|---|---|---|
+| English | 750 | 77.6 % | 28 / 1 | 21 / 0 | 4 |
+| Greek | 311 | 80.1 % | 14 / 0 | 13 / 0 | 4 |
+| French | 718 | 71.9 % | 43 / 5 | 34 / 3 | 4 |
+| Italian | 352 | 69.3 % | 21 / 2 | 18 / 0 | 4 |
+| Portuguese | 751 | 73.9 % | 41 / 4 | 39 / 1 | 4 |
+| Spanish | 750 | 76.5 % | 34 / 8 | 27 / 3 | 6 |
+| Indonesian | 750 | 78.8 % | 32 / 10 | 29 / 5 | 6 |
+| Romanian | 750 | 70.1 % | 35 / 16 | 27 / 6 | 6 |
+| Norwegian | 750 | 74.4 % | 28 / 24 | 25 / 11 | off |
+| Danish | 750 | 73.2 % | 30 / 24 | 25 / 12 | off |
+| Swedish | 750 | 77.2 % | 28 / 22 | 24 / 11 | off |
+| Czech | 751 | 73.5 % | 28 / 20 | 18 / 12 | off |
+| Croatian | 750 | 78.5 % | 22 / 25 | 15 / 14 | off |
+| Lithuanian | 751 | 72.6 % | 24 / 38 | 16 / 21 | off |
+
+The others were clearly not good enough in the first sample. In Norwegian and Czech that sample alone would have misled (16 / 5 and 7 / 2).
+
+### 7.2 Autocorrect
+"Kept" are words from the texts which the dictionary does not know and autocorrect would change; "lost" are good corrections of
+random typing errors the brake would prevent. Lead 2 and 4, at most 110 and 130 cases per language:
+
+| Language | kept, of | lead 2 | lead 4 | lost, of | lead 2 | lead 4 | decision |
+|---|---|---|---|---|---|---|---|
+| English | 43 | 21 | 32 | 130 | 0 | 1 | 4 |
+| Greek | 15 | 12 | 15 | 123 | 2 | 2 | 4 |
+| French | 1 | 0 | 0 | 66 | 0 | 0 | 4 |
+| Spanish | 3 | 1 | 1 | 130 | 0 | 0 | 4 |
+| Italian | 1 | 1 | 1 | 11 | 0 | 0 | 4 |
+| Portuguese | 4 | 2 | 2 | 130 | 0 | 0 | 4 |
+| Dutch | 3 | 3 | 3 | 123 | 2 | 3 | 4 |
+| Norwegian | 43 | 27 | 32 | 130 | 2 | 3 | 4 |
+| Swedish | 28 | 19 | 22 | 130 | 2 | 2 | 4 |
+| Polish | 20 | 10 | 15 | 130 | 0 | 3 | 4 |
+| Czech | 21 | 9 | 13 | 130 | 2 | 2 | 4 |
+| Croatian | 99 | 65 | 78 | 130 | 3 | 5 | 4 |
+| Turkish | 110 | 53 | 77 | 130 | 2 | 3 | 4 |
+| Finnish | 77 | 34 | 45 | 130 | 2 | 3 | 4 |
+| Hungarian | 8 | 7 | 8 | 56 | 1 | 2 | 4 |
+| Indonesian | 88 | 59 | 71 | 130 | 0 | 2 | 4 |
+| Romanian | 4 | 4 | 4 | 127 | 0 | 2 | 4 |
+| Russian | 2 | 0 | 0 | 97 | 0 | 0 | 4 |
+| Ukrainian | 9 | 9 | 9 | 130 | 0 | 2 | 4 |
+| Azerbaijani | 33 | 13 | 20 | 22 | 0 | 0 | 4 |
+| Danish | 14 | 11 | 13 | 96 | 2 | 7 | 2 |
+| Slovak | 110 | 76 | 90 | 130 | 5 | 9 | 2 |
+| Serbian | 19 | 11 | 13 | 130 | 3 | 9 | 2 |
+| Latvian | 110 | 75 | 93 | 130 | 5 | 9 | 2 |
+| Lithuanian | 110 | 74 | 91 | 130 | 4 | 7 | 2 |
+| Tagalog | 110 | 60 | 85 | 130 | 9 | 14 | off |
+| Uzbek | 110 | 57 | 78 | 130 | 13 | 25 | off |
+| Estonian | 99 | 51 | 66 | 130 | 17 | 22 | off |
+| Swahili | 17 | 14 | 16 | 25 | 3 | 5 | off |
+
+At most 4 % of the good corrections may be lost. In French, Spanish, Italian, Portuguese and Russian autocorrect hardly ever changes a right word, so the
+brake does little there, but no harm either. Where many right words are changed (Latvian, Turkish, Lithuanian, Slovak, Uzbek), the dictionary has gaps.
+
+**Limits of the measurement:** the lead was chosen on the same cases it is judged by; Italian, Azerbaijani and Swahili have few; synthetic strokes and
+typing errors; an empty user profile.
+
+### 7.3 The case of nouns stays German only
+Measured in Russian, Ukrainian, Polish, Czech, Slovak, Croatian, Serbian, Latvian, Lithuanian and Greek, 140 nouns each. The LLM finds the
+right form more often than the most frequent form is right (Czech 95 instead of 52, Croatian 111 instead of 61), except in Latvian and
+Lithuanian. Yet the bar gets worse, because it then offers one form per word instead of several, and that one is wrong in 20 to 41 % of
+the cases. Letters typed until the right word is among the first four chips:
+
+| | cs | hr | sk | sr | pl | ru | uk | el |
+|---|---|---|---|---|---|---|---|---|
+| today | 4.01 | 3.91 | 3.73 | 3.91 | 4.06 | 3.42 | 3.99 | 3.35 |
+| one form, as in German | 4.17 | 3.93 | 4.36 | 4.86 | 4.49 | 4.38 | 4.66 | 3.72 |
+| right form first, the others behind it | 3.69 | 3.63 | 3.37 | 3.74 | 3.76 | 3.29 | 3.74 | 3.23 |
+
+The last row is a possible next step: a small gain (0.1 to 0.4 letters per noun) for a question at every word end.
+Finnish, Estonian, Hungarian and Turkish have 50 to 80 forms per word, too many to compare.
