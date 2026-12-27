@@ -33,9 +33,10 @@ class FeatureCatalogTest {
     }
     
     @Test
-    fun `proofreading is the second entry of the first section`() {
-        // D-673: the user wants this feature named prominently.
-        assertEquals(R.string.d89_f51_title, FeatureCatalog.SECTIONS.first().entries[1].titleResId)
+    fun `proofreading follows the next-word prediction in the first section`() {
+        // D-673: prominent, but below the entries the user considers more important.
+        val titles = FeatureCatalog.SECTIONS.first().entries.map { it.titleResId }
+        assertEquals(listOf(R.string.d89_f15_title, R.string.d89_f51_title), titles.takeLast(2))
     }
     
     @Test

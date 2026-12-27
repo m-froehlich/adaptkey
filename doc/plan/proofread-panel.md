@@ -437,8 +437,9 @@ Dutch are the most promising next ones; languages with many forms per word (Finn
 - **M3:** field read, snapshot, length cap, gates; progress bar, cancel, time limit.
 - **M4:** the review state: CORRECTED/REJECTED, the pair, navigation, retyping a word, the setting for the struck-through original.
 - **M5:** diff apply, stale guard, undo chip, caret restore.
-- **M6 (done 2026-12-27, 1.6.18):** strings in all locales, feature-catalog entry (the D-661 pattern). On the user's call it is prominent: the second
-  entry of the first section, right below the adaptive touch model. Its text names the languages, so each further language changes it in all locales.
+- **M6 (done 2026-12-27, 1.6.18):** strings in all locales, feature-catalog entry (the D-661 pattern). On the user's call it stands in the
+  first section, after the next-word prediction. Its closing words name German and English; once the further languages are in, they are dropped in all
+  locales (the user's wish). Example word pairs such as "das/dass" stand only in the German and English text, the others stay general.
 
 ## 11. Strings (all locales)
 
