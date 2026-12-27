@@ -1267,6 +1267,14 @@ its note lives under Older Rounds). Never read this section in full - locate per
   installiert; ohne Kill unverändert; Picker-Abbruch bleibt still. Push fährt der Nutzer.
 
 
+- **D-671 [Try-It-Out Field] - RESOLVED (1.6.20), device-confirmed 2026-12-27:** the settings app has two tabs,
+  "Try it out" (start) and "Set up", above a version footer. `TryItOutView` holds the field and the setup card,
+  which replaces the setup row of the settings root; `SettingsActivity` switches the visibility of the two
+  contents, so the settings fragments and their back stack are unchanged. In the app's own field incognito no
+  longer pins the extra row (`IncognitoPolicy.pinsRow`), and the gear button opens "Set up". 4 strings x 32
+  locales. Tests: `SettingsTabsRoboTest`, `TryItOutViewRoboTest` (the former setup-row tests),
+  `IncognitoPolicyTest`; suite green in both variants (2,891). Plan `try-it-out-field.md`, Spec §57.
+
 - **D-687 [Foreign Near-Miss Words] - RESOLVED (1.6.14), device-confirmed 2026-12-26:** an English word one slip away from a common
   German one is corrected if something speaks for the slip: "bite" gives "bitte", "kan" "kann", "due" "die", and "day" "das" with a tap near
   the border. Otherwise the mini-LLM decides, but only with a clear lead. `ForeignNearMiss` holds the rules, `CommitPlanner.nearMiss` finds

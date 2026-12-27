@@ -2970,7 +2970,8 @@ password exclusion stays unconditional regardless of that switch, and the D-655/
 their documented surface-facts boundary, exactly as they do for password fields.
 Touch-zone learning pauses write-only: the typing profile and the learned touch zones keep driving key
 resolution exactly as in any ordinary field, so an incognito field stays fully usable. Password hygiene
-short-circuits first - incognito adds nothing inside a password field.
+short-circuits first - incognito adds nothing inside a password field. The settings app's own try-it-out field
+(§57) is flagged too, but there the extra row is not pinned.
 
 ---
 
@@ -3187,7 +3188,7 @@ same wavy-dash glyph the settings switch shows (G-09's D-532 addendum). **D-669:
 joins the left edge - second from the left, directly next to the credential-mode button - as control and
 indicator of the incognito mode (§12, P-07): pressed whenever the mode is effective, whatever its origin
 (the platform flag auto-presses it and auto-opens the row), with the row pinned open while effective (the
-swipe-down close steps out of its way) and the deactivation tap closing it after a short visible beat so
+swipe-down close steps out of its way; except in the app's own try-it-out field, §57) and the deactivation tap closing it after a short visible beat so
 the un-pressed button registers. **D-694:** a button labelled "LLM" switches the mini-LLM (C-06); without an installed
 model a tap opens the model screen. The right edge reads, from the right: settings, touch zones, LLM, glide typing. Where the
 row is too narrow for all buttons (a URL field needs 360 dp), the gaps shrink. A downward swipe closes the row first, and a second downward swipe (with the row
@@ -4875,6 +4876,30 @@ Layout category directly after the D-555 row) hides the glyph and kills the arm;
 promise class; incognito-effective fields deliberately do NOT gate the hand-off (the D-670
 reasoning: neither learning nor a personal read - AdaptKey transfers nothing, and the switch is
 user-initiated). Device-confirmed shipped as 1.5.61.
+
+---
+
+## 57. Try-It-Out Tab & Settings Shell (D-671) [Try-It-Out Field]
+
+The settings app consists of two tabs above a version footer. **"Try it out"** is the start tab, **"Set up"**
+holds the settings hierarchy with its sub-screens and search. The keyboard's gear button and every deep link
+into a settings screen open "Set up"; the gear button leaves a sub-screen that is open there as it is.
+
+**The field** brings up the real keyboard with every current setting. It sets
+`IME_FLAG_NO_PERSONALIZED_LEARNING`, so it is an ordinary incognito field (P-07): nothing is learned, the
+suggestions come from the bundled data, and a tap on the pressed incognito toggle shows the personal ones. One
+exception: the extra row is not pinned, so swiping down can be tried - it closes the row, then hides the
+keyboard. A manual incognito session pins the row here as everywhere (`IncognitoPolicy.pinsRow`).
+
+**The card above it** leads through setup (`KeyboardSetup`): enable AdaptKey in the system settings, then select
+it in the input-method picker. Until both are done the field cannot be focused. The state is re-read on resume
+and on regained window focus, as the picker is only a dialog.
+
+**Switching tabs** keeps scroll positions, text and an open sub-screen. Leaving "Try it out" closes the
+keyboard, returning brings it back if it was open. Back on "Try it out" always leaves the app, never closing a
+hidden sub-screen. The calibration offer (K-01) waits until "Set up" is first shown.
+
+**The footer** names version and version code on both tabs and is hidden while the keyboard is open.
 
 ---
 

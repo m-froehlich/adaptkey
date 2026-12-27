@@ -33684,3 +33684,17 @@ dieser Abschnitt + Spec §56 + Plan-Verschiebung. Push fährt der Nutzer.
 Geräte-Build 1.5.61: „Wow, das hat absolut großartig funktioniert. Bitte abschließen und den Plan nach done
 verschieben." - die §7-Geräterunde damit bestätigt. Der Plan dictation-handoff.md ist mit dem ABGESCHLOSSEN-Header
 nach doc/plan/done/ verschoben; Progress, Spec und Topics tragen denselben Stand. Push fährt der Nutzer.
+
+
+## §710 - D-671: Ausprobieren-Tab, Einrichten-Tab und Versions-Footer in der Einstellungs-App (1.6.20)
+
+Vor der Umsetzung wurde der Plan (try-it-out-field.md) gegen den Code geprüft und an sechs Stellen korrigiert:
+Die Aktivierungs-Logik gab es als KeyboardSetup schon, der IME-Picker löst kein onResume aus, der
+Kalibrierungs-Dialog wäre über dem Starttab erschienen, Zurück hätte eine unsichtbare Unterseite geschlossen, der
+Live-Test ging von einer beim Tab-Wechsel offenen Tastatur aus, und die Info-Seite zeigt keinen versionCode.
+
+**Entscheidungen des Nutzers (2026-12-27):** Wischen nach unten ist im eigenen Testfeld frei, obwohl Inkognito die
+Extra-Row sonst fixiert; das Inkognito-Flag des Feldes bleibt. Das Zahnrad der Tastatur öffnet "Einrichten". Im
+Folgeplan onboarding-wizard.md hat eine nicht aktivierte Tastatur Vorrang vor dem Assistenten.
+
+**Gerätebestätigung (2026-12-27):** Der Nutzer über 1.6.20: "Sieht gut aus am Gerät." Der Plan liegt in doc/plan/done/.

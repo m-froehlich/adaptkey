@@ -1,12 +1,12 @@
 # AdaptKey — Plan: Try-It-Out Tab + Settings Shell (D-671)
 
-**Status: OPEN — plan created 2026-12-21 (D-671); scope revised 2026-12-22 in the planning chat,
-checked against the code and corrected 2026-12-27 (§0, "From the 2026-12-27 chat"):
+**Status: DONE — implemented and confirmed on the phone 2026-12-27 (1.6.20). Plan created 2026-12-21
+(D-671); scope revised 2026-12-22 in the planning chat, checked against the code and corrected 2026-12-27 (§0, "From the 2026-12-27 chat"):
 the field no longer sits as a header above the old root list — this plan now builds the settings
 app's two-tab shell (Ausprobieren | Einrichten) plus the always-visible version footer. It is the
 foundation the companion plan `onboarding-wizard.md` needs: that plan marries the onboarding into
-the Einrichten tab and dissolves the root list into the accordion. Execution-ready, waiting for the
-round's go. The precondition `incognito-flag-compliance.md` is landed and device-confirmed
+the Einrichten tab and dissolves the root list into the accordion. The precondition
+`incognito-flag-compliance.md` is landed and device-confirmed
 (1.5.54/739) — this plan consumes that machinery and changes one thing in it: the swipe-down
 exception for this field (§2).**
 
