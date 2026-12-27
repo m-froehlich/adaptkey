@@ -46,9 +46,15 @@ lock).
   `EXTRA_FROM_ONBOARDING` pattern), so Weiter/Überspringen work identically on every step type and
   "hat man es bestätigt, wird man weitergeleitet" holds everywhere.
 - **Auto-start:** first app open with no completed/dismissed flag → the Einrichten tab with step 1
-  (Kalibrierung expanded) instead of the Ausprobieren start tab. **Start-tab rule from here on:**
-  wizard incomplete → Einrichten with the banner; otherwise → Ausprobieren (replacing D-671's
-  "always Ausprobieren" rule).
+  (Kalibrierung expanded) instead of the Ausprobieren start tab, once AdaptKey is the current
+  keyboard. **Start-tab rule from here on**, first match wins (replacing D-671's rule):
+  1. `KeyboardSetup` is not `DONE` (AdaptKey not enabled or not selected) → Ausprobieren, because the
+     activation card sits there and nothing else works without it.
+  2. Wizard incomplete → Einrichten with the banner.
+  3. Otherwise → Ausprobieren.
+
+  The rule only picks the tab when the app is opened; activating the keyboard does not switch tabs by
+  itself. D-671's exceptions stay: the gear button and deep links always open Einrichten.
 - **Completion:** all four steps seen — visited or skipped — retires the banner (a short visible
   completion beat is welcome). Nothing is gated: the checklist is guidance, never a lock; every
   navigation away pauses, never aborts.
@@ -100,8 +106,8 @@ lock).
 - **Does the wizard block the settings?** No — it is a banner over the normal accordion; the user
   can adjust anything, anytime, and the wizard pauses/resumes around it.
 - **What if the user never completes it?** The banner keeps riding the Einrichten tab (and the
-  start-tab rule keeps opening Einrichten) until completed or explicitly dismissed — the explicit
-  "never again" lives at the re-entry point (the assistant entry), not in every step.
+  start-tab rule keeps opening Einrichten once the keyboard is active) until completed or explicitly
+  dismissed — the explicit "never again" lives at the re-entry point (the assistant entry), not in every step.
 - **Interaction with the tips?** Untouched — the tip queue (D-626 (Gesture-Tip-Queue)) keeps its
   own once-per-session rhythm; the wizard does not arm or suppress tips.
 - **Strings × 32 locale files** (`UiLocaleConsistencyTest` chases them).
@@ -120,7 +126,8 @@ lock).
 
 ## 8. Device list (device confirmation, round rhythm)
 
-1. Fresh install, first app open: Einrichten tab, banner "Schritt 1/4 · Tippmuster", Kalibrierung
+1. Fresh install, first app open: Ausprobieren with the activation card. After enabling and selecting
+   AdaptKey, the next app open: Einrichten tab, banner "Schritt 1/4 · Tippmuster", Kalibrierung
    expanded; Weiter walks 1 → 4 (Tippmuster → Tippgeschwindigkeit → Sprachwahl → LLM-Verwaltung),
    landing on the right target each time and returning; the activity steps carry the banner footer.
 2. Überspringen marks a step seen and advances; the flow reaches completion and the banner retires;
