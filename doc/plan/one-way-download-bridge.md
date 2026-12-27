@@ -70,6 +70,10 @@ Origin: Nutzer-Diskussionen (2026-12-22 und 2026-12-27). Die Bridge selbst ist e
 - **Fortsetzen:** die Teildatei liegt in AdaptKeys privatem Speicher; der nächste Versuch fragt ab ihrem Ende an. Beginnt der
   Stream laut Antwort bei 0, wird der Teil verworfen. Die Prüfsumme gilt der ganzen Datei; passt sie nicht, wird die Teildatei
   gelöscht.
+- **Einfrieren im Hintergrund (Gerätebefund Fetchling, Pixel 9a, Android 17, 2026-12-27):** Android friert eine App rund 70 s nach
+  dem Verlassen ein; sie liest den Stream dann nicht mehr, und nach einigen Minuten gibt der Server auf. AdaptKey sollte davon
+  verschont bleiben, solange es die aktive Tastatur ist, weil das System dann an seinen Service gebunden ist (am Gerät prüfen).
+  Ist es das nicht, etwa beim Einrichten, fängt das Fortsetzen den Abbruch auf.
 - **Degradation pro Versuch, nicht per Screen:** der Fluss fällt auch UNTERWEGS zurück (Bridge zwischendurch deinstalliert,
   Anfrage abgelehnt, Prozess stirbt): Meldung und nahtloser Übergang in den heutigen Weg, nie eine Sackgasse.
 - **Import bleibt Nebenweg, auch mit Bridge:** für PC-Übertragung, Archive von Drittanbieter-Hosts (Community-Packs) und die
