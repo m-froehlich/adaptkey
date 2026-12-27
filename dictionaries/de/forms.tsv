@@ -655,12 +655,12 @@ P	+ag:14 +age:32 +ags:4 +ages:4 +äge:17 +ägen:13
 P	+an:14 +ane:32 +anes:4 +ans:4 +äne:17 +änen:13
 P	+ug:14 +uge:32 +ugs:4 +uges:4 +üge:17 +ügen:13
 P	+:14 +es:4 +s:4 +ten:27
+P	+and:14 +andes:4 +ands:4 +ände:17 +änden:13
 P	+eln:2 ge+elt:3 +le:22 +ele:22 +el:96 +elnd:1 +elst:29 +lest:95 +elt:59 +let:94 +elte:15 +elten:6 +eltest:11 +eltet:12
 P	+en:55 +ene:45 +enem:42 +enen:44 +ner:90 +ener:71 +nere:48 +enere:48 +nerem:47 +enerem:47 +neren:49 +eneren:49 +nerer:53 +enerer:53 +neres:46 +eneres:46 +enes:41 +enste:56 +enstem:52 +ensten:57 +enster:51 +enstes:50
 P	+en:2 +e:22 +:25 +end:1 +est:5 +et:8 +t:127 +te:15 +ten:6 +test:11 +tet:12
 P	+en:2 ge+t:3 +:25 +e:22 +end:1 +est:83 +et:91 +st:7 +t:35 +te:15 +ten:6 +test:11 +tet:12
 P	+opf:14 +opfe:32 +opfes:4 +opfs:4 +öpfe:17 +öpfen:13
-P	+and:14 +andes:4 +ands:4 +ände:17 +änden:13
 P	+legen:2 +gelegt:3 +lege:10 +legend:1 +legest:5 +leget:8 +legst:7 +legt:28 +legte:15 +legten:6 +legtest:11 +legtet:12 +zulegen:9
 P	+:55 +e:45 +em:42 +en:44 +er:71 +ere:48 +erem:47 +eren:49 +erer:53 +eres:46 +es:41 +este:56 +estem:52 +esten:155 +ester:51 +estes:50
 P	+:14 +s:40 +e:64 +en:58
@@ -4489,7 +4489,7 @@ L	we	1248	PRO	REL
 L	we	1247	PRO	INDF
 L	kein	754	PRO	INDF;GOV.MIX
 L	e	3807	ADJ	
-L	mach	173	V	
+L	mach	174	V	
 L	erst	3	ADJ	
 L	k	2632	V	
 L	sag	27	V	
@@ -4595,7 +4595,7 @@ L	Friedrich	26	PROPN	MASC;FEM;SURNAME
 L	Anf	62	N	MASC
 L	welche	939	PRO	REL
 L	möglich	6	ADJ	
-L	verschied	171	ADJ	
+L	verschied	172	ADJ	
 L	Geschichte	1	N	FEM
 L	fünf	443	NUM	
 L	Regierung	0	N	FEM
@@ -5046,7 +5046,7 @@ L	Ernst	1669	PROPN	MASC;GIVEN
 L	Ernst	40	PROPN	MASC;FEM;SURNAME
 L	verst	821	V	
 L	erg	2044	V	
-L	ergeb	171	ADJ	
+L	ergeb	172	ADJ	
 L	Eigenschaft	0	N	FEM
 L	Ebene	1	N	FEM
 L	westlich	6	ADJ	
@@ -5111,7 +5111,7 @@ L	eu	2311	PRO	GOV.MIX;PSS
 L	nördlich	6	ADJ	
 L	Samstag	4	N	MASC
 L	Tat	0	N	FEM
-L	ersetz	172	V	
+L	ersetz	173	V	
 L	Fläche	1	N	FEM
 L	aufs	441	DET	DEF;ART;GOV.WEAK
 L	York	16	PROPN	NEUT;PLACE
@@ -5766,7 +5766,7 @@ L	Donnerstag	40	PROPN	MASC;FEM;SURNAME
 L	UN	32	N	FEM
 L	Landschaft	0	N	FEM
 L	Sp	1972	N	MASC
-L	benutz	172	V	
+L	benutz	173	V	
 L	rt	3141	N	NEUT
 L	Wort	4	N	NEUT
 L	Französisch	785	N	NEUT
@@ -6190,7 +6190,7 @@ L	Heilige	31	N	FEM
 L	regional	3	ADJ	
 L	verl	1930	V	
 L	Bündnis	58	N	NEUT
-L	verlass	171	ADJ	
+L	verlass	172	ADJ	
 L	Königin	12	N	FEM
 L	Kreuz	20	N	NEUT
 L	Kreuz	5	PROPN	NEUT;PLACE
@@ -6294,7 +6294,7 @@ L	leit	54	V
 L	bew	2052	V	
 L	umfangreich	6	ADJ	
 L	Regie	1	N	FEM
-L	wechs	170	V	
+L	wechs	171	V	
 L	analog	3	ADJ	
 L	verm	825	V	
 L	Ring	13	N	MASC
@@ -6454,7 +6454,7 @@ L	Zone	1	N	FEM
 L	Anna	73	N	MASC
 L	Braunschweig	16	PROPN	NEUT;PLACE
 L	Anna	29	PROPN	FEM;GIVEN
-L	verpass	172	V	
+L	verpass	173	V	
 L	Fassung	0	N	FEM
 L	ck	3105	N	MASC
 L	Rock	51	N	MASC
@@ -6762,7 +6762,7 @@ L	ordentlich	6	ADJ
 L	um	1178	V	
 L	Arthur	55	PROPN	MASC;GIVEN
 L	lt	3619	ADJ	
-L	verfass	172	V	
+L	verfass	173	V	
 L	Ablehnung	0	N	FEM
 L	wunderbar	6	ADJ	
 L	Str	39	N	MASC
@@ -6778,7 +6778,7 @@ L	Mac	8	N	MASC
 L	Fett	13	N	NEUT
 L	medizinisch	3	ADJ	
 L	beh	803	V	
-L	erfass	172	V	
+L	erfass	173	V	
 L	Katholik	15	N	MASC
 L	dementsprechend	3	ADJ	
 L	weiblich	6	ADJ	
@@ -7054,7 +7054,7 @@ L	Benutzer	2	N	MASC
 L	Kalifornien	11	PROPN	NEUT;PLACE
 L	Irland	11	PROPN	NEUT;PLACE
 L	Festl	1886	N	NEUT
-L	befass	172	V	
+L	befass	173	V	
 L	Ressource	1	N	FEM
 L	Staffel	1	N	FEM
 L	Staffel	1	N	MASC;FEM
@@ -7086,7 +7086,7 @@ L	Erforschung	0	N	FEM
 L	betr	2050	V	
 L	entl	663	V	
 L	Kapelle	1	N	FEM
-L	beeinfluss	172	V	
+L	beeinfluss	173	V	
 L	Kapelle	47	PROPN	MASC;FEM;SURNAME;*RARE
 L	ch	3052	N	MASC
 L	Begründer	2	N	MASC
@@ -7252,7 +7252,7 @@ L	kauf	83	V
 L	Konzil	367	N	NEUT
 L	Level	259	N	MASC;NEUT
 L	Decke	1	N	FEM
-L	geschloss	171	ADJ	
+L	geschloss	172	ADJ	
 L	einheimisch	3	ADJ	
 L	Vorlage	1	N	FEM
 L	Serbien	11	PROPN	NEUT;PLACE
@@ -7760,7 +7760,7 @@ L	Astronomie	5	N	FEM
 L	Ch	879	N	MASC
 L	Ch	879	N	MASC;NEUT
 L	Ch	879	N	NEUT;*RARE
-L	versetz	172	V	
+L	versetz	173	V	
 L	Außenminister	2	N	MASC
 L	Kaserne	1	N	FEM
 L	Ausbreitung	0	N	FEM
@@ -8154,7 +8154,7 @@ L	senkrecht	14	ADJ
 L	Überzeugung	0	N	FEM
 L	Nobelpreis	20	PROPN	MASC
 L	Eintracht	5	N	FEM
-L	samm	170	V	
+L	samm	171	V	
 L	schr	2080	V	
 L	Einschätzung	0	N	FEM
 L	Web	11	N	NEUT
@@ -8738,7 +8738,7 @@ L	Back	8	N	MASC
 L	Back	0	N	FEM
 L	Wüste	47	PROPN	MASC;FEM;SURNAME;*RARE
 L	sprachlich	3	ADJ	
-L	veranlass	172	V	
+L	veranlass	173	V	
 L	Wahlkreis	20	N	MASC
 L	Handschrift	0	N	FEM
 L	Alt	1065	N	MASC
@@ -8893,7 +8893,7 @@ L	st	3790	ADJ
 L	Rekonstruktion	0	N	FEM
 L	aus	1300	V	
 L	mathematisch	100	ADJ	
-L	vermiss	172	V	
+L	vermiss	173	V	
 L	Ausprägung	0	N	FEM
 L	Bundesverfassungsgericht	23	PROPN	NEUT
 L	Umz	63	N	MASC
@@ -8911,7 +8911,7 @@ L	bei	669	V
 L	Bandbreite	1	N	FEM
 L	Android	7	N	NEUT
 L	Android	15	N	MASC;*RARE
-L	verkürz	172	V	
+L	verkürz	173	V	
 L	Naturschutzgebiet	4	N	NEUT
 L	Genehmigung	0	N	FEM
 L	Verbrennung	0	N	FEM
@@ -9144,7 +9144,7 @@ L	bewahr	472	V
 L	süddeutsch	14	ADJ	
 L	Flamme	1	N	FEM
 L	gemütlich	6	ADJ	
-L	vergess	171	ADJ	
+L	vergess	172	ADJ	
 L	Abhandlung	0	N	FEM
 L	Aufruf	23	N	MASC
 L	Auswertung	0	N	FEM
@@ -9512,7 +9512,7 @@ L	Kraftwerk	13	N	NEUT
 L	blind	14	ADJ	
 L	Ergänzung	0	N	FEM
 L	Intervention	0	N	FEM
-L	verletz	172	V	
+L	verletz	173	V	
 L	Vergabe	1	N	FEM
 L	Array	8	N	MASC;NEUT
 L	Département	8	N	NEUT
@@ -9683,7 +9683,7 @@ L	Stift	1694	N	FEM;*RARE
 L	Reiter	28	PROPN	MASC;FEM;SURNAME
 L	dynamisch	6	ADJ	
 L	nationalsozialistisch	6	ADJ	
-L	reg	170	V	
+L	reg	171	V	
 L	Straßennetz	20	N	NEUT
 L	Highlight	29	N	NEUT
 L	rn	3042	N	NEUT
@@ -10334,7 +10334,7 @@ L	schenk	155	V
 L	erlern	235	V	
 L	jahrelang	3	ADJ	
 L	Kreuzz	896	N	MASC
-L	Rückst	175	N	MASC
+L	Rückst	170	N	MASC
 L	Distrikt	13	N	MASC
 L	ausschlaggebend	3	ADJ	
 L	Tell	8	N	MASC
@@ -10732,7 +10732,7 @@ L	Kreistag	4	N	MASC
 L	Outfit	86	N	NEUT
 L	Byte	73	N	NEUT
 L	Baumeister	2	N	MASC
-L	besetz	172	V	
+L	besetz	173	V	
 L	Hochmittelalter	7	N	NEUT
 L	Weltausstellung	0	N	FEM
 L	Wirtschaftsleistung	0	N	FEM
@@ -10934,7 +10934,7 @@ L	Pythagoras	5	N	MASC
 L	Wache	1	N	FEM
 L	Butter	8	N	NEUT;*RARE
 L	Mix	84	PROPN	MASC;FEM;SURNAME;*RARE
-L	gelung	171	ADJ	
+L	gelung	172	ADJ	
 L	hergestellt	3	ADJ	
 L	kroatisch	6	ADJ	
 L	eisern	3	ADJ	
@@ -11087,7 +11087,7 @@ L	Wilmersd	110	N	NEUT;*COMP
 L	Zeppelin	26	PROPN	MASC;FEM;SURNAME
 L	überarbeit	48	V	
 L	fruchtbar	6	ADJ	
-L	begrüß	172	V	
+L	begrüß	173	V	
 L	gönn	587	V	
 L	Befugnis	81	N	FEM
 L	homosexuell	3	ADJ	
@@ -11119,7 +11119,7 @@ L	Grundrecht	13	N	NEUT
 L	b	3299	V	
 L	Schwein	13	N	NEUT
 L	verwick	827	V	
-L	zweif	170	V	
+L	zweif	171	V	
 L	Beatle	8	N	MASC
 L	monatlich	3	ADJ	
 L	mm	1304	N	MASC
@@ -11154,7 +11154,7 @@ L	EKD	5	N	FEM
 L	Pool	7	N	NEUT;*RARE
 L	Drucker	28	PROPN	MASC;FEM;SURNAME
 L	Feder	47	PROPN	MASC;FEM;SURNAME;*RARE
-L	abgeschloss	171	ADJ	
+L	abgeschloss	172	ADJ	
 L	lebendig	6	ADJ	
 L	m	3901	V	
 L	Lehrst	614	N	MASC
@@ -11479,7 +11479,7 @@ L	Freiberg	16	PROPN	NEUT;PLACE
 L	Relevanz	5	N	FEM
 L	Willi	29	PROPN	MASC;GIVEN
 L	Mantel	28	PROPN	MASC;FEM;SURNAME
-L	wand	170	V	
+L	wand	171	V	
 L	stimm	357	V	
 L	zeichne	304	V	
 L	entfalt	48	V	
@@ -11716,7 +11716,7 @@ L	lt	3512	V
 L	verbrauch	24	V	
 L	regne	1212	V	
 L	Kopfschmerz	436	N	MASC
-L	schütt	170	V	
+L	schütt	171	V	
 L	jahrzehntelang	3	ADJ	
 L	Vorort	4	N	MASC
 L	Rechtswissenschaft	0	N	FEM
@@ -11769,7 +11769,7 @@ L	bel	1960	V
 L	list	54	V	
 L	lock	182	V	
 L	kapitalistisch	6	ADJ	
-L	unterschätz	172	V	
+L	unterschätz	173	V	
 L	kassier	17	V	
 L	heul	27	V	
 L	adelig	6	ADJ	
@@ -12018,7 +12018,7 @@ L	err	599	V
 L	küss	248	V	
 L	montier	510	V	
 L	verwehr	24	V	
-L	kopp	170	V	
+L	kopp	171	V	
 L	Anmerkung	0	N	FEM
 L	Elefant	15	N	MASC
 L	Perle	1	N	FEM
@@ -12114,7 +12114,7 @@ L	agier	24	V
 L	blockier	24	V	
 L	r	3207	V	
 L	Sponsor	25	N	MASC
-L	seg	170	V	
+L	seg	171	V	
 L	Völkerrecht	142	N	NEUT
 L	Metapher	1	N	FEM
 L	Marktanteil	23	N	MASC
@@ -12336,7 +12336,7 @@ L	nk	3742	V
 L	unerwartet	6	ADJ	
 L	hn	3043	N	NEUT
 L	aus	404	V	
-L	erhitz	172	V	
+L	erhitz	173	V	
 L	beständig	6	ADJ	
 L	Aktivist	15	N	MASC
 L	Athlet	15	N	MASC
@@ -12574,7 +12574,7 @@ L	Serbisch	85	N	NEUT
 L	quadratisch	3	ADJ	
 L	schm	2104	V	
 L	botanisch	3	ADJ	
-L	gelad	171	ADJ	
+L	gelad	172	ADJ	
 L	ökumenisch	3	ADJ	
 L	deklarier	24	V	
 L	stell	70	V	
@@ -12628,7 +12628,7 @@ L	Länderei	0	N	FEM
 L	Robbe	1	N	FEM
 L	Wanderung	0	N	FEM
 L	Körperschaft	0	N	FEM
-L	Kn	174	N	MASC
+L	Kn	175	N	MASC
 L	Kernkraftwerk	13	N	NEUT
 L	nutzlos	14	ADJ	
 L	Verrat	42	N	MASC
@@ -12638,7 +12638,7 @@ L	Präsidi	30	N	NEUT
 L	Gesundheitswesen	7	N	NEUT
 L	Disco	22	N	FEM
 L	Tiroler	2	N	MASC
-L	begrenz	172	V	
+L	begrenz	173	V	
 L	Vorrunde	1	N	FEM
 L	Methodik	0	N	FEM
 L	Bamberger	2	N	MASC
@@ -12664,7 +12664,7 @@ L	Tiroler	5	N	FEM;*RARE
 L	Bamberger	28	PROPN	MASC;FEM;SURNAME
 L	Wecker	28	PROPN	MASC;FEM;SURNAME
 L	Alge	28	PROPN	MASC;FEM;SURNAME;*RARE
-L	angeseh	171	ADJ	
+L	angeseh	172	ADJ	
 L	nationalistisch	6	ADJ	
 L	universell	6	ADJ	
 L	dauernd	3	ADJ	
@@ -13922,7 +13922,7 @@ L	Irrt	2857	N	MASC
 L	Abtreibung	0	N	FEM
 L	Macke	1	N	FEM
 L	Stau	638	N	MASC
-L	Gesundheitszust	175	N	MASC
+L	Gesundheitszust	170	N	MASC
 L	betreten	6	ADJ	
 L	Volksschule	1	N	FEM
 L	Trip	8	N	MASC
@@ -14205,7 +14205,7 @@ L	Domäne	1	N	FEM
 L	Luftverkehr	13	N	MASC
 L	Spoiler	2	N	MASC
 L	Teig	23	N	MASC
-L	beschütz	172	V	
+L	beschütz	173	V	
 L	Trojaner	2	N	MASC
 L	s	3304	V	
 L	Cockpit	8	N	NEUT
@@ -15600,7 +15600,7 @@ L	charmant	14	ADJ
 L	ch	3128	N	NEUT
 L	empfehlenswert	14	ADJ	
 L	Attacke	1	N	FEM
-L	streich	170	V	
+L	streich	171	V	
 L	schmied	54	V	
 L	Baumaterial	105	N	NEUT
 L	Tracht	0	N	FEM
@@ -16291,7 +16291,7 @@ L	kandidier	138	V
 L	Industriel	72	N	NEUT
 L	rasier	24	V	
 L	schmerzhaft	14	ADJ	
-L	hack	173	V	
+L	hack	174	V	
 L	ng	3349	V	
 L	intellektuell	6	ADJ	
 L	lenk	70	V	
@@ -17701,7 +17701,7 @@ L	Bayernpartei	0	N	FEM;*COMP
 L	Dino	29	PROPN	MASC;GIVEN
 L	Neger	47	PROPN	MASC;FEM;SURNAME
 L	Rosenkranz	442	PROPN	MASC;FEM;SURNAME
-L	läch	170	V	
+L	läch	171	V	
 L	form	686	V	
 L	favorisier	24	V	
 L	unbedeutend	6	ADJ	
@@ -17748,7 +17748,7 @@ L	Ban	1637	N	MASC
 L	Feuerwehr	869	N	MASC
 L	Lügner	2	N	MASC
 L	Renovierung	0	N	FEM
-L	Volksaufst	175	N	MASC
+L	Volksaufst	170	N	MASC
 L	Mitgliederversammlung	0	N	FEM
 L	Promenade	1	N	FEM
 L	Ringstraße	1	N	FEM
@@ -18523,7 +18523,7 @@ L	Stecker	2	N	MASC
 L	Hausnummer	1	N	FEM
 L	Reglement	133	N	NEUT
 L	Streichung	0	N	FEM
-L	Brückenk	174	N	MASC
+L	Brückenk	175	N	MASC
 L	Hofstaat	77	N	MASC
 L	Oldtimer	2	N	MASC
 L	Schlosser	2	N	MASC
@@ -18859,7 +18859,7 @@ L	Kaiserkrone	1	N	FEM;*COMP
 L	Museumsinsel	1	N	FEM;*COMP
 L	Böhme	47	PROPN	MASC;FEM;SURNAME
 L	Wagenknecht	26	PROPN	MASC;FEM;SURNAME
-L	gebroch	171	ADJ	
+L	gebroch	172	ADJ	
 L	feministisch	6	ADJ	
 L	fachlich	6	ADJ	
 L	beschaff	24	V	
@@ -19135,7 +19135,7 @@ L	bewach	24	V
 L	Parteivorsitzende	21	N	MASC
 L	irritier	17	V	
 L	missl	862	V	
-L	pend	170	V	
+L	pend	171	V	
 L	zusammen	517	V	
 L	organisiert	3	ADJ	
 L	verdächtig	684	V	
@@ -19208,7 +19208,7 @@ L	Judenverfolgung	0	N	FEM
 L	Scheitel	2	N	MASC
 L	Südtiroler	2	N	MASC
 L	Führungsschicht	0	N	FEM
-L	Hinterk	174	N	MASC
+L	Hinterk	175	N	MASC
 L	Ladungsträger	2	N	MASC
 L	Aktualität	0	N	FEM
 L	Entsendung	0	N	FEM
@@ -19267,7 +19267,7 @@ L	gesteuert	3	ADJ
 L	malerisch	6	ADJ	
 L	stolp	52	V	
 L	irrational	6	ADJ	
-L	sied	170	V	
+L	sied	171	V	
 L	bemäng	262	V	
 L	mittelgroß	3	ADJ	
 L	toxisch	6	ADJ	
@@ -20695,6 +20695,7 @@ L	Herrschaftsanspr	279	N	MASC
 L	Requie	2562	N	NEUT
 L	Scooter	2	N	MASC
 L	erreg	24	V	
+L	Zwischenst	170	N	MASC
 L	Obduktion	0	N	FEM
 L	Strip	8	N	MASC
 L	Acid	7	N	NEUT
@@ -20843,7 +20844,7 @@ L	Medienbericht	4	N	MASC
 L	vorzüglich	6	ADJ	
 L	wechs	741	V	
 L	brauch	358	V	
-L	verlos	172	V	
+L	verlos	173	V	
 L	Risikofaktor	25	N	MASC
 L	Anschuldigung	0	N	FEM
 L	Applikation	0	N	FEM
@@ -21814,14 +21815,14 @@ L	verfestig	17	V
 L	Delikt	13	N	NEUT
 L	kinetisch	3	ADJ	
 L	adressier	24	V	
-L	gedieg	171	ADJ	
+L	gedieg	172	ADJ	
 L	spar	83	V	
 L	Biotop	9	N	MASC;NEUT
 L	aufrichtig	6	ADJ	
 L	enthaupt	48	V	
 L	änderung	3029	N	FEM
 L	trau	52	V	
-L	überschätz	172	V	
+L	überschätz	173	V	
 L	senk	70	V	
 L	glaubhaft	14	ADJ	
 L	Fachwerkh	44	N	NEUT
@@ -22092,7 +22093,7 @@ L	Teenie	8	N	MASC
 L	würf	56	V	
 L	Standbein	4	N	NEUT
 L	Winzer	2	N	MASC
-L	grüb	170	V	
+L	grüb	171	V	
 L	Naturdenkm	1046	N	NEUT
 L	Unterscheidungsmerkmal	23	N	NEUT
 L	Connection	22	N	FEM
@@ -22463,7 +22464,7 @@ L	Dreifaltigkeitskirche	1	N	FEM;*COMP
 L	Rumsfeld	120	N	NEUT;*COMP
 L	Heringsd	110	N	NEUT;*COMP
 L	Wegfällen	7	N	NEUT;*COMP
-L	gelass	171	ADJ	*RARE
+L	gelass	172	ADJ	*RARE
 L	Alp	19	N	MASC;*RARE
 L	Floß	549	PROPN	MASC;FEM;SURNAME
 L	Knecht	26	PROPN	MASC;FEM;SURNAME
@@ -22570,7 +22571,7 @@ L	Sekret	9	N	NEUT
 L	Abl	246	N	MASC
 L	Landrecht	4	N	NEUT;*COMP
 L	Halsb	72	N	NEUT
-L	Kehlk	174	N	MASC
+L	Kehlk	175	N	MASC
 L	straffrei	3	ADJ	
 L	Landmasse	1	N	FEM
 L	redlich	6	ADJ	
@@ -22736,7 +22737,7 @@ L	schmück	82	V
 L	tibetisch	6	ADJ	
 L	zurück	1202	V	
 L	mongolisch	6	ADJ	
-L	wick	170	V	
+L	wick	171	V	
 L	allgemeingültig	3	ADJ	
 L	bairisch	3	ADJ	
 L	luxemburgisch	6	ADJ	
@@ -22793,7 +22794,7 @@ L	atme	474	V
 L	impf	27	V	
 L	Hecht	13	N	MASC
 L	ab	249	V	
-L	rad	170	V	
+L	rad	171	V	
 L	vergr	1777	V	
 L	Nachrichtenmagazin	9	N	NEUT
 L	Aktivistin	12	N	FEM
@@ -23237,7 +23238,7 @@ L	zurück	735	V
 L	ben	3775	V	
 L	undeutlich	6	ADJ	
 L	missverständlich	6	ADJ	
-L	poch	173	V	
+L	poch	174	V	
 L	Antagonist	15	N	MASC
 L	Baumart	0	N	FEM
 L	Bot	8	N	MASC
@@ -23340,7 +23341,7 @@ L	Menschenverstand	36	N	MASC
 L	Puppentheater	2	N	NEUT
 L	Rauchmelder	2	N	MASC
 L	Zumutung	0	N	FEM
-L	verreis	172	V	
+L	verreis	173	V	
 L	Phasenüberg	285	N	MASC;*COMP
 L	Alph	216	N	NEUT
 L	Leviathan	9	N	MASC
@@ -23699,7 +23700,7 @@ L	Stange	16	PROPN	NEUT;PLACE;*RARE
 L	Nanny	29	PROPN	FEM;GIVEN
 L	Schwarzschild	40	PROPN	MASC;FEM;SURNAME
 L	erbeut	48	V	
-L	betrunk	171	ADJ	
+L	betrunk	172	ADJ	
 L	s	3696	V	
 L	bedrohlich	6	ADJ	
 L	grotesk	14	ADJ	
@@ -24227,7 +24228,7 @@ L	Pfahl	26	PROPN	MASC;FEM;SURNAME
 L	kindlich	6	ADJ	
 L	behördlich	3	ADJ	
 L	unecht	14	ADJ	
-L	schränk	173	V	
+L	schränk	174	V	
 L	folg	132	V	
 L	rühm	95	V	
 L	brillant	14	ADJ	
@@ -24791,7 +24792,7 @@ L	gekrümmt	14	ADJ
 L	eckig	6	ADJ	
 L	erb	2506	V	
 L	rechtsradikal	6	ADJ	
-L	verschloss	171	ADJ	
+L	verschloss	172	ADJ	
 L	bedingt	14	ADJ	
 L	ganzheitlich	6	ADJ	
 L	hügelig	6	ADJ	
@@ -24928,7 +24929,7 @@ L	Dorfbewohner	2	N	MASC
 L	Entladung	0	N	FEM
 L	Säuger	2	N	MASC
 L	Direktverbindung	0	N	FEM
-L	Eint	174	N	MASC
+L	Eint	175	N	MASC
 L	Fisk	1288	N	MASC
 L	Geldmittel	88	N	NEUT;PLONLY
 L	s	2453	V	
@@ -26133,7 +26134,7 @@ L	Volkskunst	5	N	FEM
 L	Volltreffer	2	N	MASC
 L	Weltöffentlichkeit	5	N	FEM
 L	Widerspruchsfreiheit	5	N	FEM
-L	renk	173	V	
+L	renk	174	V	
 L	Überträger	2	N	MASC
 L	Abgeordnetenkammer	1	N	FEM
 L	Klagenfurter	2	N	MASC
@@ -26207,7 +26208,7 @@ L	sied	3921	V
 L	fremdsprachig	3	ADJ	
 L	ziel	70	V	
 L	sorbisch	6	ADJ	
-L	aufgeschloss	171	ADJ	
+L	aufgeschloss	172	ADJ	
 L	pessimistisch	6	ADJ	
 L	neoliberal	3	ADJ	
 L	prall	27	V	
@@ -26226,7 +26227,7 @@ L	unverbindlich	6	ADJ
 L	summier	24	V	
 L	ineffizient	14	ADJ	
 L	grenz	256	V	
-L	strick	173	V	
+L	strick	174	V	
 L	Deserteur	9	N	MASC
 L	gesundheitsschädlich	6	ADJ	
 L	rein	213	V	
@@ -26631,7 +26632,7 @@ L	Sprachkenntnis	81	N	FEM
 L	Giftstoff	4	N	MASC
 L	Hausherr	387	N	MASC
 L	injizier	17	V	
-L	Kunstgegenst	175	N	MASC
+L	Kunstgegenst	170	N	MASC
 L	Inserat	19	N	NEUT
 L	Jahrm	565	N	MASC
 L	belanglos	14	ADJ	
@@ -27434,7 +27435,7 @@ L	Fiedler	28	PROPN	MASC;FEM;SURNAME
 L	Freytag	40	PROPN	MASC;FEM;SURNAME
 L	Jeanette	55	PROPN	FEM;GIVEN
 L	Pflug	40	PROPN	MASC;FEM;SURNAME
-L	entschloss	171	ADJ	
+L	entschloss	172	ADJ	
 L	überwältigend	6	ADJ	
 L	abgelehnt	3	ADJ	
 L	hydraulisch	3	ADJ	
@@ -28402,7 +28403,7 @@ L	wohltätig	6	ADJ
 L	getestet	3	ADJ	
 L	immatrikulier	24	V	
 L	bevölkerungsreich	6	ADJ	
-L	verharmlos	172	V	
+L	verharmlos	173	V	
 L	Hinterbein	19	N	NEUT
 L	protokollier	17	V	
 L	unerreichbar	6	ADJ	
@@ -30905,7 +30906,7 @@ L	Soma	55	N	MASC
 L	Spesen	35	N	PLONLY
 L	Stammpl	38	N	MASC
 L	Tierärztin	12	N	FEM
-L	Tr	174	N	MASC
+L	Tr	175	N	MASC
 L	Umkleide	1	N	FEM
 L	Unterwalden	7	PROPN	NEUT;PLACE
 L	Vetternwirtschaft	5	N	FEM
@@ -31000,7 +31001,7 @@ L	Schotte	47	PROPN	MASC;FEM;SURNAME
 L	gedeckt	14	ADJ	
 L	schräg	6	ADJ	
 L	belastend	6	ADJ	
-L	geriss	171	ADJ	
+L	geriss	172	ADJ	
 L	kontrolliert	14	ADJ	
 L	namenlos	14	ADJ	
 L	präventiv	6	ADJ	
@@ -31311,7 +31312,7 @@ L	Universitätsstudi	30	N	NEUT
 L	Wartezimmer	2	N	NEUT
 L	Werksgelände	2	N	NEUT
 L	Zusammensein	7	N	NEUT
-L	vernetz	172	V	
+L	vernetz	173	V	
 L	Tourismusverb	39	N	MASC;*COMP
 L	Altstadtfest	23	N	NEUT
 L	Dombaumeister	2	N	MASC
@@ -31610,7 +31611,7 @@ L	Sonnenberg	40	PROPN	MASC;FEM;SURNAME
 L	Specht	26	PROPN	MASC;FEM;SURNAME
 L	Vogelsang	40	PROPN	MASC;FEM;SURNAME
 L	imposant	14	ADJ	
-L	angeschlag	171	ADJ	
+L	angeschlag	172	ADJ	
 L	gelesen	3	ADJ	
 L	parteipolitisch	3	ADJ	
 L	ng	3713	V	
@@ -31682,7 +31683,7 @@ L	Flüchtlingsstr	602	N	MASC
 L	Kontrollpunkt	4	N	MASC
 L	thron	462	V	
 L	verloren	116	V	
-L	verspeis	172	V	
+L	verspeis	173	V	
 L	Wahl	2573	N	MASC
 L	Tor	1298	N	MASC
 L	dunkelgrau	3	ADJ	
@@ -31803,7 +31804,7 @@ L	Nadelw	160	N	MASC
 L	Violinist	15	N	MASC
 L	misch	3651	V	
 L	Airbag	8	N	MASC
-L	Blument	174	N	MASC
+L	Blument	175	N	MASC
 L	Leuchtmittel	2	N	NEUT
 L	Nationalteam	8	N	NEUT
 L	Neologism	43	N	MASC
@@ -32303,13 +32304,13 @@ L	kursier	24	V
 L	sexistisch	6	ADJ	
 L	landläufig	6	ADJ	
 L	aristokratisch	6	ADJ	
-L	verschwieg	171	ADJ	
+L	verschwieg	172	ADJ	
 L	dunkelbraun	3	ADJ	
 L	lancier	17	V	
 L	belastbar	6	ADJ	
 L	expandier	24	V	
 L	hormonell	3	ADJ	
-L	murm	170	V	
+L	murm	171	V	
 L	zusammen	224	V	
 L	abendlich	3	ADJ	
 L	vermach	24	V	
@@ -33025,7 +33026,7 @@ L	bedruck	17	V
 L	extremistisch	6	ADJ	
 L	informiert	14	ADJ	
 L	unterdrückt	14	ADJ	
-L	schmeich	170	V	
+L	schmeich	171	V	
 L	wettbewerbsfähig	6	ADJ	
 L	räum	742	V	
 L	semitisch	3	ADJ	
@@ -33089,7 +33090,7 @@ L	durch	2830	V
 L	instinktiv	6	ADJ	
 L	lax	14	ADJ	
 L	ventral	3	ADJ	
-L	verschlag	171	ADJ	
+L	verschlag	172	ADJ	
 L	Gewächs	20	N	NEUT
 L	Grundelement	4	N	NEUT
 L	machtpolitisch	3	ADJ	
@@ -33816,7 +33817,7 @@ L	zivilgesellschaftlich	3	ADJ
 L	flatt	132	V	
 L	hyperbolisch	3	ADJ	
 L	Mischling	9	N	MASC
-L	benütz	172	V	
+L	benütz	173	V	
 L	föderalistisch	3	ADJ	
 L	unpopulär	6	ADJ	
 L	asketisch	6	ADJ	
@@ -33964,7 +33965,7 @@ L	Liederb	80	N	NEUT
 L	evident	14	ADJ	
 L	flick	79	V	
 L	holprig	6	ADJ	
-L	krabb	170	V	
+L	krabb	171	V	
 L	umrandet	3	ADJ	
 L	massig	6	ADJ	
 L	pejorativ	6	ADJ	
@@ -34095,7 +34096,7 @@ L	Vermittlungsstelle	1	N	FEM;*COMP
 L	Abendkleid	34	N	NEUT
 L	Bahnhofsvorpl	38	N	MASC
 L	Elektronenmikroskop	9	N	NEUT
-L	Erhaltungszust	175	N	MASC
+L	Erhaltungszust	170	N	MASC
 L	Filmklassiker	2	N	MASC
 L	Gatter	2	N	NEUT
 L	Glaukom	9	N	NEUT
@@ -34522,7 +34523,7 @@ L	Hansaviertel	2	N	MASC;NEUT;*COMP
 L	Äquivalenzprinzip	195	N	NEUT;*COMP
 L	Salzh	498	N	MASC;*COMP
 L	Pionierbataillon	9	N	NEUT;*COMP
-L	Breitk	174	N	MASC;*COMP
+L	Breitk	175	N	MASC;*COMP
 L	Laterankonzil	195	N	NEUT;*COMP
 L	Stammb	97	N	FEM;*COMP
 L	Rothenburger	2	N	MASC;*COMP
@@ -35344,7 +35345,7 @@ L	Wiedereinz	252	N	MASC;*COMP
 L	Wetterdaten	35	N	PLONLY;*COMP
 L	Rechenwerk	4	N	NEUT;*COMP
 L	Metropolitanst	60	N	FEM;*COMP
-L	Winkelabst	175	N	MASC;*COMP
+L	Winkelabst	170	N	MASC;*COMP
 L	Musiktheoretiker	2	N	MASC;*COMP
 L	Menschenrechtslage	1	N	FEM;*COMP
 L	Ehrenb	97	N	FEM;*COMP
@@ -36013,7 +36014,7 @@ L	Rosenkreuzer	2	N	MASC
 L	Rückenwind	42	N	MASC
 L	Schwellkörper	2	N	MASC
 L	Seufzer	2	N	MASC
-L	Sicherheitsabst	175	N	MASC
+L	Sicherheitsabst	170	N	MASC
 L	Spielmannsz	63	N	MASC
 L	Statutarst	60	N	FEM
 L	Stromrechnung	0	N	FEM
@@ -36408,10 +36409,10 @@ L	diskriminierend	6	ADJ
 L	figürlich	6	ADJ	
 L	populistisch	6	ADJ	
 L	kämpferisch	6	ADJ	
-L	abgeschied	171	ADJ	
+L	abgeschied	172	ADJ	
 L	andersartig	6	ADJ	
 L	afroamerikanisch	3	ADJ	
-L	ausgetret	171	ADJ	
+L	ausgetret	172	ADJ	
 L	autistisch	3	ADJ	
 L	entfess	128	V	
 L	beruhigend	6	ADJ	
@@ -36645,7 +36646,7 @@ L	Günstling	9	N	MASC
 L	Hauptf	245	N	NEUT
 L	Röntgenbild	117	N	NEUT
 L	Schmiergeld	34	N	NEUT
-L	Totenk	174	N	MASC
+L	Totenk	175	N	MASC
 L	Weihnachtsfeiertag	9	N	MASC
 L	Zensor	25	N	MASC
 L	deformiert	14	ADJ	
@@ -36681,7 +36682,7 @@ L	Chick	29	N	FEM;NEUT
 L	Handelsware	1	N	FEM
 L	Koproduktion	0	N	FEM
 L	Qualifikationsspiel	19	N	NEUT
-L	Sch	174	N	MASC
+L	Sch	175	N	MASC
 L	zirkulär	3	ADJ	
 L	Nahaufnahme	1	N	FEM
 L	typografisch	3	ADJ	
@@ -37638,7 +37639,7 @@ L	Musikfest	4	N	NEUT
 L	Spiel	2568	N	MASC
 L	emulier	24	V	
 L	runter	303	V	
-L	säug	173	V	
+L	säug	174	V	
 L	Eigenproduktion	0	N	FEM
 L	Entgleisung	0	N	FEM
 L	Insolvenzverfahren	10	N	NEUT
@@ -38501,7 +38502,7 @@ L	Arbeitsgebiet	13	N	NEUT
 L	Endorphin	9	N	NEUT
 L	Lehrinhalt	4	N	MASC
 L	schizophren	3	ADJ	
-L	stemp	170	V	
+L	stemp	171	V	
 L	lenk	268	V	
 L	verjähr	585	V	
 L	verschreck	17	V	
@@ -39309,7 +39310,7 @@ L	Radieschen	10	N	NEUT
 L	Ragnarök	5	N	FEM
 L	Reproduzierbarkeit	5	N	FEM
 L	Riad	11	PROPN	NEUT;PLACE
-L	Rotsch	174	N	MASC
+L	Rotsch	175	N	MASC
 L	Sachbearbeiterin	12	N	FEM
 L	Sake	5	N	MASC
 L	Salafismus	5	N	MASC
@@ -39685,7 +39686,7 @@ L	gewaltlos	14	ADJ
 L	liechtensteinisch	3	ADJ	
 L	linksseitig	3	ADJ	
 L	repetitiv	3	ADJ	
-L	schmugg	170	V	
+L	schmugg	171	V	
 L	verselbständig	17	V	
 L	waagrecht	3	ADJ	
 L	überstürz	103	V	
@@ -39693,7 +39694,7 @@ L	hochkomplex	3	ADJ
 L	Jugendjahr	4	N	NEUT
 L	bete	530	V	
 L	über	2926	V	
-L	Jugendverb	175	N	MASC
+L	Jugendverb	170	N	MASC
 L	balancier	17	V	
 L	fachspezifisch	6	ADJ	
 L	problematisier	17	V	
@@ -40894,7 +40895,7 @@ L	Fußballpl	134	N	MASC
 L	Kranich	9	N	MASC
 L	Schwerverletzte	21	N	MASC
 L	Spendengeld	34	N	NEUT
-L	Umweltverb	175	N	MASC
+L	Umweltverb	170	N	MASC
 L	Ziegelstein	4	N	MASC
 L	stimm	425	V	
 L	belarussisch	3	ADJ	
@@ -41243,7 +41244,7 @@ L	Cougar	29	N	MASC;FEM
 L	Fachbibliothek	0	N	FEM
 L	Gesundheitsministeri	30	N	NEUT
 L	Kleinhirn	13	N	NEUT
-L	Kocht	174	N	MASC
+L	Kocht	175	N	MASC
 L	Politik	74	N	NEUT
 L	Spiegelei	764	N	NEUT
 L	Steinbau	169	N	MASC
@@ -42266,7 +42267,7 @@ L	Tafelbild	34	N	NEUT;*COMP
 L	Liegepl	134	N	MASC
 L	weich	123	V	
 L	fas	145	V	
-L	reck	173	V	
+L	reck	174	V	
 L	schleus	67	V	
 L	schläng	56	V	
 L	stylisch	6	ADJ	
@@ -42306,7 +42307,7 @@ L	Leitzins	436	N	MASC
 L	Periodik	74	N	NEUT
 L	Schießpl	38	N	MASC
 L	Sp	167	N	MASC
-L	Spitzenverb	175	N	MASC
+L	Spitzenverb	170	N	MASC
 L	Supplement	13	N	NEUT
 L	Wohnverhältnis	58	N	NEUT
 L	hack	70	V	
@@ -42553,7 +42554,7 @@ L	Pottwal	13	N	MASC
 L	Prätor	25	N	MASC
 L	Quasar	9	N	MASC
 L	Rechtsaussch	98	N	MASC
-L	Schwachk	174	N	MASC
+L	Schwachk	175	N	MASC
 L	Schätzwert	4	N	MASC
 L	Trauzeuge	18	N	MASC
 L	Vermittlungsaussch	53	N	MASC
@@ -44076,7 +44077,7 @@ L	Schneise	1	N	FEM
 L	Spind	20	N	MASC;NEUT
 L	Textb	80	N	NEUT
 L	Walr	1238	N	NEUT
-L	Zylinderk	174	N	MASC
+L	Zylinderk	175	N	MASC
 L	auf	417	V	
 L	entschädigungslos	3	ADJ	
 L	frön	1124	V	
@@ -45279,7 +45280,7 @@ L	gegrillt	3	ADJ
 L	skrupellos	14	ADJ	
 L	unvorhersehbar	6	ADJ	
 L	lakonisch	6	ADJ	
-L	meiß	170	V	
+L	meiß	171	V	
 L	patriarchal	6	ADJ	
 L	surrealistisch	6	ADJ	
 L	ausgeklügelt	6	ADJ	
@@ -45390,7 +45391,7 @@ L	vedisch	3	ADJ
 L	regierungstreu	3	ADJ	
 L	Beschäftigungsverhältnis	58	N	NEUT
 L	Opiat	19	N	NEUT
-L	Sportverb	175	N	MASC
+L	Sportverb	170	N	MASC
 L	improvisiert	3	ADJ	
 L	kindgerecht	14	ADJ	
 L	kretisch	3	ADJ	
@@ -45986,7 +45987,7 @@ L	Zustandsänderung	0	N	FEM
 L	rein	290	V	
 L	unbehaglich	6	ADJ	
 L	unehrenhaft	14	ADJ	
-L	verschmutz	172	V	
+L	verschmutz	173	V	
 L	zoom	95	V	
 L	Übergangsmetall	4	N	NEUT
 L	Merkbl	122	N	NEUT
@@ -46452,7 +46453,7 @@ L	Geistigkeit	5	N	FEM
 L	Geowissenschaftler	2	N	MASC
 L	Gequatsche	7	N	NEUT
 L	Geriatrie	1	N	FEM
-L	Gerichtsst	175	N	MASC
+L	Gerichtsst	170	N	MASC
 L	Geschichtenerzähler	2	N	MASC
 L	Geschwurbel	7	N	NEUT
 L	Gottesfurcht	5	N	FEM
@@ -46828,7 +46829,7 @@ L	Ausformulierung	0	N	FEM;*COMP
 L	Überlebensfähigkeit	0	N	FEM;*COMP
 L	Treppent	141	N	MASC;*COMP
 L	Kohlenstoffkette	1	N	FEM;*COMP
-L	Tanzsportverb	175	N	MASC;*COMP
+L	Tanzsportverb	170	N	MASC;*COMP
 L	Verfassungskrise	1	N	FEM;*COMP
 L	Eigenrotation	0	N	FEM;*COMP
 L	Wirtschaftsgymnasi	30	N	NEUT;*COMP
@@ -46865,7 +46866,7 @@ L	Vollbürger	2	N	MASC;*COMP
 L	Klassenherrschaft	0	N	FEM;*COMP
 L	Konvergenzzone	1	N	FEM;*COMP
 L	Trockensavanne	1	N	FEM;*COMP
-L	Schallk	174	N	MASC;*COMP
+L	Schallk	175	N	MASC;*COMP
 L	Operationsgebiet	4	N	NEUT;*COMP
 L	Nettesheim	19	N	NEUT;*COMP
 L	Thorw	160	N	MASC;*COMP
@@ -47321,7 +47322,7 @@ L	hellenisch	3	ADJ
 L	intonier	17	V	
 L	krude	149	ADJ	
 L	massakrier	17	V	
-L	padd	170	V	
+L	padd	171	V	
 L	schnöde	149	ADJ	
 L	spritzig	6	ADJ	
 L	stadtn	555	ADJ	
@@ -48984,7 +48985,7 @@ L	Erbfeindschaft	0	N	FEM;*COMP
 L	Bildsignal	9	N	NEUT;*COMP
 L	Opernorchester	2	N	NEUT;*COMP
 L	Pfarrerst	383	N	FEM;*COMP
-L	Lesek	174	N	MASC;*COMP
+L	Lesek	175	N	MASC;*COMP
 L	Filmwissenschaftler	2	N	MASC;*COMP
 L	Preisstabilität	5	N	FEM;*COMP
 L	Einsatzfähigkeit	0	N	FEM;*COMP
@@ -49302,7 +49303,7 @@ L	Stöcker	28	PROPN	MASC;FEM;SURNAME
 L	Udolph	26	PROPN	MASC;FEM;SURNAME
 L	süßlich	6	ADJ	
 L	angesagt	14	ADJ	
-L	niedergeschlag	171	ADJ	
+L	niedergeschlag	172	ADJ	
 L	akzeptiert	14	ADJ	
 L	aussichtsreich	6	ADJ	
 L	beschwerlich	6	ADJ	
@@ -50256,7 +50257,7 @@ L	Ausguck	23	N	MASC
 L	Bahnhofspl	38	N	MASC
 L	Banachr	59	N	MASC
 L	Beamtenapparat	23	N	MASC
-L	Begleitb	175	N	MASC
+L	Begleitb	170	N	MASC
 L	Beikl	127	N	MASC
 L	Beistandspakt	19	N	MASC
 L	Betonst	1828	N	MASC
@@ -51506,7 +51507,7 @@ L	Gerichtsorganisation	0	N	FEM;*COMP
 L	Aussenpolitik	0	N	FEM;*COMP
 L	Feldstraße	1	N	FEM;*COMP
 L	Ratswahl	0	N	FEM;*COMP
-L	Wortabst	175	N	MASC;*COMP
+L	Wortabst	170	N	MASC;*COMP
 L	Blattunterseite	1	N	FEM;*COMP
 L	Schadensf	66	N	MASC;*COMP
 L	Ruhepotential	9	N	NEUT;*COMP
@@ -51818,7 +51819,7 @@ L	statuier	24	V
 L	unerfreulich	6	ADJ	
 L	anglisier	17	V	
 L	Vestisch	4	N	MASC;*COMP
-L	Einrichtungsgegenst	175	N	MASC
+L	Einrichtungsgegenst	170	N	MASC
 L	Energiekonzern	23	N	MASC
 L	Korruptionsvorw	353	N	MASC
 L	Zeitungsbericht	4	N	MASC
@@ -52987,7 +52988,7 @@ L	Niederschlagswasser	7	N	NEUT
 L	Niedriglohnsektor	25	N	MASC
 L	Notizbl	222	N	MASC
 L	Oberflächenbehandlung	0	N	FEM
-L	Ochsenk	174	N	MASC
+L	Ochsenk	175	N	MASC
 L	Olympiateilnehmer	2	N	MASC
 L	Ortsgruppenleiter	2	N	MASC
 L	Partikelverb	479	N	NEUT
@@ -53406,7 +53407,7 @@ L	Fehmarnbelt	36	PROPN	MASC;PLACE
 L	Feigenbl	122	N	NEUT
 L	Feuerh	154	N	NEUT
 L	Filmpremiere	1	N	FEM
-L	Finanzvorst	175	N	MASC
+L	Finanzvorst	170	N	MASC
 L	Finanzwissenschaft	5	N	FEM
 L	Flaschenpost	0	N	FEM
 L	Fleischw	332	N	FEM
@@ -55062,7 +55063,7 @@ L	französisier	17	V
 L	guillotinier	17	V	
 L	herunter	525	V	
 L	hoch	890	V	
-L	huckepack	173	V	
+L	huckepack	174	V	
 L	novellier	17	V	
 L	passivier	17	V	
 L	unterfütt	146	V	
@@ -55458,7 +55459,7 @@ L	durch	1992	V
 L	gamm	145	V	
 L	heterotroph	3	ADJ	
 L	kaudal	100	ADJ	
-L	klink	173	V	
+L	klink	174	V	
 L	leidlich	3	ADJ	
 L	linksufrig	3	ADJ	
 L	nach	911	V	
@@ -56003,7 +56004,7 @@ L	Lebensmittelvergiftung	0	N	FEM
 L	Liebhaberin	12	N	FEM
 L	Lieblingsw	264	N	NEUT
 L	Lippenblütler	2	N	MASC
-L	Lost	174	N	MASC
+L	Lost	175	N	MASC
 L	Machtgefälle	2	N	NEUT
 L	Magnetometer	2	N	NEUT
 L	Marsianer	2	N	MASC
@@ -56506,7 +56507,7 @@ L	Brandursache	1	N	FEM
 L	Braumeister	2	N	MASC
 L	Brennspiritus	5	N	MASC
 L	Brentwood	11	PROPN	NEUT;PLACE
-L	Briefk	174	N	MASC
+L	Briefk	175	N	MASC
 L	Buchhalterin	12	N	FEM
 L	Bulimie	5	N	FEM
 L	Burgst	66	N	MASC
@@ -57001,7 +57002,7 @@ L	nieder	2518	V
 L	nipp	112	V	
 L	oliv	33	ADJ	
 L	polst	350	V	
-L	prunk	173	V	
+L	prunk	174	V	
 L	tausendste	124	NUM	
 L	teilnahmslos	14	ADJ	
 L	kleid	3771	V	
@@ -57524,7 +57525,7 @@ L	Kaiserherrschaft	0	N	FEM;*COMP
 L	Landgemeindeordnung	0	N	FEM;*COMP
 L	Primäreinkommen	10	N	NEUT;*COMP
 L	Rotordurchmesser	2	N	MASC;*COMP
-L	Rotork	174	N	MASC;*COMP
+L	Rotork	175	N	MASC;*COMP
 L	Transformationsmatri	734	N	FEM;*COMP
 L	Absolutbetr	50	N	MASC;*COMP
 L	Filterb	211	N	FEM;*COMP
@@ -57836,7 +57837,7 @@ L	Nordtribüne	1	N	FEM;*COMP
 L	Sinustachykardie	5	N	FEM;*COMP
 L	Versicherungskennzeichen	10	N	NEUT;*COMP
 L	Bundeswehrverwaltung	0	N	FEM;*COMP
-L	Augenabst	175	N	MASC;*COMP
+L	Augenabst	170	N	MASC;*COMP
 L	Nibelungenbrücke	1	N	FEM;*COMP
 L	Verkehrsfreigabe	1	N	FEM;*COMP
 L	Infraschallpegel	2	N	MASC;*COMP
@@ -58171,7 +58172,7 @@ L	masochistisch	6	ADJ
 L	parametrisch	3	ADJ	
 L	patz	67	V	
 L	paulinisch	3	ADJ	
-L	satt	170	V	
+L	satt	171	V	
 L	sequenzier	92	V	
 L	tiefsinnig	1743	ADJ	
 L	unorthodox	14	ADJ	
@@ -58552,7 +58553,7 @@ L	Kulturleistung	0	N	FEM
 L	Kurdistan	11	PROPN	NEUT;PLACE
 L	Kurznachricht	0	N	FEM
 L	Körpers	1814	N	MASC
-L	Lagerbest	175	N	MASC
+L	Lagerbest	170	N	MASC
 L	Landesbeauftragte	21	N	MASC
 L	Lebensmittelpreis	20	N	MASC
 L	Literaturhinweis	37	N	MASC
@@ -59185,7 +59186,7 @@ L	Homilie	1	N	FEM
 L	Hybridantrieb	4	N	MASC
 L	Jugendch	604	N	MASC
 L	Keimdrüse	1	N	FEM
-L	Lyrikb	175	N	MASC
+L	Lyrikb	170	N	MASC
 L	Machtapparat	19	N	MASC
 L	Mischkonzern	13	N	MASC
 L	Mutterh	44	N	NEUT
@@ -59557,7 +59558,7 @@ L	Sonnenblumenöl	45	N	NEUT
 L	Sonntagsbl	122	N	NEUT
 L	Speisebrei	19	N	MASC
 L	Spielfläche	1	N	FEM
-L	Sportvorst	175	N	MASC
+L	Sportvorst	170	N	MASC
 L	Sprachkompetenz	0	N	FEM
 L	Sprungschanze	1	N	FEM
 L	Stadtratssitzung	0	N	FEM
@@ -61950,7 +61951,7 @@ L	Wehmeyer	28	PROPN	MASC;FEM;SURNAME
 L	Welte	28	PROPN	MASC;FEM;SURNAME
 L	geräuchert	3	ADJ	
 L	abgedreht	6	ADJ	
-L	gedrung	171	ADJ	
+L	gedrung	172	ADJ	
 L	gebührend	6	ADJ	
 L	belebt	14	ADJ	
 L	wellig	6	ADJ	
@@ -62111,7 +62112,7 @@ L	Fußballturnier	4	N	NEUT
 L	Kriegskredit	4	N	MASC
 L	Lebensentw	385	N	MASC
 L	Mundwerkzeug	19	N	NEUT
-L	Sprengk	174	N	MASC
+L	Sprengk	175	N	MASC
 L	Telefonanruf	4	N	MASC
 L	Zytokin	9	N	NEUT
 L	schw	3209	V	
@@ -63476,7 +63477,7 @@ L	Germer	2	N	MASC
 L	Geschichtswissenschaftler	2	N	MASC
 L	Gewerkschaftsführer	2	N	MASC
 L	Glask	372	N	MASC
-L	Glatzk	174	N	MASC
+L	Glatzk	175	N	MASC
 L	Glückskind	34	N	NEUT
 L	Goldkette	1	N	FEM
 L	Granatwerfer	2	N	MASC
@@ -64397,7 +64398,7 @@ L	Roster	2	N	NEUT
 L	Routenplaner	2	N	MASC
 L	Rummelpl	38	N	MASC
 L	Röckchen	10	N	NEUT
-L	Sachst	175	N	MASC
+L	Sachst	170	N	MASC
 L	Saisontreffer	2	N	MASC
 L	Samenspender	2	N	MASC
 L	Samstagmittag	9	N	MASC
@@ -65669,7 +65670,7 @@ L	mäst	54	V
 L	nasal	6	ADJ	
 L	nubisch	3	ADJ	
 L	psychodynamisch	3	ADJ	
-L	pupp	173	V	
+L	pupp	174	V	
 L	rast	54	V	
 L	rumor	17	V	
 L	schmächtig	6	ADJ	
@@ -65767,7 +65768,7 @@ L	hoch	221	V
 L	hur	377	V	
 L	hyp	27	V	
 L	höhl	27	V	
-L	lapp	173	V	
+L	lapp	174	V	
 L	lief	1379	V	
 L	nach	620	V	
 L	poppig	6	ADJ	
@@ -65828,7 +65829,7 @@ L	Lagerfläche	1	N	FEM
 L	Lappalie	1	N	FEM
 L	Plauderei	0	N	FEM
 L	Revisor	25	N	MASC
-L	Sozialverb	175	N	MASC
+L	Sozialverb	170	N	MASC
 L	Stadtfarbe	1	N	FEM
 L	Tochterzelle	1	N	FEM
 L	kleide	242	V	
@@ -66170,7 +66171,7 @@ L	einträchtig	6	ADJ
 L	entgeistert	6	ADJ	
 L	farbenblind	3	ADJ	
 L	freudestrahlend	6	ADJ	
-L	hark	173	V	
+L	hark	174	V	
 L	holz	67	V	
 L	inbrünstig	6	ADJ	
 L	jät	54	V	
@@ -66231,7 +66232,7 @@ L	aufgeblasen	6	ADJ
 L	gelangweilt	14	ADJ	
 L	abgeklärt	14	ADJ	
 L	gebleicht	14	ADJ	
-L	beschlag	171	ADJ	
+L	beschlag	172	ADJ	
 L	gefleckt	14	ADJ	
 L	prall	6	ADJ	
 L	zivilisiert	14	ADJ	
@@ -66561,7 +66562,7 @@ L	Tatze	1	N	FEM
 L	Technokrat	15	N	MASC
 L	Tonscherbe	1	N	FEM
 L	Triumvir	1552	N	MASC
-L	Truppenverb	175	N	MASC
+L	Truppenverb	170	N	MASC
 L	Trümmerfrau	0	N	FEM
 L	Töten	7	N	NEUT
 L	Universalie	1	N	FEM
@@ -67334,7 +67335,7 @@ L	trotzkistisch	3	ADJ
 L	lag	3777	V	
 L	ungedeckt	3	ADJ	
 L	ungeschlechtlich	3	ADJ	
-L	wink	170	V	
+L	wink	171	V	
 L	zuschaltbar	3	ADJ	
 L	freudsch	3	ADJ	
 L	Sichtverhältnis	69	N	NEUT;*COMP
@@ -67397,7 +67398,7 @@ L	schnief	27	V
 L	silbergrau	3	ADJ	
 L	sättig	27	V	
 L	thermonuklear	3	ADJ	
-L	ting	170	V	
+L	ting	171	V	
 L	trumpf	27	V	
 L	tröpf	56	V	
 L	ultraorthodox	3	ADJ	
@@ -68147,7 +68148,7 @@ L	Mexikanerin	12	N	FEM
 L	Milchbar	22	N	FEM
 L	Mittagsruhe	5	N	FEM
 L	Mohikaner	2	N	MASC
-L	Mohrenk	174	N	MASC
+L	Mohrenk	175	N	MASC
 L	Moneten	35	N	PLONLY
 L	Mopp	8	N	MASC
 L	Mordanklage	1	N	FEM
@@ -68431,7 +68432,7 @@ L	abgenutzt	14	ADJ
 L	ermüdend	6	ADJ	
 L	abgelenkt	14	ADJ	
 L	gehemmt	14	ADJ	
-L	befang	171	ADJ	
+L	befang	172	ADJ	
 L	widerstrebend	6	ADJ	
 L	entstellt	14	ADJ	
 L	verwahrlost	14	ADJ	
@@ -69889,7 +69890,7 @@ L	integ	2308	ADJ
 L	korpulent	14	ADJ	
 L	melodiös	14	ADJ	
 L	schulterlang	3	ADJ	
-L	sieg	170	V	
+L	sieg	171	V	
 L	stadtbekannt	14	ADJ	
 L	zersplittert	3	ADJ	
 L	wertschätzend	78	ADJ	
@@ -71964,7 +71965,7 @@ L	Werben	11	PROPN	NEUT;PLACE
 L	Werferin	12	N	FEM
 L	Wiedergabeliste	1	N	FEM
 L	Wienerisch	49	N	NEUT
-L	Wirrk	174	N	MASC
+L	Wirrk	175	N	MASC
 L	Wochenstube	1	N	FEM
 L	Zahlungsanweisung	0	N	FEM
 L	Zahnprothese	1	N	FEM
@@ -72109,7 +72110,7 @@ L	isotonisch	6	ADJ
 L	jazz	67	V	
 L	jubilier	17	V	
 L	jungenhaft	14	ADJ	
-L	kalk	173	V	
+L	kalk	174	V	
 L	kampffähig	6	ADJ	
 L	kapriziös	14	ADJ	
 L	kardinal	3	ADJ	
@@ -72135,7 +72136,7 @@ L	mart	239	V
 L	merkantilistisch	3	ADJ	
 L	modrig	6	ADJ	
 L	mops	2229	V	
-L	muck	173	V	
+L	muck	174	V	
 L	mundgerecht	14	ADJ	
 L	mäand	146	V	
 L	müll	27	V	
@@ -72605,7 +72606,7 @@ L	Abwerbung	0	N	FEM
 L	Abzieher	2	N	MASC
 L	Accountant	86	N	MASC
 L	Acerola	22	N	FEM
-L	Achsabst	175	N	MASC
+L	Achsabst	170	N	MASC
 L	Achtstundentag	4	N	MASC
 L	Adams	661	N	MASC
 L	Adebar	9	N	MASC
@@ -72787,7 +72788,7 @@ L	Bruttoverdienst	19	N	MASC
 L	Bröckchen	10	N	NEUT
 L	Brühwürfel	2	N	MASC
 L	Brünnlein	10	N	NEUT
-L	Bubik	174	N	MASC
+L	Bubik	175	N	MASC
 L	Bugwelle	1	N	FEM
 L	Bummelz	63	N	MASC
 L	Bundesausbildungsförderungsgesetz	76	N	NEUT
@@ -73251,7 +73252,7 @@ L	Kreuzspinne	1	N	FEM
 L	Kriecherei	0	N	FEM
 L	Kriminologin	12	N	FEM
 L	Kubanerin	12	N	FEM
-L	Kugelk	174	N	MASC
+L	Kugelk	175	N	MASC
 L	Kulturabkommen	10	N	NEUT
 L	Kumulation	0	N	FEM
 L	Kuratel	0	N	FEM
@@ -76841,7 +76842,7 @@ L	kontingent	14	ADJ
 L	konzertiert	3	ADJ	
 L	korall	131	ADJ	
 L	korken	3	ADJ	
-L	kork	173	V	
+L	kork	174	V	
 L	korrektiv	3	ADJ	
 L	kot	119	V	
 L	krabb	27	V	
@@ -76866,7 +76867,7 @@ L	kält	119	V
 L	köhl	109	V	
 L	kümm	112	V	
 L	lachs	33	ADJ	
-L	lack	173	V	
+L	lack	174	V	
 L	ladinisch	3	ADJ	
 L	laminiert	3	ADJ	
 L	lasch	408	V	
@@ -76968,7 +76969,7 @@ L	pergamenten	3	ADJ
 L	pervertiert	3	ADJ	
 L	pfarr	377	V	
 L	piccolo	33	ADJ	
-L	picknick	173	V	
+L	picknick	174	V	
 L	pik	27	V	
 L	pix	247	V	
 L	planiert	3	ADJ	
@@ -77011,7 +77012,7 @@ L	ring	239	V
 L	ritt	109	V	
 L	rohr	377	V	
 L	rosé	33	ADJ	
-L	ruck	173	V	
+L	ruck	174	V	
 L	rumm	112	V	
 L	ruß	67	V	
 L	räd	350	V	
@@ -77026,7 +77027,7 @@ L	sand	119	V
 L	saphir	131	ADJ	
 L	saun	95	V	
 L	schacht	56	V	
-L	schalk	173	V	
+L	schalk	174	V	
 L	schanz	67	V	
 L	sch	2070	V	
 L	scheiße	33	ADJ	
@@ -77035,7 +77036,7 @@ L	schiedsricht	109	V
 L	schiefern	3	ADJ	
 L	schilf	131	ADJ	
 L	schipp	27	V	
-L	schlack	173	V	
+L	schlack	174	V	
 L	schlagzeil	27	V	
 L	schlauf	2285	V	
 L	schlei	239	V	
@@ -77051,7 +77052,7 @@ L	schnäb	112	V
 L	schnörk	112	V	
 L	schokolad	162	ADJ	
 L	schott	52	V	
-L	schrank	173	V	
+L	schrank	174	V	
 L	schrein	52	V	
 L	schriftstell	109	V	
 L	schuh	108	V	
@@ -77086,7 +77087,7 @@ L	sick	27	V
 L	siech	6	ADJ	
 L	siel	27	V	
 L	single	33	ADJ	
-L	sipp	173	V	
+L	sipp	174	V	
 L	smaragd	131	ADJ	
 L	sohl	108	V	
 L	sold	119	V	
@@ -77096,7 +77097,7 @@ L	somm	2343	V
 L	so	2596	DET	ART
 L	s	2636	N	MASC
 L	spat	119	V	
-L	speck	173	V	
+L	speck	174	V	
 L	speich	112	V	
 L	sperb	109	V	
 L	spezial	6	ADJ	
@@ -77159,7 +77160,7 @@ L	tusch	408	V
 L	typ	27	V	
 L	töpfern	3	ADJ	
 L	töpf	52	V	
-L	ulk	173	V	
+L	ulk	174	V	
 L	frag	3765	V	
 L	umfunktioniert	3	ADJ	
 L	laute	3784	V	

@@ -160,3 +160,4 @@ Härtefall	N	MASC	Härtefall=NOM;SG|ACC;SG|DAT;SG Härtefalls=GEN;SG Härtefalle
 Deckplatte	N	FEM	Deckplatte=NOM;SG|ACC;SG|DAT;SG|GEN;SG Deckplatten=NOM;PL|GEN;PL|ACC;PL|DAT;PL
 Cerealie	N	FEM	Cerealie=NOM;SG|ACC;SG|DAT;SG|GEN;SG Cerealien=NOM;PL|GEN;PL|ACC;PL|DAT;PL
 Nachklang	N	MASC	Nachklang=NOM;SG|ACC;SG|DAT;SG Nachklangs=GEN;SG Nachklanges=GEN;SG Nachklänge=NOM;PL|GEN;PL|ACC;PL Nachklängen=DAT;PL
+Zwischenstand	N	MASC	Zwischenstand=NOM;SG|ACC;SG|DAT;SG Zwischenstands=GEN;SG Zwischenstandes=GEN;SG Zwischenstände=NOM;PL|GEN;PL|ACC;PL Zwischenständen=DAT;PL

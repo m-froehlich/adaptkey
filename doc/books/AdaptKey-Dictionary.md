@@ -185,3 +185,8 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
   - A stem with several endings in the dictionary need not be a word: Swedish "kvinn".
   - Search patterns for coarse words also hit harmless ones ("хлебушек"). Read the hits.
 - **Open:** see the analysis.
+
+### 2026-12-27 — "Zwischenstand" (D-696)
+- **Found by:** the first device round of proofreading (D-673): "Zwischensta nd" could not be joined, since the word was missing. Added on the user's
+  request with its family as pack version 77. Build published packs with `build_pack.py`; the old `de/build_zip.py` leaves out the data level.
+- **Still missing,** found next to it: "Zwischensumme", "Bearbeitungsstand". They wait for the next round.
