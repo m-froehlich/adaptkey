@@ -159,8 +159,8 @@ meaning of correct ones (§8).
 
 ### 4.5 Languages
 
-German first. The active keyboard language decides; a language without confusion sets, form data and a passed
-measurement does not offer the button.
+German and, since 1.6.17, English. The active keyboard language decides; a language without a language file, form data and a passed
+measurement does not offer the button. What a further one needs: §8.4.
 
 ### 4.6 Runtime, progress, cancel
 
@@ -378,9 +378,49 @@ Pixel 9a. Met with the weight copy (0.63 s), just missed without it (1.03 s). Th
 **Code:** package `proofread` (`ProofreadText`: which words; `ProofreadAlternatives`: which alternatives; `ProofreadChecker`: findings),
 `assets/proofread/de.tsv` (confusion sets, opening, titles), `LlmSession.scoreSentence`.
 
+### 8.3 After the first device round, 2026-12-27: more kinds of errors, and English
+
+The user's first verdict on 1.6.16: "Es funktioniert unheimlich gut. Es wurden fast alle Fehler gefunden." A text of theirs had three errors that were missed,
+each one for a reason of its own:
+
+| Missed | Reason | Now |
+|---|---|---|
+| "entschu'digen" | words with a sign inside were left out altogether | one apostrophe or digit inside counts as a typing error; "geht's", "l'eau" stay untouched |
+| "..., das deiner" | "dass" led by 3.4, below the limit of 4, and lost against its neighbour | slips that are known to be frequent ("slip" in the language file) need a lead of 2.5 only; of two neighbours the one further above its own limit wins |
+| "Zwischensta nd" | a space was never questioned | two pieces are joined if one of them is unknown and the whole is a word or a compound; a missing space ("dieserStelle", "ungefährbeiner") is found as well |
+
+Also new: words typed without their marks ("Strasse", "futtern", "zwolf"), with the folding rules every language has already.
+
+| `doc/examples/texts/de` | before | now |
+|---|---|---|
+| one word wrong | 260 of 330 (78 %) | 273 of 330 (82 %) |
+| spaces | 0 of 21 | 17 of 21 |
+| false alarms per 200 words | 0.58 | 0.58 |
+
+The kinds of errors were chosen after looking at these texts, the limits were not tuned on them. The next honest test needs new texts.
+
+**English is unlocked.** `assets/proofread/en.tsv` was written before the English example texts were measured for the first time, and it met the gate
+at once: 270 of 344 (78 %), 0.22 false alarms per 200 words in 3,691 words. All four false alarms were tense switches, since an English participle is
+mostly the past tense, too ("says" > "said"); they are ruled out now, and missing apostrophes ("isnt") were added. After that:
+273 of 344 (79 %), 8 of 21 spaces, one false alarm in all (0.05).
+
+### 8.4 What a further language needs
+
+All 32 languages have the word families since D-688, and the code knows no language. For each one:
+
+1. **A language file** `assets/proofread/<code>.tsv`: an opening of two sentences, titles before names, the frequent slips, the words that are often confused, and
+   the cases of each personal pronoun. About 30 to 50 lines, to be reviewed by someone who speaks the language well.
+2. **Test texts** like the ones in `doc/examples/texts`: about 3,000 words without errors, and the same with about 300 typical typing errors. Real texts are best,
+   written by several people.
+3. **The measurement** with `ProofreadMeasurementTest` (`PROOFREAD_LANGUAGE`), then rules for what stands out, as with the English participle.
+4. **The gate of §8.** A language that misses it does not get the button.
+
+The model knows the languages differently well, see the measured limits of autocorrect in `llm-autocorrect-glide.md`. French, Spanish, Italian, Portuguese and
+Dutch are the most promising next ones; languages with many forms per word (Finnish, Hungarian, Turkish) are the most doubtful and also the slowest.
+
 ## 9. Deliberately out of scope (kept on file)
 
-- Doubled words by rule, comma variants (§4.3): the first candidates after V1.
+- Doubled words by rule, comma variants (§4.3): the first candidates after V1. (Missing and slipped spaces are done, §8.3.)
 - Free generation for missing words and word order: only with a model that keeps the meaning, and never as a default.
 - On-demand "more suggestions" on a focused word: with closed sets this is the next-best scored alternatives, "nur auf Wunsch
   ausgelöst".
