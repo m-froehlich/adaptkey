@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Hula sa susunod na salita</string>
     <string name="d89_f15_desc">Hinuhulaan ng suggestion bar ang malamang na susunod na salita bago ka pa makapag-type ng kahit isang letra nito.</string>
     <string name="d89_f16_title">Opsyonal na mini-AI sa device</string>
-    <string name="d89_f16_desc">Maaaring i-download nang isang beses ang maliit na language model (Qwen3, ~378 MB) at i-import — binabasa nito ang buong pangungusap at kinukumpleto o iniaangkop ang mga salita mula sa kontekstong iyon. Tumatakbo ito nang buo sa device, kaya hindi kailanman nagbabago ang garantiya ng offline. Sa ngayon naka-off ito (naka-gray ang mga setting nito) at babalik sa isang paparating na update.</string>
+    <string name="d89_f16_desc">Maaaring i-download nang isang beses ang maliit na language model (Qwen3, ~378 MB) at i-import — binabasa nito ang buong pangungusap at kinukumpleto o iniaangkop ang mga salita mula sa kontekstong iyon. Tumatakbo ito nang buo sa device, kaya hindi kailanman nagbabago ang garantiya ng offline.</string>
     <string name="d89_f17_title">Awtomatikong paglipat ng wika</string>
     <string name="d89_f17_desc">Mag-type ng ilang salita magkasunod sa ibang naka-install na wika at maglilipat ang AdaptKey mag-isa — ang sadyang swipe sa space bar ay nananatiling gumagana sa tabi.</string>
     <string name="d89_f18_title">Napatunayang offline</string>
@@ -516,6 +516,8 @@
     <string name="d669_extra_row_incognito">Mode na incognito</string>
     <string name="d89_f50_title">Ang mga incognito field ay walang natututunan</string>
     <string name="d89_f50_desc">Sa field na minamarkahan ng app bilang pribado - o sa markahan mo mismo gamit ang incognito switch sa extra row - walang bagong natutunan at walang personal na ipinapakita: ang mga suhestiyon ay galing lang sa mga kasamang diksyunaryo, ang iyong typing profile at mga natutunang zone ay gumagana gaya ng dati (ang pagkatuto lamang ang humihinto), habang ang mga pagwawasto mula sa diksyunaryo at ang offline mini-AI ay nagpapatuloy. Walang personal na pumapasok, walang personal na lumalabas.</string>
+    <string name="d89_f51_title">Pagwawasto ng teksto, ganap na offline</string>
+    <string name="d89_f51_desc">Isang tap sa 📝 sa extra row, at sinusuri ng mini-AI ang buong teksto sa field, pangungusap bawat pangungusap: mga typo, napagpalit na salita, maling anyo ng salita, malaki at maliit na titik, at mga puwang na wala sa lugar. Makikita muna sa teksto ang bawat pagwawasto at maaari itong ilapat, tanggihan, o i-type mo mismo ang salita. Pumipili lang ang mini-AI sa mga ibinigay na opsyon at hindi kailanman nag-iimbento ng teksto, at hindi kailanman umaalis sa device ang teksto. Kailangan nito ang modelong isang beses ini-import; German at English ang mga unang wika.</string>
     <string name="d_diag_incognito_logging_title">I-record ang mga incognito field</string>
     <string name="d_diag_incognito_logging_summary">Habang nakafokus ang isang field na minamarkahan ng app bilang pribado - o ang manual incognito mode mo - walang itinatala ang log maliban kung naka-on ito. Para lang sa pag-debug ng mode na iyon; ang log ay nananatili sa memorya, sa device, at sumasaklaw lang sa huling isang minuto. Ang mga password field ay palaging hindi kasama anuman ang mangyari.</string>
     <string name="d685_snackbar_changed">Napalitan ang %1$s: %2$s</string>

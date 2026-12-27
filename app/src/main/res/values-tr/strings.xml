@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Sonraki sözcük tahmini</string>
     <string name="d89_f15_desc">Öneri çubuğu, daha bir harfini bile yazmadan olası bir sonraki sözcüğü tahmin eder.</string>
     <string name="d89_f16_title">İsteğe bağlı cihaz içi mini yapay zeka</string>
-    <string name="d89_f16_desc">Küçük bir dil modeli (Qwen3, ~378 MB) bir kez indirilip içe aktarılabilir — tüm cümleyi okur ve bu bağlamdan sözcükleri tamamlar ya da uyarlar. Tamamen cihazda çalışır, bu yüzden çevrimdışı garantisi hiç değişmez. Şu anda kapalıdır (ayarları gri kalır) ve gelecekteki bir güncellemede geri gelecektir.</string>
+    <string name="d89_f16_desc">Küçük bir dil modeli (Qwen3, ~378 MB) bir kez indirilip içe aktarılabilir — tüm cümleyi okur ve bu bağlamdan sözcükleri tamamlar ya da uyarlar. Tamamen cihazda çalışır, bu yüzden çevrimdışı garantisi hiç değişmez.</string>
     <string name="d89_f17_title">Otomatik dil geçişi</string>
     <string name="d89_f17_desc">Kurulu başka bir dilde birkaç sözcük art arda yaz, AdaptKey kendisi geçer — boşluk çubuğundaki kasıtlı kaydırma yanında çalışmayı sürdürür.</string>
     <string name="d89_f18_title">Kanıtlanabilir biçimde çevrimdışı</string>
@@ -516,6 +516,8 @@
     <string name="d669_extra_row_incognito">Gizli mod</string>
     <string name="d89_f50_title">Gizli alanlar hiçbir şey öğrenmez</string>
     <string name="d89_f50_desc">Bir uygulamanın özel olarak işaretlediği bir alanda - veya ekstra satırdaki gizli anahtarıyla kendinizin işaretlediği bir alanda - yeni bir şey öğrenilmez ve kişisel hiçbir şey gösterilmez: öneriler yalnızca yerleşik sözlüklerden gelir, yazma profiliniz ve öğrenilmiş bölgeleriniz her zamanki gibi çalışır (yalnızca öğrenmeleri duraklatılır), sözlük düzeltmeleri ve çevrimdışı mini-YZ çalışmaya devam eder. Kişisel hiçbir şey girmez, kişisel hiçbir şey çıkmaz.</string>
+    <string name="d89_f51_title">Metin düzeltme, tamamen çevrimdışı</string>
+    <string name="d89_f51_desc">Ekstra satırdaki 📝 düğmesine bir dokunuşla mini-YZ alandaki tüm metni cümle cümle denetler: yazım hataları, karıştırılan sözcükler, yanlış sözcük biçimleri, büyük ve küçük harfler, kaymış boşluklar. Her düzeltme önce metinde görünür; uygulanabilir, reddedilebilir ya da sözcük elle yazılabilir. Mini-YZ yalnızca verilen seçenekler arasından seçer, asla metin uydurmaz ve metin cihazdan asla çıkmaz. Bir kez içe aktarılan model gerekir; ilk diller Almanca ve İngilizcedir.</string>
     <string name="d_diag_incognito_logging_title">Gizli alanları kaydet</string>
     <string name="d_diag_incognito_logging_summary">Bir uygulamanın özel olarak işaretlediği bir alan - veya manuel gizli modunuz - odaktayken, bu açık olmadıkça günlük hiçbir şey kaydetmez. Yalnızca o modda hata ayıklamak için; günlük bellekte, cihazda kalır ve yalnızca son bir dakikayı kapsar. Parola alanları buna bakılmaksızın her zaman hariç tutulur.</string>
     <string name="d685_snackbar_changed">%1$s değiştirildi: %2$s</string>

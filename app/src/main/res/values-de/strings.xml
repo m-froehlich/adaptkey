@@ -61,7 +61,7 @@
     <string name="d89_f15_title">Vorhersage des nächsten Worts</string>
     <string name="d89_f15_desc">Die Vorschlagsleiste sagt ein wahrscheinliches nächstes Wort voraus, noch bevor du auch nur einen Buchstaben davon getippt hast.</string>
     <string name="d89_f16_title">Optionale KI auf dem Gerät</string>
-    <string name="d89_f16_desc">Ein kleines Sprachmodell (Qwen3, ~378 MB) lässt sich einmalig herunterladen und einbinden - es liest den ganzen Satz und vervollständigt oder passt Wörter aus diesem Kontext. Es läuft vollständig auf dem Gerät, an der Offline-Garantie ändert sich nichts. Derzeit ist es abgeschaltet (die Einstellungen bleiben ausgegraut) und kehrt in einem künftigen Update zurück.</string>
+    <string name="d89_f16_desc">Ein kleines Sprachmodell (Qwen3, ~378 MB) lässt sich einmalig herunterladen und einbinden - es liest den ganzen Satz und vervollständigt oder passt Wörter aus diesem Kontext. Es läuft vollständig auf dem Gerät, an der Offline-Garantie ändert sich nichts.</string>
     <string name="d89_f17_title">Automatischer Sprachwechsel</string>
     <string name="d89_f17_desc">Tippt du mehrere Wörter hintereinander in einer anderen installierten Sprache, wechselt AdaptKey von selbst dorthin - der ausdrückliche Wisch auf der Leertaste bleibt daneben.</string>
     <string name="d89_f18_title">Nachweisbar offline</string>
@@ -578,6 +578,8 @@
     <string name="d669_extra_row_incognito">Inkognito-Modus</string>
     <string name="d89_f50_title">Inkognito-Felder lernen nichts</string>
     <string name="d89_f50_desc">In einem Feld, das eine App als privat markiert - oder das du selbst über den Inkognito-Umschalter in der Extra-Reihe markierst - wird nichts Neues gelernt und nichts Persönliches gezeigt: Vorschläge kommen nur aus den mitgelieferten Wörterbüchern, dein Tipp-Profil und die gelernten Tastenzonen wirken wie gewohnt (nur ihr Lernen pausiert), und die Offline-Mini-KI arbeitet weiter. Nichts Persönliches geht rein, nichts Persönliches kommt raus.</string>
+    <string name="d89_f51_title">Korrekturlesen, komplett offline</string>
+    <string name="d89_f51_desc">Ein Tipp auf 📝 in der Extra-Reihe, und die Mini-KI prüft den ganzen Text im Feld, Satz für Satz: Tippfehler, verwechselte Wörter („das“/„dass“), falsche Wortformen, Groß- und Kleinschreibung und verrutschte Leerzeichen. Jede Korrektur siehst du zuerst im Text und kannst sie übernehmen, ablehnen oder das Wort selbst tippen. Die Mini-KI wählt nur zwischen vorgegebenen Varianten und erfindet nie etwas dazu, und dein Text verlässt das Gerät nicht. Nötig ist das einmalig importierte Modell; den Anfang machen Deutsch und Englisch.</string>
     <string name="d_diag_incognito_logging_title">Inkognito-Felder aufzeichnen</string>
     <string name="d_diag_incognito_logging_summary">Solange ein Feld fokussiert ist, das eine App als privat markiert hat - oder dein manueller Inkognito-Modus - zeichnet das Log nichts auf, außer dies ist eingeschaltet. Nur zum Debuggen dieses Modus; das Log bleibt im Arbeitsspeicher, auf dem Gerät, und umfasst nur die letzte Minute. Passwortfelder sind unabhängig davon immer ausgeschlossen.</string>
     <string name="d685_snackbar_changed">%1$s geändert: %2$s</string>

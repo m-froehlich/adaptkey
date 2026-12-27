@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Forudsigelse af næste ord</string>
     <string name="d89_f15_desc">Forslagslinjen forudsiger et sandsynligt næste ord, før du overhovedet har skrevet et bogstav af det.</string>
     <string name="d89_f16_title">Valgfri AI på enheden</string>
-    <string name="d89_f16_desc">En lille sprogmodel (Qwen3, ~378 MB) kan hentes én gang og importeres — den læser hele sætningen og fuldender eller tilpasser ord ud fra den kontekst. Den kører helt på enheden, så garantien for offlinebrug ændrer sig aldrig. Lige nu er den slået fra (dens indstillinger forbliver grå) og vender tilbage i en fremtidig opdatering.</string>
+    <string name="d89_f16_desc">En lille sprogmodel (Qwen3, ~378 MB) kan hentes én gang og importeres — den læser hele sætningen og fuldender eller tilpasser ord ud fra den kontekst. Den kører helt på enheden, så garantien for offlinebrug ændrer sig aldrig.</string>
     <string name="d89_f17_title">Automatisk sprogskift</string>
     <string name="d89_f17_desc">Skriv et par ord i træk på et andet installeret sprog, og AdaptKey skifter selv — det bevidste stryg på mellemrumstasten virker fortsat ved siden af.</string>
     <string name="d89_f18_title">Bevisligt offline</string>
@@ -516,6 +516,8 @@
     <string name="d669_extra_row_incognito">Incognito-tilstand</string>
     <string name="d89_f50_title">Incognito-felter lærer ingenting</string>
     <string name="d89_f50_desc">I et felt, som en app markerer som privat - eller et du selv markerer med inkognito-kontakten i ekstra-rækken - læres der ikke nyt, og intet personligt vises: forslag kommer udelukkende fra de indbyggede ordbøger, din skriveprofil og de lærte taster fungerer som sædvanlig (kun deres indlæring sættes på pause), mens ordbogskorrekturer og den offline mini-AI fortsætter med at virke. Intet personligt går ind, intet personligt kommer ud.</string>
+    <string name="d89_f51_title">Korrekturlæsning, helt offline</string>
+    <string name="d89_f51_desc">Ét tryk på 📝 i ekstra-rækken, og mini-AI\'en kontrollerer hele teksten i feltet, sætning for sætning: tastefejl, forvekslede ord, forkerte ordformer, store og små bogstaver og forskudte mellemrum. Hver rettelse ses først i teksten og kan anvendes eller afvises, eller du kan selv skrive ordet. Mini-AI\'en vælger kun mellem givne varianter og finder aldrig på tekst, og teksten forlader aldrig enheden. Det kræver modellen, som importeres én gang; de første sprog er tysk og engelsk.</string>
     <string name="d_diag_incognito_logging_title">Optag incognito-felter</string>
     <string name="d_diag_incognito_logging_summary">Så længe et felt, som en app markerer som privat - eller din manuelle inkognito-tilstand - er i fokus, optager loggen ingenting, medmindre dette er slået til. Kun til fejlfinding i den tilstand; loggen forbliver i hukommelsen, på enheden, og dækker kun det seneste minut. Adgangskodefelter forbliver uanset dette altid udelukket.</string>
     <string name="d685_snackbar_changed">%1$s ændret: %2$s</string>

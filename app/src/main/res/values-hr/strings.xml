@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Predviđanje sljedeće riječi</string>
     <string name="d89_f15_desc">Traka prijedloga predviđa vjerojatnu sljedeću riječ prije nego što ste utipkali i jedno njezino slovo.</string>
     <string name="d89_f16_title">Neobavezna mini-UI na uređaju</string>
-    <string name="d89_f16_desc">Mali jezični model (Qwen3, ~378 MB) može se jednom preuzeti i uvesti — čita cijelu rečenicu i iz tog konteksta dopunjuje ili prilagođava riječi. Radi u potpunosti na uređaju, pa se jamstvo rada bez interneta nikad ne mijenja. Trenutačno je isključen (jegove postavke ostaju zasivljene) i vratit će se u budućem ažuriranju.</string>
+    <string name="d89_f16_desc">Mali jezični model (Qwen3, ~378 MB) može se jednom preuzeti i uvesti — čita cijelu rečenicu i iz tog konteksta dopunjuje ili prilagođava riječi. Radi u potpunosti na uređaju, pa se jamstvo rada bez interneta nikad ne mijenja.</string>
     <string name="d89_f17_title">Automatska promjena jezika</string>
     <string name="d89_f17_desc">Utipkajte nekoliko riječi zaredom na drugom instaliranom jeziku i AdaptKey će sam prijeći na njega — izravno povlačenje po razmaknici dalje radi uz to.</string>
     <string name="d89_f18_title">Dokazivo izvan mreže</string>
@@ -516,6 +516,8 @@
     <string name="d669_extra_row_incognito">Incognito način rada</string>
     <string name="d89_f50_title">Incognito polja ništa ne uče</string>
     <string name="d89_f50_desc">U polju koje aplikacija označi kao privatno - ili u onom koje sami označite incognito prekidačem u dodatnom retku - ništa novo se ne uči i ništa osobno se ne prikazuje: prijedlozi dolaze samo iz ugrađenih rječnika, vaš profil tipkanja i naučene zone rade kao i obično (pauzira samo njihovo učenje), dok ispravke iz rječnika i offline mini-AI nastavljaju raditi. Ništa osobno ne ulazi, ništa osobno ne izlazi.</string>
+    <string name="d89_f51_title">Lektura, potpuno offline</string>
+    <string name="d89_f51_desc">Jedan dodir na 📝 u dodatnom retku i mini-AI provjerava cijeli tekst u polju, rečenicu po rečenicu: tipfelere, pobrkane riječi, pogrešne oblike riječi, velika i mala slova i pomaknute razmake. Svaki se ispravak prvo vidi u tekstu i može se primijeniti, odbiti ili se riječ može upisati ručno. Mini-AI samo bira između ponuđenih varijanti i nikad ne izmišlja tekst, a tekst nikad ne napušta uređaj. Potreban je model koji se uvozi jednom; prvi su jezici njemački i engleski.</string>
     <string name="d_diag_incognito_logging_title">Snimaj incognito polja</string>
     <string name="d_diag_incognito_logging_summary">Dok je fokus na polju koje je aplikacija označila kao privatno - ili na vašem ručnom incognito načinu - dnevnik ništa ne snima dok ovo nije uključeno. Samo za otklanjanje pogrešaka tog načina; dnevnik ostaje u memoriji, na uređaju, i pokriva samo posljednju minutu. Polja lozinke ostaju uvijek isključena bez obzira na ovo.</string>
     <string name="d685_snackbar_changed">%1$s promijenjeno: %2$s</string>

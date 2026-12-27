@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.settings
 
+import de.froehlichmedia.adaptkey.R
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -29,6 +30,12 @@ class FeatureCatalogTest {
         
         assertEquals(titleIds.size, titleIds.toSet().size)
         assertEquals(descriptionIds.size, descriptionIds.toSet().size)
+    }
+    
+    @Test
+    fun `proofreading is the second entry of the first section`() {
+        // D-673: the user wants this feature named prominently.
+        assertEquals(R.string.d89_f51_title, FeatureCatalog.SECTIONS.first().entries[1].titleResId)
     }
     
     @Test
