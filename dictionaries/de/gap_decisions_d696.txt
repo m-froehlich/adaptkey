@@ -55,3 +55,5 @@ Rausschauen Vollspritzen
 Gelnhäuser|m|Gelnhäusers|= Prämierung|f|=|Prämierungen Wundertat|f|=|Wundertaten Härtefall|m|Härtefalls/Härtefalles|Härtefälle
 Deckplatte|f|=|Deckplatten Cerealie|f|=|Cerealien Nachklang|m|Nachklangs/Nachklanges|Nachklänge
 Zwischenstand|m|Zwischenstands/Zwischenstandes|Zwischenstände
+Bearbeitungsstand|m|Bearbeitungsstands/Bearbeitungsstandes|Bearbeitungsstände
+Zwischensumme|f|=|Zwischensummen

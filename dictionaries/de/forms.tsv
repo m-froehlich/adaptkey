@@ -653,9 +653,9 @@ P	+um:14 +ums:4 +ümer:17 +ümern:13
 P	+:14 +e:17 +en:13 +s:40
 P	+ag:14 +age:32 +ags:4 +ages:4 +äge:17 +ägen:13
 P	+an:14 +ane:32 +anes:4 +ans:4 +äne:17 +änen:13
+P	+and:14 +andes:4 +ands:4 +ände:17 +änden:13
 P	+ug:14 +uge:32 +ugs:4 +uges:4 +üge:17 +ügen:13
 P	+:14 +es:4 +s:4 +ten:27
-P	+and:14 +andes:4 +ands:4 +ände:17 +änden:13
 P	+eln:2 ge+elt:3 +le:22 +ele:22 +el:96 +elnd:1 +elst:29 +lest:95 +elt:59 +let:94 +elte:15 +elten:6 +eltest:11 +eltet:12
 P	+en:55 +ene:45 +enem:42 +enen:44 +ner:90 +ener:71 +nere:48 +enere:48 +nerem:47 +enerem:47 +neren:49 +eneren:49 +nerer:53 +enerer:53 +neres:46 +eneres:46 +enes:41 +enste:56 +enstem:52 +ensten:57 +enster:51 +enstes:50
 P	+en:2 +e:22 +:25 +end:1 +est:5 +et:8 +t:127 +te:15 +ten:6 +test:11 +tet:12
@@ -5176,7 +5176,7 @@ L	regelmäßig	6	ADJ
 L	Umgebung	0	N	FEM
 L	Antike	1	N	FEM
 L	Menge	1	N	FEM
-L	Bez	168	N	MASC
+L	Bez	169	N	MASC
 L	Suche	1	N	FEM
 L	versuch	17	V	
 L	ft	1311	N	FEM
@@ -7580,7 +7580,7 @@ L	Zuordnung	0	N	FEM
 L	niederländisch	6	ADJ	
 L	Grundstück	13	N	NEUT
 L	Quadratkilometer	2	N	MASC
-L	Rückz	168	N	MASC
+L	Rückz	169	N	MASC
 L	Laune	1	N	FEM
 L	Bruno	29	PROPN	MASC;GIVEN
 L	Emil	55	PROPN	MASC;GIVEN
@@ -8519,7 +8519,7 @@ L	Handwerker	2	N	MASC
 L	vergeblich	3	ADJ	
 L	Ruhrgebiet	46	PROPN	NEUT;PLACE
 L	Schr	659	N	MASC
-L	Abz	168	N	MASC
+L	Abz	169	N	MASC
 L	Verzicht	13	N	MASC
 L	gewährleist	48	V	
 L	Abzug	26	PROPN	MASC;FEM;SURNAME
@@ -9019,7 +9019,7 @@ L	merkwürdig	6	ADJ
 L	Export	13	N	MASC
 L	Vereinbarung	0	N	FEM
 L	Biografie	1	N	FEM
-L	Ausfl	168	N	MASC
+L	Ausfl	169	N	MASC
 L	Quote	1	N	FEM
 L	Verschiebung	0	N	FEM
 L	Crew	22	N	FEM
@@ -10334,7 +10334,7 @@ L	schenk	155	V
 L	erlern	235	V	
 L	jahrelang	3	ADJ	
 L	Kreuzz	896	N	MASC
-L	Rückst	170	N	MASC
+L	Rückst	168	N	MASC
 L	Distrikt	13	N	MASC
 L	ausschlaggebend	3	ADJ	
 L	Tell	8	N	MASC
@@ -10611,7 +10611,7 @@ L	Untertan	1518	N	MASC
 L	wach	123	V	
 L	Hase	18	N	MASC
 L	Dokumentarfilm	45	N	MASC
-L	Zuz	168	N	MASC
+L	Zuz	169	N	MASC
 L	Kiew	11	PROPN	NEUT;PLACE
 L	Bereitschaft	0	N	FEM
 L	gebrauch	405	V	
@@ -11861,7 +11861,7 @@ L	reinig	82	V
 L	thematisch	3	ADJ	
 L	Anst	201	N	MASC
 L	Außenstelle	1	N	FEM
-L	Aufz	168	N	MASC
+L	Aufz	169	N	MASC
 L	Volksgruppe	1	N	FEM
 L	schüchtern	6	ADJ	
 L	Freiheitsstrafe	1	N	FEM
@@ -13076,7 +13076,7 @@ L	Spezialist	15	N	MASC
 L	d	3642	V	
 L	Nationalität	0	N	FEM
 L	sch	3019	N	MASC
-L	Ausz	168	N	MASC
+L	Ausz	169	N	MASC
 L	Vorstandsmitglied	366	N	NEUT
 L	Verallgemeinerung	0	N	FEM
 L	Ansprache	1	N	FEM
@@ -13509,7 +13509,7 @@ L	Sowjet	8	N	MASC
 L	Süddeutsche	21	N	MASC
 L	Kostüm	23	N	NEUT
 L	stumm	6	ADJ	
-L	Anz	168	N	MASC
+L	Anz	169	N	MASC
 L	Display	8	N	NEUT
 L	Gottesh	44	N	NEUT
 L	fällig	3	ADJ	
@@ -13922,7 +13922,7 @@ L	Irrt	2857	N	MASC
 L	Abtreibung	0	N	FEM
 L	Macke	1	N	FEM
 L	Stau	638	N	MASC
-L	Gesundheitszust	170	N	MASC
+L	Gesundheitszust	168	N	MASC
 L	betreten	6	ADJ	
 L	Volksschule	1	N	FEM
 L	Trip	8	N	MASC
@@ -14127,7 +14127,7 @@ L	unbestimmt	14	ADJ
 L	Nachbarl	72	N	NEUT
 L	Kohlenhydrat	4	N	NEUT
 L	transparent	14	ADJ	
-L	Vorz	168	N	MASC
+L	Vorz	169	N	MASC
 L	festig	219	V	
 L	chs	3301	V	
 L	wehr	70	V	
@@ -14268,7 +14268,7 @@ L	Baptist	15	N	MASC
 L	Backstein	13	N	MASC
 L	Leitf	150	N	MASC
 L	Körpergewicht	4	N	NEUT
-L	Nachbau	169	N	MASC
+L	Nachbau	170	N	MASC
 L	Arbeitswelt	0	N	FEM
 L	Beben	10	N	NEUT
 L	Tierheim	13	N	NEUT
@@ -15275,7 +15275,7 @@ L	Parade	1	N	FEM
 L	Wandlung	0	N	FEM
 L	Backup	8	N	MASC;NEUT
 L	Pate	18	N	MASC
-L	Kirchenbau	169	N	MASC
+L	Kirchenbau	170	N	MASC
 L	Nullstelle	1	N	FEM
 L	Kamera	2574	N	MASC
 L	versich	71	V	
@@ -17748,7 +17748,7 @@ L	Ban	1637	N	MASC
 L	Feuerwehr	869	N	MASC
 L	Lügner	2	N	MASC
 L	Renovierung	0	N	FEM
-L	Volksaufst	170	N	MASC
+L	Volksaufst	168	N	MASC
 L	Mitgliederversammlung	0	N	FEM
 L	Promenade	1	N	FEM
 L	Ringstraße	1	N	FEM
@@ -20695,7 +20695,7 @@ L	Herrschaftsanspr	279	N	MASC
 L	Requie	2562	N	NEUT
 L	Scooter	2	N	MASC
 L	erreg	24	V	
-L	Zwischenst	170	N	MASC
+L	Zwischenst	168	N	MASC
 L	Obduktion	0	N	FEM
 L	Strip	8	N	MASC
 L	Acid	7	N	NEUT
@@ -20741,7 +20741,7 @@ L	Volkssprache	1	N	FEM
 L	Anfertigung	0	N	FEM
 L	Buchmalerei	0	N	FEM
 L	Flugsaurier	2	N	MASC
-L	Italienz	168	N	MASC
+L	Italienz	169	N	MASC
 L	Karbon	7	N	NEUT
 L	Ortung	0	N	FEM
 L	Ponte	1	N	FEM
@@ -22323,7 +22323,7 @@ L	Klavierkonzert	13	N	NEUT
 L	Oberleitung	0	N	FEM
 L	Emulator	25	N	MASC
 L	Skyline	22	N	FEM
-L	Sakralbau	169	N	MASC
+L	Sakralbau	170	N	MASC
 L	Finanzmittel	2	N	NEUT;*COMP
 L	Mordf	143	N	MASC
 L	Gateway	8	N	NEUT
@@ -23057,7 +23057,7 @@ L	Informatiker	2	N	MASC
 L	Realgymnasi	30	N	NEUT
 L	Rheinbund	41	N	MASC
 L	Filz	37	N	MASC
-L	Abfl	168	N	MASC
+L	Abfl	169	N	MASC
 L	Gicht	0	N	FEM
 L	Nahrungsquelle	1	N	FEM
 L	Schmerzmittel	2	N	NEUT
@@ -23559,7 +23559,7 @@ L	Polizeipräsidi	30	N	NEUT
 L	Upload	8	N	MASC;NEUT
 L	Theme	8	N	NEUT
 L	Arier	2	N	MASC
-L	Kriegsz	168	N	MASC
+L	Kriegsz	169	N	MASC
 L	Siegerl	72	N	NEUT
 L	Weberei	0	N	FEM
 L	Regierungsjahr	4	N	NEUT;*COMP
@@ -24079,7 +24079,7 @@ L	Rocker	2	N	MASC
 L	Weinbaugebiet	4	N	NEUT
 L	unvermittelt	3	ADJ	
 L	Kerker	2	N	MASC
-L	Anfl	168	N	MASC
+L	Anfl	169	N	MASC
 L	Charge	1	N	FEM
 L	Lagerfeuer	2	N	NEUT
 L	Schnurrb	500	N	MASC
@@ -24944,7 +24944,7 @@ L	Blitzschl	50	N	MASC
 L	Flugbahn	0	N	FEM
 L	Gefangenenlager	2	N	NEUT
 L	Kreuzungspunkt	23	N	MASC
-L	Schachz	168	N	MASC
+L	Schachz	169	N	MASC
 L	Atri	30	N	NEUT
 L	Giftgas	20	N	NEUT
 L	Halbkugel	1	N	FEM
@@ -24977,7 +24977,7 @@ L	Datenübertragungsrate	1	N	FEM;*COMP
 L	Galgen	10	N	MASC
 L	Schilf	13	N	NEUT
 L	Spross	1498	N	MASC
-L	Triumphz	168	N	MASC
+L	Triumphz	169	N	MASC
 L	ungefragt	3	ADJ	
 L	Äthiopier	2	N	MASC
 L	Überdos	153	N	FEM
@@ -26291,7 +26291,7 @@ L	Murnau	51	PROPN	NEUT;PLACE
 L	weiter	1295	V	
 L	bette	3782	V	
 L	Materialeigenschaft	0	N	FEM;*COMP
-L	Spielz	168	N	MASC
+L	Spielz	169	N	MASC
 L	getreu	206	ADJ	
 L	Außenw	161	N	FEM
 L	nomadisch	6	ADJ	
@@ -26632,7 +26632,7 @@ L	Sprachkenntnis	81	N	FEM
 L	Giftstoff	4	N	MASC
 L	Hausherr	387	N	MASC
 L	injizier	17	V	
-L	Kunstgegenst	170	N	MASC
+L	Kunstgegenst	168	N	MASC
 L	Inserat	19	N	NEUT
 L	Jahrm	565	N	MASC
 L	belanglos	14	ADJ	
@@ -27465,7 +27465,7 @@ L	mild	694	V
 L	altmodisch	6	ADJ	
 L	Themenbereich	4	N	MASC;NEUT
 L	versperr	24	V	
-L	Betr	168	N	MASC
+L	Betr	169	N	MASC
 L	Ortsverb	273	N	MASC
 L	Ausstellungsstück	13	N	NEUT
 L	Unteroffizier	9	N	MASC
@@ -28644,7 +28644,7 @@ L	Offsetdruck	23	N	MASC
 L	Ortsr	72	N	MASC
 L	Radb	66	N	MASC
 L	Tanzlehrer	2	N	MASC
-L	Tiefbau	169	N	MASC
+L	Tiefbau	170	N	MASC
 L	Transposition	0	N	FEM
 L	Verfassungsreform	0	N	FEM
 L	Überbegriff	23	N	MASC
@@ -30129,7 +30129,7 @@ L	Nationaldenkm	1844	N	NEUT
 L	Niemandsl	1058	N	NEUT
 L	Pferdem	87	N	MASC
 L	Prüfsumme	1	N	FEM
-L	Russlandfeldz	168	N	MASC
+L	Russlandfeldz	169	N	MASC
 L	Schwangerschaftswoche	1	N	FEM
 L	Superkontinent	23	N	MASC
 L	Tannenb	59	N	MASC
@@ -30236,7 +30236,7 @@ L	Wirtschaftsforschung	0	N	FEM
 L	Wunschdenken	7	N	NEUT
 L	Zugspitze	1	N	FEM
 L	Endpoint	8	N	MASC
-L	Westfeldz	168	N	MASC;*COMP
+L	Westfeldz	169	N	MASC;*COMP
 L	Fernbahnh	156	N	MASC;*COMP
 L	Adipositas	5	N	FEM
 L	Bahncard	22	N	FEM
@@ -30733,7 +30733,7 @@ L	Veranstaltungshalle	1	N	FEM
 L	Vortritt	13	N	MASC
 L	Waffenstillstandsabkommen	10	N	NEUT
 L	Wasserbecken	10	N	NEUT
-L	Zentralbau	169	N	MASC
+L	Zentralbau	170	N	MASC
 L	Placement	8	N	NEUT
 L	Wildform	0	N	FEM;*COMP
 L	Aargauer	2	N	MASC
@@ -31796,7 +31796,7 @@ L	Sald	2606	N	MASC
 L	nach	176	V	
 L	unverhofft	14	ADJ	
 L	Druckwelle	1	N	FEM
-L	Holzbau	169	N	MASC
+L	Holzbau	170	N	MASC
 L	Kraftfeld	117	N	NEUT
 L	Lehrmeister	2	N	MASC
 L	Leibwächter	2	N	MASC
@@ -31878,7 +31878,7 @@ L	spezialisier	24	V
 L	unprofessionell	6	ADJ	
 L	Augustinerkl	251	N	NEUT
 L	Bezieher	2	N	MASC
-L	Brückenbau	169	N	MASC
+L	Brückenbau	170	N	MASC
 L	Einwanderungswelle	1	N	FEM
 L	Festm	1043	N	NEUT
 L	Frontabschnitt	13	N	MASC
@@ -32981,7 +32981,7 @@ L	Ostkolonisation	0	N	FEM;*COMP
 L	Stadtgericht	4	N	NEUT;*COMP
 L	Fahrtzeit	0	N	FEM;*COMP
 L	Traug	300	N	MASC;*COMP
-L	Verbindungsaufbau	169	N	MASC;*COMP
+L	Verbindungsaufbau	170	N	MASC;*COMP
 L	Gastgewerbe	2	N	NEUT;*COMP
 L	Sinkgeschwindigkeit	0	N	FEM;*COMP
 L	Teilchenzahl	0	N	FEM;*COMP
@@ -33337,7 +33337,7 @@ L	Sichtfeld	34	N	NEUT
 L	Stammesführer	2	N	MASC
 L	Stiefs	520	N	MASC
 L	Swimmingpool	178	N	MASC;NEUT
-L	Wahlbetr	168	N	MASC
+L	Wahlbetr	169	N	MASC
 L	radiärsymmetrisch	3	ADJ	
 L	zygomorph	3	ADJ	
 L	Ölmühle	1	N	FEM
@@ -34096,7 +34096,7 @@ L	Vermittlungsstelle	1	N	FEM;*COMP
 L	Abendkleid	34	N	NEUT
 L	Bahnhofsvorpl	38	N	MASC
 L	Elektronenmikroskop	9	N	NEUT
-L	Erhaltungszust	170	N	MASC
+L	Erhaltungszust	168	N	MASC
 L	Filmklassiker	2	N	MASC
 L	Gatter	2	N	NEUT
 L	Glaukom	9	N	NEUT
@@ -34151,7 +34151,7 @@ L	Theologieprofessor	25	N	MASC
 L	Warteschleife	1	N	FEM
 L	Wäldchen	10	N	NEUT
 L	Xylem	9	N	NEUT
-L	Zubau	169	N	MASC
+L	Zubau	170	N	MASC
 L	Zwangsversteigerung	0	N	FEM
 L	ziellos	14	ADJ	
 L	Transportwesen	7	N	NEUT
@@ -34491,7 +34491,7 @@ L	Datenbas	153	N	FEM;*COMP
 L	Burgfriedenspolitik	0	N	FEM;*COMP
 L	Verteilungsfunktion	0	N	FEM;*COMP
 L	Datensicherheit	0	N	FEM;*COMP
-L	Bildaufbau	169	N	MASC;*COMP
+L	Bildaufbau	170	N	MASC;*COMP
 L	Dominikanerkirche	1	N	FEM;*COMP
 L	Leistungsbereich	4	N	MASC;NEUT;*COMP
 L	Fußballmeister	2	N	MASC;*COMP
@@ -35345,7 +35345,7 @@ L	Wiedereinz	252	N	MASC;*COMP
 L	Wetterdaten	35	N	PLONLY;*COMP
 L	Rechenwerk	4	N	NEUT;*COMP
 L	Metropolitanst	60	N	FEM;*COMP
-L	Winkelabst	170	N	MASC;*COMP
+L	Winkelabst	168	N	MASC;*COMP
 L	Musiktheoretiker	2	N	MASC;*COMP
 L	Menschenrechtslage	1	N	FEM;*COMP
 L	Ehrenb	97	N	FEM;*COMP
@@ -35869,6 +35869,7 @@ L	freiäugig	3	ADJ
 L	tough	6	ADJ	
 L	unwidersprochen	3	ADJ	
 L	verstopf	17	V	
+L	Zwischensumme	1	N	FEM
 L	Auftragnehmer	2	N	MASC
 L	Blogpost	8	N	MASC
 L	Wuchshöhe	1	N	FEM;*COMP
@@ -36014,7 +36015,7 @@ L	Rosenkreuzer	2	N	MASC
 L	Rückenwind	42	N	MASC
 L	Schwellkörper	2	N	MASC
 L	Seufzer	2	N	MASC
-L	Sicherheitsabst	170	N	MASC
+L	Sicherheitsabst	168	N	MASC
 L	Spielmannsz	63	N	MASC
 L	Statutarst	60	N	FEM
 L	Stromrechnung	0	N	FEM
@@ -36861,7 +36862,7 @@ L	Gadolinit	9	N	MASC
 L	Gegenlicht	34	N	NEUT
 L	Gewässerschutz	64	N	MASC
 L	Glaskörper	2	N	MASC
-L	Gleitfl	168	N	MASC
+L	Gleitfl	169	N	MASC
 L	Greis	20	N	MASC
 L	Grundwortsch	38	N	MASC
 L	Handelsmonopol	9	N	NEUT
@@ -36946,7 +36947,7 @@ L	Messest	60	N	FEM
 L	Mordrate	1	N	FEM
 L	Notlösung	0	N	FEM
 L	Nutation	0	N	FEM
-L	Oberbau	169	N	MASC
+L	Oberbau	170	N	MASC
 L	Ostseeinsel	1	N	FEM
 L	Outing	8	N	NEUT
 L	Outsourcing	7	N	NEUT
@@ -37689,6 +37690,7 @@ L	Sehnerv	208	N	MASC
 L	Vertrauensverhältnis	69	N	NEUT
 L	anterior	3	ADJ	
 L	gegenstandslos	3	ADJ	
+L	Bearbeitungsst	168	N	MASC
 L	Kirchensteuer	1	N	FEM
 L	Klingelt	326	N	MASC
 L	Kunsthandwerker	2	N	MASC
@@ -38888,7 +38890,7 @@ L	Rookie	8	N	MASC
 L	Spielbrett	34	N	NEUT
 L	Strahlungsquelle	1	N	FEM
 L	Stromschl	50	N	MASC
-L	Tempelbau	169	N	MASC
+L	Tempelbau	170	N	MASC
 L	Tiefstst	39	N	MASC
 L	Torerfolg	4	N	MASC
 L	Trainee	8	N	MASC
@@ -39694,7 +39696,7 @@ L	hochkomplex	3	ADJ
 L	Jugendjahr	4	N	NEUT
 L	bete	530	V	
 L	über	2926	V	
-L	Jugendverb	170	N	MASC
+L	Jugendverb	168	N	MASC
 L	balancier	17	V	
 L	fachspezifisch	6	ADJ	
 L	problematisier	17	V	
@@ -40895,7 +40897,7 @@ L	Fußballpl	134	N	MASC
 L	Kranich	9	N	MASC
 L	Schwerverletzte	21	N	MASC
 L	Spendengeld	34	N	NEUT
-L	Umweltverb	170	N	MASC
+L	Umweltverb	168	N	MASC
 L	Ziegelstein	4	N	MASC
 L	stimm	425	V	
 L	belarussisch	3	ADJ	
@@ -41247,7 +41249,7 @@ L	Kleinhirn	13	N	NEUT
 L	Kocht	175	N	MASC
 L	Politik	74	N	NEUT
 L	Spiegelei	764	N	NEUT
-L	Steinbau	169	N	MASC
+L	Steinbau	170	N	MASC
 L	Studienanfänger	2	N	MASC
 L	Urahn	1516	N	MASC
 L	Veterinär	9	N	MASC
@@ -42307,7 +42309,7 @@ L	Leitzins	436	N	MASC
 L	Periodik	74	N	NEUT
 L	Schießpl	38	N	MASC
 L	Sp	167	N	MASC
-L	Spitzenverb	170	N	MASC
+L	Spitzenverb	168	N	MASC
 L	Supplement	13	N	NEUT
 L	Wohnverhältnis	58	N	NEUT
 L	hack	70	V	
@@ -42672,7 +42674,7 @@ L	Butterbrot	19	N	NEUT
 L	Erkenntnisgewinn	4	N	MASC
 L	Erwachsenwerden	7	N	NEUT
 L	Feldlager	2	N	NEUT
-L	Festungsbau	169	N	MASC
+L	Festungsbau	170	N	MASC
 L	Fünfjahrespl	167	N	MASC
 L	Gemeinschaftsgefühl	23	N	NEUT
 L	Glastür	0	N	FEM
@@ -45119,7 +45121,7 @@ L	Dienstleistungsbranche	1	N	FEM;*COMP
 L	Sportkomplex	20	N	MASC;*COMP
 L	Vegetationszeit	0	N	FEM;*COMP
 L	Spreeinsel	1	N	FEM;*COMP
-L	Kirchenneubau	169	N	MASC;*COMP
+L	Kirchenneubau	170	N	MASC;*COMP
 L	Schlosstheater	2	N	NEUT;*COMP
 L	Lebensreform	0	N	FEM;*COMP
 L	Leuchtkraftklasse	1	N	FEM;*COMP
@@ -45391,7 +45393,7 @@ L	vedisch	3	ADJ
 L	regierungstreu	3	ADJ	
 L	Beschäftigungsverhältnis	58	N	NEUT
 L	Opiat	19	N	NEUT
-L	Sportverb	170	N	MASC
+L	Sportverb	168	N	MASC
 L	improvisiert	3	ADJ	
 L	kindgerecht	14	ADJ	
 L	kretisch	3	ADJ	
@@ -46453,7 +46455,7 @@ L	Geistigkeit	5	N	FEM
 L	Geowissenschaftler	2	N	MASC
 L	Gequatsche	7	N	NEUT
 L	Geriatrie	1	N	FEM
-L	Gerichtsst	170	N	MASC
+L	Gerichtsst	168	N	MASC
 L	Geschichtenerzähler	2	N	MASC
 L	Geschwurbel	7	N	NEUT
 L	Gottesfurcht	5	N	FEM
@@ -46796,7 +46798,7 @@ L	Selbstverantwortung	0	N	FEM;*COMP
 L	Wulfilabibel	1	N	FEM;*COMP
 L	Organisationserl	812	N	MASC;*COMP
 L	Ortszuschl	50	N	MASC;*COMP
-L	Staatsaufbau	169	N	MASC;*COMP
+L	Staatsaufbau	170	N	MASC;*COMP
 L	Haupthandelspartner	2	N	MASC;*COMP
 L	Kantonsparlament	4	N	NEUT;*COMP
 L	Sachstandsbericht	4	N	MASC;*COMP
@@ -46829,7 +46831,7 @@ L	Ausformulierung	0	N	FEM;*COMP
 L	Überlebensfähigkeit	0	N	FEM;*COMP
 L	Treppent	141	N	MASC;*COMP
 L	Kohlenstoffkette	1	N	FEM;*COMP
-L	Tanzsportverb	170	N	MASC;*COMP
+L	Tanzsportverb	168	N	MASC;*COMP
 L	Verfassungskrise	1	N	FEM;*COMP
 L	Eigenrotation	0	N	FEM;*COMP
 L	Wirtschaftsgymnasi	30	N	NEUT;*COMP
@@ -48059,7 +48061,7 @@ L	Balkontür	0	N	FEM
 L	Bildseite	1	N	FEM
 L	Blütenb	214	N	MASC
 L	Bockw	332	N	FEM
-L	Bootsbau	169	N	MASC
+L	Bootsbau	170	N	MASC
 L	Brechstange	1	N	FEM
 L	Brigadier	8	N	MASC
 L	Bürgerpflicht	0	N	FEM
@@ -50012,7 +50014,7 @@ L	Zielkonflikt	4	N	MASC;*COMP
 L	Kontaktstelle	1	N	FEM;*COMP
 L	Bildungsabschl	98	N	MASC;*COMP
 L	Bergw	1854	N	MASC
-L	Flaschenz	168	N	MASC
+L	Flaschenz	169	N	MASC
 L	Gemeinschaftsr	59	N	MASC
 L	Götterbild	34	N	NEUT
 L	Kartenwerk	4	N	NEUT
@@ -50257,7 +50259,7 @@ L	Ausguck	23	N	MASC
 L	Bahnhofspl	38	N	MASC
 L	Banachr	59	N	MASC
 L	Beamtenapparat	23	N	MASC
-L	Begleitb	170	N	MASC
+L	Begleitb	168	N	MASC
 L	Beikl	127	N	MASC
 L	Beistandspakt	19	N	MASC
 L	Betonst	1828	N	MASC
@@ -50333,7 +50335,7 @@ L	Primar	9	N	MASC
 L	Primelement	4	N	NEUT
 L	Quantenzust	273	N	MASC
 L	Quästor	25	N	MASC
-L	Rachefeldz	168	N	MASC
+L	Rachefeldz	169	N	MASC
 L	Rückenlehne	1	N	FEM
 L	Sachwörterb	183	N	NEUT
 L	Sandelh	713	N	NEUT
@@ -51507,7 +51509,7 @@ L	Gerichtsorganisation	0	N	FEM;*COMP
 L	Aussenpolitik	0	N	FEM;*COMP
 L	Feldstraße	1	N	FEM;*COMP
 L	Ratswahl	0	N	FEM;*COMP
-L	Wortabst	170	N	MASC;*COMP
+L	Wortabst	168	N	MASC;*COMP
 L	Blattunterseite	1	N	FEM;*COMP
 L	Schadensf	66	N	MASC;*COMP
 L	Ruhepotential	9	N	NEUT;*COMP
@@ -51819,7 +51821,7 @@ L	statuier	24	V
 L	unerfreulich	6	ADJ	
 L	anglisier	17	V	
 L	Vestisch	4	N	MASC;*COMP
-L	Einrichtungsgegenst	170	N	MASC
+L	Einrichtungsgegenst	168	N	MASC
 L	Energiekonzern	23	N	MASC
 L	Korruptionsvorw	353	N	MASC
 L	Zeitungsbericht	4	N	MASC
@@ -52821,7 +52823,7 @@ L	Reibungskr	68	N	FEM
 L	Retabel	2	N	NEUT
 L	Rosshaar	4	N	NEUT
 L	Ruinenst	60	N	FEM
-L	Rückbez	168	N	MASC
+L	Rückbez	169	N	MASC
 L	Sakramentsh	44	N	NEUT
 L	Samenm	449	N	MASC
 L	Satellitenempf	62	N	MASC
@@ -53407,7 +53409,7 @@ L	Fehmarnbelt	36	PROPN	MASC;PLACE
 L	Feigenbl	122	N	NEUT
 L	Feuerh	154	N	NEUT
 L	Filmpremiere	1	N	FEM
-L	Finanzvorst	170	N	MASC
+L	Finanzvorst	168	N	MASC
 L	Finanzwissenschaft	5	N	FEM
 L	Flaschenpost	0	N	FEM
 L	Fleischw	332	N	FEM
@@ -57729,7 +57731,7 @@ L	Altstadtbereich	4	N	MASC;NEUT;*COMP
 L	Bedeutungsverschiebung	0	N	FEM;*COMP
 L	Stiftsbibliothek	0	N	FEM;*COMP
 L	Reichsbahndirektion	0	N	FEM;*COMP
-L	Versuchsaufbau	169	N	MASC;*COMP
+L	Versuchsaufbau	170	N	MASC;*COMP
 L	Kosteneffizienz	0	N	FEM;*COMP
 L	Transmissionsgrad	4	N	MASC;*COMP
 L	Modulationsfrequenz	0	N	FEM;*COMP
@@ -57837,7 +57839,7 @@ L	Nordtribüne	1	N	FEM;*COMP
 L	Sinustachykardie	5	N	FEM;*COMP
 L	Versicherungskennzeichen	10	N	NEUT;*COMP
 L	Bundeswehrverwaltung	0	N	FEM;*COMP
-L	Augenabst	170	N	MASC;*COMP
+L	Augenabst	168	N	MASC;*COMP
 L	Nibelungenbrücke	1	N	FEM;*COMP
 L	Verkehrsfreigabe	1	N	FEM;*COMP
 L	Infraschallpegel	2	N	MASC;*COMP
@@ -58337,7 +58339,7 @@ L	Nistk	814	N	MASC
 L	Norne	1	N	FEM
 L	OG	8	N	NEUT
 L	Orca	8	N	MASC
-L	Prachtbau	169	N	MASC
+L	Prachtbau	170	N	MASC
 L	Preisnachl	1072	N	MASC
 L	Prozentzahl	0	N	FEM
 L	Radiogerät	4	N	NEUT
@@ -58553,7 +58555,7 @@ L	Kulturleistung	0	N	FEM
 L	Kurdistan	11	PROPN	NEUT;PLACE
 L	Kurznachricht	0	N	FEM
 L	Körpers	1814	N	MASC
-L	Lagerbest	170	N	MASC
+L	Lagerbest	168	N	MASC
 L	Landesbeauftragte	21	N	MASC
 L	Lebensmittelpreis	20	N	MASC
 L	Literaturhinweis	37	N	MASC
@@ -58987,7 +58989,7 @@ L	Tieflage	1	N	FEM;*COMP
 L	Kriegsszene	1	N	FEM;*COMP
 L	Spartenkan	197	N	MASC;*COMP
 L	Hierarche	1	N	FEM;*COMP
-L	Hochhausbau	169	N	MASC;*COMP
+L	Hochhausbau	170	N	MASC;*COMP
 L	Hilfeersuche	1	N	FEM;*COMP
 L	Adelsbezeichnung	0	N	FEM;*COMP
 L	Instrumentalwerk	4	N	NEUT;*COMP
@@ -59186,7 +59188,7 @@ L	Homilie	1	N	FEM
 L	Hybridantrieb	4	N	MASC
 L	Jugendch	604	N	MASC
 L	Keimdrüse	1	N	FEM
-L	Lyrikb	170	N	MASC
+L	Lyrikb	168	N	MASC
 L	Machtapparat	19	N	MASC
 L	Mischkonzern	13	N	MASC
 L	Mutterh	44	N	NEUT
@@ -59494,7 +59496,7 @@ L	Männerübersch	53	N	MASC
 L	Nachprüfung	0	N	FEM
 L	Nahrungsbedarf	4	N	MASC
 L	Namensliste	1	N	FEM
-L	Namensz	168	N	MASC
+L	Namensz	169	N	MASC
 L	Nichtterminalsymbol	23	N	NEUT
 L	Nocturne	29	N	FEM;NEUT
 L	Nährstoffm	403	N	MASC
@@ -59558,7 +59560,7 @@ L	Sonnenblumenöl	45	N	NEUT
 L	Sonntagsbl	122	N	NEUT
 L	Speisebrei	19	N	MASC
 L	Spielfläche	1	N	FEM
-L	Sportvorst	170	N	MASC
+L	Sportvorst	168	N	MASC
 L	Sprachkompetenz	0	N	FEM
 L	Sprungschanze	1	N	FEM
 L	Stadtratssitzung	0	N	FEM
@@ -59572,7 +59574,7 @@ L	Stoffel	2	N	MASC
 L	Strafaktion	0	N	FEM
 L	Strafkammer	1	N	FEM
 L	Sturmhaube	1	N	FEM
-L	Sturzfl	168	N	MASC
+L	Sturzfl	169	N	MASC
 L	Suchaktion	0	N	FEM
 L	Säuregehalt	4	N	MASC
 L	Südwind	4	N	MASC
@@ -61249,7 +61251,7 @@ L	Reisekönigt	164	N	NEUT;*COMP
 L	Königserhebung	0	N	FEM;*COMP
 L	Mitgliederbefragung	0	N	FEM;*COMP
 L	Sicherheitsausrüstung	0	N	FEM;*COMP
-L	Grundaufbau	169	N	MASC;*COMP
+L	Grundaufbau	170	N	MASC;*COMP
 L	Magnetkompass	20	N	MASC;*COMP
 L	Vollkreis	20	N	MASC;*COMP
 L	Plattencover	312	N	NEUT;*COMP
@@ -61675,7 +61677,7 @@ L	Erfahrungssch	38	N	MASC;*COMP
 L	Visumfreiheit	0	N	FEM;*COMP
 L	Ordensgener	797	N	MASC;*COMP
 L	Handelsministeri	30	N	NEUT;*COMP
-L	Verwaltungsaufbau	169	N	MASC;*COMP
+L	Verwaltungsaufbau	170	N	MASC;*COMP
 L	Wasseranteil	4	N	MASC;*COMP
 L	Frequenzauflösung	0	N	FEM;*COMP
 L	Frequenzänderung	0	N	FEM;*COMP
@@ -63071,7 +63073,7 @@ L	Funkl	325	N	NEUT
 L	Fusionsreaktor	25	N	MASC
 L	Geisterst	60	N	FEM
 L	Geldquelle	1	N	FEM
-L	Gemeindebau	169	N	MASC
+L	Gemeindebau	170	N	MASC
 L	Geschmacksverstärker	2	N	MASC
 L	Hirschk	897	N	FEM
 L	Junktor	25	N	MASC
@@ -63218,7 +63220,7 @@ L	Gefängniszelle	1	N	FEM
 L	Gehr	873	N	MASC
 L	Geldvermögen	10	N	NEUT
 L	Geldwesen	7	N	NEUT
-L	Geleitz	168	N	MASC
+L	Geleitz	169	N	MASC
 L	Genussystem	9	N	NEUT
 L	Geothermiekraftwerk	13	N	NEUT
 L	Gewalteinwirkung	0	N	FEM
@@ -64398,7 +64400,7 @@ L	Roster	2	N	NEUT
 L	Routenplaner	2	N	MASC
 L	Rummelpl	38	N	MASC
 L	Röckchen	10	N	NEUT
-L	Sachst	170	N	MASC
+L	Sachst	168	N	MASC
 L	Saisontreffer	2	N	MASC
 L	Samenspender	2	N	MASC
 L	Samstagmittag	9	N	MASC
@@ -64832,7 +64834,7 @@ L	Frauenfußballmannschaft	0	N	FEM;*COMP
 L	Immobilienverwaltung	0	N	FEM;*COMP
 L	Kultzentr	30	N	NEUT;*COMP
 L	Zeichenform	0	N	FEM;*COMP
-L	Zuckerrohranbau	169	N	MASC;*COMP
+L	Zuckerrohranbau	170	N	MASC;*COMP
 L	Interimsabkommen	10	N	NEUT;*COMP
 L	Fahrgastbetrieb	4	N	MASC;*COMP
 L	Reaktionsmuster	2	N	NEUT;*COMP
@@ -65829,7 +65831,7 @@ L	Lagerfläche	1	N	FEM
 L	Lappalie	1	N	FEM
 L	Plauderei	0	N	FEM
 L	Revisor	25	N	MASC
-L	Sozialverb	170	N	MASC
+L	Sozialverb	168	N	MASC
 L	Stadtfarbe	1	N	FEM
 L	Tochterzelle	1	N	FEM
 L	kleide	242	V	
@@ -66562,7 +66564,7 @@ L	Tatze	1	N	FEM
 L	Technokrat	15	N	MASC
 L	Tonscherbe	1	N	FEM
 L	Triumvir	1552	N	MASC
-L	Truppenverb	170	N	MASC
+L	Truppenverb	168	N	MASC
 L	Trümmerfrau	0	N	FEM
 L	Töten	7	N	NEUT
 L	Universalie	1	N	FEM
@@ -68692,7 +68694,7 @@ L	Fumarole	1	N	FEM
 L	Funktionstaste	1	N	FEM
 L	Fünf	0	N	FEM
 L	Gaslampe	1	N	FEM
-L	Grabbau	169	N	MASC
+L	Grabbau	170	N	MASC
 L	Grenzbefestigung	0	N	FEM
 L	Hakenkreuzfahne	1	N	FEM
 L	Handelsverbindung	0	N	FEM
@@ -68811,7 +68813,7 @@ L	Wikinger	2	N	MASC
 L	Wild	46	N	NEUT
 L	Wüstenregion	0	N	FEM
 L	Zuckerrohrplantage	1	N	FEM
-L	Zweckbau	169	N	MASC
+L	Zweckbau	170	N	MASC
 L	Zwillingsgeburt	0	N	FEM
 L	aalglatt	14	ADJ	
 L	dunk	3176	V	
@@ -72606,7 +72608,7 @@ L	Abwerbung	0	N	FEM
 L	Abzieher	2	N	MASC
 L	Accountant	86	N	MASC
 L	Acerola	22	N	FEM
-L	Achsabst	170	N	MASC
+L	Achsabst	168	N	MASC
 L	Achtstundentag	4	N	MASC
 L	Adams	661	N	MASC
 L	Adebar	9	N	MASC

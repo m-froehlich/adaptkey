@@ -189,4 +189,5 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
 ### 2026-12-27 — "Zwischenstand" (D-696)
 - **Found by:** the first device round of proofreading (D-673): "Zwischensta nd" could not be joined, since the word was missing. Added on the user's
   request with its family as pack version 77. Build published packs with `build_pack.py`; the old `de/build_zip.py` leaves out the data level.
-- **Still missing,** found next to it: "Zwischensumme", "Bearbeitungsstand". They wait for the next round.
+- **Added next,** as pack version 78, again on the user's request: "Zwischensumme" and "Bearbeitungsstand" with their families, found while adding
+  "Zwischenstand".
