@@ -305,7 +305,16 @@ after "Frau", "Herr" and the like, nor unknown capitalised words that come up tw
 "gezählt", "Strasse"). Pairs of this kind could be a source of their own. "hatte"/"hätte" is the danger there, since both are often right.
 
 **Cost:** 151 tokens per sentence. The sentence is read once and all variants of all words are compared in shared batches; asking for each word
-on its own took 566. With the 7.5 ms per token of a Pixel 9a that is about 1.1 s per sentence, extrapolated, not measured.
+on its own took 566.
+
+**First run on the phone, 2026-12-26 (Pixel 9a, measuring app 1.3): too slow.** The 335 sentences of the example texts with errors were not
+finished after 15 minutes, so a sentence took more than 2.5 s on average instead of the 1.1 s extrapolated here. Battery 29.1 to 38.6 °C, thermal status 1,
+1,029 mA under load against 176 mA idle. The app lost its details at the time limit.
+
+**Consequence, 2026-12-27:** most variants fail right after the changed word, so only those that are not behind after two more tokens are read on, and
+hopeless ones are dropped a little earlier. That needs 72 instead of 151 tokens per sentence. Measured again completely: 260 instead of 261 of the 330
+errors, the same 10 false alarms; the self-written texts are equal or one better. The model can now also be loaded with the weight copy
+(370 MB more RAM, `loadModel( weightCopy )`), which `llm-integration.md` foresees for the open panel. Measuring app 1.4 compares both on the phone.
 
 **Code:** package `proofread` (`ProofreadText`: which words; `ProofreadAlternatives`: which alternatives; `ProofreadChecker`: findings),
 `assets/proofread/de.tsv` (confusion sets, opening, titles), `LlmSession.scoreSentence`.
@@ -343,5 +352,5 @@ already carries one.
 - Phase 0: the look, the bar/progress placement, "previous correction", the button on unreadable fields, the entry point on
   narrow rows.
 - Phase 0: incognito fields (offer the panel vs. hide it). The whole-field read goes one step beyond the current-line read.
-- M2: latency, outliers and heat on the phone for a whole text; umlaut pairs as a further source of alternatives (§8.2).
+- M2: latency, outliers and heat on the phone for a whole text, with and without the weight copy; umlaut pairs as a further source of alternatives (§8.2).
 - Editor compatibility of the apply (styles and undo across `setSelection` + `commitText`), checked per device round.
