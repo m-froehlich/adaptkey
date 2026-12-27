@@ -4,8 +4,8 @@
 proofread-panel.md nach den Empfehlungen überarbeiten"). Both preconditions of §2 stand. M1 and the desktop part of M2 are implemented since
 2026-12-26 (§8.2), without any effect in the app yet; the release gate of §8 is met on the desktop. The phone needs
 0.6 to 1 s per sentence. The panel (M3 to M5) is implemented
-since 2026-12-27 in 1.6.15, with texts in all languages; the device round is pending. Learning (§5.1) follows in 1.6.16.
-Open: the catalog entry (M6).**
+since 2026-12-27 in 1.6.15, with texts in all languages. Learning (§5.1) came in 1.6.16, English and more kinds of errors in 1.6.17; the user
+confirmed both on the phone on 2026-12-27. The catalog entry (M6) is in 1.6.18. Open: further languages (§8.4).**
 
 Origin: the 2026-12-21 gap-analysis row "Rewrite/proofread selected text via the mini-LLM"
 (`doc/analysis/feature-gap-vs-mainstream-keyboards.md`), evolved over two planning chat rounds. The bar-level
@@ -95,7 +95,7 @@ Two hard preconditions. Until both stand, nothing is built here:
 Gates checked fresh when the button is tapped: a model installed, C-06 not DISABLED, battery-saver mode off, the
 active language unlocked (§4.5), never a password field (D-650 (Password Field Hygiene); the button hides
 there). The incognito stance follows D-669 (Incognito Flag Compliance): inference on the user's own visible text is
-allowed; whether that covers a WHOLE-field read is confirmed at Phase 0 (§12).
+allowed. That covers the whole field too (the user's decision, 2026-12-27): proofreading is offered in incognito fields and learns nothing there.
 
 **No learning from reading:** checking a text teaches nothing, and no log entry carries field text. Only what the user decides in the panel has
 consequences for the dictionary, see §5.1. Nothing runs proactively; the pipeline starts only when the user opens the panel.
@@ -437,7 +437,8 @@ Dutch are the most promising next ones; languages with many forms per word (Finn
 - **M3:** field read, snapshot, length cap, gates; progress bar, cancel, time limit.
 - **M4:** the review state: CORRECTED/REJECTED, the pair, navigation, retyping a word, the setting for the struck-through original.
 - **M5:** diff apply, stale guard, undo chip, caret restore.
-- **M6:** strings in all locales, feature-catalog entry (the D-661 pattern) once the release slot is known.
+- **M6 (done 2026-12-27, 1.6.18):** strings in all locales, feature-catalog entry (the D-661 pattern). On the user's call it is prominent: the second
+  entry of the first section, right below the adaptive touch model. Its text names the languages, so each further language changes it in all locales.
 
 ## 11. Strings (all locales)
 
@@ -450,6 +451,5 @@ New strings: 1) the panel title ("Korrekturlesen"), 2) the length-cap note (plac
 
 - Phase 0: the button on unreadable fields (now a message), the entry point on
   narrow rows.
-- Phase 0: incognito fields (offer the panel vs. hide it). The whole-field read goes one step beyond the current-line read.
 - M2: the time for the dictionary lookups on the phone, measured with the first panel; umlaut pairs as a further source of alternatives (§8.2).
 - Editor compatibility of the apply (styles and undo across `setSelection` + `commitText`), checked per device round.
