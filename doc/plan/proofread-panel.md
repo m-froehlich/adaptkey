@@ -5,7 +5,8 @@ proofread-panel.md nach den Empfehlungen überarbeiten"). Both preconditions of 
 2026-12-26 (§8.2), without any effect in the app yet; the release gate of §8 is met on the desktop. The phone needs
 0.6 to 1 s per sentence. The panel (M3 to M5) is implemented
 since 2026-12-27 in 1.6.15, with texts in all languages. Learning (§5.1) came in 1.6.16, English and more kinds of errors in 1.6.17; the user
-confirmed both on the phone on 2026-12-27. The catalog entry (M6) is in 1.6.18. Open: further languages (§8.4).**
+confirmed both on the phone on 2026-12-27. The catalog entry (M6) is in 1.6.18. Since 1.6.19 26 of the
+32 languages are unlocked (§8.5). Open: their speed on the phone, and six languages the model knows too little.**
 
 Origin: the 2026-12-21 gap-analysis row "Rewrite/proofread selected text via the mini-LLM"
 (`doc/analysis/feature-gap-vs-mainstream-keyboards.md`), evolved over two planning chat rounds. The bar-level
@@ -159,7 +160,7 @@ meaning of correct ones (§8).
 
 ### 4.5 Languages
 
-German and, since 1.6.17, English. The active keyboard language decides; a language without a language file, form data and a passed
+26 languages since 1.6.19 (§8.5), before that German and English. The active keyboard language decides; a language without a language file, form data and a passed
 measurement does not offer the button. What a further one needs: §8.4.
 
 ### 4.6 Runtime, progress, cancel
@@ -415,8 +416,80 @@ All 32 languages have the word families since D-688, and the code knows no langu
 3. **The measurement** with `ProofreadMeasurementTest` (`PROOFREAD_LANGUAGE`), then rules for what stands out, as with the English participle.
 4. **The gate of §8.** A language that misses it does not get the button.
 
-The model knows the languages differently well, see the measured limits of autocorrect in `llm-autocorrect-glide.md`. French, Spanish, Italian, Portuguese and
-Dutch are the most promising next ones; languages with many forms per word (Finnish, Hungarian, Turkish) are the most doubtful and also the slowest.
+The model knows the languages differently well, see the measured limits of autocorrect in `llm-autocorrect-glide.md`. What came out of it: §8.5.
+
+### 8.5 All languages, 2026-12-27
+
+The user put example texts for all 32 languages into `doc/examples/texts` (ten pairs each, about 3,000 words and 300 errors) and asked for all
+languages at once. 30 language files were written; rules and limits were chosen on the texts 01 to 07 only (a third of the words). The texts 08 to 10 were measured
+once at the end and gave practically the same values, so nothing was fitted to the texts. After that only small things were changed: marks in German, the limits of
+Croatian, and pairs of words left out in Greek and Tagalog. The typing errors of the French, Italian, Spanish, Portuguese, Romanian and Dutch texts had been looked at before.
+
+**26 languages are unlocked since 1.6.19.** Six stay locked, their files wait in `app/src/test/resources/proofread/locked`: the button does not appear there.
+
+| Language | one word wrong, fixed | false alarms per 200 words | texts 08 to 10 alone | spaces | tokens per sentence |
+|---|---|---|---|---|---|
+| Italian | 282/315 (90 %) | 0.12 | 90 % / 0.18 | 19/21 | 75 |
+| Spanish | 293/329 (89 %) | 0.17 | 89 % / 0.17 | 20/26 | 61 |
+| Indonesian | 263/297 (89 %) | 0.00 | 89 % / 0.00 | 16/18 | 50 |
+| French | 282/319 (88 %) | 0.06 | 89 % / 0.09 | 25/28 | 68 |
+| Russian | 234/267 (88 %) | 0.14 | 86 % / 0.11 | 12/19 | 77 |
+| Malay | 247/287 (86 %) | 0.13 | 87 % / 0.20 | 29/30 | 54 |
+| Portuguese | 266/313 (85 %) | 0.18 | 86 % / 0.09 | 19/28 | 68 |
+| German | 277/330 (84 %) | 0.69 | 83 % / 0.71 | 18/21 | 74 |
+| Dutch | 274/328 (84 %) | 0.17 | 83 % / 0.17 | 25/28 | 65 |
+| Polish | 226/272 (83 %) | 0.42 | 82 % / 0.43 | 14/16 | 81 |
+| Ukrainian | 227/275 (83 %) | 0.34 | 82 % / 0.41 | 12/18 | 88 |
+| Romanian | 248/308 (81 %) | 0.24 | 82 % / 0.28 | 20/27 | 68 |
+| Czech | 219/271 (81 %) | 0.21 | 79 % / 0.21 | 16/19 | 97 |
+| English | 277/344 (81 %) | 0.05 | 78 % / 0.08 | 7/21 | 44 |
+| Swedish | 247/319 (77 %) | 0.52 | 76 % / 0.44 | 24/26 | 73 |
+| Slovak | 207/270 (77 %) | 0.42 | 77 % / 0.55 | 12/17 | 73 |
+| Greek | 232/306 (76 %) | 0.06 | 75 % / 0.09 | 20/22 | 155 |
+| Finnish | 199/264 (76 %) | 0.36 | 76 % / 0.34 | 12/16 | 61 |
+| Danish | 242/321 (75 %) | 0.47 | 74 % / 0.63 | 17/20 | 71 |
+| Lithuanian | 182/243 (75 %) | 0.85 | 78 % / 0.97 | 11/17 | 90 |
+| Turkish | 174/236 (74 %) | 0.23 | 72 % / 0.36 | 18/25 | 47 |
+| Tagalog | 235/329 (71 %) | 0.45 | 66 % / 0.43 | 17/24 | 76 |
+| Croatian | 205/289 (71 %) | 0.13 | 71 % / 0.10 | 19/19 | 57 |
+| Hungarian | 185/261 (71 %) | 0.84 | 71 % / 0.98 | 15/24 | 76 |
+| Latvian | 184/263 (71 %) | 0.49 | 71 % / 0.55 | 13/20 | 114 |
+| Norwegian | 221/314 (71 %) | 0.23 | 71 % / 0.37 | 18/24 | 76 |
+| Bosnian | 173/267 (65 %) | 0.47 | 67 % / 0.20 | 22/32 | 60 |
+| Azerbaijani | 153/247 (62 %) | 0.51 | 63 % / 0.46 | 11/27 | 108 |
+| Serbian | 169/280 (60 %) | 0.26 | 57 % / 0.31 | 15/23 | 81 |
+| Estonian | 142/270 (53 %) | 0.21 | 55 % / 0.32 | 15/23 | 61 |
+| Uzbek | 131/258 (51 %) | 0.57 | 54 % / 0.56 | 6/20 | 70 |
+| Swahili | 89/265 (34 %) | 0.78 | 39 % / 0.98 | 7/17 | 67 |
+
+- **Close to the gate:** Croatian, Latvian, Norwegian, Hungarian and Tagalog reach 70 to 71 %. With 300 errors that is uncertain by about 3 points; Tagalog has only
+  66 % in the texts 08 to 10.
+- **Locked:** Bosnian, Serbian, Azerbaijani, Estonian, Uzbek, Swahili. The model knows them too little, and the dictionaries of Uzbek and Swahili miss 12 % of the words.
+- **Not measured on the phone.** By the German values (74 tokens, 0.63 to 0.97 s per sentence) most languages stay below 1 s, Latvian and Czech are close to it, and
+  Greek (155 tokens) probably needs 1.3 to 2 s.
+- The texts contain slips of the finger. They say little about wrong cases and agreement, which are hardly asked for outside German and English.
+
+**What is different from German**, each a line of the language file:
+
+| Line | Reason |
+|---|---|
+| `forms near` or `none` | other forms of a word found nearly nothing (3 of 650 errors) and caused nearly all false alarms. Only those one slip away are asked for, with a limit of 8, or none where words have many forms |
+| `limit` | limits per source. Unknown words need 4.5 where the dictionary is good, 6 where it misses more than 3 % of the words |
+| `elision` | "l'ampoule" is checked without the "l'" |
+| `ending` | endings that sound alike: "manger", "mangé" |
+| `capital` | polite forms with a capital letter are no error |
+| `signs`, `space`, `locale` | the apostrophe of Ukrainian, the letters above the space bar of other scripts, the Turkish i |
+
+**New for all languages:**
+
+- A word that exists with marks only ("citam") is always reported, even against the model: many people leave the marks out, and it has read their texts. In 80,000 right
+  words this was wrong 14 times. With a capital letter it must be a common word ("Hochbett" is not "Höchbett").
+- Verb forms are compared by all their tenses, not only present and past; "era" is no alternative to "è".
+- The first letter may be wrong or missing. The parts of a word with hyphens are checked if neither they nor the whole are known.
+- An unknown word is reported even if its neighbour is wrong, too.
+- Pairs that are both right in most sentences (tense, person, yes and no) do not belong into a language file, nor do whole paradigms of pronouns.
+
+German has 277 of 330 (84 %) now, but 0.69 instead of 0.58 false alarms per 200 words; English is unchanged within one finding.
 
 ## 9. Deliberately out of scope (kept on file)
 
@@ -438,8 +511,8 @@ Dutch are the most promising next ones; languages with many forms per word (Finn
 - **M4:** the review state: CORRECTED/REJECTED, the pair, navigation, retyping a word, the setting for the struck-through original.
 - **M5:** diff apply, stale guard, undo chip, caret restore.
 - **M6 (done 2026-12-27, 1.6.18):** strings in all locales, feature-catalog entry (the D-661 pattern). On the user's call it stands in the
-  first section, after the next-word prediction. Its closing words name German and English; once the further languages are in, they are dropped in all
-  locales (the user's wish). Example word pairs such as "das/dass" stand only in the German and English text, the others stay general.
+  first section, after the next-word prediction. Its closing words named German and English until 1.6.19;
+  now only the texts of the six locked languages say that it is not available there yet. Example word pairs such as "das/dass" stand only in the German and English text, the others stay general.
 
 ## 11. Strings (all locales)
 
