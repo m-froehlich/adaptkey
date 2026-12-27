@@ -1,12 +1,9 @@
 # AdaptKey — Plan: the Proofread Panel ("Korrekturlesen") — whole-field offline proofreading by comparing alternatives with the mini-LLM (D-673)
 
-**Status: OPEN — plan created 2026-12-22 (D-673), technique revised 2026-12-24 on the user's go ("Ja,
-proofread-panel.md nach den Empfehlungen überarbeiten"). Both preconditions of §2 stand. M1 and the desktop part of M2 are implemented since
-2026-12-26 (§8.2), without any effect in the app yet; the release gate of §8 is met on the desktop. The phone needs
-0.6 to 1 s per sentence. The panel (M3 to M5) is implemented
-since 2026-12-27 in 1.6.15, with texts in all languages. Learning (§5.1) came in 1.6.16, English and more kinds of errors in 1.6.17; the user
-confirmed both on the phone on 2026-12-27. The catalog entry (M6) is in 1.6.18. Since 1.6.19 26 of the
-32 languages are unlocked (§8.5). Open: their speed on the phone, and six languages the model knows too little.**
+**Status: DONE — closed by the user on 2026-12-27. Plan created 2026-12-22 (D-673), technique revised 2026-12-24. The panel is in the app since 1.6.15,
+learning (§5.1) since 1.6.16, more kinds of errors and English since 1.6.17, the catalog entry since 1.6.18, 26 of the 32 languages since 1.6.19 (§8.5). The user
+confirmed 1.6.16 and 1.6.17 on the phone; the further languages were measured on the desktop only. Bosnian, Serbian, Azerbaijani, Estonian, Uzbek and Swahili miss
+the gate and stay locked (the user's decision). What was left open is listed in §12.**
 
 Origin: the 2026-12-21 gap-analysis row "Rewrite/proofread selected text via the mini-LLM"
 (`doc/analysis/feature-gap-vs-mainstream-keyboards.md`), evolved over two planning chat rounds. The bar-level
@@ -523,6 +520,10 @@ New strings: 1) the panel title ("Korrekturlesen"), 2) the length-cap note (plac
 
 ## 12. Open points
 
+Not pursued when the plan was closed; each one is worth a look only if it shows up in use.
+
+- The speed of the further languages on the phone, above all Greek (§8.5).
+- The six locked languages: a better model or, for Uzbek and Swahili, a larger dictionary first (§8.5).
 - Phase 0: the button on unreadable fields (now a message), the entry point on
   narrow rows.
 - M2: the time for the dictionary lookups on the phone, measured with the first panel; umlaut pairs as a further source of alternatives (§8.2).
