@@ -42,6 +42,20 @@ class ProofreadCheckerTest {
     }
     
     @Test
+    fun `a frequent slip needs less evidence and wins against its neighbour`() {
+        val slips = checkNotNull(ProofreadLanguage.parse("opening\tText.\nslip\tdas dass\nset\tden dem"))
+        val checker = ProofreadChecker("Ich weiß, das den Leuten.", slips, Abbreviations.GERMAN, ProofreadAlternatives(ProofreadMeasurementTest.STORE, slips)) { _, _, variants ->
+            FormScores.Scored(variants.map { if (it.word == "dass") 3.4f else if (it.word == "dem") 4.4f else -9f })
+        }
+        assertEquals(listOf("das@10>dass"), findings(checker))
+    }
+    
+    @Test
+    fun `a space inside a word is one finding`() {
+        assertEquals(listOf("Zwischensta nd@4>Zwischenstand"), findings(checker("Der Zwischensta nd hier.") { if (it == "Der Zwischenstand hier.") 12f else 7f }))
+    }
+    
+    @Test
     fun `the model reads the opening and one line`() {
         findings(checker("Hallo  Frau Berger,\nich hoffe,\tdas 😀 passt.") { 0f })
         assertEquals("\nText.|Hallo  Frau Berger, ich hoffe, das    passt.", question)

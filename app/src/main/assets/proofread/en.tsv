@@ -1,0 +1,70 @@
+# D-673 (Proofread Panel): what proofreading knows about English besides the dictionary. See de.tsv for the kinds of lines.
+opening	This text is written in English and has been proofread carefully. Spelling and grammar are correct.
+title	Mr Mrs Ms Miss Dr Prof Professor Uncle Aunt
+slip	your you're
+slip	its it's
+slip	it's its
+slip	then than
+slip	there their
+slip	their there
+slip	loose lose
+slip	to too
+slip	isnt isn't
+slip	arent aren't
+slip	wasnt wasn't
+slip	werent weren't
+slip	dont don't
+slip	doesnt doesn't
+slip	didnt didn't
+slip	cant can't
+slip	couldnt couldn't
+slip	wont won't
+slip	wouldnt wouldn't
+slip	shouldnt shouldn't
+slip	havent haven't
+slip	hasnt hasn't
+slip	hadnt hadn't
+slip	im I'm
+slip	ive I've
+slip	youre you're
+slip	theyre they're
+slip	thats that's
+slip	whats what's
+slip	lets let's
+set	your you're
+set	its it's
+set	their there they're
+set	then than
+set	to too two
+set	lose loose
+set	whose who's
+set	were where we're
+set	of off
+set	a an
+set	affect effect
+set	accept except
+set	quite quiet
+set	weather whether
+set	i I
+set	I me my
+set	he him his
+set	she her
+set	we us our
+set	they them their
+set	is are
+set	was were
+set	has have
+set	this these
+set	that those
+set	much many
+set	less fewer
+set	past passed
+set	know now
+set	no know
+set	hear here
+set	buy by
+set	right write
+set	piece peace
+set	break brake
+set	advice advise
+set	from form

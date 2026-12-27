@@ -38,6 +38,10 @@ object ProofreadText {
     /** A line of at most so many words that ends with a comma is a salutation ("Hallo Frau Berger,"). */
     private const val SALUTATION_WORDS = 6
     
+    private const val APOSTROPHES = "'’"
+    private const val MIN_SLIPPED = 4
+    private const val MIN_PART = 3
+    
     private const val TERMINATORS = ".!?…"
     
     /**
@@ -67,7 +71,7 @@ object ProofreadText {
             }
             end = token.range.last + 1
             val word = token.value.trim { !it.isLetterOrDigit() }
-            if (isPlainWord(word) && previous !in titles && !isInSalutation(text, at)) {
+            if ((isPlainWord(word) || isSlippedWord(word)) && previous !in titles && !isInSalutation(text, at)) {
                 words.add(ProofreadWord(word, at + token.value.indexOf(word), isNew))
             }
             previous = word.lowercase()
@@ -78,8 +82,29 @@ object ProofreadText {
         return sentences
     }
     
-    /** Letters only, and no capitals but the first: neither an address, a number, "check-in" nor "USB". */
+    /** Letters only, and no capitals but the first: neither an address, a number, "check-in" nor "USB". See also [isSlippedWord]. */
     private fun isPlainWord(word: String): Boolean = word.isNotEmpty() && word.all { it.isLetter() } && word.drop(1).none { it.isUpperCase() }
+    
+    /**
+     * A word with one wrong key in it ("entschu'digen", "W8rt") or without the space before a noun ("dieserStelle"). Not the short forms of
+     * a language ("geht's", "l'eau") and nothing that begins or ends with the sign.
+     */
+    private fun isSlippedWord(word: String): Boolean {
+        val signs = word.indices.filter { !word[it].isLetter() }
+        val sign = signs.singleOrNull()
+        return if (signs.isEmpty()) {
+            // One capital inside, letters on both sides of it.
+            val capitals = word.indices.filter { it > 0 && word[it].isUpperCase() }
+            capitals.singleOrNull()?.let { it >= MIN_PART && word.length - it >= MIN_PART } == true
+        } else {
+            val isInside = when {
+                sign == null -> false
+                word[sign].isDigit() -> sign > 0 && word.length - sign > 2
+                else -> word[sign] in APOSTROPHES && sign > 2 && word.length - sign > 3
+            }
+            isInside && word.length >= MIN_SLIPPED && word.drop(1).none { it.isUpperCase() }
+        }
+    }
     
     private fun isInSalutation(text: String, at: Int): Boolean {
         val lineEnd = text.indexOf('\n', at)

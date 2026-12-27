@@ -1,9 +1,16 @@
 # D-673 (Proofread Panel): what proofreading knows about German besides the dictionary.
 # opening: the text the mini-LLM reads first, so that it expects careful German
 # title:   the word after one of these is a name
+# slip:    a word and the ones that are meant by it remarkably often; they need less evidence than others
 # set:     words that are often confused with each other; also the cases of one personal pronoun, never another person
 opening	Dieser Text ist auf Deutsch geschrieben und wurde sorgfältig geprüft. Rechtschreibung und Grammatik sind richtig.
 title	Frau Herr Herrn Familie Dr Doktor Professor Prof Onkel Tante
+slip	das dass
+slip	seid seit
+slip	seit seid
+slip	wen wenn
+slip	den denn
+slip	wider wieder
 set	das dass
 set	seid seit
 set	den denn

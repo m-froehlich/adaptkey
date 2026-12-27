@@ -38,6 +38,12 @@ class ProofreadTextTest {
     }
     
     @Test
+    fun `words with one wrong key in them are checked, short forms are not`() {
+        assertEquals(listOf(listOf("Sie", "entschu'digen", "W8rt", "dieserStelle")), words("Sie entschu'digen W8rt dieserStelle"))
+        assertEquals(listOf(listOf("Wie")), words("Wie geht's seh'n l'eau 3D B2B 24h iPhone USB-C"))
+    }
+    
+    @Test
     fun `a salutation is not checked but the text after it is`() {
         val sentences = sentences("Liebe Oma Kowalski,\nvielen Dank.")
         assertEquals(listOf(listOf("vielen", "Dank")), sentences.map { sentence -> sentence.words.map { it.text } })

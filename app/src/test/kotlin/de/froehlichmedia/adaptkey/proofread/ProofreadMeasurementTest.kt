@@ -10,6 +10,8 @@ import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
 import de.froehlichmedia.adaptkey.prediction.llama.FormScores
 import de.froehlichmedia.adaptkey.prediction.llama.LlamaNwpEngine
 import de.froehlichmedia.adaptkey.prediction.llama.SentenceVariant
+import de.froehlichmedia.adaptkey.suggestion.NoOpDiacriticFolding
+import de.froehlichmedia.adaptkey.suggestion.Umlaut
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.Test
 import java.io.BufferedReader
@@ -29,8 +31,13 @@ import java.util.concurrent.ConcurrentHashMap
  */
 class ProofreadMeasurementTest {
     
-    /** An error; [right] is null if it cannot be repaired by exchanging one word, e.g. a missing word or a comma. */
-    private class Mark(val start: Int, val wrong: String, val right: String?)
+    /** An error; [right] is null if it cannot be repaired in one place, e.g. a missing word or a comma. */
+    private class Mark(val start: Int, val wrong: String, val right: String?) {
+        
+        /** A space too much or too few. */
+        val isSpacing: Boolean
+            get() = right != null && (' ' in right || ' ' in wrong)
+    }
     
     private class Text(val set: String, val name: String, val written: String, val clean: String)
     
@@ -74,14 +81,15 @@ class ProofreadMeasurementTest {
         }
     }
     
-    private val language = checkNotNull(ProofreadLanguage.parse(File("src/main/assets/proofread/de.tsv").readText()))
-    private val alternatives = ProofreadAlternatives(STORE, language)
+    private val code = System.getenv("PROOFREAD_LANGUAGE") ?: "de"
+    private val language = checkNotNull(ProofreadLanguage.parse(File("src/main/assets/proofread/$code.tsv").readText()))
+    private val alternatives = ProofreadAlternatives(if (code == "de") STORE else read(File("src/main/assets/$code")), language, if (code == "de") Umlaut else NoOpDiacriticFolding)
     
-    /** Every finding above 0, so that the limits can be compared afterwards. */
+    /** Also what is a little below its limit, so that other limits can be compared afterwards. */
     private fun check(text: String, host: Host): Pair<List<ProofreadFinding>, Int> {
         val checker = ProofreadChecker(text, language, Abbreviations.GERMAN, alternatives, host::score)
         val findings = checker.sentences.flatMap { sentence ->
-            when (val result = checker.check(sentence) { 1f }) {
+            when (val result = checker.check(sentence) { ProofreadChecker.limitFor(it) - BELOW }) {
                 is ProofreadResult.Checked -> result.findings
                 else -> error("no answer for: " + text.substring(sentence.start, sentence.end))
             }
@@ -102,9 +110,9 @@ class ProofreadMeasurementTest {
     private fun File.plainText(): String = readText().removePrefix("\uFEFF").replace("\r", "")
     
     private fun pairs(): List<Text> {
-        val files = listOf("../doc/examples/texts/de", "doc/examples/texts/de").map(::File).firstOrNull { it.isDirectory }?.listFiles().orEmpty()
-        return files.filter { it.name.endsWith(WITH_ERRORS) }.sorted().map { file ->
-            val name = file.name.removeSuffix(WITH_ERRORS)
+        val files = listOf("../doc/examples/texts/$code", "doc/examples/texts/$code").map(::File).firstOrNull { it.isDirectory }?.listFiles().orEmpty()
+        return files.filter { file -> WITH_ERRORS.any { file.name.endsWith(it) } }.sorted().map { file ->
+            val name = WITH_ERRORS.fold(file.name) { name, ending -> name.removeSuffix(ending) }
             Text("examples", name.take(2), file.plainText(), File(file.parentFile, "$name.txt").plainText())
         }
     }
@@ -137,14 +145,20 @@ class ProofreadMeasurementTest {
             } else {
                 val at = written.getOrNull(firstI)
                 val wrong = written.subList(firstI, i).joinToString(" ") { it.value }
-                marks.add(Mark(at?.range?.first ?: text.written.length, "$wrong => " + clean.subList(firstJ, j).joinToString(" "), null))
+                val right = clean.subList(firstJ, j).joinToString(" ")
+                if (setOf(i - firstI, j - firstJ) == setOf(1, 2) && at != null) {
+                    marks.add(Mark(at.range.first + at.value.indexOf(word(at.value)), word(wrong), word(right)))
+                } else {
+                    marks.add(Mark(at?.range?.first ?: text.written.length, "$wrong => $right", null))
+                }
             }
         }
         return marks
     }
     
+    private fun word(token: String) = token.trim { !it.isLetterOrDigit() }
+    
     private fun mark(written: MatchResult, clean: String): Mark {
-        fun word(token: String) = token.trim { !it.isLetterOrDigit() }
         val (wrong, right) = word(written.value) to word(clean)
         val isWord = wrong != right && wrong.isNotEmpty() && right.isNotEmpty()
         return if (isWord) Mark(written.range.first + written.value.indexOf(wrong), wrong, right) else Mark(written.range.first, "${written.value} => $clean", null)
@@ -154,7 +168,7 @@ class ProofreadMeasurementTest {
     fun `whole texts`() {
         val program = System.getenv("PROOFREAD_HOST")
         assumeTrue(program != null, "PROOFREAD_HOST is not set")
-        val texts = marked("de_texts.txt") { i, size -> if (i < size / 2) "tuning" else "final" } + marked("de_texts_2.txt") { _, _ -> "later" } + pairs()
+        val texts = if (code != "de") pairs() else marked("de_texts.txt") { i, size -> if (i < size / 2) "tuning" else "final" } + marked("de_texts_2.txt") { _, _ -> "later" } + pairs()
         // The longest texts first, each to the program that has the least to do.
         val loads = List(HOSTS) { ArrayList<Text>() }
         texts.sortedByDescending { it.clean.length }.forEach { text -> loads.minBy { load -> load.sumOf { it.clean.length } }.add(text) }
@@ -179,10 +193,10 @@ class ProofreadMeasurementTest {
         }
         println("per sentence: ${hosts.sumOf { it.tokens } / sentences} tokens, ${(hosts.sumOf { it.millis } / sentences).toInt()} ms")
         for ((set, part) in outcomes.groupBy { it.set }) {
-            for (limit in listOf(3f, 4f, 5f)) {
-                for (extra in listOf(0f, 2f, 4f)) {
-                    report(set, part, limit, extra)
-                }
+            listOf(-1.5f, -1f, 0f, 1f).forEach { report(set, part, it) }
+            for (source in ProofreadAlternatives.Source.entries) {
+                val wrong = part.flatMap { it.clean }.filter { it.source == source }.map { it.lead - ProofreadChecker.limitFor(source) }
+                println("$set $source: false alarms ${wrong.count { it >= 0 }}, just below ${wrong.count { it < 0 && it >= -1f }}")
             }
         }
         for (outcome in outcomes) {
@@ -201,30 +215,31 @@ class ProofreadMeasurementTest {
     private fun show(finding: ProofreadFinding?): String =
         finding?.let { "${it.word.text} > ${it.correction} ${"%.1f".format(Locale.ROOT, it.lead)} ${it.source}" } ?: "-"
     
-    private fun report(label: String, outcomes: List<Outcome>, limit: Float, extra: Float) {
-        fun List<ProofreadFinding>.shown() = filter { it.lead >= limit + if (it.source == ProofreadAlternatives.Source.TYPO) extra else 0f }
-        val marks = outcomes.sumOf { outcome -> outcome.marks.count { it.right != null } }
-        val fixed = outcomes.sumOf { outcome ->
-            outcome.written.shown().count { f -> outcome.marks.any { it.start == f.word.start && it.right == f.correction } }
-        }
+    private fun report(label: String, outcomes: List<Outcome>, shift: Float) {
+        fun List<ProofreadFinding>.shown() = filter { it.lead >= ProofreadChecker.limitFor(it.source) + shift }
+        fun fixed(marks: List<Mark>, outcome: Outcome) = outcome.written.shown().count { f -> marks.any { it.start == f.word.start && it.right == f.correction } }
+        val all = outcomes.flatMap { it.marks }
+        val marks = all.count { it.right != null && !it.isSpacing }
+        val fixed = outcomes.sumOf { outcome -> fixed(outcome.marks.filter { !it.isSpacing }, outcome) }
+        val spaces = outcomes.sumOf { outcome -> fixed(outcome.marks.filter { it.isSpacing }, outcome) }
         val wrong = outcomes.sumOf { it.clean.shown().size }
         val words = outcomes.sumOf { it.words }
-        println("$label limit $limit typo +$extra: fixed $fixed/$marks = ${100 * fixed / maxOf(1, marks)} %, beyond ${outcomes.sumOf { it.marks.size } - marks}, false alarms $wrong in $words words = ${"%.2f".format(Locale.ROOT, 200.0 * wrong / words)} per 200")
+        println("$label shift $shift: fixed $fixed/$marks = ${100 * fixed / maxOf(1, marks)} %, spaces $spaces/${all.count { it.isSpacing }}, beyond ${all.count { it.right == null }}, false alarms $wrong in $words words = ${"%.2f".format(Locale.ROOT, 200.0 * wrong / words)} per 200")
     }
     
     companion object {
         
-        private const val WITH_ERRORS = "-tippfehler.txt"
+        private val WITH_ERRORS = listOf("-tippfehler.txt", "-typos.txt")
+        private const val BELOW = 2f
         private const val HOSTS = 5
         
-        private fun dictionary(name: String): File = listOf("../dictionaries/de/$name", "dictionaries/de/$name").map(::File).first { it.isFile }
+        /** @param folder a folder with the files of one dictionary */
+        fun read(folder: File): DictionaryStore = InMemoryDictionaryStore().apply {
+            DictionaryAssetParser.parseWords(File(folder, "dict.tsv").readText()).forEach { putWord(it) }
+            importForms(File(folder, "forms.tsv").reader())
+        }
         
         /** The repository's German dictionary with words and forms. */
-        val STORE: DictionaryStore by lazy {
-            InMemoryDictionaryStore().apply {
-                DictionaryAssetParser.parseWords(dictionary("dict.tsv").readText()).forEach { putWord(it) }
-                importForms(dictionary("forms.tsv").reader())
-            }
-        }
+        val STORE: DictionaryStore by lazy { read(listOf("../dictionaries/de", "dictionaries/de").map(::File).first { it.isDirectory }) }
     }
 }

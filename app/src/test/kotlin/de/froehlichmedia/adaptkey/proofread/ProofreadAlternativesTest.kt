@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.proofread
 
 import de.froehlichmedia.adaptkey.proofread.ProofreadAlternatives.Source
+import de.froehlichmedia.adaptkey.suggestion.Umlaut
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
@@ -16,14 +17,15 @@ import java.io.File
 class ProofreadAlternativesTest {
     
     private val language = checkNotNull(ProofreadLanguage.parse(File("src/main/assets/proofread/de.tsv").readText()))
-    private val alternatives = ProofreadAlternatives(ProofreadMeasurementTest.STORE, language)
+    private val alternatives = ProofreadAlternatives(ProofreadMeasurementTest.STORE, language, Umlaut)
     
     private fun of(word: String, isFirst: Boolean = false) = alternatives.of(word, isFirst)
     
     @Test
     fun `confused words`() {
-        assertEquals(Source.CONFUSED, of("das")["dass"])
-        assertEquals(Source.CONFUSED, of("Seit", isFirst = true)["Seid"])
+        assertEquals(Source.SLIP, of("das")["dass"])
+        assertEquals(Source.CONFUSED, of("dass")["das"])
+        assertEquals(Source.SLIP, of("Seit", isFirst = true)["Seid"])
         assertEquals(Source.CONFUSED, of("mich")["mir"])
         assertFalse("wir" in of("mich"))
     }
@@ -65,6 +67,45 @@ class ProofreadAlternativesTest {
         assertFalse(of("Tisch").containsValue(Source.TYPO))
         assertTrue(alternatives.isUnknown("Antwrot"))
         assertFalse(alternatives.isUnknown("Antwort"))
+    }
+    
+    @Test
+    fun `letters without their marks`() {
+        assertEquals(Source.SLIP, of("moglichst")["möglichst"])
+        assertEquals(Source.SLIP, of("Aussentasche")["Außentasche"])
+        // These exist without the marks, too.
+        assertEquals(Source.MARK, of("futtern")["füttern"])
+        assertEquals(Source.MARK, of("Schon", isFirst = true)["Schön"])
+        assertFalse(of("Messer").containsValue(Source.MARK))
+    }
+    
+    @Test
+    fun `a missing space`() {
+        assertEquals(Source.SPACE, of("dieserStelle")["dieser Stelle"])
+        assertEquals(Source.SPACE, of("ungefährbeiner")["ungefähr einer"])
+        assertEquals(Source.SPACE, of("immernoch")["immer noch"])
+        // A compound, whether the dictionary knows it or not.
+        assertFalse(of("Vereinsheim").containsValue(Source.SPACE))
+        assertFalse(of("Gartenparty").containsValue(Source.SPACE))
+    }
+    
+    @Test
+    fun `a space inside a word`() {
+        assertEquals("Zwischenstand", alternatives.joined("Zwischensta", "nd"))
+        assertEquals("habe", alternatives.joined("ha", "be"))
+        assertEquals("zusammen", alternatives.joined("zu", "sammen"))
+        assertNull(alternatives.joined("sehr", "gut"))
+        assertNull(alternatives.joined("Tisch", "Bein"))
+    }
+    
+    @Test
+    fun `an English verb keeps its tense`() {
+        val english = checkNotNull(ProofreadLanguage.parse(File("src/main/assets/proofread/en.tsv").readText()))
+        val words = ProofreadAlternatives(ProofreadMeasurementTest.read(File("src/main/assets/en")), english)
+        assertFalse("said" in words.of("says", false))
+        assertTrue("say" in words.of("says", false))
+        assertEquals(Source.SLIP, words.of("isnt", false)["isn't"])
+        assertEquals(Source.CONFUSED, words.of("I", false)["me"])
     }
     
     @Test

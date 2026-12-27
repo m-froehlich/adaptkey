@@ -7146,6 +7146,7 @@ class AdaptKeyService : InputMethodService() {
         }
         current.sentence = 1 to ProofreadText.sentences(text, language.titles, settings.abbreviations).size
         val store = stores.getValue(activeLanguage)
+        val folding = diacriticFoldingFor(activeLanguage)
         val abbreviations = settings.abbreviations
         val startedAt = SystemClock.elapsedRealtime()
         var modelMs = 0L
@@ -7154,7 +7155,7 @@ class AdaptKeyService : InputMethodService() {
                 val isLoaded = loadLlmForReading()
                 diag("AdaptKeySuggest") { "proofread: loaded=$isLoaded ms=${SystemClock.elapsedRealtime() - startedAt} chars=${text.length}" }
                 if (isLoaded) {
-                    ProofreadChecker(text, language, abbreviations, ProofreadAlternatives(store, language)) { before, sentence, variants ->
+                    ProofreadChecker(text, language, abbreviations, ProofreadAlternatives(store, language, folding)) { before, sentence, variants ->
                         val askedAt = SystemClock.elapsedRealtime()
                         noteGenerationAttempt()
                         val answer = llmSession.scoreSentence(before, sentence, variants, PROOFREAD_LIMIT_MS)

@@ -64,7 +64,7 @@ class ProofreadChecker(
     fun check(sentence: ProofreadSentence, limit: (ProofreadAlternatives.Source) -> Float = ::limitFor): ProofreadResult {
         val options = sentence.words.filter { it.text !in names }.flatMap { word ->
             alternatives.of(word.text, word.isFirst).map { (text, source) -> ProofreadFinding(word, text, source, 0f) }
-        }
+        } + sentence.words.zipWithNext().mapNotNull(::joined)
         if (options.isEmpty()) {
             return ProofreadResult.Checked(emptyList())
         }
@@ -76,9 +76,9 @@ class ProofreadChecker(
         }
         val best = options.mapIndexed { i, option -> option.copy(lead = leads[i]) }
             .groupBy { it.word }
-            .map { (_, sameWord) -> sameWord.maxBy { it.lead } }
+            .map { (_, sameWord) -> sameWord.maxBy { it.lead - limit(it.source) } }
             .filter { it.lead >= limit(it.source) }
-        return ProofreadResult.Checked(withoutNeighbours(best))
+        return ProofreadResult.Checked(withoutNeighbours(best) { it.lead - limit(it.source) })
     }
     
     private fun textBefore(start: Int): String {
@@ -96,12 +96,22 @@ class ProofreadChecker(
      */
     private fun oneLine(part: String): String = part.map { if (it.isWhitespace() || it.isSurrogate()) ' ' else it }.joinToString("")
     
-    private fun withoutNeighbours(findings: List<ProofreadFinding>): List<ProofreadFinding> {
+    private fun joined(words: Pair<ProofreadWord, ProofreadWord>): ProofreadFinding? {
+        val (first, second) = words
+        if (text.substring(first.end, second.start) != " ") {
+            return null
+        }
+        val word = ProofreadWord(text.substring(first.start, second.end), first.start, first.isFirst)
+        return alternatives.joined(first.text, second.text)?.let { ProofreadFinding(word, it, ProofreadAlternatives.Source.SPACE, 0f) }
+    }
+    
+    /** Of two findings side by side only the clearer one stays: often one error makes both look wrong. */
+    private fun withoutNeighbours(findings: List<ProofreadFinding>, clarity: (ProofreadFinding) -> Float): List<ProofreadFinding> {
         val kept = ArrayList<ProofreadFinding>()
-        for (finding in findings.sortedByDescending { it.lead }) {
+        for (finding in findings.sortedByDescending(clarity)) {
             val hasClearerNeighbour = kept.any { other ->
                 val (first, second) = if (other.word.start < finding.word.start) other.word to finding.word else finding.word to other.word
-                text.substring(first.end, second.start).isBlank()
+                second.start < first.end || text.substring(first.end, second.start).isBlank()
             }
             if (!hasClearerNeighbour) {
                 kept.add(finding)
@@ -118,13 +128,18 @@ class ProofreadChecker(
         private const val WINDOW = 240
         
         private const val LIMIT = 4f
-        private const val TYPO_LIMIT = 6f
+        private const val SLIP_LIMIT = 2.5f
+        private const val UNKNOWN_LIMIT = 6f
         
         /**
          * @param source where an alternative comes from
          *
          * @return how clearly it has to win. Measured, see the plan `proofread-panel.md`.
          */
-        fun limitFor(source: ProofreadAlternatives.Source): Float = if (source == ProofreadAlternatives.Source.TYPO) TYPO_LIMIT else LIMIT
+        fun limitFor(source: ProofreadAlternatives.Source): Float = when (source) {
+            ProofreadAlternatives.Source.SLIP -> SLIP_LIMIT
+            ProofreadAlternatives.Source.TYPO, ProofreadAlternatives.Source.SPACE -> UNKNOWN_LIMIT
+            else -> LIMIT
+        }
     }
 }
