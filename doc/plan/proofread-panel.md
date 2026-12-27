@@ -26,12 +26,12 @@ both changes are in §8.
 - **Whole field in, sentence by sentence checked.** For each word the app generates a closed set of
   alternatives (confusion sets, word family, casing, neighbours of unknown words). The LLM compares the
   log-probabilities of the sentence variants. It can choose wrongly, but it cannot invent text.
-- **Findings are suggestions, not corrections.** Each finding is marked amber and starts as SUGGESTED. The user
-  accepts single ones or all at once. Narrow decisions are not shown at all: missing an error is better than
-  doubting correct text.
+- **What the panel shows is what gets applied.** The text stands there corrected, every correction amber, the original struck through in front of
+  it (a setting, on by default). The user rejects what is wrong and applies the rest with one button. Narrow decisions are not shown at all:
+  missing an error is better than doubting correct text.
 - **Findings appear while the run continues** and are usable at once. A determinate progress bar (sentence n of
   N, with cancel) shows that a clean text is being checked, too.
-- **The apply is diff-based.** Only accepted stretches return to the field, each as ONE editor operation;
+- **The apply is diff-based.** Only corrected stretches return to the field, each as ONE editor operation;
   unchanged text is never touched, nothing is learned. A stale-snapshot guard and a one-shot undo chip protect it.
 - **No free generation in V1.** Errors that need new text (missing words, word order) are knowingly not found.
 - **German first.** Every further language is unlocked by its own measurement.
@@ -51,9 +51,11 @@ The user's calls of 2026-12-21/22, with the changes of 2026-12-24 marked:
 5. **CHANGED — alternatives come from the app (was N10: the LLM corrects typo words itself, no
    dictionary neighbours).** Generation got only 2 of 5 typos right in the measurement, the dictionary
    neighbours plus scoring 4 of 5. The neighbours are therefore part of V1.
-6. **CHANGED — findings start as SUGGESTED (was: default ACCEPTED).** Reason: the false-alarm rate (§8).
+6. **Corrections count until they are rejected** (the user's call of 2026-12-21, given up on 2026-12-24 for the false alarms, and restored on
+   2026-12-27 together with the look): "Anders könnte es aussehen, wenn im Text bereits die Korrekturen eingeblendet würden, natürlich in
+   Amber." Every change is visible before anything reaches the field, so one look over the text is enough to apply all.
 7. **Diff-based apply (N2).** Only changed stretches, one-op batches.
-8. **Read-only panel V1 (N3).**
+8. **Read-only panel V1 (N3)**, except for retyping a single word (17).
 9. **Cancel (N4).** Already checked sentences keep their findings; the apply covers accepted ones only.
 10. **Active keyboard language V1 (N5).** Mixed-language texts are later.
 11. **The panel owns the screen (N6).** There is no "text changed meanwhile" UX path; the stale check is only a
@@ -63,6 +65,12 @@ The user's calls of 2026-12-21/22, with the changes of 2026-12-24 marked:
 13. **NEW — the user-visible name is "Korrekturlesen"** wherever a name is shown (panel title, catalog).
 14. **The panel also runs with the LLM toggle switched OFF** (the user's call, 2026-12-26: "Ja, auch dann"). Opening
     the panel is an explicit request; the toggle only governs the influence on typing. The gates of §2 still apply.
+15. **The look is draft B** (2026-12-27: "Ganz klar Entwurf B!"): the text fills the panel, below it the pair for the focused word and one apply
+    button. The keyboard and the suggestion bar are gone while the panel stands.
+16. **The original stands struck through in front of its correction**, with a new setting to switch that off, default ON ("denn ich finde das
+    großartig").
+17. **One single word can be retyped in the panel** (the user's idea, 2026-12-27), because in a long text the one word without a fitting correction would be
+    hard to find again afterwards, and the run should not be wasted. No chips and no autocorrect there: exactly what is typed stands. Details: §5.
 
 ## 2. Preconditions and gates
 
@@ -164,21 +172,28 @@ measurement does not offer the button.
 
 ## 5. The review state
 
-- Word state machine: SUGGESTED (initial; the text shows the original, marked amber) / ACCEPTED (the text shows the
-  correction, the changed portion amber as in D-648 (LLM Chips Amber)) / DISMISSED (the original, unmarked).
-- Focusing a word drives the suggestion bar as review surface: ORIGINAL (black) and CORRECTION (amber). Tapping
-  the correction accepts, tapping the original dismisses; both can be changed until the apply. The bar serves no other
-  chips while the panel stands.
-- "Next correction" jumps to the next SUGGESTED word and selects the whole word. The editor caret never moves. A
-  "previous correction" counterpart is a Phase 0 look question.
-- **"Accept all"** accepts everything still SUGGESTED, never what was dismissed. **"Reset all"** returns every
-  word to SUGGESTED.
-- The panel is read-only in V1.
+- **Layout, from top to bottom:** title with a close button; the text; while the run lasts, the progress bar with "sentence n of N" and cancel; the
+  pair for the focused word between two arrows; one button "apply n corrections".
+- A corrected word is CORRECTED (initial; the correction in amber, with the setting on the original struck through and grey in front of it) or
+  REJECTED (the original in the normal text colour, with a thin dotted underline so that it can be found again).
+- **The pair:** ORIGINAL (black) and CORRECTION (amber), the current choice highlighted. Tapping one chooses it; this can be changed until the apply.
+- The arrows go to the previous and next CORRECTION and scroll it into view, rejected ones included. They do not offer further suggestions for the
+  same word. A tap on a marked word focuses it as well.
+- There is no "accept all" and no "reset all": the apply button takes everything that is not rejected.
+- **Retyping one word** (decision 17):
+  - The text area shrinks and the keyboard appears. The word is selected completely when the mode opens. Nothing before or after it can be reached, there
+    is no caret outside it, no chips, no autocorrect, no learning.
+  - "Done" puts the word into the text and brings the pair back; "back" leaves the word as it was. The typed word joins the pair as a further
+    choice, in a colour of its own, since amber belongs to the LLM. It is not checked again and counts as a correction for the apply.
+  - The keys go to the panel instead of the field, as in the emoji search.
+  - Proposed, to be confirmed by the user: a pencil button in the pair's row opens the mode, not the tap on the word itself, so that the keyboard does not
+    jump up while reviewing; every word of the text can be focused and retyped, not only marked ones; the space bar works, so that
+    "dieserStelle" can be separated; an empty word is deleted.
+- Apart from that the panel is read-only in V1.
 
 ## 6. The apply (diff-based write-back)
 
-- One Apply tap, covering ACCEPTED words only; with none accepted it is inactive. SUGGESTED and DISMISSED words never
-  reach the field.
+- One Apply tap, covering CORRECTED words only; with none left it is inactive. REJECTED words never reach the field.
 - Contiguous changed words merge into stretches over the original offset space (`startOffset`). Per stretch:
   `setSelection(start, end)` + `commitText(corrected)`, ONE editor operation (the D-383 lesson), from the last stretch to
   the first so that earlier offsets stay valid, all inside one `beginBatchEdit`/`endBatchEdit`. The caret is restored, shifted by
@@ -356,7 +371,7 @@ Pixel 9a. Met with the weight copy (0.63 s), just missed without it (1.03 s). Th
 - **Phase 0:** the look round: panel skeleton (button slot, field read, read-only text, close on field change) on the
   device; the user decides the arrangement.
 - **M3:** field read, snapshot, length cap, gates; progress bar, cancel, time limit.
-- **M4:** the review state: SUGGESTED/ACCEPTED/DISMISSED, bar pair, navigation, accept all, reset all.
+- **M4:** the review state: CORRECTED/REJECTED, the pair, navigation, retyping a word, the setting for the struck-through original.
 - **M5:** diff apply, stale guard, undo chip, caret restore.
 - **M6:** strings in all locales, feature-catalog entry (the D-661 pattern) once the release slot is known.
 
@@ -364,12 +379,12 @@ Pixel 9a. Met with the weight copy (0.63 s), just missed without it (1.03 s). Th
 
 The button is an icon; cancel, navigation and accept/reset are icons where the look allows it, with content descriptions.
 New strings: 1) the panel title ("Korrekturlesen"), 2) the length-cap note (placeholder), 3) "no corrections found",
-4) the note for skipped sentences, 5) the stale-refusal note, 6) "accept all", 7) "reset all", 8) "undo", reused if the A-07 family
-already carries one.
+4) the note for skipped sentences, 5) the stale-refusal note, 6) "apply n corrections" (plural), 7) title and summary of the setting,
+8) "sentence n of N", 9) "undo", reused if the A-07 family already carries one.
 
 ## 12. Open points
 
-- Phase 0: the look, the bar/progress placement, "previous correction", the button on unreadable fields, the entry point on
+- Phase 0: the open details of retyping a word (§5), the button on unreadable fields, the entry point on
   narrow rows.
 - Phase 0: incognito fields (offer the panel vs. hide it). The whole-field read goes one step beyond the current-line read.
 - M2: the time for the dictionary lookups on the phone, measured with the first panel; umlaut pairs as a further source of alternatives (§8.2).
