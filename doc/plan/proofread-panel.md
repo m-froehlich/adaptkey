@@ -231,7 +231,7 @@ desktop with the phone's exact model file before each device round.
 
 - at most 1 false alarm per 200 words of correct text (measured so far: about 2.4);
 - at least 70 % of the coverable errors found with the right correction;
-- the latency limit is set after the first measurement of the whole pipeline on the phone.
+- at most 1 s per sentence on average for a text of up to 20 sentences on the Pixel 9a (confirmed 2026-12-27, see §8.2).
 
 The false-alarm criterion was not met in the first measurement; for the second see §8.1. If context, better alternatives and the threshold do not reach it, the panel
 is not released, and the plan returns to the user.
@@ -333,7 +333,7 @@ errors, the same 10 false alarms; the self-written texts are equal or one better
   quality: without it, the first five texts give the same numbers.
 - **Not contained:** looking up the alternatives in the dictionary, which the desktop had done before.
 
-**Proposal for the latency gate, not yet confirmed by the user:** at most 1 s per sentence on average for a text of up to 20 sentences on the
+**Latency gate, confirmed by the user on 2026-12-27:** at most 1 s per sentence on average for a text of up to 20 sentences on the
 Pixel 9a. Met with the weight copy (0.63 s), just missed without it (1.03 s). The panel then loads the copy if enough memory is free, and works without it otherwise.
 
 **Code:** package `proofread` (`ProofreadText`: which words; `ProofreadAlternatives`: which alternatives; `ProofreadChecker`: findings),
