@@ -25,8 +25,9 @@ internal class LlamaJni {
         }
     }
     
-    /** Loads the GGUF at [path] with the fixed context parameters, CPU-only. Returns false on any failure. */
-    external fun loadModel(path: String, nCtx: Int, nThreads: Int): Boolean
+    /** Loads the GGUF at [path] with the fixed context parameters, CPU-only. [weightCopy] reads faster but needs 370 MB more.
+     *  Returns false on any failure. */
+    external fun loadModel(path: String, nCtx: Int, nThreads: Int, weightCopy: Boolean): Boolean
     
     /** D-694: scores [forms] as the next word after [text] within [budgetMs]. The first element of the answer is the status
      *  (0 = ok, 1 = aborted, 2 = failed); only after 0 one score per form follows. */

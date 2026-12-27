@@ -44,7 +44,8 @@ public:
 
     // D-673: tells for every variant how much more likely the whole sentence is with it than as written, as a difference of log
     // probabilities. The sentence follows [before], which ends without a space. A variant that is worse by more than [hopeless]
-    // after the text up to its own end gets -infinity, just as all but the [best] ones of one place.
+    // after the text up to its own end gets -infinity, just as all but the [best] ones of one place and those that fall behind right
+    // after it.
     ScoreStatus scoreSentence(const std::string & before, const std::string & sentence, const std::vector<SentenceVariant> & variants,
         float hopeless, int best, const std::function<bool()> & shouldAbort, std::vector<float> & leads);
 

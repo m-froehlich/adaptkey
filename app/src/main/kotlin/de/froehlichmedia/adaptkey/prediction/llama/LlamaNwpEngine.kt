@@ -43,6 +43,9 @@ class LlamaNwpEngine(
          */
         fun loadModel(path: String, nCtx: Int, nThreads: Int): Boolean
         
+        /** D-673: the same with a second copy of the weights in memory, which makes reading long texts faster. */
+        fun loadModelWithCopy(path: String, nCtx: Int, nThreads: Int): Boolean = loadModel(path, nCtx, nThreads)
+        
         /**
          * D-694: scores [forms] as the next word after [text]. Gives up after [budgetMs] or once [request] is cancelled.
          *
@@ -87,8 +90,10 @@ class LlamaNwpEngine(
      * Loads the GGUF at [path] (the single model slot - a re-load closes the previous
      * model first, mirroring the import flow's own single-slot replacement). Returns
      * true when the engine is available afterwards.
+     *
+     * D-673: [weightCopy] keeps a second copy of the weights in memory (370 MB), for reading long texts only.
      */
-    fun loadModel(path: String, nCtx: Int = DEFAULT_N_CTX, nThreads: Int = DEFAULT_N_THREADS): Boolean {
+    fun loadModel(path: String, nCtx: Int = DEFAULT_N_CTX, nThreads: Int = DEFAULT_N_THREADS, weightCopy: Boolean = false): Boolean {
         if (closed) {
             return false
         }
@@ -96,7 +101,9 @@ class LlamaNwpEngine(
             if (available) {
                 runCatching { native.close() }
             }
-            val ok = runCatching { native.loadModel(path, nCtx, nThreads) }.getOrDefault(false)
+            val ok = runCatching {
+                if (weightCopy) native.loadModelWithCopy(path, nCtx, nThreads) else native.loadModel(path, nCtx, nThreads)
+            }.getOrDefault(false)
             available = ok
             ok
         }).get()
@@ -223,7 +230,7 @@ class LlamaNwpEngine(
         const val MAX_FORMS = 39
         
         /** D-673: a variant that is worse by so much after the text up to its own end is given up, as are all but [BEST] of one word. */
-        const val HOPELESS = 5f
+        const val HOPELESS = 4f
         const val BEST = 2
         
         /** D-694: the first element of a native answer, see `ScoreStatus` in `app/src/main/cpp/form-scorer.h`. */
@@ -269,7 +276,11 @@ private object RealNative : LlamaNwpEngine.Native {
     private val jni: LlamaJni by lazy { LlamaJni() }
     
     override fun loadModel(path: String, nCtx: Int, nThreads: Int): Boolean {
-        return jni.loadModel(path, nCtx, nThreads)
+        return jni.loadModel(path, nCtx, nThreads, false)
+    }
+    
+    override fun loadModelWithCopy(path: String, nCtx: Int, nThreads: Int): Boolean {
+        return jni.loadModel(path, nCtx, nThreads, true)
     }
     
     override fun scoreForms(text: String, forms: List<String>, budgetMs: Int, request: Int): FloatArray {

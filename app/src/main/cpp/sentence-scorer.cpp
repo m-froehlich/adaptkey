@@ -22,8 +22,10 @@ constexpr size_t CUT_STEP = 64;
 constexpr size_t BATCH_TOKENS = 128;
 constexpr size_t SENTENCE_STEP = 32;
 
-// So many tokens after the changed word are compared.
+// So many tokens after the changed word are compared at most. Most variants are out after the first few already: only those that are
+// not behind by then are read on.
 constexpr size_t TAIL_MAX = 24;
+constexpr size_t TAIL_FIRST = 2;
 
 constexpr float NEGLIGIBLE = 20.0f;
 
@@ -42,9 +44,11 @@ struct FormScorer::Path {
     size_t first = 0;
     size_t changedEnd = 0;
     size_t end = 0;
-    // The log probability of the changed part, and of the tail once it is read.
+    // The log probability of the changed part, and of the tail up to [end]. Without a changed part, the sentence as written already
+    // tells the first token of the tail.
     double changed = 0;
     double tail = 0;
+    double tailStart = 0;
     // The same for the sentence as written.
     double writtenChanged = 0;
     double writtenTail = 0;
@@ -97,7 +101,7 @@ ScoreStatus FormScorer::readSentence(const std::vector<llama_token> & tokens, si
             }
             for (Path & path : paths) {
                 if (path.first == i + 1 && path.first < path.end) {
-                    (path.first < path.changedEnd ? path.changed : path.tail) += row[path.tokens[path.first]] - sum;
+                    (path.first < path.changedEnd ? path.changed : path.tailStart) += row[path.tokens[path.first]] - sum;
                 }
             }
         }
@@ -218,7 +222,7 @@ ScoreStatus FormScorer::scoreSentence(const std::string & before, const std::str
             return ScoreStatus::FAILED;
         }
         path.changedEnd = path.tokens.size() - same;
-        path.end = path.changedEnd + std::min(same, TAIL_MAX);
+        path.end = path.changedEnd + std::min(same, TAIL_FIRST);
         paths.push_back(std::move(path));
     }
 
@@ -227,36 +231,48 @@ ScoreStatus FormScorer::scoreSentence(const std::string & before, const std::str
         return ScoreStatus::FAILED;
     }
     std::vector<double> written(tokens.size(), 0);
-    ScoreStatus status = readSentence(tokens, from, paths, written, batch, shouldAbort);
     std::vector<Path *> open;
+    const auto changedLead = [](const Path * path) { return path->changed - path->writtenChanged; };
+    const auto lead = [](const Path * path) { return path->changed + path->tail - path->writtenChanged - path->writtenTail; };
+    // Compares the tail of all open paths up to their [end].
+    const auto compareTails = [&]() {
+        for (Path * path : open) {
+            const size_t begin = path->changedEnd + tokens.size() - path->tokens.size();
+            path->tail = path->tailStart;
+            path->writtenTail = 0;
+            for (size_t i = begin; i < begin + path->end - path->changedEnd; i++) {
+                path->writtenTail += written[i];
+            }
+        }
+        return readPaths(open, true, batch, shouldAbort);
+    };
+
+    ScoreStatus status = readSentence(tokens, from, paths, written, batch, shouldAbort);
     if (status == ScoreStatus::OK) {
         for (Path & path : paths) {
-            const size_t changedEnd = path.changedEnd + tokens.size() - path.tokens.size();
-            for (size_t i = path.first; i < changedEnd; i++) {
+            for (size_t i = path.first; i < path.changedEnd + tokens.size() - path.tokens.size(); i++) {
                 path.writtenChanged += written[i];
             }
-            for (size_t i = changedEnd; i < changedEnd + path.end - path.changedEnd; i++) {
-                path.writtenTail += written[i];
-            }
-            if (path.changed >= path.writtenChanged - hopeless) {
+            if (changedLead(&path) >= -hopeless) {
                 open.push_back(&path);
             }
         }
         status = readPaths(open, false, batch, shouldAbort);
     }
     if (status == ScoreStatus::OK) {
-        std::stable_sort(open.begin(), open.end(), [](const Path * a, const Path * b) {
-            return a->changed - a->writtenChanged > b->changed - b->writtenChanged;
-        });
+        std::stable_sort(open.begin(), open.end(), [&](const Path * a, const Path * b) { return changedLead(a) > changedLead(b); });
         std::map<size_t, int> taken;
-        std::vector<Path *> promising;
+        open.erase(std::remove_if(open.begin(), open.end(), [&](const Path * path) {
+            return changedLead(path) < -hopeless || taken[variants[path->variant].start]++ >= best;
+        }), open.end());
+        status = compareTails();
+    }
+    if (status == ScoreStatus::OK) {
+        open.erase(std::remove_if(open.begin(), open.end(), [&](const Path * path) { return lead(path) < 0; }), open.end());
         for (Path * path : open) {
-            if (path->changed >= path->writtenChanged - hopeless && taken[variants[path->variant].start]++ < best) {
-                promising.push_back(path);
-            }
+            path->end = std::min(path->tokens.size(), path->changedEnd + TAIL_MAX);
         }
-        open = promising;
-        status = readPaths(open, true, batch, shouldAbort);
+        status = compareTails();
     }
     llama_batch_ext_free(batch);
     if (status != ScoreStatus::OK) {
@@ -264,7 +280,7 @@ ScoreStatus FormScorer::scoreSentence(const std::string & before, const std::str
     }
     leads.assign(variants.size(), DROPPED);
     for (const Path * path : open) {
-        leads[path->variant] = (float) (path->changed + path->tail - path->writtenChanged - path->writtenTail);
+        leads[path->variant] = (float) lead(path);
     }
     return ScoreStatus::OK;
 }

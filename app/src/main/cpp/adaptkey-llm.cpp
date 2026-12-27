@@ -187,7 +187,7 @@ extern "C" {
 
 JNIEXPORT jboolean JNICALL
 Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_loadModel(
-    JNIEnv * env, jobject, jstring pathJ, jint nCtx, jint nThreads) {
+    JNIEnv * env, jobject, jstring pathJ, jint nCtx, jint nThreads, jboolean weightCopy) {
     const std::string path = jstringToStd(env, pathJ);
     if (path.empty() || nCtx <= 0 || nThreads <= 0) {
         ALOGE("loadModel: bad args path-empty=%d nCtx=%d nThreads=%d",
@@ -204,8 +204,8 @@ Java_de_froehlichmedia_adaptkey_prediction_llama_LlamaJni_loadModel(
     closeEngine();
     llama_model_params mparams = llama_model_default_params();
     mparams.n_gpu_layers = 0;  // CPU-only: the phones have no offload path compiled in
-    // D-694: no second, rearranged copy of the weights. It saves 40 ms per word but costs 370 MB of RAM.
-    mparams.use_extra_bufts = false;
+    // D-694: a second, rearranged copy of the weights makes reading faster but costs 370 MB of RAM. It saves only 40 ms per word.
+    mparams.use_extra_bufts = weightCopy == JNI_TRUE;
     mparams.load_mode = LLAMA_LOAD_MODE_MMAP;
     llama_model * model = llama_model_load_from_file(path.c_str(), mparams);
     if (model == nullptr) {
