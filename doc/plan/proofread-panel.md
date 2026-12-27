@@ -3,7 +3,8 @@
 **Status: OPEN — plan created 2026-12-22 (D-673), technique revised 2026-12-24 on the user's go ("Ja,
 proofread-panel.md nach den Empfehlungen überarbeiten"). Both preconditions of §2 stand. M1 and the desktop part of M2 are implemented since
 2026-12-26 (§8.2), without any effect in the app yet; the release gate of §8 is met on the desktop. The phone needs
-0.6 to 1 s per sentence. Next: Phase 0 (the panel look), which is deliberately undecided and lands as the first device round.**
+0.6 to 1 s per sentence. The panel (M3 to M5) is implemented
+since 2026-12-27 in 1.6.15, with texts in all languages; the device round is pending. Open: the catalog entry (M6) and what the panel may learn (§12).**
 
 Origin: the 2026-12-21 gap-analysis row "Rewrite/proofread selected text via the mini-LLM"
 (`doc/analysis/feature-gap-vs-mainstream-keyboards.md`), evolved over two planning chat rounds. The bar-level
@@ -186,9 +187,10 @@ measurement does not offer the button.
   - "Done" puts the word into the text and brings the pair back; "back" leaves the word as it was. The typed word joins the pair as a further
     choice, in a colour of its own, since amber belongs to the LLM. It is not checked again and counts as a correction for the apply.
   - The keys go to the panel instead of the field, as in the emoji search.
-  - Proposed, to be confirmed by the user: a pencil button in the pair's row opens the mode, not the tap on the word itself, so that the keyboard does not
-    jump up while reviewing; every word of the text can be focused and retyped, not only marked ones; the space bar works, so that
-    "dieserStelle" can be separated; an empty word is deleted.
+  - Confirmed by the user on 2026-12-27: a pencil button in the pair's row opens the mode, not the tap on the word itself, so that the keyboard does not
+    jump up while reviewing. The button is as narrow as possible, the room belongs to the words. Every word of the text can be focused and retyped, not
+    only marked ones; the space bar works, so that "dieserStelle" can be separated; an empty word is deleted.
+  - **Scrolling:** the position stays, also while typing. The text scrolls no further than needed to show the word and one line below it.
 - Apart from that the panel is read-only in V1.
 
 ## 6. The apply (diff-based write-back)
@@ -384,7 +386,9 @@ New strings: 1) the panel title ("Korrekturlesen"), 2) the length-cap note (plac
 
 ## 12. Open points
 
-- Phase 0: the open details of retyping a word (§5), the button on unreadable fields, the entry point on
+- **Learning in the panel** (to be discussed with the user after the first device round): should a word the user has typed there be learned, and may an
+  applied correction unlearn a wrongly learned word? Until then nothing is learned.
+- Phase 0: the button on unreadable fields (now a message), the entry point on
   narrow rows.
 - Phase 0: incognito fields (offer the panel vs. hide it). The whole-field read goes one step beyond the current-line read.
 - M2: the time for the dictionary lookups on the phone, measured with the first panel; umlaut pairs as a further source of alternatives (§8.2).
