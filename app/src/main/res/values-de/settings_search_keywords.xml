@@ -43,6 +43,7 @@
         <item>c10_comma_line_not_sentence_start|Großschreibung, Komma, Anrede, Grußformel, Brief, E-Mail</item>
         <item>c07_shift_grace_ms|Umschalttaste, Großbuchstaben, Zeit, Verzögerung</item>
         <item>c06_model|KI, künstliche Intelligenz, Sprachmodell, Modell, herunterladen, Kontext</item>
+        <item>d673_show_original|korrekturlesen, rechtschreibung, grammatik, durchgestrichen, original, korrektur</item>
         <item>d694_llm_enabled|ki, llm, sprachmodell, kasus, fall, grammatik, akku</item>
 
         <!-- Tastenverhalten -->

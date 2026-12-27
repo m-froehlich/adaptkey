@@ -647,5 +647,25 @@
     <string name="d686_dictation_summary">Long-press the enter key (microphone glyph in its corner) to hand over to the system\'s voice input - recognition runs in that app under its own permissions; AdaptKey itself stays completely offline. Off: no glyph, no long-press.</string>
     <string name="d686_no_voice_ime_toast">No voice input found. Enable a voice-typing app in the system settings.</string>
     <string name="d686_tip_dictation_chip">Dictation runs in the system\'s voice app - AdaptKey itself stays offline.</string>
+    <!-- D-673: the proofreading panel and its setting. -->
+    <string name="d673_title">Proofreading</string>
+    <string name="d673_close">Close</string>
+    <string name="d673_previous">Previous correction</string>
+    <string name="d673_next">Next correction</string>
+    <string name="d673_retype">Type the word yourself</string>
+    <string name="d673_edit_cancel">Back without changing the word</string>
+    <string name="d673_done">Done</string>
+    <string name="d673_progress">Sentence %1$d of %2$d</string>
+    <string name="d673_apply">Apply corrections (%1$d)</string>
+    <string name="d673_none">No corrections found</string>
+    <string name="d673_skipped">Sentences skipped because they took too long: %1$d</string>
+    <string name="d673_truncated">Only the first %1$d characters are checked.</string>
+    <string name="d673_stale">The text has changed meanwhile. Please start proofreading again.</string>
+    <string name="d673_unreadable">This app does not let the keyboard read the whole text.</string>
+    <string name="d673_empty">There is no text to check yet.</string>
+    <string name="d673_unavailable">Proofreading is not possible right now. Is battery saver on?</string>
+    <string name="d673_failed">The mini-LLM could not finish the check.</string>
+    <string name="d673_show_original_title">Show original while proofreading</string>
+    <string name="d673_show_original_summary">A corrected word has the original struck through in front of it.</string>
 </resources>
 

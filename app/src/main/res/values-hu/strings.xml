@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Tartsd lenyomva az enter billentyűt (a mikrofon ikon a sarkában) az átadáshoz a rendszer hangbevitelének - a felismerés abban az alkalmazásban fut, annak saját engedélyeivel; maga az AdaptKey teljesen offline marad. Ki: nincs ikon, nincs hosszú nyomás.</string>
     <string name="d686_no_voice_ime_toast">Nem található hangbevitel. Engedélyezz hangalapú beviteli alkalmazást a rendszerbeállításokban.</string>
     <string name="d686_tip_dictation_chip">A diktálás a rendszer hangalkalmazásában fut - maga az AdaptKey offline marad.</string>
+    <string name="d673_title">Korrektúra</string>
+    <string name="d673_close">Bezárás</string>
+    <string name="d673_previous">Előző javítás</string>
+    <string name="d673_next">Következő javítás</string>
+    <string name="d673_retype">Szó kézi beírása</string>
+    <string name="d673_edit_cancel">Vissza a szó módosítása nélkül</string>
+    <string name="d673_done">Kész</string>
+    <string name="d673_progress">Mondat: %1$d / %2$d</string>
+    <string name="d673_apply">Javítások alkalmazása (%1$d)</string>
+    <string name="d673_none">Nincs javítanivaló</string>
+    <string name="d673_skipped">Túl hosszú idő miatt kihagyott mondatok: %1$d</string>
+    <string name="d673_truncated">Csak az első %1$d karakter ellenőrzése történik meg.</string>
+    <string name="d673_stale">A szöveg időközben megváltozott. Indítsd újra a korrektúrát.</string>
+    <string name="d673_unreadable">Ez az alkalmazás nem engedi, hogy a billentyűzet a teljes szöveget elolvassa.</string>
+    <string name="d673_empty">Még nincs ellenőrizhető szöveg.</string>
+    <string name="d673_unavailable">A korrektúra most nem lehetséges. Be van kapcsolva az akkumulátorkímélő mód?</string>
+    <string name="d673_failed">A mini-LLM nem tudta befejezni az ellenőrzést.</string>
+    <string name="d673_show_original_title">Eredeti megjelenítése korrektúrakor</string>
+    <string name="d673_show_original_summary">A javított szó előtt áthúzva áll az eredeti.</string>
 </resources>
 

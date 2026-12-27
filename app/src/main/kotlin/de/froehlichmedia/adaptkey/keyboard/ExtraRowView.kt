@@ -113,6 +113,12 @@ class ExtraRowView @JvmOverloads constructor(
         fun onLlmToggleClick()
     }
     
+    /** D-673: invoked when the proofreading button is tapped. */
+    fun interface OnProofreadClickListener {
+        
+        fun onProofreadClick()
+    }
+    
     /** D-669: invoked when the incognito toggle button is tapped. */
     fun interface OnIncognitoToggleClickListener {
         
@@ -140,6 +146,8 @@ class ExtraRowView @JvmOverloads constructor(
     var onLlmToggleClick: OnLlmToggleClickListener? = null
     
     var onIncognitoToggleClick: OnIncognitoToggleClickListener? = null
+    
+    var onProofreadClick: OnProofreadClickListener? = null
     
     var onSwipeDown: OnSwipeDownListener? = null
     
@@ -242,6 +250,14 @@ class ExtraRowView @JvmOverloads constructor(
             placeButtons(placedWidth)
         }
     
+    /** D-673: whether the text of this field can be proofread; without it the button takes no room. */
+    var proofreadButtonVisible: Boolean = false
+        set(value) {
+            field = value
+            proofreadButton.visibility = if (value) View.VISIBLE else View.GONE
+            placeButtons(placedWidth)
+        }
+    
     /**
      * D-472: whether the emoji panel is currently showing - [emojiButton] doubles as the "return to
      * keyboard" button while true, so its own glyph swaps to match (the panel's former back button, itself
@@ -295,8 +311,12 @@ class ExtraRowView @JvmOverloads constructor(
         visibility = View.GONE
     }
     
+    private val proofreadButton = buttonFor(PROOFREAD_ICON, R.string.d673_title) { onProofreadClick?.onProofreadClick() }.apply {
+        visibility = View.GONE
+    }
+    
     /** From the left edge inwards. */
-    private val startButtons = listOf(credentialModeButton, incognitoToggleButton, urlModeToggleButton, emojiButton)
+    private val startButtons = listOf(credentialModeButton, incognitoToggleButton, urlModeToggleButton, emojiButton, proofreadButton)
     
     /** From the right edge inwards. */
     private val endButtons = listOf(settingsButton, touchZoneToggleButton, llmToggleButton, glideToggleButton)
@@ -323,7 +343,7 @@ class ExtraRowView @JvmOverloads constructor(
     init {
         content.setBackgroundColor(skin.extraRowBackground)
         // Left edge: D-142 credential mode, D-669 incognito (always present: every field can reach the mode, and its pressed state
-        // shows it), D-185 URL keyboard (only in a URL field), emoji. Right edge, from the right (D-694, the user's own order):
+        // shows it), D-185 URL keyboard (only in a URL field), emoji, D-673 proofreading (not there). Right edge, from the right (D-694):
         // settings, touch zones, mini-LLM, glide typing.
         for (button in startButtons + endButtons) {
             content.addView(button, LayoutParams(buttonSizePx, buttonSizePx, Gravity.CENTER_VERTICAL))
@@ -633,7 +653,7 @@ class ExtraRowView @JvmOverloads constructor(
     fun applySkin(newSkin: Skin) {
         skin = newSkin
         content.setBackgroundColor(newSkin.extraRowBackground)
-        for (button in listOf(emojiButton, settingsButton)) {
+        for (button in listOf(emojiButton, settingsButton, proofreadButton)) {
             button.setTextColor(newSkin.extraRowButtonText)
             button.background = credentialModeBackground(false)
         }
@@ -699,6 +719,8 @@ class ExtraRowView @JvmOverloads constructor(
         // stroke/wave candidates this is the boldest-shaped one (the thin mathematical/arrows glyphs
         // were already rejected once for reading too faint on a real device, D-361-followup v2).
         internal const val GLIDE_ICON = "〰"
+        
+        private const val PROOFREAD_ICON = "📝"
         
         /** D-694: the same in every language. */
         private const val LLM_LABEL = "LLM"

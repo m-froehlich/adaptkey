@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Houd de enter-toets (het microfoonpictogram in de hoek) lang ingedrukt om over te dragen aan de spraakinvoer van het systeem - de herkenning draait in die app onder diens eigen machtigingen; AdaptKey zelf blijft volledig offline. Uit: geen pictogram, geen lange druk.</string>
     <string name="d686_no_voice_ime_toast">Geen spraakinvoer gevonden. Schakel een spraakinvoer-app in de systeeminstellingen in.</string>
     <string name="d686_tip_dictation_chip">Dicteren draait in de spraak-app van het systeem - AdaptKey zelf blijft offline.</string>
+    <string name="d673_title">Proeflezen</string>
+    <string name="d673_close">Sluiten</string>
+    <string name="d673_previous">Vorige correctie</string>
+    <string name="d673_next">Volgende correctie</string>
+    <string name="d673_retype">Woord zelf typen</string>
+    <string name="d673_edit_cancel">Terug zonder het woord te wijzigen</string>
+    <string name="d673_done">Klaar</string>
+    <string name="d673_progress">Zin %1$d van %2$d</string>
+    <string name="d673_apply">Correcties toepassen (%1$d)</string>
+    <string name="d673_none">Geen correcties gevonden</string>
+    <string name="d673_skipped">Zinnen overgeslagen omdat ze te lang duurden: %1$d</string>
+    <string name="d673_truncated">Alleen de eerste %1$d tekens worden gecontroleerd.</string>
+    <string name="d673_stale">De tekst is intussen gewijzigd. Start het proeflezen opnieuw.</string>
+    <string name="d673_unreadable">Deze app laat het toetsenbord niet de hele tekst lezen.</string>
+    <string name="d673_empty">Er is nog geen tekst om te controleren.</string>
+    <string name="d673_unavailable">Proeflezen is nu niet mogelijk. Staat batterijbesparing aan?</string>
+    <string name="d673_failed">De mini-LLM kon de controle niet afronden.</string>
+    <string name="d673_show_original_title">Origineel tonen bij proeflezen</string>
+    <string name="d673_show_original_summary">Voor een gecorrigeerd woord staat het origineel doorgestreept.</string>
 </resources>
 

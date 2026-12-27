@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Håll enter-tangenten (mikrofonikonen i hörnet) intryckt för att överlämna till systemets röstinmatning - igenkänningen körs i den appen med dess egna behörigheter; AdaptKey själv förblir helt offline. Av: ingen ikon, inget långtryck.</string>
     <string name="d686_no_voice_ime_toast">Ingen röstinmatning hittades. Aktivera en röstinmatningsapp i systeminställningarna.</string>
     <string name="d686_tip_dictation_chip">Diktering körs i systemets röstapp - AdaptKey själv förblir offline.</string>
+    <string name="d673_title">Korrekturläsning</string>
+    <string name="d673_close">Stäng</string>
+    <string name="d673_previous">Föregående rättelse</string>
+    <string name="d673_next">Nästa rättelse</string>
+    <string name="d673_retype">Skriv ordet själv</string>
+    <string name="d673_edit_cancel">Tillbaka utan att ändra ordet</string>
+    <string name="d673_done">Klar</string>
+    <string name="d673_progress">Mening %1$d av %2$d</string>
+    <string name="d673_apply">Använd rättelser (%1$d)</string>
+    <string name="d673_none">Inga rättelser hittades</string>
+    <string name="d673_skipped">Meningar som hoppades över för att de tog för lång tid: %1$d</string>
+    <string name="d673_truncated">Bara de första %1$d tecknen kontrolleras.</string>
+    <string name="d673_stale">Texten har ändrats under tiden. Starta korrekturläsningen igen.</string>
+    <string name="d673_unreadable">Den här appen låter inte tangentbordet läsa hela texten.</string>
+    <string name="d673_empty">Det finns ingen text att kontrollera än.</string>
+    <string name="d673_unavailable">Korrekturläsning går inte just nu. Är batterisparläget på?</string>
+    <string name="d673_failed">Mini-LLM:en kunde inte slutföra kontrollen.</string>
+    <string name="d673_show_original_title">Visa originalet vid korrekturläsning</string>
+    <string name="d673_show_original_summary">Framför ett rättat ord står originalet överstruket.</string>
 </resources>
 

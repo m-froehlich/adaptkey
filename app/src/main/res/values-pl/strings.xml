@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Przytrzymaj klawisz enter (ikona mikrofonu w rogu), aby przekazać sterowanie wejściem głosowym systemu - rozpoznawanie działa w tej aplikacji na jej własnych uprawnieniach; sam AdaptKey pozostaje całkowicie offline. Wyłączone: brak ikony, brak przytrzymania.</string>
     <string name="d686_no_voice_ime_toast">Nie znaleziono wejścia głosowego. Włącz aplikację wpisywania głosem w ustawieniach systemu.</string>
     <string name="d686_tip_dictation_chip">Dyktowanie działa w aplikacji głosowej systemu - sam AdaptKey pozostaje offline.</string>
+    <string name="d673_title">Korekta</string>
+    <string name="d673_close">Zamknij</string>
+    <string name="d673_previous">Poprzednia poprawka</string>
+    <string name="d673_next">Następna poprawka</string>
+    <string name="d673_retype">Wpisz słowo samodzielnie</string>
+    <string name="d673_edit_cancel">Wróć bez zmiany słowa</string>
+    <string name="d673_done">Gotowe</string>
+    <string name="d673_progress">Zdanie %1$d z %2$d</string>
+    <string name="d673_apply">Zastosuj poprawki (%1$d)</string>
+    <string name="d673_none">Nie znaleziono poprawek</string>
+    <string name="d673_skipped">Zdania pominięte, bo trwały zbyt długo: %1$d</string>
+    <string name="d673_truncated">Sprawdzanych jest tylko pierwszych %1$d znaków.</string>
+    <string name="d673_stale">Tekst się w międzyczasie zmienił. Uruchom korektę ponownie.</string>
+    <string name="d673_unreadable">Ta aplikacja nie pozwala klawiaturze odczytać całego tekstu.</string>
+    <string name="d673_empty">Nie ma jeszcze tekstu do sprawdzenia.</string>
+    <string name="d673_unavailable">Korekta nie jest teraz możliwa. Czy oszczędzanie baterii jest włączone?</string>
+    <string name="d673_failed">Mini-LLM nie zdołał dokończyć sprawdzania.</string>
+    <string name="d673_show_original_title">Pokazuj oryginał podczas korekty</string>
+    <string name="d673_show_original_summary">Przed poprawionym słowem widać przekreślony oryginał.</string>
 </resources>
 

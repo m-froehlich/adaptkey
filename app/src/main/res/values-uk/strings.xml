@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Утримуйте клавішу введення (значок мікрофона в куті), щоб передати системному голосовому введенню - розпізнавання виконується в тому застосунку, з його власними дозволами; сам AdaptKey залишається повністю офлайн. Вимк.: без значка, без довгого натискання.</string>
     <string name="d686_no_voice_ime_toast">Голосове введення не знайдено. Увімкніть застосунок голосового набору в налаштуваннях системи.</string>
     <string name="d686_tip_dictation_chip">Диктування виконується у голосовому застосунку системи - сам AdaptKey залишається офлайн.</string>
+    <string name="d673_title">Перевірка тексту</string>
+    <string name="d673_close">Закрити</string>
+    <string name="d673_previous">Попереднє виправлення</string>
+    <string name="d673_next">Наступне виправлення</string>
+    <string name="d673_retype">Ввести слово самостійно</string>
+    <string name="d673_edit_cancel">Назад без зміни слова</string>
+    <string name="d673_done">Готово</string>
+    <string name="d673_progress">Речення %1$d з %2$d</string>
+    <string name="d673_apply">Застосувати виправлення (%1$d)</string>
+    <string name="d673_none">Виправлень не знайдено</string>
+    <string name="d673_skipped">Пропущено речень через надто довгу перевірку: %1$d</string>
+    <string name="d673_truncated">Перевіряються лише перші символи: %1$d.</string>
+    <string name="d673_stale">Текст тим часом змінився. Запусти перевірку знову.</string>
+    <string name="d673_unreadable">Цей застосунок не дозволяє клавіатурі прочитати весь текст.</string>
+    <string name="d673_empty">Поки немає тексту для перевірки.</string>
+    <string name="d673_unavailable">Перевірка зараз неможлива. Чи увімкнено заощадження заряду?</string>
+    <string name="d673_failed">Міні-LLM не вдалося завершити перевірку.</string>
+    <string name="d673_show_original_title">Показувати оригінал під час перевірки</string>
+    <string name="d673_show_original_summary">Перед виправленим словом стоїть закреслений оригінал.</string>
 </resources>
 

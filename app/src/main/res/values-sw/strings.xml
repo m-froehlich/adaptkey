@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Bonyeza kitufe cha enter kwa muda mrefu (alama ya maikrofoni kwenye kona) ili ukabidhi kwa kuingiza sauti cha mfumo - utambuzi unafanya kazi katika programu hiyo kwa ruhusa zake; AdaptKey yenyewe inabaki nje ya mtandao kabisa. Imezimwa: hakuna alama, hakuna kubonyeza kwa muda mrefu.</string>
     <string name="d686_no_voice_ime_toast">Kuingiza sauti hakupatikana. Wezesha programu ya kuandika kwa sauti katika mipangilio ya mfumo.</string>
     <string name="d686_tip_dictation_chip">Kuandika kwa sauti kunafanya kazi katika programu ya sauti ya mfumo - AdaptKey yenyewe inabaki nje ya mtandao.</string>
+    <string name="d673_title">Usahihishaji wa maandishi</string>
+    <string name="d673_close">Funga</string>
+    <string name="d673_previous">Sahihisho lililotangulia</string>
+    <string name="d673_next">Sahihisho linalofuata</string>
+    <string name="d673_retype">Andika neno mwenyewe</string>
+    <string name="d673_edit_cancel">Rudi bila kubadilisha neno</string>
+    <string name="d673_done">Tayari</string>
+    <string name="d673_progress">Sentensi %1$d kati ya %2$d</string>
+    <string name="d673_apply">Tumia masahihisho (%1$d)</string>
+    <string name="d673_none">Hakuna masahihisho yaliyopatikana</string>
+    <string name="d673_skipped">Sentensi zilizorukwa kwa sababu zilichukua muda mrefu: %1$d</string>
+    <string name="d673_truncated">Herufi %1$d za kwanza pekee ndizo zinazokaguliwa.</string>
+    <string name="d673_stale">Maandishi yamebadilika. Anza tena usahihishaji.</string>
+    <string name="d673_unreadable">Programu hii hairuhusu kibodi kusoma maandishi yote.</string>
+    <string name="d673_empty">Bado hakuna maandishi ya kukagua.</string>
+    <string name="d673_unavailable">Usahihishaji hauwezekani sasa. Je, kiokoa betri kimewashwa?</string>
+    <string name="d673_failed">Mini-LLM haikuweza kumaliza ukaguzi.</string>
+    <string name="d673_show_original_title">Onyesha neno la awali wakati wa kusahihisha</string>
+    <string name="d673_show_original_summary">Neno la awali lililokatwa kwa mstari huonyeshwa kabla ya neno lililosahihishwa.</string>
 </resources>
 

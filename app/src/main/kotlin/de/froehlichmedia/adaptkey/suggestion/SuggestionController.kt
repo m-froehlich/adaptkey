@@ -164,6 +164,10 @@ class SuggestionController(private val config: SuggestionConfig) {
          * in the host's stale-bar set: it acts on the favorites store, not on composing text. */
         FAVORITE_DELETE,
         
+        /** D-673: takes back what the proofreading panel has just written into the field. Shown once, until the bar shows anything
+         * else; a tap puts the old words back if the text has not changed since. */
+        PROOFREAD_UNDO,
+        
         /** D-674: the calculator evaluation chip - the one additive chip a committed `=` arms.
          * [DisplayItem.text] shows the insertion preview ("= 46", the whitespace mirrored) or,
          * for a ÷0/∞/NaN term, the localized error message; [DisplayItem.word] carries the

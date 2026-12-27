@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Țineți apăsată tasta enter (pictograma microfon din colț) pentru a preda intrării vocale a sistemului - recunoașterea rulează în acea aplicație cu propriile permisiuni; AdaptKey însuși rămâne complet offline. Dezactivat: fără pictogramă, fără apăsare lungă.</string>
     <string name="d686_no_voice_ime_toast">Nu s-a găsit nicio intrare vocală. Activați o aplicație de dictare vocală în setările sistemului.</string>
     <string name="d686_tip_dictation_chip">Dictarea rulează în aplicația vocală a sistemului - AdaptKey însuși rămâne offline.</string>
+    <string name="d673_title">Corectură</string>
+    <string name="d673_close">Închide</string>
+    <string name="d673_previous">Corectura anterioară</string>
+    <string name="d673_next">Corectura următoare</string>
+    <string name="d673_retype">Scrie tu cuvântul</string>
+    <string name="d673_edit_cancel">Înapoi fără a schimba cuvântul</string>
+    <string name="d673_done">Gata</string>
+    <string name="d673_progress">Propoziția %1$d din %2$d</string>
+    <string name="d673_apply">Aplică corecturile (%1$d)</string>
+    <string name="d673_none">Nu s-au găsit corecturi</string>
+    <string name="d673_skipped">Propoziții omise pentru că au durat prea mult: %1$d</string>
+    <string name="d673_truncated">Se verifică doar primele %1$d caractere.</string>
+    <string name="d673_stale">Textul s-a schimbat între timp. Pornește din nou corectura.</string>
+    <string name="d673_unreadable">Această aplicație nu permite tastaturii să citească tot textul.</string>
+    <string name="d673_empty">Încă nu există text de verificat.</string>
+    <string name="d673_unavailable">Corectura nu este posibilă acum. Este activată economisirea bateriei?</string>
+    <string name="d673_failed">Mini-LLM-ul nu a putut încheia verificarea.</string>
+    <string name="d673_show_original_title">Arată originalul la corectură</string>
+    <string name="d673_show_original_summary">În fața unui cuvânt corectat apare originalul tăiat.</string>
 </resources>
 

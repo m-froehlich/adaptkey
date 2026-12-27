@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Удерживайте клавишу ввода (значок микрофона в углу), чтобы передать системному голосовому вводу - распознавание выполняется в том приложении, с его собственными разрешениями; сам AdaptKey остаётся полностью офлайн. Выкл.: без значка, без долгого нажатия.</string>
     <string name="d686_no_voice_ime_toast">Голосовой ввод не найден. Включите приложение голосового набора в настройках системы.</string>
     <string name="d686_tip_dictation_chip">Диктовка выполняется в голосовом приложении системы - сам AdaptKey остаётся офлайн.</string>
+    <string name="d673_title">Проверка текста</string>
+    <string name="d673_close">Закрыть</string>
+    <string name="d673_previous">Предыдущее исправление</string>
+    <string name="d673_next">Следующее исправление</string>
+    <string name="d673_retype">Ввести слово вручную</string>
+    <string name="d673_edit_cancel">Назад без изменения слова</string>
+    <string name="d673_done">Готово</string>
+    <string name="d673_progress">Предложение %1$d из %2$d</string>
+    <string name="d673_apply">Применить исправления (%1$d)</string>
+    <string name="d673_none">Исправлений не найдено</string>
+    <string name="d673_skipped">Пропущено предложений из-за долгой проверки: %1$d</string>
+    <string name="d673_truncated">Проверяются только первые символы: %1$d.</string>
+    <string name="d673_stale">Текст тем временем изменился. Запусти проверку заново.</string>
+    <string name="d673_unreadable">Это приложение не позволяет клавиатуре прочитать весь текст.</string>
+    <string name="d673_empty">Пока нет текста для проверки.</string>
+    <string name="d673_unavailable">Проверка сейчас невозможна. Включено ли энергосбережение?</string>
+    <string name="d673_failed">Мини-LLM не удалось завершить проверку.</string>
+    <string name="d673_show_original_title">Показывать оригинал при проверке</string>
+    <string name="d673_show_original_summary">Перед исправленным словом стоит зачёркнутый оригинал.</string>
 </resources>
 

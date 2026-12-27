@@ -99,5 +99,12 @@
         android:summary="@string/d641_llm_nextword_suggestions_summary"
         android:defaultValue="true" />
 
+    <!-- D-673: how the proofreading panel shows a corrected word. -->
+    <SwitchPreferenceCompat
+        android:key="d673_show_original"
+        android:title="@string/d673_show_original_title"
+        android:summary="@string/d673_show_original_summary"
+        android:defaultValue="true" />
+
 
 </PreferenceScreen>

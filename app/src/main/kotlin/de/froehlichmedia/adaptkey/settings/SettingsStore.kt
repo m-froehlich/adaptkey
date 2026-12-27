@@ -65,6 +65,7 @@ object SettingsStore {
     
     /** D-694: the one switch for the mini-LLM. */
     const val KEY_LLM_ENABLED = "d694_llm_enabled"
+    const val KEY_PROOFREAD_SHOWS_ORIGINAL = "d673_show_original"
     
     /** The two settings it replaced; only the "off" of the first one is taken over, see [loadLlmEnabled]. */
     const val KEY_LEGACY_LLM_THRESHOLD = "c06_llm_threshold"
@@ -277,6 +278,7 @@ object SettingsStore {
     
     /** Default of the mini-LLM switch (on); must match the XML default in settings_correction.xml. */
     const val DEF_LLM_ENABLED = true
+    const val DEF_PROOFREAD_SHOWS_ORIGINAL = true
 
     /** Default of the legacy D-515 boolean (off = English layouts only). */
     const val DEF_LEGACY_APOSTROPHE_KEY = false
@@ -363,6 +365,7 @@ object SettingsStore {
             ),
             showVerbatimChip = p.getBoolean(KEY_SHOW_VERBATIM_CHIP, DEF_SHOW_VERBATIM_CHIP),
             llmEnabled = loadLlmEnabled(p),
+            proofreadShowsOriginal = p.getBoolean(KEY_PROOFREAD_SHOWS_ORIGINAL, DEF_PROOFREAD_SHOWS_ORIGINAL),
             learnedWordExpiryWindowKey = p.getString(KEY_LEARNED_WORD_EXPIRY_WINDOW, null),
             cursorControlEnabled = p.getBoolean(KEY_CURSOR_CONTROL_ENABLED, DEF_CURSOR_CONTROL_ENABLED),
             surfaceSwipeEnabled = p.getBoolean(KEY_SURFACE_SWIPE_ENABLED, DEF_SURFACE_SWIPE_ENABLED),
@@ -695,6 +698,7 @@ object SettingsStore {
         KEY_COMMA_LINE_NOT_SENTENCE_START,
         KEY_SHIFT_GRACE,
         KEY_LLM_ENABLED,
+        KEY_PROOFREAD_SHOWS_ORIGINAL,
         KEY_LONGPRESS_DELAY,
         KEY_ALT_POPUP_HYSTERESIS_DP,
         KEY_DOUBLE_TAP_DELAY,

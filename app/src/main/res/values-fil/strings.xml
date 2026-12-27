@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Pindutin nang matagal ang enter key (microphone icon sa sulok) upang ipasa sa voice input ng sistema - ang pagkilala ay tumatakbo sa app na iyon sa sarili nitong pahintulot; ang AdaptKey mismo ay nananatiling ganap na offline. Off: walang icon, walang mahabang pindot.</string>
     <string name="d686_no_voice_ime_toast">Walang nahanap na voice input. I-activate ang voice-typing app sa system settings.</string>
     <string name="d686_tip_dictation_chip">Ang pagdidikte ay tumatakbo sa voice app ng sistema - nananatiling offline ang AdaptKey.</string>
+    <string name="d673_title">Pagwawasto ng teksto</string>
+    <string name="d673_close">Isara</string>
+    <string name="d673_previous">Nakaraang pagwawasto</string>
+    <string name="d673_next">Susunod na pagwawasto</string>
+    <string name="d673_retype">Ikaw ang mag-type ng salita</string>
+    <string name="d673_edit_cancel">Bumalik nang hindi binabago ang salita</string>
+    <string name="d673_done">Tapos na</string>
+    <string name="d673_progress">Pangungusap %1$d ng %2$d</string>
+    <string name="d673_apply">Ilapat ang mga pagwawasto (%1$d)</string>
+    <string name="d673_none">Walang nakitang pagwawasto</string>
+    <string name="d673_skipped">Mga pangungusap na nilaktawan dahil masyadong matagal: %1$d</string>
+    <string name="d673_truncated">Ang unang %1$d character lang ang sinusuri.</string>
+    <string name="d673_stale">Nagbago na ang teksto. Simulan muli ang pagwawasto.</string>
+    <string name="d673_unreadable">Hindi pinapayagan ng app na ito na basahin ng keyboard ang buong teksto.</string>
+    <string name="d673_empty">Wala pang tekstong susuriin.</string>
+    <string name="d673_unavailable">Hindi posible ang pagwawasto ngayon. Naka-on ba ang battery saver?</string>
+    <string name="d673_failed">Hindi natapos ng mini-LLM ang pagsusuri.</string>
+    <string name="d673_show_original_title">Ipakita ang orihinal sa pagwawasto</string>
+    <string name="d673_show_original_summary">Nakasulat nang may guhit ang orihinal bago ang naiwastong salita.</string>
 </resources>
 

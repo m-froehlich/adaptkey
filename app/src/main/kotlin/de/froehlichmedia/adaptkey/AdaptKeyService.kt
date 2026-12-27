@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey
 
 import android.Manifest
+import android.app.ActivityManager
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
@@ -173,6 +174,15 @@ import de.froehlichmedia.adaptkey.prediction.llama.LlmSession
 import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
+import de.froehlichmedia.adaptkey.proofread.ProofreadAlternatives
+import de.froehlichmedia.adaptkey.proofread.ProofreadChecker
+import de.froehlichmedia.adaptkey.proofread.ProofreadField
+import de.froehlichmedia.adaptkey.proofread.ProofreadFinding
+import de.froehlichmedia.adaptkey.proofread.ProofreadLanguage
+import de.froehlichmedia.adaptkey.proofread.ProofreadPanelView
+import de.froehlichmedia.adaptkey.proofread.ProofreadReview
+import de.froehlichmedia.adaptkey.proofread.ProofreadRun
+import de.froehlichmedia.adaptkey.proofread.ProofreadText
 import de.froehlichmedia.adaptkey.settings.AdaptSettings
 import de.froehlichmedia.adaptkey.settings.CalibrationActivity
 import de.froehlichmedia.adaptkey.settings.LanguagePacksActivity
@@ -312,6 +322,10 @@ class AdaptKeyService : InputMethodService() {
     private var emojiPanel: EmojiPanelView? = null
     private var extraRow: ExtraRowView? = null
     private var onboardingView: OnboardingView? = null
+    private var proofreadPanel: ProofreadPanelView? = null
+    
+    /** The letters, the symbols and the emoji panel. */
+    private var keyboardContainer: View? = null
     // D-135: platform-rendered Autofill inline suggestions (a saved username/password), shown instead of
     // the ordinary suggestion bar whenever at least one is available for the current field.
     private var inlineSuggestionsBar: InlineSuggestionsBarView? = null
@@ -1895,6 +1909,7 @@ class AdaptKeyService : InputMethodService() {
         // (only the view needs an immediate visual update), so without this the previous language's
         // abbreviation list would keep being used until some unrelated setting change next reloaded settings.
         settings = settings.copy(abbreviations = SettingsStore.loadAbbreviations(this, activeLanguage))
+        showProofreadButton()
     }
     
     /**
@@ -2027,6 +2042,7 @@ class AdaptKeyService : InputMethodService() {
         
         container.addView(view)
         container.addView(panel)
+        keyboardContainer = container
         
         // First-run onboarding panel, stacked above the keyboard (§2). When shown, the whole input view is
         // forced to the screen height (root minimumHeight) and the panel takes all the space above the keys
@@ -2068,6 +2084,10 @@ class AdaptKeyService : InputMethodService() {
         onboarding.suggestedLanguageNames = suggestedLanguages.map { it.endonym }
         onboarding.topSuggestedLanguageCode = suggestedLanguages.firstOrNull()?.code
         onboardingView = onboarding
+        val proofread = ProofreadPanelView(this)
+        proofread.listener = proofreadPanelListener
+        proofread.visibility = View.GONE
+        proofreadPanel = proofread
         
         // Suggestion bar (S-01…S-06) embedded as a row directly above the keyboard, rather than the
         // legacy onCreateCandidatesView / setCandidatesViewShown mechanism, which is unreliable on modern
@@ -2139,6 +2159,7 @@ class AdaptKeyService : InputMethodService() {
         row.onGlideToggleClick = ExtraRowView.OnGlideToggleClickListener { toggleGlideTypingFromExtraRow() }
         // D-694: the mini-LLM's switch.
         row.onLlmToggleClick = ExtraRowView.OnLlmToggleClickListener { toggleLlmFromExtraRow() }
+        row.onProofreadClick = ExtraRowView.OnProofreadClickListener { startProofreading() }
         // D-669: the incognito toggle - the manual origin of the flag's field mode.
         row.onIncognitoToggleClick = ExtraRowView.OnIncognitoToggleClickListener { toggleIncognitoFromExtraRow() }
         // D-144: a downward swipe on the row itself closes it too, not only on the keyboard body below.
@@ -2147,6 +2168,7 @@ class AdaptKeyService : InputMethodService() {
         
         val barHeight = (SUGGESTION_BAR_HEIGHT_DP * resources.displayMetrics.density).toInt()
         root.addView(onboarding, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.addView(proofread, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
         root.addView(row, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0))
         root.addView(suggestionRow, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, barHeight))
         root.addView(inlineBar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, barHeight))
@@ -2171,6 +2193,12 @@ class AdaptKeyService : InputMethodService() {
         applySettings()
         // D-03: show the input language on the space bar from the first frame.
         updateSpaceLabel()
+        // D-673: a view created anew, e.g. after turning the phone, shows the proofreading that is going on.
+        if (proofreading != null) {
+            proofreading?.editing = null
+            layOutForProofreading()
+            showProofreading()
+        }
         // A transparent full-height wrapper (see applyStableWindowLayout); it clips like the old
         // wrap-content window did, so nothing draws above the keyboard's own top edge.
         val wrapper = FrameLayout(this)
@@ -2197,9 +2225,14 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun setOnboardingShown(show: Boolean) {
         onboardingView?.visibility = if (show) View.VISIBLE else View.GONE
+        stretchInputView(show || proofreading != null)
+    }
+    
+    /** Stretches the input view to the screen height for a panel above the keyboard, or lets it wrap the keyboard. */
+    private fun stretchInputView(isStretched: Boolean) {
         inputRoot?.let { root ->
-            root.minimumHeight = if (show) resources.displayMetrics.heightPixels else 0
-            // The top padding depends on whether onboarding is shown (topInsetPaddingFor).
+            root.minimumHeight = if (isStretched) resources.displayMetrics.heightPixels else 0
+            // The top padding depends on whether a panel is shown (topInsetPaddingFor).
             if (stableWindowActive && root.isAttachedToWindow) {
                 ViewCompat.getRootWindowInsets(root)?.let { insets -> applyWindowInsetsPadding(root, insets) }
             }
@@ -2285,9 +2318,11 @@ class AdaptKeyService : InputMethodService() {
         // While the extra row animates, report where the keyboard top ends up, so the host app re-lays
         // out once per open/close instead of on every frame.
         val finalTop = (actualTop - (extraRow?.pendingHeightDeltaPx ?: 0)).coerceIn(0, decor.height)
-        outInsets.contentTopInsets = finalTop
-        outInsets.visibleTopInsets = finalTop
-        if (finalTop != lastReportedContentTop) {
+        // D-673: the panel covers the app, but the app must not lay itself out into nothing for it.
+        val reportedTop = if (proofreading != null && lastReportedContentTop >= 0) lastReportedContentTop else finalTop
+        outInsets.contentTopInsets = reportedTop
+        outInsets.visibleTopInsets = reportedTop
+        if (reportedTop != lastReportedContentTop) {
             // One line per host-visible keyboard-top change (the host app re-lays out on each).
             diag("AdaptKey", "insets: contentTop $lastReportedContentTop -> $finalTop (window ${decor.height})")
             lastReportedContentTop = finalTop
@@ -2342,7 +2377,7 @@ class AdaptKeyService : InputMethodService() {
      * input view to the top - the only case in which the old wrap-content window reached it.
      */
     private fun topInsetPaddingFor(insets: WindowInsetsCompat): Int {
-        if (stableWindowActive && onboardingView?.visibility != View.VISIBLE) {
+        if (stableWindowActive && onboardingView?.visibility != View.VISIBLE && proofreading == null) {
             return 0
         }
         val statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars())
@@ -2469,10 +2504,10 @@ class AdaptKeyService : InputMethodService() {
             view.touchLearningEnabled = s.touchLearningEnabled
             // D-401: gated off outright while emoji search owns the keyboard (enterEmojiSearch()'s own
             // note) - a settings reload mid-search would otherwise silently re-enable it there too.
-            view.cursorControlEnabled = s.cursorControlEnabled && !emojiSearchActive
+            view.cursorControlEnabled = s.cursorControlEnabled && !areKeysCaptured
             // D-516/G-09: the same emoji-search gate the cursor gesture uses - the capture mode's
             // letters surface must never arm glide strokes either.
-            view.glideTypingEnabled = s.glideTypingEnabled && !emojiSearchActive
+            view.glideTypingEnabled = s.glideTypingEnabled && !areKeysCaptured
             // D-508: the user-facing swipe travel scaling (space language swipe, field gestures) - applied
             // to the whole per-gesture requirement inside the view, so D-46/D-57's calibrated shape survives.
             view.spaceSwipeScaleFactor = s.spaceSwipeScalePercent / 100f
@@ -2545,6 +2580,7 @@ class AdaptKeyService : InputMethodService() {
         suggestionBar?.applySkin(skin)
         extraRow?.applySkin(skin)
         emojiPanel?.applySkin(skin)
+        proofreadPanel?.applySkin(skin)
         for (button in listOfNotNull(clearClipboardButtonView, cancelEmojiSearchButtonView, clipboardPeekButtonView)) {
             (button.background as? GradientDrawable)?.setColor(skin.barButtonBackground)
             val frame = button as? ViewGroup ?: continue
@@ -3775,6 +3811,7 @@ class AdaptKeyService : InputMethodService() {
         val urlVariationField = isUrlField(info)
         extraRow?.urlModeButtonVisible = urlVariationField
         extraRow?.urlModeActive = urlMode
+        showProofreadButton()
         if (urlVariationField) {
             extraRow?.open()
         }
@@ -3782,6 +3819,10 @@ class AdaptKeyService : InputMethodService() {
         // onCreateInlineSuggestionsRequest()/onInlineSuggestionsResponse() round-trip supplies fresh ones
         // (or none) for whatever field is now focused.
         resetInlineSuggestions()
+        if (proofreading != null) {
+            // D-673: the same field again, e.g. after the keyboard was hidden; the panel is still open.
+            layOutForProofreading()
+        }
     }
     
     /**
@@ -4513,7 +4554,7 @@ class AdaptKeyService : InputMethodService() {
         // D-323: the mirror of the line above - this is the one choke point every ordinary suggestion update
         // funnels through (D-267), so it is also the one place that must undo onInlineSuggestionsResponse()'s
         // own suggestionRow?.visibility = GONE once real content replaces the inline-suggestions takeover.
-        suggestionRow?.visibility = View.VISIBLE
+        suggestionRow?.visibility = if (proofreading == null) View.VISIBLE else View.GONE
         val showsClipboard = items.any {
             it.kind == SuggestionController.Kind.CLIPBOARD ||
                 it.kind == SuggestionController.Kind.CLIPBOARD_FIRST_LINE ||
@@ -4647,6 +4688,9 @@ class AdaptKeyService : InputMethodService() {
         // button/Enter) must not strand the next field's keyboard with keystrokes still being captured
         // instead of reaching it. Idempotent; a no-op when search was not active.
         exitEmojiSearch()
+        // D-673: the panel belongs to the field; without applying, nothing is written.
+        closeProofreading()
+        proofreadUndo = null
         // D-142: catches leaving a login field WITHOUT pressing Enter (e.g. tapping an on-screen "Login"
         // button) - must run before the connection below is torn down, and before composing is cleared.
         // D-416: the field being left no longer needs any comparable A-12 cleanup - the deferred auto-space
@@ -6290,8 +6334,19 @@ class AdaptKeyService : InputMethodService() {
         emojiSearchActive = true
         emojiSearchQuery = ""
         setSurface(InputSurface.LETTERS)
+        captureKeys(::handleEmojiSearchKey)
+        cancelEmojiSearchButtonView?.visibility = View.VISIBLE
+        updateEmojiSearchResults()
+    }
+    
+    /** Whether the keys go to the emoji search or to the word being retyped (D-673) instead of the field. */
+    private val areKeysCaptured: Boolean
+        get() = emojiSearchActive || proofreading?.editing != null
+    
+    /** Hands every key to [onKey] and switches off all gestures, so that nothing reaches the field until [releaseKeys]. */
+    private fun captureKeys(onKey: (Key) -> Unit) {
         val view = keyboardView
-        view?.onKeyListener = AdaptKeyboardView.OnKeyListener { key, _, _, _, _ -> handleEmojiSearchKey(key) }
+        view?.onKeyListener = AdaptKeyboardView.OnKeyListener { key, _, _, _, _ -> onKey(key) }
         view?.onLongPressListener = null
         view?.onSwipeListener = null
         view?.onBackspaceRepeatListener = null
@@ -6317,8 +6372,15 @@ class AdaptKeyService : InputMethodService() {
         // its key geometry, never as a glide surface.
         view?.glideTypingEnabled = false
         view?.resetGlideStroke()
-        cancelEmojiSearchButtonView?.visibility = View.VISIBLE
-        updateEmojiSearchResults()
+    }
+    
+    /** The way back from [captureKeys]: every listener, and the gestures as the settings say. */
+    private fun releaseKeys() {
+        wireLetterKeyListeners()
+        // D-401: restores whatever the real setting says, mirroring the forced-off in captureKeys().
+        keyboardView?.cursorControlEnabled = settings.cursorControlEnabled
+        // D-516/G-09: likewise restores the real glide switch.
+        keyboardView?.glideTypingEnabled = settings.glideTypingEnabled
     }
     
     /**
@@ -6335,11 +6397,7 @@ class AdaptKeyService : InputMethodService() {
         }
         emojiSearchActive = false
         emojiSearchQuery = ""
-        wireLetterKeyListeners()
-        // D-401: restores whatever the real setting says, mirroring the forced-off in enterEmojiSearch().
-        keyboardView?.cursorControlEnabled = settings.cursorControlEnabled
-        // D-516/G-09: likewise restores the real glide switch.
-        keyboardView?.glideTypingEnabled = settings.glideTypingEnabled
+        releaseKeys()
         cancelEmojiSearchButtonView?.visibility = View.GONE
         clearSuggestions()
     }
@@ -7013,6 +7071,352 @@ class AdaptKeyService : InputMethodService() {
             refreshSuggestions()
         } else {
             nextWords?.let { showNextWords(it) }
+        }
+    }
+    
+    // D-673 (Proofread Panel): one proofreading, from the tap on the button until its panel closes.
+    private class Proofreading(val field: ProofreadField, val text: String, val review: ProofreadReview) {
+        
+        var run: ProofreadRun? = null
+        var sentence: Pair<Int, Int>? = null
+        var note: String? = null
+        
+        /** The word being typed, or null. */
+        var editing: String? = null
+        var isAllSelected = false
+    }
+    
+    private var proofreading: Proofreading? = null
+    
+    /** What the last proofreading has written: the text after it, and the changes that lead back. */
+    private var proofreadUndo: Pair<String, List<ProofreadReview.Change>>? = null
+    
+    /** The language files read so far; without one the language cannot be proofread. */
+    private val proofreadLanguages = HashMap<Language, ProofreadLanguage?>()
+    
+    private fun proofreadLanguage(): ProofreadLanguage? = proofreadLanguages.getOrPut(activeLanguage) {
+        val name = activeLanguage.code + ".tsv"
+        if (name in assets.list(PROOFREAD_ASSETS).orEmpty()) {
+            ProofreadLanguage.parse(assets.open("$PROOFREAD_ASSETS/$name").bufferedReader().use { it.readText() })
+        } else {
+            null
+        }
+    }
+    
+    /** The button is there where the text can be proofread, with or without a model: the tap explains how to get one. */
+    private fun showProofreadButton() {
+        extraRow?.proofreadButtonVisible = !isPasswordField && !urlMode && extraRow?.urlModeButtonVisible != true && proofreadLanguage() != null
+    }
+    
+    /**
+     * D-673: reads the whole field and checks it in the panel. The mini-LLM's switch does not matter here, because the tap asks for it
+     * (the user's decision). Nothing gets into the field before the user applies it.
+     */
+    private fun startProofreading() {
+        val language = proofreadLanguage()
+        val ic = currentInputConnection
+        if (language == null || ic == null || proofreading != null) {
+            return
+        }
+        if (llmModelStamp == 0L) {
+            launchFromKeyboard(Tier3ModelActivity::class.java)
+            return
+        }
+        val isSaving = (getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isPowerSaveMode == true
+        if (llmLoadFailed || llmGenerationSuspended || llmSession.isPaused || isSaving) {
+            Toast.makeText(this, R.string.d673_unavailable, Toast.LENGTH_LONG).show()
+            return
+        }
+        finalizeAndCommit(ic, "")
+        clearSuggestions()
+        val field = ProofreadField.read(ic)
+        if (field == null || field.text.isBlank()) {
+            Toast.makeText(this, if (field == null) R.string.d673_unreadable else R.string.d673_empty, Toast.LENGTH_LONG).show()
+            return
+        }
+        val isLong = field.text.length > PROOFREAD_MAX_CHARS
+        val text = if (isLong) field.text.take(PROOFREAD_MAX_CHARS).substringBeforeLast(' ') else field.text
+        val current = Proofreading(field, text, ProofreadReview(text))
+        if (isLong) {
+            current.note = getString(R.string.d673_truncated, text.length)
+        }
+        current.sentence = 1 to ProofreadText.sentences(text, language.titles, settings.abbreviations).size
+        val store = stores.getValue(activeLanguage)
+        val abbreviations = settings.abbreviations
+        val startedAt = SystemClock.elapsedRealtime()
+        var modelMs = 0L
+        val run = ProofreadRun(
+            prepare = {
+                val isLoaded = loadLlmForReading()
+                diag("AdaptKeySuggest") { "proofread: loaded=$isLoaded ms=${SystemClock.elapsedRealtime() - startedAt} chars=${text.length}" }
+                if (isLoaded) {
+                    ProofreadChecker(text, language, abbreviations, ProofreadAlternatives(store, language)) { before, sentence, variants ->
+                        val askedAt = SystemClock.elapsedRealtime()
+                        noteGenerationAttempt()
+                        val answer = llmSession.scoreSentence(before, sentence, variants, PROOFREAD_LIMIT_MS)
+                        noteGenerationCompleted(success = answer !is FormScores.Failed)
+                        val ms = SystemClock.elapsedRealtime() - askedAt
+                        modelMs += ms
+                        llmStatistics.add(LlmStatistics.Count.MODEL_MS to ms)
+                        answer
+                    }
+                } else {
+                    null
+                }
+            },
+            inBackground = ::runLlm,
+            onMain = { task -> handler.post(task) },
+            abort = { llmSession.cancel() },
+            listener = object : ProofreadRun.Listener {
+                
+                override fun onSentence(number: Int, total: Int) {
+                    current.sentence = number to total
+                    showProofreading()
+                }
+                
+                override fun onFindings(findings: List<ProofreadFinding>) {
+                    current.review.add(findings)
+                    showProofreading()
+                }
+                
+                override fun onEnd(end: ProofreadRun.End, skipped: Int) {
+                    diag("AdaptKeySuggest") {
+                        "proofread: end=$end sentences=${current.sentence?.second} skipped=$skipped changes=${current.review.changeCount} " +
+                            "ms=${SystemClock.elapsedRealtime() - startedAt} model=$modelMs"
+                    }
+                    val result = when {
+                        end == ProofreadRun.End.FAILED -> getString(R.string.d673_failed)
+                        skipped > 0 -> getString(R.string.d673_skipped, skipped)
+                        current.review.changeCount == 0 -> getString(R.string.d673_none)
+                        else -> null
+                    }
+                    endProofreadRun(current, result)
+                }
+            }
+        )
+        current.run = run
+        proofreading = current
+        proofreadUndo = null
+        layOutForProofreading()
+        showProofreading()
+        run.start()
+    }
+    
+    /** Loads the model, with the faster copy of its weights if there is plenty of memory. Blocks. */
+    private fun loadLlmForReading(): Boolean {
+        val memory = ActivityManager.MemoryInfo()
+        (getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager)?.getMemoryInfo(memory)
+        val hasRoom = !memory.lowMemory && memory.availMem >= PROOFREAD_COPY_MIN_FREE
+        noteGenerationAttempt()
+        val loaded = llmSession.warmUpForReading(hasRoom)
+        noteGenerationCompleted(success = loaded)
+        diag("AdaptKeySuggest") { "proofread: free=${memory.availMem shr 20} MB copy=$hasRoom" }
+        return loaded
+    }
+    
+    /** The run is over: its memory goes back, the panel stays with what was found. */
+    private fun endProofreadRun(current: Proofreading, message: String?) {
+        if (current.run == null) {
+            return
+        }
+        current.run = null
+        current.sentence = null
+        current.note = listOfNotNull(current.note, message).joinToString("\n").ifEmpty { null }
+        llmWarm = false
+        runLlm(llmSession::release)
+        showProofreading()
+    }
+    
+    private fun cancelProofreadRun() {
+        val current = proofreading ?: return
+        current.run?.cancel()
+        endProofreadRun(current, null)
+    }
+    
+    private fun showProofreading() {
+        val current = proofreading ?: return
+        proofreadPanel?.render(
+            ProofreadPanelView.State(
+                current.review, settings.proofreadShowsOriginal, current.sentence, current.note, current.editing, current.isAllSelected
+            )
+        )
+    }
+    
+    /** Gives the panel all the room, or shares it with the keyboard while a word is being typed; without a panel everything as usual. */
+    private fun layOutForProofreading() {
+        val current = proofreading
+        proofreadPanel?.visibility = if (current != null) View.VISIBLE else View.GONE
+        keyboardContainer?.visibility = if (current == null || current.editing != null) View.VISIBLE else View.GONE
+        suggestionRow?.visibility = if (current == null) View.VISIBLE else View.GONE
+        if (current != null) {
+            resetInlineSuggestions()
+            suggestionRow?.visibility = View.GONE
+            keyboardView?.numberRowRevealed = false
+            extraRow?.closeImmediately()
+        } else if (incognitoEffective) {
+            extraRow?.open()
+        }
+        stretchInputView(current != null || onboardingView?.visibility == View.VISIBLE)
+    }
+    
+    /** D-673: "back" leaves the word being typed, then the panel, and only then the keyboard. */
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean = proofreading != null && keyCode == KeyEvent.KEYCODE_BACK || super.onKeyDown(keyCode, event)
+    
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        val current = proofreading
+        if (current == null || keyCode != KeyEvent.KEYCODE_BACK) {
+            return super.onKeyUp(keyCode, event)
+        }
+        if (current.editing != null) finishRetyping(isKept = false) else closeProofreading()
+        return true
+    }
+    
+    /** Closes the panel. The field stays as it is. */
+    private fun closeProofreading() {
+        val current = proofreading ?: return
+        if (current.editing != null) {
+            releaseKeys()
+        }
+        cancelProofreadRun()
+        proofreading = null
+        setSurface(InputSurface.LETTERS)
+        layOutForProofreading()
+    }
+    
+    private val proofreadPanelListener = object : ProofreadPanelView.Listener {
+        
+        override fun onClose() = closeProofreading()
+        
+        override fun onCancelRun() = cancelProofreadRun()
+        
+        override fun onFocus(position: Int) = changeReview { if (proofreading?.editing == null) it.focusAt(position) }
+        
+        override fun onStep(forward: Boolean) = changeReview { it.step(forward) }
+        
+        override fun onChoose(choice: ProofreadReview.Choice) = changeReview { it.choose(choice) }
+        
+        override fun onEdit() = startRetyping()
+        
+        override fun onEditDone() = finishRetyping(isKept = true)
+        
+        override fun onEditCancel() = finishRetyping(isKept = false)
+        
+        override fun onApply() = applyProofreading()
+    }
+    
+    private fun changeReview(change: (ProofreadReview) -> Unit) {
+        proofreading?.let { change(it.review) }
+        showProofreading()
+    }
+    
+    /** The word in focus can be typed anew: only this word, without suggestions and corrections. The keys do not reach the field. */
+    private fun startRetyping() {
+        val current = proofreading ?: return
+        val word = current.review.focus ?: return
+        current.editing = word.shown
+        current.isAllSelected = word.shown.isNotEmpty()
+        captureKeys(::handleRetypingKey)
+        keyboardView?.onLongPressPopupListener = AdaptKeyboardView.OnLongPressPopupListener { _, alternative -> typeIntoWord(alternative) }
+        keyboardView?.onBackspaceRepeatListener = AdaptKeyboardView.OnBackspaceRepeatListener { _ ->
+            deleteFromWord()
+            BackspaceRepeat.wordDelayMs(settings.backspaceRepeatSpeedPercent / 100.0)
+        }
+        setSurface(InputSurface.LETTERS)
+        keyboardView?.capsLock = false
+        keyboardView?.shifted = word.original.first().isUpperCase()
+        layOutForProofreading()
+        showProofreading()
+    }
+    
+    private fun handleRetypingKey(key: Key) {
+        val view = keyboardView ?: return
+        when (key.code) {
+            KeyCode.CHAR -> key.char?.let { typeIntoWord((if (view.shifted) it.uppercaseChar() else it).toString()) }
+            KeyCode.TEXT -> typeIntoWord(key.label)
+            KeyCode.SPACE -> typeIntoWord(" ")
+            KeyCode.DELETE -> deleteFromWord()
+            KeyCode.ENTER -> finishRetyping(isKept = true)
+            KeyCode.SHIFT -> view.shifted = !view.shifted
+            KeyCode.SYMBOL -> setSurface(InputSurface.SYMBOLS)
+            KeyCode.LETTERS -> setSurface(InputSurface.LETTERS)
+            KeyCode.EMOJI -> Unit
+        }
+    }
+    
+    private fun typeIntoWord(typed: String) {
+        val current = proofreading ?: return
+        val before = current.editing ?: return
+        current.editing = (if (current.isAllSelected) "" else before) + typed
+        current.isAllSelected = false
+        keyboardView?.shifted = false
+        showProofreading()
+    }
+    
+    private fun deleteFromWord() {
+        val current = proofreading ?: return
+        val before = current.editing ?: return
+        current.editing = if (current.isAllSelected) "" else before.dropLast(1)
+        current.isAllSelected = false
+        showProofreading()
+    }
+    
+    private fun finishRetyping(isKept: Boolean) {
+        val current = proofreading ?: return
+        val typed = current.editing ?: return
+        if (isKept) {
+            current.review.retype(typed)
+        }
+        current.editing = null
+        current.isAllSelected = false
+        releaseKeys()
+        setSurface(InputSurface.LETTERS)
+        layOutForProofreading()
+        showProofreading()
+    }
+    
+    /** Writes the text into the field as the panel shows it, unless the field has changed meanwhile. */
+    private fun applyProofreading() {
+        val current = proofreading ?: return
+        val ic = currentInputConnection ?: return
+        val field = ProofreadField.read(ic)
+        val changes = current.review.changes()
+        closeProofreading()
+        if (field == null || field.text != current.field.text || field.offset != current.field.offset) {
+            diag("AdaptKeySuggest") { "proofread: field changed, nothing applied" }
+            Toast.makeText(this, R.string.d673_stale, Toast.LENGTH_LONG).show()
+            return
+        }
+        writeProofread(ic, field, changes)
+        diag("AdaptKeySuggest") { "proofread: applied changes=${changes.size}" }
+        proofreadUndo = ProofreadReview.applied(field.text, changes) to ProofreadReview.inverse(field.text, changes)
+        // The editor reports the moved caret, and that clears the bar; the chip has to come after it.
+        handler.postDelayed(::showProofreadUndo, PROOFREAD_UNDO_DELAY_MS)
+    }
+    
+    private fun writeProofread(ic: InputConnection, field: ProofreadField, changes: List<ProofreadReview.Change>) {
+        // The word at the caret may have been taken up again meanwhile; it can be one of those that change now.
+        clearComposing()
+        clearUndo()
+        ProofreadField.write(ic, field, changes)
+    }
+    
+    private fun showProofreadUndo() {
+        if (proofreadUndo != null && proofreading == null) {
+            val text = getString(R.string.d685_undo) + " · " + getString(R.string.d673_title)
+            setSuggestionBarItems(listOf(SuggestionController.DisplayItem(text, SuggestionController.Kind.PROOFREAD_UNDO, "")))
+        }
+    }
+    
+    private fun undoProofreading() {
+        val (applied, back) = proofreadUndo ?: return
+        proofreadUndo = null
+        val ic = currentInputConnection ?: return
+        val field = ProofreadField.read(ic)
+        clearSuggestions()
+        if (field?.text == applied) {
+            writeProofread(ic, field, back)
+        } else {
+            Toast.makeText(this, R.string.d673_stale, Toast.LENGTH_LONG).show()
         }
     }
     
@@ -11775,6 +12179,8 @@ class AdaptKeyService : InputMethodService() {
             // tapping a chip for an already-discarded arming finds no pending entry and does nothing.
             SuggestionController.Kind.FAVORITE_DELETE -> confirmFavoriteDelete()
             
+            SuggestionController.Kind.PROOFREAD_UNDO -> undoProofreading()
+            
             // D-247: purely informational + a drag target (see SuggestionBarView's own two-zone handling) -
             // a plain tap commits nothing; it just dismisses the confirmation back to ordinary predictions,
             // matching "if you do nothing, it stays learned" (doing nothing includes tapping it away).
@@ -12913,6 +13319,17 @@ class AdaptKeyService : InputMethodService() {
         // is gone - both patterns are end-anchored, so the longer window is behaviour-identical there
         // (and strictly more correct for the km/ lookbehind's preceding-letter check).
         private const val TIME_LOOKBACK = 16
+        
+        // D-673 (Proofread Panel).
+        private const val PROOFREAD_ASSETS = "proofread"
+        private const val PROOFREAD_MAX_CHARS = 10_000
+        
+        /** The slowest sentence of the phone measurement took 4.9 s. */
+        private const val PROOFREAD_LIMIT_MS = 10_000
+        
+        /** The copy takes 370 MB; far more has to be free, or Android ends other apps for it. */
+        private const val PROOFREAD_COPY_MIN_FREE = 1_500_000_000L
+        private const val PROOFREAD_UNDO_DELAY_MS = 400L
         
         /**
          * D-641 M1: the shared word-end lookback budget (D-530's read, widened) - the next-word

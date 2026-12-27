@@ -43,6 +43,8 @@ import de.froehlichmedia.adaptkey.theme.KeyboardSkin
  *           sentence start (§6, e-mail salutation; C-10, default on)
  * @property llmEnabled D-694: the one switch for the mini-LLM, in the settings and in the extra row (default on; without an
  *           installed model it has no effect)
+ * @property proofreadShowsOriginal D-673: whether the proofreading panel shows the original of a corrected word struck through in
+ *           front of it (default on)
  * @property keySoundEnabled whether a click sound plays on each key press (D-05, default off)
  * @property keyHapticsEnabled whether a short vibration fires on each key press (D-06, default off)
  * @property extraSpaceBelowNumberRowDp extra vertical spacing (dp) inserted below the number row (D-55,
@@ -220,6 +222,7 @@ data class AdaptSettings(
     val shiftGraceWindowMs: Long = DEFAULT_SHIFT_GRACE_WINDOW_MS,
     val commaLineNotSentenceStart: Boolean = true,
     val llmEnabled: Boolean = true,
+    val proofreadShowsOriginal: Boolean = true, // D-673
     val keySoundEnabled: Boolean = false,
     val keyHapticsEnabled: Boolean = false,
     val longPressDelayMs: Long = DEFAULT_LONGPRESS_DELAY_MS,

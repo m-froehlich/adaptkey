@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Maintenez appuyée la touche entrée (l\'icône micro dans son coin) pour passer à la saisie vocale du système - la reconnaissance s\'exécute dans cette application avec ses propres autorisations ; AdaptKey lui-même reste totalement hors ligne. Désactivé : ni icône ni appui long.</string>
     <string name="d686_no_voice_ime_toast">Aucune saisie vocale trouvée. Activez une application de saisie vocale dans les paramètres du système.</string>
     <string name="d686_tip_dictation_chip">La dictée s\'exécute dans l\'application vocale du système - AdaptKey lui-même reste hors ligne.</string>
+    <string name="d673_title">Relecture</string>
+    <string name="d673_close">Fermer</string>
+    <string name="d673_previous">Correction précédente</string>
+    <string name="d673_next">Correction suivante</string>
+    <string name="d673_retype">Saisir le mot soi-même</string>
+    <string name="d673_edit_cancel">Retour sans modifier le mot</string>
+    <string name="d673_done">Terminé</string>
+    <string name="d673_progress">Phrase %1$d sur %2$d</string>
+    <string name="d673_apply">Appliquer les corrections (%1$d)</string>
+    <string name="d673_none">Aucune correction trouvée</string>
+    <string name="d673_skipped">Phrases ignorées car trop longues à vérifier : %1$d</string>
+    <string name="d673_truncated">Seuls les %1$d premiers caractères sont vérifiés.</string>
+    <string name="d673_stale">Le texte a changé entre-temps. Relance la relecture.</string>
+    <string name="d673_unreadable">Cette application ne laisse pas le clavier lire tout le texte.</string>
+    <string name="d673_empty">Il n\'y a pas encore de texte à vérifier.</string>
+    <string name="d673_unavailable">La relecture est impossible pour le moment. L\'économiseur de batterie est-il activé ?</string>
+    <string name="d673_failed">Le mini-LLM n\'a pas pu terminer la vérification.</string>
+    <string name="d673_show_original_title">Afficher l\'original pendant la relecture</string>
+    <string name="d673_show_original_summary">L\'original barré est affiché devant le mot corrigé.</string>
 </resources>
 

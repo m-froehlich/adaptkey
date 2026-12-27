@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Tekan lama tombol enter (ikon mikrofon di sudutnya) untuk beralih ke masukan suara sistem - pengenalan berjalan di aplikasi tersebut dengan izinnya sendiri; AdaptKey sendiri tetap sepenuhnya offline. Nonaktif: tanpa ikon, tanpa tekanan lama.</string>
     <string name="d686_no_voice_ime_toast">Masukan suara tidak ditemukan. Aktifkan aplikasi pengetikan suara di pengaturan sistem.</string>
     <string name="d686_tip_dictation_chip">Dikte berjalan di aplikasi suara sistem - AdaptKey sendiri tetap offline.</string>
+    <string name="d673_title">Koreksi teks</string>
+    <string name="d673_close">Tutup</string>
+    <string name="d673_previous">Koreksi sebelumnya</string>
+    <string name="d673_next">Koreksi berikutnya</string>
+    <string name="d673_retype">Ketik sendiri kata ini</string>
+    <string name="d673_edit_cancel">Kembali tanpa mengubah kata</string>
+    <string name="d673_done">Selesai</string>
+    <string name="d673_progress">Kalimat %1$d dari %2$d</string>
+    <string name="d673_apply">Terapkan koreksi (%1$d)</string>
+    <string name="d673_none">Tidak ada koreksi</string>
+    <string name="d673_skipped">Kalimat yang dilewati karena terlalu lama: %1$d</string>
+    <string name="d673_truncated">Hanya %1$d karakter pertama yang diperiksa.</string>
+    <string name="d673_stale">Teks telah berubah. Mulai lagi koreksi teks.</string>
+    <string name="d673_unreadable">Aplikasi ini tidak mengizinkan keyboard membaca seluruh teks.</string>
+    <string name="d673_empty">Belum ada teks untuk diperiksa.</string>
+    <string name="d673_unavailable">Koreksi teks saat ini tidak bisa dilakukan. Apakah penghemat baterai aktif?</string>
+    <string name="d673_failed">Mini-LLM tidak dapat menyelesaikan pemeriksaan.</string>
+    <string name="d673_show_original_title">Tampilkan kata asli saat koreksi</string>
+    <string name="d673_show_original_summary">Kata asli yang dicoret muncul di depan kata yang dikoreksi.</string>
 </resources>
 

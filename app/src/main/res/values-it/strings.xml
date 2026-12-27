@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Tieni premuto il tasto invio (l\'icona del microfono nell\'angolo) per passare all\'input vocale di sistema - il riconoscimento viene eseguito in quell\'app con le sue proprie autorizzazioni; AdaptKey stessa rimane completamente offline. Disattivato: nessuna icona, nessuna pressione lunga.</string>
     <string name="d686_no_voice_ime_toast">Nessun input vocale trovato. Attiva un\'app di dettatura nelle impostazioni di sistema.</string>
     <string name="d686_tip_dictation_chip">La dettatura viene eseguita nell\'app vocale di sistema - AdaptKey stessa rimane offline.</string>
+    <string name="d673_title">Correzione del testo</string>
+    <string name="d673_close">Chiudi</string>
+    <string name="d673_previous">Correzione precedente</string>
+    <string name="d673_next">Correzione successiva</string>
+    <string name="d673_retype">Scrivi tu la parola</string>
+    <string name="d673_edit_cancel">Indietro senza cambiare la parola</string>
+    <string name="d673_done">Fatto</string>
+    <string name="d673_progress">Frase %1$d di %2$d</string>
+    <string name="d673_apply">Applica correzioni (%1$d)</string>
+    <string name="d673_none">Nessuna correzione trovata</string>
+    <string name="d673_skipped">Frasi saltate perché richiedevano troppo tempo: %1$d</string>
+    <string name="d673_truncated">Vengono controllati solo i primi %1$d caratteri.</string>
+    <string name="d673_stale">Nel frattempo il testo è cambiato. Avvia di nuovo la correzione.</string>
+    <string name="d673_unreadable">Questa app non permette alla tastiera di leggere tutto il testo.</string>
+    <string name="d673_empty">Non c\'è ancora testo da controllare.</string>
+    <string name="d673_unavailable">La correzione non è possibile in questo momento. Il risparmio energetico è attivo?</string>
+    <string name="d673_failed">Il mini-LLM non è riuscito a completare il controllo.</string>
+    <string name="d673_show_original_title">Mostra l\'originale durante la correzione</string>
+    <string name="d673_show_original_summary">Davanti a una parola corretta compare l\'originale barrato.</string>
 </resources>
 

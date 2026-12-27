@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Palaikykite enter klavišą (mikrofono ženklą kampe), kad perduotumėte sistemos balso įvedimui - atpažinimas vyksta toje programoje su jos pačios leidimais; pats AdaptKey lieka visiškai neprisijungęs. Išjungta: be ženklo, be ilgo paspaudimo.</string>
     <string name="d686_no_voice_ime_toast">Balso įvedimas nerastas. Įgalinkite balso rašymo programą sistemos nustatymuose.</string>
     <string name="d686_tip_dictation_chip">Diktavimas vyksta sistemos balso programoje - pats AdaptKey lieka neprisijungęs.</string>
+    <string name="d673_title">Teksto tikrinimas</string>
+    <string name="d673_close">Uždaryti</string>
+    <string name="d673_previous">Ankstesnis taisymas</string>
+    <string name="d673_next">Kitas taisymas</string>
+    <string name="d673_retype">Įrašyti žodį pačiam</string>
+    <string name="d673_edit_cancel">Atgal nekeičiant žodžio</string>
+    <string name="d673_done">Atlikta</string>
+    <string name="d673_progress">Sakinys %1$d iš %2$d</string>
+    <string name="d673_apply">Pritaikyti taisymus (%1$d)</string>
+    <string name="d673_none">Taisymų nerasta</string>
+    <string name="d673_skipped">Per ilgai trukę ir praleisti sakiniai: %1$d</string>
+    <string name="d673_truncated">Tikrinami tik pirmieji simboliai: %1$d.</string>
+    <string name="d673_stale">Tekstas per tą laiką pasikeitė. Pradėk tikrinimą iš naujo.</string>
+    <string name="d673_unreadable">Ši programa neleidžia klaviatūrai perskaityti viso teksto.</string>
+    <string name="d673_empty">Dar nėra teksto, kurį būtų galima tikrinti.</string>
+    <string name="d673_unavailable">Dabar tikrinti negalima. Ar įjungtas baterijos tausojimas?</string>
+    <string name="d673_failed">Mini LLM nepavyko užbaigti tikrinimo.</string>
+    <string name="d673_show_original_title">Tikrinant rodyti originalą</string>
+    <string name="d673_show_original_summary">Prieš pataisytą žodį rodomas perbrauktas originalas.</string>
 </resources>
 

@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Tizim ovozli kiritishiga o\'tkazish uchun enter tugmasini (burchakdagi mikrofon belgisini) uzoq bosib turing - aniqlash o\'sha ilovada uning ovin huquqlari bilan ishlaydi; AdaptKey\'ning o\'zi butunlay oflayn qoladi. O\'chirilgan: belgi yo\'q, uzoq bosish yo\'q.</string>
     <string name="d686_no_voice_ime_toast">Ovozli kiritish topilmadi. Tizim sozlamalarida ovoz bilan yozish ilovasini yoqing.</string>
     <string name="d686_tip_dictation_chip">Diktovka tizimning ovoz ilovasida ishlaydi - AdaptKey\'ning o\'zi oflayn qoladi.</string>
+    <string name="d673_title">Matnni tekshirish</string>
+    <string name="d673_close">Yopish</string>
+    <string name="d673_previous">Oldingi tuzatish</string>
+    <string name="d673_next">Keyingi tuzatish</string>
+    <string name="d673_retype">So‘zni o‘zing yoz</string>
+    <string name="d673_edit_cancel">So‘zni o‘zgartirmasdan orqaga</string>
+    <string name="d673_done">Tayyor</string>
+    <string name="d673_progress">Gap %1$d / %2$d</string>
+    <string name="d673_apply">Tuzatishlarni qo‘llash (%1$d)</string>
+    <string name="d673_none">Tuzatish topilmadi</string>
+    <string name="d673_skipped">Juda uzoq davom etgani uchun o‘tkazib yuborilgan gaplar: %1$d</string>
+    <string name="d673_truncated">Faqat dastlabki %1$d ta belgi tekshiriladi.</string>
+    <string name="d673_stale">Matn bu orada o‘zgardi. Tekshirishni qaytadan boshla.</string>
+    <string name="d673_unreadable">Bu ilova klaviaturaga butun matnni o‘qishga ruxsat bermaydi.</string>
+    <string name="d673_empty">Hali tekshiriladigan matn yo‘q.</string>
+    <string name="d673_unavailable">Hozir tekshirib bo‘lmaydi. Batareya tejash rejimi yoqilganmi?</string>
+    <string name="d673_failed">Mini-LLM tekshiruvni yakunlay olmadi.</string>
+    <string name="d673_show_original_title">Tekshirishda asl so‘zni ko‘rsatish</string>
+    <string name="d673_show_original_summary">Tuzatilgan so‘z oldida asl so‘z ustidan chizilgan holda turadi.</string>
 </resources>
 

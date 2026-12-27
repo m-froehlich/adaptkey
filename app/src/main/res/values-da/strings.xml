@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Tryk længe på enter-tasten (mikrofonsymbolet i hjørnet) for at give videre til systemets taleinddata - genkendelsen kører i den app med dens egne tilladelser; AdaptKey selv forbliver helt offline. Fra: intet symbol, intet langt tryk.</string>
     <string name="d686_no_voice_ime_toast">Ingen taleinddata fundet. Aktivér en taleinddata-app i systemindstillingerne.</string>
     <string name="d686_tip_dictation_chip">Diktering kører i systemets taleapp - AdaptKey selv forbliver offline.</string>
+    <string name="d673_title">Korrekturlæsning</string>
+    <string name="d673_close">Luk</string>
+    <string name="d673_previous">Forrige rettelse</string>
+    <string name="d673_next">Næste rettelse</string>
+    <string name="d673_retype">Skriv ordet selv</string>
+    <string name="d673_edit_cancel">Tilbage uden at ændre ordet</string>
+    <string name="d673_done">Færdig</string>
+    <string name="d673_progress">Sætning %1$d af %2$d</string>
+    <string name="d673_apply">Anvend rettelser (%1$d)</string>
+    <string name="d673_none">Ingen rettelser fundet</string>
+    <string name="d673_skipped">Sætninger sprunget over, fordi de tog for lang tid: %1$d</string>
+    <string name="d673_truncated">Kun de første %1$d tegn kontrolleres.</string>
+    <string name="d673_stale">Teksten er ændret i mellemtiden. Start korrekturlæsningen igen.</string>
+    <string name="d673_unreadable">Denne app lader ikke tastaturet læse hele teksten.</string>
+    <string name="d673_empty">Der er endnu ingen tekst at kontrollere.</string>
+    <string name="d673_unavailable">Korrekturlæsning er ikke mulig lige nu. Er batterisparefunktionen slået til?</string>
+    <string name="d673_failed">Mini-LLM\'en kunne ikke afslutte kontrollen.</string>
+    <string name="d673_show_original_title">Vis originalen ved korrekturlæsning</string>
+    <string name="d673_show_original_summary">Foran et rettet ord står originalen gennemstreget.</string>
 </resources>
 

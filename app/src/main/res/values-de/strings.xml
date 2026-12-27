@@ -589,5 +589,24 @@
     <string name="d686_dictation_summary">↵-Taste lange drücken (Mikrofon-Symbol in der Ecke), um an die System-Spracheingabe zu übergeben - die Erkennung läuft in dieser App mit deren eigenen Berechtigungen; AdaptKey selbst bleibt komplett offline. Aus: kein Symbol, kein langes Drücken.</string>
     <string name="d686_no_voice_ime_toast">Keine Spracheingabe gefunden. Aktiviere eine Spracheingabe-App in den Systemeinstellungen.</string>
     <string name="d686_tip_dictation_chip">Diktieren läuft in der System-Spracheingabe - AdaptKey selbst bleibt offline.</string>
+    <string name="d673_title">Korrekturlesen</string>
+    <string name="d673_close">Schließen</string>
+    <string name="d673_previous">Vorherige Korrektur</string>
+    <string name="d673_next">Nächste Korrektur</string>
+    <string name="d673_retype">Wort selbst tippen</string>
+    <string name="d673_edit_cancel">Zurück, ohne das Wort zu ändern</string>
+    <string name="d673_done">Fertig</string>
+    <string name="d673_progress">Satz %1$d von %2$d</string>
+    <string name="d673_apply">Korrekturen übernehmen (%1$d)</string>
+    <string name="d673_none">Keine Korrekturen gefunden</string>
+    <string name="d673_skipped">Übersprungene Sätze, weil sie zu lange dauerten: %1$d</string>
+    <string name="d673_truncated">Nur die ersten %1$d Zeichen werden geprüft.</string>
+    <string name="d673_stale">Der Text hat sich inzwischen geändert. Bitte starte das Korrekturlesen neu.</string>
+    <string name="d673_unreadable">Diese App lässt die Tastatur nicht den ganzen Text lesen.</string>
+    <string name="d673_empty">Es gibt noch keinen Text zum Prüfen.</string>
+    <string name="d673_unavailable">Korrekturlesen ist gerade nicht möglich. Ist der Energiesparmodus an?</string>
+    <string name="d673_failed">Das Mini-LLM konnte die Prüfung nicht beenden.</string>
+    <string name="d673_show_original_title">Original beim Korrekturlesen zeigen</string>
+    <string name="d673_show_original_summary">Vor einem korrigierten Wort steht das Original durchgestrichen.</string>
 </resources>
 

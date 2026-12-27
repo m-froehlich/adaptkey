@@ -50,6 +50,27 @@ class LlmSession(
     }
     
     /**
+     * D-673 (Proofread Panel): loads the model for reading a long text. [release] has to follow, so that the memory of the copy is
+     * given back.
+     *
+     * @param weightCopy whether to keep a second copy of the weights, see [LlamaNwpEngine.loadModel]
+     *
+     * @return true if questions can be asked now
+     */
+    @Synchronized
+    fun warmUpForReading(weightCopy: Boolean): Boolean {
+        if (isPaused) {
+            return false
+        }
+        lastUse = now()
+        if (!weightCopy && engine.isAvailable) {
+            return true
+        }
+        firstAnswer = true
+        return modelPath()?.let { engine.loadModel(it, weightCopy = weightCopy) } ?: false
+    }
+    
+    /**
      * Compares the forms as the next word after the text. Never loads the model: a missing answer is better than a late one.
      *
      * @param text the text before the word, without a trailing space

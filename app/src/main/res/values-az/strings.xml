@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Sistem səs daxiletməsinə keçmək üçün ↵ düyməsini (küncdə mikrofon işarəsi) basılı saxlayın - tanınma o tətbiqdə onun öz icazələri ilə baş verir; AdaptKey-in özü tamamilə oflayn qalır. Bağlı: işarə yoxdur, uzun basma yoxdur.</string>
     <string name="d686_no_voice_ime_toast">Səs daxiletməsi tapılmadı. Sistem parametrlərində səs yazma tətbiqini aktivləşdirin.</string>
     <string name="d686_tip_dictation_chip">Diktant sistem səs tətbiqində işləyir - AdaptKey-in özü oflayn qalır.</string>
+    <string name="d673_title">Mətn yoxlaması</string>
+    <string name="d673_close">Bağla</string>
+    <string name="d673_previous">Əvvəlki düzəliş</string>
+    <string name="d673_next">Növbəti düzəliş</string>
+    <string name="d673_retype">Sözü özün yaz</string>
+    <string name="d673_edit_cancel">Sözü dəyişmədən geri</string>
+    <string name="d673_done">Hazır</string>
+    <string name="d673_progress">Cümlə %1$d / %2$d</string>
+    <string name="d673_apply">Düzəlişləri tətbiq et (%1$d)</string>
+    <string name="d673_none">Düzəliş tapılmadı</string>
+    <string name="d673_skipped">Çox uzun çəkdiyi üçün ötürülən cümlələr: %1$d</string>
+    <string name="d673_truncated">Yalnız ilk %1$d simvol yoxlanılır.</string>
+    <string name="d673_stale">Mətn bu arada dəyişib. Yoxlamanı yenidən başlat.</string>
+    <string name="d673_unreadable">Bu tətbiq klaviaturaya bütün mətni oxumağa icazə vermir.</string>
+    <string name="d673_empty">Hələ yoxlanılacaq mətn yoxdur.</string>
+    <string name="d673_unavailable">Yoxlama hazırda mümkün deyil. Enerjiyə qənaət rejimi açıqdır?</string>
+    <string name="d673_failed">Mini-LLM yoxlamanı bitirə bilmədi.</string>
+    <string name="d673_show_original_title">Yoxlamada orijinalı göstər</string>
+    <string name="d673_show_original_summary">Düzəldilmiş sözün önündə orijinal üstündən xətt çəkilmiş görünür.</string>
 </resources>
 

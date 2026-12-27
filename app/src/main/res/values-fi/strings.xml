@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Paina enter-näppäintä pitkään (kulman mikrofonikuvake) siirtyäksesi järjestelmän puheentunnistukseen - tunnistus toimii kyseisessä sovelluksessa sen omilla käyttöoikeuksilla; AdaptKey itse pysyy täysin offline-tilassa. Pois: ei kuvaketta, ei pitkää painallusta.</string>
     <string name="d686_no_voice_ime_toast">Puheentunnistusta ei löytynyt. Ota käyttöön puheella kirjoittamisen sovellus järjestelmän asetuksissa.</string>
     <string name="d686_tip_dictation_chip">Sanelu toimii järjestelmän puheapplikaatiossa - AdaptKey itse pysyy offline-tilassa.</string>
+    <string name="d673_title">Oikoluku</string>
+    <string name="d673_close">Sulje</string>
+    <string name="d673_previous">Edellinen korjaus</string>
+    <string name="d673_next">Seuraava korjaus</string>
+    <string name="d673_retype">Kirjoita sana itse</string>
+    <string name="d673_edit_cancel">Takaisin muuttamatta sanaa</string>
+    <string name="d673_done">Valmis</string>
+    <string name="d673_progress">Virke %1$d/%2$d</string>
+    <string name="d673_apply">Käytä korjaukset (%1$d)</string>
+    <string name="d673_none">Korjauksia ei löytynyt</string>
+    <string name="d673_skipped">Liian hitaina ohitetut virkkeet: %1$d</string>
+    <string name="d673_truncated">Vain ensimmäiset %1$d merkkiä tarkistetaan.</string>
+    <string name="d673_stale">Teksti on muuttunut sillä välin. Aloita oikoluku uudelleen.</string>
+    <string name="d673_unreadable">Tämä sovellus ei anna näppäimistön lukea koko tekstiä.</string>
+    <string name="d673_empty">Tarkistettavaa tekstiä ei vielä ole.</string>
+    <string name="d673_unavailable">Oikoluku ei ole nyt mahdollista. Onko virransäästö päällä?</string>
+    <string name="d673_failed">Mini-LLM ei saanut tarkistusta valmiiksi.</string>
+    <string name="d673_show_original_title">Näytä alkuperäinen oikoluvussa</string>
+    <string name="d673_show_original_summary">Korjatun sanan edessä näkyy alkuperäinen yliviivattuna.</string>
 </resources>
 

@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Dugo pritisnite tipku ↵ (mikrofon u kutu) za predaju glasovnom unosu sustava - prepoznavanje radi u toj aplikaciji s vlastitim dozvolama; sam AdaptKey ostaje potpuno offline. Isključeno: bez simbola, bez dugog pritiska.</string>
     <string name="d686_no_voice_ime_toast">Glasovni unos nije pronađen. Omogućite aplikaciju za glasovno tipkanje u sistemskim postavkama.</string>
     <string name="d686_tip_dictation_chip">Diktiranje radi u glasovnoj aplikaciji sustava - sam AdaptKey ostaje offline.</string>
+    <string name="d673_title">Lektura</string>
+    <string name="d673_close">Zatvori</string>
+    <string name="d673_previous">Prethodni ispravak</string>
+    <string name="d673_next">Sljedeći ispravak</string>
+    <string name="d673_retype">Sam upiši riječ</string>
+    <string name="d673_edit_cancel">Natrag bez promjene riječi</string>
+    <string name="d673_done">Gotovo</string>
+    <string name="d673_progress">Rečenica %1$d od %2$d</string>
+    <string name="d673_apply">Primijeni ispravke (%1$d)</string>
+    <string name="d673_none">Nema pronađenih ispravaka</string>
+    <string name="d673_skipped">Rečenice preskočene jer su trajale predugo: %1$d</string>
+    <string name="d673_truncated">Provjerava se samo prvih %1$d znakova.</string>
+    <string name="d673_stale">Tekst se u međuvremenu promijenio. Ponovno pokreni lekturu.</string>
+    <string name="d673_unreadable">Ova aplikacija ne dopušta tipkovnici da pročita cijeli tekst.</string>
+    <string name="d673_empty">Još nema teksta za provjeru.</string>
+    <string name="d673_unavailable">Lektura trenutačno nije moguća. Je li uključena štednja baterije?</string>
+    <string name="d673_failed">Mini-LLM nije mogao dovršiti provjeru.</string>
+    <string name="d673_show_original_title">Prikaži izvornik pri lekturi</string>
+    <string name="d673_show_original_summary">Ispred ispravljene riječi stoji precrtani izvornik.</string>
 </resources>
 

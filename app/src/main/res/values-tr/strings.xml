@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Sistem ses girişine devretmek için enter tuşuna (köşedeki mikrofon simgesi) uzun basın - tanıma, o uygulamada kendi izinleriyle çalışır; AdaptKey\'nin kendisi tamamen çevrimdışı kalır. Kapalı: simge yok, uzun basma yok.</string>
     <string name="d686_no_voice_ime_toast">Ses girişi bulunamadı. Sistem ayarlarında sesle yazma uygulamasını etkinleştirin.</string>
     <string name="d686_tip_dictation_chip">Dikte, sistemin ses uygulamasında çalışır - AdaptKey\'nin kendisi çevrimdışı kalır.</string>
+    <string name="d673_title">Metin düzeltme</string>
+    <string name="d673_close">Kapat</string>
+    <string name="d673_previous">Önceki düzeltme</string>
+    <string name="d673_next">Sonraki düzeltme</string>
+    <string name="d673_retype">Kelimeyi kendin yaz</string>
+    <string name="d673_edit_cancel">Kelimeyi değiştirmeden geri dön</string>
+    <string name="d673_done">Bitti</string>
+    <string name="d673_progress">Cümle %1$d / %2$d</string>
+    <string name="d673_apply">Düzeltmeleri uygula (%1$d)</string>
+    <string name="d673_none">Düzeltme bulunamadı</string>
+    <string name="d673_skipped">Çok uzun sürdüğü için atlanan cümleler: %1$d</string>
+    <string name="d673_truncated">Yalnızca ilk %1$d karakter denetlenir.</string>
+    <string name="d673_stale">Metin bu arada değişti. Düzeltmeyi yeniden başlat.</string>
+    <string name="d673_unreadable">Bu uygulama klavyenin metnin tamamını okumasına izin vermiyor.</string>
+    <string name="d673_empty">Henüz denetlenecek metin yok.</string>
+    <string name="d673_unavailable">Metin düzeltme şu anda mümkün değil. Pil tasarrufu açık mı?</string>
+    <string name="d673_failed">Mini LLM denetimi tamamlayamadı.</string>
+    <string name="d673_show_original_title">Düzeltmede özgün kelimeyi göster</string>
+    <string name="d673_show_original_summary">Düzeltilen kelimenin önünde özgün kelime üstü çizili olarak durur.</string>
 </resources>
 

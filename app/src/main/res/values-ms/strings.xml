@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Tekan lama kekunci enter (ikon mikrofon di penjuru) untuk serah kepada input suara sistem - pengecaman berjalan dalam aplikasi itu dengan kebenarannya sendiri; AdaptKey sendiri kekal sepenuhnya luar talian. Mati: tiada ikon, tiada tekanan lama.</string>
     <string name="d686_no_voice_ime_toast">Input suara tidak ditemui. Dayakan aplikasi taipan suara dalam tetapan sistem.</string>
     <string name="d686_tip_dictation_chip">Dikte berjalan dalam aplikasi suara sistem - AdaptKey sendiri kekal luar talian.</string>
+    <string name="d673_title">Semakan teks</string>
+    <string name="d673_close">Tutup</string>
+    <string name="d673_previous">Pembetulan sebelumnya</string>
+    <string name="d673_next">Pembetulan seterusnya</string>
+    <string name="d673_retype">Taip sendiri perkataan ini</string>
+    <string name="d673_edit_cancel">Kembali tanpa mengubah perkataan</string>
+    <string name="d673_done">Selesai</string>
+    <string name="d673_progress">Ayat %1$d daripada %2$d</string>
+    <string name="d673_apply">Gunakan pembetulan (%1$d)</string>
+    <string name="d673_none">Tiada pembetulan ditemui</string>
+    <string name="d673_skipped">Ayat yang dilangkau kerana terlalu lama: %1$d</string>
+    <string name="d673_truncated">Hanya %1$d aksara pertama disemak.</string>
+    <string name="d673_stale">Teks telah berubah. Mulakan semula semakan teks.</string>
+    <string name="d673_unreadable">Aplikasi ini tidak membenarkan papan kekunci membaca keseluruhan teks.</string>
+    <string name="d673_empty">Belum ada teks untuk disemak.</string>
+    <string name="d673_unavailable">Semakan teks tidak dapat dilakukan sekarang. Adakah penjimat bateri dihidupkan?</string>
+    <string name="d673_failed">Mini-LLM tidak dapat menyelesaikan semakan.</string>
+    <string name="d673_show_original_title">Tunjukkan perkataan asal semasa semakan</string>
+    <string name="d673_show_original_summary">Perkataan asal yang dipotong dipaparkan di hadapan perkataan yang dibetulkan.</string>
 </resources>
 

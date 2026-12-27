@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Podržením klávesy ↵ (ikona mikrofonu v rohu) předáte řízení systémovému hlasovému vstupu - rozpoznávání běží v této aplikaci s jejími vlastními oprávněními; samotná AdaptKey zůstává zcela offline. Vypnuto: bez ikony, bez dlouhého stisknutí.</string>
     <string name="d686_no_voice_ime_toast">Hlasový vstup nenalezen. Povolte aplikaci pro hlasové psaní v nastavení systému.</string>
     <string name="d686_tip_dictation_chip">Diktování běží v systémové hlasové aplikaci - samotná AdaptKey zůstává offline.</string>
+    <string name="d673_title">Korektura</string>
+    <string name="d673_close">Zavřít</string>
+    <string name="d673_previous">Předchozí oprava</string>
+    <string name="d673_next">Další oprava</string>
+    <string name="d673_retype">Napsat slovo ručně</string>
+    <string name="d673_edit_cancel">Zpět beze změny slova</string>
+    <string name="d673_done">Hotovo</string>
+    <string name="d673_progress">Věta %1$d z %2$d</string>
+    <string name="d673_apply">Použít opravy (%1$d)</string>
+    <string name="d673_none">Žádné opravy nenalezeny</string>
+    <string name="d673_skipped">Věty přeskočené, protože trvaly příliš dlouho: %1$d</string>
+    <string name="d673_truncated">Kontroluje se jen prvních %1$d znaků.</string>
+    <string name="d673_stale">Text se mezitím změnil. Spusť korekturu znovu.</string>
+    <string name="d673_unreadable">Tato aplikace neumožňuje klávesnici přečíst celý text.</string>
+    <string name="d673_empty">Zatím tu není žádný text ke kontrole.</string>
+    <string name="d673_unavailable">Korektura teď není možná. Je zapnutý spořič baterie?</string>
+    <string name="d673_failed">Mini-LLM nedokázal kontrolu dokončit.</string>
+    <string name="d673_show_original_title">Zobrazit originál při korektuře</string>
+    <string name="d673_show_original_summary">Před opraveným slovem stojí přeškrtnutý originál.</string>
 </resources>
 

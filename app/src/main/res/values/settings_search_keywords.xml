@@ -45,6 +45,7 @@
         <item>c10_comma_line_not_sentence_start|capital, uppercase, comma, greeting, salutation, letter, email</item>
         <item>c07_shift_grace_ms|shift, capital, uppercase, timing, delay</item>
         <item>c06_model|ai, llm, language model, model, download, smart, context</item>
+        <item>d673_show_original|proofread, proofreading, spelling, grammar, strike, original, correction</item>
         <item>d694_llm_enabled|ai, llm, language model, smart, case, grammar, battery, power</item>
 
         <!-- Key behaviour -->

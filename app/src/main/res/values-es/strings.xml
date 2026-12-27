@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Mantén pulsada la tecla intro (el icono de micrófono en su esquina) para pasar a la entrada de voz del sistema: el reconocimiento se ejecuta en esa aplicación con sus propios permisos; AdaptKey permanece completamente sin conexión. Desactivado: sin icono, sin pulsación larga.</string>
     <string name="d686_no_voice_ime_toast">No se encontró entrada de voz. Activa una aplicación de voz en los ajustes del sistema.</string>
     <string name="d686_tip_dictation_chip">El dictado se ejecuta en la app de voz del sistema - AdaptKey permanece sin conexión.</string>
+    <string name="d673_title">Corrección de textos</string>
+    <string name="d673_close">Cerrar</string>
+    <string name="d673_previous">Corrección anterior</string>
+    <string name="d673_next">Corrección siguiente</string>
+    <string name="d673_retype">Escribir la palabra a mano</string>
+    <string name="d673_edit_cancel">Volver sin cambiar la palabra</string>
+    <string name="d673_done">Listo</string>
+    <string name="d673_progress">Frase %1$d de %2$d</string>
+    <string name="d673_apply">Aplicar correcciones (%1$d)</string>
+    <string name="d673_none">No se han encontrado correcciones</string>
+    <string name="d673_skipped">Frases omitidas porque tardaban demasiado: %1$d</string>
+    <string name="d673_truncated">Solo se revisan los primeros %1$d caracteres.</string>
+    <string name="d673_stale">El texto ha cambiado entretanto. Vuelve a iniciar la corrección.</string>
+    <string name="d673_unreadable">Esta aplicación no permite que el teclado lea todo el texto.</string>
+    <string name="d673_empty">Todavía no hay texto que revisar.</string>
+    <string name="d673_unavailable">La corrección no es posible ahora. ¿Está activado el ahorro de batería?</string>
+    <string name="d673_failed">El mini-LLM no ha podido terminar la revisión.</string>
+    <string name="d673_show_original_title">Mostrar el original al corregir</string>
+    <string name="d673_show_original_summary">Delante de una palabra corregida aparece la original tachada.</string>
 </resources>
 

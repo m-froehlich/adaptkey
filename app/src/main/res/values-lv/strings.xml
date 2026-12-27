@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Garši nospiediet enter taustiņu (mikrofona zīme stūrī), lai nodotu sistēmas balss ievadei - atpazīšana notiek tajā lietotnē ar tās pašas atļaujām; pats AdaptKey paliek pilnībā bezsaistē. Izslēgts: bez zīmes, bez garā spiediena.</string>
     <string name="d686_no_voice_ime_toast">Balss ievade nav atrasta. Sistēmas iestatījumos iespējojiet balss rakstīšanas lietotni.</string>
     <string name="d686_tip_dictation_chip">Diktēšana notiek sistēmas balss lietotnē - pats AdaptKey paliek bezsaistē.</string>
+    <string name="d673_title">Teksta pārbaude</string>
+    <string name="d673_close">Aizvērt</string>
+    <string name="d673_previous">Iepriekšējais labojums</string>
+    <string name="d673_next">Nākamais labojums</string>
+    <string name="d673_retype">Ierakstīt vārdu pašam</string>
+    <string name="d673_edit_cancel">Atpakaļ, nemainot vārdu</string>
+    <string name="d673_done">Gatavs</string>
+    <string name="d673_progress">Teikums %1$d no %2$d</string>
+    <string name="d673_apply">Lietot labojumus (%1$d)</string>
+    <string name="d673_none">Labojumi nav atrasti</string>
+    <string name="d673_skipped">Teikumi, kas izlaisti pārāk ilgas pārbaudes dēļ: %1$d</string>
+    <string name="d673_truncated">Tiek pārbaudītas tikai pirmās %1$d rakstzīmes.</string>
+    <string name="d673_stale">Teksts pa šo laiku ir mainījies. Sāc pārbaudi no jauna.</string>
+    <string name="d673_unreadable">Šī lietotne neļauj tastatūrai nolasīt visu tekstu.</string>
+    <string name="d673_empty">Vēl nav teksta, ko pārbaudīt.</string>
+    <string name="d673_unavailable">Pārbaude pašlaik nav iespējama. Vai ir ieslēgts akumulatora taupīšanas režīms?</string>
+    <string name="d673_failed">Mini LLM nevarēja pabeigt pārbaudi.</string>
+    <string name="d673_show_original_title">Pārbaudē rādīt oriģinālu</string>
+    <string name="d673_show_original_summary">Pirms izlabota vārda ir pārsvītrots oriģināls.</string>
 </resources>
 

@@ -527,5 +527,24 @@
     <string name="d686_dictation_summary">Mantenha premida a tecla enter (o ícone de microfone no canto) para passar à entrada de voz do sistema - o reconhecimento corre nessa app com as suas próprias permissões; o próprio AdaptKey permanece totalmente offline. Desligado: sem ícone, sem toque longo.</string>
     <string name="d686_no_voice_ime_toast">Nenhuma entrada de voz encontrada. Ative uma app de voz nas definições do sistema.</string>
     <string name="d686_tip_dictation_chip">O ditado corre na app de voz do sistema - o próprio AdaptKey permanece offline.</string>
+    <string name="d673_title">Revisão de texto</string>
+    <string name="d673_close">Fechar</string>
+    <string name="d673_previous">Correção anterior</string>
+    <string name="d673_next">Próxima correção</string>
+    <string name="d673_retype">Digitar a palavra manualmente</string>
+    <string name="d673_edit_cancel">Voltar sem alterar a palavra</string>
+    <string name="d673_done">Pronto</string>
+    <string name="d673_progress">Frase %1$d de %2$d</string>
+    <string name="d673_apply">Aplicar correções (%1$d)</string>
+    <string name="d673_none">Nenhuma correção encontrada</string>
+    <string name="d673_skipped">Frases ignoradas por demorarem demais: %1$d</string>
+    <string name="d673_truncated">Só os primeiros %1$d caracteres são verificados.</string>
+    <string name="d673_stale">O texto mudou entretanto. Inicie a revisão novamente.</string>
+    <string name="d673_unreadable">Este aplicativo não permite que o teclado leia o texto inteiro.</string>
+    <string name="d673_empty">Ainda não há texto para verificar.</string>
+    <string name="d673_unavailable">A revisão não é possível agora. A economia de bateria está ativada?</string>
+    <string name="d673_failed">O mini-LLM não conseguiu concluir a verificação.</string>
+    <string name="d673_show_original_title">Mostrar o original na revisão</string>
+    <string name="d673_show_original_summary">Antes de uma palavra corrigida aparece o original riscado.</string>
 </resources>
 
