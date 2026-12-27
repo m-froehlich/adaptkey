@@ -2,8 +2,8 @@
 
 **Status: OPEN — plan created 2026-12-22 (D-673), technique revised 2026-12-24 on the user's go ("Ja,
 proofread-panel.md nach den Empfehlungen überarbeiten"). Both preconditions of §2 stand. M1 and the desktop part of M2 are implemented since
-2026-12-26 (§8.2), without any effect in the app yet; the release gate of §8 is met on the desktop. Next: latency on the phone, then
-Phase 0 (the panel look), which is deliberately undecided and lands as the first device round.**
+2026-12-26 (§8.2), without any effect in the app yet; the release gate of §8 is met on the desktop. The phone needs
+0.6 to 1 s per sentence. Next: Phase 0 (the panel look), which is deliberately undecided and lands as the first device round.**
 
 Origin: the 2026-12-21 gap-analysis row "Rewrite/proofread selected text via the mini-LLM"
 (`doc/analysis/feature-gap-vs-mainstream-keyboards.md`), evolved over two planning chat rounds. The bar-level
@@ -316,6 +316,26 @@ hopeless ones are dropped a little earlier. That needs 72 instead of 151 tokens 
 errors, the same 10 false alarms; the self-written texts are equal or one better. The model can now also be loaded with the weight copy
 (370 MB more RAM, `loadModel( weightCopy )`), which `llm-integration.md` foresees for the open panel. Measuring app 1.4 compares both on the phone.
 
+**Second run on the phone, 2026-12-27 (Pixel 9a, measuring app 1.4, armv8.6), complete in 7 minutes:**
+
+| Texts | Weight copy | Sentence, mean | median / 90 % / max | Own RAM |
+|---|---|---|---|---|
+| 01 to 05 (514 words, 48 sentences) | no | 1,027 ms | 1,009 / 1,661 / 2,312 ms | 181 MB |
+| the same | yes | 632 ms | 592 / 972 / 1,368 ms | 560 MB |
+| 06 to 10 (2,933 words, 287 sentences) | yes | 967 ms | 845 / 1,503 / 4,934 ms | 557 MB |
+
+- **An e-mail of 15 sentences takes about 10 s with the weight copy and 15 s without; 1,000 words take 109 s.** Loading takes 0.6 to 0.8 s.
+- **Long texts get slower:** from 636 ms per sentence in text 06 to 1,091 ms in text 10. The current falls from 1,554 to 1,087 mA at the same time,
+  so the phone probably lowers its clock. The thermal status stays 0, the battery ends at 36.3 °C.
+- **Outliers:** 8 of 287 sentences took more than 3 s, at most 4.9 s. A time limit of 10 s per sentence would have skipped none.
+- **Cancelling** in the middle of a sentence takes 2 to 3 ms; the next answer is right.
+- **Findings:** 295 of the 303 desktop findings of both runs with the weight copy came back, 9 others were added. The copy changes nothing in the
+  quality: without it, the first five texts give the same numbers.
+- **Not contained:** looking up the alternatives in the dictionary, which the desktop had done before.
+
+**Proposal for the latency gate, not yet confirmed by the user:** at most 1 s per sentence on average for a text of up to 20 sentences on the
+Pixel 9a. Met with the weight copy (0.63 s), just missed without it (1.03 s). The panel then loads the copy if enough memory is free, and works without it otherwise.
+
 **Code:** package `proofread` (`ProofreadText`: which words; `ProofreadAlternatives`: which alternatives; `ProofreadChecker`: findings),
 `assets/proofread/de.tsv` (confusion sets, opening, titles), `LlmSession.scoreSentence`.
 
@@ -331,7 +351,7 @@ errors, the same 10 false alarms; the self-written texts are equal or one better
 
 - **M0:** both preconditions of §2.
 - **M1 (done 2026-12-26):** test set, confusion sets for German, alternative generation as pure, unit-tested logic.
-- **M2 (desktop done, phone open):** the pipeline on the desktop, then on the phone: context effect, threshold, false alarms, latency. **Gate: without
+- **M2 (measured on desktop and phone; dictionary lookups on the phone open):** the pipeline on the desktop, then on the phone: context effect, threshold, false alarms, latency. **Gate: without
   the values of §8 no UI is built.**
 - **Phase 0:** the look round: panel skeleton (button slot, field read, read-only text, close on field change) on the
   device; the user decides the arrangement.
@@ -352,5 +372,5 @@ already carries one.
 - Phase 0: the look, the bar/progress placement, "previous correction", the button on unreadable fields, the entry point on
   narrow rows.
 - Phase 0: incognito fields (offer the panel vs. hide it). The whole-field read goes one step beyond the current-line read.
-- M2: latency, outliers and heat on the phone for a whole text, with and without the weight copy; umlaut pairs as a further source of alternatives (§8.2).
+- M2: the time for the dictionary lookups on the phone, measured with the first panel; umlaut pairs as a further source of alternatives (§8.2).
 - Editor compatibility of the apply (styles and undo across `setSelection` + `commitText`), checked per device round.
