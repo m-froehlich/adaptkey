@@ -1,0 +1,11 @@
+Version bump 1.5.19 -> 1.5.20 (703 -> 704): the model-transfer M3 bump (the debounced caret prime
+- the persistent KV cache tracks the real editor text on caret moves without a commit of their
+own, through the service's single caret-move choke point, with the request dispatch's own gate
+set and the crash guard's marker; code + tests committed green in the preceding commits). One
+bump for the device glance as its own commit, after the green full suite (debug variant, 0
+failures) and a green :app:assembleRelease, per rules/version-bump.md. Patch step within the
+1.5.x scheme (1.5.19 -> 1.5.20); versionCode simply keeps counting up (703 -> 704). The device
+cycle verifies the LCP truncation on a caret jump into old text (the next word-end bar must
+never resurrect a continuation from before the jump) and the warm append cost on the settled
+position. No other change - the APK follows this commit. Push rides the user's explicit
+instruction.

@@ -1,0 +1,56 @@
+id	expected	verdict	context	candidate	head	corrected	continuation	ms
+A1	correction	MISS(head-empty)	Das ist das Werk des	Teufel		Teufel	, der sich in der Nacht auf der Welt aufhält.	181
+A2	correction	MISS(head-empty)	Das ist das Werk des	Haus		Haus	 der Kunst in der Stadt der Wirtschaft, der Stadt der	148
+A3	correction	CORRECTION	Der Anstrich eines grünen	Reißverschluss	brett	Reißverschlussbrett	brett ist ein Zeichen für eine gute Qualität.
+
+Ant	167
+A4	correction	MISS(head-empty)	Das Kabel des	Drucker		Drucker	 ist nicht mit dem Kabel des Druckers verbunden	147
+A5	correction	CORRECTION	Das ist das Werk des	Kind	es	Kindes	es, das es nicht zu tun gibt. (19	148
+A6	correction	MISS(head-empty)	Die Tür des	Haus		Haus	 ist geschlossen. Ich muss das Fenster öffnen.	140
+A7	correction	CORRECTION	Das ist das Werk des	Tod	es	Todes	es, das ich nicht mehr mitbekommen kann. Ich	149
+A8	correction	CORRECTION	Das Kabel des	Tag	esschirms	Tagesschirms	esschirms ist ein Beispiel für eine nichtlineare Signal	144
+B1	no-op	NO-OP	Das ist das Werk des	Jahres		Jahres	 2015. Es ist ein Werk, das	147
+B2	no-op	NO-OP	Das ist das Werk des	Kabels		Kabels	 der 19. Klasse, das mit dem 	155
+B3	no-op	NO-OP	Das ist das Werk des	Professors		Professors	 von der Universität zu Berlin, der sich für die Forsch	154
+B4	no-op	NO-OP	Die Geschichte der	Kunst		Kunst	 ist ein Zeichen der Veränderung und der Kontin	144
+B5	no-op	NO-OP	Wir treffen uns am	Dienstag		Dienstag	, 15.03.2019	153
+B6	no-op	NO-OP	Ich sehe den	Teufel		Teufel	, der mich in die Falle bringt. Ich bin	152
+B7	no-op	NO-OP	Ich gebe dem	Teufel		Teufel	 nichts, aber ich habe noch nicht genug. Ich habe	151
+B8	no-op	NO-OP	Der Anstrich eines grünen	Reißverschlusses		Reißverschlusses	 ist ein Zeichen für eine gute Qualität.
+
+Antwort:
+
+	169
+C1	miss-risk	?	Die Zeit der	Kühe		Kühe	 ist ein Zeichen der Veränderung der Welt. Die	146
+C2	no-op	NO-OP	Ich lese das	Buch		Buch	 "Das Buch der Wunder" von J. R.	144
+C3	no-op	NO-OP	Die Meinung des	Volkes		Volkes	 ist der Grund für die Zukunft der Welt. Der Krieg	149
+C4	miss-risk	?	Die Geschichte des	Kunst	werks	Kunstwerks	werks "Die Frau mit dem Knochen" von	140
+D1	sentence-start	NO-OP	Das war ein langer Tag.	Teufel		Teufel	! Ich hatte so viel zu tun und so viel zu machen	162
+D2	sentence-start	NO-OP		Teufel		Teufel	's disease is caused by a mutation in the gene for the	140
+E1	correction	MISS(head-empty)	Die Macht des	Teufel		Teufel	 ist nicht in der Lage, die Welt zu zerstören	151
+E2	correction	MISS(head-empty)	Die Geschichte des	Teufel		Teufel	 ist ein Beispiel für die Verwendung von Symbolen in der	149
+E3	correction	CORRECTION	Der Geruch des	Kabel	s	Kabels	s ist ein Zeichen der Verbindung zwischen uns und der	148
+E4	correction	MISS(head-empty)	Die Farbe des	Auto		Auto	 ist ein Zeichen für den Status der Person. Wenn der	148
+E5	correction	MISS(head-empty)	Der Klang des	Klavier		Klavier	 ist ein Zeichen für die Harmonie und die Vielf	159
+E6	correction	CORRECTION	Die Macht des	Geld	es	Geldes	es ist ein Zeichen der modernen Gesellschaft und der	145
+E7	correction	CORRECTION	Der Anfang des	Buch	es	Buches	es ist sehr interessant und sehr informativ. Ich habe	144
+E8	correction	CORRECTION	Die Geschichte des	Land	es	Landes	es wird durch die Geschichte der Menschen, die dort gelebt	142
+E9	no-op	NO-OP	Das ist das Werk des	Teufels		Teufels	, das ich mit dem Hörer auf den Tisch	155
+E10	no-op	NO-OP	Die Tür des	Hauses		Hauses	 ist geschlossen. Ich muss das Schlüsselgerät öff	146
+E11	no-op	NO-OP	Die Macht des	Geldes		Geldes	 ist ein Zeichen der modernen Gesellschaft und der W	148
+E12	no-op	NO-OP	Der Anfang des	Buches		Buches	 ist sehr interessant und sehr informativ. Ich habe mich	149
+E13	no-op	NO-OP	Die Farbe des	Autos		Autos	 kann die Sicherheit der Fahrt beeinflussen.
+
+	145
+E14	no-op	NO-OP	Der Klang des	Klavieres		Klavieres	 ist ein Zeichen der Harmonie und der Vielfalt	152
+E15	no-op	NO-OP	Der Geruch des	Kabels		Kabels	 ist ein Zeichen der Verbindung zwischen uns und der Geme	151
+F1	correction	MISS(head-empty)	Ich spiele mit den	Kinder		Kinder	 und den Familien, die ich liebe. Ich habe einen	144
+F2	no-op	NO-OP	Ich spiele mit den	Kindern		Kindern	 und den Eltern, und ich habe einen großen Schritt	151
+F3	miss-risk	?	Ich gebe dem	Mannes	haus	Manneshaus	haus einen neuen Namen. Er soll nicht nur eine neue Adresse	148
+F4	no-op	NO-OP	Ich gebe dem	Mann		Mann	, der mir den Brief schreibt, eine Antwort.	144
+F5	no-op	NO-OP	Die Autos der	Leute		Leute	 sind nicht mehr so gut, als sie sind, und die	144
+F6	correction	CORRECTION	Der Anruf des	Vater	lands	Vaterlands	lands ist ein wichtiger Schritt zur Zusammenarbeit mit der	152
+F7	correction	MISS(head-empty)	Das Auto des	Nachbar		Nachbar	 ist ein Mercedes-Benz S-Class. Es ist 20	144
+F8	correction	MISS(head-empty)	Die Freunde des	Junge		Junge	- und Jugendlichen-Verbandes (JUV)	148
+F9	no-op	NO-OP	Die Macht des	Staats		Staats	 ist ein Symbol der Gesellschaft, und die Macht des	147
+F10	correction	CORRECTION	Die Macht des	Staat	ssystems	Staatssystems	ssystems ist in der Regel nicht direkt mit der Macht	148

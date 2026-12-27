@@ -1,0 +1,1 @@
+Bump 1.5.48 -> 1.5.49 (versionCode 733 -> 734): the D-661 feature overview round's concluding bump (six categorized sections in user value order, the footer note promoted to entry f49, the f34->f13 / f31->f14 / f43->f28 merges, 42 entries across all 32 locales), edited before the build. Push rides the user's explicit instruction.

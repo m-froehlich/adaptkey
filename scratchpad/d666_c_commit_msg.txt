@@ -1,0 +1,17 @@
+D-666 (c): the delete-confirmation chip, and the recents are gone
+
+The favorites-grid long-press arms the bar's takeover chip
+("<emoji> · " + "Confirm delete" - the user's own label, one new string x 32
+locales, CRLF-preserving script); the tap is the one write (the entry leaves
+the favorites outright - below the floor, a deleted seed returning later as an
+ordinary count entry), everything else discards: every panel tab switch (the
+panel's tab-switch callback), the panel closing (setSurface away from EMOJI),
+every field change (onFinishInput), and any other bar use renders over it once
+the pending state is gone. The chip rides the FAVORITE_DELETE kind (the
+Feature-tip form: re-asserted by showSuggestions's own takeover branch, so an
+echo render cannot wipe it), wears the confirm red + bold (the D-488/D-606
+urgency, no new colour), and is deliberately not in the stale-bar set (it acts
+on the favorites store, not composing). One pending entry, never a list. The
+MRU recents die end to end per the plan's M5 pattern: RecentEmojis,
+RecentEmojiStore, RecentEmojisTest deleted, the service's field/load/commit
+trio removed - one personal list, the favorites. Full suite 2,619 green.

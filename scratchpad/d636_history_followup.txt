@@ -1,0 +1,11 @@
+## §633 addendum - the device cycle and the title shortening
+
+The device cycle on 1.4.34/670 came back "Das hat perfekt funktioniert. Nur die Beschriftung (zumindest
+die Deutsche) ist noch zu lang und wird abgeschnitten. Bitte kürzen." - the feature itself confirmed, one
+cosmetic finding, the D-618 pattern again: the switch's title row truncates in the list, so all 32 locale
+titles were shortened to the bare feature name (DE "Langdruck-Zeichen", EN "Long-press symbols", every
+locale keeps its own noun phrase while the verb and location phrases fall; the summaries stay detailed as
+the explanation layer). String-text only (d53e5a36, locale consistency and the settings-search index
+green), no extra bump - a section commit of the still-open feature per rules/version-bump.md, the rebuilt
+device-glance APK reads on 1.4.34/670 like the D-618 precedent. The theme stays open until the corrected
+build's confirmation.

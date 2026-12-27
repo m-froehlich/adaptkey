@@ -1,0 +1,9 @@
+D-654 docs (History §690, the Progress D-654 addendum, the plan status): the release decision - the LLM usage goes HARD-OFF (the topic postponed to a more powerful AI), the settings go gray, and the round-9 LanguageRules seam correction lands with it.
+
+History §690 (append-only, byte-safe via the book's own raw-section-sign convention): the user's verdict ("Die aktuelle Integration und die Erfolge des LLMs sind wirklich sehr ernüchternd und wir drehen uns stark im Kreis."), the postponement decision, the gate shape (LLM_USAGE_HARD_OFF - the provider never builds, every consumer inert on its null gate, the release behaves exactly like the long-tested no-model state), the settings graying (the three LLM preferences disabled, stored values untouched, no migration coding; the SmolLM sweep stays active, the Qwen code stays), the round-9 correction (the case keys as per-language LanguageRules data - the user's "Das KANN MAN OHNE LLM NICHT WISSEN" objection answered by construction), the repaired round-9b splice, and the OPEN item: the tier-1 deterministic collapse stays wired and can be gated with the same one-line pattern.
+
+Progress: the D-654 entry gains the RELEASE-ENTSCHEIDUNG paragraph at the bullet's end (the postponement, the gate, the grayed settings, the open tier-1 item, 2529 tests green, the 1.5.42/727 concluding slot for the unreleased rounds 7-10).
+
+Plan llm-casus-engine.md: the Status header records the release decision and re-points the fresh-chat reading list at History §670-§690.
+
+Docs-only - no code, no bump in this commit; the bump rides its own concluding commit per rules/version-bump.md. Push rides the user's explicit instruction.

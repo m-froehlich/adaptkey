@@ -1,0 +1,30 @@
+D-650 M2 the D-646 double-shift guard for password fields: the audit's one real store-side hole,
+closed. The double-tap-Shift action (handleShift's double-tap branch -> toggleWordStartImmediate) had
+no field awareness: in a password field the composing token CAN hold the masked password value (the
+typing-triggered D-62 reclaim inside the CHAR branch owns the token the keyboard itself started -
+reclaimSuppressedForFieldKind gates only the automatic caret-move path, deliberately not the typing
+path), so a double-shift there would silently rewrite what the user is typing - invisible under the
+mask, a wrong password as the direct result - and then the genuine-flip tail would run
+migrateLearnedCasing (D-646), writing password-derived text into the learned store: a bundled word's
+flipped surface as an explicit override (branch 2 direct-learn), or an existing learned entry recased
+(branch 1), or a learned override deleted (branch 3) - exactly what the plan's privacy principle
+forbids ("nothing typed in a password field is ever learned"). The whole action now no-ops in a
+password field (view.shifted = false, return) behind the D-650 isPasswordField notion, before the
+reclaim and before any migration call; the D-650 principle extends D-150's (never logged) and
+D-142's (never captured) to "never learned, altered behind the mask included". Deliberately narrower
+than the file's login bypass condition: USERNAME/EMAIL/urlMode/noSuggestions fields keep today's
+device-confirmed D-646 behaviour - the flip there is a plain, verbatim text edit of the user's own
+identifier, the migration call site documents the boundary, and both stay outside this round's
+password-field scope. The other audit mechanisms were confirmed already-guarded by reading (each
+site named in the plan's audit addendum): silent autocorrect/correction preview (the whole ordinary
+pipeline is bypassed to commitVerbatimFieldFragment + showCredentialSuggestions' empty PASSWORD
+bar), chips fed from field contents (refreshSuggestions' login branch), reclaim
+(reclaimSuppressedForFieldKind + reclaimPossible), every learning path (learnWord/learnContext/
+reinforce/PendingLearnStore all sit behind the ordinary commit path the login short-circuit skips),
+section-6 capitalisation (verbatim commit + D-288's guarded auto-arm), glide commits
+(glideFieldAllowed false + resetGlideStroke at field entry), the D-639 purge (store-side, never sees
+field text), the D-150 log exclusion (diag's single choke point, untouched). No service harness for
+the toggle site (the D-619/D-632/D-642/D-647 precedent) - the guard is service-side state, pinned by
+the deferred-space policy tests and the device checklist instead. No bump in this commit (the
+concluding bump rides its own commit after the docs round and the green full suite, per
+rules/version-bump.md). Push rides the user's own git push.

@@ -1,0 +1,13 @@
+Version bump 1.5.21 -> 1.5.22 (705 -> 706): the model-transfer M5 bump (the qwen3-model-transfer
+plan, D-652: the SmolLM2/ONNX stack flies completely on the user's immediate call - the 8 ONNX
+classes and their tests, the bundled tokenizer assets, the test-only golden resources and the ORT
+dependency itself are gone; the format-agnostic infrastructure (Installer/Storage/RuntimeState)
+stays; the startup reconcile sweeps the legacy slot per MAGIC - model.gguf and any GGUF-magic file
+stay, everything else dies with the freed bytes in the diagnostic line and a cleared runtime state,
+so the ~280 MiB / ~1.1 GiB legacy files never linger even for installs that never re-import; both
+R8 keep rules died with their subjects). Code + tests committed green in the preceding commits
+(full suite green, 0 failures). One bump for the device glance as its own commit, per
+rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.21 -> 1.5.22); versionCode simply
+keeps counting up (705 -> 706). The APK is the first build with NO ONNX trace: smaller by the ORT
+native libs, and the first Qwen3 F-Droid release ships clean. No other change - the APK follows
+this commit. Push rides the user's explicit instruction.

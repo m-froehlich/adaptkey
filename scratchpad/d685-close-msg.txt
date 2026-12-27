@@ -1,0 +1,1 @@
+D-685 closed: device-confirmed ("Alles perfekt!") - Spec §55 (Settings Sliders: Accident Undo & Real Snap Steps), Progress entry RESOLVED/GERÄTE-BESTÄTIGT, History §708; plan moved to done/ with the ABGESCHLOSSEN header. Docs-only - no code, no bump; push rides the user's explicit instruction.

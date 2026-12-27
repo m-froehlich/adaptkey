@@ -1,0 +1,18 @@
+diff --git a/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionarySuggestionProviderTest.kt b/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionarySuggestionProviderTest.kt
+index d8e141cc..b1428349 100644
+--- a/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionarySuggestionProviderTest.kt
++++ b/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionarySuggestionProviderTest.kt
+@@ -983,6 +983,13 @@ class DictionarySuggestionProviderTest {
+         assertNull(provider.bestCorrectionFor("haus", null))
+     }
+     
++    @Test
++    fun `a cancelled bestCorrectionFor scan stops and finds nothing`() {
++        store.putWord(WordEntry("kleinen", 200L))
++        assertNull(provider.bestCorrectionFor("kleiben", null) { true })
++        assertEquals("kleinen", provider.bestCorrectionFor("kleiben", null) { false }?.word)
++    }
++    
+     @Test
+     fun `D-116 an unlisted compound is reconstructed from a known noun first part and a correctable rest`() {
+         // Reproduces the reported case: "Beitragsjahren" itself is too rare for the dictionary, but its

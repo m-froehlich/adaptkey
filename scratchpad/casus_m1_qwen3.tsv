@@ -1,0 +1,29 @@
+id	expected	verdict	context	candidate	head	corrected	continuation	ms
+A1	correction	MISS(head-empty)	Das ist das Werk des	Teufel		Teufel	, der sich in der Nacht auf der Welt aufhält.	195
+A2	correction	MISS(head-empty)	Das ist das Werk des	Haus		Haus	 der Kunst in der Stadt der Wirtschaft, der Stadt der	148
+A3	correction	CORRECTION	Der Anstrich eines grünen	Reißverschluss	brett	Reißverschlussbrett	brett ist ein Zeichen für eine gute Qualität.
+
+Ant	164
+A4	correction	MISS(head-empty)	Das Kabel des	Drucker		Drucker	 ist nicht mit dem Kabel des Druckers verbunden	148
+A5	correction	CORRECTION	Das ist das Werk des	Kind	es	Kindes	es, das es nicht zu tun gibt. (19	147
+A6	correction	MISS(head-empty)	Die Tür des	Haus		Haus	 ist geschlossen. Ich muss das Fenster öffnen.	140
+A7	correction	CORRECTION	Das ist das Werk des	Tod	es	Todes	es, das ich nicht mehr mitbekommen kann. Ich	147
+A8	correction	CORRECTION	Das Kabel des	Tag	esschirms	Tagesschirms	esschirms ist ein Beispiel für eine nichtlineare Signal	145
+B1	no-op	NO-OP	Das ist das Werk des	Jahres		Jahres	 2015. Es ist ein Werk, das	148
+B2	no-op	NO-OP	Das ist das Werk des	Kabels		Kabels	 der 19. Klasse, das mit dem 	154
+B3	no-op	NO-OP	Das ist das Werk des	Professors		Professors	 von der Universität zu Berlin, der sich für die Forsch	155
+B4	no-op	NO-OP	Die Geschichte der	Kunst		Kunst	 ist ein Zeichen der Veränderung und der Kontin	140
+B5	no-op	NO-OP	Wir treffen uns am	Dienstag		Dienstag	, 15.03.2019	150
+B6	no-op	NO-OP	Ich sehe den	Teufel		Teufel	, der mich in die Falle bringt. Ich bin	152
+B7	no-op	NO-OP	Ich gebe dem	Teufel		Teufel	 nichts, aber ich habe noch nicht genug. Ich habe	152
+B8	no-op	NO-OP	Der Anstrich eines grünen	Reißverschlusses		Reißverschlusses	 ist ein Zeichen für eine gute Qualität.
+
+Antwort:
+
+	171
+C1	miss-risk	?	Die Zeit der	Kühe		Kühe	 ist ein Zeichen der Veränderung der Welt. Die	145
+C2	no-op	NO-OP	Ich lese das	Buch		Buch	 "Das Buch der Wunder" von J. R.	145
+C3	no-op	NO-OP	Die Meinung des	Volkes		Volkes	 ist der Grund für die Zukunft der Welt. Der Krieg	149
+C4	miss-risk	?	Die Geschichte des	Kunst	werks	Kunstwerks	werks "Die Frau mit dem Knochen" von	140
+D1	sentence-start	NO-OP	Das war ein langer Tag.	Teufel		Teufel	! Ich hatte so viel zu tun und so viel zu machen	162
+D2	sentence-start	NO-OP		Teufel		Teufel	's disease is caused by a mutation in the gene for the	139

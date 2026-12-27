@@ -1,0 +1,4 @@
+scratchpad\d670_history_section.md
+§(U+00A7)x4, ×(U+00D7)x1, ß(U+00DF)x1, ä(U+00E4)x14, ö(U+00F6)x4, ü(U+00FC)x11, —(U+2014)x13, →(U+2192)x4, ✨(U+2728)x1
+scratchpad\d670_progress_entry.md
+§(U+00A7)x4, ×(U+00D7)x1, ä(U+00E4)x5, ü(U+00FC)x2, →(U+2192)x2, ✨(U+2728)x1

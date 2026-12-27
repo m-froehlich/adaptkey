@@ -1,0 +1,38 @@
+Docs: D-650 implemented - History section 645 and the Progress entry record the round, the plan's
+header flips to IMPLEMENTIERT with the device acceptance pending. History tells the chip end to end
+in the book's language: the origin request quoted (the user's 2026-12-11 password-field report with
+the trailing-space symptom and the "evtl. trifft das auch noch auf andere Dinge zu" audit hint), the
+re-localization against 1.5.0/684 (the D-262/D-416/D-320 arming site always bypassed login/URL/
+no-suggestions fields while all three deferred-materialisation sites - the CHAR branch,
+appendLongPressLetter, commitEmoji - had no field awareness, the comma unconditionally and the
+period with shift armed or at non-sentence-start positions, equally from marks the field already
+contained; the D-142 detection's three families incl. the shared 0xe0 number-PIN value with no
+common field notion beyond the credential pipeline; the D-646 double-shift as the audit's one real
+store-side hole with the typing-path reclaim exception that can own the masked password value; every
+other audit mechanism confirmed already-guarded with its site named), the two bundled user calls
+with their 2026-12-11 answers (both recommendations confirmed: VISIBLE_PASSWORD stays a credential
+field, the bar keeps today's behaviour with the clipboard chip staying), then M1's implementation
+facts (LoginFieldDetector.isPasswordField masking itself with the documented 0xff0 literal and
+classify-consistent by construction, the service property beside urlMode/emailMode, the pure
+DeferredSpacePolicy extraction with the password gate inside the decision and the normal-field table
+provably unchanged, SENTENCE_TERMINATORS moved with it, the explicit ordered field-transition
+cleanup - suppressNextReclaimSpaceReset dying with the field, the space-key dot cleared directly,
+the document-derived D-416 pending state unable to cross a document switch, the D-29/D-123 interplay
+check), M2's facts (the double-shift whole-action no-op in password fields extending D-150/D-142 to
+"never learned, altered behind the mask included", USERNAME/EMAIL/urlMode/noSuggestions keeping the
+device-confirmed D-646 behaviour with the boundary documented at the migration call site, the honest
+narrow-gate boundary note for pre-existing document commas in URL/username fields), the tests
+balance and the green suites (2,427 per variant, 0 failures, +17 over the pre-round 2,410).
+Progress: the D-650 entry (IMPLEMENTIERT, Geraete-Abnahme ausstehend) sits in the batch position
+above D-649, narrating the same facts in German with the calls, the audit verdicts per mechanism,
+the M1/M2 boundaries and the eight device checks named (period then next character - no space; comma
+then next character - no space; typing straight through a.b and a,b leaves the value exact; the
+normal field beside it unchanged; the Learned Words editor holds nothing from the password field;
+the bar mirrors no password characters - empty while typing, the clipboard chip on entry as today;
+a normal-field -> password-field switch lets pending spaces die with the space dot; a double-shift
+in the password field does nothing, no silent case change, no learning; a real word beside it stays
+double-shift-capable as before). Plan: the status header becomes IMPLEMENTIERT (2026-12-11, chip 15
+of the extended round) with the device acceptance pending and the audit addendum in section 4 - the
+move to done/ rides the user's confirmation. Both books verified LF-only before and after.
+Docs-only - no code, no bump (the concluding bump rides its own commit after this one, before the
+device-glance build, per rules/version-bump.md); push rides the user's explicit instruction.

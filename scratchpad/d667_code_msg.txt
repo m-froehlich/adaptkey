@@ -1,0 +1,21 @@
+D-667: the feature-overview emoji entry generalized - the panel's core features with the real count
+
+The "Search the emoji panel by typing" entry (f35, "Zwischenablage & Extras")
+becomes the emoji panel's own entry: the title carries the real number - "Nearly
+4,000 searchable emoji" (the dataset is the full RGI set, 3,963 entries, and the
+keyword asset covers every one of them, so the search claim is exact) - and the
+description goes into detail: the complete official set in nine categories,
+searchable in German AND English by typing a word into the panel; favorites
+building themselves from use (often-used rise to the front, rarely used fall
+behind, the top six never expire, a long-press removes after confirmation); and
+the waving-hand tab's skin-tone switcher colouring the whole grid with a
+remembered choice. The D-661 editorial bar holds: one capability, one entry -
+this updates f35's wording in place (still 42 entries, still the same section
+slot), the bottom-row emoji key entry f44 stays its own (it is about the key,
+not the panel). The 👋 tab reference points at the tab glyph itself - the panel
+has no category-name strings to cite. No test pins the values (counts and
+sections unchanged); UiLocaleConsistencyTest green (same names, no
+placeholders), full suite 2,620 green, assembleRelease green. Base EN + DE by
+hand, the 30 drafts via the CRLF-preserving script (the fr/it apostrophes the
+only escape cases - the first script pass double-escaped them, caught by the
+resource compiler and fixed).

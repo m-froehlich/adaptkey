@@ -1,0 +1,19 @@
+Plans: password-field-hygiene.md gains the M2 audit addendum (D-650) - the per-mechanism table the
+plan's section 2 demanded, with each row naming the ist-state in today's 1.5.0/684 code and either
+its bestätigt-geguardet verdict (arming site, silent autocorrect/correction preview, chips fed from
+field contents incl. the kept D-36 clipboard paste chip per the user's call, reclaim with the
+documented typing-path exception, every learning path, section-6 capitalisation, glide, the D-142
+capture, the D-150 log exclusion untouched, the D-639 purge's store-side no-field-text shape) or the
+guard this round built (the M1 materialisation gate via the new DeferredSpacePolicy with the
+password field notion beside url/email mode, the M1 explicit ordered field-transition arming cleanup,
+the M2 double-shift no-op in password fields). The bundled user calls recorded with their
+2026-12-11 answers (both recommendations confirmed: VISIBLE_PASSWORD stays a credential field via the
+existing classification, the bar keeps today's behaviour - no field-content chips, credential flow
+unchanged, clipboard chip stays). Tests balance named (DeferredSpacePolicyTest +11,
+LoginFieldDetectorTest +6, no service harness for the toggle/trigger sites per the
+D-619/D-632/D-642/D-647 precedent, full suite green per variant 2,427 each, 0 failures, +17 over the
+pre-round 2,410) and the honest boundary documented: outside the password scope a pre-existing
+document comma in a URL/username field still materialises its space on the next letter - the M1 gate
+is deliberately narrow (isPasswordField, not the full login bypass condition; the space dot never
+lights there anyway), a potential own mini-topic should a device round ever surface it. Docs-only -
+no code, no bump; push rides the user's own git push.

@@ -1,0 +1,40 @@
+D-650 M1 the password-field concept and the deferred auto-space materialisation guard: the user's
+2026-12-11 report - in password fields, typing a period or comma produces a trailing space at the
+latest when the following character lands - re-localized and closed. The D-262/D-416/D-320 line's
+arming site (handlePunctuationDelimiter) has always bypassed login/URL/no-suggestions fields via its
+early return, but the deferred model materialises the space later by reading the document fresh - and
+all three of its materialisation sites (handleKey's CHAR branch, appendLongPressLetter, commitEmoji)
+had no field awareness at all: a bare .,/, right before the cursor armed a commitText(" ") with no
+guard, the comma unconditionally (it never arms a capital so no override applies), the period with
+Shift armed or at a non-sentence-start position, and equally from marks the field already contained
+(pre-filled content, an external writer's edit) - the reported symptom. New isPasswordField field
+notion in onStartInput beside urlMode/emailMode, from the raw InputType through the new
+LoginFieldDetector.isPasswordField - the D-142 credentials detection lifted to one common term
+covering all three password variation families (0x80 text, 0x90 visible per the user's bundled
+2026-12-11 call "wie Passwort behandeln", 0xe0 web - whose bare value is deliberately shared with
+TYPE_NUMBER_VARIATION_PASSWORD, so number-class PIN fields are covered by the same answer); the
+pure helper masks with the documented 0xff0 literal itself so a call site cannot forget the mask,
+and is consistent with classify(masked) == PASSWORD by construction. The materialisation decision
+extracted verbatim into the new pure DeferredSpacePolicy (the LoginFieldDetector JVM-testable
+precedent; the service wrapper only supplies the two live reads - isUpperArmed, sentenceStartBefore
+- both still re-derived fresh under the D-416 "read fresh, never trust a stored flag" philosophy),
+with the password gate inside the decision so all three sites share the one answer and the normal
+field's pre-D-650 table is provably unchanged (comma always materialises, the D-416-followup
+lower-case override, the D-404-followup abbreviation case); the service's own SENTENCE_TERMINATORS
+constant moved with it - this policy is its only consumer. Field-transition arming cleanup made
+explicit and ordered in onStartInput: suppressNextReclaimSpaceReset now dies with the field (D-123's
+flag is armed for exactly the one reclaim following a suggestion tap in the OLD field - previously
+only harmless because pendingSuggestionSpace was already cleared first), and the space bar's
+deferred-space dot is cleared here directly instead of waiting for the new field's first
+armShiftForNextWord; the D-416 pending state itself is document-derived and cannot cross a document
+switch, so no arming state of any kind crosses a field boundary (the plan's D-29/D-123 interplay
+check). Tests: DeferredSpacePolicyTest +10 (the password gate never materialises - comma, period
+with shift armed, period mid-word, quote-under mark, no mark; the normal-field rows pinned
+unchanged: null mark, comma parity, terminator with shift armed, the D-416-followup override, the
+D-404-followup abbreviation case, the terminator set verbatim) and LoginFieldDetectorTest +6
+(isPasswordField over the raw input type for all three families incl. the number-PIN 0xe2 case and
+the visible-password call, ordinary fields false incl. caps/auto-correct flags above the mask,
+classify-consistency across every known variation x class combination). Targeted suites green
+(DeferredSpacePolicyTest, LoginFieldDetectorTest). No bump in this commit (the concluding bump rides
+its own commit after the M2 audit, the docs round and the green full suite, per
+rules/version-bump.md). Push rides the user's own git push.

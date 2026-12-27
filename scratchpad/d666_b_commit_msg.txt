@@ -1,0 +1,21 @@
+D-666 (b): the emoji panel reorg - permanent favorites tab, selection frames, the PEOPLE_BODY tone switcher
+
+The favorites tab is a permanent member of the bar (no more hide-when-empty -
+the seed covers the fresh-install state) and the panel opens on it every time
+(setSurface(EMOJI) -> showFavoritesTab()); the one selected tab wears the
+framed-tab fill (frame + fill, the D-644 pair), the search action keeps its own
+permanent frame. PEOPLE_BODY's D-664 subgroup chip row is replaced by the
+skin-tone switcher (the plain hand + the five tone-hand glyphs, tags
+tone:0..5), and its grid shows the tone-family dedup instead of the raw 2,430
+rows: one cell per tone+FE0F-stripped key (402 on the real dataset; the plan's
+raw 419-key count double-counts the 17 FE0F-quirk bases, whose FE0F-loose tone
+forms must join their base's cell rather than become cells of their own -
+otherwise the switcher shows the same emoji twice). A tone change only swaps
+the visible cell texts in place (fillGrid's relabel path - cell count and order
+stay, scroll position stable by construction); commits send the shown variant.
+The tone is remembered device-locally via the store's tone key. The delete
+long-press now exists only in the favorites grid (category cells are plain tap
+targets), and the PEOPLE_BODY tab icon is the waving hand (the old "smiley with
+hair" tab icon was the device feedback's observation). Recents tab/grid/push
+gone from the panel (their files die in (c)). Full suite 2,625 green,
+assembleRelease green.

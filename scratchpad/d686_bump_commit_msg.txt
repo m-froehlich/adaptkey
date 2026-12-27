@@ -1,0 +1,1 @@
+D-686 closing bump: 1.5.61 (746) - the dictation hand-off round (the enter key's long-press behind the mic corner glyph hands the field to the system's voice input; the recognition runs in that app, AdaptKey itself stays completely offline); suite 2.755 green (0 failures), assembleRelease green. The APK follows this commit. Push rides the user's explicit instruction.

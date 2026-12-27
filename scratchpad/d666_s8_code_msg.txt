@@ -1,0 +1,30 @@
+D-666 §8 (a): the device-feedback rework - no subgroup chips anywhere, the tone row as a control strip, no favorites-page tints, the plain search tab, the check-mark SYMBOLS icon
+
+Five rework points from the device cycle, same unreleased 1.5.53 slot (no bump):
+(1) The D-664 subgroup chip row is gone completely - every category tab shows exactly
+its full dataset list ("es reicht vollkommen die eine Seite pro Kategorie"); the
+model keeps its subgroupBlocks (builder validation output), only every panel
+consumption ends. The tone row is the one second row left, and it switches the
+DISPLAY COLOUR, never the list.
+(2) The tone row reads as a control strip (variant A, Question-Tool): a solid
+modifierKeyBackground field behind it, the inactive glyphs dimmed to the keyHint
+colour, the selected tone bright behind its frame - bright = active, dark =
+switchable; the field rides the skin (applySkin updates it).
+(3) The favorites grid itself carries no cell tints any more - every cell there is
+a favorite by definition, so the mark was information noise on that page; the
+tint stays the "is favorited" signal in the category grids.
+(4) The search tab is a plain tab again - its D-318 permanent frame deliberately
+reversed (the selection frame is now the bar's only emphasis signal, and a second
+always-on frame beside it read as "another selected category"; the D-451
+precedent of a legitimate reversal). The search flow itself is untouched.
+(5) SYMBOLS' tab icon is the check mark (Question-Tool): the former star collided
+almost identically with the favorites tab's glowing star - which even sits in
+Unicode's Smileys group, so it never appeared in SYMBOLS' own grid - while the
+check mark is a Symbol-group emoji findable in that tab and nothing else carries
+it.
+
+Tests: the chip pins moved to "no subgroup row anywhere except the people tone
+switcher" (a multi-block dataset proves the panel ignores its blocks), Variant-A
+pins (solid field, dimmed inactive / bright selected glyphs, skin-change
+follow-through), the no-tints-on-the-favorites-page pin, the tab bar without the
+search frame, the two icon pins. Full suite 2,620 green, assembleRelease green.

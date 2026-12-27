@@ -1,0 +1,11 @@
+Version bump 1.5.17 -> 1.5.18 (701 -> 702): the model-transfer M1 bump (llama.cpp v1.1.1 vendored
+as source + the own thin JNI layer + the LlamaNwpEngine wrapper - the native foundation ships in
+the APK with no keyboard behaviour wired yet; code + tests committed green in the preceding
+commits). One bump for the device glance as its own commit, after the green full suite (debug
+variant, 0 failures) and a green :app:assembleRelease (the native build for both ABIs included),
+per rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.17 -> 1.5.18); versionCode
+simply keeps counting up (701 -> 702). The APK follows this commit: it carries the dormant
+libadaptkey_llm.so (arm64-v8a + armeabi-v7a, c++_static, 16-KB-page aligned) plus the vendored
+llama.cpp source in the repository; the device glance proper (model load + the load diagnostic
+line) lands with M2's provider wiring. No other change. Push rides the user's explicit
+instruction.

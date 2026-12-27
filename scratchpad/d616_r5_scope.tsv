@@ -1,0 +1,334 @@
+kind	lemma	form	lemma_freq	minted_freq	lemma_pos	bigram_hits	d568_named	closed_class
+adjective	modern	moderner	11792	786	NOUN,ADJECTIVE	0		
+adjective	French	Frencher	10986	732	NOUN,VERB,ADJECTIVE,PROPER_NOUN	0		
+adjective	French	Frenchest	10986	732	NOUN,VERB,ADJECTIVE,PROPER_NOUN	0		
+adjective	right	righter	10042	669	NOUN,VERB,ADJECTIVE	0		
+adjective	still	stiller	9399	627	NOUN,VERB,ADJECTIVE	0		y
+adjective	Greek	Greeker	6502	433	NOUN,VERB,ADJECTIVE,PROPER_NOUN	0		
+adjective	Greek	Greekest	6502	433	NOUN,VERB,ADJECTIVE,PROPER_NOUN	0		
+adjective	special	specialer	4717	314	NOUN,VERB,ADJECTIVE	0		
+adjective	special	specialest	4717	314	NOUN,VERB,ADJECTIVE	0		
+adjective	gold	golder	3142	209	NOUN,VERB,ADJECTIVE	0		
+adjective	gold	goldest	3142	209	NOUN,VERB,ADJECTIVE	0		
+adjective	chief	chiefer	3095	206	NOUN,VERB,ADJECTIVE	0		
+adjective	Dutch	Dutcher	2671	178	VERB,ADJECTIVE,PROPER_NOUN	0		
+adjective	Dutch	Dutchest	2671	178	VERB,ADJECTIVE,PROPER_NOUN	0		
+adjective	male	maler	2290	153	NOUN,ADJECTIVE	0		
+adjective	kind	kinder	1766	118	NOUN,ADJECTIVE	0		
+adjective	bass	basser	1496	100	NOUN,VERB,ADJECTIVE	0		
+adjective	bass	bassest	1496	100	NOUN,VERB,ADJECTIVE	0		
+adjective	wild	wilder	1385	92	NOUN,VERB,ADJECTIVE	0		
+adjective	orange	oranger	1038	69	NOUN,VERB,ADJECTIVE	0		
+adjective	orange	orangest	1038	69	NOUN,VERB,ADJECTIVE	0		
+adjective	ill	iller	883	59	NOUN,VERB,ADJECTIVE	0		
+adjective	hip	hipper	652	43	NOUN,VERB,ADJECTIVE	0		
+adjective	pink	pinker	313	21	NOUN,VERB,ADJECTIVE	0		
+adjective	leet	leeter	154	10	NOUN,ADJECTIVE	0		
+adjective	stark	starker	153	10	ADJECTIVE	0		
+adjective	bald	balder	140	9	NOUN,VERB,ADJECTIVE	0		
+adjective	messy	messier	18	1	ADJECTIVE	0		
+adjective	tangy	tangier	5	1	ADJECTIVE	0		
+noun	and	ands	718841	292626	NOUN,OTHER	0	y	y
+noun	in	ins	675064	274805	NOUN,PREPOSITION	0	y	y
+noun	as	ases	234240	95354	NOUN,PREPOSITION	0		y
+noun	by	bys	187191	76202	NOUN,PREPOSITION	0		y
+noun	that	thats	183937	74877	NOUN,OTHER	0	y	y
+noun	with	withs	175545	71461	NOUN,PREPOSITION	0	y	y
+noun	or	ors	91614	37294	NOUN,OTHER	0		y
+noun	be	bes	85507	34808	NOUN,VERB	0	y	y
+noun	were	weres	82707	33668	NOUN,OTHER	0	y	y
+noun	this	thises	76777	31254	NOUN,OTHER	0	y	y
+noun	not	nots	61552	25057	NOUN,OTHER	0		y
+noun	but	buts	51978	21159	NOUN,PREPOSITION	0	y	y
+noun	they	theys	44104	17954	NOUN,VERB	0	y	y
+noun	after	afters	40457	16469	NOUN,PREPOSITION	0		y
+noun	who	whos	38892	15832	NOUN,OTHER	0	y	y
+noun	between	betweens	29870	12159	NOUN,PREPOSITION	0	y	y
+noun	under	unders	19935	8115	NOUN,PREPOSITION	0	y	y
+noun	him	hims	19347	7876	NOUN,OTHER	0	y	y
+noun	them	thems	17788	7241	NOUN,OTHER	0	y	y
+noun	before	befores	15257	6211	NOUN,PREPOSITION	0	y	y
+noun	she	shes	13170	5361	NOUN,OTHER	0	y	y
+noun	common	commons	10672	4344	NOUN,ADJECTIVE	0		
+noun	de	des	10314	4199	NOUN,VERB,PREPOSITION	0		y
+noun	what	whats	9847	4009	NOUN,OTHER	0	y	y
+noun	must	musts	6160	2508	NOUN,VERB	0	y	y
+noun	just	justs	5846	2380	NOUN,VERB,ADJECTIVE	0	y	y
+noun	red	reds	5646	2298	NOUN,VERB,ADJECTIVE	0		
+noun	despite	despites	5501	2239	NOUN,PREPOSITION	0		y
+noun	born	borns	5450	2219	NOUN,VERB	0		
+noun	across	acrosses	5426	2209	NOUN,PREPOSITION	0		y
+noun	you	yous	4715	1919	NOUN,VERB	0	y	y
+noun	federal	federals	3886	1582	NOUN,OTHER	0		
+noun	via	vias	3527	1436	NOUN,PREPOSITION	0		y
+noun	previous	previouses	3071	1250	NOUN,OTHER	0		
+noun	id	ids	3053	1243	NOUN,OTHER	0		
+noun	imperial	imperials	3014	1227	NOUN,OTHER	0		
+noun	dunno	dunnos	3000	1221	OTHER	0		
+noun	haha	hahas	3000	1221	OTHER	0		
+noun	nope	nopes	3000	1221	OTHER	0		
+noun	dead	deads	2410	981	NOUN,VERB,ADJECTIVE	0		
+noun	beyond	beyonds	2316	943	NOUN,PREPOSITION	0		y
+noun	Berlin	Berlins	2144	873	NOUN,PROPER_NOUN,OTHER	0		
+noun	nor	nors	1729	704	NOUN,OTHER	0		y
+noun	silver	silvers	1637	666	NOUN,VERB	0		
+noun	continental	continentals	1303	530	NOUN,OTHER	0		
+noun	pure	pures	1256	511	NOUN,VERB,ADJECTIVE	0		
+noun	ar	ars	1247	508	NOUN,OTHER	0		
+noun	false	falses	1169	476	NOUN,VERB,ADJECTIVE	0		
+noun	pi	pis	1007	410	NOUN,VERB	0		
+noun	chess	chesses	922	375	NOUN,OTHER	0		
+noun	da	das	702	286	NOUN,OTHER	0		
+noun	ultimate	ultimates	647	263	NOUN,OTHER	0		
+noun	AI	AIs	635	258	NOUN,VERB,PROPER_NOUN	0		
+noun	cooper	coopers	618	252	NOUN,OTHER	0		
+noun	raw	raws	613	250	NOUN,VERB,ADJECTIVE	0		
+noun	Sam	Sams	518	211	NOUN,PROPER_NOUN,OTHER	0		
+noun	trans	transes	506	206	NOUN,VERB	0		
+noun	KB	KBs	294	120	NOUN,PROPER_NOUN,OTHER	0		
+noun	goth	goths	278	113	NOUN,ADJECTIVE	0		
+noun	aquatic	aquatics	259	105	NOUN,OTHER	0		
+noun	precious	preciouses	254	103	NOUN,OTHER	0		
+noun	ought	oughts	229	93	NOUN,OTHER	0	y	y
+noun	morale	morales	210	85	NOUN,OTHER	0		
+noun	em	ems	176	72	NOUN,OTHER	0		
+noun	sim	sims	174	71	NOUN,VERB	0		
+noun	tan	tans	171	70	NOUN,VERB,ADJECTIVE	0		
+noun	ASU	ASUs	168	68	NOUN,PROPER_NOUN,OTHER	0		
+noun	leet	leets	154	63	NOUN,ADJECTIVE	0		
+noun	bark	barks	140	57	NOUN,VERB	0		
+noun	sen	sens	137	56	NOUN,OTHER	0		
+noun	brave	braves	129	53	NOUN,VERB,ADJECTIVE	0		
+noun	um	ums	115	47	NOUN,VERB	0		
+noun	fletcher	fletchers	113	46	NOUN,OTHER	0		
+noun	domino	dominos	106	43	NOUN,VERB	0		
+noun	subterranean	subterraneans	84	34	NOUN,OTHER	0		
+noun	Capcom	Capcoms	81	33	NOUN,PROPER_NOUN,OTHER	0		
+noun	Augustin	Augustins	77	31	NOUN,PROPER_NOUN,OTHER	0		
+noun	PLA	PLAs	73	30	NOUN,PROPER_NOUN,OTHER	0		
+noun	billing	billings	70	28	NOUN,OTHER	0		
+noun	thee	thees	69	28	NOUN,VERB	0	y	
+noun	invincible	invincibles	66	27	NOUN,OTHER	0		
+noun	AMI	AMIs	63	26	NOUN,PROPER_NOUN,OTHER	0		
+noun	Luca	Lucas	60	24	NOUN,PROPER_NOUN,OTHER	0		
+noun	URI	URIs	56	23	NOUN,PROPER_NOUN,OTHER	0		
+noun	sham	shams	55	22	NOUN,VERB	0		
+noun	maroon	maroons	53	22	NOUN,VERB	0		
+noun	saline	salines	52	21	NOUN,OTHER	0		
+noun	jute	jutes	47	19	NOUN,OTHER	0		
+noun	dross	drosses	43	18	NOUN,VERB	0		
+noun	Mau	Maus	40	16	NOUN,PROPER_NOUN,OTHER	0		
+noun	gens	gentes	40	16	NOUN,OTHER	0		
+noun	Ave	Aves	39	16	NOUN,PROPER_NOUN,OTHER	0		
+noun	ender	enders	38	15	NOUN,OTHER	0		
+noun	demi	demis	35	14	NOUN,OTHER	0		
+noun	pus	pura	33	13	NOUN,OTHER	0		
+noun	airway	airways	32	13	NOUN,OTHER	0		
+noun	modus	modi	31	13	NOUN,OTHER	0		
+noun	AO	AOs	30	12	NOUN,PROPER_NOUN,OTHER	0		
+noun	GAA	GAAs	27	11	NOUN,PROPER_NOUN,OTHER	0		
+noun	LOI	LOIs	26	11	NOUN,PROPER_NOUN,OTHER	0		
+noun	rote	rotes	25	10	NOUN,VERB	0		
+noun	EO	EOs	24	10	NOUN,PROPER_NOUN,OTHER	0		
+noun	PROM	PROMs	22	9	NOUN,PROPER_NOUN,OTHER	0		
+noun	sear	sears	22	9	NOUN,VERB,ADJECTIVE	0		
+noun	IBA	IBAs	20	8	NOUN,PROPER_NOUN,OTHER	0		
+noun	boa	boas	19	8	NOUN,OTHER	0		
+noun	deb	debs	17	7	NOUN,OTHER	0		
+noun	eerie	eeries	17	7	NOUN,ADJECTIVE	0		
+noun	ASI	ASIs	16	7	NOUN,PROPER_NOUN,OTHER	0		
+noun	charger	chargers	16	7	NOUN,OTHER	0		
+noun	caper	capers	15	6	NOUN,VERB	0		
+noun	expendable	expendables	15	6	NOUN,OTHER	0		
+noun	familia	familiae	14	6	NOUN,OTHER	0		
+noun	mise	mises	13	5	NOUN,VERB	0		
+noun	yank	yanks	13	5	NOUN,VERB	0		
+noun	OOP	OOPs	12	5	NOUN,VERB,PROPER_NOUN	0		
+noun	oblate	oblates	12	5	NOUN,OTHER	0		
+noun	ragging	raggings	12	5	NOUN,OTHER	0		
+noun	longhorn	longhorns	11	4	NOUN,OTHER	0		
+noun	afterthought	afterthoughts	10	4	NOUN,OTHER	0		
+noun	follis	folles	10	4	NOUN,OTHER	0		
+noun	frit	frits	10	4	NOUN,VERB	0		
+noun	talus	tali	10	4	NOUN,OTHER	0		
+noun	Balti	Baltis	9	4	NOUN,OTHER	0		
+noun	cholo	cholos	9	4	NOUN,OTHER	0		
+noun	idyll	idylls	9	4	NOUN,OTHER	0		
+noun	ACI	ACIs	8	3	NOUN,PROPER_NOUN,OTHER	0		
+noun	Hanse	Hanses	8	3	NOUN,PROPER_NOUN,OTHER	0		
+noun	diamondback	diamondbacks	8	3	NOUN,OTHER	0		
+noun	dockland	docklands	8	3	NOUN,OTHER	0		
+noun	lar	lars	8	3	NOUN,OTHER	0		
+noun	tala	talas	8	3	NOUN,OTHER	0		
+noun	œuvre	œuvres	8	3	NOUN,OTHER	0		
+noun	GRU	GRUs	7	3	NOUN,PROPER_NOUN,OTHER	0		
+noun	SAA	SAAs	7	3	NOUN,PROPER_NOUN,OTHER	0		
+noun	wobbly	wobblies	7	3	NOUN,ADJECTIVE	0		
+noun	CRI	CRIs	6	2	NOUN,PROPER_NOUN,OTHER	0		
+noun	bridegroom	bridegrooms	6	2	NOUN,OTHER	0		
+noun	AGI	AGIs	5	2	NOUN,PROPER_NOUN,OTHER	0		
+noun	apo	apos	5	2	NOUN,OTHER	0		
+noun	stooge	stooges	5	2	NOUN,VERB	0		
+noun	terrapin	terrapins	5	2	NOUN,OTHER	0		
+noun	yod	yods	5	2	NOUN,OTHER	0		
+noun	bort	borts	4	2	NOUN,OTHER	0		
+noun	inkling	inklings	4	2	NOUN,OTHER	0		
+noun	megaron	megara	4	2	NOUN,OTHER	0		
+noun	oiler	oilers	4	2	NOUN,OTHER	0		
+noun	renomination	renominations	4	2	NOUN,OTHER	0		
+noun	woker	wokers	2	1	ADJECTIVE	0		
+verb	on	oned	159632	77270	VERB,PREPOSITION	0		y
+verb	on	oning	159632	77270	VERB,PREPOSITION	0		y
+verb	on	ons	159632	77270	VERB,PREPOSITION	0		y
+verb	at	atted	96537	46729	NOUN,VERB,PREPOSITION	0	y	y
+verb	at	atting	96537	46729	NOUN,VERB,PREPOSITION	0	y	y
+verb	they	theyed	44104	21349	NOUN,VERB	0	y	y
+verb	they	theying	44104	21349	NOUN,VERB	0	y	y
+verb	new	newed	35848	17352	NOUN,VERB,ADJECTIVE	0		
+verb	new	newing	35848	17352	NOUN,VERB,ADJECTIVE	0		
+verb	while	whiled	25049	12125	VERB,PREPOSITION	0	y	y
+verb	while	whiles	25049	12125	VERB,PREPOSITION	0	y	y
+verb	while	whiling	25049	12125	VERB,PREPOSITION	0	y	y
+verb	about	abouted	22311	10800	VERB,PREPOSITION	0	y	y
+verb	about	abouting	22311	10800	VERB,PREPOSITION	0	y	y
+verb	about	abouts	22311	10800	VERB,PREPOSITION	0	y	y
+verb	up	upped	18324	8870	NOUN,VERB,PREPOSITION	0	y	y
+verb	up	upping	18324	8870	NOUN,VERB,PREPOSITION	0	y	y
+verb	French	Frenched	10986	5318	NOUN,VERB,ADJECTIVE,PROPER_NOUN	0		
+verb	French	Frenches	10986	5318	NOUN,VERB,ADJECTIVE,PROPER_NOUN	0		
+verb	French	Frenching	10986	5318	NOUN,VERB,ADJECTIVE,PROPER_NOUN	0		
+verb	man	manning	6611	3200	NOUN,VERB	0		
+verb	man	mans	6611	3200	NOUN,VERB	0		
+verb	Greek	Greeked	6502	3147	NOUN,VERB,ADJECTIVE,PROPER_NOUN	0		
+verb	Greek	Greeking	6502	3147	NOUN,VERB,ADJECTIVE,PROPER_NOUN	0		
+verb	son	sonned	6356	3077	NOUN,VERB	0		
+verb	son	sonning	6356	3077	NOUN,VERB	0		
+verb	off	offed	6140	2972	VERB,PREPOSITION	0	y	y
+verb	off	offing	6140	2972	VERB,PREPOSITION	0	y	y
+verb	just	justed	5846	2830	NOUN,VERB,ADJECTIVE	0	y	y
+verb	just	justing	5846	2830	NOUN,VERB,ADJECTIVE	0	y	y
+verb	red	redding	5646	2733	NOUN,VERB,ADJECTIVE	0		
+verb	born	bornin	5450	2638	NOUN,VERB	0		
+verb	born	bornt	5450	2638	NOUN,VERB	0		
+verb	special	specialed	4717	2283	NOUN,VERB,ADJECTIVE	0		
+verb	special	specialing	4717	2283	NOUN,VERB,ADJECTIVE	0		
+verb	you	youed	4715	2282	NOUN,VERB	0		y
+verb	you	youing	4715	2282	NOUN,VERB	0		y
+verb	good	gooded	4497	2177	NOUN,VERB,ADJECTIVE	0		
+verb	good	gooding	4497	2177	NOUN,VERB,ADJECTIVE	0		
+verb	outside	outsided	4098	1984	NOUN,VERB,PREPOSITION	0		y
+verb	outside	outsiding	4098	1984	NOUN,VERB,PREPOSITION	0		y
+verb	wife	wifed	3466	1678	NOUN,VERB	0		
+verb	wife	wifes	3466	1678	NOUN,VERB	0		
+verb	wife	wifing	3466	1678	NOUN,VERB	0		
+verb	gold	golded	3142	1521	NOUN,VERB,ADJECTIVE	0		
+verb	gold	golding	3142	1521	NOUN,VERB,ADJECTIVE	0		
+verb	chief	chiefed	3095	1498	NOUN,VERB,ADJECTIVE	0		
+verb	chief	chiefing	3095	1498	NOUN,VERB,ADJECTIVE	0		
+verb	cell	celled	3053	1478	NOUN,VERB	0		
+verb	cell	celling	3053	1478	NOUN,VERB	0		
+verb	haha	hahaed	3000	1452	OTHER	0		
+verb	haha	hahaing	3000	1452	OTHER	0		
+verb	Dutch	Dutched	2671	1293	VERB,ADJECTIVE,PROPER_NOUN	0		
+verb	Dutch	Dutches	2671	1293	VERB,ADJECTIVE,PROPER_NOUN	0		
+verb	Dutch	Dutching	2671	1293	VERB,ADJECTIVE,PROPER_NOUN	0		
+verb	dead	deaded	2410	1167	NOUN,VERB,ADJECTIVE	0		
+verb	dead	deading	2410	1167	NOUN,VERB,ADJECTIVE	0		
+verb	engine	engining	2262	1095	NOUN,VERB	0		
+verb	smith	smithed	2068	1001	NOUN,OTHER	0		
+verb	deep	deeped	1996	966	NOUN,VERB,ADJECTIVE	0		
+verb	deep	deeping	1996	966	NOUN,VERB,ADJECTIVE	0		
+verb	difference	differenced	1872	906	NOUN,VERB	0		
+verb	online	onlined	1612	780	VERB	0		
+verb	online	onlines	1612	780	VERB	0		
+verb	online	onlining	1612	780	VERB	0		
+verb	van	vanned	1592	771	NOUN,VERB	0		
+verb	van	vanning	1592	771	NOUN,VERB	0		
+verb	bass	bassed	1496	724	NOUN,VERB,ADJECTIVE	0		
+verb	bass	bassing	1496	724	NOUN,VERB,ADJECTIVE	0		
+verb	why	whyed	1375	666	NOUN,VERB	0		y
+verb	why	whying	1375	666	NOUN,VERB	0		y
+verb	ray	rayed	1281	620	NOUN,VERB	0		
+verb	ray	raying	1281	620	NOUN,VERB	0		
+verb	pure	pured	1256	608	NOUN,VERB,ADJECTIVE	0		
+verb	pure	puring	1256	608	NOUN,VERB,ADJECTIVE	0		
+verb	false	falsed	1169	566	NOUN,VERB,ADJECTIVE	0		
+verb	false	falsing	1169	566	NOUN,VERB,ADJECTIVE	0		
+verb	bear	beared	1044	505	NOUN,VERB	0		
+verb	orange	oranged	1038	502	NOUN,VERB,ADJECTIVE	0		
+verb	orange	oranging	1038	502	NOUN,VERB,ADJECTIVE	0		
+verb	ill	illed	883	427	NOUN,VERB,ADJECTIVE	0		
+verb	ill	illing	883	427	NOUN,VERB,ADJECTIVE	0		
+verb	suicide	suiciding	864	418	NOUN,VERB	0		
+verb	safe	safed	804	389	NOUN,VERB,ADJECTIVE	0		
+verb	gay	gayed	762	369	NOUN,VERB,ADJECTIVE	0		
+verb	gay	gaying	762	369	NOUN,VERB,ADJECTIVE	0		
+verb	mad	mads	758	367	VERB,ADJECTIVE	0		
+verb	nut	nutting	672	325	NOUN,VERB	0		
+verb	uncle	uncled	644	312	NOUN,VERB	0		
+verb	uncle	uncling	644	312	NOUN,VERB	0		
+verb	cooper	coopered	618	299	NOUN,OTHER	0		
+verb	cooper	coopering	618	299	NOUN,OTHER	0		
+verb	raw	rawed	613	297	NOUN,VERB,ADJECTIVE	0		
+verb	raw	rawing	613	297	NOUN,VERB,ADJECTIVE	0		
+verb	wright	wrighten	576	279	NOUN,OTHER	0		
+verb	wright	wrights	576	279	NOUN,OTHER	0		
+verb	grave	graved	568	275	NOUN,VERB,ADJECTIVE	0		
+verb	resource	resourced	559	271	NOUN,VERB	0		
+verb	skill	skilling	540	261	NOUN,VERB,ADJECTIVE	0		
+verb	genocide	genocided	521	252	NOUN,VERB	0		
+verb	genocide	genociding	521	252	NOUN,VERB	0		
+verb	trans	transed	506	245	NOUN,VERB	0		
+verb	trans	transing	506	245	NOUN,VERB	0		
+verb	hell	helled	499	242	NOUN,VERB	0		
+verb	hell	helling	499	242	NOUN,VERB	0		
+verb	stance	stanced	425	206	NOUN,VERB	0		
+verb	stance	stancing	425	206	NOUN,VERB	0		
+verb	corn	corning	393	190	NOUN,VERB	0		
+verb	leaf	leafs	385	186	NOUN,VERB	0		
+verb	potter	pottered	346	167	NOUN,OTHER	0		
+verb	potter	pottering	346	167	NOUN,OTHER	0		
+verb	fun	funned	282	137	VERB	0		
+verb	fun	funning	282	137	VERB	0		
+verb	fun	funs	282	137	VERB	0		
+verb	mason	masoned	246	119	NOUN,OTHER	0		
+verb	mason	masoning	246	119	NOUN,OTHER	0		
+verb	unite	united	223	108	NOUN,VERB	0		
+verb	refugee	refugeed	192	93	NOUN,VERB	0		
+verb	refugee	refugeeing	192	93	NOUN,VERB	0		
+verb	dorm	dormed	182	88	NOUN,VERB	0		
+verb	dorm	dorming	182	88	NOUN,VERB	0		
+verb	germ	germed	131	63	NOUN,VERB	0		
+verb	germ	germing	131	63	NOUN,VERB	0		
+verb	Yankee	Yankeed	123	60	NOUN,VERB,PROPER_NOUN	0		
+verb	Yankee	Yankeeing	123	60	NOUN,VERB,PROPER_NOUN	0		
+verb	puck	pucked	111	54	NOUN,VERB	0		
+verb	puck	pucking	111	54	NOUN,VERB	0		
+verb	sage	saged	101	49	NOUN,VERB,ADJECTIVE	0		
+verb	sage	saging	101	49	NOUN,VERB,ADJECTIVE	0		
+verb	urn	urned	94	46	NOUN,VERB	0		
+verb	urn	urning	94	46	NOUN,VERB	0		
+verb	thee	theed	69	33	NOUN,VERB	0	y	
+verb	bile	biled	68	33	NOUN,VERB	0		
+verb	bile	biling	68	33	NOUN,VERB	0		
+verb	mic	miced	58	28	NOUN,VERB	0		
+verb	tun	tunning	57	28	NOUN,VERB	0		
+verb	moth	mothed	52	25	NOUN,VERB	0		
+verb	keel	keeling	45	22	NOUN,VERB	0		
+verb	dross	drossed	43	21	NOUN,VERB	0		
+verb	dross	drossing	43	21	NOUN,VERB	0		
+verb	cum	cumming	40	19	VERB,PREPOSITION	0		y
+verb	sore	sored	27	13	NOUN,VERB,ADJECTIVE	0		
+verb	sore	soring	27	13	NOUN,VERB,ADJECTIVE	0		
+verb	brow	browing	26	13	NOUN,VERB	0		
+verb	bream	breaming	20	10	NOUN,VERB	0		
+verb	hem	hemming	20	10	NOUN,VERB	0		
+verb	vide	vided	19	9	VERB	0		
+verb	vide	viding	19	9	VERB	0		
+verb	mise	mised	13	6	NOUN,VERB	0		
+verb	ent	ented	12	6	NOUN,VERB	0		
+verb	petal	petaling	10	5	NOUN,VERB	0		
+verb	grime	grimes	9	4	VERB	0		
+verb	sot	sotting	8	4	NOUN,VERB	0		
+verb	rebus	rebused	6	3	NOUN,VERB	0		
+verb	prebend	prebent	4	2	NOUN,VERB	0		

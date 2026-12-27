@@ -1,0 +1,1 @@
+D-681 closing bump: 1.5.59 (744) - the keyboard height presets round (Compact/Normal/Tall over the one base row height); the APK follows this commit. Push rides the user's explicit instruction.

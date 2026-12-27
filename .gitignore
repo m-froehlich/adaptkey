@@ -35,3 +35,10 @@ dictionaries/dumps/
 
 # Notes that belong to the project history but are private, such as names from a learned-words export.
 /doc/private/
+
+# Python bytecode caches of the scratchpad round scripts - build artifacts, never checked in.
+__pycache__/
+*.pyc
+
+# CLDR reference dumps in the scratchpad - downloaded working data, like the dictionary dumps above.
+/scratchpad/cldr/

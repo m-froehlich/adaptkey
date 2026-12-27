@@ -1,0 +1,15 @@
+Docs: D-650 closes device-confirmed - the user confirms the round on 1.5.1/685 ("Perfekt. Geht alles.
+Bitte abschließen.") with every device check green: a password field typed through a period or comma
+grows no trailing space, typing straight through "a.b"/"a,b" leaves the value exact, the normal
+field beside it keeps the auto-space exactly as before, the Learned Words editor holds nothing from
+the password field, the bar mirrors no password characters (empty while typing, the clipboard chip
+on entry as today), a normal-field -> password-field switch lets pending spaces die with the space
+dot, and a double-shift in the password field does nothing - no silent case change, no learning.
+Plan password-field-hygiene.md moves to done/ as the one-file git mv with the ABGESCHLOSSEN header
+(folder and header in sync per the plan README's rule 9, nothing else changes). History section 645
+gains the closing device-round paragraph (the device-glance APK sha256
+f80424eaf992efe9cf7a00e889648a55b156ed8eeea4fb5b35a328bda72fc0f7, 37,467,993 bytes, aapt2-verified
+685/1.5.1). Progress D-650 flips IMPLEMENTIERT -> RESOLVED device-confirmed and gains the Abschluss
+paragraph recording the confirmation, the glance facts, and the closure. Byte-precise, all three
+files verified LF-only before and after. Docs-only - no code, no bump; push rides the user's
+explicit instruction.

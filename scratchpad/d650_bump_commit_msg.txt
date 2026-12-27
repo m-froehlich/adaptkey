@@ -1,0 +1,22 @@
+Version bump 1.5.0 -> 1.5.1 (684 -> 685): the D-650 round's concluding bump (the password-field
+hygiene - the common isPasswordField field notion computed in onStartInput beside url/email mode
+from the raw InputType through LoginFieldDetector.isPasswordField covering all three password
+variation families, the D-262/D-416/D-320 deferred auto-space fully suppressed there via the new
+pure DeferredSpacePolicy gate closing all three unguarded materialisation sites while the normal
+field's decision table is provably unchanged, the explicit ordered field-transition arming cleanup,
+and the M2 audit whose one real store-side hole - the D-646 double-shift rewriting the masked
+password and migrating password-derived text into the learned store - is closed with the whole
+action no-oping in password fields; code + tests committed green in the preceding commits
+1557c2a9/0ed99041, the audit addendum 6c6d8d51, then the docs commit f5ca00dd). One bump per
+completed feature as its own commit, after the green full suite per variant (2,427 tests each,
+0 failures, +17 over the pre-round 2,410), before the device-glance build (the RELEASE variant for
+the glance - the certificate must match the installed app), per rules/version-bump.md. Patch step
+within the 1.5.x scheme per the user's 2026-12-10 version call recorded in rules/version-bump.md
+("After that: 1.5.1, 1.5.2, ..."); versionCode simply keeps counting up. No other change - the APK
+follows this commit. The device round accepts on 1.5.1/685: a password field typed through a period
+or comma grows no trailing space (typing straight through "a.b"/"a,b" leaves the value exact); the
+normal field beside it keeps the auto-space exactly as before; the Learned Words editor holds
+nothing from the password field; the bar mirrors no password characters (empty while typing, the
+clipboard chip on entry as today); a normal-field -> password-field switch lets pending spaces die
+with the space dot; a double-shift in the password field does nothing (no silent case change, no
+learning). Push rides the user's explicit instruction.

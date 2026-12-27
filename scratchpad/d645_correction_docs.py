@@ -1,0 +1,31 @@
+# D-645 correction docs: History addendum append + Progress entry amendment (LF-only, byte-precise).
+from pathlib import Path
+
+# 1) History: append the addendum at EOF (file ends with newline; add blank line + paragraph)
+h_path = Path('doc/books/AdaptKey-History.md')
+h = h_path.read_bytes().decode('utf-8')
+assert h.endswith('\n')
+add = Path('scratchpad/d645_history_addendum.md').read_bytes().decode('utf-8').replace('\r\n', '\n').strip()
+h2 = h + '\n' + add + '\n'
+h_path.write_bytes(h2.encode('utf-8'))
+
+# 2) Progress: amend the D-645 entry in place (pre-acceptance correction)
+p_path = Path('doc/books/AdaptKey-Progress.md')
+p = p_path.read_bytes().decode('utf-8')
+reps = [
+ ('- **D-645 [E-Mail-Komma: `@` und Minus-Taste werden Doppel-Ecken-Tasten — `@` trägt `+` links / `,` rechts (Geradeaus-Langdruck-Release tippt den Empfänger-Trenner), Minus bleibt Voll-Taste (Tap `-`, Langdruck-Release `_`) mit `,` als linker Ecke; alle vier Zeichen sichtbar] - IMPLEMENTIERT',
+  '- **D-645 [E-Mail-Komma: `@` trägt das Komma als einzelne rechte Ecke (Geradeaus-Langdruck-Release tippt den Empfänger-Trenner, kein Popup — die D-634-Form), die Minus-Taste bleibt die Voll-Taste (Tap `-`, Langdruck-Release `_`) und zeigt das Plus als linke Ecke; alle vier Zeichen sichtbar, je genau einmal] - IMPLEMENTIERT'),
+ ('Calls im Dialog (drei Schärfungen, alle 2026-12-10):',
+  'Calls im Dialog (vier Schärfungen, alle 2026-12-10):'),
+ ('jede der vier Popup-Zellen ein sichtbarer Ecken-Glyph. Bewertung (Agent): zustimmend, mechanisch vor dem Bau verifiziert (`isDualCornerStraddle` erkennt die Straddle-Form über leftHint/hint, die D-526-Eckreihe wählt die rechte Ecke als Release-Default vor); D-499s Komma-Ausschluss gilt für EINE Adresse, das Feld trägt mehrere — bewusst supersediert, `:` `;` bleiben überall draußen.',
+  'jede der vier Popup-Zellen ein sichtbarer Ecken-Glyph. (4) „Da ist jetzt etwas schief gelaufen. Das Komma ist jetzt redundant auf At und Minus. Ist irgend ein Zeichen entfallen, was hier vorher erreichbar war?“ — Ent-Redundanz: das `+` wandert als linke Ecke auf die Minus-Taste, das Komma bleibt nur rechts auf `@`. Analyse-Antwort vorab: KEIN Zeichen war entfallen (alle vier vor der Runde erreichbaren Zeichen blieben erreichbar, `+` sogar schneller geworden — ein Slide links statt zwei Slides rechts im alten Popup); die Redundanz war real. Bewertung (Agent): zustimmend zu allen vier Stufen, mechanisch vor dem Bau verifiziert (`isDualCornerStraddle` erkennt die Straddle-Form über leftHint/hint, die D-526-Eckreihe wählt die rechte Ecke als Release-Default vor); D-499s Komma-Ausschluss gilt für EINE Adresse, das Feld trägt mehrere — bewusst supersediert, `:` `;` bleiben überall draußen.'),
+ ('  Umsetzung (05dbc32c): `KeyboardLayout` — `EMAIL_COMMA_ALT`/`EMAIL_PLUS_ALT` als benannte Ecken, `EMAIL_AT_ALTERNATIVES = ["+", ","]` (die D-499-Form tritt ab, die KDoc trägt den D-158 -> D-499 -> D-645-Bogen), `EMAIL_DASH_ALTERNATIVES = [",", "_"]`, `emailBottomRow` baut beide Tasten als Dual-Corner-charKeys; Gewichte und Strich-Finanzierung (1.4 + 1.8 = 3.2) unberührt, kein Gesten-/String-/Setting-/Tip-Code, D-632 weiter aus im E-Mail-Modus.',
+  '  Umsetzung (05dbc32c, Korrektur 62447c73): `KeyboardLayout` — `EMAIL_COMMA_ALT`/`EMAIL_PLUS_ALT` als benannte Ecken, `EMAIL_AT_ALTERNATIVES` mit der Korrektur ganz entfallen (die Erstform `["+", ","]` kam nie über den 1.4.42-Glance hinaus, die KDoc-Archäologie wanderte in die Konstanten), `EMAIL_DASH_ALTERNATIVES = ["+", "_"]`, `emailBottomRow` baut `@` als Einzel-Ecken-Taste (Langdruck committet das Komma direkt ohne Popup) und die Minus-Taste als Dual-Corner-charKey; Gewichte und Strich-Finanzierung (1.4 + 1.8 = 3.2) unberührt, kein Gesten-/String-/Setting-/Tip-Code, D-632 weiter aus im E-Mail-Modus.'),
+ ('  Tests: die zwei alten Pins in `KeyboardLayoutTest` als D-645-Ecken-Pins neu geschrieben (Straddle über `HorizontalLongPressPopup.isDualCornerStraddle`, Release-Defaults über `longPressSymbol`, @-Ausschlüsse für `@` `:` `;` gehalten); Reihenform-/TLD-/URL-Prioritäts-Pins und die fünf Geometrie-Sonden unverändert grün. Gezielte Suiten grün vor dem Code-Commit, Vollsuite je Variante grün (2.384, 0 Fehler, netto 0 — zwei Pins als zwei neu). Abschluss-Bump 1.4.41 -> 1.4.42 (677 -> 678) als eigener Commit nach der grünen Suite, vor dem Device-Glance-Build (rules/version-bump.md); Plan-Header IMPLEMENTIERT mit Geräte-Abnahme ausstehend, der Plan bleibt in doc/plan/ bis zur Nutzer-Bestätigung (dann git mv nach done/ mit ABGESCHLOSSEN-Header). Geräteläufe: Plan §6 (Reihe `!?#` · `@` · `-` · Space · `.` · ↵ mit allen vier Ecken-Glyphen; Langdruck `@` — Geradeaus-Release `,`, Slide links `+`; Langdruck Minus — Geradeaus-Release `_` wie vor D-645, Slide links `,`; D-636-Schalter verdeckt die Glyphen ohne die Wege zu berühren; griechische Stichprobe). Push fährt der Nutzer selbst.',
+  '  Tests: die zwei alten Pins in `KeyboardLayoutTest` als D-645-Pins neu geschrieben (Einzel-Ecken-Direkt-Commit-Pin über `longPressSymbol`, Straddle-Pin auf das `+ | _`-Paar über `HorizontalLongPressPopup.isDualCornerStraddle`); Reihenform-/TLD-/URL-Prioritäts-Pins und die fünf Geometrie-Sonden unverändert grün. Gezielte Suiten grün vor den Code-Commits, Vollsuite je Variante grün (2.384, 0 Fehler, netto 0 — zwei Pins als zwei neu). Bumps 1.4.41 -> 1.4.42 (677 -> 678, Erstform) und als Nachfolge-Bump 1.4.42 -> 1.4.43 (678 -> 679, die Korrektur — der 1.4.42-Glance wurde vor jedem Gerätezyklus überholt, das D-632/D-634-Muster) je als eigener Commit nach der grünen Suite, vor dem Device-Glance-Build (rules/version-bump.md); Plan-Header IMPLEMENTIERT mit Geräte-Abnahme ausstehend, der Plan bleibt in doc/plan/ bis zur Nutzer-Bestätigung (dann git mv nach done/ mit ABGESCHLOSSEN-Header). Geräteläufe: Plan §6 (Reihe `!?#` · `@` · `-` · Space · `.` · ↵; `@` zeigt `,` rechts, Minus zeigt `+` links und `_` rechts — je genau einmal sichtbar; Langdruck `@` — Geradeaus-Release `,` direkt ohne Popup; Langdruck Minus — Geradeaus-Release `_` wie vor D-645, Slide links `+`; D-636-Schalter verdeckt die Glyphen ohne die Wege zu berühren; griechische Stichprobe). Push fährt der Nutzer selbst.'),
+]
+for old, new in reps:
+    assert p.count(old) == 1, 'not unique: ' + old[:60]
+    p = p.replace(old, new)
+p_path.write_bytes(p.encode('utf-8'))
+print('applied')

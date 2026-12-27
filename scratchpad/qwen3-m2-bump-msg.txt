@@ -1,0 +1,12 @@
+Version bump 1.5.18 -> 1.5.19 (702 -> 703): the model-transfer M2 bump (LlamaTier3Provider at
+the unchanged Tier3Provider seam - the next-word and refine tasks run as raw continuations over
+the persistent KV cache, predictFamily stays EMPTY per the plan's section-3.8 call, and the
+service wiring swaps OnnxTier3Provider out at the same places: provider build, reconcile,
+destroy, both dispatches; code + tests committed green in the preceding commits). One bump for
+the device glance as its own commit, after the green full suite (debug variant, 0 failures) and
+a green :app:assembleRelease, per rules/version-bump.md. Patch step within the 1.5.x scheme
+(1.5.18 -> 1.5.19); versionCode simply keeps counting up (702 -> 703). The device cycle
+installs 703 FRESH, imports the Qwen3-0.6B-Base Q4_K_M GGUF (378 MB) into the single slot, and
+reads the load line plus the ms=/raw= lines - the latency lever's proof (the LCP append against
+the measured ~1 s ONNX prefill) and the value question. No other change - the APK follows this
+commit. Push rides the user's explicit instruction.

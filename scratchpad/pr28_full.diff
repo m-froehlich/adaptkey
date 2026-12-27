@@ -1,0 +1,1716 @@
+﻿diff --git a/app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt b/app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt
+index 235dcf8b..91575c51 100644
+--- a/app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt
++++ b/app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt
+@@ -9,6 +9,7 @@ import android.content.ClipDescription
+ import android.content.ClipboardManager
+ import android.content.Intent
+ import android.content.SharedPreferences
++import android.content.pm.ApplicationInfo
+ import android.content.pm.PackageManager
+ import android.content.res.Configuration
+ import android.provider.ContactsContract
+@@ -158,6 +159,7 @@ import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmation
+ import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationOutcome
+ import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationRequest
+ import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmationResult
++import de.froehlichmedia.adaptkey.suggestion.DiacriticFolding
+ import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmation
+ import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmationOutcome
+ import de.froehlichmedia.adaptkey.suggestion.LearnedCasingConfirmationRequest
+@@ -301,6 +303,10 @@ class AdaptKeyService : InputMethodService() {
+     private lateinit var provider: SuggestionProvider
+     private lateinit var capitalisation: CapitalisationEngine
+     private lateinit var tokenRepair: TokenRepair
++    // Per-language diacritic folding, resolved once per installStores (the loader reads an asset or pack
++    // file), and the (language, layout) tokenRepair was last built for, so a token does not rebuild it.
++    private var diacriticFoldings: Map<Language, DiacriticFolding> = emptyMap()
++    private var tokenRepairKey: Pair<Language, LayoutKind>? = null
+     // Real per-language lexicons (A-03): German default, English auto-detected, Greek via the G-01 mode.
+     private lateinit var stores: Map<Language, DictionaryStore>
+     private lateinit var providers: Map<Language, DictionarySuggestionProvider>
+@@ -628,7 +634,11 @@ class AdaptKeyService : InputMethodService() {
+     
+     // A-03: the text before the cursor captured at token start, so the language of the recent context
+     // (this text plus the token being typed) can be judged without re-reading the field per keystroke.
++    // Capped like captureTokenContext's own read, also for the reclaim path's whole-text extract.
+     private var tokenContextBefore = ""
++        set(value) {
++            field = if (value.length > MAX_CONTEXT_LOOKBACK) value.takeLast(MAX_CONTEXT_LOOKBACK) else value
++        }
+     
+     // T-05 / A-06: the letter inferred for the most recently committed letter-ambiguous space; armed for
+     // the immediately following token, which may be merged back onto it (e.g. "aber  ald" -> "aber bald").
+@@ -1013,6 +1023,7 @@ class AdaptKeyService : InputMethodService() {
+     
+     override fun onCreate() {
+         super.onCreate()
++        DiagnosticLog.debugBuild = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+         settings = SettingsStore.load(this)
+         config = settings.suggestionConfig
+         controller = SuggestionController(config)
+@@ -1135,11 +1146,12 @@ class AdaptKeyService : InputMethodService() {
+      */
+     private fun installStores(newStores: Map<Language, DictionaryStore>) {
+         stores = newStores
++        diacriticFoldings = newStores.mapValues { (language, _) -> SettingsStore.loadDiacriticFolding(this, language) }
+         autocorrectAggressiveness = settings.autocorrectAggressiveness
+         providers = newStores.mapValues { (language, store) ->
+             DictionarySuggestionProvider(
+                 store, config.maxSuggestions * 2, autocorrectAggressiveness,
+-                LanguageRulesRegistry.rulesFor(language), SettingsStore.loadDiacriticFolding(this, language),
++                LanguageRulesRegistry.rulesFor(language), diacriticFoldingFor(language),
+                 keyboardProximity = KeyboardProximityRegistry.forLayoutKind(LayoutRegistry.kindFor(language))
+             )
+         }
+@@ -1174,9 +1186,10 @@ class AdaptKeyService : InputMethodService() {
+         provider = providers.getValue(Language.ENGLISH)
+         capitalisation = engines.getValue(Language.ENGLISH)
+         tokenRepair = TokenRepair(
+-            english, LanguageRulesRegistry.rulesFor(Language.ENGLISH), SettingsStore.loadDiacriticFolding(this, Language.ENGLISH),
++            english, LanguageRulesRegistry.rulesFor(Language.ENGLISH), diacriticFoldingFor(Language.ENGLISH),
+             activeLayoutKind()
+         )
++        tokenRepairKey = null
+         newStores.forEach { (language, store) -> seedBundledBlacklist(language, store) }
+     }
+     
+@@ -1643,7 +1656,7 @@ class AdaptKeyService : InputMethodService() {
+                 providers = stores.mapValues { (language, store) ->
+                     DictionarySuggestionProvider(
+                         store, config.maxSuggestions * 2, autocorrectAggressiveness,
+-                        LanguageRulesRegistry.rulesFor(language), SettingsStore.loadDiacriticFolding(this, language),
++                        LanguageRulesRegistry.rulesFor(language), diacriticFoldingFor(language),
+                         // D-545: the keyboardProximity argument installStores() passes was missed here -
+                         // the D-353-era rebuild predates the parameter. Without it every provider silently
+                         // fell back to the QWERTZ default after any suggestion/autocorrect settings change,
+@@ -2061,13 +2074,20 @@ class AdaptKeyService : InputMethodService() {
+      *        smoking gun for the D-139 cascade if it ever actually fires)
+      */
+     private fun diag(tag: String, message: String, warn: Boolean = false) {
+-        if (loginFieldKind == LoginFieldKind.PASSWORD) {
++        if (!DiagnosticLog.active || loginFieldKind == LoginFieldKind.PASSWORD) {
+             return
+         }
+         if (warn) Log.w(tag, message) else Log.d(tag, message)
+         DiagnosticLog.record("[$tag] $message")
+     }
+     
++    /** [diag] for the per-key call sites: [message] is only built when a line is actually written. */
++    private inline fun diag(tag: String, warn: Boolean = false, message: () -> String) {
++        if (DiagnosticLog.active && loginFieldKind != LoginFieldKind.PASSWORD) {
++            diag(tag, message(), warn)
++        }
++    }
++    
+     override fun onStartInput(info: EditorInfo?, restarting: Boolean) {
+         super.onStartInput(info, restarting)
+         // D-110 (temporary diagnostic): a fixed root cause was found and fixed in ShiftGrace for fields
+@@ -2621,6 +2641,11 @@ class AdaptKeyService : InputMethodService() {
+         // Pick up any changes made in the settings screen since the keyboard was last shown.
+         settings = SettingsStore.load(this)
+         applySettings()
++        // Refresh caches made stale by the settings editors (e.g. the blacklist) before typing starts.
++        if (::stores.isInitialized) {
++            val warm = stores.values.toList()
++            expensiveSuggestionExecutor.execute { warm.forEach { runCatching { it.warmCaches() } } }
++        }
+         // Reflect the active alphabet (G-01) on the freshly (re)created keyboard view.
+         applyActiveLanguageToView()
+         // D-143: same defensive re-push, in case the view was (re)created after onStartInput already
+@@ -3799,11 +3824,10 @@ class AdaptKeyService : InputMethodService() {
+                 KeyCode.TEXT -> finalizeAndCommit(ic, key.label)
+             }
+         } finally {
+-            diag(
+-                "AdaptKeyHaptics",
++            diag("AdaptKeyHaptics") {
+                 "handleKey: key=${key.code}${key.char?.let { " '$it'" } ?: ""} t=$handledAt processed in " +
+                     "${SystemClock.uptimeMillis() - handledAt}ms"
+-            )
++            }
+         }
+     }
+     
+@@ -4151,7 +4175,7 @@ class AdaptKeyService : InputMethodService() {
+         val trace = GlideTrace.resample(points) ?: return
+         val generation = ++glideGeneration
+         val store = dictionaryStore
+-        val folding = SettingsStore.loadDiacriticFolding(this, activeLanguage)
++        val folding = diacriticFoldingFor(activeLanguage)
+         val previous = previousWord
+         val previousPrevious = previousPreviousWord
+         diag(
+@@ -4256,7 +4280,7 @@ class AdaptKeyService : InputMethodService() {
+             if (layout != null && trace != null) {
+                 retriedSync = true
+                 results = GlideRecognizer(
+-                    dictionaryStore, layout, SettingsStore.loadDiacriticFolding(this, activeLanguage)
++                    dictionaryStore, layout, diacriticFoldingFor(activeLanguage)
+                 ).candidates(trace, previousWord, previousPreviousWord)
+             }
+         }
+@@ -5960,11 +5984,10 @@ class AdaptKeyService : InputMethodService() {
+         // (isForeign()'s own minWords=2 gate re-verified by hand against the current source and should not
+         // have fired) - logging the raw context string is the only way to actually see why.
+         val knownElsewhere = knownInOtherLanguage(typed)
+-        diag(
+-            "AdaptKeyJitter",
++        diag("AdaptKeyJitter") {
+             "finalizeAndCommit: tokenContextBefore=\"$tokenContextBefore\" dictChoice.suppressAutocorrect=" +
+                 "${dictChoice.suppressAutocorrect} knownInOtherLanguage=$knownElsewhere"
+-        )
++        }
+         // D-234: the user-facing autocorrect toggle folds into the exact same suppression flag D-106
+         // stage 2 already uses - bestCorrection/rawCoordinateCorrection/trySplit (below) all already gate on
+         // this one variable, so disabling autocorrect entirely reuses that existing architecture instead of
+@@ -6009,14 +6032,13 @@ class AdaptKeyService : InputMethodService() {
+             val level = settings.autoMergeAggressiveness
+             val rejection = fusion?.let { level.rejection(it) }
+             if (fusion != null) {
+-                diag(
+-                    "AdaptKeyJitter",
++                diag("AdaptKeyJitter") {
+                     "finalizeAndCommit: fusion candidate previous=\"$previousWordForFusion\" typed=\"$typed\" " +
+                         "fused=\"${fusion.fused}\" frequency=${fusion.frequency} fragments=${fusion.fragments} " +
+                         "oneLetter=${fusion.oneLetterFragment} level=$level " +
+                         (rejection?.let { "rejected: $it" } ?: "accepted") +
+                         " a03Foreign=${dictChoice.suppressAutocorrect}"
+-                )
++                }
+             }
+             if (fusion != null && rejection == null) {
+                 val committedLength = applyFusion(ic, previousWordForFusion, typed, fusion.fused, delimiter)
+@@ -6141,11 +6163,10 @@ class AdaptKeyService : InputMethodService() {
+         if (split != null) {
+             // D-220: the split path returns before the dict=/suppressAutocorrect=/... diag further below is
+             // ever reached, so it gets its own timing line here instead.
+-            diag(
+-                "AdaptKeyHaptics",
++            diag("AdaptKeyHaptics") {
+                 "finalizeAndCommit: timing diacriticMs=$diacriticMs bestCorrectionMs=$bestCorrectionMs " +
+                     "rawCorrectedMs=$rawCorrectedMs splitMs=$splitMs (split found)"
+-            )
++            }
+             val committedLength = applySplit(ic, split, delimiter, typed)
+             armShiftForNextWordUnlessOpener(ic, delimiter)
+             // D-559: the ordinary path's silent A-05 split - arm after applySplit returned (the
+@@ -6162,18 +6183,16 @@ class AdaptKeyService : InputMethodService() {
+         // (cost, frequency, blacklist, foreign-language classification) looking like it should fire. The
+         // one variable this log did not previously show is which dictionary actually ran the check -
+         // logged here so the next repro settles it instead of guessing further.
+-        diag(
+-            "AdaptKeyJitter",
++        diag("AdaptKeyJitter") {
+             "finalizeAndCommit: dict=${dictChoice.language} suppressAutocorrect=$suppressAutocorrect " +
+                 "diacriticWord=$diacriticWord autocorrected=$autocorrected rawCorrected=$rawCorrected"
+-        )
++        }
+         // D-220: see the split path's own timing line above for context - this is the same breakdown for
+         // the non-split path, the one D-217's own handleKey timing log actually pointed at.
+-        diag(
+-            "AdaptKeyHaptics",
++        diag("AdaptKeyHaptics") {
+             "finalizeAndCommit: timing diacriticMs=$diacriticMs bestCorrectionMs=$bestCorrectionMs " +
+                 "splitMs=$splitMs rawCorrectedMs=$rawCorrectedMs"
+-        )
++        }
+         // D-140: when the D-39 raw-coordinate fallback (not an ordinary dictionary/diacritic correction)
+         // produced this correction, capture the single tap it actually changed - before clearComposing()
+         // below wipes composingTaps - so a rejected correction can precisely un-train just that one
+@@ -6226,7 +6245,7 @@ class AdaptKeyService : InputMethodService() {
+         // D-139 (temporary diagnostic): the actual permanent write to the field - typed vs. what got
+         // committed, so a scramble that only shows up in the final text (not just while composing) is
+         // still caught here.
+-        diag("AdaptKeyJitter", "finalizeAndCommit: typed=\"$typed\" -> finalWord=\"$finalWord\" delimiter=\"$delimiter\"")
++        diag("AdaptKeyJitter") { "finalizeAndCommit: typed=\"$typed\" -> finalWord=\"$finalWord\" delimiter=\"$delimiter\"" }
+         
+         ic.setComposingText(finalWord, 1)
+         ic.finishComposingText()
+@@ -6987,7 +7006,7 @@ class AdaptKeyService : InputMethodService() {
+         val text = composing.toString()
+         // D-139 (temporary diagnostic): the exact string pushed to the field as composing text, on every
+         // call - a scrambled/reordered result should show up directly in this sequence of log lines.
+-        diag("AdaptKeyJitter", "updateComposing: text=\"$text\" anchor=$composingAnchor cursor=$composingCursor")
++        diag("AdaptKeyJitter") { "updateComposing: text=\"$text\" anchor=$composingAnchor cursor=$composingCursor" }
+         // D-62: setComposingText always leaves the real cursor at the end of the composed text; while
+         // editing mid-word (a reclaimed "after" fragment still follows composingCursor) a follow-up
+         // setSelection() must pull it back to the logical edit point. Both calls are batched so the app
+@@ -7502,7 +7521,7 @@ class AdaptKeyService : InputMethodService() {
+             else -> provider.suggestionsFor(input, previousWord, previousPreviousWord, includeExpensiveFallbacks)
+         }
+         val candidatesMs = SystemClock.uptimeMillis() - candidatesStartedAt
+-        diag("AdaptKeySuggest", "refreshSuggestions: candidates=${candidates.size} tookMs=$candidatesMs for input=\"$input\" duringRepeat=$duringRepeat includeExpensiveFallbacks=$includeExpensiveFallbacks")
++        diag("AdaptKeySuggest") { "refreshSuggestions: candidates=${candidates.size} tookMs=$candidatesMs for input=\"$input\" duringRepeat=$duringRepeat includeExpensiveFallbacks=$includeExpensiveFallbacks" }
+         // D-404-followup: computed from this call's own candidates above (no separate dictionary query) -
+         // see ambiguousCasingChips()'s own KDoc. showSuggestions() reads the stored result. D-546: the
+         // matching word(s) are no longer excluded from the ordinary candidate list - the chips take their
+@@ -7688,10 +7707,9 @@ class AdaptKeyService : InputMethodService() {
+             }
+         }
+         val pendingMs = SystemClock.uptimeMillis() - pendingStartedAt
+-        diag(
+-            "AdaptKeySuggest",
++        diag("AdaptKeySuggest") {
+             "refreshSuggestions: timing ambiguousCasingMs=$ambiguousCasingMs extrasMs=$extrasMs pendingMs=$pendingMs"
+-        )
++        }
+         val previous = previousWord
+         val sentence = "$tokenContextBefore$input"
+         // ┬º9 / C-06: consult tier 3 when the tier-1 confidence is below the threshold (never with the
+@@ -7704,15 +7722,14 @@ class AdaptKeyService : InputMethodService() {
+             // rather than trusting the comment - see ambiguousCasingMs's own note.
+             val tier3StartedAt = SystemClock.uptimeMillis()
+             val outcome = tier3.predict(input, previous, sentence, candidates, settings.llmActivationThreshold, config.maxSuggestions)
+-            diag("AdaptKeySuggest", "refreshSuggestions: timing tier3InlineMs=${SystemClock.uptimeMillis() - tier3StartedAt}")
++            diag("AdaptKeySuggest") { "refreshSuggestions: timing tier3InlineMs=${SystemClock.uptimeMillis() - tier3StartedAt}" }
+             applyTier3Outcome(input, pending, outcome, extras)
+             return
+         }
+         // A real backend runs the LLM: show the tier-1 suggestions immediately, then refine off-thread so
+         // the IME never blocks. A stale result (the token changed meanwhile) is discarded via the sequence.
+         controller.update(input, candidates + extras, pending)
+-        showSuggestions()
+-        scheduleResort()
++        showSuggestionsAndScheduleResort()
+         val threshold = settings.llmActivationThreshold
+         val limit = config.maxSuggestions
+         // Capture the orchestrator on the main thread so the executor never reads the reassignable field.
+@@ -7835,8 +7852,7 @@ class AdaptKeyService : InputMethodService() {
+             maybeArmTier3Tip()
+         }
+         controller.update(input, outcome.suggestions + extras, pending)
+-        showSuggestions()
+-        scheduleResort()
++        showSuggestionsAndScheduleResort()
+     }
+     
+     /**
+@@ -7867,6 +7883,21 @@ class AdaptKeyService : InputMethodService() {
+         return Suggestion("$left $right", MAX_PRIORITY_SUGGESTION_SCORE)
+     }
+     
++    /**
++     * [showSuggestions] then [scheduleResort], rendering once instead of twice when the re-sort is
++     * immediate (S-04 at 0 ms): the first render would be replaced within the same frame.
++     */
++    private fun showSuggestionsAndScheduleResort() {
++        if (config.reSortDelayMs == 0L) {
++            handler.removeCallbacks(resortRunnable)
++            controller.resort()
++            showSuggestions()
++        } else {
++            showSuggestions()
++            scheduleResort()
++        }
++    }
++    
+     private fun scheduleResort() {
+         handler.removeCallbacks(resortRunnable)
+         // S-04: 0 ms means immediate re-sorting; otherwise re-sort after the configured input pause.
+@@ -8175,7 +8206,7 @@ class AdaptKeyService : InputMethodService() {
+             withLoading
+         }
+         // D-457 (temporary diagnostic): see refreshSuggestions()'s own note.
+-        diag("AdaptKeySuggest", "showSuggestions: items=${items.size} withAmbiguousCasing=${withAmbiguousCasing.size} withCompound=${withCompound.size} withLoading=${withLoading.size} withReclaim=${withReclaim.size} tookMs=${SystemClock.uptimeMillis() - showSuggestionsStartedAt} final=${withReclaim.map { it.text }}")
++        diag("AdaptKeySuggest") { "showSuggestions: items=${items.size} withAmbiguousCasing=${withAmbiguousCasing.size} withCompound=${withCompound.size} withLoading=${withLoading.size} withReclaim=${withReclaim.size} tookMs=${SystemClock.uptimeMillis() - showSuggestionsStartedAt} final=${withReclaim.map { it.text }}" }
+         setSuggestionBarItems(withReclaim)
+         // D-50: the bar stays visible even when empty, so its slot never collapses and the keyboard below
+         // it never jumps.
+@@ -8378,7 +8409,10 @@ class AdaptKeyService : InputMethodService() {
+         // check and strictly more correct for its letter lookbehind (it can now see a disqualifying
+         // preceding letter the old 8-character window could not).
+         val beforeCursor = currentInputConnection?.getTextBeforeCursor(TIME_LOOKBACK, 0)
+-        val predictions = (if (previous == null) emptyList() else provider.nextWordSuggestions(previous, previousPreviousWord)) +
++        val nextWordStartedAt = SystemClock.uptimeMillis()
++        val continuations = if (previous == null) emptyList() else provider.nextWordSuggestions(previous, previousPreviousWord)
++        diag("AdaptKeySuggest") { "showNextWordPredictions: nextWordMs=${SystemClock.uptimeMillis() - nextWordStartedAt} count=${continuations.size}" }
++        val predictions = continuations +
+             listOfNotNull(beforeCursor?.let { timeSuggestion(it) }, beforeCursor?.let { speedUnitSuffixSuggestion(it) })
+         controller.clear()
+         controller.update("", predictions, null)
+@@ -9675,13 +9709,22 @@ class AdaptKeyService : InputMethodService() {
+         provider = providers.getValue(choice.language)
+         capitalisation = engines.getValue(choice.language)
+         dictionaryStore = stores.getValue(choice.language)
+-        tokenRepair = TokenRepair(
+-            dictionaryStore, LanguageRulesRegistry.rulesFor(choice.language), SettingsStore.loadDiacriticFolding(this, choice.language),
+-            activeLayoutKind()
+-        )
++        // TokenRepair is stateless, so the instance for an unchanged (language, layout) is reused.
++        val repairKey = choice.language to activeLayoutKind()
++        if (repairKey != tokenRepairKey) {
++            tokenRepair = TokenRepair(
++                dictionaryStore, LanguageRulesRegistry.rulesFor(choice.language), diacriticFoldingFor(choice.language),
++                repairKey.second
++            )
++            tokenRepairKey = repairKey
++        }
+         return choice
+     }
+     
++    private fun diacriticFoldingFor(language: Language): DiacriticFolding {
++        return diacriticFoldings[language] ?: SettingsStore.loadDiacriticFolding(this, language)
++    }
++    
+     /**
+      * D-106 stage 2: whether [token] is a known word in some bundled dictionary other than the one
+      * currently active for it - English is always consulted, and so is every other language reachable
+diff --git a/app/src/main/kotlin/de/froehlichmedia/adaptkey/diagnostics/DiagnosticLog.kt b/app/src/main/kotlin/de/froehlichmedia/adaptkey/diagnostics/DiagnosticLog.kt
+index 3e92f1c5..d7debeee 100644
+--- a/app/src/main/kotlin/de/froehlichmedia/adaptkey/diagnostics/DiagnosticLog.kt
++++ b/app/src/main/kotlin/de/froehlichmedia/adaptkey/diagnostics/DiagnosticLog.kt
+@@ -38,6 +38,17 @@ object DiagnosticLog {
+             }
+         }
+     
++    /** Whether this is a debuggable build - logcat diagnostics stay on there without the toggle. */
++    @Volatile
++    var debugBuild: Boolean = false
++    
++    /**
++     * Whether diagnostic lines should be built and written at all (logcat and the ring buffer): in a
++     * debuggable build, or while recording is on.
++     */
++    val active: Boolean
++        get() = debugBuild || enabled
++    
+     /**
+      * Records [message] if [enabled] - a cheap no-op otherwise, so call sites can call this unconditionally
+      * without their own enabled-check.
+diff --git a/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionaryStore.kt b/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionaryStore.kt
+index 073e7a91..b044704e 100644
+--- a/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionaryStore.kt
++++ b/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionaryStore.kt
+@@ -547,4 +547,25 @@ interface DictionaryStore {
+      * @return true if no unigrams are stored yet (used to decide whether to seed)
+      */
+     fun isEmpty(): Boolean
++    
++    /**
++     * A counter that changes after every write to the words, learned words, n-grams or word blacklist,
++     * so callers can cache results derived from those and drop them once the store changed. Writes to
++     * the casing blacklist and the pending-blacklist marks do not move it. Readable from any thread.
++     *
++     * @return the current write generation, or [UNTRACKED_GENERATION] when the store does not track
++     *         writes (callers must then not cache)
++     */
++    fun writeGeneration(): Long = UNTRACKED_GENERATION
++    
++    /**
++     * Refreshes in-memory read caches that another writer may have made stale. Blocking; call it off the
++     * main thread.
++     */
++    fun warmCaches() {}
++    
++    companion object {
++        /** [writeGeneration]'s value for a store that does not track its writes. */
++        const val UNTRACKED_GENERATION = -1L
++    }
+ }
+diff --git a/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionarySuggestionProvider.kt b/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionarySuggestionProvider.kt
+index b6572fc5..aeb7ef6c 100644
+--- a/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionarySuggestionProvider.kt
++++ b/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionarySuggestionProvider.kt
+@@ -409,7 +409,7 @@ class DictionarySuggestionProvider(
+      */
+     private fun candidateConfidence(token: String, candidate: String, candidateLower: String, cost: Int): Double {
+         val entry = store.entryOf(candidate)
+-        val frequency = entry?.frequency ?: store.frequencyOf(candidate)
++        val frequency = entry?.frequency ?: 0L
+         val isNounLike = entry?.partsOfSpeech?.any {
+             it == PartOfSpeech.NOUN || it == PartOfSpeech.PROPER_NOUN
+         } ?: true
+@@ -647,7 +647,7 @@ class DictionarySuggestionProvider(
+             .asSequence()
+             .filter { candidate ->
+                 val lower = candidate.lowercase()
+-                lower != token && !store.isBlacklisted(candidate) && diacriticFolding.foldVariants(lower).contains(folded)
++                lower != token && diacriticFolding.foldVariants(lower).contains(folded) && !store.isBlacklisted(candidate)
+             }
+             .maxByOrNull { score(it, store.frequencyOf(it), previousWord) }
+     }
+@@ -674,7 +674,7 @@ class DictionarySuggestionProvider(
+         if (previousWord.isBlank()) {
+             return emptyList()
+         }
+-        return orderedContinuations(previousWord, previousPreviousWord)
++        return cachedContinuations(previousWord, previousPreviousWord)
+     }
+     
+     /**
+@@ -722,7 +722,7 @@ class DictionarySuggestionProvider(
+             return emptyList()
+         }
+         val foldedToken = diacriticFolding.fold(token)
+-        return orderedContinuations(previousWord, previousPreviousWord)
++        return cachedContinuations(previousWord, previousPreviousWord)
+             .filter { continuation ->
+                 val lower = continuation.word.lowercase()
+                 lower != token && // S-02, case-insensitively
+@@ -743,6 +743,66 @@ class DictionarySuggestionProvider(
+         languageRules.pinnedContinuationStopwords().mapTo(HashSet()) { diacriticFolding.fold(it.lowercase()) }
+     }
+     
++    /**
++     * One cached [orderedContinuations] result. It depends only on the store and on "now" (the n-gram
++     * recency boost), so it stays valid while the store's write generation is unchanged and "now" lies
++     * in [validFrom]..[validTo], the range over which every recency flag it used keeps its value.
++     */
++    private class ContinuationMemo(
++        val previousWord: String,
++        val previousPreviousWord: String?,
++        val generation: Long,
++        val validFrom: Long,
++        val validTo: Long,
++        val continuations: List<Suggestion>
++    )
++    
++    // Most recent first; guarded by itself (the main thread and the background suggestion executors
++    // both read continuations).
++    private val continuationMemos = ArrayDeque<ContinuationMemo>()
++    
++    /**
++     * [orderedContinuations], cached per (previous word, word before that): the pinned continuations
++     * are needed on every keystroke of a token and the next-word bar right after the commit, all for the
++     * same context. Uncached when the store does not track its writes.
++     */
++    private fun cachedContinuations(previousWord: String, previousPreviousWord: String?): List<Suggestion> {
++        val generation = store.writeGeneration()
++        val at = now()
++        if (generation == DictionaryStore.UNTRACKED_GENERATION) {
++            return orderedContinuations(previousWord, previousPreviousWord, at, null)
++        }
++        synchronized(continuationMemos) {
++            continuationMemos.firstOrNull {
++                it.previousWord == previousWord && it.previousPreviousWord == previousPreviousWord &&
++                    it.generation == generation && at >= it.validFrom && at <= it.validTo
++            }?.let { return it.continuations }
++        }
++        val range = RecencyRange()
++        val result = orderedContinuations(previousWord, previousPreviousWord, at, range)
++        synchronized(continuationMemos) {
++            continuationMemos.removeAll { it.previousWord == previousWord && it.previousPreviousWord == previousPreviousWord }
++            continuationMemos.addFirst(ContinuationMemo(previousWord, previousPreviousWord, generation, range.from, range.to, result))
++            while (continuationMemos.size > CONTINUATION_MEMO_SIZE) {
++                continuationMemos.removeLast()
++            }
++        }
++        return result
++    }
++    
++    /** Intersection of the [LearnedBigramBoost.stableRange]s of every boost one computation used. */
++    private class RecencyRange {
++        var from = Long.MIN_VALUE
++        var to = Long.MAX_VALUE
++        
++        fun boost(count: Long, lastTouched: Long, now: Long): Double {
++            val stable = LearnedBigramBoost.stableRange(count, lastTouched, now)
++            from = maxOf(from, stable.first)
++            to = minOf(to, stable.last)
++            return LearnedBigramBoost.boost(count, lastTouched, now)
++        }
++    }
++    
+     /**
+      * D-503: [nextWordSuggestions]'s continuation computation, factored out so [pinnedContinuations]
+      * reuses the identical ordering (and the two can never drift apart): a candidate with a real
+@@ -753,9 +813,11 @@ class DictionarySuggestionProvider(
+      * 
+      * @param previousWord the most recently committed word (non-blank)
+      * @param previousPreviousWord the word committed two positions before, or null when unknown
++     * @param at "now" for every recency boost of this computation
++     * @param range collects the clock range the result stays valid for, or null when not cached
+      * @return the predicted next words, most likely first, capped to [maxCandidates]
+      */
+-    private fun orderedContinuations(previousWord: String, previousPreviousWord: String?): List<Suggestion> {
++    private fun orderedContinuations(previousWord: String, previousPreviousWord: String?, at: Long, range: RecencyRange?): List<Suggestion> {
+         val hasTrigramContext = !previousPreviousWord.isNullOrBlank()
+         val scores = LinkedHashMap<String, Double>()
+         if (hasTrigramContext) {
+@@ -764,7 +826,9 @@ class DictionarySuggestionProvider(
+                 .filter { !store.isBlacklisted(it) }
+                 .forEach { word ->
+                     val trigram = store.trigramWithTimestamp(previousPreviousWord, previousWord, word)
+-                    scores[word] = LearnedBigramBoost.boost(trigram?.count ?: 0L, trigram?.lastTouched ?: 0L, now())
++                    val count = trigram?.count ?: 0L
++                    val lastTouched = trigram?.lastTouched ?: 0L
++                    scores[word] = range?.boost(count, lastTouched, at) ?: LearnedBigramBoost.boost(count, lastTouched, at)
+                 }
+         }
+         // The store already returns the successors ordered by bigram count; drop blacklisted words (A-04).
+@@ -780,7 +844,7 @@ class DictionarySuggestionProvider(
+                 // D-365: the learned share is rescaled via LearnedBigramBoost - see rankingBigramFrequency's
+                 // own KDoc - instead of counted as a flat +1-per-use raw count that a bundled bigram
+                 // co-occurring for some other candidate could otherwise swamp outright.
+-                val bigramScore = rankingBigramFrequency(previousWord, word)
++                val bigramScore = rankingBigramFrequency(previousWord, word, at, range)
+                 scores[word] = if (hasTrigramContext) bigramScore * TRIGRAM_BACKOFF_WEIGHT else bigramScore
+             }
+         // D-603: dedup fold-variant duplicates to one slot before the window cut. The learned overlay and
+@@ -942,11 +1006,15 @@ class DictionarySuggestionProvider(
+             return null
+         }
+         val folded = diacriticFolding.fold(token)
++        // A-01 below only lets a known token be replaced by a candidate within ADJACENT_SUB_COST, and the
++        // scan's winner is the lowest-cost candidate, so a known token never needs the wider budget.
++        val tokenIsKnown = isKnownWord(token)
++        val scanCost = if (tokenIsKnown) minOf(maxCost, ADJACENT_SUB_COST) else maxCost
+         val best = store.correctionCandidates(token, candidateFirstChars(token))
+             .asSequence()
+-            .filter { it.lowercase() != token && !store.isBlacklisted(it) }
++            .filter { it.lowercase() != token }
+             .mapNotNull { candidate ->
+-                val cost = correctionCost(folded, candidate.lowercase(), maxCost)
++                val cost = correctionCost(folded, candidate.lowercase(), scanCost)
+                 // D-220: the cost check runs before frequencyOf() is ever called, not after - the token's
+                 // own first-character bucket is uncapped (D-209), so a common initial letter (e.g. H/G) can
+                 // hold hundreds of candidates most of which the cheap, pure-CPU cost check alone already
+@@ -955,10 +1023,12 @@ class DictionarySuggestionProvider(
+                 // finalizeAndCommit()'s own new D-220 timing log showed bestCorrectionMs at 200-400ms for an
+                 // already-correct, common-initial-letter word (isKnownWord() alone does not short-circuit
+                 // this search - see the A-01 override check below - so the search always ran regardless).
+-                if (cost > maxCost) {
++                // The blacklist is a pure filter, so it runs after the cheap cost check (A-04).
++                if (cost > scanCost || store.isBlacklisted(candidate)) {
+                     return@mapNotNull null
+                 }
+-                val frequency = store.entryOf(candidate)?.frequency ?: store.frequencyOf(candidate)
++                // Both stores answer frequencyOf() as entryOf()?.frequency ?: 0.
++                val frequency = store.entryOf(candidate)?.frequency ?: 0L
+                 // D-356: only ever consulted as a tie-break (see compareBy below) - computed here, once per
+                 // already cost-filtered candidate, rather than inside the comparator itself, which would
+                 // otherwise re-run this DP on every pairwise comparison minWithOrNull makes.
+@@ -975,7 +1045,7 @@ class DictionarySuggestionProvider(
+         // unrelated words that merely happen to sit within the wider two-edit autocorrect budget
+         // ("spreche" is a cost-2 edit from "Sprache" - e/a are not adjacent keys - so a common verb form
+         // was losing to a far more frequent, but entirely different, noun).
+-        if (isKnownWord(token)) {
++        if (tokenIsKnown) {
+             if (!(best.cost <= ADJACENT_SUB_COST && shouldOverrideKnownWord(token, best.candidate))) {
+                 return null
+             }
+@@ -1139,12 +1209,12 @@ class DictionarySuggestionProvider(
+         var bestFrequency = 0L
+         for (candidate in store.correctionCandidates(token, candidateFirstChars(token))) {
+             val lower = candidate.lowercase()
+-            if (lower == token || store.isBlacklisted(candidate)) {
+-                continue // A-04
+-            }
+-            if (correctionCost(folded, lower, ADJACENT_SUB_COST) > ADJACENT_SUB_COST) {
++            if (lower == token || correctionCost(folded, lower, ADJACENT_SUB_COST) > ADJACENT_SUB_COST) {
+                 continue
+             }
++            if (store.isBlacklisted(candidate)) {
++                continue // A-04
++            }
+             val entry = store.entryOf(candidate) ?: continue
+             val candidatePos = entry.partsOfSpeech
+             // A noun-only neighbour ("Note" next to "Bote") is no alternative lowercase reading at all -
+@@ -1249,10 +1319,15 @@ class DictionarySuggestionProvider(
+      * @return the bundled bigram count plus the learned count's scaled, ranking-only equivalent
+      */
+     private fun rankingBigramFrequency(previousWord: String, word: String): Double {
++        return rankingBigramFrequency(previousWord, word, now(), null)
++    }
++    
++    private fun rankingBigramFrequency(previousWord: String, word: String, at: Long, range: RecencyRange?): Double {
+         val total = store.bigramFrequency(previousWord, word)
+         val learned = store.learnedBigramWithTimestamp(previousWord, word) ?: LearnedNgram(0L, 0L)
+         val bundledOnly = total - learned.count
+-        return bundledOnly.toDouble() + LearnedBigramBoost.boost(learned.count, learned.lastTouched, now())
++        val boost = range?.boost(learned.count, learned.lastTouched, at) ?: LearnedBigramBoost.boost(learned.count, learned.lastTouched, at)
++        return bundledOnly.toDouble() + boost
+     }
+     
+     /**
+@@ -1463,6 +1538,8 @@ class DictionarySuggestionProvider(
+         // is both plenty and more precise (D-11 / D-12).
+         private const val MIN_FUZZY_LENGTH = 3
+         private const val SCAN_FACTOR = 2
++        // Contexts kept by the continuation cache: the current token's and the few just before it.
++        private const val CONTINUATION_MEMO_SIZE = 4
+         private const val BIGRAM_WEIGHT = 10.0
+         
+         // D-246: Stupid Backoff's own literature-established discount (Brants et al., "Large Language
+diff --git a/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/InMemoryDictionaryStore.kt b/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/InMemoryDictionaryStore.kt
+index a9d2a62c..74787d87 100644
+--- a/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/InMemoryDictionaryStore.kt
++++ b/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/InMemoryDictionaryStore.kt
+@@ -40,12 +40,24 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
+     // SqliteDictionaryStore's own learned_bigrams/learned_trigrams `last_touched` columns.
+     private val learnedBigramTouch = HashMap<String, Long>()
+     private val learnedTrigramTouch = HashMap<String, Long>()
++    private val generation = java.util.concurrent.atomic.AtomicLong()
+     
+-    override fun putWord(entry: WordEntry) {
++    override fun writeGeneration(): Long = generation.get()
++    
++    /** Runs one write and bumps [writeGeneration] afterwards (also on an early return). */
++    private inline fun <T> write(block: () -> T): T {
++        try {
++            return block()
++        } finally {
++            generation.incrementAndGet()
++        }
++    }
++    
++    override fun putWord(entry: WordEntry): Unit = write {
+         unigrams[entry.word.lowercase()] = entry
+     }
+     
+-    override fun putBigram(previousWord: String, word: String, count: Long) {
++    override fun putBigram(previousWord: String, word: String, count: Long): Unit = write {
+         bigrams[bigramKey(previousWord, word)] = count
+     }
+     
+@@ -55,7 +67,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
+         previousPreviousWord: String?,
+         seedFrequency: Long,
+         categoryHint: PartOfSpeech?
+-    ) {
++    ): Unit = write {
+         val key = word.lowercase()
+         val existing = learned[key]
+         // D-264: a fresh learned entry uses the casing actually typed/committed, not the bundled entry's
+@@ -123,7 +135,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
+         }
+     }
+     
+-    override fun learnContext(word: String, previousWord: String?, previousPreviousWord: String?) {
++    override fun learnContext(word: String, previousWord: String?, previousPreviousWord: String?): Unit = write {
+         // D-327: only the n-gram context, never the unigram - see the interface KDoc.
+         if (previousWord != null) {
+             val bigramKey = bigramKey(previousWord, word)
+@@ -137,7 +149,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
+         }
+     }
+     
+-    override fun unlearn(word: String, previousWord: String?, previousPreviousWord: String?) {
++    override fun unlearn(word: String, previousWord: String?, previousPreviousWord: String?): Unit = write {
+         val key = word.lowercase()
+         val existing = learned[key]
+         if (existing != null) {
+@@ -174,7 +186,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
+         }
+     }
+     
+-    override fun forget(word: String) {
++    override fun forget(word: String): Unit = write {
+         val key = word.lowercase()
+         learned.remove(key)
+         learnedTouch.remove(key)
+@@ -199,7 +211,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
+     }
+     
+     
+-    override fun setLearnedLemma(word: String, lemma: String?) {
++    override fun setLearnedLemma(word: String, lemma: String?): Unit = write {
+         val key = word.lowercase()
+         val existing = learned[key] ?: return
+         learned[key] = existing.copy(lemma = lemma)
+@@ -351,7 +363,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
+         category: BlacklistCategory,
+         origin: BlacklistOrigin,
+         addedAtMillis: Long
+-    ) {
++    ): Unit = write {
+         val key = word.lowercase()
+         blacklist[key] = category
+         if (blacklistOrigin.containsKey(key)) {
+@@ -364,7 +376,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
+         blacklistAddedAt[key] = addedAtMillis
+     }
+     
+-    override fun unblacklist(word: String) {
++    override fun unblacklist(word: String): Unit = write {
+         val key = word.lowercase()
+         blacklist.remove(key)
+         blacklistOrigin.remove(key)
+diff --git a/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/LearnedBigramBoost.kt b/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/LearnedBigramBoost.kt
+index 299979b9..cfbfd5e4 100644
+--- a/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/LearnedBigramBoost.kt
++++ b/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/LearnedBigramBoost.kt
+@@ -65,4 +65,21 @@ object LearnedBigramBoost {
+         val recent = now - lastTouched in 0..RECENT_WINDOW_MILLIS
+         return if (recent) scaled * RECENT_FACTOR else scaled
+     }
++    
++    /**
++     * The range of "now" values over which [boost] for ([count], [lastTouched]) keeps the value it has at
++     * [now] - lets a caller cache a result built from several boosts until the clock leaves the
++     * intersection of their ranges.
++     */
++    fun stableRange(count: Long, lastTouched: Long, now: Long): LongRange {
++        if (count <= 0L) {
++            return Long.MIN_VALUE..Long.MAX_VALUE
++        }
++        val windowEnd = lastTouched + RECENT_WINDOW_MILLIS
++        return when {
++            now < lastTouched -> Long.MIN_VALUE..(lastTouched - 1)
++            now > windowEnd -> (windowEnd + 1)..Long.MAX_VALUE
++            else -> lastTouched..windowEnd
++        }
++    }
+ }
+diff --git a/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/SqliteDictionaryStore.kt b/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/SqliteDictionaryStore.kt
+index 635d7361..a22643bd 100644
+--- a/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/SqliteDictionaryStore.kt
++++ b/app/src/main/kotlin/de/froehlichmedia/adaptkey/dictionary/SqliteDictionaryStore.kt
+@@ -7,6 +7,9 @@ import android.content.ContentValues
+ import android.content.Context
+ import android.database.sqlite.SQLiteDatabase
+ import android.database.sqlite.SQLiteOpenHelper
++import android.database.sqlite.SQLiteStatement
++import java.util.concurrent.ConcurrentHashMap
++import java.util.concurrent.atomic.AtomicLong
+ 
+ /**
+  * Persistent {@link DictionaryStore} backed by SQLite (A-04: survives app updates).
+@@ -33,6 +36,34 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+     private val db: SQLiteDatabase
+         get() = writableDatabase
+     
++    // Read caches. Every instance opened on the same database file (the service's own store and the
++    // settings editors' instances) shares one pair of counters, so a write through any of them
++    // invalidates the caches of all. A cached value is tagged with the counter read BEFORE its query
++    // and the counter is bumped AFTER each committed write, so a racing read can never outlive a write.
++    private val counters: SharedCounters = SHARED_COUNTERS.computeIfAbsent(databaseName) { SharedCounters() }
++    
++    // The blacklist table is small and consulted per candidate on every correction scan, so it is held
++    // as an immutable key set, swapped atomically.
++    private class BlacklistSnapshot(val generation: Long, val keys: Set<String>)
++    
++    @Volatile
++    private var blacklistSnapshot: BlacklistSnapshot? = null
++    private val blacklistLock = Any()
++    
++    // Bundled + learned rows per lower-cased key, LRU, cleared once the write generation moves on.
++    private class WordRows(val bundled: WordEntry?, val learned: WordEntry?, val learnedLastTouched: Long) {
++        val merged: WordEntry? = mergeEntries(bundled, learned)
++    }
++    
++    private val rowCache = object : LinkedHashMap<String, WordRows>(ROW_CACHE_SIZE, 0.75f, true) {
++        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, WordRows>?): Boolean = size > ROW_CACHE_SIZE
++    }
++    private var rowCacheGeneration = -1L // guarded by rowCache
++    
++    // Compiled point lookups per table; a statement is not thread-safe, so each use holds the map's lock.
++    private val bigramStatements = HashMap<String, SQLiteStatement>()
++    private var statementDatabase: SQLiteDatabase? = null // guarded by bigramStatements
++    
+     init {
+         // D-177/D-178: additive and idempotent (CREATE TABLE IF NOT EXISTS), so it reaches an
+         // already-installed device's existing database - whose onCreate() ran long before these tables
+@@ -46,6 +77,8 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+         ensureBigramLastTouchedColumn(db)
+         ensureTrigramLastTouchedColumn(db)
+         ensureBlacklistProvenanceColumns(db)
++        // Loaded at open (the stores are opened off the main thread), so the first lookup never queries.
++        blacklistKeys()
+     }
+     
+     /**
+@@ -353,6 +386,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+         } finally {
+             database.endTransaction()
+         }
++        noteWrite()
+     }
+     
+     /**
+@@ -372,6 +406,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+         } finally {
+             database.endTransaction()
+         }
++        noteWrite()
+     }
+     
+     /**
+@@ -448,6 +483,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+         } finally {
+             database.endTransaction()
+         }
++        noteWrite()
+     }
+     
+     /**
+@@ -505,6 +541,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+         } finally {
+             database.endTransaction()
+         }
++        noteWrite()
+     }
+     
+     /**
+@@ -641,7 +678,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+      */
+     private fun linkLemma(word: String): String? {
+         val lower = word.lowercase()
+-        return LearnedLemmaLinking.findLemma(lower) { candidate -> candidate != lower && learnedCasingOf(candidate) != null }
++        return LearnedLemmaLinking.findLemma(lower) { candidate -> candidate != lower && learnedEntryOf(candidate) != null }
+     }
+     
+     /**
+@@ -665,6 +702,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+     override fun setLearnedLemma(word: String, lemma: String?) {
+         val values = ContentValues().apply { put("lemma", lemma) }
+         db.update(TABLE_LEARNED, values, "wkey = ?", arrayOf(word.lowercase()))
++        noteWrite()
+     }
+     
+     /**
+@@ -679,6 +717,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+     fun setLearnedCategories(word: String, categories: Set<PartOfSpeech>) {
+         val values = ContentValues().apply { put("pos", categories.joinToString(",") { it.name }) }
+         db.update(TABLE_LEARNED, values, "wkey = ?", arrayOf(word.lowercase()))
++        noteWrite()
+     }
+     
+     override fun learnContext(word: String, previousWord: String?, previousPreviousWord: String?) {
+@@ -705,6 +744,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+             val frequency = existing.frequency - 1L
+             if (frequency <= 0L) {
+                 db.delete(TABLE_LEARNED, "wkey = ?", arrayOf(word.lowercase()))
++                noteWrite()
+             } else {
+                 putWordInternal(
+                     TABLE_LEARNED, existing.word, frequency, existing.partsOfSpeech,
+@@ -716,6 +756,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+             val count = learnedBigramFrequency(previousWord, word) - 1L
+             if (count <= 0L) {
+                 db.delete(TABLE_LEARNED_BIGRAMS, "prevkey = ? AND wkey = ?", arrayOf(previousWord.lowercase(), word.lowercase()))
++                noteWrite()
+             } else {
+                 putBigramInternal(TABLE_LEARNED_BIGRAMS, previousWord, word, count, lastTouched = System.currentTimeMillis())
+             }
+@@ -726,6 +767,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+                         TABLE_LEARNED_TRIGRAMS, "w1key = ? AND w2key = ? AND wkey = ?",
+                         arrayOf(previousPreviousWord.lowercase(), previousWord.lowercase(), word.lowercase())
+                     )
++                    noteWrite()
+                 } else {
+                     putTrigramInternal(
+                         previousPreviousWord, previousWord, word, trigramCount,
+@@ -738,30 +780,25 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+     
+     override fun forget(word: String) {
+         db.delete(TABLE_LEARNED, "wkey = ?", arrayOf(word.lowercase()))
++        noteWrite()
+     }
+     
+     override fun isBundledWord(word: String): Boolean {
+-        return bundledEntryOf(word) != null
++        return cachedRows(word).bundled != null
+     }
+     
+     override fun bundledCasingOf(word: String): String? {
+-        return bundledEntryOf(word)?.word
++        return cachedRows(word).bundled?.word
+     }
+     
+     override fun learnedCasingOf(word: String): String? {
+-        return learnedEntryOf(word)?.word
++        return cachedRows(word).learned?.word
+     }
+     
+     override fun learnedFrequencyOf(word: String): LearnedFrequency? {
+-        db.rawQuery(
+-            "SELECT freq, last_touched FROM $TABLE_LEARNED WHERE wkey = ?",
+-            arrayOf(word.lowercase())
+-        ).use { cursor ->
+-            if (!cursor.moveToFirst()) {
+-                return null
+-            }
+-            return LearnedFrequency(cursor.getLong(0), cursor.getLong(1))
+-        }
++        val rows = cachedRows(word)
++        val learned = rows.learned ?: return null
++        return LearnedFrequency(learned.frequency, rows.learnedLastTouched)
+     }
+     
+     /**
+@@ -1091,14 +1128,37 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+     }
+     
+     private fun bigramFrequencyIn(table: String, previousWord: String, word: String): Long {
+-        db.rawQuery(
+-            "SELECT count FROM $table WHERE prevkey = ? AND wkey = ?",
+-            arrayOf(previousWord.lowercase(), word.lowercase())
+-        ).use { cursor ->
+-            return if (cursor.moveToFirst()) cursor.getLong(0) else 0L
++        // A compiled statement instead of rawQuery: no cursor/window per lookup. COALESCE keeps the
++        // "no row" case a plain 0 instead of a SQLiteDoneException.
++        val database = db
++        synchronized(bigramStatements) {
++            if (statementDatabase !== database) {
++                closeStatements()
++                statementDatabase = database
++            }
++            val statement = bigramStatements.getOrPut(table) {
++                database.compileStatement("SELECT COALESCE((SELECT count FROM $table WHERE prevkey = ? AND wkey = ?), 0)")
++            }
++            statement.bindString(1, previousWord.lowercase())
++            statement.bindString(2, word.lowercase())
++            return statement.simpleQueryForLong()
+         }
+     }
+     
++    // Caller holds bigramStatements.
++    private fun closeStatements() {
++        bigramStatements.values.forEach { runCatching { it.close() } }
++        bigramStatements.clear()
++        statementDatabase = null
++    }
++    
++    override fun close() {
++        synchronized(bigramStatements) {
++            closeStatements()
++        }
++        super.close()
++    }
++    
+     /** D-603-followup: the guaranteed bundled remainder in [nextWords]' learned-priority cut. */
+     private val MIN_BUNDLED_NEXTWORD_SLOTS = 4
+ 
+@@ -1189,7 +1249,8 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+     }
+     
+     private fun canonicalWordFor(wkey: String): String {
+-        return learnedEntryOf(wkey)?.word ?: bundledEntryOf(wkey)?.word ?: wkey
++        val rows = cachedRows(wkey)
++        return rows.learned?.word ?: rows.bundled?.word ?: wkey
+     }
+     
+     override fun frequencyOf(word: String): Long {
+@@ -1356,41 +1417,107 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+         // round can either route casing-sensitive rejections there or teach this table a surface
+         // column, but that changes the semantics of every existing row and all folded lookups at once
+         // and was explicitly out of D-606's scope.
+-        if (blacklistCategory(key) != null) {
+-            // D-488: an existing row keeps its original provenance - only the category updates (see the
+-            // interface's own contract). The old INSERT OR REPLACE would have silently reset when/how the
+-            // row came to be on every idempotent D-278 reseed and on every repeat gesture.
+-            db.execSQL(
+-                "UPDATE $TABLE_BLACKLIST SET category = ? WHERE wkey = ?",
+-                arrayOf(category.name, key)
+-            )
+-            return
+-        }
+-        val values = ContentValues().apply {
+-            put("wkey", key)
+-            put("category", category.name)
+-            put("origin", origin.name)
+-            put("added_at", addedAtMillis)
++        // The DB write and the in-memory update happen under one lock, so concurrent writes on this
++        // instance apply to the set in the same order as to the table.
++        synchronized(blacklistLock) {
++            if (blacklistEntryFromDb(key) != null) {
++                // D-488: an existing row keeps its original provenance - only the category updates (see the
++                // interface's own contract). The old INSERT OR REPLACE would have silently reset when/how the
++                // row came to be on every idempotent D-278 reseed and on every repeat gesture.
++                db.execSQL(
++                    "UPDATE $TABLE_BLACKLIST SET category = ? WHERE wkey = ?",
++                    arrayOf(category.name, key)
++                )
++            } else {
++                val values = ContentValues().apply {
++                    put("wkey", key)
++                    put("category", category.name)
++                    put("origin", origin.name)
++                    put("added_at", addedAtMillis)
++                }
++                db.insertWithOnConflict(TABLE_BLACKLIST, null, values, SQLiteDatabase.CONFLICT_REPLACE)
++            }
++            noteBlacklistWrite(key, present = true)
+         }
+-        db.insertWithOnConflict(TABLE_BLACKLIST, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+     }
+     
+     override fun unblacklist(word: String) {
+-        db.delete(TABLE_BLACKLIST, "wkey = ?", arrayOf(word.lowercase()))
++        val key = word.lowercase()
++        synchronized(blacklistLock) {
++            db.delete(TABLE_BLACKLIST, "wkey = ?", arrayOf(key))
++            noteBlacklistWrite(key, present = false)
++        }
+     }
+     
+     override fun isBlacklisted(word: String): Boolean {
+-        return blacklistCategory(word) != null
++        return blacklistKeys().contains(word.lowercase())
++    }
++    
++    /**
++     * Reloads the blacklist set if another instance wrote the table since it was loaded. Call off the
++     * main thread (e.g. when the input view starts) so the per-key lookups find a fresh set.
++     */
++    override fun warmCaches() {
++        blacklistKeys()
++    }
++    
++    /** The blacklisted keys, reloaded only when some instance wrote the table since the last load. */
++    private fun blacklistKeys(): Set<String> {
++        val current = blacklistSnapshot
++        if (current != null && current.generation == counters.blacklist.get()) {
++            return current.keys
++        }
++        synchronized(blacklistLock) {
++            val generation = counters.blacklist.get()
++            blacklistSnapshot?.takeIf { it.generation == generation }?.let { return it.keys }
++            val keys = HashSet<String>()
++            db.rawQuery("SELECT wkey FROM $TABLE_BLACKLIST", null).use { cursor ->
++                while (cursor.moveToNext()) {
++                    keys.add(cursor.getString(0))
++                }
++            }
++            blacklistSnapshot = BlacklistSnapshot(generation, keys)
++            return keys
++        }
++    }
++    
++    /**
++     * Called under [blacklistLock] after a committed blacklist write: applies it to this instance's set
++     * in place when no other write slipped in since the set was loaded, otherwise leaves it to reload.
++     */
++    private fun noteBlacklistWrite(key: String, present: Boolean) {
++        noteWrite()
++        val before = blacklistSnapshot
++        val generation = counters.blacklist.incrementAndGet()
++        if (before != null && before.generation == generation - 1) {
++            val keys = HashSet(before.keys)
++            if (present) keys.add(key) else keys.remove(key)
++            blacklistSnapshot = BlacklistSnapshot(generation, keys)
++        }
++    }
++    
++    private fun noteWrite() {
++        counters.writes.incrementAndGet()
+     }
+     
++    override fun writeGeneration(): Long = counters.writes.get()
++    
+     override fun blacklistCategory(word: String): BlacklistCategory? {
+         return blacklistEntry(word)?.category
+     }
+     
+     override fun blacklistEntry(word: String): BlacklistEntry? {
++        val key = word.lowercase()
++        if (key !in blacklistKeys()) {
++            return null
++        }
++        return blacklistEntryFromDb(key)
++    }
++    
++    private fun blacklistEntryFromDb(key: String): BlacklistEntry? {
+         db.rawQuery(
+             "SELECT wkey, category, origin, added_at FROM $TABLE_BLACKLIST WHERE wkey = ?",
+-            arrayOf(word.lowercase())
++            arrayOf(key)
+         ).use { cursor ->
+             if (!cursor.moveToFirst()) {
+                 return null
+@@ -1506,20 +1633,44 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+     }
+     
+     override fun entryOf(word: String): WordEntry? {
+-        val bundled = bundledEntryOf(word)
+-        val learned = learnedEntryOf(word)
+-        return when {
+-            bundled == null -> learned
+-            learned == null -> bundled
+-            // D-264: the learned entry's own casing wins when both exist for the same key. D-404: the
+-            // learned entry's own lemma link (if any) wins too, falling back to the bundled one otherwise.
+-            else -> WordEntry(
+-                learned.word,
+-                bundled.frequency + learned.frequency,
+-                bundled.partsOfSpeech + learned.partsOfSpeech,
+-                lemma = learned.lemma ?: bundled.lemma
+-            )
++        return cachedRows(word).merged
++    }
++    
++    /**
++     * Both rows for [word]'s key, from the LRU when the write generation has not moved since they were
++     * read. Only the public read paths use this; the write paths read the tables directly.
++     */
++    private fun cachedRows(word: String): WordRows {
++        val key = word.lowercase()
++        val generation = counters.writes.get()
++        synchronized(rowCache) {
++            if (generation > rowCacheGeneration) {
++                rowCache.clear()
++                rowCacheGeneration = generation
++            }
++            if (generation == rowCacheGeneration) {
++                rowCache[key]?.let { return it }
++            }
++        }
++        var learnedLastTouched = 0L
++        val learned = db.rawQuery(
++            "SELECT word, freq, pos, lemma, last_touched FROM $TABLE_LEARNED WHERE wkey = ?",
++            arrayOf(key)
++        ).use { cursor ->
++            if (cursor.moveToFirst()) {
++                learnedLastTouched = cursor.getLong(4)
++                WordEntry(cursor.getString(0), cursor.getLong(1), parsePos(cursor.getString(2)), cursor.getString(3))
++            } else {
++                null
++            }
++        }
++        val rows = WordRows(entryOfIn(TABLE_WORDS, key), learned, learnedLastTouched)
++        synchronized(rowCache) {
++            if (generation == rowCacheGeneration && generation == counters.writes.get()) {
++                rowCache[key] = rows
++            }
+         }
++        return rows
+     }
+     
+     private fun bundledEntryOf(word: String): WordEntry? {
+@@ -1583,6 +1734,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+             }
+         }
+         db.insertWithOnConflict(table, null, values, SQLiteDatabase.CONFLICT_REPLACE)
++        noteWrite()
+     }
+     
+     private fun putBigramInternal(table: String, previousWord: String, word: String, count: Long, lastTouched: Long? = null) {
+@@ -1597,6 +1749,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+             }
+         }
+         db.insertWithOnConflict(table, null, values, SQLiteDatabase.CONFLICT_REPLACE)
++        noteWrite()
+     }
+     
+     private fun putTrigramInternal(
+@@ -1616,6 +1769,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+             }
+         }
+         db.insertWithOnConflict(TABLE_LEARNED_TRIGRAMS, null, values, SQLiteDatabase.CONFLICT_REPLACE)
++        noteWrite()
+     }
+     
+     private fun parsePos(raw: String): Set<PartOfSpeech> {
+@@ -1627,8 +1781,34 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
+             .toSet()
+     }
+     
++    /** Write counters shared by every instance on one database file (see [counters]). */
++    private class SharedCounters {
++        val writes = AtomicLong()
++        val blacklist = AtomicLong()
++    }
++    
+     companion object {
+         
++        private val SHARED_COUNTERS = ConcurrentHashMap<String, SharedCounters>()
++        
++        private const val ROW_CACHE_SIZE = 512
++        
++        /**
++         * The merged bundled+learned view of one key. D-264: the learned entry's own casing wins when both
++         * exist for the same key. D-404: the learned entry's own lemma link (if any) wins too, falling back
++         * to the bundled one otherwise.
++         */
++        private fun mergeEntries(bundled: WordEntry?, learned: WordEntry?): WordEntry? = when {
++            bundled == null -> learned
++            learned == null -> bundled
++            else -> WordEntry(
++                learned.word,
++                bundled.frequency + learned.frequency,
++                bundled.partsOfSpeech + learned.partsOfSpeech,
++                lemma = learned.lemma ?: bundled.lemma
++            )
++        }
++        
+         private const val DATABASE_NAME = "adaptkey_dictionary.db"
+         private const val DATABASE_VERSION = 1
+         
+diff --git a/app/src/main/kotlin/de/froehlichmedia/adaptkey/keyboard/AdaptKeyboardView.kt b/app/src/main/kotlin/de/froehlichmedia/adaptkey/keyboard/AdaptKeyboardView.kt
+index 912ed398..8732f27f 100644
+--- a/app/src/main/kotlin/de/froehlichmedia/adaptkey/keyboard/AdaptKeyboardView.kt
++++ b/app/src/main/kotlin/de/froehlichmedia/adaptkey/keyboard/AdaptKeyboardView.kt
+@@ -1448,7 +1448,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
+             // every subsequent frame it stays lit for.
+             if (key === flashKey && flashTimingPending) {
+                 flashTimingPending = false
+-                logHaptics(
++                if (DiagnosticLog.active) logHaptics(
+                     "flash painted key=${key.id} requested at $flashRequestedAt, visible after " +
+                         "${SystemClock.uptimeMillis() - flashRequestedAt}ms",
+                     prefix = "flash"
+@@ -1691,7 +1691,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
+         // With these lines, the next repro names the delivery pattern definitively: "UP missing",
+         // "CANCEL delivered", or "UP delivered" (which would point the search back into this file).
+         // MOVE stays unlogged - it is the bulk volume and never commits anything on its own.
+-        when (event.actionMasked) {
++        if (DiagnosticLog.active) when (event.actionMasked) {
+             MotionEvent.ACTION_DOWN -> logTouch(
+                 "touchEvent: action=DOWN pointers=${event.pointerCount} pointerId=${event.getPointerId(event.actionIndex)}"
+             )
+@@ -3183,6 +3183,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
+      * the old hardcoded prefix would have been actively misleading there.
+      */
+     private fun logHaptics(message: String, warn: Boolean = false, prefix: String = "playKeyFeedback") {
++        if (!DiagnosticLog.active) {
++            return
++        }
+         val full = "$prefix: $message"
+         if (warn) Log.w("AdaptKeyHaptics", full) else Log.d("AdaptKeyHaptics", full)
+         DiagnosticLog.record("[AdaptKeyHaptics] $full")
+@@ -3195,6 +3198,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
+      * coordinate and which key it resolved to is never typed content.
+      */
+     private fun logTouch(message: String) {
++        if (!DiagnosticLog.active) {
++            return
++        }
+         Log.d("AdaptKeyTouch", message)
+         DiagnosticLog.record("[AdaptKeyTouch] $message")
+     }
+@@ -3208,6 +3214,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
+      * (point/path/key counts) are geometry, not typed content.
+      */
+     private fun logGlide(message: String) {
++        if (!DiagnosticLog.active) {
++            return
++        }
+         Log.d("AdaptKeyGlide", message)
+         DiagnosticLog.record("[AdaptKeyGlide] $message")
+     }
+diff --git a/app/src/main/kotlin/de/froehlichmedia/adaptkey/language/LanguageClassifier.kt b/app/src/main/kotlin/de/froehlichmedia/adaptkey/language/LanguageClassifier.kt
+index aab98c58..036d5f2c 100644
+--- a/app/src/main/kotlin/de/froehlichmedia/adaptkey/language/LanguageClassifier.kt
++++ b/app/src/main/kotlin/de/froehlichmedia/adaptkey/language/LanguageClassifier.kt
+@@ -158,11 +158,13 @@ class LanguageClassifier(
+     
+     /** ┬º43: the number of whitespace-separated words in [text], for the [minWords] guard. */
+     private fun wordCount(text: String): Int {
+-        return text.trim().split(Regex("\\s+")).count { it.isNotEmpty() }
++        return text.trim().split(WHITESPACE).count { it.isNotEmpty() }
+     }
+     
+     companion object {
+         
++        private val WHITESPACE = Regex("\\s+")
++        
+         /**
+          * Extracts the last [count] whitespace-separated words of [text].
+          *
+@@ -174,7 +176,7 @@ class LanguageClassifier(
+             if (count <= 0) {
+                 return ""
+             }
+-            val words = text.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
++            val words = text.trim().split(WHITESPACE).filter { it.isNotEmpty() }
+             if (words.isEmpty()) {
+                 return ""
+             }
+diff --git a/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionaryQueryBudgetTest.kt b/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionaryQueryBudgetTest.kt
+new file mode 100644
+index 00000000..357d3506
+--- /dev/null
++++ b/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/DictionaryQueryBudgetTest.kt
+@@ -0,0 +1,174 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 Froehlich Media
++
++package de.froehlichmedia.adaptkey.dictionary
++
++import de.froehlichmedia.adaptkey.suggestion.Umlaut
++import org.junit.jupiter.api.Assertions.assertEquals
++import org.junit.jupiter.api.Assertions.assertFalse
++import org.junit.jupiter.api.Assertions.assertNull
++import org.junit.jupiter.api.Assertions.assertTrue
++import org.junit.jupiter.api.Test
++
++/**
++ * Pins how many store queries the provider's hot paths issue, via a counting [DictionaryStore]
++ * decorator: the blacklist is only consulted for candidates that survive the cheap cost check, a known
++ * token never scores candidates outside the adjacent-key tier, and n-gram continuations are computed
++ * once per context until the store changes or the recency window moves.
++ */
++class DictionaryQueryBudgetTest {
++
++    private class CountingStore(
++        private val delegate: DictionaryStore,
++        private val tracked: Boolean = true
++    ) : DictionaryStore by delegate {
++        val blacklistChecks = ArrayList<String>()
++        val entryLookups = ArrayList<String>()
++        var nextWordsCalls = 0
++
++        override fun isBlacklisted(word: String): Boolean {
++            blacklistChecks.add(word)
++            return delegate.isBlacklisted(word)
++        }
++
++        override fun entryOf(word: String): WordEntry? {
++            entryLookups.add(word)
++            return delegate.entryOf(word)
++        }
++
++        override fun nextWords(previousWord: String, limit: Int): List<String> {
++            nextWordsCalls++
++            return delegate.nextWords(previousWord, limit)
++        }
++
++        override fun writeGeneration(): Long =
++            if (tracked) delegate.writeGeneration() else DictionaryStore.UNTRACKED_GENERATION
++    }
++
++    private val day = 24L * 60 * 60 * 1000
++
++    @Test
++    fun `bestCorrection checks the blacklist only for candidates within the cost budget`() {
++        val backing = InMemoryDictionaryStore()
++        backing.putWord(WordEntry("haus", 100L))
++        // Far longer than the token: every one of these fails the cost check.
++        repeat(30) { backing.putWord(WordEntry("hinterland$it", 50L)) }
++        val store = CountingStore(backing)
++        val provider = DictionarySuggestionProvider(store, diacriticFolding = Umlaut)
++
++        provider.autocorrectFor("hais", null)
++        assertEquals(listOf("haus"), store.blacklistChecks.filter { it != "hais" }.distinct())
++    }
++
++    @Test
++    fun `a blacklisted candidate is still rejected after the reorder`() {
++        val backing = InMemoryDictionaryStore()
++        backing.putWord(WordEntry("haus", 100L))
++        backing.blacklist("haus", BlacklistCategory.USER)
++        val provider = DictionarySuggestionProvider(backing, diacriticFolding = Umlaut)
++
++        assertNull(provider.autocorrectFor("hais", null))
++    }
++
++    @Test
++    fun `a known token scores no candidate beyond the adjacent-key tier`() {
++        val backing = InMemoryDictionaryStore()
++        backing.putWord(WordEntry("dir", 5L))
++        backing.putWord(WordEntry("dur", 10L)) // i/u adjacent: cost 1
++        backing.putWord(WordEntry("der", 900_000L)) // i/e not adjacent: cost 2
++        val store = CountingStore(backing)
++        val provider = DictionarySuggestionProvider(store, diacriticFolding = Umlaut)
++
++        assertNull(provider.autocorrectFor("dir", null))
++        assertFalse("der" in store.entryLookups)
++        assertFalse("der" in store.blacklistChecks)
++    }
++
++    @Test
++    fun `diacriticRestoration checks the blacklist only for fold-equal candidates`() {
++        val backing = InMemoryDictionaryStore()
++        backing.putWord(WordEntry("k├Ânnen", 100L))
++        repeat(20) { backing.putWord(WordEntry("kanne$it", 50L)) }
++        val store = CountingStore(backing)
++        val provider = DictionarySuggestionProvider(store, diacriticFolding = Umlaut)
++
++        assertEquals("k├Ânnen", provider.diacriticRestoration("konnen", null))
++        assertEquals(listOf("k├Ânnen"), store.blacklistChecks.filter { it != "konnen" }.distinct())
++    }
++
++    @Test
++    fun `continuations are computed once per context until the store changes`() {
++        val backing = InMemoryDictionaryStore()
++        backing.putWord(WordEntry("G├ñste", 100L))
++        backing.putWord(WordEntry("Gr├╝├ƒe", 100L))
++        backing.putBigram("liebe", "G├ñste", 50L)
++        val store = CountingStore(backing)
++        val provider = DictionarySuggestionProvider(store, diacriticFolding = Umlaut)
++
++        assertEquals(listOf("G├ñste"), provider.nextWordSuggestions("liebe").map { it.word })
++        provider.suggestionsFor("g", "liebe", null)
++        provider.suggestionsFor("ga", "liebe", null)
++        assertEquals(listOf("G├ñste"), provider.nextWordSuggestions("liebe").map { it.word })
++        assertEquals(1, store.nextWordsCalls)
++
++        backing.learn("Gr├╝├ƒe", "liebe")
++        assertTrue("Gr├╝├ƒe" in provider.nextWordSuggestions("liebe").map { it.word })
++        assertEquals(2, store.nextWordsCalls)
++
++        backing.blacklist("G├ñste", BlacklistCategory.USER)
++        assertFalse("G├ñste" in provider.nextWordSuggestions("liebe").map { it.word })
++        assertEquals(3, store.nextWordsCalls)
++    }
++
++    @Test
++    fun `cached continuations expire exactly when a learned bigram leaves its recency window`() {
++        var now = 1_000L * day
++        val backing = InMemoryDictionaryStore { now }
++        backing.putWord(WordEntry("dank", 10L))
++        backing.putWord(WordEntry("spa├ƒ", 10L))
++        backing.putBigram("vielen", "spa├ƒ", 120L)
++        backing.learn("dank", "vielen")
++        val store = CountingStore(backing)
++        val provider = DictionarySuggestionProvider(store, diacriticFolding = Umlaut, now = { now })
++        val reference = { DictionarySuggestionProvider(backing, diacriticFolding = Umlaut, now = { now }).nextWordSuggestions("vielen") }
++
++        val fresh = provider.nextWordSuggestions("vielen")
++        assertEquals(reference(), fresh)
++        now += day
++        assertEquals(reference(), provider.nextWordSuggestions("vielen"))
++        assertEquals(1, store.nextWordsCalls)
++
++        now += 14 * day // the learned bigram is no longer recent
++        val aged = provider.nextWordSuggestions("vielen")
++        assertEquals(reference(), aged)
++        assertEquals(2, store.nextWordsCalls)
++        assertTrue(aged.first { it.word == "dank" }.score < fresh.first { it.word == "dank" }.score)
++    }
++
++    @Test
++    fun `a store without a write generation is never cached`() {
++        val backing = InMemoryDictionaryStore()
++        backing.putBigram("liebe", "G├ñste", 50L)
++        val store = CountingStore(backing, tracked = false)
++        val provider = DictionarySuggestionProvider(store, diacriticFolding = Umlaut)
++
++        provider.nextWordSuggestions("liebe")
++        provider.nextWordSuggestions("liebe")
++        assertEquals(2, store.nextWordsCalls)
++    }
++
++    @Test
++    fun `every write moves the in-memory store's generation`() {
++        val backing = InMemoryDictionaryStore()
++        val generations = mutableListOf(backing.writeGeneration())
++        backing.putWord(WordEntry("a", 1L))
++        generations.add(backing.writeGeneration())
++        backing.learn("b", "a")
++        generations.add(backing.writeGeneration())
++        backing.blacklist("b", BlacklistCategory.USER)
++        generations.add(backing.writeGeneration())
++        backing.isKnownWord("a")
++        assertEquals(generations.last(), backing.writeGeneration())
++        assertEquals(generations.size, generations.distinct().size)
++    }
++}
+diff --git a/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/LearnedBigramBoostTest.kt b/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/LearnedBigramBoostTest.kt
+index 7fb2a56d..4c90c873 100644
+--- a/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/LearnedBigramBoostTest.kt
++++ b/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/LearnedBigramBoostTest.kt
+@@ -72,4 +72,23 @@ class LearnedBigramBoostTest {
+         val touchedJustOver = now - 14 * day - 1
+         assertEquals(250.0, LearnedBigramBoost.boost(50L, touchedJustOver, now), 0.001)
+     }
++    
++    @Test
++    fun `stableRange is exactly the span over which the boost keeps its value`() {
++        val lastTouched = 100L * day
++        for (now in listOf(lastTouched - day, lastTouched + 3 * day, lastTouched + 30 * day)) {
++            val range = LearnedBigramBoost.stableRange(5L, lastTouched, now)
++            val value = LearnedBigramBoost.boost(5L, lastTouched, now)
++            assertTrue(now in range)
++            assertEquals(value, LearnedBigramBoost.boost(5L, lastTouched, range.first))
++            assertEquals(value, LearnedBigramBoost.boost(5L, lastTouched, range.last))
++            if (range.first != Long.MIN_VALUE) {
++                assertTrue(value != LearnedBigramBoost.boost(5L, lastTouched, range.first - 1))
++            }
++            if (range.last != Long.MAX_VALUE) {
++                assertTrue(value != LearnedBigramBoost.boost(5L, lastTouched, range.last + 1))
++            }
++        }
++        assertEquals(Long.MIN_VALUE..Long.MAX_VALUE, LearnedBigramBoost.stableRange(0L, lastTouched, lastTouched))
++    }
+ }
+diff --git a/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/SqliteDictionaryStoreConcurrencyRoboTest.kt b/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/SqliteDictionaryStoreConcurrencyRoboTest.kt
+new file mode 100644
+index 00000000..14595d91
+--- /dev/null
++++ b/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/SqliteDictionaryStoreConcurrencyRoboTest.kt
+@@ -0,0 +1,91 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++// Copyright (C) 2026 Froehlich Media
++
++package de.froehlichmedia.adaptkey.dictionary
++
++import java.util.concurrent.CountDownLatch
++import java.util.concurrent.Executors
++import java.util.concurrent.TimeUnit
++import java.util.concurrent.atomic.AtomicBoolean
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertTrue
++import org.junit.Test
++import org.junit.runner.RunWith
++import org.robolectric.RobolectricTestRunner
++import org.robolectric.RuntimeEnvironment
++import org.robolectric.annotation.Config
++
++/**
++ * The SQLite store's read caches under concurrent use: readers on background threads while writers
++ * (on the same instance and on a second one, like the settings editors) learn, forget and blacklist.
++ * Once the writers stop, every cached read must match a freshly opened instance.
++ */
++@RunWith(RobolectricTestRunner::class)
++@Config(sdk = [34])
++class SqliteDictionaryStoreConcurrencyRoboTest {
++    
++    private val words = listOf("haus", "hase", "hose", "maus", "laus", "baum")
++    
++    @Test(timeout = 60_000)
++    fun cachedReadsMatchTheDatabaseAfterConcurrentWrites() {
++        val name = "concurrency.db"
++        val app = RuntimeEnvironment.getApplication()
++        val store = SqliteDictionaryStore(app, name)
++        val editor = SqliteDictionaryStore(app, name)
++        words.forEach { store.putWord(WordEntry(it, 10L)) }
++        
++        val stop = AtomicBoolean(false)
++        val start = CountDownLatch(1)
++        val failure = java.util.concurrent.atomic.AtomicReference<Throwable>()
++        val pool = Executors.newFixedThreadPool(5)
++        repeat(2) {
++            pool.execute {
++                runCatching {
++                    start.await()
++                    while (!stop.get()) {
++                        words.forEach { word ->
++                            store.entryOf(word)
++                            store.isBlacklisted(word)
++                            store.bigramFrequency("der", word)
++                        }
++                    }
++                }.onFailure { failure.compareAndSet(null, it) }
++            }
++        }
++        val writers = listOf(store, store, editor).mapIndexed { index, writer ->
++            pool.submit {
++                runCatching {
++                    start.await()
++                    repeat(150) { i ->
++                        val word = words[(i + index) % words.size]
++                        when ((i + index) % 4) {
++                            0 -> writer.learn(word, "der")
++                            1 -> writer.blacklist(word, BlacklistCategory.USER)
++                            2 -> writer.unblacklist(word)
++                            else -> writer.forget(word)
++                        }
++                    }
++                }.onFailure { failure.compareAndSet(null, it) }
++            }
++        }
++        start.countDown()
++        writers.forEach { it.get(50, TimeUnit.SECONDS) }
++        stop.set(true)
++        pool.shutdown()
++        assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS))
++        failure.get()?.let { throw it }
++        
++        val fresh = SqliteDictionaryStore(app, name)
++        words.forEach { word ->
++            assertEquals(word, fresh.isBlacklisted(word), store.isBlacklisted(word))
++            assertEquals(word, fresh.isBlacklisted(word), editor.isBlacklisted(word))
++            assertEquals(word, fresh.entryOf(word), store.entryOf(word))
++            assertEquals(word, fresh.entryOf(word), editor.entryOf(word))
++            assertEquals(word, fresh.learnedFrequencyOf(word), store.learnedFrequencyOf(word))
++            assertEquals(word, fresh.bigramFrequency("der", word), store.bigramFrequency("der", word))
++        }
++        fresh.close()
++        editor.close()
++        store.close()
++    }
++}
+diff --git a/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/SqliteDictionaryStoreRoboTest.kt b/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/SqliteDictionaryStoreRoboTest.kt
+index 58b259e5..cb506237 100644
+--- a/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/SqliteDictionaryStoreRoboTest.kt
++++ b/app/src/test/kotlin/de/froehlichmedia/adaptkey/dictionary/SqliteDictionaryStoreRoboTest.kt
+@@ -978,4 +978,97 @@ class SqliteDictionaryStoreRoboTest {
+         assertTrue(store.isBlacklisted("unwort"))
+         store.close()
+     }
++    
++    @Test
++    fun blacklistSetFollowsWritesFromEveryInstanceOnTheSameFile() {
++        val service = store("bl-shared.db")
++        val editor = store("bl-shared.db")
++        assertFalse(service.isBlacklisted("Unwort"))
++        
++        editor.blacklist("Unwort", BlacklistCategory.USER)
++        assertTrue(service.isBlacklisted("unwort"))
++        assertEquals(BlacklistCategory.USER, service.blacklistCategory("UNWORT"))
++        
++        service.unblacklist("unwort")
++        assertFalse(service.isBlacklisted("unwort"))
++        assertFalse(editor.isBlacklisted("unwort"))
++        assertNull(editor.blacklistEntry("unwort"))
++        
++        service.blacklist("zwei", BlacklistCategory.BUNDLED)
++        service.blacklist("zwei", BlacklistCategory.USER)
++        assertEquals(BlacklistCategory.USER, editor.blacklistCategory("zwei"))
++        assertEquals(listOf("zwei"), service.blacklistedWords())
++        service.close()
++        editor.close()
++    }
++    
++    @Test
++    fun blacklistIsLoadedFromAnExistingDatabaseAtOpen() {
++        val first = store("bl-reopen.db")
++        first.blacklist("alt", BlacklistCategory.USER)
++        first.close()
++        
++        val second = store("bl-reopen.db")
++        assertTrue(second.isBlacklisted("alt"))
++        assertFalse(second.isBlacklisted("neu"))
++        second.close()
++    }
++    
++    @Test
++    fun cachedWordReadsFollowEveryWrite() {
++        val service = store("rows.db")
++        val editor = store("rows.db")
++        service.putWord(WordEntry("hund", 3L, setOf(PartOfSpeech.NOUN)))
++        assertEquals(3L, service.frequencyOf("Hund"))
++        assertNull(service.learnedFrequencyOf("hund"))
++        
++        service.learn("Hund", "der")
++        assertEquals(4L, service.frequencyOf("hund"))
++        assertEquals("Hund", service.entryOf("hund")?.word)
++        assertEquals(1L, service.learnedFrequencyOf("hund")?.frequency)
++        assertEquals("Hund", service.learnedCasingOf("hund"))
++        assertEquals("hund", service.bundledCasingOf("HUND"))
++        assertEquals(setOf(PartOfSpeech.NOUN), service.partsOfSpeech("hund"))
++        
++        editor.forget("hund")
++        assertEquals(3L, service.frequencyOf("hund"))
++        assertNull(service.learnedCasingOf("hund"))
++        
++        assertFalse(service.isKnownWord("katze"))
++        editor.learn("katze", null)
++        assertTrue(service.isKnownWord("katze"))
++        assertFalse(service.isBundledWord("katze"))
++        service.close()
++        editor.close()
++    }
++    
++    @Test
++    fun writeGenerationMovesOnWritesOnly() {
++        val store = store("generation.db")
++        val start = store.writeGeneration()
++        store.isKnownWord("x")
++        store.bigramFrequency("a", "b")
++        assertEquals(start, store.writeGeneration())
++        store.learn("x", "a")
++        val afterLearn = store.writeGeneration()
++        assertTrue(afterLearn > start)
++        store.blacklist("x", BlacklistCategory.USER)
++        assertTrue(store.writeGeneration() > afterLearn)
++        store.close()
++    }
++    
++    @Test
++    fun compiledBigramLookupsSurviveCloseAndMissingRows() {
++        val store = store("bigram-stmt.db")
++        store.putBigram("vielen", "Dank", 7L)
++        assertEquals(7L, store.bigramFrequency("Vielen", "dank"))
++        assertEquals(0L, store.bigramFrequency("vielen", "spass"))
++        store.close()
++        
++        assertEquals(7L, store.bundledBigramFrequency("vielen", "dank"))
++        store.learn("dank", "vielen")
++        assertEquals(1L, store.learnedBigramFrequency("vielen", "dank"))
++        assertEquals(8L, store.bigramFrequency("vielen", "dank"))
++        store.close()
++    }
+ }

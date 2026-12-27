@@ -1,0 +1,46 @@
+id	expected	verdict	context	candidate	head	corrected	continuation	ms
+A1	correction	MISS(head-empty)	Das ist das Werk des	Teufel		Teufel	, der sich in der Nacht auf der Welt aufhält.	181
+A2	correction	MISS(head-empty)	Das ist das Werk des	Haus		Haus	 der Kunst in der Stadt der Wirtschaft, der Stadt der	148
+A3	correction	CORRECTION	Der Anstrich eines grünen	Reißverschluss	brett	Reißverschlussbrett	brett ist ein Zeichen für eine gute Qualität.
+
+Ant	164
+A4	correction	MISS(head-empty)	Das Kabel des	Drucker		Drucker	 ist nicht mit dem Kabel des Druckers verbunden	156
+A5	correction	CORRECTION	Das ist das Werk des	Kind	es	Kindes	es, das es nicht zu tun gibt. (19	153
+A6	correction	MISS(head-empty)	Die Tür des	Haus		Haus	 ist geschlossen. Ich muss das Fenster öffnen.	140
+A7	correction	CORRECTION	Das ist das Werk des	Tod	es	Todes	es, das ich nicht mehr mitbekommen kann. Ich	150
+A8	correction	CORRECTION	Das Kabel des	Tag	esschirms	Tagesschirms	esschirms ist ein Beispiel für eine nichtlineare Signal	150
+B1	no-op	NO-OP	Das ist das Werk des	Jahres		Jahres	 2015. Es ist ein Werk, das	148
+B2	no-op	NO-OP	Das ist das Werk des	Kabels		Kabels	 der 19. Klasse, das mit dem 	155
+B3	no-op	NO-OP	Das ist das Werk des	Professors		Professors	 von der Universität zu Berlin, der sich für die Forsch	155
+B4	no-op	NO-OP	Die Geschichte der	Kunst		Kunst	 ist ein Zeichen der Veränderung und der Kontin	142
+B5	no-op	NO-OP	Wir treffen uns am	Dienstag		Dienstag	, 15.03.2019	146
+B6	no-op	NO-OP	Ich sehe den	Teufel		Teufel	, der mich in die Falle bringt. Ich bin	151
+B7	no-op	NO-OP	Ich gebe dem	Teufel		Teufel	 nichts, aber ich habe noch nicht genug. Ich habe	150
+B8	no-op	NO-OP	Der Anstrich eines grünen	Reißverschlusses		Reißverschlusses	 ist ein Zeichen für eine gute Qualität.
+
+Antwort:
+
+	170
+C1	miss-risk	?	Die Zeit der	Kühe		Kühe	 ist ein Zeichen der Veränderung der Welt. Die	145
+C2	no-op	NO-OP	Ich lese das	Buch		Buch	 "Das Buch der Wunder" von J. R.	147
+C3	no-op	NO-OP	Die Meinung des	Volkes		Volkes	 ist der Grund für die Zukunft der Welt. Der Krieg	148
+C4	miss-risk	?	Die Geschichte des	Kunst	werks	Kunstwerks	werks "Die Frau mit dem Knochen" von	141
+D1	sentence-start	NO-OP	Das war ein langer Tag.	Teufel		Teufel	! Ich hatte so viel zu tun und so viel zu machen	165
+D2	sentence-start	NO-OP		Teufel		Teufel	's disease is caused by a mutation in the gene for the	141
+E1	correction	MISS(head-empty)	Die Macht des	Teufel		Teufel	 ist nicht in der Lage, die Welt zu zerstören	150
+E2	correction	MISS(head-empty)	Die Geschichte des	Teufel		Teufel	 ist ein Beispiel für die Verwendung von Symbolen in der	149
+E3	correction	CORRECTION	Der Geruch des	Kabel	s	Kabels	s ist ein Zeichen der Verbindung zwischen uns und der	149
+E4	correction	MISS(head-empty)	Die Farbe des	Auto		Auto	 ist ein Zeichen für den Status der Person. Wenn der	144
+E5	correction	MISS(head-empty)	Der Klang des	Klavier		Klavier	 ist ein Zeichen für die Harmonie und die Vielf	147
+E6	correction	CORRECTION	Die Macht des	Geld	es	Geldes	es ist ein Zeichen der modernen Gesellschaft und der	144
+E7	correction	CORRECTION	Der Anfang des	Buch	es	Buches	es ist sehr interessant und sehr informativ. Ich habe	144
+E8	correction	CORRECTION	Die Geschichte des	Land	es	Landes	es wird durch die Geschichte der Menschen, die dort gelebt	140
+E9	no-op	NO-OP	Das ist das Werk des	Teufels		Teufels	, das ich mit dem Hörer auf den Tisch	156
+E10	no-op	NO-OP	Die Tür des	Hauses		Hauses	 ist geschlossen. Ich muss das Schlüsselgerät öff	145
+E11	no-op	NO-OP	Die Macht des	Geldes		Geldes	 ist ein Zeichen der modernen Gesellschaft und der W	148
+E12	no-op	NO-OP	Der Anfang des	Buches		Buches	 ist sehr interessant und sehr informativ. Ich habe mich	151
+E13	no-op	NO-OP	Die Farbe des	Autos		Autos	 kann die Sicherheit der Fahrt beeinflussen.
+
+	146
+E14	no-op	NO-OP	Der Klang des	Klavieres		Klavieres	 ist ein Zeichen der Harmonie und der Vielfalt	152
+E15	no-op	NO-OP	Der Geruch des	Kabels		Kabels	 ist ein Zeichen der Verbindung zwischen uns und der Geme	152

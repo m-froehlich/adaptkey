@@ -1,0 +1,13 @@
+Version bump 1.5.20 -> 1.5.21 (704 -> 705): the model-transfer M4 bump (the model screen goes
+Qwen3: the pinned mradermacher Q4_K_M GGUF URL with the single download button, the GGUF-magic +
+size-floor import validation before the long copy, the automatic legacy-ONNX cleanup with the
+freed-bytes toast, the migration hint for existing installs, and the 32-locale text-honesty
+round - ~378 MB everywhere, the family paragraph reworded to the list heuristic, the RAM honesty
+sentence; the file layer renamed to model.gguf with the legacy file strictly removable leftovers;
+code + tests committed green in the preceding commits). One bump for the device glance as its own
+commit, after the green full suite (debug variant, 0 failures) and a green :app:assembleRelease,
+per rules/version-bump.md. Patch step within the 1.5.x scheme (1.5.20 -> 1.5.21); versionCode
+simply keeps counting up (704 -> 705). The device cycle installs 705, reads the migration hint on
+the model screen, imports the 378 MB GGUF, watches the old file leave with the freed-bytes toast,
+and lands the llama provider on the next keyboard show. No other change - the APK follows this
+commit. Push rides the user's explicit instruction.
