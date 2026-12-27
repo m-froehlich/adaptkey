@@ -4,7 +4,8 @@
 proofread-panel.md nach den Empfehlungen überarbeiten"). Both preconditions of §2 stand. M1 and the desktop part of M2 are implemented since
 2026-12-26 (§8.2), without any effect in the app yet; the release gate of §8 is met on the desktop. The phone needs
 0.6 to 1 s per sentence. The panel (M3 to M5) is implemented
-since 2026-12-27 in 1.6.15, with texts in all languages; the device round is pending. Open: the catalog entry (M6) and what the panel may learn (§12).**
+since 2026-12-27 in 1.6.15, with texts in all languages; the device round is pending. Learning (§5.1) follows in 1.6.16.
+Open: the catalog entry (M6).**
 
 Origin: the 2026-12-21 gap-analysis row "Rewrite/proofread selected text via the mini-LLM"
 (`doc/analysis/feature-gap-vs-mainstream-keyboards.md`), evolved over two planning chat rounds. The bar-level
@@ -33,7 +34,7 @@ both changes are in §8.
 - **Findings appear while the run continues** and are usable at once. A determinate progress bar (sentence n of
   N, with cancel) shows that a clean text is being checked, too.
 - **The apply is diff-based.** Only corrected stretches return to the field, each as ONE editor operation;
-  unchanged text is never touched, nothing is learned. A stale-snapshot guard and a one-shot undo chip protect it.
+  unchanged text is never touched, learning follows §5.1. A stale-snapshot guard and a one-shot undo chip protect it.
 - **No free generation in V1.** Errors that need new text (missing words, word order) are knowingly not found.
 - **German first.** Every further language is unlocked by its own measurement.
 
@@ -96,8 +97,8 @@ active language unlocked (§4.5), never a password field (D-650 (Password Field 
 there). The incognito stance follows D-669 (Incognito Flag Compliance): inference on the user's own visible text is
 allowed; whether that covers a WHOLE-field read is confirmed at Phase 0 (§12).
 
-**Nothing learned:** panel content is foreign material, not typed input. No learning, no bigram reinforcement, no
-log entries carrying field text. Nothing runs proactively; the pipeline starts only when the user opens the panel.
+**No learning from reading:** checking a text teaches nothing, and no log entry carries field text. Only what the user decides in the panel has
+consequences for the dictionary, see §5.1. Nothing runs proactively; the pipeline starts only when the user opens the panel.
 
 ## 3. Reading the field
 
@@ -183,7 +184,7 @@ measurement does not offer the button.
 - There is no "accept all" and no "reset all": the apply button takes everything that is not rejected.
 - **Retyping one word** (decision 17):
   - The text area shrinks and the keyboard appears. The word is selected completely when the mode opens. Nothing before or after it can be reached, there
-    is no caret outside it, no chips, no autocorrect, no learning.
+    is no caret outside it, no chips, no autocorrect.
   - "Done" puts the word into the text and brings the pair back; "back" leaves the word as it was. The typed word joins the pair as a further
     choice, in a colour of its own, since amber belongs to the LLM. It is not checked again and counts as a correction for the apply.
   - The keys go to the panel instead of the field, as in the emoji search.
@@ -192,6 +193,27 @@ measurement does not offer the button.
     only marked ones; the space bar works, so that "dieserStelle" can be separated; an empty word is deleted.
   - **Scrolling:** the position stays, also while typing. The text scrolls no further than needed to show the word and one line below it.
 - Apart from that the panel is read-only in V1.
+
+### 5.1 What is learned and forgotten (decided by the user on 2026-12-27: "Ja, so umsetzen")
+
+While typing, AdaptKey learns every word sequence at once, also a wrong one ("den" > "Kinder"). It serves the next-word chips and tells the case, so an
+error that was overlooked harms both. Applying a text therefore takes it back:
+
+| The user | is forgotten | is learned |
+|---|---|---|
+| applies a correction | the wrong word with its sequence | the sequence with the right word, not the word itself |
+| retypes a word | the wrong word with its sequence | the word as in ordinary typing; an unknown one after several times |
+| rejects the correction of an unknown word ("Kattwinkel") | nothing | the word at once, so that it is not questioned again |
+| rejects the correction of a known word | nothing | nothing |
+| leaves a word alone | nothing | nothing, that happened while typing |
+
+- **Only what AdaptKey learned in this very field is taken back,** and exactly this one time. The list of the learned words lives in memory until the
+  field is left. In pasted or earlier text a correction therefore teaches nothing either; only a retyped word counts there.
+- The two words behind a changed one get their new sequence as well.
+- A rejection also counts if the panel is closed without applying. Only the last choice matters.
+- "Undo" after the apply takes the learning back, too; words learned by rejection stay.
+- In incognito, password and login fields nothing is learned or forgotten.
+- Code: `ProofreadLearning` (what belongs together), `learnFromProofreading` and `learnKeptWords` in the service.
 
 ## 6. The apply (diff-based write-back)
 
@@ -386,8 +408,6 @@ New strings: 1) the panel title ("Korrekturlesen"), 2) the length-cap note (plac
 
 ## 12. Open points
 
-- **Learning in the panel** (to be discussed with the user after the first device round): should a word the user has typed there be learned, and may an
-  applied correction unlearn a wrongly learned word? Until then nothing is learned.
 - Phase 0: the button on unreadable fields (now a message), the entry point on
   narrow rows.
 - Phase 0: incognito fields (offer the panel vs. hide it). The whole-field read goes one step beyond the current-line read.
