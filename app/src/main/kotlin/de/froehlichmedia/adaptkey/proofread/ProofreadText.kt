@@ -10,8 +10,9 @@ import de.froehlichmedia.adaptkey.capitalisation.SentenceBoundary
  *
  * @property start the place of its first letter in the whole text
  * @property isFirst whether it begins the sentence, so that its capital letter means nothing
+ * @property whole the word with hyphens this one is a part of, otherwise null
  */
-data class ProofreadWord(val text: String, val start: Int, val isFirst: Boolean) {
+data class ProofreadWord(val text: String, val start: Int, val isFirst: Boolean, val whole: String? = null) {
     
     /** The place after its last letter. */
     val end: Int
@@ -46,12 +47,12 @@ object ProofreadText {
     
     /**
      * @param text the whole text
-     * @param titles words that are followed by a name, lower-cased
+     * @param language what is known about the language
      * @param abbreviations the language's abbreviations, see [SentenceBoundary.isSentenceStart]
      *
      * @return the sentences in the order of the text; white space between them belongs to none
      */
-    fun sentences(text: String, titles: Set<String>, abbreviations: Set<String>): List<ProofreadSentence> {
+    fun sentences(text: String, language: ProofreadLanguage, abbreviations: Set<String>): List<ProofreadSentence> {
         val sentences = ArrayList<ProofreadSentence>()
         var start = -1
         var end = 0
@@ -71,8 +72,8 @@ object ProofreadText {
             }
             end = token.range.last + 1
             val word = token.value.trim { !it.isLetterOrDigit() }
-            if ((isPlainWord(word) || isSlippedWord(word)) && previous !in titles && !isInSalutation(text, at)) {
-                words.add(ProofreadWord(word, at + token.value.indexOf(word), isNew))
+            if (previous !in language.titles && !isInSalutation(text, at)) {
+                addWords(words, ProofreadWord(word, at + token.value.indexOf(word), isNew), language)
             }
             previous = word.lowercase()
         }
@@ -82,8 +83,30 @@ object ProofreadText {
         return sentences
     }
     
-    /** Letters only, and no capitals but the first: neither an address, a number, "check-in" nor "USB". See also [isSlippedWord]. */
-    private fun isPlainWord(word: String): Boolean = word.isNotEmpty() && word.all { it.isLetter() } && word.drop(1).none { it.isUpperCase() }
+    /** Adds the word, or what there is to check in it: "l'eau" is "eau", and "quarta-reira" has two parts. */
+    private fun addWords(words: MutableList<ProofreadWord>, word: ProofreadWord, language: ProofreadLanguage) {
+        val text = word.text
+        val apostrophe = text.indexOfFirst { it in APOSTROPHES }
+        val isElided = apostrophe > 0 && language.allSmall(text.take(apostrophe)) in language.elisions
+        when {
+            language.names(text) || isPlainWord(text, language.signs) -> words.add(word)
+            isElided -> text.drop(apostrophe + 1).takeIf { isPlainWord(it, language.signs) }
+                ?.let { words.add(ProofreadWord(it, word.start + apostrophe + 1, false)) }
+            isSlippedWord(text) -> words.add(word)
+            text.contains('-') -> {
+                var at = 0
+                for (part in text.split('-')) {
+                    if (part.length >= MIN_PART && isPlainWord(part, language.signs)) {
+                        words.add(ProofreadWord(part, word.start + at, word.isFirst && at == 0, text))
+                    }
+                    at += part.length + 1
+                }
+            }
+        }
+    }
+    
+    /** Letters only, and no capitals but the first: neither an address, a number nor "USB". See also [isSlippedWord]. */
+    private fun isPlainWord(word: String, signs: String): Boolean = word.isNotEmpty() && word.all { it.isLetter() || it in signs } && word.drop(1).none { it.isUpperCase() }
     
     /**
      * A word with one wrong key in it ("entschu'digen", "W8rt") or without the space before a noun ("dieserStelle"). Not the short forms of

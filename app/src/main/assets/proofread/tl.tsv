@@ -1,0 +1,42 @@
+# D-673 (Proofread Panel): what proofreading knows about Tagalog besides the dictionary. See de.tsv for the kinds of lines.
+opening	Ang tekstong ito ay nakasulat sa wikang Filipino at maingat na sinuri. Tama ang baybay at gramatika.
+title	Ginoong Ginang Binibining G Gng Bb Dr Dra Doktor Doktora Prof Propesor Tito Tita Tiyo Tiya Aling Mang Lolo Lola Kuya Ate
+slip	ng nang
+slip	nang ng
+slip	din rin
+slip	rin din
+slip	daw raw
+slip	raw daw
+slip	may mayroon
+slip	kong kung
+slip	kung kong
+slip	mo mong
+slip	sya siya
+slip	nya niya
+slip	sila nila
+set	ng nang
+set	din rin
+set	daw raw
+set	kong kung
+set	ko akin ako
+set	mo iyo ikaw
+set	niya siya kanya
+set	namin kami amin
+set	natin tayo atin
+set	ninyo kayo inyo
+set	nila sila kanila
+set	si ni kay
+set	sina nina kina
+set	may mayroon
+set	pa ba
+set	ay at
+set	itong ito
+set	iyong iyon
+set	akong ako
+set	akin aking
+set	kanyang kanya
+forms	near
+limit	FORM 8
+limit	SLIP 6
+limit	CONFUSED 6
+limit	CASING 8

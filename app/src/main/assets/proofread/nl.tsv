@@ -1,0 +1,61 @@
+# D-673 (Proofread Panel): what proofreading knows about Dutch besides the dictionary. See de.tsv for the kinds of lines.
+opening	Deze tekst is in het Nederlands geschreven en zorgvuldig nagekeken. De spelling en de grammatica zijn correct.
+title	Mevrouw Meneer Mevr Mw Dhr Heer Dr Dokter Prof Professor Oom Tante Familie
+slip	wordt word
+slip	word wordt
+slip	jou jouw
+slip	jouw jou
+slip	u uw
+slip	hun hen
+slip	dan als
+slip	als dan
+slip	nog noch
+slip	noch nog
+slip	mij mijn
+slip	me mijn
+set	word wordt
+set	jou jouw
+set	u uw
+set	hun hen ze
+set	dan als
+set	nog noch
+set	de het
+set	die dat
+set	deze dit
+set	mij mijn
+set	ons onze
+set	elk elke
+set	welk welke
+set	ik mij me
+set	jij jou je
+set	hij hem
+set	zij haar
+set	wij ons
+set	is zijn
+set	was waren
+set	heeft hebben heb
+set	wil wilt
+set	kan kunt kunnen
+set	vind vindt
+set	houd houdt
+set	gebeurt gebeurd
+set	betekent betekend
+set	licht ligt
+set	rijst reist
+set	wij wei
+set	zei zij
+set	leiden lijden
+set	mei mij
+set	na naar
+set	te ten ter
+set	teveel veel
+set	ander andere
+set	veel vele
+capital	U Uw
+forms	near
+limit	FORM 8
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

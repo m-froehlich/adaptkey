@@ -29,7 +29,7 @@ class ProofreadAlternatives(
 ) {
     
     /** Where an alternative comes from. The model is less reliable about words the dictionary does not know. */
-    enum class Source { SLIP, CONFUSED, FORM, CASING, MARK, TYPO, SPACE }
+    enum class Source { SLIP, CONFUSED, FORM, CASING, MARK, UNMARKED, TYPO, RARE, SPACE }
     
     /**
      * @param word a word of the text
@@ -39,24 +39,29 @@ class ProofreadAlternatives(
      */
     fun of(word: String, isFirst: Boolean): Map<String, Source> {
         val result = LinkedHashMap<String, Source>()
-        val small = word.replaceFirstChar { it.lowercaseChar() }
+        val small = language.small(word)
         for (spelling in if (isFirst) listOf(word, small).distinct() else listOf(word)) {
             val readings = readings(spelling)
             language.oftenMeant(spelling).forEach { result.putIfAbsent(it, Source.SLIP) }
             language.confusedWith(spelling).forEach { result.putIfAbsent(it, Source.CONFUSED) }
-            readings.filter { it.text == spelling }.flatMap(::family).forEach { result.putIfAbsent(it, Source.FORM) }
+            language.soundingAlike(spelling).filter { !isUnknown(it) }.forEach { result.putIfAbsent(it, Source.CONFUSED) }
+            readings.filter { language.asksForForms && it.text == spelling }.flatMap(::family)
+                .filter { !language.hasNearFormsOnly || isOneSlipAway(language.allSmall(spelling), language.allSmall(it)) }.forEach { result.putIfAbsent(it, Source.FORM) }
             if (!isFirst) {
                 otherCasing(spelling, readings)?.let { result.putIfAbsent(it, Source.CASING) }
             }
             val isKnown = isKnown(spelling, readings)
             // Without the marks the word does not exist: then hardly anything else can be meant.
-            marked(spelling).forEach { result.putIfAbsent(it, if (isKnown) Source.MARK else Source.SLIP) }
+            marked(spelling).forEach { result.putIfAbsent(it, if (isKnown) Source.MARK else missingMark(it)) }
+            if (isKnown && isRare(spelling)) {
+                neighbours(spelling).forEach { result.putIfAbsent(it, Source.RARE) }
+            }
             if (!isKnown) {
-                neighbours(spelling).forEach { result.putIfAbsent(it, Source.TYPO) }
+                neighbours(spelling).forEach { result.putIfAbsent(it, if (isMarkSlip(spelling, it)) missingMark(it) else Source.TYPO) }
                 separated(spelling).forEach { result.putIfAbsent(it, Source.SPACE) }
             }
         }
-        val inPlace = if (isFirst) result.mapKeysTo(LinkedHashMap()) { (text, _) -> text.replaceFirstChar { it.uppercaseChar() } } else result
+        val inPlace = if (isFirst) result.mapKeysTo(LinkedHashMap()) { (text, _) -> language.capital(text) } else result
         inPlace.remove(word)
         return inPlace
     }
@@ -120,38 +125,57 @@ class ProofreadAlternatives(
     
     /** The groups of verb forms that may replace each other: one tense each, and infinitive, participle and "er geht". */
     private fun tensesOf(bundle: Set<String>): List<String> {
-        val tense = if ("PST" in bundle) "PST" else "PRS"
+        val tense = bundle.filter { it in TENSES }.sorted().joinToString(" ").ifEmpty { "PRS" }
         val isFinite = "IND" in bundle
+        val isParticiple = bundle - NEUTRAL == PARTICIPLE
         return listOfNotNull(
             "IND $tense".takeIf { isFinite },
             "SBJV $tense".takeIf { "SBJV" in bundle },
-            NON_FINITE.takeIf { bundle == setOf(NON_FINITE) || bundle == PARTICIPLE || isFinite && tense == "PRS" && "3" in bundle }
+            "COND $tense".takeIf { "COND" in bundle && !isFinite },
+            NON_FINITE.takeIf { bundle == setOf(NON_FINITE) || isParticiple || isFinite && tense == "PRS" && "3" in bundle }
         )
     }
     
     private fun otherCasing(word: String, readings: List<WordForm>): String? {
         val isSmall = word.first().isLowerCase()
-        val other = word.replaceFirstChar { if (isSmall) it.uppercaseChar() else it.lowercaseChar() }
+        if (word in language.capitals) {
+            return null
+        }
+        val other = if (isSmall) language.capital(word) else language.small(word)
         val isWord = readings.any { it.text == other && if (isSmall) it.lexeme.partOfSpeech == NOUN else it.lexeme.partOfSpeech != PROPER_NOUN }
         return other.takeIf { isWord || !isSmall && store.bundledCasingOf(word) == other }
     }
     
-    /** The words that differ only in the marks of their letters. */
+    /** The words that differ only in the marks of their letters, the most common one first. */
     private fun marked(word: String): List<String> {
-        val small = word.replaceFirstChar { it.lowercaseChar() }
-        return folding.unfoldCandidates(small).filter { it != small }
-            .map { if (word.first().isUpperCase()) it.replaceFirstChar { c -> c.uppercaseChar() } else it }
+        val small = language.small(word)
+        // All combinations are too many for a long word; one missing mark is always among them.
+        val oneMark = small.indices.flatMap { at -> folding.variantsOf(small[at]).map { small.replaceRange(at, at + 1, it.toString()) } }
+        return (folding.unfoldCandidates(small) + oneMark).distinct()
+            // Asked for in small letters: in Turkish "I" is not the capital of "i", but the dictionary takes it for one.
+            .filter { it != small && (store.frequencyOf(it) > 0 || !isUnknown(it) || isCompound(language.capital(it))) }
+            .map { if (word.first().isUpperCase()) language.capital(it) else it }
             .filter { !isUnknown(it) || isCompound(it) }
+            .sortedByDescending { store.frequencyOf(it) }
     }
+    
+    /** With a capital letter only a common word is certain without the model: "Hochbett" is not "Höchbett", nor is "Sanne" "Sänne". */
+    private fun missingMark(other: String): Source {
+        val minFrequency = if (other.first().isUpperCase()) MIN_FREQUENCY else 1
+        return if (store.frequencyOf(other) >= minFrequency) Source.UNMARKED else Source.SLIP
+    }
+    
+    private fun isMarkSlip(word: String, other: String): Boolean = folding.fold(language.allSmall(word)) == folding.fold(language.allSmall(other))
     
     private fun neighbours(word: String): List<String> {
         if (word.length < MIN_TYPO_LENGTH) {
             return emptyList()
         }
-        val key = word.lowercase()
-        val minFrequency = if (word.length < LONG_WORD) MIN_FREQUENCY else 1
-        return store.correctionCandidates(key, setOf(key[0], key[1]))
-            .filter { candidate -> isOneSlipAway(key, candidate.lowercase()) }
+        val key = language.allSmall(word)
+        val frequency = store.frequencyOf(word)
+        val minFrequency = if (frequency > 0) maxOf(MIN_FREQUENCY, frequency * MORE_COMMON) else if (word.length < LONG_WORD) MIN_FREQUENCY else 1
+        return (store.correctionCandidates(key, setOf(key[0], key[1]) + folding.variantsOf(key[0])) + withOtherStart(key)).distinct()
+            .filter { candidate -> isOneSlipAway(key, language.allSmall(candidate)) }
             .map { it to store.frequencyOf(it) }
             .filter { it.second >= minFrequency }
             .sortedByDescending { it.second }
@@ -159,12 +183,21 @@ class ProofreadAlternatives(
             .map { it.first }
     }
     
+    /** The dictionary looks for neighbours with the same first letter only, but that one can be wrong or missing, too ("vicicleta"). */
+    private fun withOtherStart(key: String): List<String> {
+        val letters = ALPHABETS.firstOrNull { alphabet -> key.any { it in alphabet } }.orEmpty()
+        return letters.flatMap { listOf(it + key.drop(1), it + key) }.filter { store.frequencyOf(it) > 0 }.map { store.bundledCasingOf(it) ?: it }
+    }
+    
+    /** A word so rare that a common one beside it may be meant. Every dictionary contains some typing errors ("puelo", Norwegian "ike"). */
+    private fun isRare(word: String): Boolean = store.frequencyOf(word) in 1 until RARE_FREQUENCY
+    
     /** Two words without the space between them, or with a letter of the bottom row in its place ("ungefährbeiner"). */
     private fun separated(word: String): List<String> {
         val pairs = ArrayList<Pair<String, String>>()
         for (at in MIN_PART..word.length - MIN_PART) {
             pairs.add(word.take(at) to word.drop(at))
-            if (word[at].lowercaseChar() in BESIDE_SPACE) {
+            if (word[at].lowercaseChar() in language.besideSpace) {
                 pairs.add(word.take(at) to word.drop(at + 1))
             }
         }
@@ -173,7 +206,7 @@ class ProofreadAlternatives(
         return pairs.filter { (left, right) -> right.length >= MIN_PART && (capital == null || right.first().isUpperCase()) }
             .mapNotNull { (left, right) ->
                 // "Vereinsheim" is a compound the dictionary does not know, not "Vereins heim".
-                val isCompound = capital == null && left.first().isUpperCase() && isNoun(right.replaceFirstChar { it.uppercaseChar() })
+                val isCompound = capital == null && left.first().isUpperCase() && isNoun(language.capital(right))
                 if (isCompound || !isCommon(left) || !isCommon(right)) null else "$left $right" to minOf(store.frequencyOf(left), store.frequencyOf(right))
             }
             .sortedByDescending { it.second }.take(MAX_SEPARATED).map { it.first }
@@ -182,12 +215,12 @@ class ProofreadAlternatives(
     /** A noun the dictionary does not know, made of two words it knows ("Zwischenstand"). */
     private fun isCompound(word: String): Boolean = word.first().isUpperCase() && (MIN_COMPOUND_PART..word.length - MIN_COMPOUND_PART).any { at ->
         val left = word.take(at)
-        val right = word.drop(at).replaceFirstChar { it.uppercaseChar() }
+        val right = language.capital(word.drop(at))
         isNoun(right) && store.frequencyOf(right) >= MIN_FREQUENCY && store.frequencyOf(left) >= MIN_FREQUENCY
     }
     
     private fun isCommon(word: String): Boolean = store.frequencyOf(word) >= MIN_FREQUENCY &&
-        (store.bundledCasingOf(word) == word || readings(word).any { it.text == word } || word.first().isUpperCase() && store.bundledCasingOf(word) == word.lowercase())
+        (store.bundledCasingOf(word) == word || readings(word).any { it.text == word } || word.first().isUpperCase() && store.bundledCasingOf(word) == language.allSmall(word))
     
     private fun isNoun(word: String): Boolean = readings(word).any { it.text == word && it.lexeme.partOfSpeech == NOUN }
     
@@ -205,17 +238,23 @@ class ProofreadAlternatives(
         val DEGREES = setOf("POS", "CMPR", "SPRL")
         val PARTICIPLE = setOf("PTCP", "PST")
         
+        /** The functions a participle has in front of no particular word: "acheté" beside "acheter". */
+        val NEUTRAL = setOf("MASC", "SG")
+        
+        /** What a verb form says besides its person. A form that says something else about it would be just as right. */
+        val TENSES = setOf("PST", "IPFV", "FUT", "PLUP", "AOR", "PRF", "PROG", "HAB", "EVID", "NEC", "OPT", "NEG", "POT")
+        
         const val MIN_TYPO_LENGTH = 3
         const val MIN_PART = 2
         const val MAX_SEPARATED = 3
         const val MIN_COMPOUND_PART = 4
-        
-        /** The letters a finger hits that aims at the space bar. */
-        const val BESIDE_SPACE = "xcvbnm"
         const val MAX_NEIGHBOURS = 12
         
         /** A long word has so few neighbours that a rare one is worth asking for. */
         const val LONG_WORD = 8
         const val MIN_FREQUENCY = 20L
+        const val RARE_FREQUENCY = 10L
+        const val MORE_COMMON = 100L
+        val ALPHABETS = listOf(('a'..'z').toList(), ('а'..'я') + "ґђєіїјљњћџ".toList(), ('α'..'ω').toList())
     }
 }

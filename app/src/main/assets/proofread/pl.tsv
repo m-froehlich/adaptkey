@@ -1,0 +1,55 @@
+# D-673 (Proofread Panel): what proofreading knows about Polish besides the dictionary. See de.tsv for the kinds of lines.
+opening	Ten tekst jest napisany po polsku i został starannie sprawdzony. Pisownia i gramatyka są poprawne.
+title	Pan Pani Panu Panią Pana Dr Doktor Prof Profesor Wujek Ciocia Państwo
+slip	sie się
+slip	ze że
+slip	za zą
+slip	ja ją
+slip	ta tą
+slip	ta tę
+slip	tą tę
+slip	tez też
+slip	juz już
+slip	by być
+slip	sa są
+slip	moze może
+slip	morze może
+slip	może morze
+slip	prosze proszę
+slip	dziekuje dziękuję
+slip	wiec więc
+set	ze że
+set	ja ją
+set	ta tę tą
+set	też tez
+set	juz już
+set	sa są
+set	może morze
+set	bez przez
+set	od do
+set	z ze
+set	w we
+set	być bądź
+set	nad na
+set	ja mnie mi mną
+set	my nas nam nami
+set	wy was wam wami
+set	ten ta to
+set	tego tej
+set	tym tych tymi
+set	który która które którzy
+set	którego której których
+set	którym którą którymi
+set	jest są
+set	mój moja moje moi
+set	nie ni
+set	bo by
+set	siebie sobie
+capital	Pan Pani Panu Panią Pana Państwo Państwa Państwu Ty Ci Cię Ciebie Tobie Tobą Twój Twoja Twoje Twojego Twojej Was Wam Wami Wasz Wasza Wasze
+forms	near
+limit	FORM 8
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

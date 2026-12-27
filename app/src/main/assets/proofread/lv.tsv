@@ -1,0 +1,22 @@
+# D-673 (Proofread Panel): what proofreading knows about Latvian besides the dictionary. See de.tsv for the kinds of lines.
+opening	Šis teksts ir uzrakstīts latviešu valodā un rūpīgi pārbaudīts. Pareizrakstība un gramatika ir pareiza.
+title	Kungs Kundze Kungam Kundzei Dr Dakteris Daktere Prof Profesors Profesore Onkulis Tante
+slip	ka kā
+slip	kā ka
+slip	ta tā
+slip	tas tās
+slip	tās tas
+slip	sodien šodien
+slip	vins viņš
+slip	jo jau
+slip	nav na
+set	ka kā
+set	ta tā
+set	tas tās
+set	viņas viņām
+set	kad kas
+capital	Jūs Jums Jūsu Tu Tev Tevi Tavs Tava
+forms	none
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8

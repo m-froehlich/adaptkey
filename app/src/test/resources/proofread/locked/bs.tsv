@@ -1,0 +1,37 @@
+# D-673 (Proofread Panel): what proofreading knows about Bosnian besides the dictionary. See de.tsv for the kinds of lines.
+opening	Ovaj tekst napisan je na bosanskom jeziku i pažljivo je pregledan. Pravopis i gramatika su ispravni.
+title	Gospodin Gospođa Gospođica Gospodine Gospođo Dr Doktor Prof Profesor Profesorica Amidža Daidža Tetka Hadži
+slip	ce će
+slip	cu ću
+slip	sto što
+slip	zasto zašto
+slip	nesto nešto
+slip	jos još
+slip	vec već
+slip	di gdje
+slip	bi bih
+slip	bih bi
+slip	bi bismo
+slip	dali da_li
+slip	neznam ne_znam
+slip	uvjek uvijek
+slip	vrjeme vrijeme
+slip	promjeniti promijeniti
+slip	poslje poslije
+slip	prje prije
+slip	cjeli cijeli
+slip	ljepo lijepo
+slip	djete dijete
+slip	rječ riječ
+slip	razumjem razumijem
+slip	slijedeći sljedeći
+slip	uspijeh uspjeh
+set	s sa
+set	k ka
+set	u o
+set	što čega
+capital	Vi Vas Vam Vama Vaš Vaša Vaše Vaši Vašu Vašeg Vašoj Vašem Vašim Vaših Ti Tebe Tebi Tvoj
+forms	none
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8

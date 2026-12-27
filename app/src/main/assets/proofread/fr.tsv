@@ -1,0 +1,74 @@
+# D-673 (Proofread Panel): what proofreading knows about French besides the dictionary. See de.tsv for the kinds of lines.
+opening	Ce texte est écrit en français et a été relu avec soin. L'orthographe et la grammaire sont correctes.
+title	M Mme Mlle Monsieur Madame Mademoiselle Dr Docteur Professeur Maître Oncle Tante
+elision	l d j m t s n c qu jusqu lorsqu puisqu quoiqu
+slip	a à
+slip	ou où
+slip	la là
+slip	ca ça
+slip	sa ça
+slip	ces ses
+slip	ses ces
+slip	c'est s'est
+slip	s'est c'est
+slip	et est
+slip	est et
+slip	on ont
+slip	ont on
+slip	son sont
+slip	sont son
+slip	peu peut
+slip	peut peu
+slip	quand qu'en
+slip	voila voilà
+slip	deja déjà
+slip	tres très
+slip	meme même
+slip	etre être
+set	a à as ai
+set	ou où
+set	la là l'a l'as
+set	sa ça
+set	ce se
+set	et est es
+set	on ont
+set	son sont
+set	peu peut peux
+set	mes mais met mets
+set	leur leurs
+set	tout tous toute toutes
+set	quel quelle quels quelles
+set	qu'elle quelle
+set	quelque quelques
+set	prés près prêt
+set	ni n'y
+set	si s'y
+set	dans d'en
+set	sans s'en
+set	ma m'a
+set	ta t'a
+set	mon m'ont
+set	du dû
+set	sur sûr
+set	notre nôtre
+set	votre vôtre
+set	ai es est
+set	as a
+set	fais fait
+set	dois doit
+set	vais va
+set	voix voie
+set	mère maire mer
+set	je me moi
+set	tu te toi
+set	il lui le
+set	ils eux les leur
+ending	er é ez ée és ées
+ending	ait ais aient
+forms	near
+limit	FORM 8
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

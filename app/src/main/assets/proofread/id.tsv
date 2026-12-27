@@ -1,0 +1,43 @@
+# D-673 (Proofread Panel): what proofreading knows about Indonesian besides the dictionary. See de.tsv for the kinds of lines.
+opening	Teks ini ditulis dalam bahasa Indonesia dan telah diperiksa dengan teliti. Ejaan dan tata bahasanya benar.
+title	Pak Bu Bapak Ibu Mas Mbak Bang Kak Dr Dokter Prof Profesor Om Tante Paman Bibi Tuan Nyonya
+slip	dimana di_mana
+slip	kemana ke_mana
+slip	disini di_sini
+slip	disana di_sana
+slip	kesini ke_sini
+slip	sekedar sekadar
+slip	resiko risiko
+slip	nasehat nasihat
+slip	ijin izin
+slip	antri antre
+slip	praktek praktik
+slip	apotik apotek
+slip	jaman zaman
+slip	hutang utang
+slip	tau tahu
+slip	karna karena
+slip	trima terima
+slip	silahkan silakan
+slip	rubah ubah
+set	tahu tau
+set	di ke
+set	dari pada
+set	yang uang
+set	atau itu
+set	bisa biasa
+set	sudah susah
+set	oleh boleh
+set	lagi pagi
+set	kami kamu
+set	masih kasih
+set	saya daya
+set	akan makan
+capital	Anda Bapak Ibu Pak Bu Mas Mbak Kakak Adik
+forms	near
+limit	FORM 8
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

@@ -1,0 +1,53 @@
+# D-673 (Proofread Panel): what proofreading knows about Romanian besides the dictionary. See de.tsv for the kinds of lines.
+opening	Acest text este scris în limba română și a fost corectat cu grijă. Ortografia și gramatica sunt corecte.
+title	Domnul Doamna Domnișoara Dl Dna Dr Doctor Prof Profesor Profesoara Unchiul Mătușa
+slip	sa să
+slip	sa s-a
+slip	sau s-au
+slip	să s-a
+slip	si și
+slip	in în
+slip	la l-a
+slip	ma mă
+slip	cea ce-a
+slip	ia i-a
+slip	ta t-a
+slip	mai m-ai
+slip	ca că
+slip	fata față
+slip	asa așa
+slip	pana până
+slip	cand când
+slip	sunt sînt
+slip	nai n-ai
+slip	nea ne-a
+slip	nam n-am
+slip	va v-a
+set	sau s-au
+set	si și
+set	la l-a
+set	ma mă
+set	ia i-a
+set	ca că
+set	mai m-ai
+set	ne ne-a
+set	neam ne-am
+set	cea ce-a
+set	care cari
+set	e este
+set	a au
+set	am ai
+set	noi ne
+set	voi vă
+set	un o
+set	fi fii
+set	nici nicio
+set	decât de
+set	odată o
+capital	Dumneavoastră Dvs
+forms	none
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

@@ -1,0 +1,32 @@
+# D-673 (Proofread Panel): what proofreading knows about Swahili besides the dictionary. See de.tsv for the kinds of lines.
+opening	Maandishi haya yameandikwa kwa Kiswahili na yamekaguliwa kwa makini. Tahajia na sarufi ni sahihi.
+title	Bwana Bibi Bi Mama Baba Mzee Dkt Daktari Prof Profesa Mjomba Shangazi Mwalimu
+slip	hii hi
+slip	raisi rais
+slip	asanti asante
+slip	apo hapo
+slip	uyu huyu
+slip	iyo hiyo
+set	ya wa
+set	la ya
+set	cha vya
+set	kwa kwao
+set	za ya
+set	wa ya
+set	hii hizi
+set	hiyo hizo
+set	huyu hawa
+set	huyo hao
+set	hiki hivi
+set	hicho hivyo
+set	yenu wenu
+set	ni na
+set	na ni
+set	katika kati
+set	hapa hapo
+set	sana sasa
+set	bado badala
+forms	none
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8

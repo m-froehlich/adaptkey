@@ -11,7 +11,9 @@ import org.junit.jupiter.api.Test
 /** D-673: which words of a text are checked. */
 class ProofreadTextTest {
     
-    private fun sentences(text: String) = ProofreadText.sentences(text, setOf("frau", "herr"), Abbreviations.GERMAN)
+    private val language = checkNotNull(ProofreadLanguage.parse("opening\tHallo.\ntitle\tFrau Herr"))
+    
+    private fun sentences(text: String) = ProofreadText.sentences(text, language, Abbreviations.GERMAN)
     
     private fun words(text: String) = sentences(text).map { sentence -> sentence.words.map { it.text } }
     
@@ -33,7 +35,7 @@ class ProofreadTextTest {
     
     @Test
     fun `names addresses numbers and compounds with a hyphen are left out`() {
-        assertEquals(listOf(listOf("Schreib", "Frau", "an", "oder", "ruf")), words("Schreib Frau Berger an info@test.de oder ruf 0171 ABC iPhone E-Mail"))
+        assertEquals(listOf(listOf("Schreib", "Frau", "an", "oder", "ruf")), words("Schreib Frau Berger an info@test.de oder ruf 0171 ABC iPhone USB-C"))
         assertEquals(listOf(listOf("Siehe")), words("Siehe https://test.de/seite"))
     }
     
@@ -41,6 +43,28 @@ class ProofreadTextTest {
     fun `words with one wrong key in them are checked, short forms are not`() {
         assertEquals(listOf(listOf("Sie", "entschu'digen", "W8rt", "dieserStelle")), words("Sie entschu'digen W8rt dieserStelle"))
         assertEquals(listOf(listOf("Wie")), words("Wie geht's seh'n l'eau 3D B2B 24h iPhone USB-C"))
+    }
+    
+    @Test
+    fun `short forms are checked without the word in front if the language names it`() {
+        val french = checkNotNull(ProofreadLanguage.parse("opening\tBonjour.\nelision\tl qu\nset\tc'est s'est"))
+        val text = "Il dit qu'ul boit L'eau, c'est tout, aujourd'hui"
+        val words = ProofreadText.sentences(text, french, emptySet()).single().words
+        assertEquals(listOf("Il", "dit", "ul", "boit", "eau", "c'est", "tout", "aujourd'hui"), words.map { it.text })
+        words.forEach { assertEquals(it.text, text.substring(it.start, it.end)) }
+    }
+    
+    @Test
+    fun `a sign can be a letter of the language`() {
+        val ukrainian = checkNotNull(ProofreadLanguage.parse("opening\tТекст.\nsigns\t'"))
+        assertEquals(listOf("п'ять", "хвилин"), ProofreadText.sentences("п'ять хвилин", ukrainian, emptySet()).single().words.map { it.text })
+    }
+    
+    @Test
+    fun `the parts of a word with hyphens know the whole`() {
+        val words = sentences("Am Quarta-reira um").single().words
+        assertEquals(listOf(null, "Quarta-reira", "Quarta-reira", null), words.map { it.whole })
+        assertEquals(listOf(3, 10), words.filter { it.whole != null }.map { it.start })
     }
     
     @Test

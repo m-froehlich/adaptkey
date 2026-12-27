@@ -154,7 +154,7 @@ class ProofreadServiceRoboTest {
         inject(AdaptKeyService::class.java, "activeLanguage", Language.ENGLISH)
         call("showProofreadButton")
         assertTrue(row.proofreadButtonVisible)
-        inject(AdaptKeyService::class.java, "activeLanguage", Language.GREEK)
+        inject(AdaptKeyService::class.java, "activeLanguage", Language.SWAHILI)
         call("showProofreadButton")
         assertFalse("not measured", row.proofreadButtonVisible)
     }

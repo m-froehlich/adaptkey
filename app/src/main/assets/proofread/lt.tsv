@@ -1,0 +1,20 @@
+# D-673 (Proofread Panel): what proofreading knows about Lithuanian besides the dictionary. See de.tsv for the kinds of lines.
+opening	Šis tekstas parašytas lietuvių kalba ir kruopščiai patikrintas. Rašyba ir gramatika yra taisyklingos.
+title	Ponas Ponia Panelė Pone Gerbiamas Gerbiama Dr Daktaras Daktarė Prof Profesorius Dėdė Teta
+slip	as aš
+slip	is iš
+slip	uz už
+slip	cia čia
+slip	del dėl
+slip	zinau žinau
+slip	siandien šiandien
+slip	jus jūs
+slip	musu mūsų
+set	ne nė
+set	į iš
+set	mano mane
+capital	Jūs Jus Jūsų Jums Jumis Tu Tave Tavo Tau
+forms	none
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8

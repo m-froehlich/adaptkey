@@ -1,0 +1,59 @@
+# D-673 (Proofread Panel): what proofreading knows about Norwegian besides the dictionary. See de.tsv for the kinds of lines.
+opening	Denne teksten er skrevet på norsk bokmål og er nøye korrekturlest. Rettskriving og grammatikk er riktige.
+title	Herr Fru Frøken Dr Doktor Prof Professor Onkel Tante
+slip	og å
+slip	å og
+slip	nå når
+slip	hver vær
+slip	vær hver
+slip	vært verdt
+slip	enda ennå
+slip	ennå enda
+slip	ha a
+set	og å
+set	da når
+set	en et
+set	den det
+set	denne dette
+set	min mitt mine
+set	din ditt dine
+set	sin sitt sine
+set	vår vårt våre
+set	noen noe
+set	ingen intet
+set	annen annet andre
+set	all alt alle
+set	hel helt hele
+set	stor stort store
+set	de dem
+set	jeg meg
+set	du deg
+set	han ham
+set	hun henne
+set	vi oss
+set	dere deres
+set	hver vær
+set	hvert vert vært
+set	hvem hvilken
+set	enda ennå
+set	ligge legge
+set	ligger legger
+set	lå la
+set	sitte sette
+set	sitter setter
+set	satt satte
+set	lenge lenger
+set	får for
+set	går gård
+set	tror tro
+set	være vært
+set	et ett
+set	fra for
+capital	De Dem Deres
+forms	near
+limit	FORM 8
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

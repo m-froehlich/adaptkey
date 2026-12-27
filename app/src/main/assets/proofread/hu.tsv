@@ -1,0 +1,51 @@
+# D-673 (Proofread Panel): what proofreading knows about Hungarian besides the dictionary. See de.tsv for the kinds of lines.
+opening	Ez a szöveg magyarul íródott, és gondosan átnézték. A helyesírás és a nyelvtan helyes.
+title	Úr Asszony Doktor Dr Professzor Prof Kedves Tisztelt
+slip	es és
+slip	meg még
+slip	még meg
+slip	mar már
+slip	de dé
+slip	mért miért
+slip	igy így
+slip	ugy úgy
+slip	egyenlőre egyelőre
+slip	muszály muszáj
+slip	mingyárt mindjárt
+set	meg még
+set	a az
+set	ez az
+set	és is
+set	ne nem
+set	sem se
+set	ha hogy
+set	en én
+set	ki kí
+set	ezt azt
+set	ennek annak
+set	ebben abban
+set	erre arra
+set	ebből abból
+set	itt ide
+set	ott oda
+set	ban ba
+set	ben be
+set	ami amit
+set	aki akit
+set	helyett helyet
+set	mellett mellet
+set	között közt
+set	őrült örült
+set	kor kór
+set	kerek kerék
+set	vagy vagyok
+set	fel fél
+set	áll ál
+set	szólt szolt
+capital	Ön Önt Önnek Önök Önöket Önöknek Önnel Öntől Maga Magát Te Téged Neked Ti Titeket Nektek
+forms	none
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

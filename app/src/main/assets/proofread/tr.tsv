@@ -1,0 +1,34 @@
+# D-673 (Proofread Panel): what proofreading knows about Turkish besides the dictionary. See de.tsv for the kinds of lines.
+opening	Bu metin Türkçe yazılmış ve dikkatle gözden geçirilmiştir. Yazım ve dil bilgisi doğrudur.
+title	Bay Bayan Sayın Dr Doktor Prof Profesör
+locale	tr
+slip	herkez herkes
+slip	yanlız yalnız
+slip	yalnış yanlış
+slip	şöför şoför
+slip	hergün her_gün
+slip	birşey bir_şey
+slip	bişey bir_şey
+slip	hiçbirşey hiçbir_şey
+slip	herşey her_şey
+slip	süpriz sürpriz
+slip	orjinal orijinal
+slip	makina makine
+slip	egzos egzoz
+slip	traş tıraş
+set	de da
+set	ki kı
+set	mi mı
+set	mu mü
+set	ile ila
+set	var yok
+set	hala hâlâ
+set	kar kâr
+set	adet âdet
+capital	Siz Sizi Size Sizde Sizden Sizin
+forms	none
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

@@ -1,0 +1,54 @@
+# D-673 (Proofread Panel): what proofreading knows about Russian besides the dictionary. See de.tsv for the kinds of lines.
+opening	Этот текст написан на русском языке и тщательно проверен. Орфография и грамматика правильные.
+title	Господин Госпожа Доктор Профессор Дядя Тётя Тетя Г
+space	чсмить
+slip	что чтобы
+slip	чтобы что
+slip	не ни
+slip	ни не
+slip	тоже то
+slip	так также
+slip	также так
+slip	что-бы чтобы
+slip	все всё
+slip	ее её
+slip	еще ещё
+slip	нашол нашёл
+set	не ни
+set	все всё
+set	ее её
+set	еще ещё
+set	в во
+set	с со
+set	к ко
+set	о об обо
+set	из с
+set	я меня мне мной
+set	ты тебя тебе тобой
+set	мы нас нам нами
+set	вы вас вам вами
+set	этот эта это эти
+set	этого этой
+set	этом эту этим этих
+set	тот та те
+set	того той
+set	который которая которое которые
+set	которого которой
+set	мой моя моё мои
+set	был была было были
+set	себя себе собой
+set	кто кого кому кем
+set	что чего чему чем
+set	тебя тебе
+set	компания кампания
+set	одеть надеть
+set	придти прийти
+ending	тся ться
+capital	Вы Вас Вам Вами Ваш Ваша Ваше Ваши Вашу Вашего Вашей Вашему Вашем Вашим Ваших Вашими
+forms	near
+limit	FORM 8
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

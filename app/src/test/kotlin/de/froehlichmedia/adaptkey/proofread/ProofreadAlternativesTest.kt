@@ -71,7 +71,7 @@ class ProofreadAlternativesTest {
     
     @Test
     fun `letters without their marks`() {
-        assertEquals(Source.SLIP, of("moglichst")["möglichst"])
+        assertEquals(Source.UNMARKED, of("moglichst")["möglichst"])
         assertEquals(Source.SLIP, of("Aussentasche")["Außentasche"])
         // These exist without the marks, too.
         assertEquals(Source.MARK, of("futtern")["füttern"])
@@ -106,6 +106,43 @@ class ProofreadAlternativesTest {
         assertTrue("say" in words.of("says", false))
         assertEquals(Source.SLIP, words.of("isnt", false)["isn't"])
         assertEquals(Source.CONFUSED, words.of("I", false)["me"])
+    }
+    
+    @Test
+    fun `what a language file can say`() {
+        val parsed = checkNotNull(ProofreadLanguage.parse(
+            "opening\tHi.\nslip\therşey her_şey\nlimit\tFORM 6\nending\ter é ez\nforms\tnear\nlocale\ttr\ncapital\tLei\nspace\tчс"
+        ))
+        assertEquals(setOf("her şey"), parsed.oftenMeant("herşey"))
+        assertEquals(6f, parsed.limitOf(Source.FORM))
+        assertNull(parsed.limitOf(Source.TYPO))
+        assertEquals(listOf("mangé", "mangez"), parsed.soundingAlike("manger"))
+        assertEquals(emptyList<String>(), parsed.soundingAlike("maison"))
+        assertTrue(parsed.hasNearFormsOnly)
+        assertEquals("İyi", parsed.capital("iyi"))
+        assertEquals("ısı", parsed.allSmall("ISI"))
+        assertEquals(setOf("Lei"), parsed.capitals)
+        assertEquals("чс", parsed.besideSpace)
+    }
+    
+    @Test
+    fun `a wrong or missing first letter`() {
+        assertEquals(Source.TYPO, of("Xohnung")["Wohnung"])
+        assertEquals(Source.TYPO, of("ohnung")["Wohnung"])
+    }
+    
+    @Test
+    fun `every language file can be read`() {
+        val files = File("src/main/assets/proofread").listFiles().orEmpty()
+        // The others wait until the model or the dictionary is good enough, see `proofread-panel.md`.
+        val locked = File("src/test/resources/proofread/locked").listFiles().orEmpty()
+        assertEquals(26, files.size)
+        assertEquals(setOf("az", "bs", "et", "sr", "sw", "uz"), locked.map { it.nameWithoutExtension }.toSet())
+        for (file in files.toList() + locked) {
+            val parsed = ProofreadLanguage.parse(file.readText())
+            assertNotNull(parsed, file.name)
+            assertTrue(file.readLines().none { it.isNotEmpty() && !it.startsWith("#") && it.count { c -> c == '\t' } != 1 }, file.name)
+        }
     }
     
     @Test

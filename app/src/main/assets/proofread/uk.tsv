@@ -1,0 +1,22 @@
+# D-673 (Proofread Panel): what proofreading knows about Ukrainian besides the dictionary. See de.tsv for the kinds of lines.
+opening	Цей текст написаний українською мовою і ретельно перевірений. Правопис і граматика правильні.
+title	Пан Пані Пане Пана Доктор Професор Дядько Тітка
+signs	'
+space	чсмить
+slip	не ні
+slip	ні не
+slip	що щоб
+slip	щоб що
+set	не ні
+set	до від
+set	цього цієї
+set	того тієї
+set	якого якої
+set	їхній їх
+capital	Ви Вас Вам Вами Ваш Ваша Ваше Ваші Вашу Вашого Вашої Вашому Вашим Ваших Вашими
+forms	none
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

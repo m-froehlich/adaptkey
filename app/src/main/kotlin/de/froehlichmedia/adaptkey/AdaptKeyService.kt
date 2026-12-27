@@ -7144,7 +7144,7 @@ class AdaptKeyService : InputMethodService() {
         if (isLong) {
             current.note = getString(R.string.d673_truncated, text.length)
         }
-        current.sentence = 1 to ProofreadText.sentences(text, language.titles, settings.abbreviations).size
+        current.sentence = 1 to ProofreadText.sentences(text, language, settings.abbreviations).size
         val store = stores.getValue(activeLanguage)
         val folding = diacriticFoldingFor(activeLanguage)
         val abbreviations = settings.abbreviations

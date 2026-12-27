@@ -1,0 +1,71 @@
+# D-673 (Proofread Panel): what proofreading knows about Portuguese besides the dictionary. See de.tsv for the kinds of lines.
+opening	Este texto está escrito em português e foi revisto com cuidado. A ortografia e a gramática estão corretas.
+title	Sr Sra Srta Senhor Senhora Dom Dona Dr Dra Doutor Doutora Professor Professora Tio Tia
+slip	esta está
+slip	e é
+slip	é e
+slip	nao não
+slip	ja já
+slip	so só
+slip	ate até
+slip	voce você
+slip	tambem também
+slip	a à
+slip	a há
+slip	la lá
+slip	as às
+slip	mas mais
+slip	mais mas
+slip	estao estão
+slip	sao são
+slip	pais país
+slip	ai aí
+slip	por pôr
+set	esta está
+set	e é
+set	a à há
+set	as às
+set	ha há
+set	mas mais
+set	mau mal
+set	la lá
+set	so só
+set	ai aí
+set	da dá
+set	de dê
+set	por pôr
+set	pelo pêlo
+set	porque porquê
+set	que quê
+set	se si
+set	onde aonde
+set	sob sobre
+set	trás traz
+set	cem sem
+set	nos nós
+set	vos vós
+set	pode pôde
+set	tem têm
+set	vem vêm
+set	está estás estão
+set	foi foram
+set	é são
+set	era eram
+set	um uma
+set	eu me mim
+set	tu te ti
+set	lhe lhes
+set	meu minha meus minhas
+set	seu sua seus suas
+set	este esta estes estas
+set	esse essa esses essas
+set	muito muita muitos muitas
+set	todo toda todos todas
+ending	am ão
+forms	near
+limit	FORM 8
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

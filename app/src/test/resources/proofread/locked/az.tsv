@@ -1,0 +1,20 @@
+# D-673 (Proofread Panel): what proofreading knows about Azerbaijani besides the dictionary. See de.tsv for the kinds of lines.
+opening	Bu mətn Azərbaycan dilində yazılıb və diqqətlə yoxlanılıb. Orfoqrafiya və qrammatika düzgündür.
+title	Cənab Xanım Bəy Doktor Professor Əmi Dayı Xala Bibi
+locale	az
+slip	hec heç
+slip	cox çox
+slip	ucun üçün
+slip	ile ilə
+slip	ve və
+slip	bele belə
+slip	nece necə
+set	də da
+set	ki kı
+set	və ya
+set	idi imiş
+capital	Siz Sizi Sizə Sizdə Sizdən Sizin
+forms	none
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8

@@ -1,0 +1,33 @@
+# D-673 (Proofread Panel): what proofreading knows about Malay besides the dictionary. See de.tsv for the kinds of lines.
+opening	Teks ini ditulis dalam bahasa Melayu dan telah disemak dengan teliti. Ejaan dan tatabahasanya betul.
+title	Encik Puan Cik Tuan Dr Doktor Prof Profesor Pak Mak Pakcik Makcik Datuk Haji Hajah Abang Kakak
+slip	dimana di_mana
+slip	kemana ke_mana
+slip	disini di_sini
+slip	disana di_sana
+slip	kesini ke_sini
+slip	tau tahu
+slip	kerna kerana
+slip	nasehat nasihat
+slip	ijin izin
+slip	bole boleh
+set	tahu tau
+set	di ke
+set	dari daripada
+set	kepada pada
+set	bagi pagi
+set	kami kamu
+set	masih kasih
+set	saya daya
+set	akan makan
+set	boleh oleh
+set	lagi pagi
+set	sudah susah
+capital	Anda Encik Puan Pak Mak Cik
+forms	near
+limit	FORM 8
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

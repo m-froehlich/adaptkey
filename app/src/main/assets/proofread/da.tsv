@@ -1,0 +1,70 @@
+# D-673 (Proofread Panel): what proofreading knows about Danish besides the dictionary. See de.tsv for the kinds of lines.
+opening	Denne tekst er skrevet på dansk og er omhyggeligt korrekturlæst. Stavning og grammatik er korrekt.
+title	Hr Fru Frøken Dr Doktor Prof Professor Onkel Tante Moster Faster Morbror Farbror
+slip	og at
+slip	at og
+slip	nogle nogen
+slip	nogen nogle
+slip	ligge lægge
+slip	lægge ligge
+slip	hvert vært
+slip	vært hvert
+slip	vær hver
+slip	hver vær
+set	og at
+set	en et
+set	den det
+set	denne dette
+set	min mit mine
+set	din dit dine
+set	sin sit sine
+set	vores vor
+set	nogen nogle noget
+set	ingen intet
+set	anden andet andre
+set	al alt alle
+set	hel helt hele
+set	stor stort store
+set	de dem
+set	jeg mig
+set	du dig
+set	han ham
+set	hun hende
+set	vi os
+set	i jer
+set	hver vær
+set	hvert vært
+set	af ad
+set	ligge lægge
+set	ligger lægger
+set	lå lagde
+set	sidde sætte
+set	sidder sætter
+set	sad satte
+set	længe længere
+set	får for
+set	være været
+set	synes syntes
+set	kører køre
+set	lære lærer
+set	høre hører
+set	komme kommer
+set	få får
+set	gøre gør
+set	se ser
+set	give giver
+set	tage tager
+set	lave laver
+set	bruge bruger
+set	vil ville
+set	kan kunne
+set	skal skulle
+set	ene en
+capital	I De Dem Deres
+forms	near
+limit	FORM 8
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

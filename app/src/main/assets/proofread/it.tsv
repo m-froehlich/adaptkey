@@ -1,0 +1,72 @@
+# D-673 (Proofread Panel): what proofreading knows about Italian besides the dictionary. See de.tsv for the kinds of lines.
+opening	Questo testo è scritto in italiano ed è stato riletto con cura. L'ortografia e la grammatica sono corrette.
+title	Sig Signor Signora Signorina Dott Dottor Dottore Dottoressa Prof Professor Professore Professoressa Ing Avv Zio Zia
+elision	l d c s m t v n un all dell nell sull dall coll quell quest bell sant dov com cos anch
+slip	e è
+slip	è e
+slip	perche perché
+slip	poiche poiché
+slip	piu più
+slip	gia già
+slip	cosi così
+slip	puo può
+slip	sara sarà
+slip	pero però
+slip	cioe cioè
+slip	citta città
+slip	a ha
+slip	ha a
+slip	o ho
+slip	ho o
+slip	ai hai
+slip	anno hanno
+slip	hanno anno
+slip	pò po'
+slip	qual'è qual_è
+slip	un'altro un_altro
+set	e è
+set	a ha
+set	o ho
+set	ai hai
+set	anno hanno
+set	da dà
+set	la là
+set	li lì gli
+set	si sì
+set	se sé
+set	ne né
+set	di dì
+set	te tè
+set	ce c'è
+set	cè c'è
+set	c'era cera
+set	l'ho lo
+set	l'ha la
+set	m'ha ma
+set	un uno una
+set	il lo
+set	i gli
+set	al allo
+set	del dello
+set	nel nello
+set	questo questa questi queste
+set	suo sua suoi sue
+set	mio mia miei mie
+set	io me mi
+set	tu te ti
+set	noi ci
+set	voi vi
+set	lui gli
+set	loro gli
+set	sono è
+set	stato stata stati state
+set	fa fà
+set	sta sto stai
+capital	Lei Le La Suo Sua Suoi Sue Voi Vi Vostro Vostra
+forms	near
+limit	FORM 8
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

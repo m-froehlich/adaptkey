@@ -1,0 +1,34 @@
+# D-673 (Proofread Panel): what proofreading knows about Slovak besides the dictionary. See de.tsv for the kinds of lines.
+opening	Tento text je napísaný po slovensky a bol starostlivo skontrolovaný. Pravopis aj gramatika sú správne.
+title	Pán Pani Pane Pána Pánovi Slečna Dr Doktor Prof Profesor Strýko Ujo Teta
+slip	by byť
+slip	byť by
+slip	som sme
+slip	ze že
+slip	je jej
+slip	si sú
+slip	sú su
+slip	mi my
+slip	my mi
+slip	vi vy
+set	by byť
+set	biť byť
+set	byt byť
+set	bil bol
+set	mi my
+set	vi vy
+set	ze že
+set	s z
+set	so zo
+set	toho tej
+set	tým tými
+set	ktorého ktorej
+set	na nad
+set	ako aká
+capital	Vy Vás Vám Vami Váš Vaša Vaše Vašu Vášho Vašej Ty Ťa Ti Tebe Teba Tebou Tvoj Tvoja Tvoje
+forms	none
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

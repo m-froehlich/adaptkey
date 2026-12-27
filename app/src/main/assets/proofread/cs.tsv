@@ -1,0 +1,43 @@
+# D-673 (Proofread Panel): what proofreading knows about Czech besides the dictionary. See de.tsv for the kinds of lines.
+opening	Tento text je napsán česky a byl pečlivě zkontrolován. Pravopis i mluvnice jsou správné.
+title	Pan Paní Pane Pana Panu Slečna Dr Doktor Prof Profesor Strýc Teta
+slip	by být
+slip	být by
+slip	mě mně
+slip	mně mě
+slip	ze že
+slip	je ji
+slip	ji jí
+slip	jí ji
+slip	jsi si
+slip	si jsi
+slip	sem jsem
+slip	jsem sem
+slip	se ze
+slip	ze se
+set	by být
+set	byt být
+set	bít být
+set	bil byl
+set	mě mně
+set	ji jí
+set	jsi si
+set	sem jsem
+set	ze že
+set	se ze
+set	s z
+set	vy by
+set	ví vy
+set	mi my
+set	vi vy
+set	toho té
+set	tom tou
+set	kterého které
+set	bych by
+capital	Vy Vás Vám Vámi Váš Vaše Vaši Vašeho Vaší Vašem Ty Tě Ti Tobě Tebe Tebou Tvůj Tvoje
+forms	none
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5

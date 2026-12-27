@@ -1,0 +1,65 @@
+# D-673 (Proofread Panel): what proofreading knows about Spanish besides the dictionary. See de.tsv for the kinds of lines.
+opening	Este texto está escrito en español y ha sido revisado con cuidado. La ortografía y la gramática son correctas.
+title	Sr Sra Srta Señor Señora Señorita Don Doña Dr Dra Doctor Doctora Profesor Profesora Tío Tía
+slip	esta está
+slip	estas estás
+slip	mas más
+slip	si sí
+slip	tu tú
+slip	el él
+slip	mi mí
+slip	se sé
+slip	solo sólo
+slip	aun aún
+slip	como cómo
+slip	que qué
+slip	cuando cuándo
+slip	donde dónde
+slip	ay hay
+slip	haber a
+slip	e he
+slip	a ha
+slip	halla haya
+set	esta está ésta
+set	mas más
+set	si sí
+set	tu tú
+set	el él
+set	mi mí
+set	se sé
+set	te té
+set	de dé
+set	como cómo
+set	que qué
+set	quien quién
+set	cuando cuándo
+set	donde dónde
+set	cual cuál
+set	porque porqué
+set	hay ahí ay
+set	haya halla
+set	haber ver
+set	hecho echo
+set	a ha
+set	he e
+set	as has
+set	valla vaya
+set	tubo tuvo
+set	sino si
+set	un uno una
+set	es son
+set	era eran
+set	hola ola
+set	yo me mí
+set	tú te ti
+set	le les lo la
+set	nos nosotros
+set	sus su
+capital	Usted Ustedes Ud Uds
+forms	near
+limit	FORM 8
+limit	SLIP 4
+limit	CONFUSED 6
+limit	CASING 8
+limit	TYPO 4.5
+limit	SPACE 4.5
