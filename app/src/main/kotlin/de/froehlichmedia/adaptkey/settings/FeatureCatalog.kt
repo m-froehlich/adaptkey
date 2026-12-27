@@ -58,8 +58,8 @@ object FeatureCatalog {
             Entry(R.string.d89_f16_title, R.string.d89_f16_desc),
             Entry(R.string.d89_f48_title, R.string.d89_f48_desc),
             Entry(R.string.d89_f15_title, R.string.d89_f15_desc),
-            // D-673: proofreading stands in the first section below the next-word prediction, on the user's explicit call. Its
-            // description names the languages, so a further language changes it. 43 entries became 44.
+            // D-673: proofreading stands in the first section below the next-word prediction, on the user's explicit call. In
+            // the six languages it does not know yet, the description of that language says so. 43 entries became 44.
             Entry(R.string.d89_f51_title, R.string.d89_f51_desc),
         )),
         Section(R.string.d89_cat_02_title, listOf(
