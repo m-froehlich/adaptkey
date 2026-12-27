@@ -466,6 +466,10 @@
     <string name="keyboard_setup_enable_summary">AdaptKey’ni tizimning klaviatura sozlamalarida yoqing</string>
     <string name="keyboard_setup_switch_title">AdaptKey’ga o‘tish</string>
     <string name="keyboard_setup_switch_summary">AdaptKey’ni klaviaturangiz sifatida tanlang</string>
+    <string name="try_it_out_hint">AdaptKey’ni sinab ko‘rish uchun shu yerga yozing</string>
+    <string name="try_it_out_status_ready">AdaptKey faol — har bir sozlama bu maydonda darhol ishlaydi</string>
+    <string name="tab_try_it_out">Sinab ko‘rish</string>
+    <string name="tab_setup">Sozlash</string>
     <string name="d644_keyboard_skin_title">Klaviatura ko‘rinishi</string>
     <string name="d644_keyboard_skin_summary">Tugmalar, takliflar paneli va panellarning ko‘rinishi. Original AdaptKey – klassik ko‘rinish; Gboard uslubi yumshoqroq ranglar, dumaloqroq tugmalar va ajratilgan Enter tugmasidan foydalanadi.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

@@ -643,6 +643,14 @@ class AdaptKeyService : InputMethodService() {
     private var incognitoFlagField = false
     private var incognitoEffective = false
     
+    // D-671: whether the focused field is one of this app's own - in the try-it-out field, incognito does not
+    // pin the extra row (see IncognitoPolicy.pinsRow).
+    private var incognitoOwnField = false
+    private val incognitoRowPinned: Boolean
+        get() = IncognitoPolicy.pinsRow(
+            IncognitoPolicy.State(incognitoSessionOn, incognitoFieldOverrideOff, incognitoFlagField), incognitoOwnField
+        )
+    
     // D-669-followup (user call 2026-12-21): the deactivation tap must not close the extra row
     // instantly - the row would slide away (180 ms) before the button's un-pressed background ever
     // registers, and the user could not see that the toggle actually answered. The close is therefore
@@ -3169,6 +3177,7 @@ class AdaptKeyService : InputMethodService() {
         // pressed state and the view's touch-learning gate are pushed from here so they are correct
         // even before the view (re)presents.
         incognitoFlagField = IncognitoPolicy.isFlagged(info?.imeOptions ?: 0)
+        incognitoOwnField = info?.packageName == packageName
         incognitoFieldOverrideOff = false
         incognitoEffective = IncognitoPolicy.State(incognitoSessionOn, incognitoFieldOverrideOff, incognitoFlagField).effective
         // D-669-followup: a scheduled deactivation close belongs to the OLD field's tap moment - the new
@@ -3178,7 +3187,7 @@ class AdaptKeyService : InputMethodService() {
         // D-675-followup: the log sink's suppression follows the field state at every entry.
         refreshIncognitoDiagnosticSuppression()
         extraRow?.incognitoActive = incognitoEffective
-        extraRow?.swipeDownSuspended = incognitoEffective
+        extraRow?.swipeDownSuspended = incognitoRowPinned
         if (incognitoEffective) {
             diag("AdaptKey") {
                 "onStartInput: incognito effective - flag=$incognitoFlagField session=$incognitoSessionOn " +
@@ -6833,8 +6842,8 @@ class AdaptKeyService : InputMethodService() {
         // D-669: while incognito is effective the row is pinned - the toggle is its only off-switch, so
         // the swipe-down row-close step moves nothing. Deliberately only on the ordinary surfaces: the
         // emoji panel's own D-507 escape (straight to the dismissal step) still works, a pinned mode
-        // must not trap the keyboard's own dismissal path.
-        if (incognitoEffective && surface != InputSurface.EMOJI) {
+        // must not trap the keyboard's own dismissal path. D-671: nor does the app's own try-it-out field pin it.
+        if (incognitoRowPinned && surface != InputSurface.EMOJI) {
             return
         }
         if (extraRow?.isOpen == true && surface != InputSurface.EMOJI) {
@@ -6861,10 +6870,14 @@ class AdaptKeyService : InputMethodService() {
     /**
      * §48: the extra row's gear button - launches [SettingsActivity], the same `launchFromKeyboard`
      * mechanism already used for the onboarding calibration/model-import screens. D-187: no longer closes
-     * the row - see [closeExtraRow]'s own KDoc.
+     * the row - see [closeExtraRow]'s own KDoc. D-671: opens the setup tab; single-top, so a tap while typing
+     * in the settings app's own try-it-out field switches the running screen instead of stacking a second one.
      */
     private fun openSettingsAppFromExtraRow() {
-        launchFromKeyboard(SettingsActivity::class.java)
+        launchFromKeyboard(SettingsActivity::class.java) {
+            addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra(SettingsActivity.EXTRA_SHOW_SETUP, true)
+        }
     }
     
     /**
@@ -6967,7 +6980,7 @@ class AdaptKeyService : InputMethodService() {
         incognitoEffective = IncognitoPolicy.State(incognitoSessionOn, incognitoFieldOverrideOff, incognitoFlagField).effective
         keyboardView?.touchLearningFieldAllowed = !incognitoEffective
         extraRow?.incognitoActive = incognitoEffective
-        extraRow?.swipeDownSuspended = incognitoEffective
+        extraRow?.swipeDownSuspended = incognitoRowPinned
         // D-675-followup: a mid-field toggle changes the log sink's suppression with the mode.
         refreshIncognitoDiagnosticSuppression()
         if (incognitoEffective) {

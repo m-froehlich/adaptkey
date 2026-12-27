@@ -466,6 +466,10 @@
     <string name="keyboard_setup_enable_summary">Activați AdaptKey în setările de tastatură ale sistemului</string>
     <string name="keyboard_setup_switch_title">Comută la AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Alegeți AdaptKey ca tastatură</string>
+    <string name="try_it_out_hint">Scrieți aici pentru a încerca AdaptKey</string>
+    <string name="try_it_out_status_ready">AdaptKey este activă — fiecare setare se aplică imediat în acest câmp</string>
+    <string name="tab_try_it_out">Încercați</string>
+    <string name="tab_setup">Configurați</string>
     <string name="d644_keyboard_skin_title">Aspectul tastaturii</string>
     <string name="d644_keyboard_skin_summary">Aspectul tastelor, al barei de sugestii și al panourilor. Original AdaptKey este aspectul clasic; stilul Gboard folosește culori mai blânde, taste mai rotunjite și o tastă Enter evidențiată.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

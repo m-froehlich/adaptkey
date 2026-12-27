@@ -525,6 +525,10 @@
     <string name="keyboard_setup_enable_summary">Ενεργοποιήστε το AdaptKey στις ρυθμίσεις πληκτρολογίου του συστήματος</string>
     <string name="keyboard_setup_switch_title">Εναλλαγή στο AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Επιλέξτε το AdaptKey ως πληκτρολόγιό σας</string>
+    <string name="try_it_out_hint">Πληκτρολογήστε εδώ για να δοκιμάσετε το AdaptKey</string>
+    <string name="try_it_out_status_ready">Το AdaptKey είναι ενεργό — κάθε ρύθμιση εφαρμόζεται αμέσως σε αυτό το πεδίο</string>
+    <string name="tab_try_it_out">Δοκιμή</string>
+    <string name="tab_setup">Ρύθμιση</string>
     <string name="d644_keyboard_skin_title">Εμφάνιση πληκτρολογίου</string>
     <string name="d644_keyboard_skin_summary">Η εμφάνιση των πλήκτρων, της γραμμής προτάσεων και των πάνελ. Το Original AdaptKey είναι η κλασική εμφάνιση· το στυλ Gboard χρησιμοποιεί πιο απαλά χρώματα, πιο στρογγυλά πλήκτρα και τονισμένο πλήκτρο Enter.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

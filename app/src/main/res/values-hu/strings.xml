@@ -466,6 +466,10 @@
     <string name="keyboard_setup_enable_summary">Kapcsolja be az AdaptKey-t a rendszer billentyűzetbeállításaiban</string>
     <string name="keyboard_setup_switch_title">Váltás AdaptKey-re</string>
     <string name="keyboard_setup_switch_summary">Válassza az AdaptKey-t billentyűzetként</string>
+    <string name="try_it_out_hint">Írjon ide az AdaptKey kipróbálásához</string>
+    <string name="try_it_out_status_ready">Az AdaptKey aktív — ebben a mezőben minden beállítás azonnal érvényesül</string>
+    <string name="tab_try_it_out">Kipróbálás</string>
+    <string name="tab_setup">Beállítás</string>
     <string name="d644_keyboard_skin_title">Billentyűzet megjelenése</string>
     <string name="d644_keyboard_skin_summary">A billentyűk, a javaslatsáv és a panelek megjelenése. Az Original AdaptKey a klasszikus megjelenés; a Gboard stílus lágyabb színeket, kerekebb billentyűket és kiemelt Enter billentyűt használ.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

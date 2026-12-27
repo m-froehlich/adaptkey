@@ -466,6 +466,10 @@
     <string name="keyboard_setup_enable_summary">AdaptKey\'i sistem klavye ayarlarında açın</string>
     <string name="keyboard_setup_switch_title">AdaptKey\'e geç</string>
     <string name="keyboard_setup_switch_summary">AdaptKey\'i klavyeniz olarak seçin</string>
+    <string name="try_it_out_hint">AdaptKey\'i denemek için buraya yazın</string>
+    <string name="try_it_out_status_ready">AdaptKey etkin — her ayar bu alanda hemen geçerli olur</string>
+    <string name="tab_try_it_out">Deneyin</string>
+    <string name="tab_setup">Ayarlayın</string>
     <string name="d644_keyboard_skin_title">Klavye görünümü</string>
     <string name="d644_keyboard_skin_summary">Tuşların, öneri çubuğunun ve panellerin görünümü. Original AdaptKey, klasik görünümdür; Gboard stili daha yumuşak renkler, daha yuvarlak tuşlar ve vurgulu bir Enter tuşu kullanır.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

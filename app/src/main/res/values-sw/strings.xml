@@ -466,6 +466,10 @@
     <string name="keyboard_setup_enable_summary">Washa AdaptKey katika mipangilio ya kibodi ya mfumo</string>
     <string name="keyboard_setup_switch_title">Badili hadi AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Chagua AdaptKey kama kibodi yako</string>
+    <string name="try_it_out_hint">Andika hapa ili kujaribu AdaptKey</string>
+    <string name="try_it_out_status_ready">AdaptKey inatumika — kila mpangilio hufanya kazi papo hapo katika sehemu hii</string>
+    <string name="tab_try_it_out">Jaribu</string>
+    <string name="tab_setup">Sanidi</string>
     <string name="d644_keyboard_skin_title">Mwonekano wa kibodi</string>
     <string name="d644_keyboard_skin_summary">Mwonekano wa vitufe, upau wa mapendekezo na paneli. Original AdaptKey ni mwonekano wa kawaida; mtindo wa Gboard hutumia rangi laini zaidi, vitufe vya mviringo zaidi na kitufe cha Enter kilichoangaziwa.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

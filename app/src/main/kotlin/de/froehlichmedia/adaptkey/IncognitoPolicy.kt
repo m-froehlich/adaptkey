@@ -64,6 +64,17 @@ object IncognitoPolicy {
     }
     
     /**
+     * Whether [state] pins the extra row open, so that swiping down neither closes it nor hides the
+     * keyboard. The app's own try-it-out field (D-671) is the exception: it is flagged, but the gesture must
+     * be possible to try there. A manual session pins the row everywhere.
+     *
+     * @param ownField whether the focused field belongs to AdaptKey itself
+     */
+    fun pinsRow(state: State, ownField: Boolean): Boolean {
+        return state.effective && (state.sessionOn || !ownField)
+    }
+    
+    /**
      * The extra row's toggle tap, per the confirmed state model (2026-12-21): the tap always flips the
      * *effective* mode, and where the mode came from decides what the tap moves.
      *

@@ -466,6 +466,10 @@
     <string name="keyboard_setup_enable_summary">Įjunkite AdaptKey sistemos klaviatūros nustatymuose</string>
     <string name="keyboard_setup_switch_title">Perjungti į AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Pasirinkite AdaptKey kaip savo klaviatūrą</string>
+    <string name="try_it_out_hint">Rašykite čia ir išbandykite AdaptKey</string>
+    <string name="try_it_out_status_ready">AdaptKey aktyvi — kiekvienas nustatymas šiame lauke pritaikomas iškart</string>
+    <string name="tab_try_it_out">Išbandyti</string>
+    <string name="tab_setup">Nustatyti</string>
     <string name="d644_keyboard_skin_title">Klaviatūros išvaizda</string>
     <string name="d644_keyboard_skin_summary">Klavišų, pasiūlymų juostos ir skydelių išvaizda. Original AdaptKey – klasikinė išvaizda; Gboard stilius naudoja švelnesnes spalvas, apvalesnius klavišus ir paryškintą Enter klavišą.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

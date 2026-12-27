@@ -9,20 +9,20 @@ import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
 import de.froehlichmedia.adaptkey.AdaptKeyService
 
-/** What the settings root's keyboard-setup row offers. */
+/** What the keyboard-setup card of [TryItOutView] offers. */
 enum class KeyboardSetupState {
-    /** AdaptKey is not an enabled input method: the row opens the system keyboard settings. */
+    /** AdaptKey is not an enabled input method: the card opens the system keyboard settings. */
     ENABLE,
     
-    /** AdaptKey is enabled but not the current keyboard: the row opens the input-method picker. */
+    /** AdaptKey is enabled but not the current keyboard: the card opens the input-method picker. */
     SWITCH,
     
-    /** AdaptKey is the current keyboard: the row is hidden. */
+    /** AdaptKey is the current keyboard: nothing left to do. */
     DONE
 }
 
 /**
- * Reads whether AdaptKey is enabled / the current keyboard, for the settings root's setup row. Both reads
+ * Reads whether AdaptKey is enabled / the current keyboard, for the setup card. Both reads
  * are cheap (an in-process list and one secure setting) and safe on the main thread.
  */
 object KeyboardSetup {

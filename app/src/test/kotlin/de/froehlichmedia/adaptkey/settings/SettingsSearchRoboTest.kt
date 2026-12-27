@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.settings
 
+import android.content.Intent
 import android.os.Looper
 import android.view.MenuItem
 import android.view.View
@@ -41,7 +42,9 @@ class SettingsSearchRoboTest {
         // No calibration offer dialog over the root page.
         PreferenceManager.getDefaultSharedPreferences(RuntimeEnvironment.getApplication()).edit()
             .putBoolean(SettingsStore.KEY_CALIBRATION_OFFERED, true).commit()
-        controller = Robolectric.buildActivity(SettingsActivity::class.java).setup()
+        val intent = Intent(RuntimeEnvironment.getApplication(), SettingsActivity::class.java)
+            .putExtra(SettingsActivity.EXTRA_SHOW_SETUP, true)
+        controller = Robolectric.buildActivity(SettingsActivity::class.java, intent).setup()
         activity = controller.get()
         awaitIndex()
     }
@@ -55,11 +58,8 @@ class SettingsSearchRoboTest {
         assertNotNull("index not built", activity.searchIndex)
     }
 
-    /** The root page's titles: the keyboard-setup row (visible here - no IME is enabled in the test
-     *  environment) first, then one entry per screen. */
-    private fun rootTitles(): List<String> =
-        listOf(activity.getString(R.string.keyboard_setup_enable_title)) +
-            SettingsScreens.all.map { activity.getString(it.titleRes) }
+    /** The root page's titles: one entry per screen. */
+    private fun rootTitles(): List<String> = SettingsScreens.all.map { activity.getString(it.titleRes) }
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
 

@@ -466,6 +466,10 @@
     <string name="keyboard_setup_enable_summary">Slå AdaptKey til i systemets tastaturindstillinger</string>
     <string name="keyboard_setup_switch_title">Skift til AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Vælg AdaptKey som dit tastatur</string>
+    <string name="try_it_out_hint">Skriv her for at prøve AdaptKey</string>
+    <string name="try_it_out_status_ready">AdaptKey er aktivt — alle indstillinger virker med det samme i dette felt</string>
+    <string name="tab_try_it_out">Prøv</string>
+    <string name="tab_setup">Konfigurer</string>
     <string name="d644_keyboard_skin_title">Tastaturudseende</string>
     <string name="d644_keyboard_skin_summary">Udseendet af tasterne, forslagslinjen og panelerne. Original AdaptKey er det klassiske udseende; Gboard-stil bruger blødere farver, rundere taster og en fremhævet Enter-tast.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

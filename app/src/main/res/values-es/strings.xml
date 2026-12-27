@@ -466,6 +466,10 @@
     <string name="keyboard_setup_enable_summary">Activa AdaptKey en los ajustes de teclado del sistema</string>
     <string name="keyboard_setup_switch_title">Cambiar a AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Elige AdaptKey como tu teclado</string>
+    <string name="try_it_out_hint">Escribe aquí para probar AdaptKey</string>
+    <string name="try_it_out_status_ready">AdaptKey está activo — cada ajuste se aplica al instante en este campo</string>
+    <string name="tab_try_it_out">Probar</string>
+    <string name="tab_setup">Configurar</string>
     <string name="d644_keyboard_skin_title">Aspecto del teclado</string>
     <string name="d644_keyboard_skin_summary">El aspecto de las teclas, la barra de sugerencias y los paneles. Original AdaptKey es el aspecto clásico; el estilo Gboard usa colores más suaves, teclas más redondeadas y una tecla Intro destacada.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

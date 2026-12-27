@@ -14,7 +14,6 @@ import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
@@ -26,9 +25,9 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.InputMethodManager
 import android.widget.ArrayAdapter
 import android.widget.CheckedTextView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
@@ -41,6 +40,10 @@ import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.FragmentManager
 import androidx.core.animation.doOnEnd
 import androidx.core.content.ContextCompat
+import androidx.core.content.pm.PackageInfoCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.preference.ListPreference
 import androidx.preference.Preference
@@ -53,6 +56,7 @@ import androidx.preference.SwitchPreferenceCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.tabs.TabLayout
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
 import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
@@ -62,7 +66,9 @@ import de.froehlichmedia.adaptkey.touch.TypingPattern
 /**
  * Settings entry point for the configurable parameters (C-01 … C-09).
  * 
- * Hosts the {@code androidx.preference} settings hierarchy (a root page listing [SettingsScreens], each
+ * D-671: two tabs above a version footer - "Try it out" ([TryItOutView], the start tab) and "Set up".
+ * 
+ * The latter hosts the {@code androidx.preference} settings hierarchy (a root page listing [SettingsScreens], each
  * sub-screen pushed onto the back stack in the same activity) and is wired as both the launcher activity
  * and the IME settings activity (see {@code res/xml/method.xml}). The controls write to the default shared
  * preferences, which {@link SettingsStore} reads back and the running keyboard applies live. C-05
@@ -101,6 +107,86 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         }
     }
     
+    // D-671: back on the try-it-out tab leaves the app; without this it would pop the hidden setup tab's
+    // sub-screens unseen.
+    private val leaveOnBack = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            finish()
+        }
+    }
+    
+    private lateinit var tabs: TabLayout
+    private lateinit var tryItOut: TryItOutView
+    private lateinit var settingsContainer: View
+    private lateinit var versionFooter: TextView
+    
+    /** Whether the setup tab (the settings hierarchy) is the shown one. */
+    internal val isSetupShown: Boolean
+        get() = tabs.selectedTabPosition == TAB_SETUP
+    
+    /** Shows the selected tab's content and lets the toolbar, back and the keyboard follow it. */
+    private fun showSelectedTab() {
+        val setup = isSetupShown
+        if (setup) {
+            tryItOut.onLeft()
+        } else {
+            searchItem?.collapseActionView()
+        }
+        tryItOut.isVisible = !setup
+        settingsContainer.isVisible = setup
+        leaveOnBack.isEnabled = !setup && supportFragmentManager.backStackEntryCount > 0
+        updateToolbar()
+        if (setup) {
+            settingsFragment()?.takeIf { it.isResumed }?.onShown()
+        } else {
+            tryItOut.onShown()
+        }
+    }
+    
+    private fun selectSetupTab() {
+        tabs.selectTab(tabs.getTabAt(TAB_SETUP))
+    }
+    
+    /** Title, up arrow and search follow the shown tab and, on the setup tab, the shown screen. */
+    private fun updateToolbar() {
+        val screen = shownScreen.takeIf { isSetupShown }
+        title = getString(screen?.titleRes ?: R.string.settings_title)
+        supportActionBar?.setDisplayHomeAsUpEnabled(screen != null)
+        searchItem?.isVisible = isSetupShown && screen == null
+    }
+    
+    /** The installed build's version name and code, read live like the Info screen's version entry. */
+    private fun versionText(): String {
+        val info = packageManager.getPackageInfo(packageName, 0)
+        return "${getString(R.string.app_name)} ${info.versionName} (${PackageInfoCompat.getLongVersionCode(info)})"
+    }
+    
+    /** Hides the footer while the keyboard is open, which leaves the room to the content. */
+    private fun updateFooter(insets: WindowInsetsCompat?) {
+        val keyboardOpen = insets?.isVisible(WindowInsetsCompat.Type.ime()) == true
+        if (versionFooter.isVisible == keyboardOpen) {
+            versionFooter.isVisible = !keyboardOpen
+        }
+    }
+    
+    private fun setUpInsets() {
+        val shell = findViewById<View>(R.id.settings_shell)
+        // Edge-to-edge: the insets arrive here. Where the system resizes the window itself, they are already
+        // consumed and nothing is padded twice.
+        ViewCompat.setOnApplyWindowInsetsListener(shell) { v, insets ->
+            val bottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.ime()).bottom
+            v.updatePadding(bottom = bottom)
+            updateFooter(insets)
+            insets
+        }
+        // Fully consumed insets are not dispatched on older versions; there the resize is the only cue.
+        shell.addOnLayoutChangeListener { v, _, top, _, bottom, _, oldTop, _, oldBottom ->
+            if (bottom - top != oldBottom - oldTop) {
+                v.post { updateFooter(ViewCompat.getRootWindowInsets(v)) }
+            }
+        }
+    }
+    
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
@@ -108,6 +194,24 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         // set here.
         title = getString(R.string.settings_title)
         onBackPressedDispatcher.addCallback(this, closeSearchOnBack)
+        onBackPressedDispatcher.addCallback(this, leaveOnBack)
+        tabs = findViewById(R.id.settings_tabs)
+        tryItOut = findViewById(R.id.try_it_out)
+        settingsContainer = findViewById(R.id.settings_container)
+        versionFooter = findViewById(R.id.settings_version_footer)
+        versionFooter.text = versionText()
+        setUpInsets()
+        if (savedInstanceState?.getInt(STATE_TAB) == TAB_SETUP) {
+            selectSetupTab()
+        }
+        showSelectedTab()
+        tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) = showSelectedTab()
+            
+            override fun onTabUnselected(tab: TabLayout.Tab) = Unit
+            
+            override fun onTabReselected(tab: TabLayout.Tab) = Unit
+        })
         pendingSearchQuery = savedInstanceState?.getString(STATE_SEARCH_QUERY)
         SettingsSearchIndex.load(this) { index ->
             if (!isDestroyed) {
@@ -120,7 +224,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 .beginTransaction()
                 .replace(R.id.settings_container, SettingsFragment())
                 .commit()
-            openDeepLink(intent)
+            showRequestedPage(intent)
         }
     }
     
@@ -131,13 +235,22 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             // Restores the root entries while the root is still the shown page.
             searchItem?.collapseActionView()
             supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
-            openDeepLink(intent)
         }
+        showRequestedPage(intent)
+    }
+    
+    /** Shows what [intent] asks for: the setup tab as it stands, one of its sub-screens, or nothing particular. */
+    private fun showRequestedPage(intent: Intent) {
+        if (intent.getBooleanExtra(EXTRA_SHOW_SETUP, false)) {
+            selectSetupTab()
+        }
+        openDeepLink(intent)
     }
     
     /** Direct entry into a sub-screen (e.g. from a settings search); back still leads to the root. */
     private fun openDeepLink(intent: Intent) {
         SettingsScreens.byId(intent.getStringExtra(EXTRA_SCREEN))?.let { screen ->
+            selectSetupTab()
             openScreen(screen, intent.getStringExtra(EXTRA_PREFERENCE_KEY))
         }
     }
@@ -156,12 +269,13 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             .commit()
     }
     
-    /** Called by the resumed [SettingsFragment]: toolbar title, up arrow and search field follow the shown screen. */
+    /**
+     * Called by the resumed [SettingsFragment], also while its tab is hidden: toolbar title, up arrow and
+     * search field follow the shown screen.
+     */
     internal fun onScreenShown(screen: SettingsScreen?) {
         shownScreen = screen
-        title = getString(screen?.titleRes ?: R.string.settings_title)
-        supportActionBar?.setDisplayHomeAsUpEnabled(screen != null)
-        searchItem?.isVisible = screen == null
+        updateToolbar()
         // The root never comes back showing results of a search that is no longer open.
         if (screen == null && searchItem?.isActionViewExpanded != true) {
             rootFragment()?.showRootEntries()
@@ -203,8 +317,8 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 return true
             }
         })
-        item.isVisible = shownScreen == null
         searchItem = item
+        updateToolbar()
         pendingSearchQuery?.let { query ->
             pendingSearchQuery = null
             item.expandActionView()
@@ -215,15 +329,18 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
     
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        outState.putInt(STATE_TAB, tabs.selectedTabPosition)
         val item = searchItem
         if (item != null && item.isActionViewExpanded) {
             outState.putString(STATE_SEARCH_QUERY, (item.actionView as SearchView).query.toString())
         }
     }
     
+    private fun settingsFragment(): SettingsFragment? =
+        supportFragmentManager.findFragmentById(R.id.settings_container) as? SettingsFragment
+    
     /** The root page's fragment, if it is the one shown. */
-    private fun rootFragment(): SettingsFragment? =
-        (supportFragmentManager.findFragmentById(R.id.settings_container) as? SettingsFragment)?.takeIf { it.isRoot }
+    private fun rootFragment(): SettingsFragment? = settingsFragment()?.takeIf { it.isRoot }
     
     private fun refreshSearchResults() {
         val item = searchItem ?: return
@@ -250,6 +367,20 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         openDeepLink(intentFor(this, item.screen, item.preferenceKey))
     }
     
+    override fun onResume() {
+        super.onResume()
+        tryItOut.refresh()
+    }
+    
+    // The input-method picker is a dialog over this activity, so choosing a keyboard there does not pass
+    // through onResume - the regained window focus is the cue to re-check the setup card instead.
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            tryItOut.refresh()
+        }
+    }
+    
     companion object {
         /** [SettingsScreen.id] of the sub-screen to open directly. */
         const val EXTRA_SCREEN = "de.froehlichmedia.adaptkey.settings.EXTRA_SCREEN"
@@ -257,22 +388,20 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         /** Optional preference key to scroll to (and briefly highlight) within [EXTRA_SCREEN]. */
         const val EXTRA_PREFERENCE_KEY = "de.froehlichmedia.adaptkey.settings.EXTRA_PREFERENCE_KEY"
         
+        /** Whether to show the setup tab instead of the start tab, leaving its current screen as it is. */
+        const val EXTRA_SHOW_SETUP = "de.froehlichmedia.adaptkey.settings.EXTRA_SHOW_SETUP"
+        
         private const val STATE_SEARCH_QUERY = "search_query"
+        private const val STATE_TAB = "tab"
+        
+        // The tab's position in activity_settings.xml; the start tab is the first one.
+        private const val TAB_SETUP = 1
         
         /** @return an intent opening [screen] (above the root page), scrolled to [preferenceKey] if given */
         fun intentFor(context: Context, screen: SettingsScreen, preferenceKey: String? = null): Intent =
             Intent(context, SettingsActivity::class.java)
                 .putExtra(EXTRA_SCREEN, screen.id)
                 .putExtra(EXTRA_PREFERENCE_KEY, preferenceKey)
-    }
-    
-    // The input-method picker is a dialog over this activity, so choosing a keyboard there does not pass
-    // through onResume - the regained window focus is the cue to re-check the setup row instead.
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) {
-            (supportFragmentManager.findFragmentById(R.id.settings_container) as? SettingsFragment)?.refreshKeyboardSetup()
-        }
     }
     
     /**
@@ -286,13 +415,6 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             const val ARG_SCREEN = "screen"
             const val ARG_PREFERENCE_KEY = "preference_key"
             private const val STATE_PENDING_CONTACTS_TOGGLE = "pending_contacts_toggle"
-            
-            /** The keyboard-setup row's key; never persisted. */
-            const val KEY_KEYBOARD_SETUP = "keyboard_setup"
-            
-            // Ahead of every XML preference (those are numbered from 0 as they are added); small enough to
-            // sort first, far from Int.MIN_VALUE so Preference.compareTo's subtraction cannot overflow.
-            private const val KEYBOARD_SETUP_ORDER = -1000
             
             /** The [LabeledSeekBarPreference]s: key to (labels array, values array); also indexed by the settings search. */
             internal val LABELED_SLIDERS: Map<String, Pair<Int, Int>> = mapOf(
@@ -415,8 +537,6 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             val screen = screen
             if (screen == null) {
                 buildRootScreen()
-                // The Enable/Switch-to-AdaptKey row sits at the top of the root page only.
-                addKeyboardSetupRow()
                 return
             }
             setPreferencesFromResource(screen.xmlRes, rootKey)
@@ -931,63 +1051,6 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         }
         
         /**
-         * Adds the keyboard-setup row at the very top of the root screen: a plain, non-persisted
-         * [Preference] built here rather than in XML, so it never reaches the stored settings or the
-         * backup and only the root shows it. [refreshKeyboardSetup] fills in its text and visibility.
-         */
-        private fun addKeyboardSetupRow() {
-            val row = Preference(requireContext()).apply {
-                key = KEY_KEYBOARD_SETUP
-                order = KEYBOARD_SETUP_ORDER
-                isPersistent = false
-                isVisible = false
-                icon = GlyphIconDrawable(requireContext(), "⌨")
-                setOnPreferenceClickListener {
-                    onKeyboardSetupClicked()
-                    true
-                }
-            }
-            preferenceScreen.addPreference(row)
-            refreshKeyboardSetup()
-        }
-        
-        /**
-         * Re-reads whether AdaptKey is enabled and selected and updates the setup row: "Enable AdaptKey"
-         * while it is not an enabled input method, "Switch to AdaptKey" while another keyboard is the
-         * current one, hidden once AdaptKey is in use.
-         */
-        fun refreshKeyboardSetup() {
-            val row = findPreference<Preference>(KEY_KEYBOARD_SETUP) ?: return
-            val context = context ?: return
-            val (titleRes, summaryRes) = when (KeyboardSetup.current(context)) {
-                KeyboardSetupState.ENABLE -> R.string.keyboard_setup_enable_title to R.string.keyboard_setup_enable_summary
-                KeyboardSetupState.SWITCH -> R.string.keyboard_setup_switch_title to R.string.keyboard_setup_switch_summary
-                KeyboardSetupState.DONE -> {
-                    row.isVisible = false
-                    return
-                }
-            }
-            val title = getString(titleRes)
-            row.title = SpannableString(title).apply {
-                setSpan(ForegroundColorSpan(ContextCompat.getColor(context, R.color.link_text)), 0, title.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
-                setSpan(StyleSpan(Typeface.BOLD), 0, title.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
-            }
-            row.summary = getString(summaryRes)
-            row.isVisible = true
-        }
-        
-        private fun onKeyboardSetupClicked() {
-            val context = requireContext()
-            when (KeyboardSetup.current(context)) {
-                KeyboardSetupState.ENABLE -> runCatching {
-                    startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
-                }
-                KeyboardSetupState.SWITCH -> context.getSystemService(InputMethodManager::class.java)?.showInputMethodPicker()
-                KeyboardSetupState.DONE -> refreshKeyboardSetup()
-            }
-        }
-        
-        /**
          * D-407/D-408: wires a [LabeledSeekBarPreference]'s [LabeledSeekBarPreference.labels]/
          * [LabeledSeekBarPreference.values] from the given string-array resources - shared by every such
          * slider in this screen (C-22 autocorrect, D-352 word splitting, D-391 cross-word merge) rather than
@@ -1023,10 +1086,8 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             // keyboardSideToggleListener's own KDoc.
             preferenceManager.sharedPreferences
                 ?.registerOnSharedPreferenceChangeListener(keyboardSideToggleListener)
-            (activity as? SettingsActivity)?.onScreenShown(screen)
-            if (screen == null) {
-                maybeOfferCalibration()
-            }
+            val host = activity as? SettingsActivity
+            host?.onScreenShown(screen)
             // D-237: refreshes after returning from CalibrationActivity with a newly (or re-)chosen style -
             // onCreatePreferences() alone would only ever show whatever was current the moment the screen
             // was first built.
@@ -1035,7 +1096,16 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             // the install state only ever changes via the separate Tier3ModelActivity, so returning from it
             // must re-bind this row's view to pick up a fresh Tier3ModelStorage.isModelInstalled() read.
             findPreference<Tier3ModelPreference>("c06_model")?.refresh()
-            refreshKeyboardSetup()
+            if (host?.isSetupShown == true) {
+                onShown()
+            }
+        }
+        
+        /** The resumed screen became visible to the user: on resume, or when its tab is switched to (D-671). */
+        internal fun onShown() {
+            if (screen == null) {
+                maybeOfferCalibration()
+            }
             
             // D-685: the accident moment is the swipe LEAVING the app - the re-show of the newest
             // unconsumed change on return is the undo offer exactly when it is needed (plan §3).

@@ -466,6 +466,10 @@
     <string name="keyboard_setup_enable_summary">Aktifkan AdaptKey di setelan keyboard sistem</string>
     <string name="keyboard_setup_switch_title">Beralih ke AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Pilih AdaptKey sebagai keyboard Anda</string>
+    <string name="try_it_out_hint">Ketik di sini untuk mencoba AdaptKey</string>
+    <string name="try_it_out_status_ready">AdaptKey aktif — setiap pengaturan langsung berlaku di kolom ini</string>
+    <string name="tab_try_it_out">Coba</string>
+    <string name="tab_setup">Siapkan</string>
     <string name="d644_keyboard_skin_title">Tampilan keyboard</string>
     <string name="d644_keyboard_skin_summary">Tampilan tombol, bilah saran, dan panel. Original AdaptKey adalah tampilan klasik; gaya Gboard memakai warna lebih lembut, tombol lebih bulat, dan tombol Enter yang disorot.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

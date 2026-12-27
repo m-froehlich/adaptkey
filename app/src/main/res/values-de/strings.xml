@@ -528,6 +528,10 @@
     <string name="keyboard_setup_enable_summary">AdaptKey in den System-Tastatureinstellungen einschalten</string>
     <string name="keyboard_setup_switch_title">Zu AdaptKey wechseln</string>
     <string name="keyboard_setup_switch_summary">AdaptKey als Tastatur auswählen</string>
+    <string name="try_it_out_hint">Hier tippen, um AdaptKey auszuprobieren</string>
+    <string name="try_it_out_status_ready">AdaptKey ist aktiv – jede Einstellung wirkt in diesem Feld sofort</string>
+    <string name="tab_try_it_out">Ausprobieren</string>
+    <string name="tab_setup">Einrichten</string>
     <string name="d644_keyboard_skin_title">Tastatur-Design</string>
     <string name="d644_keyboard_skin_summary">Das Aussehen der Tasten, der Vorschlagsleiste und der Panels. Original AdaptKey ist das klassische Design; der Gboard-Stil nutzt weichere Farben, rundere Tasten und eine farbig hervorgehobene Enter-Taste.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

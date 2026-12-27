@@ -466,6 +466,10 @@
     <string name="keyboard_setup_enable_summary">Lülita AdaptKey süsteemi klaviatuuriseadetes sisse</string>
     <string name="keyboard_setup_switch_title">Vaheta AdaptKey vastu</string>
     <string name="keyboard_setup_switch_summary">Vali AdaptKey oma klaviatuuriks</string>
+    <string name="try_it_out_hint">AdaptKey proovimiseks kirjuta siia</string>
+    <string name="try_it_out_status_ready">AdaptKey on aktiivne — iga seade mõjub sellel väljal kohe</string>
+    <string name="tab_try_it_out">Proovi</string>
+    <string name="tab_setup">Seadista</string>
     <string name="d644_keyboard_skin_title">Klaviatuuri välimus</string>
     <string name="d644_keyboard_skin_summary">Klahvide, soovituste riba ja paneelide välimus. Original AdaptKey on klassikaline välimus; Gboardi stiil kasutab pehmemaid värve, ümaramaid klahve ja esiletõstetud sisestusklahvi.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

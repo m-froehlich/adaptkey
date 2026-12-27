@@ -466,6 +466,10 @@
     <string name="keyboard_setup_enable_summary">Укључите AdaptKey у системским подешавањима тастатуре</string>
     <string name="keyboard_setup_switch_title">Пребаци на AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Изаберите AdaptKey као своју тастатуру</string>
+    <string name="try_it_out_hint">Пишите овде да испробате AdaptKey</string>
+    <string name="try_it_out_status_ready">AdaptKey је активан — свако подешавање одмах делује у овом пољу</string>
+    <string name="tab_try_it_out">Испробавање</string>
+    <string name="tab_setup">Подешавање</string>
     <string name="d644_keyboard_skin_title">Изглед тастатуре</string>
     <string name="d644_keyboard_skin_summary">Изглед тастера, траке са предлозима и панела. Original AdaptKey је класични изглед; Gboard стил користи блаже боје, заобљеније тастере и истакнути тастер Enter.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

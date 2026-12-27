@@ -601,6 +601,10 @@
     <string name="keyboard_setup_enable_summary">Turn on AdaptKey in the system keyboard settings</string>
     <string name="keyboard_setup_switch_title">Switch to AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Choose AdaptKey as your keyboard</string>
+    <string name="try_it_out_hint">Type here to try AdaptKey</string>
+    <string name="try_it_out_status_ready">AdaptKey is active — every setting applies live in this field</string>
+    <string name="tab_try_it_out">Try it out</string>
+    <string name="tab_setup">Set up</string>
     <string name="d644_keyboard_skin_title">Keyboard skin</string>
     <string name="d644_keyboard_skin_summary">The look of the keys, suggestion bar and panels. Original AdaptKey is the classic look; Gboard style uses softer colours, rounder keys and an accent-coloured Enter key.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

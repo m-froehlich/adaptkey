@@ -466,6 +466,10 @@
     <string name="keyboard_setup_enable_summary">Uključite AdaptKey u postavkama tipkovnice sustava</string>
     <string name="keyboard_setup_switch_title">Prebaci na AdaptKey</string>
     <string name="keyboard_setup_switch_summary">Odaberite AdaptKey kao svoju tipkovnicu</string>
+    <string name="try_it_out_hint">Pišite ovdje da isprobate AdaptKey</string>
+    <string name="try_it_out_status_ready">AdaptKey je aktivan — svaka postavka odmah djeluje u ovom polju</string>
+    <string name="tab_try_it_out">Isprobavanje</string>
+    <string name="tab_setup">Postavljanje</string>
     <string name="d644_keyboard_skin_title">Izgled tipkovnice</string>
     <string name="d644_keyboard_skin_summary">Izgled tipki, trake s prijedlozima i ploča. Original AdaptKey je klasični izgled; Gboard stil koristi mekše boje, zaobljenije tipke i istaknutu tipku Enter.</string>
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>

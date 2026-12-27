@@ -57,6 +57,19 @@ class IncognitoPolicyTest {
     }
     
     @Test
+    fun `an effective mode pins the row, except in the app's own flagged field`() {
+        val flagged = IncognitoPolicy.State(sessionOn = false, fieldOverrideOff = false, flagged = true)
+        assertTrue(IncognitoPolicy.pinsRow(flagged, ownField = false))
+        assertFalse(IncognitoPolicy.pinsRow(flagged, ownField = true))
+        // A manual session pins everywhere, whether or not the field is flagged.
+        assertTrue(IncognitoPolicy.pinsRow(flagged.copy(sessionOn = true), ownField = true))
+        assertTrue(IncognitoPolicy.pinsRow(flagged.copy(sessionOn = true, flagged = false), ownField = true))
+        // Without an effective mode nothing is pinned.
+        assertFalse(IncognitoPolicy.pinsRow(flagged.copy(fieldOverrideOff = true), ownField = false))
+        assertFalse(IncognitoPolicy.pinsRow(flagged.copy(flagged = false), ownField = false))
+    }
+    
+    @Test
     fun `the session wins over a per-field override`() {
         val state = IncognitoPolicy.State(
             sessionOn = true, fieldOverrideOff = true, flagged = true

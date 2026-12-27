@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.settings
 
+import android.content.Intent
 import androidx.appcompat.app.ActionBar
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
@@ -139,8 +140,7 @@ class SettingsHierarchyRoboTest {
         
         assertTrue(SettingsScreens.all.size in 5..9)
         assertEquals(SettingsScreens.all.map { it.id },
-            (0 until root.preferenceCount).map { root.getPreference(it).key }
-                .filterNot { it == SettingsActivity.SettingsFragment.KEY_KEYBOARD_SETUP })
+            (0 until root.preferenceCount).map { root.getPreference(it).key })
         for (screen in SettingsScreens.all) {
             assertEquals(screen, SettingsScreens.screenForKey(context, SettingsScreens.entriesOf(context, screen).last().key))
         }
@@ -148,7 +148,8 @@ class SettingsHierarchyRoboTest {
     
     @Test
     fun `an entry opens its screen with title and up arrow, and up returns to the root`() {
-        val activity = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        val intent = Intent(context, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_SHOW_SETUP, true)
+        val activity = Robolectric.buildActivity(SettingsActivity::class.java, intent).setup().get()
         val root = shownFragment(activity)
         root.findPreference<Preference>(SettingsScreens.CORRECTION.id)!!.performClick()
         
