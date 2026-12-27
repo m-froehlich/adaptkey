@@ -1,8 +1,9 @@
 # AdaptKey — Plan: RGI Emoji Dataset (D-664)
 
-**Status: IMPLEMENTIERT (2026-12-20, History §699, v1.5.51) — device acceptance pending (the §7
-checklist); the plan stays here until the user confirms, then moves to done with the
-ABGESCHLOSSEN header.**
+**Status: DONE — implemented 2026-12-20 (History §699, v1.5.51). The 2026-12-20 device feedback to
+this panel became the reorg round `emoji-panel-reorg.md` (D-666, device-confirmed, done), and the
+RGI panel has been in device use since. Closed and moved to done on the user's instruction,
+2026-12-27.**
 
 Origin: GitHub issue #38 (2026-12-16, besenstue) — "could you please add more emojis. For example
 the saluting face emoji and other colours than the yellow ones"; the follow-up names Melting Face,

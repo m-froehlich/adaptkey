@@ -1,10 +1,12 @@
 # AdaptKey — Plan: Dictionary Word Forms (word families with case, number and gender, all 32 languages, D-688)
 
-**Status: OPEN — plan created 2026-12-24 (D-688). Discussed with the user in three rounds on the same day; the user's
-decisions are listed in §1. M1 (tools and format), M2 (app foundation), M4 (consumers) and M5 (procedure) are implemented, M3
-(German); the app code is complete. M6 (the other languages) has four rounds, M7 is prepared: everything lies in `main` and reaches the users with the push. Results
-and open points in §5. `llm-integration.md` (planned for 1.6.0) needs M1 to M3 of this
-plan for its dictionary query.**
+**Status: DONE — plan created 2026-12-24 (D-688). Discussed with the user in three rounds on the same day; the user's
+decisions are listed in §1. M1 (tools and format), M2 (app foundation), M3 (German pilot data), M4 (consumers) and
+M5 (procedure) are implemented; M6 (the other languages) ran all four rounds on 2026-12-25, M7 (bundling) merged
+everything into `main` as 1.6.3 the same day. The public push is the user's own release action, not a step of this
+plan. Accepted residuals: the Finnish declined participles (end of M6) and the unmeasured memory/load of the largest
+packs on the phone (M7). `llm-integration.md` (planned for 1.6.0) needs M1 to M3 of this
+plan for its dictionary query. Closed and moved to done on the user's instruction, 2026-12-27.**
 
 ---
 
@@ -635,9 +637,8 @@ A Tagalog treebank word that is unknown is mostly English ("report, team"), whic
 - Compatibility check with the installer of 1.5.48 (last F-Droid version) and 1.5.61: import of every new pack, then
   update to the new app, then the hint and the import with an equal version.
 - Phone: load time and memory with the largest packs (ru, fi, uk, pl, it).
-- The user pushes. From that moment old app versions load the new packs too.
 
-**Implemented 2026-12-25, not pushed.**
+**Implemented 2026-12-25.**
 - Merged into `main` with version 1.6.3, no conflicts, full suite green.
 - All 31 packs have version **74**, above every test pack, and data level 2; English is version 8. No checksums, `catalog-checksum-verification.md` has not landed.
 - **Ledger:** Q20 (form layer) for all 32. Q19 (links) for all but English. Q21 (invented forms) only for German and Polish, the only ones whose list was

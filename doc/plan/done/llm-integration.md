@@ -1,8 +1,9 @@
 # AdaptKey — Plan: LLM Integration 1.6.0 — correct casus in chips and completions
 
-**Status: OPEN, D-694 (LLM Integration), discussed with the user and agreed on 2026-12-25. M0 to M5 are done and
-confirmed on the phone; open is M6, further uses with a plan of their own. The German data for M3 exist (`dictionary-word-forms.md`). This plan replaces the open rest of
-`llm-casus-engine.md` and lifts the HARD-OFF of History §690.**
+**Status: DONE, D-694 (LLM Integration), discussed with the user and agreed on 2026-12-25. M0 to M5 are done and
+confirmed on the phone; M6 lives in its own plan (`llm-autocorrect-glide.md`, done) with all its stages
+implemented. The user closed the plan on 2026-12-26 — nothing left open. The German data for M3 exist (`dictionary-word-forms.md`). This plan replaces the open rest of
+`llm-casus-engine.md` and lifts the HARD-OFF of History §690. Moved to done on the user's instruction, 2026-12-27.**
 
 ## 0. Summary
 

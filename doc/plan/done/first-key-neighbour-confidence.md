@@ -1,7 +1,8 @@
 # AdaptKey — Plan: First-Key Neighbour Confidence (Ersttasten-Slips mit hoher Konfidenz still korrigieren)
 
-**Status: OFFEN — Umsetzung abgeschlossen: Code + Unit-Tests grün (2026-11-30, 2102 Tests,
-v1.4.17/versionCode 653), assembleDebug grün; Geräteabnahme (§7) offen.**
+**Status: ABGESCHLOSSEN — Umsetzung abgeschlossen: Code + Unit-Tests grün (2026-11-30, 2102 Tests,
+v1.4.17/versionCode 653), assembleDebug grün. Eine eigene Geräteabnahme (§7) ist nicht dokumentiert;
+auf Nutzer-Anweisung 2026-12-27 nach `done/` verschoben.**
 
 Origin: Nutzer-Anfrage (2026-11-30) — der Nutzer tippt mit dem linken Zeigefinger (Muster-Tippzonen
 entsprechend verschoben) und verliert trotzdem dauerhaft Wörter wie `"Ofeffer"` statt `"Pfeffer"`:

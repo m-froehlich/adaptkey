@@ -1,9 +1,11 @@
 # AdaptKey — Plan: the mini-LLM decides close cases of glide typing and autocorrect
 
-**Status: OPEN, D-695 (LLM Choice for Glide). Stage 1 (glide) is implemented in version 1.6.7; feedback comes from the community. Stage
-2 (a brake for autocorrect) is implemented in 1.6.8, device test passed on 2026-12-26. Both work in further languages since 1.6.10 (D-697, §7).
+**Status: DONE, D-695 (LLM Choice for Glide). All stages are implemented: Stage 1 (glide) in version 1.6.7, Stage
+2 (a brake for autocorrect) in 1.6.8, device test passed on 2026-12-26. Both work in further languages since 1.6.10 (D-697, §7).
 Stage 3 (equally close corrections), swapped letters (§6) and the case of nouns in five Slavic languages (§7.3) are implemented in 1.6.12
-(D-698); device test passed on 2026-12-26, except for the Slavic languages, which the user does not speak.** This is the plan announced under M6 of `llm-integration.md`, which owns the
+(D-698); device test passed on 2026-12-26, except for the Slavic languages, which the user does not speak. The one open point (§3.3) is the
+community feedback on glide quality and battery, which may never arrive — it is evaluation, not implementation work, and can start its own
+plan if it ever comes. Closed and moved to done on the user's instruction, 2026-12-27.** This is the plan announced under M6 of `llm-integration.md`, which owns the
 model, the queue, the time limits and the LLM switch.
 
 ## 1. Idea

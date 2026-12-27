@@ -1,6 +1,6 @@
 # AdaptKey — Plan: Modell übertragen — Qwen3-0.6B-Base (GGUF/llama.cpp) ersetzt SmolLM2 (ONNX/ORT)
 
-**Status: SUPERSEDED IN TEILEN (2026-12-14, D-654, plan `llm-casus-engine.md`) + die Geräte-Runden
+**Status: ABGESCHLOSSEN (2026-12-27 auf Nutzer-Anweisung nach `done/` verschoben) — SUPERSEDED IN TEILEN (2026-12-14, D-654, plan `llm-casus-engine.md`) + die Geräte-Runden
 1-8 dokumentiert — der Modell-Transfer selbst ist abgeschlossen und Gerät-verifiziert bis
 1.5.31/715; die Rolle des LLMs wurde gepivotet: die freien Next-Word-Chips sind GESTRICHEN und
 die Casus-Inflektion der gelieferten Chips ist KERNBESTANDTEIL des nächsten Releases (§3.8s
@@ -44,7 +44,10 @@ Die Geräte-Runden (alle im Nutzer-Log von Google Keep verifiziert; M1-M6 wie un
 Die Modell-Evaluation daneben (Gemma licence:gemma + gated → Plan-Regel-FAIL; EuroLLM-1.7B
 Apache-2.0 mit dem besten faktischen Deutsch, aber langsamer; Salamandra Apache-2.0 nur 2B/7B;
 die Flach-Kontext-Grenze gilt für alle kleinen Modelle — der Kasus-Hebel ist die Inflektion,
-nicht der Modellwechsel).**
+nicht der Modellwechsel). Abschluss: der Modell-Transfer ist komplett und Gerät-verifiziert
+(bis 1.5.31/715); der Next-Word-Task ist gestrichen, die Casus-Umsetzung lebt im Nachfolgeplan
+`llm-casus-engine.md` (done), dessen offener Rest in `llm-integration.md` (offen) liegt; die
+FIM-Frage liegt bei `qwen3-fim-infill.md` (offen). Nichts in diesem Plan ist mehr umzusetzen.**
 
 Origin: Nutzer-Auftrag (2026-12-12, übergeben per `scratchpad/modell-uebertragen-handoff.md` aus dem
 Vorgänger-Chat der D-641-Geräterunde): „Man braucht nicht unbedingt ein stärkeres Modell. Man braucht

@@ -1,6 +1,7 @@
 # AdaptKey — Plan: English Ledger Catch-Up (en)
 
-**Status: OFFEN — Runde 5 (Q04/en) IMPLEMENTED 2026-12-03, Commit ohne Push (§623): die
+**Status: ABGESCHLOSSEN (2026-12-27 auf Nutzer-Anweisung nach `done/` verschoben; alle fünf Runden
+geschlossen, ausgeliefert mit v1.4.24 am 2026-12-03) — Runde 5 (Q04/en) IMPLEMENTED 2026-12-03, Commit ohne Push (§623): die
 Paradigma-Vervollständigung ist gefahren — Scope zuerst bestätigt (complete-existing-lemmas-only,
 §322/D-322; korrigierte Arithmetik **37 → 42**, der Chip „38 → 43" stammte von vor Runde 2s
 `n`-Entscheidung). Die Ratio-Sanity je Guide Q03/Q04 reproduziert D-422s §368-Records exakt
@@ -62,7 +63,10 @@ Klassen, 936 KEEP / 7.582 RETAG / 0 Drops, Q18/en `x` → en 27 → 31. **Bewuss
 (Nutzer-Vorgabe, alle 5 Runden): version.txt/Reseed-Bump und APK** — nach D-578 erreicht die
 Asset-Änderung Bestandsinstallationen erst mit der Abschluss-Reseed-Runde vor dem nächsten
 Release. Benanntes Residual der Runde 3: 2.343 Prefix-OK-Links nicht roh-bestätigt (94,5 %
-sind es) — Material für Runde 4 (Q06)/Mint-Sweep.**
+sind es) — in Runde 4 (Q06) adressiert und dokumentiert. Abschlussstand: alle fünf Runden
+geschlossen (Q18/en `x`, Q03/en `x`, Q06/en `x`, Q04/en `x`; Q07/en als dokumentiertes `n`),
+en 42 : de 44, die Abschluss-Reseed (version.txt 6 → 7, App 1.4.22/658) gefahren und mit
+v1.4.24 ausgeliefert.**
 
 Origin: Nutzer-Anfrage (2026-12-01, Rest-Credits der Woche) — den gebündelten englischen
 Wortschatz anhand des Quality Ledgers auf das deutsche Niveau hieven. Der Nutzer unterscheidet

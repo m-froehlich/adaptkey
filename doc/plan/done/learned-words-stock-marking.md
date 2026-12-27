@@ -1,6 +1,7 @@
 # AdaptKey — Plan: Marking Learned Words That Are In Stock (D-691)
 
-**Status: IMPLEMENTED — 2026-12-24 (D-691), checked by tests and by the user on the phone; section 6 (D-692) not yet there. Requested by the user while handing in
+**Status: DONE — 2026-12-24 (D-691), checked by tests and by the user on the phone; section 6 (D-692) implemented 2026-12-25, checked by tests, not yet on the phone. Closed and moved to
+done on the user's instruction, 2026-12-27. Requested by the user while handing in
 their learned words for `dictionary-word-forms.md`.**
 
 ## 1. Problem

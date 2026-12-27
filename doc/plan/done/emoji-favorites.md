@@ -1,8 +1,9 @@
 # AdaptKey — Plan: Emoji Favorites (D-665)
 
-**Status: IMPLEMENTIERT (2026-12-20, History §700, v1.5.52) — device acceptance pending (the §7
-checklist); the plan stays here until the user confirms, then moves to done with the
-ABGESCHLOSSEN header.**
+**Status: DONE — implemented 2026-12-20 (History §700, v1.5.52). The V1 mechanics documented below
+were reworked one round later by the panel reorg (D-666, `emoji-panel-reorg.md`, done,
+device-confirmed in 1.5.53), whose device round also covered the favourites. Closed and moved to
+done on the user's instruction, 2026-12-27.**
 
 Origin: the same planning chat as `emoji-rgi-dataset.md` (GitHub issue #38's organization
 follow-up). The user's requirement, quoted: "Das muss übersichtlich angeboten werden mit guten
