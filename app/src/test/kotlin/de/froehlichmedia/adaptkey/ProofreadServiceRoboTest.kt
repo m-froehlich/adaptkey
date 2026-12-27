@@ -11,7 +11,9 @@ import android.view.View
 import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.ExtractedText
 import android.view.inputmethod.ExtractedTextRequest
+import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
+import de.froehlichmedia.adaptkey.dictionary.PendingLearnStore
 import de.froehlichmedia.adaptkey.dictionary.WordEntry
 import de.froehlichmedia.adaptkey.emoji.EmojiDatasetLoader
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
@@ -48,6 +50,7 @@ class ProofreadServiceRoboTest {
     private class FakeNative : LlamaNwpEngine.Native {
         
         val sentences = ArrayList<String>()
+        var preferred = setOf("dass", "Kindern")
         var closed = 0
         
         override fun loadModel(path: String, nCtx: Int, nThreads: Int): Boolean = true
@@ -56,7 +59,7 @@ class ProofreadServiceRoboTest {
         
         override fun scoreSentence(before: String, sentence: String, variants: List<SentenceVariant>, budgetMs: Int, request: Int): FloatArray {
             sentences.add(sentence)
-            return floatArrayOf(LlamaNwpEngine.STATUS_OK) + variants.map { if (it.word == "dass" || it.word == "Kindern") 9f else -9f }
+            return floatArrayOf(LlamaNwpEngine.STATUS_OK) + variants.map { if (it.word in preferred) 9f else -9f }
         }
         
         override fun cancelScoring(request: Int) = Unit
@@ -107,7 +110,7 @@ class ProofreadServiceRoboTest {
     
     private fun field(name: String): Any? = AdaptKeyService::class.java.getDeclaredField(name).apply { isAccessible = true }.get(service)
     
-    private fun inject(owner: Class<*>, name: String, value: Any) {
+    private fun inject(owner: Class<*>, name: String, value: Any?) {
         owner.getDeclaredField(name).apply { isAccessible = true }.set(service, value)
     }
     
@@ -247,5 +250,82 @@ class ProofreadServiceRoboTest {
         assertEquals(View.VISIBLE, panel.visibility)
         actions.onApply()
         assertEquals(text, content)
+    }
+    
+    private val store get() = field("dictionaryStore") as DictionaryStore
+    
+    private fun count(previous: String, word: String) = store.learnedBigramFrequency(previous, word)
+    
+    /** Learns the second sentence as if it had been typed. */
+    private fun typeSecondSentence() {
+        inject(AdaptKeyService::class.java, "previousWord", null)
+        inject(AdaptKeyService::class.java, "previousPreviousWord", null)
+        inject(AdaptKeyService::class.java, "dictionaryStore", (field("stores") as Map<*, *>)[Language.GERMAN])
+        listOf("Kinder", "Kindern", "und", "den").forEach { store.putWord(WordEntry(it, 1000L)) }
+        listOf("Wir", "gehen", "mit", "den", "Kinder", "und", "dem", "Wrnde").forEach { call("learnWord", it) }
+    }
+    
+    @Test
+    fun `an applied correction replaces what was learned, and the undo brings it back`() {
+        typeSecondSentence()
+        repeat(2) { store.learnContext("Kinder", "den", "mit") }
+        assertEquals(listOf(3L, 0L, 1L), listOf(count("den", "Kinder"), count("den", "Kindern"), count("Kinder", "und")))
+        proofread()
+        assertEquals("nothing is learned before the text is applied", 3L, count("den", "Kinder"))
+        actions.onApply()
+        assertEquals("only this one time is taken back", listOf(2L, 1L), listOf(count("den", "Kinder"), count("den", "Kindern")))
+        assertEquals(listOf(0L, 1L), listOf(count("Kinder", "und"), count("Kindern", "und")))
+        assertEquals("the words of the model do not count as typed", null, store.learnedCasingOf("Kindern"))
+        assertEquals("pasted", 0L, count("hoffe", "dass"))
+        call("undoProofreading")
+        assertEquals(text, content)
+        assertEquals(listOf(3L, 0L, 1L, 0L), listOf(count("den", "Kinder"), count("den", "Kindern"), count("Kinder", "und"), count("Kindern", "und")))
+    }
+    
+    @Test
+    fun `a word typed in the panel counts like any other typed word`() {
+        typeSecondSentence()
+        assertEquals(1, PendingLearnStore.count(service, "Wrnde"))
+        proofread()
+        actions.onFocus(text.indexOf("Wrnde"))
+        actions.onEdit()
+        type("blorx")
+        actions.onEditDone()
+        actions.onApply()
+        assertEquals(0, PendingLearnStore.count(service, "Wrnde"))
+        assertEquals(1, PendingLearnStore.count(service, "Blorx"))
+        assertNull(store.learnedCasingOf("Blorx"))
+    }
+    
+    @Test
+    fun `an unknown word kept against its correction is learned at once`() {
+        typeSecondSentence()
+        native.preferred += "Wende"
+        store.putWord(WordEntry("Wende", 1000L))
+        proofread()
+        actions.onFocus(text.indexOf("Wrnde"))
+        assertEquals("Wende", reviewed().words.last().correction)
+        actions.onChoose(ProofreadReview.Choice.ORIGINAL)
+        // A known word that is kept says nothing new.
+        actions.onFocus(text.indexOf("Kinder"))
+        actions.onChoose(ProofreadReview.Choice.ORIGINAL)
+        actions.onClose()
+        assertEquals("Wrnde", store.learnedCasingOf("Wrnde"))
+        assertNull(store.learnedCasingOf("Kinder"))
+        assertEquals(1L, count("den", "Kinder"))
+    }
+    
+    @Test
+    fun `an incognito field neither learns nor forgets`() {
+        typeSecondSentence()
+        inject(AdaptKeyService::class.java, "isPasswordField", true)
+        proofread()
+        actions.onApply()
+        assertEquals(listOf(1L, 0L), listOf(count("den", "Kinder"), count("den", "Kindern")))
+    }
+    
+    private fun reviewed(): ProofreadReview {
+        val current = checkNotNull(field("proofreading"))
+        return current.javaClass.getDeclaredField("review").apply { isAccessible = true }.get(current) as ProofreadReview
     }
 }

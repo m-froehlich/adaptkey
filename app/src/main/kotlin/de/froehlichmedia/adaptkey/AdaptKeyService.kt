@@ -179,6 +179,7 @@ import de.froehlichmedia.adaptkey.proofread.ProofreadChecker
 import de.froehlichmedia.adaptkey.proofread.ProofreadField
 import de.froehlichmedia.adaptkey.proofread.ProofreadFinding
 import de.froehlichmedia.adaptkey.proofread.ProofreadLanguage
+import de.froehlichmedia.adaptkey.proofread.ProofreadLearning
 import de.froehlichmedia.adaptkey.proofread.ProofreadPanelView
 import de.froehlichmedia.adaptkey.proofread.ProofreadReview
 import de.froehlichmedia.adaptkey.proofread.ProofreadRun
@@ -4691,6 +4692,7 @@ class AdaptKeyService : InputMethodService() {
         // D-673: the panel belongs to the field; without applying, nothing is written.
         closeProofreading()
         proofreadUndo = null
+        fieldLearnings = emptyList()
         // D-142: catches leaving a login field WITHOUT pressing Enter (e.g. tapping an on-screen "Login"
         // button) - must run before the connection below is torn down, and before composing is cleared.
         // D-416: the field being left no longer needs any comparable A-12 cleanup - the deferred auto-space
@@ -7088,8 +7090,10 @@ class AdaptKeyService : InputMethodService() {
     
     private var proofreading: Proofreading? = null
     
-    /** What the last proofreading has written: the text after it, and the changes that lead back. */
-    private var proofreadUndo: Pair<String, List<ProofreadReview.Change>>? = null
+    /** What the last proofreading has done: the text after it, the changes that lead back, and the way back in the dictionary. */
+    private class ProofreadUndo(val applied: String, val changes: List<ProofreadReview.Change>, val learning: List<() -> Unit>)
+    
+    private var proofreadUndo: ProofreadUndo? = null
     
     /** The language files read so far; without one the language cannot be proofread. */
     private val proofreadLanguages = HashMap<Language, ProofreadLanguage?>()
@@ -7271,9 +7275,133 @@ class AdaptKeyService : InputMethodService() {
         return true
     }
     
+    /**
+     * Learns and forgets what follows from the corrections that go into the field, see [ProofreadLearning]. Words of the mini-LLM only
+     * change the word sequences; a word the user has typed counts like any other typed word.
+     *
+     * @return the way back, step by step
+     */
+    private fun learnFromProofreading(current: Proofreading): List<() -> Unit> {
+        if (learningSuppressed) {
+            return emptyList()
+        }
+        val before = fieldLearnings
+        val back = ArrayList<() -> Unit>()
+        back.add { fieldLearnings = before }
+        inLearningOf(stores.getValue(activeLanguage)) { store ->
+            val known = before.map { if (it.store === store) it.record else null }
+            val learned = known.map { ProofreadLearning.InContext(it?.word.orEmpty(), it?.previousWord, it?.previousPreviousWord) }
+            val kept: MutableList<FieldLearning?> = before.toMutableList()
+            fieldLearnings = emptyList()
+            for (step in ProofreadLearning.plan(current.review.text, current.review.words, learned)) {
+                val old = step.learned?.let { known[it] }
+                if (!step.isReplaced && old != null) {
+                    val new = step.words.single()
+                    moveContext(old, new)
+                    back.add { moveContext(old.copy(previousWord = new.previous, previousPreviousWord = new.beforePrevious), learned[step.learned]) }
+                    kept[step.learned] = FieldLearning(old.copy(previousWord = new.previous, previousPreviousWord = new.beforePrevious), store)
+                    continue
+                }
+                if (old != null) {
+                    takeBack(old)
+                    back.add { giveBack(old) }
+                    kept[step.learned] = null
+                }
+                for (word in step.words) {
+                    val record = if (step.isTyped) learnInContext(word) else learnContextOf(word)
+                    record?.let { back.add { takeBack(it) } }
+                }
+            }
+            fieldLearnings = kept.filterNotNull() + fieldLearnings
+        }
+        diag("AdaptKeySuggest") { "proofread: learning steps=${back.size - 1}" }
+        return back.asReversed()
+    }
+    
+    /** Runs [block] with [store] as the active dictionary and leaves the state of the text being typed as it was. */
+    private fun inLearningOf(store: DictionaryStore, block: (DictionaryStore) -> Unit) {
+        val savedStore = dictionaryStore
+        val savedWords = previousWord to previousPreviousWord
+        val savedStart = tokenSentenceStart
+        val savedRecent = recentLearnRecords.toList()
+        dictionaryStore = store
+        try {
+            block(store)
+        } finally {
+            dictionaryStore = savedStore
+            previousWord = savedWords.first
+            previousPreviousWord = savedWords.second
+            tokenSentenceStart = savedStart
+            recentLearnRecords.clear()
+            recentLearnRecords.addAll(savedRecent)
+        }
+    }
+    
+    private fun moveContext(old: LearnRecord, new: ProofreadLearning.InContext) {
+        // A word that is still being counted has no word sequence yet.
+        if (old.outcome != LearnOutcome.PENDING) {
+            queueDictionaryWrite(old.word) {
+                it.unlearnContext(old.word, old.previousWord, old.previousPreviousWord)
+                it.learnContext(old.word, new.previous, new.beforePrevious)
+            }
+        }
+    }
+    
+    private fun takeBack(record: LearnRecord) {
+        if (record.isContextOnly) {
+            queueDictionaryWrite(record.word) { it.unlearnContext(record.word, record.previousWord, record.previousPreviousWord) }
+        } else {
+            reverseLearning(record)
+        }
+    }
+    
+    private fun giveBack(record: LearnRecord) {
+        when {
+            record.isContextOnly -> queueDictionaryWrite(record.word) { it.learnContext(record.word, record.previousWord, record.previousPreviousWord) }
+            record.outcome == LearnOutcome.PENDING -> PendingLearnStore.increment(this, record.word)
+            record.outcome != LearnOutcome.SKIPPED -> queueDictionaryWrite(record.word) { it.learn(record.word, record.previousWord, record.previousPreviousWord) }
+        }
+    }
+    
+    private fun learnInContext(word: ProofreadLearning.InContext): LearnRecord {
+        previousWord = word.previous
+        previousPreviousWord = word.beforePrevious
+        tokenSentenceStart = word.previous == null
+        return learnWord(word.word)
+    }
+    
+    private fun learnContextOf(word: ProofreadLearning.InContext): LearnRecord? {
+        if (word.previous == null || dictionaryStore.isBlacklisted(word.word)) {
+            return null
+        }
+        queueDictionaryWrite(word.word) { it.learnContext(word.word, word.previous, word.beforePrevious) }
+        return LearnRecord(word.word, word.previous, word.beforePrevious, LearnOutcome.SKIPPED, isContextOnly = true).also(::noteFieldLearning)
+    }
+    
+    /** An unknown word the user has kept against a correction is right, e.g. a name. It is learned at once and not questioned again. */
+    private fun learnKeptWords(current: Proofreading) {
+        val kept = current.review.words.filter { it.correction != null && it.choice == ProofreadReview.Choice.ORIGINAL }
+        val language = proofreadLanguage()
+        if (learningSuppressed || kept.isEmpty() || language == null) {
+            return
+        }
+        inLearningOf(stores.getValue(activeLanguage)) { store ->
+            val alternatives = ProofreadAlternatives(store, language)
+            for (word in kept.filter { alternatives.isUnknown(it.original) }) {
+                val inContext = ProofreadLearning.inContext(current.review.text, word.start) ?: continue
+                previousWord = inContext.previous
+                previousPreviousWord = inContext.beforePrevious
+                tokenSentenceStart = inContext.previous == null
+                val isLearned = learnWordStrong(word.original)
+                diag("AdaptKeySuggest") { "proofread: kept word learned=$isLearned" }
+            }
+        }
+    }
+    
     /** Closes the panel. The field stays as it is. */
     private fun closeProofreading() {
         val current = proofreading ?: return
+        learnKeptWords(current)
         if (current.editing != null) {
             releaseKeys()
         }
@@ -7388,7 +7516,9 @@ class AdaptKeyService : InputMethodService() {
         }
         writeProofread(ic, field, changes)
         diag("AdaptKeySuggest") { "proofread: applied changes=${changes.size}" }
-        proofreadUndo = ProofreadReview.applied(field.text, changes) to ProofreadReview.inverse(field.text, changes)
+        proofreadUndo = ProofreadUndo(
+            ProofreadReview.applied(field.text, changes), ProofreadReview.inverse(field.text, changes), learnFromProofreading(current)
+        )
         // The editor reports the moved caret, and that clears the bar; the chip has to come after it.
         handler.postDelayed(::showProofreadUndo, PROOFREAD_UNDO_DELAY_MS)
     }
@@ -7408,13 +7538,14 @@ class AdaptKeyService : InputMethodService() {
     }
     
     private fun undoProofreading() {
-        val (applied, back) = proofreadUndo ?: return
+        val undo = proofreadUndo ?: return
         proofreadUndo = null
         val ic = currentInputConnection ?: return
         val field = ProofreadField.read(ic)
         clearSuggestions()
-        if (field?.text == applied) {
-            writeProofread(ic, field, back)
+        if (field?.text == undo.applied) {
+            writeProofread(ic, field, undo.changes)
+            inLearningOf(stores.getValue(activeLanguage)) { undo.learning.forEach { it() } }
         } else {
             Toast.makeText(this, R.string.d673_stale, Toast.LENGTH_LONG).show()
         }
@@ -11257,8 +11388,21 @@ class AdaptKeyService : InputMethodService() {
         val word: String,
         val previousWord: String?,
         val previousPreviousWord: String?,
-        val outcome: LearnOutcome
+        val outcome: LearnOutcome,
+        // D-673: SKIPPED, but the words before it were learned all the same.
+        val isContextOnly: Boolean = false
     )
+    
+    /** D-673: what has been learned in this field so far, and in which dictionary; never stored. */
+    private class FieldLearning(val record: LearnRecord, val store: DictionaryStore)
+    
+    private var fieldLearnings: List<FieldLearning> = emptyList()
+    
+    private fun noteFieldLearning(record: LearnRecord) {
+        if (record.outcome != LearnOutcome.SKIPPED || record.isContextOnly) {
+            fieldLearnings = (fieldLearnings + FieldLearning(record, dictionaryStore)).takeLast(FIELD_LEARNINGS_MAX)
+        }
+    }
     
     /**
      * D-202: the D-37 promotion threshold to use for [word] - re-evaluated fresh on every call, never
@@ -11423,6 +11567,7 @@ class AdaptKeyService : InputMethodService() {
         // the bundled adjective "fröhlich") was wrongly swallowed by this same exception and could never
         // accumulate its own, separately-cased learned entry no matter how many times it was typed.
         val bundledCasing = dictionaryStore.bundledCasingOf(word)
+        var isContextOnly = false
         val outcome = if (bundledCasing == word ||
             (bundledCasing != null && tokenSentenceStart && differsOnlyInFirstChar(word, bundledCasing))
         ) {
@@ -11434,6 +11579,7 @@ class AdaptKeyService : InputMethodService() {
             // blacklisted word's context is never recorded, mirroring learn()'s own caller-side guard.
             if (!dictionaryStore.isBlacklisted(word)) {
                 queueDictionaryWrite(word) { it.learnContext(word, context, contextContext) }
+                isContextOnly = true
             }
             LearnOutcome.SKIPPED
         } else if (bundledCasing == null && isContactOnlyName(word)) {
@@ -11475,6 +11621,7 @@ class AdaptKeyService : InputMethodService() {
             // Download", "das Meeting") is capitalised. One retype of the pair after the update seeds the
             // entry: the casing of past typings was never stored anywhere (bigrams carry fold keys only).
             queueDictionaryWrite(word) { it.learnContext(word, context, contextContext) }
+            isContextOnly = true
             LearnOutcome.SKIPPED
         } else if (dictionaryStore.isCasingBlacklisted(word)) {
             // D-606: this exact surface was rejected via the "Groß gelernt: X" chip's drag-down - the
@@ -11523,8 +11670,9 @@ class AdaptKeyService : InputMethodService() {
         // D-246: shift the two-word trigram context in lockstep, oldest value first.
         previousPreviousWord = previousWord
         previousWord = word
-        val record = LearnRecord(word, context, contextContext, outcome)
+        val record = LearnRecord(word, context, contextContext, outcome, isContextOnly)
         rememberForBackspaceUnlearn(record)
+        noteFieldLearning(record)
         // D-488: this commit counts toward the pending confirmation chip's yield threshold (two commits
         // typed on past the chip = ignored). The arming commit itself is skipped once via the flag the
         // escalation branch set - the user had not typed past the chip yet at that point. D-563: the
@@ -11749,6 +11897,11 @@ class AdaptKeyService : InputMethodService() {
      * @param record the outcome to reverse, as returned by the original [learnWord] call
      */
     private fun unlearnWord(record: LearnRecord) {
+        fieldLearnings.indexOfLast { it.record == record }.takeIf { it >= 0 }?.let { at -> fieldLearnings = fieldLearnings.filterIndexed { i, _ -> i != at } }
+        reverseLearning(record)
+    }
+    
+    private fun reverseLearning(record: LearnRecord) {
         when (record.outcome) {
             LearnOutcome.SKIPPED -> {}
             // D-606: PROMOTED_CAPS_CONFIRM reverses identically - the entry behind it was written the
@@ -11868,7 +12021,9 @@ class AdaptKeyService : InputMethodService() {
         PendingLearnStore.clear(this, word)
         previousPreviousWord = previousWord
         previousWord = word
-        rememberForBackspaceUnlearn(LearnRecord(word, context, contextContext, LearnOutcome.LEARNED))
+        val record = LearnRecord(word, context, contextContext, LearnOutcome.LEARNED)
+        rememberForBackspaceUnlearn(record)
+        noteFieldLearning(record)
         return true
     }
     
@@ -13323,6 +13478,9 @@ class AdaptKeyService : InputMethodService() {
         // D-673 (Proofread Panel).
         private const val PROOFREAD_ASSETS = "proofread"
         private const val PROOFREAD_MAX_CHARS = 10_000
+        
+        /** More words than [PROOFREAD_MAX_CHARS] can hold. */
+        private const val FIELD_LEARNINGS_MAX = 3_000
         
         /** The slowest sentence of the phone measurement took 4.9 s. */
         private const val PROOFREAD_LIMIT_MS = 10_000

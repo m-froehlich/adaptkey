@@ -168,6 +168,15 @@ interface DictionaryStore {
     fun unlearn(word: String, previousWord: String?, previousPreviousWord: String? = null)
     
     /**
+     * D-673: takes back exactly one [learnContext]; the word itself keeps its frequency.
+     *
+     * @param word the word
+     * @param previousWord the word before it, or null, which leaves nothing to take back
+     * @param previousPreviousWord the word two positions before, or null
+     */
+    fun unlearnContext(word: String, previousWord: String?, previousPreviousWord: String? = null)
+    
+    /**
      * D-177: permanently, irreversibly removes [word] from the learned lexicon regardless of its
      * accumulated frequency - unlike [unlearn], which only reverses exactly one prior observation and
      * leaves the rest intact. Never touches the bundled dictionary (nothing to remove there in the

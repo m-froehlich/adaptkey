@@ -207,6 +207,10 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
                 learnedTouch[key] = clock()
             }
         }
+        unlearnContext(word, previousWord, previousPreviousWord)
+    }
+    
+    override fun unlearnContext(word: String, previousWord: String?, previousPreviousWord: String?): Unit = write {
         if (previousWord != null) {
             val bigramKey = bigramKey(previousWord, word)
             val count = (learnedBigrams[bigramKey] ?: 0L) - 1L

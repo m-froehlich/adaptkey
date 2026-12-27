@@ -998,6 +998,10 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
                 )
             }
         }
+        unlearnContext(word, previousWord, previousPreviousWord)
+    }
+    
+    override fun unlearnContext(word: String, previousWord: String?, previousPreviousWord: String?) {
         if (previousWord != null) {
             val count = learnedBigramFrequency(previousWord, word) - 1L
             if (count <= 0L) {

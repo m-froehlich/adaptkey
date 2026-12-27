@@ -153,6 +153,10 @@ class ProofreadReview(val text: String) {
         focus = word
     }
     
+    /** The words with a correction or a spelling of the user, from front to back. */
+    val words: List<Word>
+        get() = marked.values.toList()
+    
     /** @return the whole text in pieces, the marked words and the one in focus each on its own */
     fun segments(): List<Segment> {
         val words = TreeMap(marked)
