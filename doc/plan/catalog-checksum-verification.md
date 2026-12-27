@@ -1,6 +1,6 @@
 # AdaptKey — Plan: Katalog-Prüfsummen + zentrale Download-URL-Registry
 
-**Status: PLAN (2026-12-22) — vom Nutzer als UNABHÄNGIG von der Download-Bridge und zur baldigen
+**Status: PLAN (2026-12-22, ergänzt 2026-12-27) — vom Nutzer als UNABHÄNGIG von der Download-Bridge und zur baldigen
 Ausführung eingeplant ("definitiv bald"); steht bewusst VOR dem Bridge-Projekt
 (`one-way-download-bridge.md`), dessen "feindliche Bridge ist harmlos"-Behauptung diese Prüfsummen
 als Vorbedingung benutzt. Kein Spec-Absatz bis zur Umsetzung.**
@@ -24,11 +24,19 @@ Origin: Nutzer-Diskussion (2026-12-22), drei Antriebe in einem Vorhaben:
 
 ## 1. Ist-Zustand (grep-verifiziert, 2026-12-22)
 
-- Genau ZWEI Stellen halten ausgehende https-URLs: `app/src/main/kotlin/de/froehlichmedia/adaptkey/
-  dictionary/LanguagePackCatalog.kt` (alle gelisteten Pack-URLs, sämtlich projekt-gehostet auf
-  raw.githubusercontent) und `app/src/main/kotlin/de/froehlichmedia/adaptkey/settings/
-  Tier3ModelActivity.kt:269` (das Qwen3-0.6B-Base-GGUF von HuggingFace — heute die EINZIGE URL mit
-  Query-Parameter, `?download=true`).
+- DREI Stellen halten ausgehende https-URLs (Stand 2026-12-27): `app/src/main/kotlin/de/froehlichmedia/
+  adaptkey/dictionary/LanguagePackCatalog.kt` (alle gelisteten Pack-URLs, sämtlich projekt-gehostet auf
+  raw.githubusercontent), `app/src/main/kotlin/de/froehlichmedia/adaptkey/settings/
+  Tier3ModelActivity.kt` (`MODEL_URL`, das Qwen3-0.6B-Base-GGUF von HuggingFace, mit `?download=true`)
+  und seit D-693 `app/src/main/kotlin/de/froehlichmedia/adaptkey/settings/WordDonation.kt` (`FORM_URL`,
+  das GitHub-Formular der Wortspende: eine Seite, kein Download; Sprache und Version hängen als
+  Parameter daran, die Wörter nie).
+- **Die Pack-URLs und die Modell-URL zeigen auf `main`, also auf veränderliche Inhalte.** Mit einer
+  Prüfsumme allein würde jedes Pack-Update den Bezug in allen älteren App-Versionen brechen: `main`
+  liefert das neue Archiv, der alte Pin lehnt es ab. Betroffen wäre jeder Nutzer, dessen App noch nicht
+  aktualisiert ist. Lösung: §2.1a.
+- `KeyboardLayout.URL_PROTOCOL_ALTERNATIVES` enthält das nackte Literal `"https://"` (Popup der
+  URL-Taste). Es ist keine Adresse und darf den Scan in §2.4 nicht auslösen.
 - `http://schemas.android.com/apk/res/android` in `SettingsScreens.kt` ist ein XML-Namespace, kein
   Download-URL (http, nicht https — für den Scan in §2.4 von selbst außerhalb).
 - Der Import streamt bereits (D-505-Linie, nach dem Issue-#18-OOM): ein SHA-256 kann auf demselben
@@ -41,6 +49,17 @@ Origin: Nutzer-Diskussion (2026-12-22), drei Antriebe in einem Vorhaben:
    zur Veröffentlichung (Pack-Rebuild-Runde), aktualisiert im selben Commit wie die
    version.txt-/Katalog-Version-Bumps — mit einem Helper nach dem Hausstil
    (`dictionaries/pack_checksum.py`, wie `quality_score.py`/`lemma_check.py`).
+   **1a. Unveränderliche URLs:** jeder gepinnte Download zeigt auf einen festen Commit statt auf `main`:
+   `raw.githubusercontent.com/m-froehlich/adaptkey/<commit>/language-packs/...`. Jede App-Version lädt
+   damit dauerhaft genau die Bytes, zu denen ihr Pin gehört. Für die Packs genügt EINE Konstante mit dem
+   Commit-Hash, da ein Commit alle Archive enthält. Das Modell bekommt analog die Revision des
+   HuggingFace-Repos (`resolve/<revision>/...`; bei der Umsetzung ermitteln).
+   Ablauf einer Pack-Runde: (1) Commit mit Archiv, `version.txt`, Katalog-Version und Prüfsumme;
+   (2) direkt danach ein Commit, der die Konstante auf (1) setzt; (3) beide pushen, bevor ein Release
+   entsteht. Der Helper prüft vor dem Release, dass jedes Archiv im eingetragenen Commit
+   (`git show <commit>:language-packs/...`) seine gepinnte Prüfsumme hat.
+   Commits, auf die eine veröffentlichte Version zeigt, dürfen nie aus der Historie von `main`
+   verschwinden (kein Umschreiben der Historie).
 2. **Verifikation beim Import:** in der bestehenden Import-Passage (`LanguagePackInstaller`) wird
    der Archiv-Strom mitgehasht und gegen den Pin geprüft. Gepinnter Eintrag + Mismatch =
    DISTINCT-Fehler (Präzedenz: `LanguageMismatchException`) mit eigener Meldung; Eintrag ohne Pin
@@ -51,12 +70,15 @@ Origin: Nutzer-Diskussion (2026-12-22), drei Antriebe in einem Vorhaben:
    (378 MB: Streaming-Hash auf dem einen Pass). Der `?download=true`-Parameter wird gestrichen —
    HuggingFace-resolve-URLs funktionieren ohne ihn (der Parameter steuert nur die
    Content-Disposition); Desktop-/Gerät-Verifikation gehört zur Runde. Damit ist danach JEDE
-   ausgehende URL parameter-frei, und der Strict-Mode der Bridge (`one-way-download-bridge.md` §9)
+   Download-URL parameter-frei, und der Strict-Mode der Bridge (`one-way-download-bridge.md` §9)
    greift ohne Ausnahme.
 4. **Registry-Konsolidierung + Scan-Pin:** alle ausgehenden URLs leben in EINER Datei, und ein
-   build-brechender Test traversiert `app/src/main` und fordert: jedes `https://`-STRING-LITERAL
-   (Kommentare gestrippt) liegt in genau dieser Datei. Damit wird der Nutzer-Punkt ("man müsste die
-   gesamte App nach URLs durchsuchen") zur maschinellen Sekunden-Prüfung — die mechanische Hälfte
+   build-brechender Test traversiert `app/src/main` und fordert: jedes STRING-LITERAL mit
+   `https://` UND folgendem Host (Kommentare gestrippt) liegt in genau dieser Datei. Die Registry trennt
+   zwei Arten: **Downloads** (parameter-frei, unveränderliche URL, Prüfsumme) und **Seiten** (öffnen nur
+   den Browser, ohne Prüfsumme): die Wortspende (D-693; `WordDonation` hängt seine Parameter weiterhin
+   selbst an) und künftig die F-Droid-Seite der Bridge. Nur Downloads gehen je an die Bridge.
+   Damit wird der Nutzer-Punkt ("man müsste die gesamte App nach URLs durchsuchen") zur maschinellen Sekunden-Prüfung — die mechanische Hälfte
    des Stufe-2-Audits aus `one-way-download-bridge.md` §2/§7.
 
 ## 3. D-308-Spannung: wer gepinnt wird — und wer nicht
@@ -73,25 +95,26 @@ Origin: Nutzer-Diskussion (2026-12-22), drei Antriebe in einem Vorhaben:
 ## 4. Entscheidungen (offen, mit Empfehlung)
 
 - **F1 — Mismatch-Verhalten:** Empfehlung hart ablehnen (eigene, spezifische Meldung, Import
-  bricht) statt Warnung+Bestätigen: ein gepinnter Eintrag hat genau EIN kanonisches Byte-Bild an
-  der Katalog-URL; ein Mismatch heißt kaputter Download, veraltete Datei oder Manipulation — in
+  bricht) statt Warnung+Bestätigen: ein gepinnter Eintrag hat dank der festen Commit-URL (§2.1a) genau
+  EIN kanonisches Byte-Bild; ein Mismatch heißt kaputter Download, veraltete Datei oder Manipulation — in
   allen drei Fällen ist Abbruch die ehrliche Antwort. Out-of-band-Revisionen gepinnter Packs sind
   per Workflow ohnehin nicht vorgesehen (§3).
 - **F2 — Registry-Gestalt:** Empfehlung eine EINE Datei `DownloadSources` (kleines neues Objekt):
-  Pack-URL+SHA wandern dorthin (keyed by Language; `LanguagePackCatalog` behält
+  Pack-URL+SHA+Commit wandern dorthin (keyed by Language; `LanguagePackCatalog` behält
   version/quality/coreMissing und löst URL/Prüfsumme über die Registry auf — mechanischer,
   daten-terbarer Refactor des großen Katalog-Files), das Modell bekommt seinen Eintrag dort. Die
   billigere Alternative (Pack-URLs bleiben im Katalog-File, Scan-Whitelist als feste Zweier-Menge)
   bleibt benannt.
-- Scan-Umfang: nur https-STRING-LITERALE, Kommentare gestrippt; die Registry-Datei ist die einzige
+- Scan-Umfang: nur https-STRING-LITERALE mit Host, Kommentare gestrippt; die Registry-Datei ist die einzige
   Whitelist-Position (§1 erklärt, warum der Android-Namespace nicht stört).
 
 ## 5. Meilensteine
 
-- **M1 — Pin-Datenbasis:** Entry-Feld + Helper-Skript + alle aktuell gelisteten Einträge gepinnt +
+- **M1 — Pin-Datenbasis:** Entry-Feld + Helper-Skript + Commit-URLs + alle aktuell gelisteten Einträge
+  gepinnt +
   Format-Pin-Test (64 hex, lowercase; projekt-gehostete Einträge dürfen nicht leer sein).
 - **M2 — Verifikation:** Import-Passage (Picker-Weg) mit Streaming-Hash + Mismatch-Fehler + Tests;
-  Modell-URL in die Registry + Modell-Pin + Modell-Import-Verifikation; `?download=true`-Streichung
+  Modell-URL (mit fester Revision) und Wortspende-Adresse in die Registry + Modell-Pin + Modell-Import-Verifikation; `?download=true`-Streichung
   mit Download-Verifikation; versionCode/versionName-Bump wie gewohnt.
 - **M3 — Registry-Pin + Doku:** der Quell-Scan-Test (§2.4); Contribution-Guide-Abschnitt
   (Maintainer-Regel: projekt-gehostete Packs pinnen bei jeder Revision, Community-Packs unpinned),

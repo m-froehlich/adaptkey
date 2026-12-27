@@ -1,7 +1,7 @@
 # AdaptKey — Plan: Download-Bridge als offener Einbahn-Standard
 
-**Status: PLAN (2026-12-22) — Ergebnis der Nutzer-Diskussion vom selben Tag; keine Zeile Code, kein
-Spec-Absatz. Das Thema ist bewusst ZWEI Artefakte: (a) eine generische, neutrale, komplett offene
+**Status: PLAN (2026-12-22, überarbeitet 2026-12-27) — Ergebnis der Nutzer-Diskussionen; keine Zeile
+Code, kein Spec-Absatz. Das Thema ist bewusst ZWEI Artefakte: (a) eine generische, neutrale, komplett offene
 Bridge-App mit offener Schnittstelle — KEIN AdaptKey-Bestandteil, von jedem implementierbar,
 (b) die AdaptKey-Integration (Direkt-Bezug-Button + Verifikation). Ein Spec-Absatz in
 `doc/books/AdaptKey-Spec.md` entsteht erst, wenn (a) existiert; bis dahin lebt das Versprechen
@@ -24,8 +24,7 @@ sondern "aus dem Internet". Die Diskussion schärfte zwei Kernpunkte, die dieser
    Katalog-Prüfsummen des SEPARATEN Plans `catalog-checksum-verification.md` (D-680, bridge-
    unabhängig und zur Ausführung zuerst eingeplant) ist jede konforme Implementierung — auch eine
    bösartige — gleichwertig ungefährlich für AdaptKeys Daten. Genau das macht den Standard wirklich
-   offen (§3); bis die Prüfsummen landen, stützt die konservative Signatur-Akzeptanz (§6) die
-   Integrität der gehosteten Packs.
+   offen (§3). AdaptKey prüft den Inhalt, nicht die Bridge.
 
 ---
 
@@ -53,9 +52,9 @@ sondern "aus dem Internet". Die Diskussion schärfte zwei Kernpunkte, die dieser
   Services von Play Services & Co.) sind auf gepatchten Geräten praktisch unzuverlässig; realistisch
   ist Delegate = sichtbarer Browser-Aufruf.
 - **Konsequenz der Zweistufigkeit:** Stufe 1 ist Beweis, Stufe 2 ist Disziplin. Der Plan
-  dokumentiert Stufe 2 als explizite Architekturregel ("der einzige Internet-Ausgang von AdaptKey
-  ist der Bridge-Contract") und macht ihre Prüfung durch die Audit-Pins aus §7 billig: ein
-  Muster-Suche-Check über einen reproduzierbaren Build (die D-659/D-660-Linie), kein App-weites
+  dokumentiert Stufe 2 als explizite Architekturregel ("AdaptKey öffnet nur fest eingebaute Adressen;
+  getippte Wörter stehen nie im Link", §7) und macht ihre Prüfung durch die Audit-Pins aus §7 billig:
+  ein Muster-Suche-Check über einen reproduzierbaren Build (die D-659/D-660-Linie), kein App-weites
   Review.
 - **Grundregel für die Bridge selbst:** Sie wird als FEINDLICHER Akteur entworfen. Es wird nie
   darauf gebaut, dass sie sich korrekt verhält — nur darauf, dass ihr Fehlverhalten AdaptKeys Daten
@@ -63,9 +62,14 @@ sondern "aus dem Internet". Die Diskussion schärfte zwei Kernpunkte, die dieser
 
 ## 3. Die zwei Artefakte
 
-**(a) Die generische Bridge (eigenes, neutrales Projekt).** Kein AdaptKey-Name, keine AdaptKey-
+**(a) Die generische Bridge (eigenes, neutrales Projekt): Fetchling**, Package-ID
+`de.froehlichmedia.fetchling` (Nutzer-Entscheid 2026-12-27). Die ID sagt nur, wer die App herausgibt.
+Kein AdaptKey-Name, keine AdaptKey-
 Schnittstellenspezifika. Ein offener Standard: Contract-Spec (§5) + Referenz-Implementation
-(eine Activity, ein Service/Provider, winzig genug für Einzelaudit) + Conformance-Beschreibung.
+(eine Activity, ein Service/Provider, winzig genug für Einzelaudit) + Conformance-Beschreibung +
+kleine Demo-App im selben Repo (Nutzer-Entscheid 2026-12-27): ohne Client tut die Bridge nichts
+Sichtbares; die Demo-App macht sie für F-Droid-Prüfer testbar und ist zugleich die Vorlage für
+fremde Clients.
 Jede andere App darf die Schnittstelle erfüllen; jede andere netzlose App darf sie nutzen
 (E-Mail-Clients ohne Netz, Launcher, Notiz-Apps — dieselbe Beweisfigur). Das Audit-Kapital entsteht
 dezentral: jede dritte App mit Eigeninteresse an einer korrekten Referenz-Implementation trägt es
@@ -93,8 +97,8 @@ gaben (Registry, Verifikation, Audit) bleiben unverändert.
 - **Warum die Registry NICHT in der Bridge liegt:** eine Bridge-seitige Quelle könnte eine
   manipulierte Bridge fälschen — die Vertrauensfrage käme zurück. Die Autorität der Registry kommt
   genau daher, dass sie im auditierten APK sitzt: keine neue Komponente, kein neues Vertrauen. Die
-  Bridge bleibt dadurch vollständig generisch und adaptkey-blind; sie erhält nur `{url}` und
-  liefert einen Stream.
+  Bridge bleibt dadurch vollständig generisch und adaptkey-blind; sie erhält nur die URL (und beim
+  Fortsetzen den Start-Offset, §5) und liefert einen Stream.
 - Ablauf: Registry-Eintrag (URL) → Bridge-GET → Stream → Verifikation in AdaptKey (Prüfsummen
   gemäß `catalog-checksum-verification.md`, danach die bestehenden Inhaltsprüfungen:
   `version.txt`-Version, Sprach-Abgleich aus D-386-followup, `LanguagePackInstaller`) → Import.
@@ -104,15 +108,21 @@ gaben (Registry, Verifikation, Audit) bleiben unverändert.
 
 - **Transport:** bound Service mit AIDL oder ein read-only ContentProvider — Referenz-Implementation
   entscheidet M1; `ParcelFileDescriptor`-Streaming für große Dateien ist Pflicht (das 378-MB-Modell).
-- **Request:** genau EIN String, die URL. GET-only, https-only, kein POST, keine Auth-/Cookie-
-  Features, kein Bridge-eigener Content-Cache auf Disk (geladenes Material lagert nicht in der
-  Bridge). Header-Minimum, keine Identitäts-Extras.
-- **Response:** Stream (`ParcelFileDescriptor`) oder definierte Fehlercodes (offline, abgebrochen,
-  Policy-Verweigerung).
+- **Request:** die URL und ein optionaler Start-Offset in Bytes (Default 0), sonst nichts. GET-only,
+  https-only, kein POST, keine Auth-/Cookie-Features, kein Bridge-eigener Content-Cache auf Disk
+  (geladenes Material lagert nicht in der Bridge). Header-Minimum, keine Identitäts-Extras.
+- **Fortsetzen (Nutzer-Entscheid 2026-12-27):** der Offset wird als HTTP-`Range` weitergereicht, damit
+  ein Abbruch bei 370 von 378 MB nicht von vorn beginnt. Die Teildatei liegt beim Client, nicht in der
+  Bridge. Die Antwort sagt, ab welchem Offset der Stream wirklich beginnt: ignoriert der Server den
+  `Range`, ist das 0, und der Client verwirft seinen Teil. Die Prüfsumme gilt immer der ganzen Datei.
+  Gehört von Anfang an in den Contract, weil ein offener Standard sich nachträglich schwer ändert.
+- **Response:** Stream (`ParcelFileDescriptor`) mit tatsächlichem Start-Offset und Gesamtgröße (falls
+  bekannt, für die Fortschrittsanzeige) oder definierte Fehlercodes (offline, abgebrochen, vom Nutzer
+  abgelehnt, Policy-Verweigerung).
 - **Echte Aufrufer-Identität:** die Bridge liest den anfragenden Aufrufer über Binder
   (`getCallingUid` → PackageManager) — ein Client kann sich nicht verkleiden; der Nutzer-Entwurf
-  `{ "AdaptKey", url }` ist damit redundant UND verifizierbar. Die Bridge darf daraus pro-App-
-  Protokoll/Policy machen (Consent-Dialog §8).
+  `{ "AdaptKey", url }` ist damit redundant UND verifizierbar. Auf dieser Identität
+  beruhen die Rückfrage und die dauerhafte Erlaubnis pro App (§8).
 - **Redirect-Policy (M1-Entscheid, Vorschlag):** max. 5 Hops, durchgehend https, jeder Hop muss die
   URL-Regeln (§9) selbst erfüllen.
 - **Was die Bridge lernen darf:** welche URL wann von welcher App geladen wurde — exakt das
@@ -126,16 +136,15 @@ gaben (Registry, Verifikation, Audit) bleiben unverändert.
   PackageManager nachgeprüft werden.
 - **Umsetzung:** der Standard definiert einen Action-String (Namespace M0); Bridge-Apps deklarieren
   ihn im Manifest. AdaptKey findet Implementierungen per PackageManager-Query (mit `<queries>` für
-  die Paket-Sichtbarkeit ab API 30), prüft deren Signaturen via SigningInfo und wählt. Das ist das
+  die Paket-Sichtbarkeit ab API 30) und wählt. Das ist das
   bewährte Plugin-Discovery-Muster (Vorbild-Argument: SAF/DocumentProvider zeigt, dass generische
   Content-Protokolle mit vielen Implementierungen auf Android funktionieren).
-- **Signatur-Pinning ist Präferenz und Konservatismus, NIEMALS die Sicherheitswurzel** (§11): mit
-  den Prüfsummen aus `catalog-checksum-verification.md` ist jede konforme Implementierung
-  gleichwertig sicher — auch eine unbekannte. Nutzer-Entscheid (2026-12-22): AdaptKey akzeptiert
-  zunächst nur eine bekannte Signatur-Menge ("unerwarteter Name/Signatur wird nicht akzeptiert");
-  die Codebahn wird so gebaut, dass Öffnung (mehrere Signaturen / jede konforme) eine Datenänderung
-  bleibt, keine Architekturänderung. Bei mehreren installierten Bridge-Implementierungen:
-  Präferenz-Liste, sonst Auswahldialog.
+- **Keine Signaturprüfung der Bridge (Nutzer-Entscheid 2026-12-27, ersetzt den vom 2026-12-22):** weder
+  die Bridge noch AdaptKey prüft, von wem eine Implementierung signiert ist. Geprüft wird allein der
+  Inhalt, in AdaptKey, per Prüfsumme (`catalog-checksum-verification.md`); damit ist jede konforme
+  Implementierung gleichwertig sicher, auch eine unbekannte. Eine Liste bekannter Signaturen brächte
+  kaum zusätzlichen Schutz und widerspräche dem offenen Standard. Bei mehreren installierten
+  Implementierungen: Auswahldialog.
 
 ## 7. AdaptKey-Integration
 
@@ -143,22 +152,35 @@ gaben (Registry, Verifikation, Audit) bleiben unverändert.
   optional, und beide Wege sind first-class: mit Bridge wird die Download/Import-Dualität der
   Sprachpaket-Seite zu EINEM "Beziehen"-Button pro Reihe (Modell-Seite analog); ohne Bridge bleibt
   der heutige Browser+Import-Weg unverändert — "Wer dem Browser mehr vertraut als der Bridge, lässt
-  die Bridge weg und arbeitet wie bisher." Der Fallback ist Pflicht und wird nie abgebaut; eine
-  spätere Umwertellung (empfehlender Default, prominenterer Bridge-Weg, Onboarding-Empfehlung,
-  wenn der Standard Traktion hat) ist eine Frage der Präsentation, NIEMALS der Fähigkeit.
+  die Bridge weg und arbeitet wie bisher." Der Fallback ist Pflicht und wird nie abgebaut; wie
+  deutlich AdaptKey auf die Bridge hinweist, ist eine Frage der Präsentation, NIEMALS der Fähigkeit.
+- **Hinweis auf die Bridge (2026-12-27):** wer sie brauchen kann, soll von ihr erfahren; wer sie nicht
+  will, wird nicht weiter behelligt.
+  - Eine Karte oben auf der Sprachpaket- und der Modell-Seite, solange keine Bridge installiert ist.
+    Dort landet jeder, der lädt oder aktualisiert, auch aus dem Onboarding und über den Update-Marker
+    der Leertaste. Sinngemäß: "Laden mit einem Tipp: Die optionale App Fetchling holt Sprachpakete für
+    AdaptKey. AdaptKey selbst bleibt ohne Internetzugriff."
+  - "Ansehen" öffnet die F-Droid-Seite der Bridge (feste Adresse aus der Registry). "Nein, danke"
+    blendet die Karte auf BEIDEN Seiten dauerhaft aus (ein gemeinsames Flag, Präzedenz
+    `WordDonation.decline`).
+  - Danach bleibt nur eine unauffällige Zeile in den Einstellungen. Die Discovery läuft unabhängig vom
+    Flag: wer ablehnt und die Bridge später doch installiert, bekommt den Beziehen-Button.
+  - Bewusst KEIN eigener Onboarding-Schritt und KEIN Tipp in der Vorschlagsleiste: es darf nie so
+    wirken, als bräuchte AdaptKey zwei Apps.
+  - Die Karte erscheint erst in einer Version, zu deren Zeitpunkt die Bridge bei F-Droid verfügbar ist.
 - **Degradation pro Versuch, nicht per Screen:** die Bridge-Erkennung entscheidet nicht nur beim
   Screen-Aufbau — der Beziehen-Fluss fällt auch UNTERWEGS gracefully zurück (Bridge zwischendurch
-  deinstalliert, ein Update bringt plötzlich eine fremde Signatur, der Prozess stirbt): Meldung +
+  deinstalliert, Anfrage abgelehnt, der Prozess stirbt): Meldung +
   nahtloser Übergang in den heutigen Weg. Der Fallback darf nie eine Sackgasse sein.
 - **Import bleibt Nebenweg, auch mit Bridge:** der manuelle Datei-Import verschwindet nicht hinter
   dem Beziehen-Button (dezentrer zweiter Einstieg), weil er drei legitime Fälle bedient, die die
   Bridge strukturell nie abdeckt: PC-Übertragung, Archive von Drittanbieter-Hosts (Community-Packs)
   und die D-308-out-of-band-Revisionen ungepinnter Packs.
-- **Fluss:** "Beziehen" → Discovery → Bridge-Activity öffnet (expliziter Intent, KEINE Daten im
-  Intent; Aktivierung bleibt ein sichtbarer Tap in der Bridge, §8) → GET über die Bridge → Stream →
-  Prüfsummen-Verifikation (plan `catalog-checksum-verification.md`) → bestehende Import-Pipeline
-  (inkl. der D-386-Inhaltsprüfungen; die 60-s-Aufräumaktion D-386 trifft bei diesem Weg nichts,
-  weil nichts im Download-Ordner landet).
+- **Fluss:** "Beziehen" → Discovery → Anfrage an die Bridge → Rückfrage der Bridge, sofern AdaptKey dort
+  nicht schon dauerhaft erlaubt ist (§8) → GET über die Bridge → Stream → Prüfsummen-Verifikation
+  (`catalog-checksum-verification.md`) → bestehende Import-Pipeline (inkl. der D-386-Inhaltsprüfungen;
+  die 60-s-Aufräumaktion D-386 trifft bei diesem Weg nichts, weil nichts im Download-Ordner landet).
+  Reißt der Stream ab, setzt der nächste Versuch an der Teildatei in AdaptKeys privatem Speicher auf.
 - **Manifest:** unverändert — keine `INTERNET`-Permission, keine exportierten Komponenten; neu nur
   das `<queries>`-Element für den Bridge-Action-String.
 - **Audit-Pins (die Stufe-2-Disziplin maschinell billiger machen):**
@@ -168,30 +190,41 @@ gaben (Registry, Verifikation, Audit) bleiben unverändert.
   - Die Registry-Konsolidierung (alle ausgehenden URLs in EINER Datei, inkl. des Mini-LLM-Modells)
     und der URL-Hygiene-Scan sind Arbeit von `catalog-checksum-verification.md` — hier nur die
     Abhängigkeit.
-  - Dokumentierte Prüfkriterien (README/Spec-Absatz): keine `ACTION_VIEW`/`ACTION_SEND` mit http(s)-
-    Uri außerhalb der Bridge-Klient-Klasse; keine `INTERNET`-Permission; keine exportierten
-    Komponenten; reproduzierbarer Build (D-659/D-660-Linie) hält die Kette zu jedem Release. Der
+  - Dokumentierte Prüfkriterien (README/Spec-Absatz): `ACTION_VIEW` mit http(s)-Uri nur mit Adressen
+    aus der Registry (Browser-Fallback, Wortspende-Formular D-693, F-Droid-Seite der Bridge);
+    keine `INTERNET`-Permission; keine exportierten Komponenten; reproduzierbarer Build (D-659/D-660-Linie) hält die Kette zu jedem Release. Der
     Nutzer-Punkt (2026-12-22): der Audit-Grep läuft über die GESAMTE App — er wird billig, weil er
     nach der Konsolidierung nur die eine Registry-Datei treffen darf (maschinell: der Scan-Test
     dort).
-- **Der dokumentierte Satz** (in den Spec-Absatz bei Umsetzung): "Der einzige Internet-Ausgang von
-  AdaptKey ist der Download-Bridge-Contract; kein anderer Delegate-Kanal existiert."
+- **Der dokumentierte Satz** (in den Spec-Absatz bei Umsetzung): "AdaptKey öffnet nur fest eingebaute
+  Adressen; getippte Wörter stehen nie im Link." Die frühere Fassung ("einziger Internet-Ausgang ist der
+  Bridge-Contract") war falsch: der Browser-Fallback bleibt, und die Wortspende (D-693) öffnet das
+  GitHub-Formular mit Sprache und Version als Parametern. Die Wörter selbst gehen dort nur über die
+  Zwischenablage und werden vom Nutzer eingefügt.
 
 ## 8. Bridge-seitige Politik
 
 - **Default inaktiv:** kein `BOOT_COMPLETED`-Receiver, kein WorkManager, keine Alarme, kein
   Sync-Adapter. Der Prozess existiert nur während der Aktivierung — oder gar nicht.
-- **5-Minuten-Fenster (Nutzer-Idee, übernommen):** Aktivierung NUR per sichtbaren Tap in der
-  Bridge-App — AdaptKey darf die Bridge öffnen, niemals still aktivieren. Während aktiv:
-  Foreground Service mit Pflicht-Notification und Countdown, harter Stopp nach 5 Minuten.
-  **Einordnung: Transparenz-Schicht, NICHT Sicherheitsgrenze** — die Grenze ist der Einbahn-Contract
-  plus Prüfsummen; "inaktiv per Default" verhindert nicht, dass eine manipulierte Version trotzdem
-  liefe, kann aber unter dem Contract nichts erreichen.
-- **Optionaler Consent-Dialog** (Setting/Variante): pro Request "App X (Binder-verifiziert) möchte
-  von host Y laden — erlauben?" — noch transparenter als das Zeitfenster; M1-Entscheid über Default.
+- **Rückfrage in der Bridge (Nutzer-Entscheid 2026-12-27, ersetzt das 5-Minuten-Fenster):** jede Anfrage
+  wird in der Bridge selbst bestätigt, nie in der anfragenden App: "AdaptKey möchte foo.zip von
+  host.example laden. Erlauben?" App-Name und Icon kommen aus der Binder-verifizierten Identität (§5),
+  nicht aus der Anfrage; der Host wird immer angezeigt.
+  - Antworten: "Ablehnen", "Einmal erlauben", "Dieser App immer erlauben". Letzteres gilt für alle
+    künftigen Downloads dieser App.
+  - Die Bridge listet die dauerhaft erlaubten Apps; jede Erlaubnis ist dort widerrufbar. Sie hängt an
+    Paketname UND Signatur der anfragenden App, damit eine andere App unter gleichem Namen sie nicht erbt.
+  - Während eines Downloads: Foreground Service mit Notification, Fortschritt und Abbrechen. Danach endet
+    der Prozess.
+  - Warum kein Zeitfenster: 378 MB in 5 Minuten verlangen dauerhaft rund 10 Mbit/s; der harte Stopp
+    träfe genau den Fall, für den es die Bridge gibt.
+  - **Einordnung: Transparenz-Schicht, NICHT Sicherheitsgrenze** für AdaptKeys Daten; die Grenze ist der
+    Einbahn-Contract plus Prüfsummen. Gegen fremde Apps, die die Bridge als Netzzugang missbrauchen
+    wollen, ist die Rückfrage dagegen der eigentliche Schutz.
 - **Netz-Hygiene gegen Delegationsmissbrauch** (die neue Angriffsfläche des generischen Standards:
   eine netzlose App könnte die Bridge für Heimnetz-Scans/Router-UIs nutzen): https-only,
-  Blacklist für Loopback/Link-Local/RFC1918-Bereiche, optionales Konsent-Verhalten (siehe oben).
+  Blacklist für Loopback/Link-Local/RFC1918-Bereiche (geprüft an der aufgelösten IP, bei jedem
+  Redirect-Hop erneut), dazu die Rückfrage (siehe oben).
 
 ## 9. Strenger Modus: nur URLs ohne GET-Parameter (Nutzer-Idee, 2026-12-22)
 
@@ -228,21 +261,25 @@ gaben (Registry, Verifikation, Audit) bleiben unverändert.
    AdaptKey-Daten existiert — die Bridge MUSS nicht vertrauenswürdig sein.
 3. Katalog-Prüfsummen: Integrität unabhängig vom Transport und von jeder Implementierung — auch
    eine bösartige Bridge schützt die Prüfsummen-Kette nicht aus. (Arbeit:
-   `catalog-checksum-verification.md` — Vorbedingung für diese Ebene; bis dahin stützt Ebene 2
-   plus die Signatur-Konservatismus-Präferenz die Integrität der gehosteten Packs.)
-4. 5-Minuten-Fenster, Consent-Dialog, Deinstallierbarkeit: Transparenz und Komfort, explizit NICHT
+   `catalog-checksum-verification.md` — Vorbedingung für diese Ebene und damit für M2.)
+4. Rückfrage in der Bridge, widerrufbare Erlaubnis, Deinstallierbarkeit: Transparenz und Komfort, explizit NICHT
    Sicherheitsgrenze.
 Dazu die Stufe-2-Disziplin als dokumentierte Regel mit Audit-Pins (§7).
 
 ## 12. Meilensteine
 
-- **M0 — Contract-Freeze:** Namespace/Action-String, AIDL-vs-Provider-Entscheid, Redirect-Policy,
-  Strict-Mode-Semantik; Spec-Dokument des Standards (neutral, englisch, eigenes Repo).
-- **M1 — Referenz-Implementation:** Bridge-App (Activity + Service/Provider, 5-Minuten-Fenster,
-  Strict-Mode-Setting, Consent-Option, Netz-Blacklist), klein genug für Einzelaudit; F-Droid-tauglich.
-- **M2 — AdaptKey-Integration:** Discovery, Direkt-Bezug-Fluss mit Fallback, URL-Registry-Pin (§7);
+M0 und M1 hängen an nichts in AdaptKey und können sofort beginnen; das F-Droid-Verfahren der Bridge
+läuft damit parallel. Nur M2 wartet auf die Prüfsummen und auf die Veröffentlichung der Bridge.
+
+- **M0 — Contract-Freeze:** Namespace/Action-String,
+  AIDL-vs-Provider-Entscheid, Redirect-Policy, Offset-/`Range`-Semantik, Strict-Mode-Semantik; Spec-Dokument des Standards (neutral, englisch, eigenes Repo).
+- **M1 — Referenz-Implementation:** Bridge-App (Activity + Service/Provider, Rückfrage mit
+  widerrufbarer Erlaubnis pro App, Fortsetzen, Strict-Mode-Setting, Netz-Blacklist), klein genug für
+  Einzelaudit; Demo-App im selben Repo; Aufnahme bei F-Droid.
+- **M2 — AdaptKey-Integration:** Discovery, Direkt-Bezug-Fluss mit Fallback, Hinweis-Karte,
+  URL-Registry-Pin (§7);
   Vorbedingung: die Prüfsummen-Verifikation aus `catalog-checksum-verification.md` ist gelandet
-  (dort M2) — dieses Projekt startet erst danach. GERÄT-Verifikation (Pack-Import und das
+  (dort M2), und die Bridge ist bei F-Droid verfügbar. GERÄT-Verifikation (Pack-Import und das
   378-MB-Modell über die Bridge, Verifikations-Kette inkl. Prüfsummen, Prozess-Death-Verhalten
   nach D-663-Präzedenz).
 - **M3 — Dokumentation:** Spec-Absatz (Spec §30 Erweiterung + Versprechen-Zweistufigkeit),
@@ -250,10 +287,7 @@ Dazu die Stufe-2-Disziplin als dokumentierte Regel mit Audit-Pins (§7).
 
 ## 13. Offene Punkte
 
-- Name/Namespace des Standards und des Action-Strings (M0).
+- Name/Namespace des Standards und des Action-Strings (M0); ohne den Namen Fetchling, weil auch
+  fremde Bridges ihn deklarieren. Vorschlag: `de.froehlichmedia.downloadbridge.action.FETCH`.
 - AIDL vs. ContentProvider in der Referenz-Implementation (M0/M1).
 - Redirect-Policy-Konkretis (M0, Vorschlag in §5).
-- Consent-Dialog: Default an oder aus (M1).
-- Signatur-Akzeptanz: nur bekannte Menge (Nutzer-Entscheid, §6) — Revisionspunkt, wann der Standard
-  Traktion zeigt; Öffnung ist Datenänderung, keine Architekturänderung.
-- Ob AdaptKey bei mehreren Bridge-Implementierungen Auswahldialog oder stille Präferenz zeigt (M2).
