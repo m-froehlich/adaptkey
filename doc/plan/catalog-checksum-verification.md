@@ -1,7 +1,7 @@
 # AdaptKey — Plan: Katalog-Prüfsummen + zentrale Download-URL-Registry
 
 **Status: PLAN (2026-12-22, ergänzt 2026-12-27) — vom Nutzer als UNABHÄNGIG von der Download-Bridge und zur baldigen
-Ausführung eingeplant ("definitiv bald"); steht bewusst VOR dem Bridge-Projekt
+Ausführung eingeplant ("definitiv bald"); steht bewusst VOR der Bridge-Anbindung
 (`one-way-download-bridge.md`), dessen "feindliche Bridge ist harmlos"-Behauptung diese Prüfsummen
 als Vorbedingung benutzt. Kein Spec-Absatz bis zur Umsetzung.**
 
@@ -11,7 +11,7 @@ Origin: Nutzer-Diskussion (2026-12-22), drei Antriebe in einem Vorhaben:
    hängen — die Prüfsummen-PRÜFUNG gehört vollständig in AdaptKey ("AdaptKey schickt nur die
    Anfrage an die Bridge; die antwortet bestenfalls mit dem Stream; AdaptKey prüft vom Stream die
    SHA-256 — die Bridge wäre hierfür auch gar nicht vertrauenswürdig genug", Nutzer-Wortlaut;
-   Klarstellung: so war es im Bridge-Plan §4 auch bereits benannt — die Prüfung lief NIE in der
+   Klarstellung: so war es im Bridge-Plan auch bereits benannt — die Prüfung lief NIE in der
    Bridge. Neu ist hier nur die Auslagerung der Prüfsummen-ARBEIT in diesen eigenständigen Plan).
 2. Dieselbe Prüfung härmt den HEUTIGEN Browser+Import-Weg sofort — dieses Vorhaben hat also ohne
    jede Bridge vollen Wert.
@@ -64,13 +64,13 @@ Origin: Nutzer-Diskussion (2026-12-22), drei Antriebe in einem Vorhaben:
    der Archiv-Strom mitgehasht und gegen den Pin geprüft. Gepinnter Eintrag + Mismatch =
    DISTINCT-Fehler (Präzedenz: `LanguageMismatchException`) mit eigener Meldung; Eintrag ohne Pin
    = exakt das heutige Verhalten. Gilt für beide Wege: den heutigen Picker-Import UND den künftigen
-   Bridge-Strom (der ihn über `one-way-download-bridge.md` §4 konsumiert).
+   Bridge-Strom (der ihn über `one-way-download-bridge.md` §3 konsumiert).
 3. **Das Mini-LLM zieht in dieselbe Registry:** Modell-URL + eigene Prüfsumme wandern von
    `Tier3ModelActivity` in die zentrale Registry; die Modell-Import-Passage verifiziert analog
    (378 MB: Streaming-Hash auf dem einen Pass). Der `?download=true`-Parameter wird gestrichen —
    HuggingFace-resolve-URLs funktionieren ohne ihn (der Parameter steuert nur die
    Content-Disposition); Desktop-/Gerät-Verifikation gehört zur Runde. Damit ist danach JEDE
-   Download-URL parameter-frei, und der Strict-Mode der Bridge (`one-way-download-bridge.md` §9)
+   Download-URL parameter-frei, und der Strict-Mode der Bridge (Plan `fetchling-app.md` im Repo `../fetchling`, §8)
    greift ohne Ausnahme.
 4. **Registry-Konsolidierung + Scan-Pin:** alle ausgehenden URLs leben in EINER Datei, und ein
    build-brechender Test traversiert `app/src/main` und fordert: jedes STRING-LITERAL mit
@@ -79,7 +79,7 @@ Origin: Nutzer-Diskussion (2026-12-22), drei Antriebe in einem Vorhaben:
    den Browser, ohne Prüfsumme): die Wortspende (D-693; `WordDonation` hängt seine Parameter weiterhin
    selbst an) und künftig die F-Droid-Seite der Bridge. Nur Downloads gehen je an die Bridge.
    Damit wird der Nutzer-Punkt ("man müsste die gesamte App nach URLs durchsuchen") zur maschinellen Sekunden-Prüfung — die mechanische Hälfte
-   des Stufe-2-Audits aus `one-way-download-bridge.md` §2/§7.
+   des Stufe-2-Audits aus `one-way-download-bridge.md` §2/§6.
 
 ## 3. D-308-Spannung: wer gepinnt wird — und wer nicht
 
@@ -122,7 +122,7 @@ Origin: Nutzer-Diskussion (2026-12-22), drei Antriebe in einem Vorhaben:
 
 ## 6. Beziehung zum Bridge-Projekt
 
-- Dieses Vorhaben ist VORAUSSETZUNG für `one-way-download-bridge.md` §11 Ebene 3 ("feindliche
+- Dieses Vorhaben ist VORAUSSETZUNG für `one-way-download-bridge.md` §7 Ebene 3 ("feindliche
   Bridge ist harmlos") — der Bridge-Plan referenziert es nur noch, enthält keine Prüfsummen-Arbeit
   selbst (Nutzer-Anweisung 2026-12-22).
 - Ohne Bridge vollen Wert: der heutige Browser-Weg bekommt die Prüfung sofort (M2) — die
