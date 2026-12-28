@@ -1273,6 +1273,11 @@ its note lives under Older Rounds). Never read this section in full - locate per
   gone; 3 strings x 32 locales are new. Before that, the speed profile "Quick" got a long-press delay of 140 instead of 220 ms, as
   "Standard" had dropped to 200 (D-508). Tests: `OnboardingWizardStateTest`, `SetupWizardRoboTest`. Stage 2: 13
   headings (`PreferenceCategory`) divide the four long settings pages, no entry moved; 13 strings x 32 locales. Plan `onboarding-wizard.md`, Spec §58.
+- **D-699 [Shift for a Selection] - IMPLEMENTED 2026-12-28, not yet in a version, device test open:** `onUpdateSelection` derived Shift only
+  for a collapsed caret, so a selection kept the state of the position before it. `scheduleShiftForSelection` now derives it for the start of
+  the selection; `takeSelection` catches up for a key faster than the debounce. Found on the way: Shift and the page keys deleted the
+  selected text, and glide typing and long-press letters could replace the wrong text when only a part of a word was selected.
+  Tests: `SelectionShiftRoboTest`. Spec, "Addendum to G-05 - Shift for a Selection".
 
 - **D-679 [Download Bridge] - BUILT (1.6.24), tried on the device 2026-12-28 except for minutes in the background:** language packs and the mini-LLM can be downloaded through an
   installed bridge such as Fetchling. The AIDL files in `app/src/main/aidl` are Fetchling's contract, unchanged; `BridgeClient` and

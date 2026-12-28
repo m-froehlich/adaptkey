@@ -1042,6 +1042,18 @@ arms Shift for the next word), tapping back into the previous word to fix a typo
 it - the first Backspace was silently swallowed, the second deleted correctly but left Shift wrongly armed,
 and the wrongly-capitalised state then persisted even after tapping back to the genuine sentence start.
 
+### Addendum to G-05 - Shift for a Selection
+D-699: the next letter replaces a selection, so Shift is derived as if the selected text were gone and the caret stood at its start -
+by the rules above, ~100 ms after the selection was made or its start was dragged. A letter typed faster than that gets the same
+answer. The casing of the selected word plays no part: replacing "Haus" in mid-sentence starts lowercase, and the noun rule
+capitalises at the commit as usual. Dragging only the end of the selection changes nothing, so a manual Shift press made for it stays.
+
+- **Directly behind `.`/`!`/`?` without a space** ("example.|de|") a selection is not a sentence start, and no pending A-12 space is
+  written before the replacement, the space key's dot stays off. The selection is existing text that never had that space.
+- **Only keys that write or delete text consume the selection** (D-269). Shift, the page keys and the emoji key leave it alone.
+- **Glide typing and long-press letters** replace exactly the selection too, also when it is only a part of a word. A selection is
+  never reclaimed into the composing token.
+
 ### Addendum to G-05 - Double-Tap Works Independent of Claim State
 D-414-followup: the toggle previously only flipped the currently-*composing* word's first character, so it
 silently did nothing when tapping into an existing word in a field where the reactive caret-move reclaim is

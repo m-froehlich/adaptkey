@@ -769,6 +769,13 @@ class AdaptKeyService : InputMethodService() {
     // own note for why it is only actually applied while a session is active, not read here).
     private var liveSelectionEnd = 0
     
+    // D-699: the start of the live selection, or -1 while the caret is collapsed. The next letter replaces the
+    // selection, so this - not the end the user happens to drag - is the position Shift is derived for.
+    private var liveSelectionStart = -1
+    
+    // D-699: the selection changed its start, and rearmShiftForCaretMoveRunnable has not derived Shift for it yet.
+    private var selectionShiftPending = false
+    
     // D-492 (2026-10-30 paste shape): whether the most recent onUpdateSelection echo reported a live
     // editor-side composing span (candidatesStart/candidatesEnd both >= 0). Recorded unconditionally like
     // selectionCollapsed/liveSelectionEnd above, so it always reflects the most recently confirmed
@@ -3066,6 +3073,8 @@ class AdaptKeyService : InputMethodService() {
         // character. A fresh field is assumed collapsed until its own onUpdateSelection says otherwise,
         // matching every other real editor's default caret state.
         selectionCollapsed = true
+        liveSelectionStart = -1
+        cancelShiftForSelection()
         // D-401-followup: the exact same staleness gap as selectionCollapsed above, just for
         // liveSelectionEnd - a fresh field's own initial caret is delivered via EditorInfo only, never
         // guaranteed through a subsequent onUpdateSelection callback (D-421's own note on this same fact,
@@ -3193,7 +3202,13 @@ class AdaptKeyService : InputMethodService() {
         // D-149: recorded unconditionally, before the burst-guard/ownEdit branches below, so it always
         // reflects the most recently confirmed reality regardless of how this particular call is handled.
         selectionCollapsed = newSelStart == newSelEnd
+        val selectionStart = if (selectionCollapsed) -1 else minOf(newSelStart, newSelEnd)
+        val selectionStartChanged = selectionStart != liveSelectionStart
+        liveSelectionStart = selectionStart
         liveSelectionEnd = newSelEnd
+        if (selectionCollapsed) {
+            cancelShiftForSelection()
+        }
         selectionEchoSerial++
         // Only the next echo in issue order, on an editor that has echoed every own caret so far, proves a
         // stale echo; anything else keeps the ground-truth read below.
@@ -3249,6 +3264,8 @@ class AdaptKeyService : InputMethodService() {
             // lives instead. Breaking here killed every double-space pair on the first device round.
             if (newSelStart == newSelEnd) {
                 scheduleReclaimAndChipRefresh()
+            } else if (selectionStartChanged) {
+                scheduleShiftForSelection()
             }
             return
         }
@@ -3494,6 +3511,45 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
+     * D-699: derives Shift for a new selection as if the selected text were gone and the caret stood at its start, since the
+     * next letter replaces it. Debounced like a caret move, because a handle drag reports many positions. Only called when
+     * the start changed: dragging the other end keeps the position, and with it a Shift the user pressed for it.
+     *
+     * A selection is never reclaimed into the composing token, so a reclaim still waiting for the caret position before it is
+     * dropped. The one-shot guards belong to that older position too. The cursor-control gesture always ends with a
+     * collapsed caret and needs nothing here.
+     */
+    private fun scheduleShiftForSelection() {
+        if (cursorControlSessionActive) {
+            return
+        }
+        handler.removeCallbacks(reclaimWordAtCaretRunnable)
+        reclaimPending = false
+        shiftSetByManualPress = false
+        shiftArmedByDelete = false
+        shiftPreservedAfterOpener = false
+        selectionShiftPending = true
+        handler.removeCallbacks(rearmShiftForCaretMoveRunnable)
+        handler.postDelayed(rearmShiftForCaretMoveRunnable, RECLAIM_DEBOUNCE_MS)
+    }
+    
+    /** D-699: drops a derivation [scheduleShiftForSelection] still has waiting, if any. */
+    private fun cancelShiftForSelection() {
+        if (selectionShiftPending) {
+            selectionShiftPending = false
+            handler.removeCallbacks(rearmShiftForCaretMoveRunnable)
+        }
+    }
+    
+    /** D-699: runs a derivation [scheduleShiftForSelection] still has waiting now, for a key faster than the debounce. */
+    private fun settleShiftForSelection() {
+        if (selectionShiftPending) {
+            cancelShiftForSelection()
+            rearmShiftForCaretMoveWhenReclaimSuppressed()
+        }
+    }
+    
+    /**
      * D-455: the Shift/Caps re-derivation core shared between [reclaimWordAtCaret] (the composing-region
      * reclaim, every ordinary field) and [rearmShiftForCaretMoveWhenReclaimSuppressed] (Shift only, the
      * `reclaimOnCaretMoveSuppressed` fields where the composing-region reclaim itself must stay suppressed)
@@ -3549,8 +3605,11 @@ class AdaptKeyService : InputMethodService() {
      * (D-313/D-406's own "every newly-reached position gets Shift re-derived" principle), which used to only
      * ever happen as a side effect of the now-suppressed reclaim itself. Runs exactly [reclaimWordAtCaret]'s
      * own Shift-only half ([rearmShiftForCaretMove]) - never [reclaimSurroundingWord]/[updateComposing].
+     *
+     * D-699: also serves a selection in every field, see [scheduleShiftForSelection].
      */
     private fun rearmShiftForCaretMoveWhenReclaimSuppressed() {
+        selectionShiftPending = false
         val ic = currentInputConnection ?: return
         val preserveShiftAfterOpener = shiftPreservedAfterOpener
         shiftPreservedAfterOpener = false
@@ -3583,6 +3642,10 @@ class AdaptKeyService : InputMethodService() {
         // branch). AdaptKey must not take composing ownership of a credential the system password manager
         // just filled - see reclaimSuppressedForFieldKind's own KDoc for the full mechanism.
         if (reclaimSuppressedForFieldKind) {
+            return
+        }
+        // D-699: the text on both sides of a selection is not one word, and the composing token cannot represent the gap.
+        if (!selectionCollapsed) {
             return
         }
         // D-347/D-350: this call is now debounced (see reclaimWordAtCaretRunnable) - by the time it actually
@@ -4746,14 +4809,12 @@ class AdaptKeyService : InputMethodService() {
             // neither may trigger anything else for this one keystroke; special handling resumes cleanly
             // from the next keystroke. Checked before the A-07 gate right below, which would otherwise
             // hijack a Backspace meant for the selection.
-            val selected = if (!selectionCollapsed) ic.getSelectedText(0) else null
-            if (!selected.isNullOrEmpty()) {
-                consumeSelection(ic)
-                if (key.code == KeyCode.DELETE) {
-                    return
-                }
-                // Every other key continues below against a clean, collapsed caret.
+            // D-699: only a key that writes or deletes text does so. Shift and the page keys leave the selection alone.
+            val replacesSelection = key.code in SELECTION_REPLACING_KEYS && takeSelection(ic)
+            if (replacesSelection && key.code == KeyCode.DELETE) {
+                return
             }
+            // Every other key continues below against a clean, collapsed caret.
             // D-416: the former D-273 priority carve-out ("a still-pending A-12 auto-space takes priority
             // over A-07's undo, even when a split armed both at once") is gone, not merely simplified - it
             // existed only because the eager model physically inserted a space the undo-window's own armed
@@ -4900,7 +4961,8 @@ class AdaptKeyService : InputMethodService() {
                                 // D-370: pendingSentenceMark() also sees the mark underneath a closing quote
                                 // (e.g. `"Ja."` -> the new word after it), not only a bare mark directly before.
                                 val pendingMark = pendingSentenceMark(ic.getTextBeforeCursor(2, 0)?.toString() ?: "")
-                                if (shouldMaterializeSpace(pendingMark, ic)) {
+                                // D-699: no space was owed in front of a text that is being replaced.
+                                if (!replacesSelection && shouldMaterializeSpace(pendingMark, ic)) {
                                     ic.commitText(" ", 1)
                                 }
                                 // D-416: the pending state is resolved either way the instant a new word
@@ -4926,7 +4988,7 @@ class AdaptKeyService : InputMethodService() {
                     } else {
                         // Punctuation and a leading digit are delimiters; they finalise the current token.
                         // D-262: routed through a dedicated helper for the sentence-punctuation auto-space.
-                        handlePunctuationDelimiter(ic, raw)
+                        handlePunctuationDelimiter(ic, raw, replacesSelection)
                     }
                 }
                 
@@ -5401,9 +5463,16 @@ class AdaptKeyService : InputMethodService() {
         pendingSuggestionSpace = false
         keyboardView?.pendingSpaceIndicator = false
         finalizePendingGlideCommit(ic)
+        settleShiftForSelection()
         captureTokenContext(ic)
         resetWordEndShift()
-        reclaimSurroundingWord(ic, null)
+        if (composing.isEmpty() && !selectionCollapsed && !ic.getSelectedText(0).isNullOrEmpty()) {
+            // D-699: the first preview replaces exactly the selection. A reclaim would take the rest of a partly selected word.
+            composingAnchor = liveSelectionStart
+            tokenEndFollowerKnown = false
+        } else {
+            reclaimSurroundingWord(ic, null)
+        }
         glideRecognizer = glideLayout?.let { GlideRecognizer(dictionaryStore, it, diacriticFoldingFor(activeLanguage)) }
         glideText = if (canAskLlm { it.llmGlideLead() != null }) textBeforeToken() else null
         glideText?.let { text ->
@@ -6117,6 +6186,7 @@ class AdaptKeyService : InputMethodService() {
         // batched together with the setComposingText/setSelection that follow.
         ic.beginBatchEdit()
         try {
+            val replacesSelection = takeSelection(ic)
             if (composing.isEmpty()) {
                 captureTokenContext(ic)
                 resetWordEndShift()
@@ -6127,7 +6197,7 @@ class AdaptKeyService : InputMethodService() {
                 // D-370: pendingSentenceMark() also sees the mark underneath a closing quote, not only a bare
                 // mark directly before - see handleKey's CHAR branch for the identical, primary case.
                 val pendingMark = pendingSentenceMark(ic.getTextBeforeCursor(2, 0)?.toString() ?: "")
-                if (shouldMaterializeSpace(pendingMark, ic)) {
+                if (!replacesSelection && shouldMaterializeSpace(pendingMark, ic)) {
                     ic.commitText(" ", 1)
                 }
                 keyboardView?.pendingSpaceIndicator = false
@@ -7562,6 +7632,26 @@ class AdaptKeyService : InputMethodService() {
         lastSpaceWriteTime = 0L
         clearUndo()
         ic.commitText("", 1)
+        // D-699: the echo comes later, but the rest of this keystroke already asks about the collapsed caret.
+        selectionCollapsed = true
+        liveSelectionStart = -1
+    }
+    
+    /**
+     * D-699: deletes a genuine selection for a keystroke that replaces it, see [consumeSelection]. Shift is derived for the
+     * start of the selection first, should the keystroke be faster than the debounce.
+     *
+     * @param ic the current input connection
+     *
+     * @return true when there was a selection
+     */
+    private fun takeSelection(ic: InputConnection): Boolean {
+        if (selectionCollapsed || ic.getSelectedText(0).isNullOrEmpty()) {
+            return false
+        }
+        settleShiftForSelection()
+        consumeSelection(ic)
+        return true
     }
     
     private fun handleBackspace(ic: InputConnection) {
@@ -7931,8 +8021,9 @@ class AdaptKeyService : InputMethodService() {
      * 
      * @param ic the current input connection
      * @param raw the punctuation (or leading-digit) character that delimits the token
+     * @param replacesSelection D-699: whether [raw] replaces a selection, in front of which no space is pending
      */
-    private fun handlePunctuationDelimiter(ic: InputConnection, raw: Char) {
+    private fun handlePunctuationDelimiter(ic: InputConnection, raw: Char, replacesSelection: Boolean = false) {
         if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField) {
             finalizeAndCommit(ic, raw.toString())
             return
@@ -7941,7 +8032,7 @@ class AdaptKeyService : InputMethodService() {
         try {
             val lookback = if (composing.isEmpty()) ic.getTextBeforeCursor(2, 0)?.toString() ?: "" else ""
             val pendingMark = pendingSentenceMark(lookback)
-            val pending = pendingMark != null
+            val pending = pendingMark != null && !replacesSelection
             val continuesRun = pending && raw in SENTENCE_PUNCTUATION
             val gluesDigit = pending && raw.isDigit() &&
                 PunctuationSpaceGlue.gluesDigit(
@@ -12830,7 +12921,7 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun updatePendingSpaceIndicator(ic: InputConnection) {
         keyboardView?.pendingSpaceIndicator = loginFieldKind == LoginFieldKind.NONE && !urlMode && !noSuggestionsField &&
-            composing.isEmpty() &&
+            composing.isEmpty() && selectionCollapsed &&
             pendingSentenceMark(ic.getTextBeforeCursor(2, 0)?.toString() ?: "") != null
     }
     
@@ -12942,6 +13033,8 @@ class AdaptKeyService : InputMethodService() {
         if (ShiftGrace.suppressesShiftPress(shiftGuardedArm, view.shifted, settings.shiftGraceWindowMs, elapsed)) {
             return
         }
+        // D-699: a derivation still waiting for a new selection must not undo this press.
+        cancelShiftForSelection()
         val wasUpper = view.shifted
         view.shifted = !view.shifted
         // D-491: guard the outcome of this press (arm or deliberate disarm) against the debounced caret
@@ -13070,8 +13163,9 @@ class AdaptKeyService : InputMethodService() {
         // appends a virtual, never-written trailing space for exactly that case before delegating, so every
         // caller of this function (armShiftForNextWord's ~25 call sites) gets the correct answer without
         // needing to know about the deferred model itself.
+        // D-699: a selection directly behind such a mark is existing text without a space ("example.|de|"), nothing is pending.
         return SentenceBoundary.isSentenceStart(
-            SentenceBoundary.withPendingTerminatorSpace(before),
+            if (selectionCollapsed) SentenceBoundary.withPendingTerminatorSpace(before) else before,
             settings.commaLineNotSentenceStart,
             settings.abbreviations
         )
@@ -13320,6 +13414,9 @@ class AdaptKeyService : InputMethodService() {
         // fluent typing does, so a shorter delay is both sufficient to let a drag pass through untouched and
         // still short enough that an ordinary settled tap reads as instant.
         private const val RECLAIM_DEBOUNCE_MS = 100L
+        
+        // D-699: the keys that write or delete text, and so replace a selection.
+        private val SELECTION_REPLACING_KEYS = setOf(KeyCode.CHAR, KeyCode.TEXT, KeyCode.SPACE, KeyCode.ENTER, KeyCode.DELETE)
         
         // D-36-followup: see reclaimChipRefreshSuppressedUntil's own field KDoc and
         // scheduleReclaimAndChipRefresh()'s own KDoc for the race this closes. On top of RECLAIM_DEBOUNCE_MS
