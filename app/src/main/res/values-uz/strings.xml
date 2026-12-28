@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Almashish buferiga nusxalandi.</string>
     <string name="d_diag_cleared">Jurnal tozalandi.</string>
     <string name="cat_backup">Zaxira nusxa</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Kiritish tillari</string>
+    <string name="cat_learned_words">Oʻrganilgan va bloklangan soʻzlar</string>
+    <string name="cat_credentials_contacts">Kirish maʼlumotlari va kontaktlar</string>
+    <string name="cat_typing_correction">Yozishda tuzatish</string>
+    <string name="cat_suggestion_bar">Takliflar paneli</string>
+    <string name="cat_letter_case">Katta va kichik harflar</string>
+    <string name="cat_on_device_ai">Qurilmadagi sunʼiy intellekt</string>
+    <string name="cat_hold_double_tap">Bosib turish va ikki marta bosish</string>
+    <string name="cat_backspace">Oʻchirish tugmasi</string>
+    <string name="cat_gestures">Imo-ishoralar</string>
+    <string name="cat_appearance">Koʻrinish</string>
+    <string name="cat_extra_keys">Qoʻshimcha tugmalar</string>
+    <string name="cat_size_spacing">Oʻlcham va oraliqlar</string>
     <string name="d278_pref_title">Eksport / import</string>
     <string name="d278_pref_summary">Barcha sozlamalar, saqlangan foydalanuvchi nomlari/e-pochtalar va o‘rganilgan so‘zlarni faylga saqlang yoki fayldan tiklang.</string>
     <string name="d278_title">Zaxira nusxa va tiklash</string>

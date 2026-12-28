@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Kopiert til utklippstavlen.</string>
     <string name="d_diag_cleared">Loggen tømt.</string>
     <string name="cat_backup">Sikkerhetskopi</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Skrivespråk</string>
+    <string name="cat_learned_words">Lærte og blokkerte ord</string>
+    <string name="cat_credentials_contacts">Påloggingsdata og kontakter</string>
+    <string name="cat_typing_correction">Retting under skriving</string>
+    <string name="cat_suggestion_bar">Forslagslinje</string>
+    <string name="cat_letter_case">Store og små bokstaver</string>
+    <string name="cat_on_device_ai">KI på enheten</string>
+    <string name="cat_hold_double_tap">Holde inne og dobbelttrykke</string>
+    <string name="cat_backspace">Slettetast</string>
+    <string name="cat_gestures">Bevegelser</string>
+    <string name="cat_appearance">Utseende</string>
+    <string name="cat_extra_keys">Ekstra taster</string>
+    <string name="cat_size_spacing">Størrelse og avstander</string>
     <string name="d278_pref_title">Eksporter / importer</string>
     <string name="d278_pref_summary">Lagre alle innstillinger, lagrede brukernavn/e-postadresser og innlærte ord i en fil, eller gjenopprett dem fra en.</string>
     <string name="d278_title">Sikkerhetskopiering og gjenoppretting</string>

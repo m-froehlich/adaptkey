@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Skopiowano do schowka.</string>
     <string name="d_diag_cleared">Dziennik wyczyszczony.</string>
     <string name="cat_backup">Kopia zapasowa</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Języki pisania</string>
+    <string name="cat_learned_words">Nauczone i zablokowane wyrazy</string>
+    <string name="cat_credentials_contacts">Dane logowania i kontakty</string>
+    <string name="cat_typing_correction">Korekta podczas pisania</string>
+    <string name="cat_suggestion_bar">Pasek podpowiedzi</string>
+    <string name="cat_letter_case">Wielkie i małe litery</string>
+    <string name="cat_on_device_ai">AI na urządzeniu</string>
+    <string name="cat_hold_double_tap">Przytrzymanie i dwukrotne stuknięcie</string>
+    <string name="cat_backspace">Klawisz Backspace</string>
+    <string name="cat_gestures">Gesty</string>
+    <string name="cat_appearance">Wygląd</string>
+    <string name="cat_extra_keys">Dodatkowe klawisze</string>
+    <string name="cat_size_spacing">Rozmiar i odstępy</string>
     <string name="d278_pref_title">Eksport / import</string>
     <string name="d278_pref_summary">Zapisz wszystkie ustawienia, zapisane nazwy użytkownika/e-maile i nauczone wyrazy w pliku albo przywróć je z pliku.</string>
     <string name="d278_title">Kopia zapasowa i przywracanie</string>

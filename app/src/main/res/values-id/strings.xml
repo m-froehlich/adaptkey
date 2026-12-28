@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Disalin ke papan klip.</string>
     <string name="d_diag_cleared">Log dibersihkan.</string>
     <string name="cat_backup">Cadangan</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Bahasa masukan</string>
+    <string name="cat_learned_words">Kata yang dipelajari dan diblokir</string>
+    <string name="cat_credentials_contacts">Data masuk dan kontak</string>
+    <string name="cat_typing_correction">Koreksi saat mengetik</string>
+    <string name="cat_suggestion_bar">Bilah saran</string>
+    <string name="cat_letter_case">Huruf besar dan kecil</string>
+    <string name="cat_on_device_ai">AI di perangkat</string>
+    <string name="cat_hold_double_tap">Tekan lama dan ketuk dua kali</string>
+    <string name="cat_backspace">Tombol hapus</string>
+    <string name="cat_gestures">Gestur</string>
+    <string name="cat_appearance">Tampilan</string>
+    <string name="cat_extra_keys">Tombol tambahan</string>
+    <string name="cat_size_spacing">Ukuran dan jarak</string>
     <string name="d278_pref_title">Ekspor / impor</string>
     <string name="d278_pref_summary">Simpan semua pengaturan, nama pengguna/email tersimpan, dan kata yang dipelajari ke berkas, atau pulihkan dari berkas.</string>
     <string name="d278_title">Cadangan &amp; pemulihan</string>

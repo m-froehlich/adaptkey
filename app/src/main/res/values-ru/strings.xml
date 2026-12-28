@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Скопировано в буфер обмена.</string>
     <string name="d_diag_cleared">Журнал очищен.</string>
     <string name="cat_backup">Резервное копирование</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Языки ввода</string>
+    <string name="cat_learned_words">Запомненные и заблокированные слова</string>
+    <string name="cat_credentials_contacts">Данные для входа и контакты</string>
+    <string name="cat_typing_correction">Исправление при наборе</string>
+    <string name="cat_suggestion_bar">Панель подсказок</string>
+    <string name="cat_letter_case">Прописные и строчные буквы</string>
+    <string name="cat_on_device_ai">ИИ на устройстве</string>
+    <string name="cat_hold_double_tap">Удержание и двойное нажатие</string>
+    <string name="cat_backspace">Клавиша удаления</string>
+    <string name="cat_gestures">Жесты</string>
+    <string name="cat_appearance">Внешний вид</string>
+    <string name="cat_extra_keys">Дополнительные клавиши</string>
+    <string name="cat_size_spacing">Размер и отступы</string>
     <string name="d278_pref_title">Экспорт / импорт</string>
     <string name="d278_pref_summary">Сохраните все настройки, сохранённые имена пользователей/адреса почты и запомненные слова в файл или восстановите их из файла.</string>
     <string name="d278_title">Резервное копирование и восстановление</string>

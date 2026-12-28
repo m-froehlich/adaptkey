@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Nokopēts starpliktuvē.</string>
     <string name="d_diag_cleared">Žurnāls notīrīts.</string>
     <string name="cat_backup">Dublējums</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Ievades valodas</string>
+    <string name="cat_learned_words">Apgūtie un bloķētie vārdi</string>
+    <string name="cat_credentials_contacts">Pieteikšanās dati un kontakti</string>
+    <string name="cat_typing_correction">Labošana rakstot</string>
+    <string name="cat_suggestion_bar">Ieteikumu josla</string>
+    <string name="cat_letter_case">Lielie un mazie burti</string>
+    <string name="cat_on_device_ai">MI ierīcē</string>
+    <string name="cat_hold_double_tap">Turēšana un dubultskāriens</string>
+    <string name="cat_backspace">Dzēšanas taustiņš</string>
+    <string name="cat_gestures">Žesti</string>
+    <string name="cat_appearance">Izskats</string>
+    <string name="cat_extra_keys">Papildu taustiņi</string>
+    <string name="cat_size_spacing">Izmērs un atstarpes</string>
     <string name="d278_pref_title">Eksports / imports</string>
     <string name="d278_pref_summary">Saglabājiet visus iestatījumus, saglabātos lietotājvārdus/e-pasta adreses un apgūtos vārdus failā vai atjaunojiet tos no faila.</string>
     <string name="d278_title">Dublēšana un atjaunošana</string>

@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Mübadilə buferinə kopyalandı.</string>
     <string name="d_diag_cleared">Jurnal təmizləndi.</string>
     <string name="cat_backup">Ehtiyat nüsxə</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Daxiletmə dilləri</string>
+    <string name="cat_learned_words">Öyrənilmiş və bloklanmış sözlər</string>
+    <string name="cat_credentials_contacts">Giriş məlumatları və kontaktlar</string>
+    <string name="cat_typing_correction">Yazarkən düzəliş</string>
+    <string name="cat_suggestion_bar">Təklif paneli</string>
+    <string name="cat_letter_case">Böyük və kiçik hərflər</string>
+    <string name="cat_on_device_ai">Cihazdakı süni intellekt</string>
+    <string name="cat_hold_double_tap">Basıb saxlama və ikiqat toxunma</string>
+    <string name="cat_backspace">Silmə düyməsi</string>
+    <string name="cat_gestures">Jestlər</string>
+    <string name="cat_appearance">Görünüş</string>
+    <string name="cat_extra_keys">Əlavə düymələr</string>
+    <string name="cat_size_spacing">Ölçü və məsafələr</string>
     <string name="d278_pref_title">İxrac / idxal</string>
     <string name="d278_pref_summary">Bütün parametrləri, saxlanmış istifadəçi adlarını/e-poçtları və öyrənilmiş sözləri fayla saxlayın və ya fayldan bərpa edin.</string>
     <string name="d278_title">Ehtiyat nüsxə və bərpa</string>

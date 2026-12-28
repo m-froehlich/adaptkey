@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Skopírované do schránky.</string>
     <string name="d_diag_cleared">Protokol vymazaný.</string>
     <string name="cat_backup">Záloha</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Jazyky písania</string>
+    <string name="cat_learned_words">Naučené a blokované slová</string>
+    <string name="cat_credentials_contacts">Prihlasovacie údaje a kontakty</string>
+    <string name="cat_typing_correction">Opravy pri písaní</string>
+    <string name="cat_suggestion_bar">Panel návrhov</string>
+    <string name="cat_letter_case">Veľké a malé písmená</string>
+    <string name="cat_on_device_ai">AI v zariadení</string>
+    <string name="cat_hold_double_tap">Podržanie a dvojité ťuknutie</string>
+    <string name="cat_backspace">Kláves Backspace</string>
+    <string name="cat_gestures">Gestá</string>
+    <string name="cat_appearance">Vzhľad</string>
+    <string name="cat_extra_keys">Ďalšie klávesy</string>
+    <string name="cat_size_spacing">Veľkosť a medzery</string>
     <string name="d278_pref_title">Export / import</string>
     <string name="d278_pref_summary">Uložte všetky nastavenia, uložené používateľské mená/e-maily a naučené slová do súboru, alebo ich z neho obnovte.</string>
     <string name="d278_title">Záloha a obnovenie</string>

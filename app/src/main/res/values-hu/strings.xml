@@ -354,6 +354,20 @@
     <string name="d_diag_copied">A vágólapra másolva.</string>
     <string name="d_diag_cleared">Napló törölve.</string>
     <string name="cat_backup">Biztonsági mentés</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Beviteli nyelvek</string>
+    <string name="cat_learned_words">Megtanult és tiltott szavak</string>
+    <string name="cat_credentials_contacts">Bejelentkezési adatok és névjegyek</string>
+    <string name="cat_typing_correction">Javítás gépelés közben</string>
+    <string name="cat_suggestion_bar">Javaslatsáv</string>
+    <string name="cat_letter_case">Kis- és nagybetűk</string>
+    <string name="cat_on_device_ai">MI az eszközön</string>
+    <string name="cat_hold_double_tap">Nyomva tartás és dupla koppintás</string>
+    <string name="cat_backspace">Törlés billentyű</string>
+    <string name="cat_gestures">Kézmozdulatok</string>
+    <string name="cat_appearance">Megjelenés</string>
+    <string name="cat_extra_keys">További billentyűk</string>
+    <string name="cat_size_spacing">Méret és térközök</string>
     <string name="d278_pref_title">Exportálás / importálás</string>
     <string name="d278_pref_summary">Mentsd el az összes beállítást, a mentett felhasználóneveket/e-mail-címeket és a megtanult szavakat egy fájlba, vagy állítsd vissza őket egy fájlból.</string>
     <string name="d278_title">Biztonsági mentés és visszaállítás</string>

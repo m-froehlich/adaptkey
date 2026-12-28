@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Panoya kopyalandı.</string>
     <string name="d_diag_cleared">Günlük temizlendi.</string>
     <string name="cat_backup">Yedekleme</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Giriş dilleri</string>
+    <string name="cat_learned_words">Öğrenilen ve engellenen sözcükler</string>
+    <string name="cat_credentials_contacts">Giriş bilgileri ve kişiler</string>
+    <string name="cat_typing_correction">Yazarken düzeltme</string>
+    <string name="cat_suggestion_bar">Öneri çubuğu</string>
+    <string name="cat_letter_case">Büyük ve küçük harfler</string>
+    <string name="cat_on_device_ai">Cihazdaki yapay zekâ</string>
+    <string name="cat_hold_double_tap">Basılı tutma ve çift dokunma</string>
+    <string name="cat_backspace">Silme tuşu</string>
+    <string name="cat_gestures">Hareketler</string>
+    <string name="cat_appearance">Görünüm</string>
+    <string name="cat_extra_keys">Ek tuşlar</string>
+    <string name="cat_size_spacing">Boyut ve boşluklar</string>
     <string name="d278_pref_title">Dışa aktar / içe aktar</string>
     <string name="d278_pref_summary">Tüm ayarları, kayıtlı kullanıcı adlarını/e-postaları ve öğrenilen sözcükleri bir dosyaya kaydet ya da bir dosyadan geri yükle.</string>
     <string name="d278_title">Yedekleme ve geri yükleme</string>

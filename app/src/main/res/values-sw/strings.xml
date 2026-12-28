@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Imenakiliwa kwenye ubao wa kunakili.</string>
     <string name="d_diag_cleared">Kumbukumbu imesafishwa.</string>
     <string name="cat_backup">Hifadhi nakala</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Lugha za kuandika</string>
+    <string name="cat_learned_words">Maneno yaliyojifunzwa na yaliyozuiwa</string>
+    <string name="cat_credentials_contacts">Data ya kuingia na anwani</string>
+    <string name="cat_typing_correction">Usahihishaji unapoandika</string>
+    <string name="cat_suggestion_bar">Upau wa mapendekezo</string>
+    <string name="cat_letter_case">Herufi kubwa na ndogo</string>
+    <string name="cat_on_device_ai">AI kwenye kifaa</string>
+    <string name="cat_hold_double_tap">Kushikilia na kugusa mara mbili</string>
+    <string name="cat_backspace">Kitufe cha kufuta</string>
+    <string name="cat_gestures">Ishara</string>
+    <string name="cat_appearance">Mwonekano</string>
+    <string name="cat_extra_keys">Vitufe vya ziada</string>
+    <string name="cat_size_spacing">Ukubwa na nafasi</string>
     <string name="d278_pref_title">Hamisha / ingiza</string>
     <string name="d278_pref_summary">Hifadhi mipangilio yote, majina ya mtumiaji/barua pepe zilizohifadhiwa na maneno yaliyojifunzwa kwenye faili, au yarejeshe kutoka kwenye faili.</string>
     <string name="d278_title">Hifadhi nakala na urejeshaji</string>

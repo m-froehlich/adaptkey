@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Copiat în clipboard.</string>
     <string name="d_diag_cleared">Jurnal golit.</string>
     <string name="cat_backup">Copie de rezervă</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Limbi de introducere</string>
+    <string name="cat_learned_words">Cuvinte învățate și blocate</string>
+    <string name="cat_credentials_contacts">Date de conectare și contacte</string>
+    <string name="cat_typing_correction">Corectare în timpul tastării</string>
+    <string name="cat_suggestion_bar">Bara de sugestii</string>
+    <string name="cat_letter_case">Majuscule și minuscule</string>
+    <string name="cat_on_device_ai">AI pe dispozitiv</string>
+    <string name="cat_hold_double_tap">Apăsare lungă și atingere dublă</string>
+    <string name="cat_backspace">Tasta de ștergere</string>
+    <string name="cat_gestures">Gesturi</string>
+    <string name="cat_appearance">Aspect</string>
+    <string name="cat_extra_keys">Taste suplimentare</string>
+    <string name="cat_size_spacing">Dimensiune și spațiere</string>
     <string name="d278_pref_title">Export / import</string>
     <string name="d278_pref_summary">Salvează toate setările, numele de utilizator/e-mailurile salvate și cuvintele învățate într-un fișier, sau restaurează-le dintr-unul.</string>
     <string name="d278_title">Copie de rezervă și restaurare</string>

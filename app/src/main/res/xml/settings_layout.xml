@@ -3,157 +3,166 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <!-- D-644: the keyboard's look; classic is today's look and the default. One skin across
-         keyboard, suggestion bar, extra row and emoji panel (see theme/KeyboardSkin). -->
-    <ListPreference
-        android:key="d644_keyboard_skin"
-        android:title="@string/d644_keyboard_skin_title"
-        android:summary="@string/d644_keyboard_skin_summary"
-        android:entries="@array/d644_keyboard_skin_labels"
-        android:entryValues="@array/d644_keyboard_skin_values"
-        android:defaultValue="original" />
+    <PreferenceCategory android:key="cat_appearance_group" android:title="@string/cat_appearance">
 
-    <SwitchPreferenceCompat
-        android:key="c09_number_row"
-        android:title="@string/c09_title"
-        android:summary="@string/c09_summary"
-        android:defaultValue="true" />
+        <!-- D-644: the keyboard's look; classic is today's look and the default. One skin across
+             keyboard, suggestion bar, extra row and emoji panel (see theme/KeyboardSkin). -->
+        <ListPreference
+            android:key="d644_keyboard_skin"
+            android:title="@string/d644_keyboard_skin_title"
+            android:summary="@string/d644_keyboard_skin_summary"
+            android:entries="@array/d644_keyboard_skin_labels"
+            android:entryValues="@array/d644_keyboard_skin_values"
+            android:defaultValue="original" />
 
-    <!-- D-636: the keys' corner alt-hint glyphs (right/left long-press hints, the +- sign-flip glyph,
-         the D-98 more-alternatives triangle) - default ON, today's behaviour. Draw-only: switching it
-         off never touches the popups, the long-press commits or the D-614 hysteresis. -->
-    <SwitchPreferenceCompat
-        android:key="d636_alt_hints_visible"
-        android:title="@string/d636_alt_hints_title"
-        android:summary="@string/d636_alt_hints_summary"
-        android:defaultValue="true" />
+        <SwitchPreferenceCompat
+            android:key="c09_number_row"
+            android:title="@string/c09_title"
+            android:summary="@string/c09_summary"
+            android:defaultValue="true" />
 
-    <!-- Where the dedicated apostrophe key (D-512) shows: never / English layouts only (default) /
-         all layouts. Replaces the D-515 switch; its stored boolean is migrated on load. A plain
-         ListPreference like d507 - the current choice shows in the row (D-419). -->
-    <ListPreference
-        android:key="d515_apostrophe_key_mode"
-        android:title="@string/d515_apostrophe_key_title"
-        android:summary="@string/d515_apostrophe_key_mode_summary"
-        android:entries="@array/d515_apostrophe_key_mode_labels"
-        android:entryValues="@array/d515_apostrophe_key_mode_values"
-        android:defaultValue="english_only" />
+        <!-- D-636: the keys' corner alt-hint glyphs (right/left long-press hints, the +- sign-flip glyph,
+             the D-98 more-alternatives triangle) - default ON, today's behaviour. Draw-only: switching it
+             off never touches the popups, the long-press commits or the D-614 hysteresis. -->
+        <SwitchPreferenceCompat
+            android:key="d636_alt_hints_visible"
+            android:title="@string/d636_alt_hints_title"
+            android:summary="@string/d636_alt_hints_summary"
+            android:defaultValue="true" />
 
-    <!-- D-507: the combined key's slot function, one three-value setting (the user's own decision -
-         a single enum instead of two coupled booleans, so "both at once" cannot exist and no
-         cross-setting dependency wiring is needed). A plain ListPreference like d486 - the
-         current choice shows in the row (D-419); "off" first per the standing rule. Replaces D-59's
-         boolean switch; the legacy stored value is migrated on load. -->
-    <ListPreference
-        android:key="d507_combined_key_mode"
-        android:title="@string/d507_combined_key_title"
-        android:summary="@string/d507_combined_key_summary"
-        android:entries="@array/d507_combined_key_labels"
-        android:entryValues="@array/d507_combined_key_values"
-        android:defaultValue="symbol" />
+    </PreferenceCategory>
 
-    <!-- D-555: the dedicated bottom-row emoji key right of the combined `!?#` key - default ON
-         (the user's revised assessment: emojis matter). The key's width is funded from the L-02
-         widening of comma and full stop (the surplus rule), never from the space bar; the C-27
-         emoji mode hides the dedicated key at runtime (no duplicate 😊). -->
-    <SwitchPreferenceCompat
-        android:key="d555_bottom_row_emoji_key"
-        android:title="@string/d555_emoji_key_title"
-        android:summary="@string/d555_emoji_key_summary"
-        android:defaultValue="true" />
+    <PreferenceCategory android:key="cat_extra_keys_group" android:title="@string/cat_extra_keys">
 
-    <!-- D-686: the enter key's dictation hand-off - the corner glyph advertises the long-press that
-         switches to the system's voice input (the recognition runs in that app under its own
-         permissions; AdaptKey itself stays completely offline). Hidden and dead while a password
-         field is focused (D-650). Default ON. -->
-    <SwitchPreferenceCompat
-        android:key="d686_enter_dictation"
-        android:title="@string/d686_dictation_title"
-        android:summary="@string/d686_dictation_summary"
-        android:defaultValue="true" />
+        <!-- Where the dedicated apostrophe key (D-512) shows: never / English layouts only (default) /
+             all layouts. Replaces the D-515 switch; its stored boolean is migrated on load. A plain
+             ListPreference like d507 - the current choice shows in the row (D-419). -->
+        <ListPreference
+            android:key="d515_apostrophe_key_mode"
+            android:title="@string/d515_apostrophe_key_title"
+            android:summary="@string/d515_apostrophe_key_mode_summary"
+            android:entries="@array/d515_apostrophe_key_mode_labels"
+            android:entryValues="@array/d515_apostrophe_key_mode_values"
+            android:defaultValue="english_only" />
 
+        <!-- D-507: the combined key's slot function, one three-value setting (the user's own decision -
+             a single enum instead of two coupled booleans, so "both at once" cannot exist and no
+             cross-setting dependency wiring is needed). A plain ListPreference like d486 - the
+             current choice shows in the row (D-419); "off" first per the standing rule. Replaces D-59's
+             boolean switch; the legacy stored value is migrated on load. -->
+        <ListPreference
+            android:key="d507_combined_key_mode"
+            android:title="@string/d507_combined_key_title"
+            android:summary="@string/d507_combined_key_summary"
+            android:entries="@array/d507_combined_key_labels"
+            android:entryValues="@array/d507_combined_key_values"
+            android:defaultValue="symbol" />
 
+        <!-- D-555: the dedicated bottom-row emoji key right of the combined `!?#` key - default ON
+             (the user's revised assessment: emojis matter). The key's width is funded from the L-02
+             widening of comma and full stop (the surplus rule), never from the space bar; the C-27
+             emoji mode hides the dedicated key at runtime (no duplicate 😊). -->
+        <SwitchPreferenceCompat
+            android:key="d555_bottom_row_emoji_key"
+            android:title="@string/d555_emoji_key_title"
+            android:summary="@string/d555_emoji_key_summary"
+            android:defaultValue="true" />
 
-    <!-- D-681: the keyboard height preset (Compact/Normal/Tall = 85/100/115 % of the base row
-         height; Normal is today's size). A pure geometry change - the touch model rescales
-         implicitly (fraction-based zones), no recalibration. Only the preset key is stored, the px
-         derive at runtime (the D-301 lesson). A plain ListPreference like d486 - the current
-         choice shows in the row (D-419). -->
-    <ListPreference
-        android:key="d681_keyboard_height"
-        android:title="@string/d681_keyboard_height_title"
-        android:summary="@string/d681_keyboard_height_summary"
-        android:entries="@array/d681_keyboard_height_labels"
-        android:entryValues="@array/d681_keyboard_height_values"
-        android:defaultValue="normal" />
+        <!-- D-686: the enter key's dictation hand-off - the corner glyph advertises the long-press that
+             switches to the system's voice input (the recognition runs in that app under its own
+             permissions; AdaptKey itself stays completely offline). Hidden and dead while a password
+             field is focused (D-650). Default ON. -->
+        <SwitchPreferenceCompat
+            android:key="d686_enter_dictation"
+            android:title="@string/d686_dictation_title"
+            android:summary="@string/d686_dictation_summary"
+            android:defaultValue="true" />
 
-    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
-        android:key="d55_space_below_number_row"
-        android:title="@string/d55_below_title"
-        android:summary="@string/d55_below_summary"
-        android:defaultValue="7"
-        android:max="25"
-        app:min="0"
-        app:seekBarIncrement="1"
-        app:showSeekBarValue="true" />
+    </PreferenceCategory>
 
-    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
-        android:key="d55_space_above_space_row"
-        android:title="@string/d55_above_title"
-        android:summary="@string/d55_above_summary"
-        android:defaultValue="7"
-        android:max="25"
-        app:min="0"
-        app:seekBarIncrement="1"
-        app:showSeekBarValue="true" />
+    <PreferenceCategory android:key="cat_size_spacing_group" android:title="@string/cat_size_spacing">
 
-    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
-        android:key="c01_comma_weight"
-        android:title="@string/c01_comma_title"
-        android:defaultValue="140"
-        android:max="300"
-        app:min="50"
-        app:seekBarIncrement="10"
-        app:showSeekBarValue="true" />
+        <!-- D-681: the keyboard height preset (Compact/Normal/Tall = 85/100/115 % of the base row
+             height; Normal is today's size). A pure geometry change - the touch model rescales
+             implicitly (fraction-based zones), no recalibration. Only the preset key is stored, the px
+             derive at runtime (the D-301 lesson). A plain ListPreference like d486 - the current
+             choice shows in the row (D-419). -->
+        <ListPreference
+            android:key="d681_keyboard_height"
+            android:title="@string/d681_keyboard_height_title"
+            android:summary="@string/d681_keyboard_height_summary"
+            android:entries="@array/d681_keyboard_height_labels"
+            android:entryValues="@array/d681_keyboard_height_values"
+            android:defaultValue="normal" />
 
-    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
-        android:key="c01_period_weight"
-        android:title="@string/c01_period_title"
-        android:defaultValue="140"
-        android:max="300"
-        app:min="50"
-        app:seekBarIncrement="10"
-        app:showSeekBarValue="true" />
+        <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
+            android:key="d55_space_below_number_row"
+            android:title="@string/d55_below_title"
+            android:summary="@string/d55_below_summary"
+            android:defaultValue="7"
+            android:max="25"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
 
-    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
-        android:key="c01_backspace_extra"
-        android:title="@string/c01_backspace_title"
-        android:summary="@string/c01_backspace_summary"
-        android:defaultValue="10"
-        android:max="50"
-        app:min="0"
-        app:seekBarIncrement="5"
-        app:showSeekBarValue="true" />
+        <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
+            android:key="d55_space_above_space_row"
+            android:title="@string/d55_above_title"
+            android:summary="@string/d55_above_summary"
+            android:defaultValue="7"
+            android:max="25"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true" />
 
-    <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
-        android:key="c01_shift_extra"
-        android:title="@string/c01_shift_title"
-        android:summary="@string/c01_shift_summary"
-        android:defaultValue="0"
-        android:max="50"
-        app:min="0"
-        app:seekBarIncrement="5"
-        app:showSeekBarValue="true" />
+        <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
+            android:key="c01_comma_weight"
+            android:title="@string/c01_comma_title"
+            android:defaultValue="140"
+            android:max="300"
+            app:min="50"
+            app:seekBarIncrement="10"
+            app:showSeekBarValue="true" />
 
-    <!-- D-486: a plain ListPreference (the user's preferred look - the current
-         choice shown in the row, D-419); the inline DropDownPreference prototype was rejected. -->
-    <ListPreference
-        android:key="d486_bottom_inset_mode"
-        android:title="@string/d486_title"
-        android:summary="@string/d486_summary"
-        android:entries="@array/d486_bottom_inset_labels"
-        android:entryValues="@array/d486_bottom_inset_values"
-        android:defaultValue="auto" />
+        <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
+            android:key="c01_period_weight"
+            android:title="@string/c01_period_title"
+            android:defaultValue="140"
+            android:max="300"
+            app:min="50"
+            app:seekBarIncrement="10"
+            app:showSeekBarValue="true" />
 
+        <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
+            android:key="c01_backspace_extra"
+            android:title="@string/c01_backspace_title"
+            android:summary="@string/c01_backspace_summary"
+            android:defaultValue="10"
+            android:max="50"
+            app:min="0"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true" />
+
+        <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
+            android:key="c01_shift_extra"
+            android:title="@string/c01_shift_title"
+            android:summary="@string/c01_shift_summary"
+            android:defaultValue="0"
+            android:max="50"
+            app:min="0"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true" />
+
+        <!-- D-486: a plain ListPreference (the user's preferred look - the current
+             choice shown in the row, D-419); the inline DropDownPreference prototype was rejected. -->
+        <ListPreference
+            android:key="d486_bottom_inset_mode"
+            android:title="@string/d486_title"
+            android:summary="@string/d486_summary"
+            android:entries="@array/d486_bottom_inset_labels"
+            android:entryValues="@array/d486_bottom_inset_values"
+            android:defaultValue="auto" />
+
+    </PreferenceCategory>
 
 </PreferenceScreen>

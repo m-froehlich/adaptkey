@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Kopirano u međuspremnik.</string>
     <string name="d_diag_cleared">Zapisnik očišćen.</string>
     <string name="cat_backup">Sigurnosna kopija</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Jezici unosa</string>
+    <string name="cat_learned_words">Naučene i blokirane riječi</string>
+    <string name="cat_credentials_contacts">Podaci za prijavu i kontakti</string>
+    <string name="cat_typing_correction">Ispravljanje pri tipkanju</string>
+    <string name="cat_suggestion_bar">Traka s prijedlozima</string>
+    <string name="cat_letter_case">Velika i mala slova</string>
+    <string name="cat_on_device_ai">AI na uređaju</string>
+    <string name="cat_hold_double_tap">Držanje i dvostruki dodir</string>
+    <string name="cat_backspace">Tipka za brisanje</string>
+    <string name="cat_gestures">Geste</string>
+    <string name="cat_appearance">Izgled</string>
+    <string name="cat_extra_keys">Dodatne tipke</string>
+    <string name="cat_size_spacing">Veličina i razmaci</string>
     <string name="d278_pref_title">Izvoz / uvoz</string>
     <string name="d278_pref_summary">Spremite sve postavke, spremljena korisnička imena/e-adrese i naučene riječi u datoteku ili ih vratite iz datoteke.</string>
     <string name="d278_title">Sigurnosna kopija i vraćanje</string>

@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Naar het klembord gekopieerd.</string>
     <string name="d_diag_cleared">Logboek gewist.</string>
     <string name="cat_backup">Back-up</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Invoertalen</string>
+    <string name="cat_learned_words">Geleerde en geblokkeerde woorden</string>
+    <string name="cat_credentials_contacts">Inloggegevens en contacten</string>
+    <string name="cat_typing_correction">Correctie tijdens het typen</string>
+    <string name="cat_suggestion_bar">Suggestiebalk</string>
+    <string name="cat_letter_case">Hoofdletters en kleine letters</string>
+    <string name="cat_on_device_ai">AI op het apparaat</string>
+    <string name="cat_hold_double_tap">Vasthouden en dubbeltikken</string>
+    <string name="cat_backspace">Backspacetoets</string>
+    <string name="cat_gestures">Gebaren</string>
+    <string name="cat_appearance">Uiterlijk</string>
+    <string name="cat_extra_keys">Extra toetsen</string>
+    <string name="cat_size_spacing">Grootte en afstanden</string>
     <string name="d278_pref_title">Exporteren / importeren</string>
     <string name="d278_pref_summary">Sla alle instellingen, opgeslagen gebruikersnamen/e-mailadressen en geleerde woorden op in een bestand, of herstel ze uit een bestand.</string>
     <string name="d278_title">Back-up en herstel</string>

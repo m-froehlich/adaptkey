@@ -511,6 +511,20 @@
 
     <!-- D-278: export/import backup (§21). -->
     <string name="cat_backup">Backup</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Input languages</string>
+    <string name="cat_learned_words">Learned and blocked words</string>
+    <string name="cat_credentials_contacts">Logins and contacts</string>
+    <string name="cat_typing_correction">Correction while typing</string>
+    <string name="cat_suggestion_bar">Suggestion bar</string>
+    <string name="cat_letter_case">Capitalisation</string>
+    <string name="cat_on_device_ai">On-device AI</string>
+    <string name="cat_hold_double_tap">Holding and double-tapping</string>
+    <string name="cat_backspace">Backspace</string>
+    <string name="cat_gestures">Gestures</string>
+    <string name="cat_appearance">Appearance</string>
+    <string name="cat_extra_keys">Additional keys</string>
+    <string name="cat_size_spacing">Size and spacing</string>
     <string name="d278_pref_title">Export / import</string>
     <string name="d278_pref_summary">Save all settings, saved usernames/emails, and learned words to a file, or restore them from one.</string>
     <string name="d278_title">Backup &amp; restore</string>

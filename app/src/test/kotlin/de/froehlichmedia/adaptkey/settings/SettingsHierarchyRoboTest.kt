@@ -105,6 +105,16 @@ class SettingsHierarchyRoboTest {
     }
     
     @Test
+    fun `the long pages are divided by headings, only the speed profile stands above them`() {
+        for (screen in listOf(SettingsScreens.DICTIONARY, SettingsScreens.CORRECTION, SettingsScreens.KEYS, SettingsScreens.LAYOUT)) {
+            val entries = SettingsScreens.entriesOf(context, screen)
+            assertTrue(entries.count { it.isGroup } in 3..4)
+            val ungrouped = entries.filter { !it.isGroup && it.groupKey == null }.map { it.key }
+            assertEquals(if (screen == SettingsScreens.KEYS) listOf("d508_calibration_profile") else emptyList<String>(), ungrouped)
+        }
+    }
+    
+    @Test
     fun `every former default is unchanged`() {
         val defaults = allEntries().filter { it.defaultValue != null }.associate { it.key to it.defaultValue }
         assertEquals(formerDefaults, defaults)

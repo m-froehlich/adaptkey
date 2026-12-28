@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Копирано у привремену меморију.</string>
     <string name="d_diag_cleared">Дневник очишћен.</string>
     <string name="cat_backup">Резервна копија</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Језици уноса</string>
+    <string name="cat_learned_words">Научене и блокиране речи</string>
+    <string name="cat_credentials_contacts">Подаци за пријаву и контакти</string>
+    <string name="cat_typing_correction">Исправљање при куцању</string>
+    <string name="cat_suggestion_bar">Трака са предлозима</string>
+    <string name="cat_letter_case">Велика и мала слова</string>
+    <string name="cat_on_device_ai">ВИ на уређају</string>
+    <string name="cat_hold_double_tap">Држање и двоструки додир</string>
+    <string name="cat_backspace">Тастер за брисање</string>
+    <string name="cat_gestures">Покрети</string>
+    <string name="cat_appearance">Изглед</string>
+    <string name="cat_extra_keys">Додатни тастери</string>
+    <string name="cat_size_spacing">Величина и размаци</string>
     <string name="d278_pref_title">Извоз / увоз</string>
     <string name="d278_pref_summary">Сачувајте сва подешавања, сачувана корисничка имена/е-адресе и научене речи у датотеку или их вратите из датотеке.</string>
     <string name="d278_title">Резервна копија и враћање</string>

@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Disalin ke papan keratan.</string>
     <string name="d_diag_cleared">Log dikosongkan.</string>
     <string name="cat_backup">Sandaran</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Bahasa input</string>
+    <string name="cat_learned_words">Perkataan yang dipelajari dan disekat</string>
+    <string name="cat_credentials_contacts">Data log masuk dan kenalan</string>
+    <string name="cat_typing_correction">Pembetulan semasa menaip</string>
+    <string name="cat_suggestion_bar">Bar cadangan</string>
+    <string name="cat_letter_case">Huruf besar dan kecil</string>
+    <string name="cat_on_device_ai">AI pada peranti</string>
+    <string name="cat_hold_double_tap">Tekan lama dan ketik dua kali</string>
+    <string name="cat_backspace">Kekunci padam</string>
+    <string name="cat_gestures">Gerak isyarat</string>
+    <string name="cat_appearance">Penampilan</string>
+    <string name="cat_extra_keys">Kekunci tambahan</string>
+    <string name="cat_size_spacing">Saiz dan jarak</string>
     <string name="d278_pref_title">Eksport / import</string>
     <string name="d278_pref_summary">Simpan semua tetapan, nama pengguna/e-mel yang disimpan dan perkataan yang dipelajari ke fail, atau pulihkan daripada fail.</string>
     <string name="d278_title">Sandaran &amp; pemulihan</string>

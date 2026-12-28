@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Copiado al portapapeles.</string>
     <string name="d_diag_cleared">Registro borrado.</string>
     <string name="cat_backup">Copia de seguridad</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Idiomas de escritura</string>
+    <string name="cat_learned_words">Palabras aprendidas y bloqueadas</string>
+    <string name="cat_credentials_contacts">Datos de acceso y contactos</string>
+    <string name="cat_typing_correction">Corrección al escribir</string>
+    <string name="cat_suggestion_bar">Barra de sugerencias</string>
+    <string name="cat_letter_case">Mayúsculas y minúsculas</string>
+    <string name="cat_on_device_ai">IA en el dispositivo</string>
+    <string name="cat_hold_double_tap">Mantener pulsado y doble toque</string>
+    <string name="cat_backspace">Tecla de borrar</string>
+    <string name="cat_gestures">Gestos</string>
+    <string name="cat_appearance">Apariencia</string>
+    <string name="cat_extra_keys">Teclas adicionales</string>
+    <string name="cat_size_spacing">Tamaño y espacios</string>
     <string name="d278_pref_title">Exportar / importar</string>
     <string name="d278_pref_summary">Guarda todos los ajustes, los usuarios y correos guardados y las palabras aprendidas en un archivo, o restáuralos desde uno.</string>
     <string name="d278_title">Copia de seguridad y restauración</string>

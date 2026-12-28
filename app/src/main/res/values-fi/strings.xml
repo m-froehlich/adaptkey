@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Kopioitu leikepöydälle.</string>
     <string name="d_diag_cleared">Loki tyhjennetty.</string>
     <string name="cat_backup">Varmuuskopio</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Kirjoituskielet</string>
+    <string name="cat_learned_words">Opitut ja estetyt sanat</string>
+    <string name="cat_credentials_contacts">Kirjautumistiedot ja yhteystiedot</string>
+    <string name="cat_typing_correction">Korjaus kirjoitettaessa</string>
+    <string name="cat_suggestion_bar">Ehdotuspalkki</string>
+    <string name="cat_letter_case">Isot ja pienet kirjaimet</string>
+    <string name="cat_on_device_ai">Laitteen tekoäly</string>
+    <string name="cat_hold_double_tap">Pitkä painallus ja kaksoisnapautus</string>
+    <string name="cat_backspace">Askelpalautin</string>
+    <string name="cat_gestures">Eleet</string>
+    <string name="cat_appearance">Ulkoasu</string>
+    <string name="cat_extra_keys">Lisänäppäimet</string>
+    <string name="cat_size_spacing">Koko ja välit</string>
     <string name="d278_pref_title">Vie / tuo</string>
     <string name="d278_pref_summary">Tallenna kaikki asetukset, tallennetut käyttäjätunnukset/sähköpostiosoitteet ja opitut sanat tiedostoon tai palauta ne tiedostosta.</string>
     <string name="d278_title">Varmuuskopiointi ja palautus</string>

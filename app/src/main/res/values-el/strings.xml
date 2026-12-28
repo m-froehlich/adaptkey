@@ -413,6 +413,20 @@
 
     <!-- D-278: αντίγραφο ασφαλείας εξαγωγής/εισαγωγής (§21). -->
     <string name="cat_backup">Αντίγραφο ασφαλείας</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Γλώσσες εισαγωγής</string>
+    <string name="cat_learned_words">Μαθημένες και αποκλεισμένες λέξεις</string>
+    <string name="cat_credentials_contacts">Στοιχεία σύνδεσης και επαφές</string>
+    <string name="cat_typing_correction">Διόρθωση κατά την πληκτρολόγηση</string>
+    <string name="cat_suggestion_bar">Γραμμή προτάσεων</string>
+    <string name="cat_letter_case">Κεφαλαία και πεζά</string>
+    <string name="cat_on_device_ai">Τεχνητή νοημοσύνη στη συσκευή</string>
+    <string name="cat_hold_double_tap">Παρατεταμένο και διπλό πάτημα</string>
+    <string name="cat_backspace">Πλήκτρο διαγραφής</string>
+    <string name="cat_gestures">Χειρονομίες</string>
+    <string name="cat_appearance">Εμφάνιση</string>
+    <string name="cat_extra_keys">Πρόσθετα πλήκτρα</string>
+    <string name="cat_size_spacing">Μέγεθος και αποστάσεις</string>
     <string name="d278_pref_title">Εξαγωγή / Εισαγωγή</string>
     <string name="d278_pref_summary">Αποθήκευση όλων των ρυθμίσεων, αποθηκευμένων ονομάτων χρήστη/email και μαθημένων λέξεων σε ένα αρχείο, ή επαναφορά τους από αυτό.</string>
     <string name="d278_title">Αντίγραφο ασφαλείας &amp; επαναφορά</string>

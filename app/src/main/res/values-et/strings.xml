@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Kopeeritud lõikelauale.</string>
     <string name="d_diag_cleared">Logi tühjendatud.</string>
     <string name="cat_backup">Varukoopia</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Sisestuskeeled</string>
+    <string name="cat_learned_words">Õpitud ja blokeeritud sõnad</string>
+    <string name="cat_credentials_contacts">Sisselogimisandmed ja kontaktid</string>
+    <string name="cat_typing_correction">Parandamine kirjutamisel</string>
+    <string name="cat_suggestion_bar">Soovituste riba</string>
+    <string name="cat_letter_case">Suur- ja väiketähed</string>
+    <string name="cat_on_device_ai">Seadmesisene tehisaru</string>
+    <string name="cat_hold_double_tap">Hoidmine ja topeltpuudutus</string>
+    <string name="cat_backspace">Kustutusklahv</string>
+    <string name="cat_gestures">Žestid</string>
+    <string name="cat_appearance">Välimus</string>
+    <string name="cat_extra_keys">Lisaklahvid</string>
+    <string name="cat_size_spacing">Suurus ja vahed</string>
     <string name="d278_pref_title">Eksport / import</string>
     <string name="d278_pref_summary">Salvesta kõik seaded, salvestatud kasutajanimed/e-posti aadressid ja õpitud sõnad faili või taasta need failist.</string>
     <string name="d278_title">Varundamine ja taastamine</string>

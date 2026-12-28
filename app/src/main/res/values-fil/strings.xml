@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Nakopya sa clipboard.</string>
     <string name="d_diag_cleared">Nalinis ang log.</string>
     <string name="cat_backup">Backup</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Mga wika sa pagta-type</string>
+    <string name="cat_learned_words">Mga natutunan at naka-block na salita</string>
+    <string name="cat_credentials_contacts">Mga login at contact</string>
+    <string name="cat_typing_correction">Pagwawasto habang nagta-type</string>
+    <string name="cat_suggestion_bar">Bar ng mga mungkahi</string>
+    <string name="cat_letter_case">Malaki at maliit na titik</string>
+    <string name="cat_on_device_ai">AI sa device</string>
+    <string name="cat_hold_double_tap">Pagpindot nang matagal at dobleng tap</string>
+    <string name="cat_backspace">Backspace</string>
+    <string name="cat_gestures">Mga galaw</string>
+    <string name="cat_appearance">Hitsura</string>
+    <string name="cat_extra_keys">Mga karagdagang key</string>
+    <string name="cat_size_spacing">Laki at pagitan</string>
     <string name="d278_pref_title">I-export / i-import</string>
     <string name="d278_pref_summary">I-save ang lahat ng setting, mga naka-save na username/email, at mga natutunang salita sa isang file, o ibalik ang mga ito mula sa isa.</string>
     <string name="d278_title">Backup at pagbabalik</string>

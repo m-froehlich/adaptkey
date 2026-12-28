@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Nukopijuota į iškarpinę.</string>
     <string name="d_diag_cleared">Žurnalas išvalytas.</string>
     <string name="cat_backup">Atsarginė kopija</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Įvesties kalbos</string>
+    <string name="cat_learned_words">Išmokti ir užblokuoti žodžiai</string>
+    <string name="cat_credentials_contacts">Prisijungimo duomenys ir kontaktai</string>
+    <string name="cat_typing_correction">Taisymas rašant</string>
+    <string name="cat_suggestion_bar">Pasiūlymų juosta</string>
+    <string name="cat_letter_case">Didžiosios ir mažosios raidės</string>
+    <string name="cat_on_device_ai">DI įrenginyje</string>
+    <string name="cat_hold_double_tap">Laikymas ir dvigubas bakstelėjimas</string>
+    <string name="cat_backspace">Naikinimo klavišas</string>
+    <string name="cat_gestures">Gestai</string>
+    <string name="cat_appearance">Išvaizda</string>
+    <string name="cat_extra_keys">Papildomi klavišai</string>
+    <string name="cat_size_spacing">Dydis ir tarpai</string>
     <string name="d278_pref_title">Eksportas / importas</string>
     <string name="d278_pref_summary">Išsaugokite visus nustatymus, išsaugotus naudotojų vardus/el. pašto adresus ir išmoktus žodžius faile arba atkurkite juos iš failo.</string>
     <string name="d278_title">Atsarginė kopija ir atkūrimas</string>

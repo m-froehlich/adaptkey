@@ -354,6 +354,20 @@
     <string name="d_diag_copied">Kopieret til udklipsholderen.</string>
     <string name="d_diag_cleared">Log ryddet.</string>
     <string name="cat_backup">Sikkerhedskopi</string>
+    <!-- Headings within the long settings pages (D-672). -->
+    <string name="cat_input_languages">Skrivesprog</string>
+    <string name="cat_learned_words">Lærte og blokerede ord</string>
+    <string name="cat_credentials_contacts">Loginoplysninger og kontakter</string>
+    <string name="cat_typing_correction">Rettelse under skrivning</string>
+    <string name="cat_suggestion_bar">Forslagslinje</string>
+    <string name="cat_letter_case">Store og små bogstaver</string>
+    <string name="cat_on_device_ai">AI på enheden</string>
+    <string name="cat_hold_double_tap">Hold nede og dobbelttryk</string>
+    <string name="cat_backspace">Slettetast</string>
+    <string name="cat_gestures">Bevægelser</string>
+    <string name="cat_appearance">Udseende</string>
+    <string name="cat_extra_keys">Ekstra taster</string>
+    <string name="cat_size_spacing">Størrelse og afstande</string>
     <string name="d278_pref_title">Eksportér / importér</string>
     <string name="d278_pref_summary">Gem alle indstillinger, gemte brugernavne/e-mailadresser og lærte ord i en fil, eller gendan dem fra en.</string>
     <string name="d278_title">Sikkerhedskopiering og gendannelse</string>
