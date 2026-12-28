@@ -11,6 +11,7 @@ import android.view.View
 import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.ExtractedText
 import android.view.inputmethod.ExtractedTextRequest
+import de.froehlichmedia.adaptkey.diagnostics.DiagnosticLog
 import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.PendingLearnStore
@@ -160,9 +161,26 @@ class ProofreadServiceRoboTest {
     }
     
     @Test
+    fun `the diagnostic log tells about every sentence at the end`() {
+        DiagnosticLog.enabled = true
+        try {
+            proofread()
+            val lines = DiagnosticLog.snapshot().map { it.message }.filter { "proofread: @" in it }
+            assertEquals(2, lines.size)
+            assertTrue(lines[0], "+das>dass SLIP 9.0/2.5" in lines[0])
+            assertTrue(lines[1], "+Kinder>Kindern FORM 9.0/4.0" in lines[1])
+        } finally {
+            DiagnosticLog.enabled = false
+        }
+    }
+    
+    @Test
     fun `nothing gets into the field before the user applies it`() {
         proofread()
-        assertEquals(listOf("Ich hoffe, das du kommst.", "Wir gehen mit den Kinder und dem Wrnde."), native.sentences)
+        assertEquals(listOf(
+            "Ich hoffe, das du kommst.", "Ich hoffe, dass du kommst.",
+            "Wir gehen mit den Kinder und dem Wrnde.", "Wir gehen mit den Kindern und dem Wrnde."
+        ), native.sentences)
         assertEquals(View.VISIBLE, panel.visibility)
         assertEquals(View.GONE, keyboard.visibility)
         assertEquals("the memory of the model goes back", 1, native.closed)

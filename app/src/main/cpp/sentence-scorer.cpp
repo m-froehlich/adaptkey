@@ -23,9 +23,10 @@ constexpr size_t BATCH_TOKENS = 128;
 constexpr size_t SENTENCE_STEP = 32;
 
 // So many tokens after the changed word are compared at most. Most variants are out after the first few already: only those that are
-// not behind by then are read on.
+// not far behind by then are read on. Dropping all that are behind at all would lose some that win in the end.
 constexpr size_t TAIL_MAX = 24;
 constexpr size_t TAIL_FIRST = 2;
+constexpr double TAIL_SLACK = 4;
 
 constexpr float NEGLIGIBLE = 20.0f;
 
@@ -268,7 +269,7 @@ ScoreStatus FormScorer::scoreSentence(const std::string & before, const std::str
         status = compareTails();
     }
     if (status == ScoreStatus::OK) {
-        open.erase(std::remove_if(open.begin(), open.end(), [&](const Path * path) { return lead(path) < 0; }), open.end());
+        open.erase(std::remove_if(open.begin(), open.end(), [&](const Path * path) { return lead(path) < -TAIL_SLACK; }), open.end());
         for (Path * path : open) {
             path->end = std::min(path->tokens.size(), path->changedEnd + TAIL_MAX);
         }

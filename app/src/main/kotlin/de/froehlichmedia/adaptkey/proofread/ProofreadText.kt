@@ -39,7 +39,7 @@ object ProofreadText {
     /** A line of at most so many words that ends with a comma is a salutation ("Hallo Frau Berger,"). */
     private const val SALUTATION_WORDS = 6
     
-    private const val APOSTROPHES = "'’"
+    internal const val APOSTROPHES = "'’"
     private const val MIN_SLIPPED = 4
     private const val MIN_PART = 3
     

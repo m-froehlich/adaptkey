@@ -10,6 +10,7 @@ import java.util.Locale
  *
  * @property opening the text the mini-LLM reads before the user's own, so that it knows the language from the first word on
  * @property titles words that are followed by a name, lower-cased
+ * @property pronouns the personal pronouns that can only be the subject, lower-cased. The verb behind one is looked at more closely
  * @property capitals words that may have a capital letter anywhere, like the polite "Lei" of Italian
  * @property elisions the short words that lose their last letter before a vowel, lower-cased and without the apostrophe ("l", "qu")
  * @property signs signs that are letters of the language, like the apostrophe of Ukrainian
@@ -21,6 +22,7 @@ import java.util.Locale
 class ProofreadLanguage private constructor(
     val opening: String,
     val titles: Set<String>,
+    val pronouns: Set<String>,
     val capitals: Set<String>,
     val elisions: Set<String>,
     val signs: String,
@@ -93,6 +95,7 @@ class ProofreadLanguage private constructor(
         fun parse(text: String): ProofreadLanguage? {
             var opening = ""
             val titles = HashSet<String>()
+            val pronouns = HashSet<String>()
             val capitals = HashSet<String>()
             val elisions = HashSet<String>()
             val limits = HashMap<ProofreadAlternatives.Source, Float>()
@@ -112,6 +115,7 @@ class ProofreadLanguage private constructor(
                 when (line.substringBefore('\t')) {
                     "opening" -> opening = value
                     "title" -> words.mapTo(titles) { it.lowercase() }
+                    "pronoun" -> pronouns.addAll(words)
                     "capital" -> capitals.addAll(words)
                     "elision" -> elisions.addAll(words)
                     "limit" -> limits[ProofreadAlternatives.Source.valueOf(words[0])] = words[1].toFloat()
@@ -124,7 +128,7 @@ class ProofreadLanguage private constructor(
                     "set" -> words.forEach { word -> sets.getOrPut(word) { LinkedHashSet() }.addAll(words - word) }
                 }
             }
-            return if (opening.isEmpty()) null else ProofreadLanguage(opening, titles, capitals, elisions, signs, forms != "none", forms == "near", besideSpace, locale, limits, endings, sets, slips)
+            return if (opening.isEmpty()) null else ProofreadLanguage(opening, titles, pronouns, capitals, elisions, signs, forms != "none", forms == "near", besideSpace, locale, limits, endings, sets, slips)
         }
     }
 }

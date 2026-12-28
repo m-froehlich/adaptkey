@@ -1,6 +1,7 @@
 # D-673 (Proofread Panel): what proofreading knows about English besides the dictionary. See de.tsv for the kinds of lines.
 opening	This text is written in English and has been proofread carefully. Spelling and grammar are correct.
 title	Mr Mrs Ms Miss Dr Prof Professor Uncle Aunt
+pronoun	i you he she it we they
 slip	your you're
 slip	its it's
 slip	it's its

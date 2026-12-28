@@ -56,6 +56,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
@@ -7099,6 +7100,9 @@ class AdaptKeyService : InputMethodService() {
         /** The word being typed, or null. */
         var editing: String? = null
         var isAllSelected = false
+        
+        /** What the checker says about each sentence. The log forgets after a minute, a run can take longer: so it is written at the end. */
+        val trace = ConcurrentLinkedQueue<String>()
     }
     
     private var proofreading: Proofreading? = null
@@ -7163,12 +7167,13 @@ class AdaptKeyService : InputMethodService() {
         val abbreviations = settings.abbreviations
         val startedAt = SystemClock.elapsedRealtime()
         var modelMs = 0L
+        val trace: ((String) -> Unit)? = if (diagLineAllowed) { line -> current.trace.add("$line at=${SystemClock.elapsedRealtime() - startedAt}") } else null
         val run = ProofreadRun(
             prepare = {
                 val isLoaded = loadLlmForReading()
                 diag("AdaptKeySuggest") { "proofread: loaded=$isLoaded ms=${SystemClock.elapsedRealtime() - startedAt} chars=${text.length}" }
                 if (isLoaded) {
-                    ProofreadChecker(text, language, abbreviations, ProofreadAlternatives(store, language, folding)) { before, sentence, variants ->
+                    ProofreadChecker(text, language, abbreviations, ProofreadAlternatives(store, language, folding), trace) { before, sentence, variants ->
                         val askedAt = SystemClock.elapsedRealtime()
                         noteGenerationAttempt()
                         val answer = llmSession.scoreSentence(before, sentence, variants, PROOFREAD_LIMIT_MS)
@@ -7238,6 +7243,8 @@ class AdaptKeyService : InputMethodService() {
             return
         }
         current.run = null
+        current.trace.forEach { line -> diag("AdaptKeySuggest") { "proofread: $line" } }
+        current.trace.clear()
         current.sentence = null
         current.note = listOfNotNull(current.note, message).joinToString("\n").ifEmpty { null }
         llmWarm = false
@@ -13497,7 +13504,7 @@ class AdaptKeyService : InputMethodService() {
         private const val FIELD_LEARNINGS_MAX = 3_000
         
         /** The slowest sentence of the phone measurement took 4.9 s. */
-        private const val PROOFREAD_LIMIT_MS = 10_000
+        private const val PROOFREAD_LIMIT_MS = 30_000
         
         /** The copy takes 370 MB; far more has to be free, or Android ends other apps for it. */
         private const val PROOFREAD_COPY_MIN_FREE = 1_500_000_000L

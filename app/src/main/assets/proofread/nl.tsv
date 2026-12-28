@@ -1,6 +1,7 @@
 # D-673 (Proofread Panel): what proofreading knows about Dutch besides the dictionary. See de.tsv for the kinds of lines.
 opening	Deze tekst is in het Nederlands geschreven en zorgvuldig nagekeken. De spelling en de grammatica zijn correct.
 title	Mevrouw Meneer Mevr Mw Dhr Heer Dr Dokter Prof Professor Oom Tante Familie
+pronoun	ik jij je hij zij ze we wij u
 slip	wordt word
 slip	word wordt
 slip	jou jouw
@@ -59,3 +60,4 @@ limit	CONFUSED 6
 limit	CASING 8
 limit	TYPO 4.5
 limit	SPACE 4.5
+limit	AGREEMENT 4

@@ -1,6 +1,7 @@
 # D-673 (Proofread Panel): what proofreading knows about Portuguese besides the dictionary. See de.tsv for the kinds of lines.
 opening	Este texto está escrito em português e foi revisto com cuidado. A ortografia e a gramática estão corretas.
 title	Sr Sra Srta Senhor Senhora Dom Dona Dr Dra Doutor Doutora Professor Professora Tio Tia
+pronoun	eu tu ele ela você nós eles elas vocês
 slip	esta está
 slip	e é
 slip	é e

@@ -1,6 +1,7 @@
 # D-673 (Proofread Panel): what proofreading knows about Italian besides the dictionary. See de.tsv for the kinds of lines.
 opening	Questo testo è scritto in italiano ed è stato riletto con cura. L'ortografia e la grammatica sono corrette.
 title	Sig Signor Signora Signorina Dott Dottor Dottore Dottoressa Prof Professor Professore Professoressa Ing Avv Zio Zia
+pronoun	io tu lui lei noi voi loro
 elision	l d c s m t v n un all dell nell sull dall coll quell quest bell sant dov com cos anch
 slip	e è
 slip	è e

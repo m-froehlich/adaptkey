@@ -80,6 +80,35 @@ class ProofreadAlternativesTest {
     }
     
     @Test
+    fun `after a pronoun all persons of the verb are asked for`() {
+        assertEquals(Source.AGREEMENT, alternatives.of("macht", false, isAfterPronoun = true)["mache"])
+        assertEquals(Source.FORM, of("macht")["mache"])
+        assertFalse(alternatives.of("Kinder", false, isAfterPronoun = true).containsValue(Source.AGREEMENT))
+        assertFalse("ging" in alternatives.of("gehe", false, isAfterPronoun = true))
+    }
+    
+    @Test
+    fun `other marks than the right ones`() {
+        assertEquals(Source.UNMARKED, of("paßt")["passt"])
+        assertEquals(Source.UNMARKED, of("daß")["dass"])
+    }
+    
+    @Test
+    fun `a name does not make the small word known`() {
+        assertTrue(alternatives.isUnknown("wills"))
+        assertEquals(Source.TYPO, of("wills")["willst"])
+        assertFalse(alternatives.isUnknown("Wills"))
+        assertEquals(Source.CASING, of("berlin")["Berlin"])
+        assertFalse("Mark" in of("mir"))
+    }
+    
+    @Test
+    fun `short words have very common neighbours only`() {
+        assertEquals(Source.TYPO, of("ed")["es"])
+        assertTrue(of("ed").size <= 12 && of("ed").keys.none { it.length < 2 })
+    }
+    
+    @Test
     fun `a missing space`() {
         assertEquals(Source.SPACE, of("dieserStelle")["dieser Stelle"])
         assertEquals(Source.SPACE, of("ungefährbeiner")["ungefähr einer"])
@@ -136,8 +165,8 @@ class ProofreadAlternativesTest {
         val files = File("src/main/assets/proofread").listFiles().orEmpty()
         // The others wait until the model or the dictionary is good enough, see `proofread-panel.md`.
         val locked = File("src/test/resources/proofread/locked").listFiles().orEmpty()
-        assertEquals(26, files.size)
-        assertEquals(setOf("az", "bs", "et", "sr", "sw", "uz"), locked.map { it.nameWithoutExtension }.toSet())
+        assertEquals(27, files.size)
+        assertEquals(setOf("az", "et", "sr", "sw", "uz"), locked.map { it.nameWithoutExtension }.toSet())
         for (file in files.toList() + locked) {
             val parsed = ProofreadLanguage.parse(file.readText())
             assertNotNull(parsed, file.name)

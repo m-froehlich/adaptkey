@@ -1,6 +1,7 @@
 # D-673 (Proofread Panel): what proofreading knows about Spanish besides the dictionary. See de.tsv for the kinds of lines.
 opening	Este texto está escrito en español y ha sido revisado con cuidado. La ortografía y la gramática son correctas.
 title	Sr Sra Srta Señor Señora Señorita Don Doña Dr Dra Doctor Doctora Profesor Profesora Tío Tía
+pronoun	yo tú él ella nosotros nosotras ellos ellas usted ustedes
 slip	esta está
 slip	estas estás
 slip	mas más

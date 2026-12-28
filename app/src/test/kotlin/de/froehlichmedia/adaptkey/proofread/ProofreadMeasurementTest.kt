@@ -124,11 +124,10 @@ class ProofreadMeasurementTest {
     
     private fun limitOf(source: ProofreadAlternatives.Source): Float = language.limitOf(source) ?: ProofreadChecker.limitFor(source)
     
-    /** Also what is a little below its limit, so that other limits can be compared afterwards. */
     private fun check(text: String, host: Host): Pair<List<ProofreadFinding>, Int> {
-        val checker = ProofreadChecker(text, language, abbreviations, alternatives, host::score)
+        val checker = ProofreadChecker(text, language, abbreviations, alternatives, score = host::score)
         val findings = checker.sentences.flatMap { sentence ->
-            when (val result = checker.check(sentence) { checker.limitOf(it) - BELOW }) {
+            when (val result = checker.check(sentence)) {
                 is ProofreadResult.Checked -> result.findings
                 else -> error("no answer for: " + text.substring(sentence.start, sentence.end))
             }
@@ -234,10 +233,10 @@ class ProofreadMeasurementTest {
         }
         println("per sentence: ${hosts.sumOf { it.tokens } / sentences} tokens, ${(hosts.sumOf { it.millis } / sentences).toInt()} ms")
         for ((set, part) in outcomes.groupBy { it.set }) {
-            listOf(-1.5f, -1f, 0f, 1f).forEach { report(set, part, it) }
+            listOf(0f, 1f).forEach { report(set, part, it) }
             for (source in ProofreadAlternatives.Source.entries) {
                 val wrong = part.flatMap { it.clean }.filter { it.source == source }.map { it.lead - limitOf(source) }
-                println("$set $source: false alarms ${wrong.count { it >= 0 }}, just below ${wrong.count { it < 0 && it >= -1f }}")
+                println("$set $source: false alarms ${wrong.size}, clear ones ${wrong.count { it >= 1 }}")
             }
         }
         for (outcome in outcomes) {
@@ -271,7 +270,6 @@ class ProofreadMeasurementTest {
     companion object {
         
         private val WITH_ERRORS = listOf("-tippfehler.txt", "-typos.txt")
-        private const val BELOW = 2f
         private const val HOSTS = 5
         
         /** @param folder a folder with the files of one dictionary */
@@ -287,6 +285,8 @@ class ProofreadMeasurementTest {
             
             override fun correctionCandidates(token: String, firstChars: Set<Char>): List<String> =
                 firstChars.flatMap { first -> (token.length - 1..token.length + 1).flatMap { words[first to it].orEmpty() } }
+            
+            override fun diacriticCandidates(token: String, firstChars: Set<Char>): List<String> = correctionCandidates(token, firstChars)
         }
         
         /** The repository's German dictionary with words and forms. */

@@ -668,6 +668,14 @@ class DictionarySuggestionProviderTest {
     }
     
     @Test
+    fun `D-673 the old spelling with a sharp s is put right while typing`() {
+        store.putWord(WordEntry("passt", 100L))
+        store.putWord(WordEntry("Fluss", 100L))
+        assertEquals("passt", provider.diacriticRestoration("paßt", null))
+        assertEquals("Fluss", provider.diacriticRestoration("Fluß", null))
+    }
+    
+    @Test
     fun `D-435 a language with no DiacriticFolding of its own never restores German umlauts`() {
         // The exact fix for the cross-language leak: before D-435, Umlaut.* was called unconditionally
         // regardless of which language's own provider this was, so a non-German language got German's

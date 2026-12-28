@@ -229,9 +229,12 @@ class LlamaNwpEngine(
         /** D-694: so many different forms fit into one question (`FormScorer::MAX_SEQUENCES` minus the text itself). */
         const val MAX_FORMS = 39
         
-        /** D-673: a variant that is worse by so much after the text up to its own end is given up, as are all but [BEST] of one word. */
-        const val HOPELESS = 4f
-        const val BEST = 2
+        /**
+         * D-673: a variant that is worse by so much after the text up to its own end is given up, as are all but [BEST] of one word. Both are
+         * generous, since a right word can look bad until the words after it are read; tighter ones were twice as fast but lost corrections.
+         */
+        const val HOPELESS = 12f
+        const val BEST = 99
         
         /** D-694: the first element of a native answer, see `ScoreStatus` in `app/src/main/cpp/form-scorer.h`. */
         const val STATUS_OK = 0f

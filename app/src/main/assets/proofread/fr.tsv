@@ -1,6 +1,7 @@
 # D-673 (Proofread Panel): what proofreading knows about French besides the dictionary. See de.tsv for the kinds of lines.
 opening	Ce texte est écrit en français et a été relu avec soin. L'orthographe et la grammaire sont correctes.
 title	M Mme Mlle Monsieur Madame Mademoiselle Dr Docteur Professeur Maître Oncle Tante
+pronoun	je tu il elle on ils elles j
 elision	l d j m t s n c qu jusqu lorsqu puisqu quoiqu
 slip	a à
 slip	ou où
