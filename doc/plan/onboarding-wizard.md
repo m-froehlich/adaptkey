@@ -1,9 +1,9 @@
 # AdaptKey — Plan: Onboarding Wizard (D-672)
 
-**Status: OPEN — created 2026-12-22, checked against the code and rewritten 2026-12-28. Stage 1, the wizard, is built
-(1.6.27) and waits for the device test. Stage 2, headings within the long settings pages, is open; the two do not depend
-on each other. The accordion that was planned here is dropped (§7). The two-tab shell, `try-it-out-field.md` (D-671
-(Try-It-Out Field)), is in place since 1.6.20.**
+**Status: OPEN — created 2026-12-22, checked against the code and rewritten 2026-12-28. Both stages are built: the wizard
+(1.6.25 to 1.6.27) and the headings within the long settings pages (1.6.29). Open: the device test. The accordion that was
+planned here is dropped (§7). The two-tab shell, `try-it-out-field.md` (D-671 (Try-It-Out Field)), is in place since
+1.6.20.**
 
 Two principles from the planning chats of 2026-12-21/22 remain: no parallel onboarding UI (the wizard walks through the
 real settings screens), and no gating (the wizard is guidance, never a lock).
@@ -116,6 +116,19 @@ to be tried on the phone. Table in the KDoc and tests along with it, as a commit
 - The proposed headings are shown to the user before the strings are translated into the 32 locale files.
 - The settings search already handles categories (`SettingsScreenEntry.groupKey`); its tests and the pinned key sets are
   extended.
+
+### The headings (approved by the user 2026-12-28)
+
+No entry moved.
+
+| Page | Headings |
+|---|---|
+| Wörterbuch | Eingabesprachen · Gelernte und gesperrte Wörter · Anmeldedaten und Kontakte |
+| Korrektur & Vorschläge | Korrektur beim Tippen · Vorschlagsleiste · Groß- und Kleinschreibung · KI auf dem Gerät |
+| Tasten-Verhalten | Halten und Doppeltippen · Rücktaste · Gesten |
+| Layout | Aussehen · Zusätzliche Tasten · Größe und Abstände |
+
+The Tipp-Tempo-Profil stands above the headings of its page, as it sets values in all three groups below.
 
 ### 7. Dropped: the accordion (user decision 2026-12-28)
 

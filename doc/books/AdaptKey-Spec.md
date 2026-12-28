@@ -4899,7 +4899,8 @@ user-initiated). Device-confirmed shipped as 1.5.61.
 ## 57. Try-It-Out Tab & Settings Shell (D-671) [Try-It-Out Field]
 
 The settings app consists of two tabs. **"Try it out"** is the start tab, **"Set up"** holds the settings
-hierarchy with its sub-screens and search. The keyboard's gear button and every deep link
+hierarchy with its sub-screens and search; the four long sub-screens are divided by headings (D-672), which the search
+results name in their path. The keyboard's gear button and every deep link
 into a settings screen open "Set up"; the gear button leaves a sub-screen that is open there as it is.
 
 **The field** is an outlined box that fills the tab and scrolls its text. It brings up the real keyboard with
