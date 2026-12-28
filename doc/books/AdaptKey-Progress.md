@@ -778,7 +778,7 @@ its note lives under Older Rounds). Never read this section in full - locate per
   chips, also in real e-mail fields. No new strings or settings. Tests: `EmailAddressRoboTest`, `EmailTokenPolicyTest`, `AddressLeadTest`.
   Plan `inline-email-addresses.md`, Spec E-02.
 
-- **D-679 [Download Bridge] - BUILT (1.6.24), device-confirmed 2026-12-28; the card pointing to Fetchling BUILT (1.6.31), device test open:** language packs and the mini-LLM can be downloaded through an
+- **D-679 [Download Bridge] - RESOLVED (1.6.24, the card pointing to Fetchling 1.6.31), device-confirmed 2026-12-28:** language packs and the mini-LLM can be downloaded through an
   installed bridge such as Fetchling. The AIDL files in `app/src/main/aidl` are Fetchling's contract, unchanged; `BridgeClient` and
   `PartialFile` come from its demo app. `BridgeDownload` is the process-wide course, `BridgeUi` what both pages share. Installing is
   separated from the pages (`LanguagePackImport`, `Tier3ModelImport`) and shared with the file picker. 13 strings x 32 locales. Tests:

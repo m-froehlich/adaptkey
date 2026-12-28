@@ -1,7 +1,6 @@
 # AdaptKey — Plan: Anbindung der Download-Bridge
 
-**Status: IN ARBEIT (2026-12-28) — M1 und M2 sind mit 1.6.24 fertig und am Gerät ausprobiert (§10). M3 (Hinweis-Karte) ist mit 1.6.31
-gebaut, die Bestätigung am Gerät steht aus. Fetchling 1.0.0 ist veröffentlicht, der Aufnahmeantrag bei F-Droid ist gemergt.**
+**Status: FERTIG (2026-12-28) — M1 und M2 mit 1.6.24, M3 (Hinweis-Karte) mit 1.6.31, alles am Gerät bestätigt (§10). Fetchling 1.0.0 ist veröffentlicht, der Aufnahmeantrag bei F-Droid ist gemergt.**
 
 Origin: Nutzer-Diskussionen (2026-12-22 und 2026-12-27). Die Bridge selbst ist ein eigenes, neutrales Projekt: **Fetchling**
 (`de.froehlichmedia.fetchling`, Repo `../fetchling`). Contract, Rückfrage, Netz-Regeln und Strict-Mode stehen dort im Plan
@@ -147,3 +146,4 @@ Dazu die Stufe-2-Disziplin als dokumentierte Regel mit Audit-Pins (§6).
   aktive Tastatur wirklich nicht einfriert, ist damit offen; das Fortsetzen fängt einen Abbruch auf.
 - **Abbrechen in Fetchling** beendet den Download in AdaptKey ohne Meldung, wie das Abbrechen in AdaptKey selbst: der Contract hat für
   beides denselben Status. Der Nutzer findet das in Ordnung. Eine Meldung gibt es nur, wenn die Rückfrage abgelehnt wird.
+- **Hinweis-Karte (1.6.31, 2026-12-28):** vom Nutzer am Gerät bestätigt.

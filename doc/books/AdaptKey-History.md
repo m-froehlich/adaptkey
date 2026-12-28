@@ -36798,3 +36798,14 @@ da. Der Nutzer (2026-12-28): "Alle sechs bestätigt".
 - **D-679 (Download Bridge)**, 1.6.24: jetzt auch mit Downloads über Minuten im Hintergrund. Offen bleibt nur die Hinweis-Karte, sobald
   Fetchling bei F-Droid steht.
 - **D-690 (Glide Release Pass)**, 1.5.62.
+
+
+## §717 - D-679: Hinweis-Karte auf Fetchling (1.6.31)
+
+Ohne installierte Bridge steht oben auf der Sprachpaket- und der Modell-Seite eine Karte, die auf Fetchling hinweist. "Nein, danke" blendet
+sie auf beiden Seiten dauerhaft aus; unter "Info" in den Einstellungen bleibt eine Zeile.
+
+**Entscheidung des Nutzers (2026-12-28):** nicht warten, bis Fetchling bei F-Droid sichtbar ist. F-Droid veröffentlicht alles aus einem
+Durchlauf gemeinsam, ein danach getaggtes AdaptKey erscheint dort also nicht vor Fetchling.
+
+**Gerätebestätigung (2026-12-28):** Der Nutzer: "Die Karte ist hiermit bestätigt."
