@@ -130,6 +130,21 @@ class CalibrationActivityRoboTest {
     }
     
     @Test
+    fun `moving on in the wizard keeps touch zones learned without a style`() {
+        val context = RuntimeEnvironment.getApplication()
+        val learned = OffsetModel()
+        learned.restore(mapOf("c:a" to OffsetModel.Stat(count = 50L, meanDx = 3.0)))
+        OffsetStore.save(context, learned)
+        val calibration = Robolectric.buildActivity(CalibrationActivity::class.java, wizardIntent()).setup().get()
+        
+        calibration.findViewById<Button>(R.id.wizard_next).performClick()
+        
+        val model = OffsetStore.load(context)
+        assertEquals(3.0, model.spreadFor("c:a")!!.meanDx, 1e-9)
+        assertNotNull("a key without data is filled", model.spreadFor("c:b"))
+    }
+    
+    @Test
     fun `closing the wizard here chooses no style`() {
         val calibration = Robolectric.buildActivity(CalibrationActivity::class.java, wizardIntent()).setup().get()
         

@@ -152,12 +152,17 @@ class CalibrationActivity : SettingsScreenActivity() {
     
     /**
      * D-73: moving on without a choice is not "do nothing" - by far the most common pattern (both thumbs) is applied
-     * quietly, so an undecided user still ends up with sensible touch zones. D-485: never over an existing choice.
+     * quietly, so an undecided user still ends up with sensible touch zones. D-485: never over an existing choice, and what was
+     * learned while typing without one stays as well - only the keys without any data are filled.
      */
     override fun onWizardNext() {
-        if (OffsetStore.loadDetectedPattern(this) == TypingPattern.UNKNOWN) {
-            persistPattern(TypingPattern.TWO_THUMBS)
+        if (OffsetStore.loadDetectedPattern(this) != TypingPattern.UNKNOWN) {
+            return
         }
+        val model = OffsetStore.load(this)
+        model.fillMissingSeedStats(TypingPattern.TWO_THUMBS, keyboard.seedGeometry(), keyboard.charKeyGeometry())
+        OffsetStore.save(this, model)
+        OffsetStore.saveDetectedPattern(this, TypingPattern.TWO_THUMBS)
     }
     
     private fun highlightButtonFor(pattern: TypingPattern) {
