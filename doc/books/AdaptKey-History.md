@@ -18383,6 +18383,794 @@ green. Spec: A-01 gained the D-404 Tier 2 addendum. `versionCode` 443 → 444, `
 worth a real-device sanity check that an ordinary known plural/singular pair no longer risks a silent
 autocorrect swap.
 
+## §389 - D-383 - in Google Keep's list mode, pressing Enter with the caret right before a reclaimed word deleted that word (v1.1.28)
+
+Reported with a real device log (`AdaptKeyJitter`), root-caused from it
+directly rather than guessed: the field is multi-line (`inputType=0x2ac001`), so `handleEnter()` routes
+through `finalizeAndCommit(ic, "\n")`; since the caret sat exactly at the composing word's own start
+(`cursor=0`, not at its end), that took the mid-word split branch, `splitComposingAtCaretAndCommit()`. With
+the "before" half empty, that function's own first step (`ic.setComposingText("", 1)`) collapsed the *real*
+composing region to nothing - genuinely deleting the word from the document, not just resetting internal
+state - before re-inserting it moments later as fresh, still-provisional composing text at the new position
+after the newline. The log showed exactly this sequence, then an `onUpdateSelection` mismatch with "ground
+truth unavailable", then an immediate fresh `onStartInput` for the same package - Google Keep recreates the
+list item's own `InputConnection` the instant the committed `"\n"` splits the line, arriving before the
+re-inserted word ever reached the (now-superseded) old connection, so it was lost for good.
+
+Fixed narrowly, keyed off the same `beforeText.isEmpty()` condition already computed in
+`splitComposingAtCaretAndCommit()`: `ic.finishComposingText()` (commits the word for real, in place, deletes
+nothing) instead of `ic.setComposingText("", 1)` when there is no "before" half to shrink down to - the word
+becomes genuine, committed document text *before* the delimiter is ever touched, so nothing is at risk even
+if the host tears down its `InputConnection` immediately after. Because the word is now already real text at
+its final position rather than absent, the closing step also had to change: routing it back through the
+ordinary `updateComposing()` (which always calls `setComposingText`, i.e. *inserts* text at the cursor) would
+have inserted a second, duplicate copy right in front of the text already there - fixed by calling
+`ic.setComposingRegion(anchor, anchor + afterText.length)` directly in this one branch instead, marking the
+already-present range as composing without writing anything.
+
+Design discussed first per this project's own convention (the change touches exactly the composing-state/
+batch-edit machinery spec §1's guiding principle flags as historically fragile) - user confirmed the
+finishComposingText-first approach before it was implemented. Spec §1's guiding principle gained a fourth
+numbered invariant documenting this failure class (delete-then-reinsert of already-real content is unsafe
+whenever the host might tear down the `InputConnection` in direct reaction to the delimiter itself) for any
+future change in this area. No new tests (`AdaptKeyService.kt`'s `InputConnection` glue, untested per this
+project's own convention). 1243 unit tests unchanged, all green. `:app:assembleRelease`/
+`:app:testDebugUnitTest` green. `versionCode` 444 -> 445, `versionName` `"1.1.27"` -> `"1.1.28"`. **2026-09-03:
+device-confirmed.**
+
+## §390 - D-393 - Enter did nothing in the Google Play Store's own search bar instead of submitting the search (v1.1.29)
+
+Reported with a real device log (`AdaptKeyJitter`/`AdaptKeyHaptics`), root-caused
+directly rather than guessed: `com.android.vending`'s search field reports `inputType=0x228001`, which
+includes `TYPE_TEXT_FLAG_MULTI_LINE` (0x20000) despite being a genuine single-line, submit-on-enter search
+box. `handleEnter()` checked `multiLine` first and returned immediately with `finalizeAndCommit(ic, "\n")`
+whenever it was set, never reaching the action-handling code below at all - the log's own
+`finalizeAndCommit: typed="Whatsapp" -> finalWord="Whatsapp" delimiter="\n"` line is the literal proof: a
+raw newline was committed straight into the search bar, with no `performEditorAction`/submit anywhere
+afterward.
+
+Fixed by re-ordering the check: a field that declares a genuine IME action (Go/Search/Send/Done) and has not
+opted out via `IME_FLAG_NO_ENTER_ACTION` now always submits on Enter, regardless of whether `MULTI_LINE` is
+also set - `hasRealAction` is now computed first, and the `multiLine` newline branch only fires when
+`!hasRealAction`. The existing `IME_FLAG_NO_ENTER_ACTION` check (unchanged) is exactly the mechanism a
+genuinely multi-line field with its own action button elsewhere (e.g. a chat app's compose box) already
+uses to keep Enter as a plain newline despite declaring an action - confirmed this reordering does not
+affect that case, and does not affect D-383/Google Keep's own note-body field either (multi-line, no real
+action either way).
+
+Design discussed first per this project's own convention (a genuine behaviour change to Enter handling,
+affecting every app, not just Play Store) - user confirmed the re-ordering before implementation. One
+assumption remains unverified from the log alone (`imeOptions`/the actual declared action is not currently
+logged) - inferred from the field being an unambiguous search box, not proven bit-for-bit; flagged to the
+user as the one open question. Spec gained a new G-07 describing the resulting Submit-vs-Newline resolution
+order. No new tests (`AdaptKeyService.kt`'s `InputConnection`/`EditorInfo` glue, untested per this project's
+own convention). 1243 unit tests unchanged, all green. `:app:assembleRelease`/`:app:testDebugUnitTest`
+green. `versionCode` 445 -> 446, `versionName` `"1.1.28"` -> `"1.1.29"`. **2026-09-03: device-confirmed.**
+
+## §391 - D-361 - fast Backspace typing let neighbour keys (Enter reported specifically) react instead of Backspace (v1.1.30)
+
+Design discussed first per this project's own convention (touches key
+hit-testing/`resolveKey`): two ideas were weighed - (A) temporarily grow Backspace's own touch zone while
+typing fast, (B) retroactively reinterpret a wrong neighbour-tap as Backspace after the fact. Flagged to the
+user that B has gotten meaningfully riskier since D-393 (same round): a wrongly-landed Enter tap can now
+genuinely submit a real action (search, send, login) in more fields, which is not undoable after the fact.
+User's own call: implement A only, shelve B (not declined outright - revisit only if A alone proves
+insufficient).
+
+**A's mechanism**, entirely in `AdaptKeyboardView` (the class already owning `resolveKey()`/D-231/D-233's
+own static Backspace/Enter/`m` drift caps): a new `lastBackspaceActivationAtMs` timestamp, stamped on every
+resolved Backspace `ACTION_DOWN` and on every accelerating-hold repeat tick (`scheduleBackspaceRepeat()`'s
+own runnable) so a still-active hold keeps the window freshly armed too. `resolveKey()` now checks, right
+after the existing Space special-case and before the offset-model resolution (so it is not diluted by a
+neighbour's own learned drift): while `backspaceStickyEnabled` and within `backspaceStickyDelayMs` of that
+timestamp, a new `isWithinBackspaceStickyZone()` resolves a tap to Backspace instead of whichever key it
+actually landed in, for the near portion (35%, `BACKSPACE_STICKY_ZONE_FRACTION`) of any key genuinely
+geometrically adjacent to Backspace's own rendered rect - adjacency and direction (above/below/left/right)
+are derived from the live `keyRects` geometry each time (an edge lining up within `gapPx` plus slack, with
+real overlap required on the perpendicular axis too), never a hardcoded per-language key list, so it holds
+unchanged for whichever key actually sits there on the active layout/surface.
+
+**Setting**: user found the originally-proposed idea of a brand-new duration slider unnecessary once shown
+the existing "Doppel-Tipp-Shift-Verzögerung" (`doubleTapDelayMs`, G-05, default 400 ms/200-800 ms range) -
+"das kann sich exakt an den generellen Doppel-Tap-Delay hängen." Implemented as a single new boolean,
+`backspaceStickyEnabled` (D-361, default **on**), added the same way as the D-348 double-tap-Backspace-undo
+toggle right next to it in the settings layer (`AdaptSettings`/`SettingsMapper`/`SettingsStore`, new
+`SwitchPreferenceCompat` in the Layout category right after the enlarged-backspace-width slider, localised
+de/en/el) - `backspaceStickyDelayMs` itself is not a stored setting at all, `applySettings()` feeds it
+`s.doubleTapDelayMs` directly every time settings are applied, so it always tracks that slider's current
+value live, with no separate value to fall out of sync.
+
+1 new test (`SettingsMapperTest`: the new flag passes through unchanged, defaulting to on) - the geometry
+itself (`isWithinBackspaceStickyZone`/`resolveKey`) is `AdaptKeyboardView` Android view glue, untested per
+this project's own convention, the same boundary `isWithinSpaceHitZone`/the offset-factor functions already
+sit on. 1243 -> 1244 unit tests, all green. `:app:assembleRelease`/`:app:testDebugUnitTest` green. Spec:
+L-04 gained the D-361 addendum. `versionCode` 446 -> 447, `versionName` `"1.1.29"` -> `"1.1.30"`. **Not yet
+device-confirmed** - needs real fast-Backspace-typing use (ideally including the originally-reported
+Backspace-into-Enter case) to confirm the sticky zone actually helps without getting in the way of a
+genuine, deliberate tap on the neighbour key.
+
+## §392 - settings-screen follow-up from testing §391 - a stale-APK false alarm led to a real, useful settings-screen review round (v1.1.31)
+
+User reported seeing no Sticky-Backspace effect, no new setting, and
+the double-tap-delay slider itself missing entirely after installing what turned out to still be v1.1.29, not
+the freshly built v1.1.30 - a install/deployment mix-up, not a code bug (confirmed: `settings_preferences.xml`
+was already syntactically valid and correctly ordered before this round; a fresh rebuild's `AdaptKey.apk`
+matched the latest commit exactly). That prompted a real settings-screen review, five distinct, unrelated
+points:
+
+1. **A genuine layout bug, found and root-caused, not just re-confirmed:** the first two rows under
+   "Korrektur & Vorschläge" (`d353_autocorrect_aggressiveness`/`d352_auto_split_mode`, both
+   `LabeledSeekBarPreference`) sit less indented than every ordinary sibling preference. Root cause:
+   `preference_labeled_seekbar.xml` (`LabeledSeekBarPreference`'s own layout, D-407/D-408) still carried the
+   *original*, never-actually-fixed deviation from the real AndroidX default (`marginStart=16dp`/`marginEnd=
+   8dp` instead of the real `15dip`/`6dip`, `textAppearanceMedium` with no explicit colour instead of
+   `textAppearanceLarge` + `textColorPrimary`, a plain `ImageView` icon frame instead of the real
+   `FrameLayout` structure) - the *exact* deviations §382 (v1.1.21) found and fixed, but only ever in
+   `preference_tier3_model.xml`, a file that had merely been hand-copied *from* this one; this file itself,
+   the actual original template, was never corrected. Fixed the same way §383/§384's own final, real-device-
+   confirmed approach settled on (not by re-tweaking individual attributes again): `<include layout=
+   "@layout/preference_material" />` (not `@layout/preference` - this app's theme maps `preferenceStyle` to
+   `Preference.Material`, confirmed the hard way in that earlier round) for the icon/title/summary column
+   verbatim, with only the SeekBar+value row appended below it, using the same `listPreferredItemPaddingStart`/
+   `End` + 56dp leading `Space` pattern `preference_tier3_model.xml` already established. Both
+   `LabeledSeekBarPreference` rows in this screen (and any future one) inherit the fix automatically - no
+   Kotlin change needed, `onBindViewHolder` only ever looked up its own `R.id.labeled_seekbar`/
+   `R.id.labeled_seekbar_value` ids, confirmed before touching the layout.
+2. **The double-tap-delay setting's own name was genuinely misleading, not merely a display issue**: labelled
+   "Doppeltipp-**Shift**-Verzögerung" even though it was already shared by G-05 (Shift), D-348 (double-tap
+   Backspace undo) and now D-361 (sticky Backspace) - user's own diagnosis, reported directly (not something
+   this session had flagged). Renamed to the generic "Doppeltipp-Verzögerung"/"Double-tap delay" (all three
+   languages), summary rewritten to name all three consumers instead of only Shift. Spec's G-05 section and
+   L-04's D-361 addendum both corrected to match (no longer call it Shift-specific or claim it lives in
+   "Layout").
+3. **Two truncated/over-long titles shortened**, per direct device screenshots: `d361_backspace_sticky_title`
+   ("Rücktaste beim schnellen Tippen klebend" → "Backspace klebend" / "Sticky Backspace while typing fast" →
+   "Sticky Backspace"); `d348_double_tap_backspace_undo_title` (German only, the one actually reported
+   truncated: "Doppel-Tipp Backspace zum Zurücksetzen" → "Doppel Backspace zum Zurücksetzen").
+4. **A new settings category, split out of the renamed "Layout" (was "Layout & Tasten"/"Layout & Keys"),**
+   per the user's own explicit request: **"Tasten-Verhalten"/"Key Behaviour"**, sitting directly above
+   "Layout", now holding `d32_longpress_delay_ms`, the renamed `double_tap_delay_ms`, and `d361_backspace_
+   sticky` (all three moved out of "Layout", which keeps everything else - number row, symbol key, the two
+   D-55 spacing sliders, the C-01 weight/backspace/shift sliders). `SettingsStore.EXPORT_SETTINGS_KEY_ORDER`
+   reordered to match, per that list's own documented "mirrors the settings screen's own order" contract.
+5. **The left indentation the fix in point 1 relies on is the AndroidX-reserved icon-frame column** (56dp,
+   confirmed in the §385 investigation) - currently unused by every preference in this app (no `android:icon`
+   set anywhere). User asked directly whether adding glyph icons there would be worth doing. Answered as a
+   discussion, not implemented: a real polish idea, but a genuinely new investment (no icon asset pipeline
+   exists in this app yet; F-Droid's own licensing discipline, per the release-channel work, means any
+   sourced icon set needs its licence checked and credited, same as `CREDITS.md` already does for every other
+   bundled asset) with a real scoping question first - individual numeric-tuning sliders mostly have no
+   natural pictographic meaning, so icons would likely only make sense on the handful of sub-screen-opening
+   entry points (language packs, blacklist, learned words, credentials, backup, diagnostics), not on every
+   row. Left for the user's own call whether to pursue as its own future round - not tracked as a firm open
+   TODO yet, since no decision was actually made either way.
+
+No new tests (pure settings-screen resource/layout/naming changes, Android view glue - the same untested
+boundary every other settings-screen-only round in this project already sits on). 1244 unit tests unchanged,
+all green. `:app:assembleRelease`/`:app:testDebugUnitTest` green. `versionCode` 447 -> 448, `versionName`
+`"1.1.30"` -> `"1.1.31"`. **Not yet device-confirmed** - this is the actual fresh build the user needs to
+install to re-test §391/D-361 in the first place; also needs a real look at whether the
+`LabeledSeekBarPreference` rows now align with their siblings.
+
+## §393 - D-361-followup - monochrome glyph icons for the settings screen's own sub-screen entry points (v1.1.32)
+
+Direct follow-up to §392's icon discussion: user corrected the assumed cost ("Icon-Glyph, nicht
+Icon-Image" - a single Unicode character needs no bundled asset, no licence to source/credit, unlike a real
+icon set would) and confirmed scope (only preferences that open their own dedicated screen; a group/category
+icon was floated but not actually requested this round - the confirmed candidate list was entry points only)
+and style (plain monochrome symbol characters, not colourful emoji, matching ordinary Android Settings icon
+conventions rather than this app's own extra-row emoji-button precedent).
+
+Also directly addressed, separately, before starting: **the double-tap-delay rename from §392 does not drop
+any functionality** - the user suspected a real, distinct "Doppel-Shift-Verzögerung" mechanism might have
+been silently merged away. Re-verified line by line: `settings.doubleTapDelayMs` was already the single
+value G-05 ([AdaptKeyService.kt:6683](app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt:6683)),
+D-348 ([AdaptKeyService.kt:2631](app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt:2631)) and
+now D-361 all read directly - no second field exists anywhere in `AdaptSettings`/`SettingsMapper`/
+`SettingsStore` (grepped explicitly to be sure). D-348's own pre-existing KDoc already said "Reuses the G-05
+double-tap delay setting" *before* this session touched anything - the sharing was an established, deliberate
+design decision from earlier work, not something introduced or discovered incorrectly this round. Only the
+UI label and a few stale KDoc comments (written back when the value was G-05-only) called it Shift-specific;
+those comments corrected too (`AdaptSettings.DEFAULT_DOUBLE_TAP_DELAY_MS`, `SettingsMapper.MIN/
+MAX_DOUBLE_TAP_DELAY_MS`, `SettingsStore.DEF_DOUBLE_TAP_DELAY`) - comment-only, no version bump for that
+piece (committed separately, `0dc4f97`).
+
+**Mechanism**: new `GlyphIconDrawable` (`Drawable` subclass) draws one Unicode character centred in a 24dp
+square, tinted to `?android:attr/textColorSecondary` to match the muted look of an ordinary Android Settings
+icon - confirmed via the real `androidx.preference` AAR's own `image_frame.xml` (`PreferenceImageView`,
+`maxWidth`/`maxHeight="48dp"`, `wrap_content`) that a 24dp intrinsic size renders at its own natural size, no
+forced up/downscaling. `SettingsFragment.onCreatePreferences()` assigns one to each of the eight sub-screen
+entry points via a straightforward `key -> glyph` map, right after `setPreferencesFromResource()`: Calibration
+⌖, Language packs 文, Blacklist ⊘, Learned Words ✎, Credentials ⚿, Backup ⟲, Diagnostics log ☰, Feature
+overview ℹ. `onboarding_replay` deliberately excluded - confirmed via `SettingsActivity.kt` it only shows a
+`Toast` (`setOnPreferenceClickListener`), never opens its own screen, so it does not qualify under the user's
+own "own submenu" scoping.
+
+No new tests - `GlyphIconDrawable` is pure Android rendering glue (`Canvas`/`Paint`), the same untested
+boundary `isWithinSpaceHitZone`/the offset-factor functions already sit on; `SettingsFragment`'s own wiring is
+equally untested Android view glue, per this project's own convention for the whole settings screen. 1244
+unit tests unchanged, all green. `:app:assembleRelease`/`:app:testDebugUnitTest` green. No spec change - pure
+settings-screen cosmetics, same precedent §380/§381 already established for this class of change. `versionCode`
+448 -> 449, `versionName` `"1.1.31"` -> `"1.1.32"`. **Not yet device-confirmed** - glyph rendering support
+varies by device/OEM font substitution in a way that cannot be verified from here; needs a real look that
+every chosen character actually renders as intended (not a "tofu" missing-glyph box) and that the icon column
+looks right alongside the rest of the row.
+
+## §394 - D-361-followup (v2) - §393's glyph icons read as thin, faint line-art on a real device, not as proper icons (v1.1.33)
+
+Direct device feedback right after §393 shipped: "die sind aber klein und
+minimalistisch... weniger nackte Linien und mehr Icons." Root cause of the "line-art" look: the original
+eight characters were mostly drawn from the Mathematical Operators/Supplemental Arrows/Miscellaneous
+Technical blocks (⌖/⊘/⟲), which are thin-stroke notation glyphs by design, not solid pictographs. Fixed two
+independent ways at once:
+- `GlyphIconDrawable`'s own size widened 24dp -> 28dp and its `textSize` fraction 0.75 -> 0.9 (still well
+  under the icon-frame's real 48dp cap, confirmed again against the actual AndroidX layout).
+- Four of the eight characters replaced with bolder, more solidly-shaped ones from the Miscellaneous
+  Symbols/Dingbats blocks: Calibration ⌖ -> ◎ (bullseye), Blacklist ⊘ -> ✗ (ballot X), Learned Words ✎ -> ✒
+  (black nib), Backup ⟲ -> ☁ (cloud). Language packs (文), Credentials (⚿), Diagnostics log (☰) and Feature
+  overview (ℹ) were already reasonably solid/bold shapes and kept unchanged.
+
+No new tests (same `GlyphIconDrawable`/Android-rendering-glue boundary as §393). 1244 unit tests unchanged,
+all green. `:app:assembleRelease`/`:app:testDebugUnitTest` green. No spec change. `versionCode` 449 -> 450,
+`versionName` `"1.1.32"` -> `"1.1.33"`. **Not yet device-confirmed** - still cannot be visually verified from
+here; needs the same real-device look §393 itself never got before this round already replaced it.
+
+## §395 - D-361-followup (v3) - category header icons, plus three glyphs swapped for genuine colour emoji per direct user request (v1.1.34)
+
+Two independent extensions on top of §393/§394, confirmed
+"Schon besser" first:
+1. **Every `PreferenceCategory` now has its own icon too** - "Kategorien sollen bitte auch Icons haben."
+   `PreferenceCategory` is a `Preference` subclass with no `android:key` in `settings_preferences.xml`
+   originally (nothing to find it by); each of the nine gained one (`cat_info_group`,
+   `cat_calibration_group`, ..., purely a lookup handle, never persisted - categories hold no value of
+   their own). Confirmed directly in the real `androidx.preference` AAR before relying on it:
+   `preference_category_material.xml` already `<include>`s the identical `image_frame.xml` icon column
+   every ordinary preference uses, so the existing `GlyphIconDrawable` mechanism applies unchanged, no new
+   layout work needed. Assignments: Info ℹ, Kalibrierung ◎, Wörterbuch 📚, Korrektur & Vorschläge ✓,
+   Tasten-Verhalten ⌨, Layout ▦, Tasten-Rückmeldung ♪, Sicherung ☁, Diagnose ☰.
+2. **Three icons swapped for real colour emoji**, deliberately breaking the otherwise-monochrome set - the
+   user's own explicit, named requests, not a reinterpretation: Language packs' 文 ("sieht aus wie ein
+   Strichmännchen") -> 🇩🇪 (a single flag, arbitrarily chosen among the app's supported languages - easy to
+   swap for a different one on request); Learned Words' ✎/✒ -> 🎓 ("dieser übliche Akademiker-Hut");
+   and a **new** icon for `d398_sustained_language_switch_threshold` (the automatic-language-switch
+   threshold, C-23) - 🇩🇪🇬🇧, two flag sequences drawn as one string ("könnte eine Ligatur aus zwei Flaggen
+   sein oder so" - Unicode has no true single-glyph two-flag ligature, so this is literally two adjacent
+   flags, not one fused glyph). This last one is a genuine scope extension beyond the original "only
+   sub-screen entries" agreement from §392/§393 - flagged here rather than silently expanded, since the
+   user directed it by naming the specific setting rather than restating the scope rule.
+
+**`GlyphIconDrawable` gained a real correctness fix while implementing the two-flag icon**, not just a
+cosmetic one: `Canvas.drawText` does not clip to the drawable's own bounds, so a glyph string wide enough
+to exceed the intended box (the two-flag case, but potentially any single unusually-wide character too)
+would have drawn past its own square into whatever sits next to the icon column. Fixed with a shrink-to-fit
+step - if the measured text width exceeds 95% of the drawable's own size, `paint.textSize` is scaled down
+by the overflow ratio and bounds re-measured - applied uniformly, not only to the multi-flag case.
+
+No new tests (same `GlyphIconDrawable`/Android-rendering-glue boundary as §393/§394). 1244 unit tests
+unchanged, all green. `:app:assembleRelease`/`:app:testDebugUnitTest` green. No spec change. `versionCode`
+450 -> 451, `versionName` `"1.1.33"` -> `"1.1.34"`. **Not yet device-confirmed** - cannot be visually
+verified from here; needs a real look that the category icons actually render (the AAR inspection confirms
+the layout supports it, but binding behavour was never seen on a real device) and that the emoji glyphs
+read as intended rather than a "tofu" box or an unexpected fallback rendering.
+
+## §396 - D-361-followup (v4) - the language-related flag icons now resolve from the device's own system locale, instead of a hardcoded 🇩🇪 (v1.1.35)
+
+User's own reasoning, weighing three options directly (EU
+flag / a genuinely generic non-national flag / system-locale-derived) before picking the third explicitly:
+"Ich bin für (3.) wenn das möglich ist." Also required, in the same message: the automatic-language-switch
+icon's own "Ausgangsflagge" (starting flag, §395's `d398_sustained_language_switch_threshold` icon) must
+track the identical value whenever the language-packs flag changes, not drift out of sync.
+
+New `SystemFlag` object (pure, JVM-testable - takes a `Locale`, not a `Context`): a country code's two
+letters each map algorithmically onto Unicode's Regional Indicator Symbol block (`A -> U+1F1E6`, ...,
+`Z -> U+1F1FF`; concatenating the pair for e.g. `DE` yields 🇩🇪 directly) - no bundled lookup table for the
+~250 possible codes, generalises automatically to any locale's country, including ones this app has no
+language pack for at all. Falls back to the former hardcoded 🇩🇪 when the locale carries no usable two-letter
+country (a bare language-only locale, or a malformed/non-letter code - both checked explicitly, not just the
+length). `SettingsFragment.onCreatePreferences()` now resolves `SystemFlag.glyph(resources.configuration.
+locales.get(0))` once and feeds the *same* value into both the `d280_language_packs` icon and as the leading
+flag of `d398_sustained_language_switch_threshold`'s two-flag icon (the trailing flag, English/🇬🇧, stays
+fixed - G-01's own "always available" language) - satisfies the sync requirement structurally: there is only
+ever one place either icon's starting flag is computed.
+
+Reads `resources.configuration.locales.get(0)`, not `Locale.getDefault()` - the same source D-92's own
+`AdaptKeyService.applySettings()` `systemLocale` field already reads, deliberately not the JVM default
+(which a per-app language override, Android 13+, can decouple from the device's actual system locale).
+
+5 new tests (`SystemFlagTest`): real two-letter codes resolve correctly (`DE`/`GB`/`US`), lower-case input
+resolves identically to upper-case, a language-only locale (no country) falls back, an empty locale falls
+back, and three distinct malformed-country shapes (too short, too long/UN M49, right length but not letters)
+all fall back rather than resolving nonsense. 1244 -> 1249 unit tests, all green. `:app:assembleRelease`/
+`:app:testDebugUnitTest` green. No spec change - settings-screen cosmetics. `versionCode` 451 -> 452,
+`versionName` `"1.1.34"` -> `"1.1.35"`. **Not yet device-confirmed** - needs a real look, on a device whose
+system language is not German, that the flag genuinely follows it (and that both language-related icons stay
+in sync with each other).
+
+## §397 - D-361-followup (v5) - the sticky Backspace zone never actually bled toward Enter, the one neighbour it exists for (v1.1.36)
+
+First real device confirmation of D-361 itself: "klebt mir noch nicht weit
+genug... nach oben und unten strahlt sie gar nicht." Root-caused, not guessed - `layoutKeys()` adds the D-55
+`extraSpaceAboveSpaceRowDp` gap (7dp default, up to 25dp) *on top of* the ordinary `gapPx` row spacing
+specifically above the space/Enter row, and Enter sits directly across exactly that widened gap from
+Backspace. `isWithinBackspaceStickyZone()`'s own adjacency tolerance (`gapPx * 1.5f`, ~7.5dp-equivalent)
+never covered this - it only ever matched the plain inter-row/inter-key gap, so the vertical branches
+(toward Enter, and symmetrically upward) silently never fired, while the horizontal one (toward `m`, no
+D-55 gap in the way) worked as designed - exactly the asymmetry reported. Fixed by adding both D-55 values
+(`extraSpaceAboveSpaceRowDp` + `extraSpaceBelowNumberRowDp`, read live from the view's own already-applied
+settings, defensively both rather than assuming which boundary a given neighbour sits across) to the
+tolerance. Separately, `BACKSPACE_STICKY_ZONE_FRACTION` widened 0.35 -> 0.45, the same report's own "nicht
+weit genug" headline complaint about the (already-working) horizontal reach.
+
+No new tests (same `AdaptKeyboardView` touch-resolution/Android-view-glue boundary the whole D-361 mechanism
+already sits on). 1249 unit tests unchanged, all green. `:app:assembleRelease`/`:app:testDebugUnitTest`
+green. No spec change - the spec's own D-361/L-04 text never claimed a specific tolerance value, so nothing
+there was actually wrong, only the implementation. `versionCode` 452 -> 453, `versionName` `"1.1.35"` ->
+`"1.1.36"`. **Not yet device-confirmed** - needs the same real typing test repeated: does Backspace now
+reliably absorb a mistimed re-tap that lands on Enter, not just on `m`.
+
+## §398 - D-361-followup - "oben" still does not stick after v5, temporary diagnostic logging added instead of a third blind patch (v1.1.37)
+
+Reported right after v5 (which fixed "unten"/Enter): left/right
+now work well, but upward still has no effect at all. Re-derived the geometry by hand rather than guessing
+again: `layoutKeys()` places every row's own last key flush against the identical right edge
+(`left + usableWidth - gapPx`, a row-independent constant, verified algebraically from the actual loop) -
+row 2 (`"asdfghjkl"`, 9 equal-weight keys, no L-04 backspace-driven squeeze applied to it) and row 3
+(Shift + `thirdRowLetters` + Backspace) should therefore both end at the exact same x, meaning `l` (row 2's
+last key) sits directly above Backspace exactly the way Enter sits directly below it - the v5 tolerance fix
+(which is direction-agnostic, applied identically to all four branches) should cover this boundary at least
+as easily as the Enter one, since there is no extra D-55 gap between row 2 and row 3 at all. No discrepancy
+found by re-reading the code alone this time - this project's own established pattern for exactly this
+situation (spec §1's guiding principle; D-386's own precedent) applies: temporary diagnostic logging
+(`AdaptKeyTouch` tag, `logTouch` - reachable via `adb logcat -s AdaptKeyTouch:D` or Settings -> Diagnostics)
+now records, on every sticky-check while the window is active, the computed hit/miss, the tap coordinates,
+Backspace's own rect, and the actual key/rect the raw tap physically landed in - enough to compare the two
+rects by hand once a real "oben" repro is captured, rather than coding blind against a theory that keeps not
+matching what the device reports.
+
+No new tests (diagnostic logging only, no behaviour change). 1249 unit tests unchanged, all green.
+`:app:assembleRelease`/`:app:testDebugUnitTest` green. No spec change. `versionCode` 453 -> 454,
+`versionName` `"1.1.36"` -> `"1.1.37"`.
+
+## §399 - D-361-followup (v6) - the real cause of "oben wirkt gar nicht", found from the §398 diagnostic log the very first time it was captured (v1.1.38)
+
+User's own repro nailed it precisely: rapid
+Backspace tapping while the finger drifts upward types `LLLLLLKKKKK` instead of deleting, the moment the
+drift reaches L/K "und sei es nur die untere Kante" (even just the bottom edge). The log confirmed this
+exactly, and revealed the actual mechanism: several sticky-check log lines showed `underKey=null` - the raw
+tap landed in the gap *between* rows, matching no key's rect at all - immediately followed by `rawTap: key=
+c:l`/`key=c:k`, i.e. `resolveKey()`'s personal offset model (T-03) resolving that same gap tap to whichever
+*learned* key-zone was nearest, entirely bypassing the sticky check. Root cause: `isWithinBackspaceStickyZone()`
+required the raw tap to land literally inside the neighbour's own rect (`neighbor.contains(x, y)`) before
+considering it at all - a tap in the inter-row gap itself (extremely common during fast, sloppy repeated
+tapping, per the log) matched nothing, fell through past the sticky check entirely, and got claimed by the
+offset model instead. This explains why the log also showed some genuine `hit=true` cases for `l`/`k` (a tap
+that happened to land inside the neighbour's own rect) interspersed with the failures (a tap landing in the
+gap) - not a directional bug at all, a coverage gap.
+
+Rewritten to build an explicit sticky-zone rect per direction - the neighbour's own near portion *plus* the
+entire gap through to Backspace's own edge - and test that directly, so a gap tap is unambiguously claimed
+before the offset model ever runs. The §398 diagnostic logging (its purpose served) removed again in the
+same commit.
+
+No new tests (same `AdaptKeyboardView` touch-resolution boundary). 1249 unit tests unchanged, all green.
+`:app:assembleRelease`/`:app:testDebugUnitTest` green. No spec change. `versionCode` 454 -> 455,
+`versionName` `"1.1.37"` -> `"1.1.38"`. **2026-09-04: device-confirmed** - the exact repro (fast Backspace,
+finger drifting onto L/K) no longer types letters. D-361 itself (§391-§399, the sticky-Backspace-zone
+feature as a whole) is now closed end to end.
+
+## §400 - D-434 - `Abbreviations.isNonTerminalPeriod`/`isAbbreviation` always checked the token against the German list regardless of the active language - a genuine cross-language leak, found while auditing the language-pack pipeline for the Contribution Guide work below, not from a device report (v1.1.39)
+
+Every
+non-German field's §6 sentence-boundary detection silently ran against German abbreviations (harmless
+overlap for a shared Latin abbreviation like `etc.`, actively wrong for a German-specific one like
+`bzgl.`/`zzgl.` inside non-German text). Fixed by making the abbreviation set a parameter throughout
+(`Abbreviations`/`SentenceBoundary`, both default to `GERMAN` so every existing caller/test keeps its old
+behaviour unchanged) and adding a full per-language data-file mechanism mirroring D-281's `hints.tsv`
+exactly: a new optional `abbreviations.tsv` in a language pack (`LanguagePackInstaller`/`LanguagePackStorage`,
+D-310 fixed-filename convention), a bundled-asset-or-installed-pack loader
+(`LanguageAbbreviationsLoader`, mirrors `LanguageLetterHintsLoader`), threaded through `AdaptSettings`/
+`SettingsMapper`/`SettingsStore` exactly like `letterHints` already is, including the same "reload on a
+plain G-01 language swipe, not just on a full settings reload" fix `applyActiveLanguageToView()` already had
+to do for `letterHints` (`toggleLanguage()` never calls `applySettings()`). A language with no
+`abbreviations.tsv` of its own falls back to the compiled-in `Abbreviations.GERMAN` list - the same
+"functional but not tailored" fallback role `KeyboardLayout.DEFAULT_LETTER_HINTS` already plays for L-05, not
+a regression from today's German-only behaviour. No bundled/installed `abbreviations.tsv` files were added
+for English/German themselves this round - the fallback already reproduces current behaviour for both, and
+a real per-language content decision was deliberately left out of scope here (see the Contribution Guide's
+own new §8 below for how a future language's own list should actually be drafted). New/updated tests:
+`AbbreviationsTest`/`SentenceBoundaryTest` (the parameterised behaviour, default-preserves-old-behaviour, and
+`parse()`), `LanguagePackInstallerTest` (the new optional archive entry, write + clear),
+`SettingsMapperTest` (empty-set-falls-back-to-GERMAN, a custom set is preserved). 1249 -> 1262 unit tests,
+all green. `:app:assembleRelease`/`:app:testDebugUnitTest` green. Spec's §6 "No Sentence Start After Known
+Abbreviations and Enumerators" gained a D-434 addendum documenting the new per-language mechanism and
+fallback. `versionCode` 455 -> 456, `versionName` `"1.1.38"` -> `"1.1.39"`.
+
+**Same round, doc-only:** `AdaptKey-Language-Contribution-Guide.md` gained a new §8, "A 'pretty good'
+one-shot pipeline (LLM-assisted, not a substitute for a native speaker)" - written after a design discussion
+on whether more bundled languages are needed before wider (F-Droid) release (assessed: no, DE/EN/EL is an
+honest starting point, F-Droid itself does not gate on language coverage; Spanish/French would be the
+highest-value additions if the project ever wants to actively pursue reach). The user's own follow-up ask:
+fold the LLM-assisted content-generation steps discussed there directly into the Guide as a repeatable
+pipeline, explicitly scoped to "pretty good", never claimed equal to German's own native-speaker-reviewed
+quality bar. Twelve steps, in dependency order: base corpus extraction (flagged as the one genuine
+prerequisite with no script yet in this repo), frequency-scale calibration against the app's own tuned
+constants, LLM-based noise removal (batched, replacing §301's manual per-band review), LLM-based POS tagging
+including homograph disambiguation (direct "what part of speech" prompting instead of D-368's own
+error-prone `+n`/`+en` spelling heuristic - arguably a real improvement on method, not just a faster
+imitation), Wortfamilien/lemma completion via Wiktionary (pointing at the real, checked-in
+`dictionaries/de/extract_wiktionary_*.py`/`dictionaries/el/extract_wiktionary.py` scripts as reference
+implementations now that the design-plan docs that originally described the method have been deleted as
+superseded), the AltGr hint set (§3, this round's own D-434 file as a worked example of the mechanism), the
+new abbreviations.tsv itself, the confusables/keyboard-adjacency scan (D-304/D-330-followup's method
+generalised), an explicit capitalisation-rule-applicability decision (§6 rules 3/4 are a German convention,
+not universal), `LanguageRules` naive-fill scoping (the user's own late addition to this list mid-session -
+three of its nine hooks are plain factual questions an LLM can answer directly and safely
+(`decimalCommaGluesDigits`/`timeSuggestionWord`/`bundledConfusablesBlacklist`, the last reusing the
+confusables-scan step's own output), the other six encode real per-language grammar algorithms
+(A-05's split/compound vetoes, regular-inflection recognition) that stay genuine manual grammar-engineering
+work - most contributed languages will legitimately keep `NoOpLanguageRules` for these six, a documented
+accepted state, not a defect; also noted that unlike every data file in §3, `LanguageRules` still needs an
+actual Kotlin class and PR even for the three naively-fillable answers, no data-file mechanism exists for it
+today), trigram language-profile data (closing the existing "known gap, not a design choice" from §6 in the
+same pass), and a mandatory closing gate - a real speaker's random-sample spot check across frequency bands
+before a pipeline-generated pack may be called "pretty good" and published, since a clean pipeline run is not
+the same thing as a correct one and an LLM pipeline has no ground truth of its own to check itself against.
+One correction folded in from the user's own pushback on an earlier, too-pessimistic draft of the AltGr
+point specifically: a Latin-script language whose special characters are diacritic variants of an existing
+letter (Turkish `ğ ş ı`, Polish `ł ż ń ć ś`, ...) maps onto that base letter's own popup unambiguously and
+can be LLM-drafted reliably - only the symbol/punctuation choices on top of that remain a real judgement call
+needing human/native confirmation, not the whole file. No code change, no version bump for this half (this
+project's own "pure doc update" convention) - the version bump above is entirely for the D-434 fix.
+
+## §401 - D-435 - the umlaut/diacritic unfold mechanism (`Umlaut`, D-144/D-204) was called unconditionally from `DictionarySuggestionProvider`/`TokenRepair`, regardless of the active language - a genuine bug (the user's own framing, discussed while working through D-387), not merely a feature missing for other languages (v1.1.40)
+
+Found by design-reviewing D-387 ("extend the umlaut mechanism to other languages"):
+`Umlaut.fold`/`unfoldCandidates`/`foldVariants` were called directly as a global object at ~10 call sites
+across both classes, never routed through the per-language `languageRules: LanguageRules` seam (D-410)
+both classes already receive - so a French/Turkish/Polish active store got exactly German's umlaut handling
+bolted on with no way to ever get its own, or none at all.
+
+Fixed with a new `DiacriticFolding` interface (`fold`/`unfoldCandidates`/`foldVariants`/`variantsOf`,
+mirroring `LanguageRules`' own D-410 shape) and `NoOpDiacriticFolding` as the default - explicitly **not**
+`Umlaut`, per the user's own explicit call: "es bringt Türkisch überhaupt nichts, wenn der Default auf
+deutsche Umlaute geht." `Umlaut` now implements the interface directly (unchanged behaviour, including its
+D-204 ß dual-convention special case, left entirely alone - not worth the regression risk on a historically
+fragile mechanism for a round that isn't even about German). New `DiacriticFoldingRegistry`
+(`language` package, mirrors `LanguageRulesRegistry` exactly) maps only `GERMAN -> Umlaut`; every other
+language resolves to `NoOpDiacriticFolding`, wired into all four real per-language construction sites in
+`AdaptKeyService.kt` (`installStores()`, the aggressiveness-change provider rebuild, the English-bootstrap
+`tokenRepair`, and `selectActiveDictionary()`'s own per-token repoint - the same four spots
+`LanguageRulesRegistry.rulesFor()` is already threaded through). `candidateFirstChars()`'s own hardcoded
+`'a'/'o'/'u' -> 'ä'/'ö'/'ü'` `when` block is now `diacriticFolding.variantsOf(first)` - the same bug, a
+different call site than the `Umlaut.*` grep would have found on its own.
+
+Since the default flipped from "always German" to "no-op", every existing German-context test/caller that
+relied on the old unconditional behaviour needed `diacriticFolding = Umlaut` added explicitly:
+`DictionarySuggestionProviderTest`'s and `TokenRepairTest`'s own primary `provider`/`repair` instances,
+`SqliteDictionaryStoreRoboTest`'s three (one of which, `missingUmlautCorrectsToTheUmlautWordNotAShapeAlike`,
+turned out to have been passing only by *accident* - via a same-edit-distance-1 frequency tie-break, not the
+intended fold-distance-0 exact match its own comment describes - restoring the real mechanism here rather
+than leaving a silently-fragile pass in place), and `BundledDictionaryDataTest`'s real-dictionary split test.
+New tests: `UmlautTest` (`variantsOf`, interface conformance), `NoOpDiacriticFoldingTest`,
+`DiacriticFoldingRegistryTest`, plus a `D-435` regression test in each of
+`DictionarySuggestionProviderTest`/`TokenRepairTest` proving a `NoOpDiacriticFolding`-configured instance
+does *not* restore German umlauts (the exact shape of bug this closes). 1262 -> 1273 unit tests, all green.
+`:app:assembleRelease`/`:app:testDebugUnitTest` green. Spec's §1 guiding principle gained a D-435 addendum.
+`versionCode` 456 -> 457, `versionName` `"1.1.39"` -> `"1.1.40"`.
+
+**Deliberately stopped here, not merged with the actual D-387 language extension**: this round is the
+architecture fix only - no language beyond German has a real `DiacriticFolding` implementation yet, so
+behaviour for every other language is unchanged (still no diacritic handling, now honestly so instead of
+accidentally-German). The user's own explicit plan: fix the bug first, then design the actual per-language
+data mechanism next. Two design points already raised in that follow-up discussion, worth recording before
+they're lost: (1) the *direction* that matters for `unfoldCandidates` is always base-letter -> known-variants
+(never the reverse), so a language needing several diacritic variants per base letter (French `e` -> `é è ê
+ë`) generalises the existing per-position combinatorial branching cleanly - no per-language algorithm
+differences needed, only a richer `Map<Char, List<Char>>` than German's own 1:1 `VOWEL_UNFOLD`; (2) the L-05
+AltGr "host key" concept - exactly one physical key hosts a given diacritic - generalises as the universal
+substitution rule for essentially every target language's diacritics (dropping the diacritic mark already
+equals the host-key letter for e.g. French/Spanish/Turkish/Polish), so D-204's dual ASCII-convention
+complexity (ß's separate formal-"ss"-vs-host-key-"s" split) is a genuine German (and structurally, Nordic
+æ/ø/å) special case, not a shape every language's `DiacriticFolding` needs to support - `foldVariants`
+likely stays single-valued for every new implementation. Neither point is implemented yet; see whatever
+later round actually builds the `diacritics.tsv` mechanism for the outcome.
+
+## §402 - D-436 - the actual per-language diacritics data mechanism D-387 asked for, built on top of §401's architecture fix (v1.1.41)
+
+New optional sixth language-pack file `diacritics.tsv` (base letter ->
+known variants, e.g. `e<TAB>é,è,ê,ë` for French, `g<TAB>ğ` for Turkish), parsed by a new pure `DiacriticTable`
+and resolved through the identical bundled-asset-or-installed-pack pattern every other optional file
+already uses (new `LanguageDiacriticsLoader`, mirroring `LanguageAbbreviationsLoader`/
+`LanguageLetterHintsLoader` exactly). A new `DataDiacriticFolding` implements `DiacriticFolding` generically
+from that table - `Umlaut` itself stays untouched, still the compiled special case for German alone
+(`SettingsStore.loadDiacriticFolding()`'s own precedence: a hardcoded implementation, currently only
+`Umlaut`, always wins over a data table; a language with neither gets `NoOpDiacriticFolding`).
+
+Closes out the two follow-up design points from §401's own discussion, both confirmed exactly as the user
+argued: (1) `unfoldCandidates`/`fold` only ever need the base-letter -> variants direction, generalising
+cleanly to a base letter with *several* real variants (French's `e`) via the same per-position combinatorial
+branching `Umlaut`'s own private `unfold` already used for German's 1:1 case - no per-language algorithm
+differences needed, confirmed by `DataDiacriticFoldingTest`'s own French-shaped table; (2) the L-05 AltGr
+"host key" is always singular by construction, so `foldVariants` is single-valued for every
+`DataDiacriticFolding` instance - German's `ß` dual ASCII convention (D-204) stays a genuine, `Umlaut`-only
+special case, not a shape the generic mechanism needs to support.
+
+New tests: `DiacriticTableTest` (parser tolerance/validation), `DataDiacriticFoldingTest` (fold/unfold/
+foldVariants/variantsOf against synthetic Turkish- and French-shaped tables, including the multi-variant and
+capped-combinatorics cases), plus `LanguagePackInstallerTest` coverage for the new archive entry
+(write/clear). 1273 -> 1300 unit tests, all green. `:app:assembleRelease`/`:app:testDebugUnitTest` green.
+`AdaptKey-Language-Contribution-Guide.md` §3 gained `diacritics.tsv` as the sixth optional file, and §8's own
+step 5 now covers both `hints.tsv` and `diacritics.tsv` as one research pass (the same base-letter ->
+variants list answers both: `diacritics.tsv` wants the complete set, `hints.tsv` only its single most-used
+representative). `versionCode` 457 -> 458, `versionName` `"1.1.40"` -> `"1.1.41"`.
+
+No language beyond German has real `diacritics.tsv` content yet - that is now simply the same, expected,
+pick-it-up-later state every other optional per-language file is already in for every non-German/English
+language, not a gap specific to this mechanism.
+
+## §403 - D-380/D-437 - a long-press smear that left the pressed key's own bounds unconditionally cancelled the pending alt-popup, even when nowhere near swipe-sized - the user's own precise repro (`o` key): smearing while staying inside the key reliably opens the popup (D-108, already correct), smearing off the key does nothing at all (v1.1.42)
+
+Root-caused directly in `AdaptKeyboardView.onTouchEvent()`'s ACTION_MOVE
+handler, not guessed: `movedOutsideKey()` alone gated the `cancelPendingLongPress()` call - the instant the
+raw touch point left the key's own small rect, the long-press timer was cancelled, regardless of how far it
+had actually travelled. Meanwhile `resolveSwipe()` (evaluated only at release) requires a real gesture's own
+much larger distance (a three-key-width field-swipe threshold, or the smaller but still-key-sized
+space-bar-language-swipe threshold) - leaving a dead zone where a smear was far enough to leave the key but
+nowhere near a genuine swipe: long-press cancelled, no swipe recognised either, nothing left to show for it.
+
+Fixed by requiring the *same* distance a release would need to actually register as a swipe before an
+in-progress ACTION_MOVE may cancel the pending long-press - extracted `resolveSwipe()`'s own threshold
+logic (previously computed only at release) into a new shared `swipeDirectionIfFarEnough(key, dx, dy):
+SwipeDirection?`, called both by `resolveSwipe()` itself (behaviourally unchanged) and by the new
+ACTION_MOVE gate: `movedOutsideKey(...) && swipeDirectionIfFarEnough(...) != null` now must both hold before
+the long-press is cancelled. A smear that leaves the key but never reaches real swipe distance therefore no
+longer cancels anything - the popup opens on schedule, anchored correctly to the originating key regardless
+of where the finger has since drifted (`openPopup()` derives position purely from the key's own rect, never
+from live pointer coordinates - confirmed by reading it, not assumed). D-108's own existing "smear fully
+inside the key never cancels" behaviour is untouched - this only widens the *outside-the-key* case from
+"any movement at all" to "movement close to swipe-sized".
+
+No new tests - `AdaptKeyboardView`'s touch resolution is Android View glue, this project's own established
+untested boundary (mirrors D-361's identical touch-zone work). 1300 unit tests unchanged, all green.
+`:app:assembleRelease`/`:app:testDebugUnitTest` green. Spec's L-05 gained a D-380/D-437 addendum.
+`versionCode` 458 -> 459, `versionName` `"1.1.41"` -> `"1.1.42"`. **Device-confirmed (2026-09-04):** long-press
+the `o` key (and any letter with an AltGr alternative), smear down off the key without swiping - the popup
+still opens.
+
+## §404 - D-438/D-439 - two real, root-caused bugs reported together: "vielen Dank"/"viele Grüße" never got next-word suggestions despite frequent typing, and "Fröhlich" (a surname) after "Marvin" only ever got learned lower-case as the ordinary adjective "fröhlich" (v1.1.43)
+
+**D-438 (S-07 next-word candidate selection):** confirmed directly against the real bundled
+`dictionaries/de/bigram.tsv`, not guessed - "vielen"/"viele" both have two dozen-plus real, high-frequency
+bundled continuations (`vielen anderen` 401, `vielen fällen` 269, ... `viele der` 606, `viele andere` 410,
+...), none of them "dank"/"grüße" (a genuine Wikipedia-corpus register gap - an encyclopedia does not
+contain personal letter-closing phrases). `DictionaryStore.nextWords()` merged bundled+learned bigram
+counts and cut to `limit` by *raw* count *before* the caller's own D-365 rescaling ever ran - so a personal
+phrase's own modest raw count could never survive that cut when the previous word already had many
+corpus-scale bundled continuations, regardless of how many times it was actually typed; D-365's rescaling
+fix could only ever help a candidate that reached it, and this one never did. This is exactly why "Marvin"
+-> "Fröhlich" *did* work already (a first name has few or no bundled continuations to compete against) while
+"vielen"/"viele" did not (rich bundled competition). Fixed in both `SqliteDictionaryStore.nextWords()` and
+`InMemoryDictionaryStore.nextWords()`: every learned continuation for a previous word is now always
+included in the candidate pool, never subject to the bundled table's own raw-count cut - mirrors D-209's
+own "the word's own bucket is uncapped" precedent for prefix-candidate selection. `nextWordsTrigram()` was
+never affected (no bundled trigram table exists at all - purely personal, D-246).
+
+**D-439 (W-02/W-04 promotion, D-271's own exception):** confirmed by reading `differsOnlyInFirstChar()`'s
+own call sites, not guessed - its KDoc always said the exception exists for "a word that only looks
+differently-cased because it happened to start a sentence", but neither `learnWord()` nor `learnWordStrong()`
+actually checked `tokenSentenceStart` before applying it. "Fröhlich" typed mid-sentence directly after
+"Marvin" differs from the bundled adjective "fröhlich" only in its first character, so the exception fired
+unconditionally and routed it through D-327's `learnContext()`-only path (bigram context learned, unigram
+never reinforced) forever, regardless of how many times it was typed - it could never accumulate its own,
+separately-cased W-02 promotion. Fixed by requiring `tokenSentenceStart` alongside the existing
+`differsOnlyInFirstChar()` check in both functions - a genuine sentence-start recasing (`"das"` -> `"Das"`)
+is still correctly treated as nothing to learn, exactly as before; a mid-sentence homograph now falls
+through to the ordinary not-yet-known-word path instead, accumulating via the same W-02 threshold
+(`PendingLearnStore`) as any other new word - no accidental-pollution risk beyond what already existed for
+every other word, addressing the user's own worry directly. The existing `categoryHint` computation already
+correctly derives `PartOfSpeech.NOUN` for this exact shape (capitalised, not at a sentence start) with no
+change needed - once promoted, "Fröhlich" is tagged as a noun automatically, alongside its own separate,
+correctly-capitalised learned entry that then wins over the bundled lower-case adjective in ranking/
+suggestions (W-04's own existing override mechanism, unchanged).
+
+New tests: `InMemoryDictionaryStoreTest`/`SqliteDictionaryStoreRoboTest` (a learned continuation survives
+many higher-frequency bundled competitors; the bundled-only remainder still fills leftover slots),
+`DictionarySuggestionProviderTest` (the same shape end-to-end through `nextWordSuggestions()`). D-439's own
+fix sits entirely in `AdaptKeyService`'s untested orchestrator glue (`learnWord`/`learnWordStrong`), this
+project's own established untested boundary - no new tests there. 1300 -> 1304 unit tests, all green.
+`:app:assembleRelease`/`:app:testDebugUnitTest` green. Spec's S-07 (D-438) and W-04 (D-439) both gained
+addenda. `versionCode` 459 -> 460, `versionName` `"1.1.42"` -> `"1.1.43"`. **Not yet device-confirmed** -
+needs real repeated typing of "vielen Dank"/"viele Grüße" (D-438) and "Marvin Fröhlich" enough times to
+cross the promotion threshold again (D-439, a fresh promotion - the existing wrongly-lower-cased "fröhlich"
+bigram-only context does not need manual cleanup, it simply stops being the only thing that ever
+accumulates).
+
+## §405 - D-396 - per-key/Caps-Lock vibration now respects the OS's own three-level "Haptic feedback" intensity slider, both in strength and in quantity (v1.1.44)
+
+Design discussed and agreed with the user
+first (this project's own rule for non-trivial design decisions), including a real API-research round
+before committing to an approach - the obvious read-back API (`Vibrator.getDefaultVibrationIntensity`) is
+`@hide`/`@TestApi`, not public SDK, confirmed directly against AOSP source rather than assumed; the
+underlying `Settings.System` key (`"haptic_feedback_intensity"`) is a real, ordinarily-readable provider
+value though, confirmed live in `VibratorService.updateVibrationIntensityLocked()`. Two independent
+mechanisms, corresponding to the two things "level" can mean: (1) **strength** - every `vibrate()` call is
+now touch-classified (already `VibrationAttributes.USAGE_TOUCH` on API 33+; newly `AudioAttributes.
+USAGE_ASSISTANCE_SONIFICATION` below that, via the only classified overload available there), so the
+system's own amplitude scaling for this slider reaches every API level down to minSdk 26, not just 33+ as
+before; (2) **quantity** - a new `HapticTier` enum (`MODE_SWITCH`/`CORRECTION`/`KEY_PRESS`, thresholds
+1/2/3) gates which events still vibrate at a given system level, read via the new
+`AdaptKeyboardView.refreshSystemHapticLevel()` (cheap, re-read on every `applySettings()` reload, not a
+per-keystroke cost) with a fallback to 3 (today's always-on behaviour) whenever the read fails. The
+`CORRECTION` tier is genuinely new wiring: `AdaptKeyService.notifySuggestionAccepted()` (D-88/§56's
+existing single choke point for both a silent autocorrection and an explicit chip tap) now also calls the
+new `AdaptKeyboardView.fireCorrectionHaptic()` - autocorrect/chip acceptance never vibrated at all before
+this round. C-13 and G-06's own independent toggle are both unchanged and still gate everything first, per
+the user's own explicit call to keep the app-local switch - D-396 only adds a further, system-level filter
+on top.
+
+No new tests - this is Android `Vibrator`/`Settings.System` glue, this project's own established untested
+boundary (mirrors D-361/D-380's identical touch/haptics work); the one new call site inside
+`AdaptKeyService` (`notifySuggestionAccepted`) is this project's own established untested orchestrator glue
+too. 1304 unit tests unchanged, all green. `:app:assembleRelease`/`:app:testDebugUnitTest` green. Spec
+gained new §42. `versionCode` 460 -> 461, `versionName` `"1.1.43"` -> `"1.1.44"`. **Device-confirmed for the
+quantity gate (2026-09-04, Pixel 9a) - the strength half needed a follow-up fix, see §406.**
+
+## §406 - D-396-followup - device-confirmed on the Pixel 9a: the quantity gate (§405) works exactly as designed, but `HapticTier.KEY_PRESS` felt too strong at the system's own high level (v1.1.45)
+
+User
+first proposed either tuning the raw amplitude down for that specific level, or - preferred - making the
+effect not scale with the system level at all; asked directly for an assessment rather than a blind
+implementation. Researched against AOSP's `VibrationScaler` source before answering: the OS's own scaling
+is a modest 0.6x-1.4x delta around whatever amplitude the app itself requests, applied to every usage
+category including "unknown" - there is no legitimate way to exempt a vibration from it, and deliberately
+going unclassified to try would not achieve that anyway (still scaled, just against a different, less
+predictable category) while reopening the D-06/D-34/D-66/D-75 OEM-mute risk this project already fixed.
+Recommended, and user agreed: keep the classification, request a deliberately low, fixed amplitude
+(`KEY_PRESS_AMPLITUDE`, a considered starting point, not individually device-tuned) for `KEY_PRESS` only
+instead of `VibrationEffect.DEFAULT_AMPLITUDE` - keeps the whole 0.6x-1.4x range comfortably quiet without
+fighting the OS's own (working-as-designed) scaling. `MODE_SWITCH`/`CORRECTION` unaffected, still
+`DEFAULT_AMPLITUDE`, matching what the user reported as already fine.
+
+No new tests - same Android `Vibrator` glue boundary as §405. 1304 unit tests unchanged, all green.
+`:app:assembleRelease`/`:app:testDebugUnitTest` green. Spec's §42 gained a device-confirmation addendum.
+`versionCode` 461 -> 462, `versionName` `"1.1.44"` -> `"1.1.45"`. **Device-confirmed (2026-09-04, Pixel**
+**9a) as closer, but still not quite right - "buzz" vs. the wanted "click/detent" feel, and still not
+quiet enough** - see §407 for the resulting follow-up.
+
+## §407 - D-396-followup (v2) - user feedback on §406: `HapticTier.KEY_PRESS` should read as a short click/detent ("Rasten oder Klicken"), not a brief buzz, and quieter still (v1.1.46)
+
+A manually-timed
+`createOneShot()` pulse is just an on/off motor tap and cannot really render a "click" feel on its own -
+switched `KEY_PRESS` to `VibrationEffect.EFFECT_TICK` (API 29+), a real, hardware-tuned predefined effect
+built for exactly this lighter click/detent sensation. `createPredefined()`'s own documented behaviour
+already falls back to a generic pattern on a device with no dedicated implementation, so no capability
+check was added. Confirmed against source before relying on it: `VibrationScaler` maps the system's
+intensity setting directly to a predefined effect's own hardware LIGHT/MEDIUM/STRONG strength (the
+prebaked-effect equivalent of the plain-amplitude scaling §406 already confirmed), so `HapticTier`'s own
+quantity gate keeps working unchanged. Below API 29 (no predefined effects), `createOneShot()` remains the
+only option - its own duration/amplitude both further shortened/lowered (new `KEY_PRESS_FALLBACK_DURATION_MS`
+= 15L, `KEY_PRESS_AMPLITUDE` 50 -> 30), both considered starting points, not device-tuned - flagged against
+D-06/D-34's own older, opposite-direction finding that a *very* short pulse could read as imperceptible on
+that device, so this specific fallback path deserves its own real check if ever exercised on genuinely old
+(API 26-28) hardware; the user's own Pixel 9a (API 34+) never reaches it. `MODE_SWITCH`/`CORRECTION`
+unaffected, still the ordinary `HAPTIC_DURATION_MS`/`DEFAULT_AMPLITUDE` one-shot.
+
+No new tests - same Android `Vibrator` glue boundary as §405/§406. 1304 unit tests unchanged, all green.
+`:app:assembleRelease`/`:app:testDebugUnitTest` green. Spec's §42 gained a further addendum. `versionCode`
+462 -> 463, `versionName` `"1.1.45"` -> `"1.1.46"`. **Device-confirmed (2026-09-04, Pixel 9a) - exactly**
+**right ("das gefällt mir richtig gut"), and genuinely the real `EFFECT_TICK`, not the fallback path.**
+
+## §408 - D-396-followup (v4) - §407's `EFFECT_TICK` confirmed exactly right on the Pixel 9a (genuinely the real effect, not the pre-API-29 fallback); user then asked to fix the L-05 long-press- popup flow's own haptics while still in the same round (v1.1.47)
+
+Three distinct moments around a popup, and only
+one needed a vibration: tap-down (already `KEY_PRESS`, correctly kept - delaying it would make every
+ordinary tap feel unacknowledged), popup opening (previously fired the platform's own generic
+`performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)` unconditionally - redundant per the user, the
+tap-down cue already confirms the press, removed for the popup case specifically), and accepting an
+alternative (`commitPopupSelection()` - previously silent, the one genuinely missing cue, now fires
+`HapticTier.CORRECTION`, the same tier a suggestion chip already uses for "a deliberate selection was just
+accepted"). The plain system long-press haptic is kept for the one remaining branch with no popup at all (a
+key whose only long-press action is the listener callback); G-06's own Caps-Lock haptic was already routed
+through its own dedicated call, never through the removed generic one, so it is unaffected.
+
+No new tests - same Android View-glue touch/haptics boundary as §405-§407. 1304 unit tests unchanged, all
+green. `:app:assembleRelease`/`:app:testDebugUnitTest` green. Spec's §42 gained a further addendum.
+`versionCode` 463 -> 464, `versionName` `"1.1.46"` -> `"1.1.47"`. **Device-confirmed (2026-09-04, Pixel 9a)**
+**for the popup-open silence - correct; the accept-a-selection cue turned out too strong, see §409.**
+
+## §409 - D-396-followup (v5) - device feedback on §408: the popup-open cue's removal confirmed correct, but accepting an alt-char (`HapticTier.CORRECTION`, still `DEFAULT_AMPLITUDE`) felt considerably too pronounced/heavy (v1.1.48)
+
+User self-diagnosed correctly ("das ist der Chip-Annahme-Effekt") - `CORRECTION`
+was tuned for the rarer suggestion-chip case originally and had never actually been felt for a much more
+frequent everyday action until §408 also routed alt-char acceptance through it. Added a new, explicitly
+lowered `CORRECTION_AMPLITUDE` (a considered starting point, not yet device-tuned) instead of
+`DEFAULT_AMPLITUDE` - deliberately kept a bit firmer than `KEY_PRESS_AMPLITUDE`, since accepting a selection
+is still rarer/more deliberate than routine typing. `MODE_SWITCH` untouched, still `DEFAULT_AMPLITUDE`.
+
+No new tests - same Android `Vibrator` glue boundary as §405-§408. 1304 unit tests unchanged, all green.
+`:app:assembleRelease`/`:app:testDebugUnitTest` green. Spec's §42 gained a further addendum. `versionCode`
+464 -> 465, `versionName` `"1.1.47"` -> `"1.1.48"`. **Not yet device-confirmed** - needs a real feel-check
+on the Pixel 9a that accepting an alt-char (and a suggestion chip) now feels appropriately toned down;
+likely needs at least one further tuning round given how subjective this keeps turning out to be.
+
+## §410 - D-440 - user-reported follow-up on §404/D-438+D-439: "vielen Dank"/"viele Grüße"/"Marvin Fröhlich" next-word-prediction chips stay lowercase ("dank"/"grüße"/ "fröhlich") no matter how often retyped (v1.1.49, temporary diagnostic)
+
+Root-caused as far as static code reading allows before this
+round, then hit a real contradiction that needed device data instead of more guessing (this project's own
+established pattern for exactly this class of bug):
+- **"dank" - fully explained, no fix needed here.** `dictionaries/de/dict.tsv` confirmed directly: `dank`
+  is a single row, `NOUN,PREPOSITION,OTHER`, genuinely stored lowercase - the same intentional §6-rule-5
+  ambiguity as "Weg"/"weg" (`CapitalisationEngine.isAmbiguousCasing`). The existing dual-casing-chip
+  mechanism for this (`ambiguousCasingChips()`, D-404-followup) only ever resolves it while typing - it
+  returns `emptyList()` outright for an empty `input` ([AdaptKeyService.kt:5522](app/src/main/kotlin/de/froehlichmedia/adaptkey/AdaptKeyService.kt:5522)), which a next-word
+  prediction always is (nothing typed yet) - so `showNextWordPredictions()` never reaches it. A genuine,
+  confirmed gap - but a design question (dual chips before typing even starts, vs. a single best-guess
+  reading?) belongs to its own round once D-440's more surprising half is understood.
+- **"grüße"/"fröhlich" - contradicted a straightforward code reading, real bug still open.**
+  `dictionaries/de/dict.tsv` confirmed `Grüße` (capital G) is already the single, correctly-cased bundled
+  row (`NOUN,VERB`) - unlike "dank", there is no missing-casing dictionary gap here at all. `canonicalWordFor
+  (wkey) = learnedEntryOf(wkey)?.word ?: bundledEntryOf(wkey)?.word ?: wkey` should therefore already
+  resolve "grüße" to "Grüße" via the bundled fallback alone. Then a real contradiction: the user confirmed
+  "Fröhlich" already sits in `TABLE_LEARNED` correctly capitalised (from D-439's own fix) - `canonicalWordFor`
+  should hit that on its very first lookup - yet the next-word chip still shows lowercase "fröhlich" after
+  repeated retyping, and "Grüße" stays lowercase and never gets learned at all despite four more real,
+  confirmed-fresh-pack retypes of "Viele Grüße". Both directly contradict this function's own code as read
+  from source. Added temporary diagnostic logging (`[AdaptKeyNextWordCasing]`, gated by the existing X-01
+  toggle) to `SqliteDictionaryStore.canonicalWordFor()` (what `learnedEntryOf`/`bundledEntryOf` actually
+  found, if anything) and `nextWords()` (the raw wkeys the bigram queries actually returned, before any
+  casing resolution) - removed once D-440 is closed. Needs the user to enable Diagnostic Log, reproduce
+  (type "Marvin " / "viele " and check the chip), and share the `[AdaptKeyNextWordCasing]` lines back.
+
+No new tests - `SqliteDictionaryStore` is this project's own established instrumented-test/device-only
+boundary. 1304 unit tests unchanged, all green. `:app:assembleRelease`/`:app:testDebugUnitTest` green.
+`versionCode` 465 -> 466, `versionName` `"1.1.48"` -> `"1.1.49"`. No spec change - diagnostic-only, no
+user-facing behaviour changed.
+
+## §411 - D-440 - real root cause found from the §410 diagnostic log the user captured and shared, in a completely different place than the log's own original suspects (v1.1.50)
+
+The log proved
+`SqliteDictionaryStore.canonicalWordFor()` already innocent: `wkey="fröhlich" learned="Fröhlich" ... ->
+"Fröhlich"` and `wkey="grüße" ... bundled="Grüße" ... -> "Grüße"` - both resolved correctly, right there in
+the `nextWordSuggestions()` call. The actual bug sits one step later, in `AdaptKeyService.showSuggestions()`
+'s blanket `if (item.kind == Kind.NORMAL) capitalisation.capitalise(item.word, context)` re-derivation
+(D-196's own design: ordinary typing candidates deliberately arrive uncapitalised, re-cased fresh from live
+context right before rendering). `capitalise()`'s rule 1 ("explicit user input is never changed") depends on
+`context.explicitFirstUpper` reflecting what was actually typed - meaningless with `composing` empty (a
+next-word prediction's defining condition), so a genuinely ambiguous noun (`isAmbiguousNoun -> false`) fell
+through to its unconditional lower-case default, silently overwriting the already-correct casing
+`canonicalWordFor()` had just supplied moments earlier. Fixed with one added condition:
+`item.kind == Kind.NORMAL && composing.isNotEmpty()` - the exact state that distinguishes "still typing,
+needs fresh §6 derivation" (unchanged) from "next-word prediction, already fully resolved, must not be
+touched again". "dank" needed no fix and stays as designed - its only bundled entry is genuinely ambiguous
+with no more-specific casing to prefer; whether next-word predictions should also get the S-11-style
+dual-casing-chip treatment for that case is a separate, still-open design question, not part of D-440.
+Removed §410's own temporary `[AdaptKeyNextWordCasing]` diagnostic logging now that it has served its
+purpose.
+
+No new tests - the fix is one condition in `AdaptKeyService`'s own established untested orchestrator glue
+(`showSuggestions()`); `CapitalisationEngine.capitalise()` itself (already unit-tested) is unchanged. 1304
+unit tests unchanged, all green. `:app:assembleRelease`/`:app:testDebugUnitTest` green. Spec's S-07 gained
+a D-440 addendum. `versionCode` 466 -> 467, `versionName` `"1.1.49"` -> `"1.1.50"`. **Device-confirmed for**
+**the *display* half - the chip itself now correctly shows "Grüße"/"Fröhlich"; tapping it still committed
+the wrong casing, a second bug - see §412.**
+
+## §412 - D-440-followup - device feedback on §411: the chip now correctly shows "Fröhlich"/ "Grüße", but tapping it still inserted "fröhlich"/"grüße" (v1.1.51)
+
+A second, independent call site with the
+identical failure shape: `onSuggestionClicked()`'s `Kind.NORMAL` tap handler unconditionally re-derives
+`capitalisation.capitalise(item.word, contextFor(composing.toString()))` before committing - correct and
+necessary for an ordinary typing-time candidate, but for a next-word-prediction chip tapped with `composing`
+empty it is the exact same meaningless-`explicitFirstUpper` fallthrough §411 already fixed once, just in the
+commit path instead of the display path. Fixed identically: only re-derive while `composing.isNotEmpty()`,
+otherwise trust `item.word` (already resolved by `canonicalWordFor()`). "dank" after "Vielen" staying
+lower-case is confirmed **expected**, not a remaining bug - see §411's own explanation (genuinely ambiguous
+dictionary entry, no dual-casing-chip coverage for next-word predictions yet, a separate open question).
+
+No new tests - same `AdaptKeyService` untested-orchestrator-glue boundary as §411. 1304 unit tests
+unchanged, all green. `:app:assembleRelease`/`:app:testDebugUnitTest` green. Spec's S-07/D-440 addendum
+extended. `versionCode` 467 -> 468, `versionName` `"1.1.50"` -> `"1.1.51"`. **Device-confirmed (2026-09-04,**
+**Pixel 9a) - both "Fröhlich" and "Grüße" now correctly suggest and insert capitalised. D-440 closed.**
+
 ## §413 - D-441: French language pack built end to end, fully autonomously, via the Language Contribution Guide's own §8 one-shot pipeline (v1.1.52)
 
 Explicit user request: try a genuine one-shot test of how well the Contribution Guide's own §8 pipeline
@@ -26577,21 +27365,21 @@ DEVICE-CONFIRMED (2026-11-19: "Ole! Das ist behoben. Jetzt ist es wie gewünscht
 
 ---
 
-## �562 - D-554: the C-09-off letters surface gets its digits back by gesture - the �48 swipe-up reveals the number row together with the extra row (v1.3.23 -> v1.3.24, versionCode 623 -> 624)
+## §562 - D-554: the C-09-off letters surface gets its digits back by gesture - the §48 swipe-up reveals the number row together with the extra row (v1.3.23 -> v1.3.24, versionCode 623 -> 624)
 
 User request (2026-11-19): when the number row is hidden (C-09), the letters surface has no digits at all,
 and the other-keyboards answer (digits as an Alt-Belegung on the top letter row) was rejected by the user
 themselves - it would overload the reform's D-511/L-05 corner-and-hint anatomy, and it costs two
 interactions (long-press + slide) where a row costs one tap. The user's own idea instead, evaluated in
-plan `swipe-up-number-row.md` and decided on its �7 questions the same day (all four on the
-recommendations): when (and only when) C-09 is off, the �48 upward swipe reveals the number row together
+plan `swipe-up-number-row.md` and decided on its §7 questions the same day (all four on the
+recommendations): when (and only when) C-09 is off, the §48 upward swipe reveals the number row together
 with the extra row; a downward swipe closes both again.
 
 **D-554 - a transient reveal, not a settings flip.** `AdaptKeyboardView.numberRowRevealed` is the one new
 piece of state: a session flag (never persisted, never in the backup - the gesture's own state, not a
 shadow copy of C-09), consumed through the view's `effectiveShowNumberRow` (`showNumberRow ||
 numberRowRevealed`) by exactly the places that already consumed the setting: `rowsFor()`'s letters branch
-(all six layouts through the shared L-06 number-row builder) and the two �43 D-397 `RowGeometry` call
+(all six layouts through the shared L-06 number-row builder) and the two §43 D-397 `RowGeometry` call
 sites. The revealed row is therefore, by construction, an ordinary C-09-on row - same keys, same D-55
 spacing (`extraSpacingPx()` reads the built rows, not the flag), same row-crossing caps, same T-03
 geometry to learn digit strikes against; no new geometry class exists.
@@ -26611,7 +27399,7 @@ keeps the reveal (D-187's nothing-closes-by-itself rule): back on the letters su
 again.
 
 Strings: `c09_summary` extended (values/ + values-de/ only - the other locales ride the next translation
-round, decision �7.6 of the plan). Animation deliberately skipped for v1 (decision �7.5): the reveal is
+round, decision §7.6 of the plan). Animation deliberately skipped for v1 (decision §7.5): the reveal is
 the same instant-rebuild transition class as a C-09 settings flip and a LETTERS/SYMBOLS row-count change.
 
 Tests: new `NumberRowRevealRoboTest` (5 Robolectric tests: the reveal adds the row to the C-09-off
