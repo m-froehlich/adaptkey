@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- D-671: the settings shell - two tabs, of which only the selected one's content is visible, above the
-     version footer; SettingsScreenActivity wraps it below the toolbar (D-484). -->
+<!-- D-671: the settings shell - two tabs, of which only the selected one's content is visible, above
+     the setup tab's version footer; SettingsScreenActivity wraps it below the toolbar (D-484). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/settings_shell"
     android:layout_width="match_parent"

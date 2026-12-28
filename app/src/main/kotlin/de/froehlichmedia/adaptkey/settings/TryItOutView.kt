@@ -5,6 +5,7 @@ package de.froehlichmedia.adaptkey.settings
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.provider.Settings
 import android.util.AttributeSet
 import android.view.inputmethod.EditorInfo
@@ -13,35 +14,46 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.TextView
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import de.froehlichmedia.adaptkey.R
 
 /**
  * D-671: the settings app's "Try it out" tab - a text field that brings up the real keyboard with every
  * current setting, below a card that leads through enabling and selecting AdaptKey first.
  *
- * The field asks for no personalized learning, so trying things out teaches the keyboard nothing.
+ * The field asks for no personalized learning, so trying things out teaches the keyboard nothing. It fills the
+ * tab and carries the app version as a watermark, which makes way for text that reaches it.
  */
 class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : FrameLayout(context, attrs) {
     
     private val status: TextView
     private val action: Button
     private val field: EditText
+    private val version: TextView
     
-    /** Whether the keyboard was open when the tab was left, and is to come back with it. */
-    private var reopenKeyboard = false
+    /** Whether the keyboard is to open as soon as that is possible, see [openKeyboardIfPossible]. */
+    private var keyboardWanted = false
     
     init {
         inflate(context, R.layout.view_try_it_out, this)
         status = findViewById(R.id.try_it_out_status)
         action = findViewById(R.id.try_it_out_action)
         field = findViewById(R.id.try_it_out_field)
+        version = findViewById(R.id.try_it_out_version)
         // android:imeOptions has no value for this flag.
         field.imeOptions = field.imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
         action.setOnClickListener {
             onActionClicked()
+        }
+        // Posted: the text's line layout is only up to date after the pending layout pass.
+        field.doAfterTextChanged {
+            field.post { updateVersionVisibility() }
+        }
+        field.setOnScrollChangeListener { _, _, _, _, _ -> updateVersionVisibility() }
+        field.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            field.post { updateVersionVisibility() }
         }
         refresh()
     }
@@ -54,6 +66,7 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
     /**
      * Re-reads whether AdaptKey is enabled and selected and updates card and field. To be called whenever that
      * may have changed: on resume, and on regained window focus, as the input-method picker is a mere dialog.
+     * Once AdaptKey has just become the current keyboard, it opens.
      */
     fun refresh() {
         val state = KeyboardSetup.current(context)
@@ -75,23 +88,62 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
             field.isFocusable = ready
             field.isFocusableInTouchMode = ready
         }
+        if (!ready) {
+            keyboardWanted = true
+        }
+        openKeyboardIfPossible()
+    }
+    
+    /** Shows [text] as the watermark in the field's lower right corner. */
+    fun setVersion(text: CharSequence) {
+        version.text = text
+    }
+    
+    /** Focuses the field and opens the keyboard, now or as soon as AdaptKey is selected and the window has focus. */
+    fun openKeyboard() {
+        keyboardWanted = true
+        openKeyboardIfPossible()
+    }
+    
+    private fun openKeyboardIfPossible() {
+        if (!keyboardWanted || !field.isEnabled || !isShown || !hasWindowFocus()) {
+            return
+        }
+        keyboardWanted = false
+        // In landscape the keyboard may take the whole screen, covering card and tabs.
+        if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            return
+        }
+        field.requestFocus()
+        field.post {
+            if (field.isFocused) {
+                inputMethodManager()?.showSoftInput(field, 0)
+            }
+        }
+    }
+    
+    /** Hides the watermark while a visible line of text (or the hint's line) reaches into it. */
+    private fun updateVersionVisibility() {
+        val layout = field.layout ?: return
+        val textTop = field.totalPaddingTop
+        var covered = version.top < field.top + textTop + field.lineHeight
+        if (!covered && field.length() > 0) {
+            val versionTop = version.top - field.top - textTop + field.scrollY
+            val versionBottom = version.bottom - field.top - textTop + field.scrollY
+            val versionLeft = version.left - field.left - field.totalPaddingLeft
+            covered = layout.getLineBottom(layout.lineCount - 1) > versionTop &&
+                (layout.getLineForVertical(versionTop)..layout.getLineForVertical(versionBottom)).any {
+                    layout.getLineRight(it) > versionLeft
+                }
+        }
+        version.isInvisible = covered
     }
     
     /** The tab is about to be hidden: closes the keyboard, which hiding the field alone would not do reliably. */
     fun onLeft() {
-        reopenKeyboard = field.isFocused && ViewCompat.getRootWindowInsets(this)?.isVisible(WindowInsetsCompat.Type.ime()) == true
+        keyboardWanted = false
         field.clearFocus()
         inputMethodManager()?.hideSoftInputFromWindow(windowToken, 0)
-    }
-    
-    /** The tab was shown: brings the keyboard back if it was open when the tab was left. */
-    fun onShown() {
-        if (reopenKeyboard && field.requestFocus()) {
-            field.post {
-                inputMethodManager()?.showSoftInput(field, 0)
-            }
-        }
-        reopenKeyboard = false
     }
     
     private fun inputMethodManager(): InputMethodManager? = context.getSystemService(InputMethodManager::class.java)

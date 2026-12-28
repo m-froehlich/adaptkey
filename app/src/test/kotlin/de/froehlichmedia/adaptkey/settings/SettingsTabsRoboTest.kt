@@ -216,12 +216,19 @@ class SettingsTabsRoboTest {
     }
     
     @Test
-    fun `the footer names version and code of the installed build`() {
+    fun `version and code show in the footer on the setup tab and in the field on the start tab`() {
         val activity = launch().get()
         val info = application.packageManager.getPackageInfo(application.packageName, 0)
         val footer = activity.findViewById<TextView>(R.id.settings_version_footer)
         
-        assertEquals("${activity.getString(R.string.app_name)} ${info.versionName} (${info.longVersionCode})", footer.text.toString())
+        val watermark = activity.findViewById<TextView>(R.id.try_it_out_version)
+        val expected = "${activity.getString(R.string.app_name)} ${info.versionName} (${info.longVersionCode})"
+        
+        assertEquals(expected, watermark.text.toString())
+        assertEquals(expected, footer.text.toString())
+        assertEquals(View.GONE, footer.visibility)
+        
+        selectTab(activity, 1)
         assertEquals(View.VISIBLE, footer.visibility)
     }
 }

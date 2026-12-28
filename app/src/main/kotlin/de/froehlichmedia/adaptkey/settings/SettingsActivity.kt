@@ -66,7 +66,7 @@ import de.froehlichmedia.adaptkey.touch.TypingPattern
 /**
  * Settings entry point for the configurable parameters (C-01 … C-09).
  * 
- * D-671: two tabs above a version footer - "Try it out" ([TryItOutView], the start tab) and "Set up".
+ * D-671: two tabs - "Try it out" ([TryItOutView], the start tab) and "Set up" with a version footer.
  * 
  * The latter hosts the {@code androidx.preference} settings hierarchy (a root page listing [SettingsScreens], each
  * sub-screen pushed onto the back stack in the same activity) and is wired as both the launcher activity
@@ -136,10 +136,9 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         settingsContainer.isVisible = setup
         leaveOnBack.isEnabled = !setup && supportFragmentManager.backStackEntryCount > 0
         updateToolbar()
+        updateFooter(ViewCompat.getRootWindowInsets(versionFooter))
         if (setup) {
             settingsFragment()?.takeIf { it.isResumed }?.onShown()
-        } else {
-            tryItOut.onShown()
         }
     }
     
@@ -161,11 +160,14 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         return "${getString(R.string.app_name)} ${info.versionName} (${PackageInfoCompat.getLongVersionCode(info)})"
     }
     
-    /** Hides the footer while the keyboard is open, which leaves the room to the content. */
+    /**
+     * Shows the footer on the setup tab only, as [TryItOutView] shows the version itself, and hides it while the
+     * keyboard is open, which leaves the room to the content.
+     */
     private fun updateFooter(insets: WindowInsetsCompat?) {
-        val keyboardOpen = insets?.isVisible(WindowInsetsCompat.Type.ime()) == true
-        if (versionFooter.isVisible == keyboardOpen) {
-            versionFooter.isVisible = !keyboardOpen
+        val visible = isSetupShown && insets?.isVisible(WindowInsetsCompat.Type.ime()) != true
+        if (versionFooter.isVisible != visible) {
+            versionFooter.isVisible = visible
         }
     }
     
@@ -200,13 +202,19 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         settingsContainer = findViewById(R.id.settings_container)
         versionFooter = findViewById(R.id.settings_version_footer)
         versionFooter.text = versionText()
+        tryItOut.setVersion(versionFooter.text)
         setUpInsets()
         if (savedInstanceState?.getInt(STATE_TAB) == TAB_SETUP) {
             selectSetupTab()
         }
         showSelectedTab()
         tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) = showSelectedTab()
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                showSelectedTab()
+                if (!isSetupShown) {
+                    tryItOut.openKeyboard()
+                }
+            }
             
             override fun onTabUnselected(tab: TabLayout.Tab) = Unit
             
@@ -225,6 +233,9 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 .replace(R.id.settings_container, SettingsFragment())
                 .commit()
             showRequestedPage(intent)
+            if (!isSetupShown) {
+                tryItOut.openKeyboard()
+            }
         }
     }
     

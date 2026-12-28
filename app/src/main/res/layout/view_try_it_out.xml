@@ -1,37 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- D-671: content of TryItOutView. Scrolls, so the field stays reachable in the little room above the keyboard. -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- D-671: content of TryItOutView. The field takes all the room the setup card leaves and scrolls itself. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/try_it_out_status"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:textAppearance="?attr/textAppearanceBodyLarge" />
 
-        <TextView
-            android:id="@+id/try_it_out_status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceBodyLarge" />
+    <Button
+        android:id="@+id/try_it_out_action"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" />
 
-        <Button
-            android:id="@+id/try_it_out_action"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1">
 
         <EditText
             android:id="@+id/try_it_out_field"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_try_it_out_field"
+            android:gravity="top|start"
             android:hint="@string/try_it_out_hint"
             android:importantForAutofill="no"
             android:inputType="textCapSentences|textMultiLine"
-            android:maxLines="3"
-            android:minHeight="48dp"
-            android:minLines="1" />
-    </LinearLayout>
-</ScrollView>
+            android:padding="12dp"
+            android:scrollbars="vertical" />
+
+        <!-- The version as a watermark; TryItOutView hides it when text reaches it. -->
+        <TextView
+            android:id="@+id/try_it_out_version"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="12dp"
+            android:alpha="0.6"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?android:attr/textColorSecondary" />
+    </FrameLayout>
+</LinearLayout>
