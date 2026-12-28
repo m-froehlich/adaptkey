@@ -1,8 +1,9 @@
 # AdaptKey — Plan: the Proofread Panel ("Korrekturlesen") — whole-field offline proofreading by comparing alternatives with the mini-LLM (D-673)
 
 **Status: DONE — closed by the user on 2026-12-27. Plan created 2026-12-22 (D-673), technique revised 2026-12-24. The panel is in the app since 1.6.15,
-learning (§5.1) since 1.6.16, more kinds of errors and English since 1.6.17, the catalog entry since 1.6.18, 26 of the 32 languages since 1.6.19 (§8.5). The user
-confirmed 1.6.16 and 1.6.17 on the phone; the further languages were measured on the desktop only. Bosnian, Serbian, Azerbaijani, Estonian, Uzbek and Swahili miss
+learning (§5.1) since 1.6.16, more kinds of errors and English since 1.6.17, the catalog entry since 1.6.18, 26 of the 32 languages since 1.6.19 (§8.5),
+a more thorough check and Bosnian since 1.6.22 (§8.6). The user
+confirmed 1.6.16 and 1.6.17 on the phone; the further languages were measured on the desktop only. Serbian, Azerbaijani, Estonian, Uzbek and Swahili miss
 the gate and stay locked (the user's decision). What was left open is listed in §12.**
 
 Origin: the 2026-12-21 gap-analysis row "Rewrite/proofread selected text via the mini-LLM"
@@ -95,7 +96,8 @@ active language unlocked (§4.5), never a password field (D-650 (Password Field 
 there). The incognito stance follows D-669 (Incognito Flag Compliance): inference on the user's own visible text is
 allowed. That covers the whole field too (the user's decision, 2026-12-27): proofreading is offered in incognito fields and learns nothing there.
 
-**No learning from reading:** checking a text teaches nothing, and no log entry carries field text. Only what the user decides in the panel has
+**No learning from reading:** checking a text teaches nothing. If the user has switched the diagnostic log on, it names single words and their alternatives, never the whole
+sentence (§8.6). Only what the user decides in the panel has
 consequences for the dictionary, see §5.1. Nothing runs proactively; the pipeline starts only when the user opens the panel.
 
 ## 3. Reading the field
@@ -122,7 +124,7 @@ consequences for the dictionary, see §5.1. Nothing runs proactively; the pipeli
   that are already hopeless by their left context. Step 3 scores the few survivors to the end of the sentence,
   because the right context often decides.
 - The finding is the best alternative whose advantage over the original exceeds the threshold (§4.4). At most one
-  finding per word. After a finding, neighbouring words are not re-scored against it in V1; overlapping findings in one
+  finding per word. After a finding, neighbouring words were not re-scored against it in V1 (they are since 1.6.22, §8.6); overlapping findings in one
   phrase (`ein schönen Kleid`: `ein` or `schönen`) show only the stronger one.
 
 ### 4.2 Where the alternatives come from
@@ -157,7 +159,7 @@ meaning of correct ones (§8).
 
 ### 4.5 Languages
 
-26 languages since 1.6.19 (§8.5), before that German and English. The active keyboard language decides; a language without a language file, form data and a passed
+27 languages since 1.6.22 (§8.6), 26 since 1.6.19 (§8.5), before that German and English. The active keyboard language decides; a language without a language file, form data and a passed
 measurement does not offer the button. What a further one needs: §8.4.
 
 ### 4.6 Runtime, progress, cancel
@@ -488,6 +490,74 @@ Croatian, and pairs of words left out in Greek and Tagalog. The typing errors of
 
 German has 277 of 330 (84 %) now, but 0.69 instead of 0.58 false alarms per 200 words; English is unchanged within one finding.
 
+### 8.6 The more thorough check, 2026-12-28
+
+A friend's test text with 13 errors showed only 7 of them. The user prefers precision to speed ("full power", no setting for it) and asked for general rules instead
+of special ones for single words. Since 1.6.22 all 13 are found on the desktop.
+
+| Cause | Change |
+|---|---|
+| Right alternatives were dropped too early, by the first words behind them | Every alternative that is not hopeless by its left context is compared further into the sentence |
+| One error hid another beside it ("den ich macht") | Second pass: words beside a correction, with at most one word between, are compared again in the corrected sentence. Over the whole sentence it tripled the cost and found no more |
+| "ich macht": the lead stayed below the limit of 4 | The verb behind a personal pronoun is compared with all its persons, with a limit of 2.5. The language file lists the pronouns (`pronoun`) that can only be the subject, so not "sie" in German |
+| "paßt" was only a typing error among others | A spelling that differs from a known word only by marks, or by ß for ss, counts as that word without its marks |
+| "wills" passed because of the name "Wills" | A proper name no longer makes the small word known |
+| "ed" was too short to be asked for | Words of two letters are compared with very common neighbours only |
+
+**The pronoun rule** holds in German, English, French, Spanish, Italian, Portuguese, Dutch and Russian. In a test of its own, with a wrong verb form put behind a
+pronoun, 357 of 388 were found and 3 of 529 right ones doubted. In the other languages there were false alarms or too few examples. In the ordinary example texts, which
+hardly contain such errors, it found one more error in German and raised false alarms in Dutch and Russian ("moest ik niezen", "я узнала"), so both have a limit of 4.
+
+**The diagnostic log** gets one line per sentence: how many words and variants were compared, the clear and the close ones with their lead and limit, and the
+unknown words without any alternative. The lines are written at the end of the run, because the log only reaches back one minute. The rules of the log itself are unchanged.
+
+**The time limit** per sentence is 30 seconds now.
+
+**Cost:** German needs 228 instead of 74 tokens per sentence. By the values of the phone measurement that is roughly 2 to 3 seconds per sentence on the Pixel 9a. This is an
+estimate, not a measurement. Reading the alternatives less far would save about a quarter and lose one of about 640 errors.
+
+All example texts were measured again in all languages:
+
+| Language | one word wrong, fixed | 1.6.19 | false alarms per 200 words | texts 08 to 10 alone | spaces | tokens per sentence |
+|---|---|---|---|---|---|---|
+| Italian | 286/315 (91 %) | 90 % | 0.12 | 91 % / 0.18 | 19/21 | 177 |
+| Indonesian | 269/297 (91 %) | 89 % | 0.00 | 91 % / 0.00 | 16/18 | 75 |
+| Spanish | 297/329 (90 %) | 89 % | 0.17 | 91 % / 0.17 | 20/26 | 143 |
+| French | 287/319 (90 %) | 88 % | 0.00 | 91 % / 0.00 | 25/28 | 173 |
+| Russian | 237/267 (89 %) | 88 % | 0.21 | 87 % / 0.22 | 12/19 | 190 |
+| Portuguese | 276/313 (88 %) | 85 % | 0.18 | 89 % / 0.09 | 20/28 | 152 |
+| Malay | 253/287 (88 %) | 86 % | 0.19 | 88 % / 0.20 | 29/30 | 80 |
+| Ukrainian | 237/275 (86 %) | 83 % | 0.34 | 86 % / 0.41 | 12/18 | 101 |
+| Dutch | 280/328 (85 %) | 84 % | 0.28 | 87 % / 0.35 | 23/28 | 148 |
+| Polish | 232/272 (85 %) | 83 % | 0.28 | 83 % / 0.32 | 14/16 | 192 |
+| German | 281/330 (85 %) | 84 % | 0.69 | 84 % / 0.80 | 17/21 | 228 |
+| Czech | 229/271 (85 %) | 81 % | 0.21 | 83 % / 0.21 | 16/19 | 133 |
+| Romanian | 251/308 (81 %) | 81 % | 0.30 | 82 % / 0.37 | 20/27 | 116 |
+| Greek | 247/306 (81 %) | 76 % | 0.06 | 80 % / 0.09 | 22/22 | 180 |
+| English | 277/344 (81 %) | 81 % | 0.05 | 78 % / 0.08 | 8/21 | 86 |
+| Swedish | 254/319 (80 %) | 77 % | 0.58 | 79 % / 0.44 | 24/26 | 149 |
+| Slovak | 214/270 (79 %) | 77 % | 0.49 | 78 % / 0.67 | 12/17 | 109 |
+| Danish | 252/321 (79 %) | 75 % | 0.47 | 76 % / 0.63 | 17/20 | 158 |
+| Finnish | 205/264 (78 %) | 76 % | 0.36 | 79 % / 0.34 | 12/16 | 73 |
+| Croatian | 222/289 (77 %) | 71 % | 0.06 | 77 % / 0.10 | 19/19 | 81 |
+| Turkish | 178/236 (75 %) | 74 % | 0.30 | 73 % / 0.48 | 18/25 | 58 |
+| Lithuanian | 182/243 (75 %) | 75 % | 0.92 | 79 % / 0.97 | 10/17 | 107 |
+| Norwegian | 235/314 (75 %) | 71 % | 0.29 | 75 % / 0.46 | 18/24 | 159 |
+| Latvian | 192/263 (73 %) | 71 % | 0.42 | 73 % / 0.44 | 13/20 | 150 |
+| Hungarian | 190/261 (73 %) | 71 % | 0.84 | 73 % / 0.98 | 15/24 | 109 |
+| Tagalog | 239/329 (73 %) | 71 % | 0.45 | 68 % / 0.43 | 17/24 | 127 |
+| Bosnian | 187/267 (70 %) | 65 % | 0.47 | 71 % / 0.20 | 22/32 | 82 |
+| Azerbaijani | 163/247 (66 %) | 62 % | 0.65 | 68 % / 0.58 | 11/27 | 124 |
+| Serbian | 180/280 (64 %) | 60 % | 0.20 | 61 % / 0.31 | 16/23 | 96 |
+| Estonian | 150/270 (56 %) | 53 % | 0.21 | 59 % / 0.32 | 16/23 | 79 |
+| Uzbek | 134/258 (52 %) | 51 % | 0.57 | 55 % / 0.56 | 6/20 | 92 |
+| Swahili | 91/265 (34 %) | 34 % | 0.78 | 39 % / 0.98 | 7/17 | 96 |
+
+- **Bosnian is unlocked**, with 187 of 267 (70.04 %) just above the gate. Croatian has left the edge (77 %).
+- **Locked:** Serbian, Azerbaijani, Estonian, Uzbek and Swahili.
+- Tagalog passes over all texts, but has only 68 % in the texts 08 to 10; Lithuanian and Hungarian are close to the limit for false alarms.
+- The limits for Dutch and Russian were raised after the measurement; the table counts with the raised ones.
+
 ## 9. Deliberately out of scope (kept on file)
 
 - Doubled words by rule, comma variants (§4.3): the first candidates after V1. (Missing and slipped spaces are done, §8.3.)
@@ -509,7 +579,7 @@ German has 277 of 330 (84 %) now, but 0.69 instead of 0.58 false alarms per 200 
 - **M5:** diff apply, stale guard, undo chip, caret restore.
 - **M6 (done 2026-12-27, 1.6.18):** strings in all locales, feature-catalog entry (the D-661 pattern). On the user's call it stands in the
   first section, after the next-word prediction. Its closing words named German and English until 1.6.19;
-  now only the texts of the six locked languages say that it is not available there yet. Example word pairs such as "das/dass" stand only in the German and English text, the others stay general.
+  now only the texts of the locked languages say that it is not available there yet. Example word pairs such as "das/dass" stand only in the German and English text, the others stay general.
 
 ## 11. Strings (all locales)
 
@@ -522,8 +592,8 @@ New strings: 1) the panel title ("Korrekturlesen"), 2) the length-cap note (plac
 
 Not pursued when the plan was closed; each one is worth a look only if it shows up in use.
 
-- The speed of the further languages on the phone, above all Greek (§8.5).
-- The six locked languages: a better model or, for Uzbek and Swahili, a larger dictionary first (§8.5).
+- The speed on the phone since the more thorough check of 1.6.22, in German and in the further languages (§8.6).
+- The five locked languages: a better model or, for Uzbek and Swahili, a larger dictionary first (§8.5, §8.6).
 - Phase 0: the button on unreadable fields (now a message), the entry point on
   narrow rows.
 - M2: the time for the dictionary lookups on the phone, measured with the first panel; umlaut pairs as a further source of alternatives (§8.2).
