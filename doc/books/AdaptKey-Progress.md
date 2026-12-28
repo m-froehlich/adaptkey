@@ -505,6 +505,14 @@ in every prompt.
   vcs/dependency-metadata block. GitHub release `v1.6.14` live with the asset exactly `AdaptKey.apk`
   (re-downloaded and sha256-verified byte-identical to the local build). F-Droid's bot is expected to
   generate the 769 entry MR on its next run (`AutoUpdateMode: Version`).
+- **2026-12-28: v1.6.32 (`versionCode` 787) released by RELEASE RECIPE** - 93 commits since v1.6.14: proofreading (D-673), the setup
+  wizard, the try-it-out tab and the headings of the settings (D-671, D-672), checksums and the download bridge with the card pointing to
+  Fetchling (D-679, D-680), shift for a selection (D-699), email addresses in ordinary fields (D-700) and the foreign word levels
+  (D-684); versions 1.6.15-1.6.31 ride along untagged. Tag `v1.6.32` on `69255779`, the D-684 closing docs commit, pushed only after both
+  builds had passed. Two fresh clones, as the native code had changed: `build/release-v1.6.32/` and
+  `build/repro/deep/nested/second-clone-v1.6.32/`, byte-identical (sha256 65a19677...75b188, 20,439,471 bytes), `check_release_apk.py`
+  PASSED (955 entries, ten native libraries), cert `3201509b...ee3666e` unchanged. The GitHub asset `AdaptKey.apk` was downloaded again
+  and is identical. F-Droid's bot is expected to add the entry for 787 itself.
 - **Still open:**
   - The next release: tag it and follow the RELEASE RECIPE above - F-Droid picks up new tags automatically
     (`AutoUpdateMode: Version`, `UpdateCheckMode: Tags`), no new MR needed.
