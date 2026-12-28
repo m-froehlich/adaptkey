@@ -10,6 +10,12 @@ the Einrichten tab and dissolves the root list into the accordion. The precondit
 (1.5.54/739) — this plan consumes that machinery and changes one thing in it: the swipe-down
 exception for this field (§2).**
 
+**Revised 2026-12-28 (1.6.21) after the first use, by the user's decision, and confirmed on the phone; where the
+text below differs, this applies:** the field is a large outlined box that fills the tab instead of one to three lines (S3, §2). It has the
+focus and the keyboard opens on app start, on every switch to the tab and right after AdaptKey has been selected
+(K5, §4), except in landscape. The version stands in the box as a watermark that makes way for text; the footer
+is shown on Einrichten only (S2, §4).
+
 Origin: chat meeting 2026-12-21 (the SwiftKey pattern — the app opens not with a bare settings
 list but with a "try it out" text field; typing into it brings up the real keyboard with every
 currently active setting). The problem it solves: the feedback loop for tactile settings (C-01 key

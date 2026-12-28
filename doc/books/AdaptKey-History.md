@@ -33698,3 +33698,10 @@ Extra-Row sonst fixiert; das Inkognito-Flag des Feldes bleibt. Das Zahnrad der T
 Folgeplan onboarding-wizard.md hat eine nicht aktivierte Tastatur Vorrang vor dem Assistenten.
 
 **Gerätebestätigung (2026-12-27):** Der Nutzer über 1.6.20: "Sieht gut aus am Gerät." Der Plan liegt in doc/plan/done/.
+
+**Nachbesserung (2026-12-28, 1.6.21):** Der Nutzer fand die einzelne, mitwachsende Textzeile wenig einladend. Das
+Feld ist jetzt ein großer Kasten, hat gleich den Fokus, und die Tastatur geht von selbst auf (nicht im Querformat,
+wo Android auf eine Vollbild-Eingabe umschalten kann). Damit wäre der Footer beim Start immer verdeckt; auf
+Vorschlag des Nutzers steht die Version deshalb als Wasserzeichen unten rechts im Feld und verschwindet, sobald Text
+sie berührt. Der Footer bleibt nur in "Einrichten". Vom Nutzer am
+Gerät bestätigt (2026-12-28): "Funktioniert perfekt."

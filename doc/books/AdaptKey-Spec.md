@@ -4881,11 +4881,14 @@ user-initiated). Device-confirmed shipped as 1.5.61.
 
 ## 57. Try-It-Out Tab & Settings Shell (D-671) [Try-It-Out Field]
 
-The settings app consists of two tabs above a version footer. **"Try it out"** is the start tab, **"Set up"**
-holds the settings hierarchy with its sub-screens and search. The keyboard's gear button and every deep link
+The settings app consists of two tabs. **"Try it out"** is the start tab, **"Set up"** holds the settings
+hierarchy with its sub-screens and search. The keyboard's gear button and every deep link
 into a settings screen open "Set up"; the gear button leaves a sub-screen that is open there as it is.
 
-**The field** brings up the real keyboard with every current setting. It sets
+**The field** is an outlined box that fills the tab and scrolls its text. It brings up the real keyboard with
+every current setting: opening the app or switching to the tab focuses it and opens the keyboard, and so does
+selecting AdaptKey in the picker. In landscape, where the keyboard may take the whole screen, it waits for a
+tap; a keyboard the user has closed stays closed on return from another app. The field sets
 `IME_FLAG_NO_PERSONALIZED_LEARNING`, so it is an ordinary incognito field (P-07): nothing is learned, the
 suggestions come from the bundled data, and a tap on the pressed incognito toggle shows the personal ones. One
 exception: the extra row is not pinned, so swiping down can be tried - it closes the row, then hides the
@@ -4896,10 +4899,12 @@ it in the input-method picker. Until both are done the field cannot be focused. 
 and on regained window focus, as the picker is only a dialog.
 
 **Switching tabs** keeps scroll positions, text and an open sub-screen. Leaving "Try it out" closes the
-keyboard, returning brings it back if it was open. Back on "Try it out" always leaves the app, never closing a
+keyboard. Back on "Try it out" always leaves the app, never closing a
 hidden sub-screen. The calibration offer (K-01) waits until "Set up" is first shown.
 
-**The footer** names version and version code on both tabs and is hidden while the keyboard is open.
+**Version and version code** are always at hand: on "Try it out" as a watermark in the field's lower right
+corner, which disappears while text reaches it, on "Set up" as a footer, which is hidden while the keyboard is
+open.
 
 ---
 

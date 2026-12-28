@@ -1274,6 +1274,9 @@ its note lives under Older Rounds). Never read this section in full - locate per
   longer pins the extra row (`IncognitoPolicy.pinsRow`), and the gear button opens "Set up". 4 strings x 32
   locales. Tests: `SettingsTabsRoboTest`, `TryItOutViewRoboTest` (the former setup-row tests),
   `IncognitoPolicyTest`; suite green in both variants (2,891). Plan `try-it-out-field.md`, Spec §57.
+  **Follow-up (1.6.21), device-confirmed 2026-12-28:** the field is a large box with the focus and the keyboard open at
+  once (not in landscape); the version is a watermark in it that makes way for text, the footer shows on
+  "Set up" only. Suite green in both variants (2,898).
 
 - **D-687 [Foreign Near-Miss Words] - RESOLVED (1.6.14), device-confirmed 2026-12-26:** an English word one slip away from a common
   German one is corrected if something speaks for the slip: "bite" gives "bitte", "kan" "kann", "due" "die", and "day" "das" with a tap near
