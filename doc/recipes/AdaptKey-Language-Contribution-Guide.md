@@ -59,7 +59,7 @@ If yours is already there:
    all** for the layout itself. Skip to §3.
 3. Check `app/src/main/assets/language_profiles.tsv` - as of D-280 it already has character-trigram profile
    data for every one of the eight languages above (see §6). You likely need no change there either.
-4. Build the dictionary and your own hint file (§3), host it, and add one line to `LanguagePackCatalog`
+4. Build the dictionary and your own hint file (§3), host it, and add it to `LanguagePackCatalog` and `DownloadSources`
    (§4). Done.
 
 ## 2. Checklist: your language is not in the enum yet
@@ -219,14 +219,26 @@ one-line `zipfile.ZipFile(...).write(...)` per file in Python, or any ordinary z
 there is no directory prefix inside the archive itself; `LanguagePackInstaller.write()` is what creates the
 `<code>/` folder on the receiving device, not something your own archive needs to contain).
 
-Host the resulting `.zip` somewhere stable and public - a GitHub Release asset on this repository is the
-recommended place (versioned, immutable once published); a raw file URL on the repo's default branch also
-works and is what German/Greek currently use, but will change if the file is ever moved. Either way, add one
-entry to `de.froehlichmedia.adaptkey.dictionary.LanguagePackCatalog.ENTRIES`:
+Packs in this repository's `language-packs/` folder are the normal case; a pack may also be hosted elsewhere, as long as the
+address is stable, public and has no parameters. Either way, add one entry to
+`de.froehlichmedia.adaptkey.dictionary.LanguagePackCatalog.ENTRIES` and one to `de.froehlichmedia.adaptkey.download.DownloadSources.PACKS`:
 
 ```kotlin
-Entry(Language.YOUR_LANGUAGE, "https://.../adaptkey-lang-xx.zip", version = 1)
+Entry(Language.YOUR_LANGUAGE, version = 1, quality = 0)
+
+Language.YOUR_LANGUAGE to pack("xx", "")                                         // in this repository
+Language.YOUR_LANGUAGE to Download("https://.../adaptkey-lang-xx.zip", null)     // hosted elsewhere
 ```
+
+**Checksums (D-680).** The app downloads the packs of this repository from a fixed commit and knows their SHA-256, so every change
+of an archive has to be pinned:
+
+1. `python dictionaries/pack_checksum.py --update` writes the checksums; commit them together with the archives.
+2. `python dictionaries/pack_checksum.py --commit HEAD` makes the app download from that commit; commit this as well.
+3. Push both. `python dictionaries/pack_checksum.py` without arguments has to pass before a release.
+
+A pack hosted elsewhere has no checksum (`null`) if its author wants to revise it independently of AdaptKey's releases. When you test
+your own build of a pack that is already listed, AdaptKey warns that the checksum does not match; choose "Import anyway".
 
 That `version` here (D-308) is a *separate*, compiled-in copy of the same number you put in your own
 `version.txt` - it only drives the lightweight "update available" hint `LanguagePacksActivity` shows
@@ -237,8 +249,8 @@ and AdaptKey's own app releases - that is fine, the hint is advisory, the archiv
 correctly hints at your update, and open a pull request for that one-line change (you cannot publish it
 yourself the way you can your own hosted `.zip`).
 
-That one `Entry(...)` line is what makes your language appear in `LanguagePacksActivity` (Settings →
-Languages) and in the onboarding language-selection step. Nothing else references this list.
+These two lines are what makes your language appear in `LanguagePacksActivity` (Settings →
+Languages) and in the onboarding language-selection step. Nothing else references these lists.
 
 ## 5. Building a new row geometry (a new Latin arrangement, or a non-Latin script)
 
@@ -392,7 +404,7 @@ tracker and audits that every round booked what it shipped.
    `PackQualityLedgerTest` against the TSV derivation for every entry.
 6. **Bump discipline per data round:** book the ledger FIRST, then `dictionaries/<code>/version.txt`,
    then the `LanguagePackCatalog` entry (**version, quality AND coreMissing in the same commit**),
-   then push the hosted pack (D-580 lesson). `quality_score.py --check` validates the table's
+   then pin the checksums (§4), then push the hosted pack (D-580 lesson). `quality_score.py --check` validates the table's
    structure; the pin test refuses any catalog drift.
 7. **Only pack-data rounds book.** Pure code rounds (the veto threshold D-587, the golden-set
    harness D-582, deployment pins D-588) ship to every language equally and never differentiate

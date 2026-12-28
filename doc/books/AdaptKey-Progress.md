@@ -1267,6 +1267,12 @@ its note lives under Older Rounds). Never read this section in full - locate per
   installiert; ohne Kill unverändert; Picker-Abbruch bleibt still. Push fährt der Nutzer.
 
 
+- **D-680 [Catalog Checksum Verification] - RESOLVED (1.6.23), device-confirmed 2026-12-28:** `DownloadSources` holds all internet
+  addresses with the checksums of packs and model; `InputStream.copyWithSha256` checks a picked file while it is copied, and
+  `LanguagePacksActivity` and `Tier3ModelActivity` ask before they import an unexpected one. `Tier3ModelInstaller` is split into `stage`
+  and `installStaged` for that. 2 strings x 32 locales. Tests: `DownloadSourcesTest` (with the source scan), `ChecksumWarningRoboTest`,
+  `DeploymentPinsTest`. Plan `catalog-checksum-verification.md`, Spec §30.
+
 - **D-671 [Try-It-Out Field] - RESOLVED (1.6.20), device-confirmed 2026-12-27:** the settings app has two tabs,
   "Try it out" (start) and "Set up", above a version footer. `TryItOutView` holds the field and the setup card,
   which replaces the setup row of the settings root; `SettingsActivity` switches the visibility of the two

@@ -1,9 +1,10 @@
 # AdaptKey — Plan: Katalog-Prüfsummen + zentrale Download-URL-Registry
 
-**Status: PLAN (2026-12-22, ergänzt 2026-12-27) — vom Nutzer als UNABHÄNGIG von der Download-Bridge und zur baldigen
+**Status: ABGESCHLOSSEN (2026-12-28, 1.6.23), vom Nutzer am Gerät bestätigt: Warnung, Ablehnen, falsche Sprache,
+"Trotzdem importieren" und die Downloads von Sprachpaket und Modell. Plan 2026-12-22, ergänzt 2026-12-27/28 — vom Nutzer als UNABHÄNGIG von der Download-Bridge und zur baldigen
 Ausführung eingeplant ("definitiv bald"); steht bewusst VOR der Bridge-Anbindung
 (`one-way-download-bridge.md`), dessen "feindliche Bridge ist harmlos"-Behauptung diese Prüfsummen
-als Vorbedingung benutzt. Kein Spec-Absatz bis zur Umsetzung.**
+als Vorbedingung benutzt. Umsetzung: Spec §30.**
 
 Origin: Nutzer-Diskussion (2026-12-22), drei Antriebe in einem Vorhaben:
 
@@ -61,8 +62,8 @@ Origin: Nutzer-Diskussion (2026-12-22), drei Antriebe in einem Vorhaben:
    Commits, auf die eine veröffentlichte Version zeigt, dürfen nie aus der Historie von `main`
    verschwinden (kein Umschreiben der Historie).
 2. **Verifikation beim Import:** in der bestehenden Import-Passage (`LanguagePackInstaller`) wird
-   der Archiv-Strom mitgehasht und gegen den Pin geprüft. Gepinnter Eintrag + Mismatch =
-   DISTINCT-Fehler (Präzedenz: `LanguageMismatchException`) mit eigener Meldung; Eintrag ohne Pin
+   der Archiv-Strom mitgehasht und gegen den Pin geprüft. Gepinnter Eintrag + Mismatch = Warnung mit
+   "Trotzdem importieren" beim Import von Hand, harte Ablehnung über die Bridge (F1); Eintrag ohne Pin
    = exakt das heutige Verhalten. Gilt für beide Wege: den heutigen Picker-Import UND den künftigen
    Bridge-Strom (der ihn über `one-way-download-bridge.md` §3 konsumiert).
 3. **Das Mini-LLM zieht in dieselbe Registry:** Modell-URL + eigene Prüfsumme wandern von
@@ -70,8 +71,9 @@ Origin: Nutzer-Diskussion (2026-12-22), drei Antriebe in einem Vorhaben:
    (378 MB: Streaming-Hash auf dem einen Pass). Der `?download=true`-Parameter wird gestrichen —
    HuggingFace-resolve-URLs funktionieren ohne ihn (der Parameter steuert nur die
    Content-Disposition); Desktop-/Gerät-Verifikation gehört zur Runde. Damit ist danach JEDE
-   Download-URL parameter-frei, und der Strict-Mode der Bridge (Plan `fetchling-app.md` im Repo `../fetchling`, §8)
-   greift ohne Ausnahme.
+   Download-URL parameter-frei. Den Strict-Mode der Bridge (Plan `fetchling-app.md` im Repo `../fetchling`, §8)
+   erfüllt das Modell trotzdem nicht: HuggingFace leitet auf eine signierte Adresse mit Parametern um, und
+   Umleitungen prüft er ebenfalls (Befund 2026-12-28). Den Umgang damit regelt `one-way-download-bridge.md`.
 4. **Registry-Konsolidierung + Scan-Pin:** alle ausgehenden URLs leben in EINER Datei, und ein
    build-brechender Test traversiert `app/src/main` und fordert: jedes STRING-LITERAL mit
    `https://` UND folgendem Host (Kommentare gestrippt) liegt in genau dieser Datei. Die Registry trennt
@@ -92,14 +94,14 @@ Origin: Nutzer-Diskussion (2026-12-22), drei Antriebe in einem Vorhaben:
 - Langfristiger Restposten (aus dem Bridge-Plan hierher übernommen): signierte Pack-Manifeste,
   damit auch Community-Packs transportunabhängig werden.
 
-## 4. Entscheidungen (offen, mit Empfehlung)
+## 4. Entscheidungen
 
-- **F1 — Mismatch-Verhalten:** Empfehlung hart ablehnen (eigene, spezifische Meldung, Import
-  bricht) statt Warnung+Bestätigen: ein gepinnter Eintrag hat dank der festen Commit-URL (§2.1a) genau
-  EIN kanonisches Byte-Bild; ein Mismatch heißt kaputter Download, veraltete Datei oder Manipulation — in
-  allen drei Fällen ist Abbruch die ehrliche Antwort. Out-of-band-Revisionen gepinnter Packs sind
-  per Workflow ohnehin nicht vorgesehen (§3).
-- **F2 — Registry-Gestalt:** Empfehlung eine EINE Datei `DownloadSources` (kleines neues Objekt):
+- **F1 — Mismatch-Verhalten (entschieden vom Nutzer, 2026-12-28):** über die Bridge immer hart ablehnen; beim Import
+  von Hand eine Warnung mit "Trotzdem importieren". Eine harte Ablehnung auch dort würde selbst gebaute Packs
+  einer gelisteten Sprache und andere Quantisierungen des Modells aussperren, die der Import bewusst zulässt. In Kauf genommen:
+  auch eine manipulierte Datei aus dem Browser lässt sich nach der Warnung importieren. Die übrigen Prüfungen (Sprache, Version,
+  GGUF-Kennung) gelten unverändert und kommen vor der Warnung.
+- **F2 — Registry-Gestalt (wie empfohlen):** eine EINE Datei `DownloadSources` (kleines neues Objekt):
   Pack-URL+SHA+Commit wandern dorthin (keyed by Language; `LanguagePackCatalog` behält
   version/quality/coreMissing und löst URL/Prüfsumme über die Registry auf — mechanischer,
   daten-terbarer Refactor des großen Katalog-Files), das Modell bekommt seinen Eintrag dort. Die
@@ -107,13 +109,14 @@ Origin: Nutzer-Diskussion (2026-12-22), drei Antriebe in einem Vorhaben:
   bleibt benannt.
 - Scan-Umfang: nur https-STRING-LITERALE mit Host, Kommentare gestrippt; die Registry-Datei ist die einzige
   Whitelist-Position (§1 erklärt, warum der Android-Namespace nicht stört).
+- Der erste Commit für §2.1a ist der bereits veröffentlichte Stand `7a8ceed3`: er enthält alle Archive in ihrer aktuellen Fassung.
 
 ## 5. Meilensteine
 
 - **M1 — Pin-Datenbasis:** Entry-Feld + Helper-Skript + Commit-URLs + alle aktuell gelisteten Einträge
   gepinnt +
   Format-Pin-Test (64 hex, lowercase; projekt-gehostete Einträge dürfen nicht leer sein).
-- **M2 — Verifikation:** Import-Passage (Picker-Weg) mit Streaming-Hash + Mismatch-Fehler + Tests;
+- **M2 — Verifikation:** Import-Passage (Picker-Weg) mit Streaming-Hash + Warnung + Tests;
   Modell-URL (mit fester Revision) und Wortspende-Adresse in die Registry + Modell-Pin + Modell-Import-Verifikation; `?download=true`-Streichung
   mit Download-Verifikation; versionCode/versionName-Bump wie gewohnt.
 - **M3 — Registry-Pin + Doku:** der Quell-Scan-Test (§2.4); Contribution-Guide-Abschnitt

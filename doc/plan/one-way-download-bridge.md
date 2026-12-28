@@ -1,7 +1,9 @@
 # AdaptKey — Plan: Anbindung der Download-Bridge
 
-**Status: PLAN (2026-12-22, überarbeitet 2026-12-27) — keine Zeile Code, kein Spec-Absatz. Beginnt erst, wenn (1) die
-Prüfsummen aus `catalog-checksum-verification.md` gelandet sind und (2) Fetchling bei F-Droid verfügbar ist.**
+**Status: PLAN (2026-12-22, überarbeitet 2026-12-28) — keine Zeile Code, kein Spec-Absatz. Beginnt, sobald die Prüfsummen aus
+`catalog-checksum-verification.md` gelandet sind. Fetchling 1.0.0 ist veröffentlicht und auf dem Gerät des Nutzers installiert;
+der Antrag bei F-Droid ist gestellt (2026-12-28). Auf die Aufnahme dort wartet nur die Hinweis-Karte (M3): ohne installierte Bridge
+bleibt alles andere unsichtbar.**
 
 Origin: Nutzer-Diskussionen (2026-12-22 und 2026-12-27). Die Bridge selbst ist ein eigenes, neutrales Projekt: **Fetchling**
 (`de.froehlichmedia.fetchling`, Repo `../fetchling`). Contract, Rückfrage, Netz-Regeln und Strict-Mode stehen dort im Plan
@@ -45,6 +47,8 @@ Origin: Nutzer-Diskussionen (2026-12-22 und 2026-12-27). Die Bridge selbst ist e
 - PackageManager-Query auf den Action-String des Contracts, mit `<queries>` im Manifest. Sonst bleibt das Manifest
   unverändert: keine `INTERNET`-Permission, keine neuen exportierten Komponenten.
 - Bei mehreren installierten Implementierungen: Auswahldialog.
+- **Vorlage:** die AIDL-Dateien aus `../fetchling/contract/aidl` unverändert, `BridgeClient` und `PartialFile` aus
+  `../fetchling/demo` angepasst. Beides ist Apache-2.0 und bekommt seinen Eintrag in `THIRD-PARTY-LICENSES.md`.
 
 ## 5. Oberfläche und Ablauf
 
@@ -55,6 +59,7 @@ Origin: Nutzer-Diskussionen (2026-12-22 und 2026-12-27). Die Bridge selbst ist e
   Präsentation, NIEMALS der Fähigkeit.
 - **Hinweis auf die Bridge (2026-12-27):** wer sie brauchen kann, soll von ihr erfahren; wer sie nicht will, wird nicht
   weiter behelligt.
+  - Erst einbauen, wenn Fetchling bei F-Droid gelistet ist, weil der Link sonst ins Leere führt (M3).
   - Eine Karte oben auf der Sprachpaket- und der Modell-Seite, solange keine Bridge installiert ist. Dort landet jeder,
     der lädt oder aktualisiert, auch aus dem Onboarding und über den Update-Marker der Leertaste. Sinngemäß: "Laden mit
     einem Tipp: Die optionale App Fetchling holt Sprachpakete für AdaptKey. AdaptKey selbst bleibt ohne Internetzugriff."
@@ -67,9 +72,20 @@ Origin: Nutzer-Diskussionen (2026-12-22 und 2026-12-27). Die Bridge selbst ist e
 - **Fluss:** "Beziehen" → Discovery → Anfrage an die Bridge → Rückfrage in der Bridge, sofern AdaptKey dort nicht schon
   dauerhaft erlaubt ist → Stream → Prüfsumme → bestehende Import-Pipeline. Die 60-s-Aufräumaktion (D-386) trifft hier nichts,
   weil nichts im Download-Ordner landet.
-- **Fortsetzen:** die Teildatei liegt in AdaptKeys privatem Speicher; der nächste Versuch fragt ab ihrem Ende an. Beginnt der
+- **Der Download gehört nicht der Seite:** er läuft in einem Objekt, das der ganze Prozess teilt, und die Seite meldet sich dort nur an.
+  Drehen, Verlassen und Wiederöffnen der Seite brechen ihn nicht ab; nur die Rückfrage der Bridge braucht eine sichtbare Seite.
+- **Fortsetzen:** die Teildatei liegt in AdaptKeys privatem Speicher, und zwar unter `noBackupFilesDir`: den Cache darf Android
+  jederzeit leeren, und ins Backup gehört sie nicht. Sie heißt nach ihrer Prüfsumme, damit nach einem App-Update nie die Teildatei
+  einer anderen Fassung fortgesetzt wird; Teildateien, zu denen kein Eintrag der Registry mehr gehört, werden gelöscht. Der nächste Versuch fragt ab ihrem Ende an. Beginnt der
   Stream laut Antwort bei 0, wird der Teil verworfen. Die Prüfsumme gilt der ganzen Datei; passt sie nicht, wird die Teildatei
   gelöscht.
+- **Falsche Prüfsumme über die Bridge: immer hart ablehnen** (Nutzer-Entscheid 2026-12-28). Das "Trotzdem importieren" aus
+  `catalog-checksum-verification.md` gibt es nur beim Import von Hand.
+- **Modell verschieben statt kopieren:** die fertige Teildatei wird umbenannt. Eine Kopie wie beim Import von Hand bräuchte
+  vorübergehend rund 760 MB.
+- **Strict Mode:** HuggingFace leitet auf eine signierte Adresse mit Parametern um, die Fetchling im Strict Mode mit
+  `STATUS_BLOCKED` ablehnt (geprüft 2026-12-28). Er ist ab Werk aus. Bei `STATUS_BLOCKED` nennt die Meldung ihn als mögliche Ursache
+  und bietet den Browser-Weg an. Die Sprachpakete liefert GitHub ohne Umleitung aus.
 - **Einfrieren im Hintergrund (Gerätebefund Fetchling, Pixel 9a, Android 17, 2026-12-27):** Android friert eine App rund 70 s nach
   dem Verlassen ein; sie liest den Stream dann nicht mehr, und nach einigen Minuten gibt der Server auf. AdaptKey sollte davon
   verschont bleiben, solange es die aktive Tastatur ist, weil das System dann an seinen Service gebunden ist (am Gerät prüfen).
@@ -102,8 +118,10 @@ Dazu die Stufe-2-Disziplin als dokumentierte Regel mit Audit-Pins (§6).
 
 ## 8. Meilensteine
 
-- **M1 — Anbindung:** Discovery, Beziehen-Fluss mit Fortsetzen und Fallback, Hinweis-Karte, Audit-Pins. GERÄT-Verifikation:
+- **M1 — Anbindung:** Discovery, Beziehen-Fluss mit Fortsetzen und Fallback, Audit-Pins. GERÄT-Verifikation:
   Pack-Import und das 378-MB-Modell über Fetchling, Prüfsummen-Kette, Abbruch und Fortsetzen, Prozess-Death-Verhalten nach
   D-663-Präzedenz.
 - **M2 — Dokumentation:** Spec-Absatz (Erweiterung von Spec §30 und das zweistufige Versprechen), Feature-Overview-Eintrag,
   README-Satz.
+- **M3 — Hinweis-Karte:** Karte, Zeile in den Einstellungen und die F-Droid-Adresse in der Registry, sobald Fetchling bei F-Droid
+  gelistet ist.

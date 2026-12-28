@@ -3600,6 +3600,13 @@ motivating case was GitHub raw content URLs). A raw-repository-path/Release-Asse
 declined - the actual problem was never *where* the file is hosted, only *getting at* it again after the
 browser saves it, which any picker-based approach already solves regardless of hosting.
 
+**D-680 (checksums and one place for all addresses).** Every internet address the app knows is in `download.DownloadSources`;
+`DownloadSourcesTest` fails if one appears anywhere else in the source code. The language packs and the mini-LLM are downloaded from a
+fixed commit instead of `main`, and their SHA-256 is known, so each app version always gets exactly the files that belong to it. The
+checksum is calculated while the picked file is copied. If it does not match, the user is warned that the file may be damaged,
+outdated or manipulated, and can import it anyway: packs built by the user and other quantisations of the model stay usable. The
+other checks (language, version, GGUF signature) come first and cannot be overridden. A pack without a checksum is imported as before.
+
 **D-663 (the import survives the picker's process death).** The language a pack row's Import button was
 tapped for (`LanguagePacksActivity.pendingImportEntry`) rides the saved instance state and is restored in
 `onCreate`, so a freshly-picked archive is still imported when the system kills and recreates the activity

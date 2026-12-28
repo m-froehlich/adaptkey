@@ -14,6 +14,7 @@ erfordern (aktuell: GitLab-Kommentare an fdroiddata / Pipeline-Re-Runs dort).
    zurückfragen - Bumps gehören zur Feature-Runde (siehe `rules/version-bump.md`), nicht zum
    Release-Schieben.
 2. **Push:** `git push origin main` (alle noch lokalen Commits).
+   Danach muss `python dictionaries/pack_checksum.py` ohne Fehler enden: jedes Archiv im eingetragenen Commit hat seine Prüfsumme (D-680).
 3. **Tag:** Annotated Tag `v<versionName>` mit Message "AdaptKey <versionName>" auf den
    Release-Commit (Bump-Commit oder der darauf folgende Docs-Commit - Muster der letzten Releases),
    dann `git push origin v<versionName>`.
