@@ -647,7 +647,7 @@ ones, so the same tap could go to another key. Both now score the same candidate
 (`AdaptKeyboardView.charResolveCandidates`), and a non-negative gap has become rare.
 
 ### T-04 - Typing Style (Explicit Selection, Load-Bearing for T-03)
-The typing style is **not** auto-detected from taps - it is chosen explicitly during onboarding/calibration
+The typing style is **not** auto-detected from taps - it is chosen explicitly in the setup wizard or the settings
 (K-01) from an ordered list: Both Thumbs, Right Thumb, Left Thumb, Right Index, Left Index (ordered by
 real-world prevalence; no option is marked "recommended"). Skipping the picker silently seeds "Both Thumbs"
 rather than leaving the model cold. The chosen style directly seeds T-03's per-key offset model: home-row
@@ -690,10 +690,9 @@ On first launch, the user is offered a short setup step: pick a typing style fro
 sentence-typing exercise - the style choice alone seeds the offset model (T-03). Skipping silently applies
 "Both Thumbs"; the model still converges during normal use, just somewhat more slowly. The step can be
 repeated at any time from Settings. The touch-zone visualisation screen (§17, T-06) doubles as the result
-view after a (re-)selection. Since D-485 (§49) the screen offers exactly one exit button: "Skip" only during
-onboarding while no style has been chosen yet, otherwise a plain "OK" that just closes the screen (everything
-is already saved). Opened from Settings there is never a "Skip", and "Skip" can never overwrite an existing
-style. D-508: the screen also carries the input-tempo profiles (Standard / Deliberate / Quick) below
+view after a (re-)selection. It is a step of the setup wizard (§58), where moving on without a choice applies "Both
+Thumbs" but never overwrites an existing style (D-485). Opened from Settings it has a plain "OK" that just closes the
+screen (everything is already saved). D-508: the screen also carries the input-tempo profiles (Standard / Deliberate / Quick) below
 the style picker - an apply-once action writing concrete values into the delay/swipe settings (see
 G-01's D-508 addendum and G-08's; deliberately no persistent profile state, the sliders stay the
 single source of truth per the D-301 lesson). Tapping a profile takes effect immediately (a toast
@@ -2793,15 +2792,14 @@ German's and Greek's, is an optional install, mirroring the tier-3 model's own b
 file-picker mechanism exactly (no `INTERNET` permission needed for this either). A pack also carries that
 language's own AltGr/long-press hint set (L-05/D-281) alongside its dictionary, so a language's typing
 experience - not only its dictionary - is tailored to it, not a one-size-fits-all German-derived default.
-A settings screen (reachable at any time, not only during onboarding) lists every language with a real,
+A settings screen (reachable at any time, not only in the setup wizard) lists every language with a real,
 hosted pack, shows whether it is currently installed, and offers install/remove per language; installing or
-removing one takes effect immediately, without restarting the keyboard. First-run onboarding offers the same
-install step, pre-suggesting a language purely from the device's own configured system languages (no network
+removing one takes effect immediately, without restarting the keyboard. The setup wizard (§58) opens the same
+screen as its first step, pre-suggesting a language purely from the device's own configured system languages (no network
 call - the app already knows in code which languages it could ever offer).
 
-D-385-followup: the onboarding language-selection step's own action button is no longer the same generic
-"Add a language" regardless of context - when the device's system locales suggest a real, matching pack, the
-button itself names it directly (e.g. "Download Français") and opens the language-pack screen scrolled and
+D-385-followup: when the device's system locales suggest a real, matching pack, the wizard
+opens the language-pack screen scrolled and
 visually highlighted straight to that one row, instead of the plain alphabetical list of every language.
 Generalises what D-385 originally discussed only for German to every installable pack alike, exactly the way
 [`SuggestedLanguages`](../app/src/main/kotlin/de/froehlichmedia/adaptkey/language/SuggestedLanguages.kt) (the
@@ -4577,11 +4575,9 @@ gesture). The settings root shows the title only - back there leaves the app. Th
 status-bar/cutout inset; the sub-screens' own edge-to-edge handling (D-80/D-151/D-188) keeps only its bottom
 (navigation bar/gesture) part, otherwise the gap would appear twice.
 
-**Calibration exit (D-485).** See K-01: one exit button at a time - "Skip" (both-thumbs default, D-73) only
-when the screen was opened by the keyboard's onboarding (intent extra `EXTRA_FROM_ONBOARDING`) and no style has
-been chosen yet, otherwise "OK" (`android.R.string.ok`, system-localised), which only closes the screen. This
-also closed a trap: "Skip" used to call the both-thumbs seeding unconditionally, so tapping it in the settings
-silently replaced the user's chosen style and wiped its learned touch zones.
+**Calibration exit (D-485).** See K-01: "OK" (`android.R.string.ok`, system-localised) only closes the screen. In the
+setup wizard (§58) its banner takes that place; moving on applies the both-thumbs default (D-73) only if no style has
+been chosen yet, so an existing style and its learned touch zones are never replaced.
 
 ---
 
@@ -4920,11 +4916,32 @@ and on regained window focus, as the picker is only a dialog.
 
 **Switching tabs** keeps scroll positions, text and an open sub-screen. Leaving "Try it out" closes the
 keyboard. Back on "Try it out" always leaves the app, never closing a
-hidden sub-screen. The calibration offer (K-01) waits until "Set up" is first shown.
+hidden sub-screen.
 
 **Version and version code** are always at hand: on "Try it out" as a watermark in the field's lower right
 corner, which disappears while text reaches it, on "Set up" as a footer, which is hidden while the keyboard is
 open.
+
+---
+
+## 58. Setup Wizard (D-672) [Onboarding Wizard]
+
+The wizard leads through three real settings screens: **language** (`LanguagePacksActivity`, pointing to the language of
+the phone), **typing** (`CalibrationActivity`, style and speed profile) and **mini-LLM** (`Tier3ModelActivity`). It
+replaces the former introduction above the keyboard and the one-time calibration offer. It only guides; nothing depends
+on what is chosen.
+
+**The card** on "Try it out" (§57) starts it once AdaptKey is selected: a welcome with the offline promise and
+"Set up", or, if the wizard was left in between, the open step and "Next". The cross ends the wizard for good.
+
+**The banner** below the toolbar of each step shows "Step n / 3" with "Next" ("Done" on the last step) and the same
+cross. Next opens the following step whether or not anything was chosen; it is blocked while a picked file is being
+imported, as the import may still have to ask about it. A download through a bridge (§30) goes on after leaving the
+screen. Back only pauses the wizard.
+
+**State** (`OnboardingWizardState`, `OnboardingStore`): finished, or the step shown last. Whoever had finished the former
+introduction is not offered the wizard. A finished wizard stays finished when it is opened again through "Setup
+assistant" on the Info screen.
 
 ---
 

@@ -1,9 +1,9 @@
 # AdaptKey — Plan: Onboarding Wizard (D-672)
 
-**Status: OPEN — created 2026-12-22, checked against the code and rewritten 2026-12-28, waits for the go. Stage 1 is the
-wizard, stage 2 headings within the long settings pages; the two do not depend on each other. The accordion that was
-planned here is dropped (§7). The two-tab shell, `try-it-out-field.md` (D-671 (Try-It-Out Field)), is in place since
-1.6.20.**
+**Status: OPEN — created 2026-12-22, checked against the code and rewritten 2026-12-28. Stage 1, the wizard, is built
+(1.6.25) and waits for the device test. Stage 2, headings within the long settings pages, is open; the two do not depend
+on each other. The accordion that was planned here is dropped (§7). The two-tab shell, `try-it-out-field.md` (D-671
+(Try-It-Out Field)), is in place since 1.6.20.**
 
 Two principles from the planning chats of 2026-12-21/22 remain: no parallel onboarding UI (the wizard walks through the
 real settings screens), and no gating (the wizard is guidance, never a lock).
@@ -42,26 +42,27 @@ Download and import work on these screens as they do today, including the downlo
 
 ### 3. The banner
 
-- "Schritt n/3 · \<title\>" with **Weiter** (**Fertig** on the last step) and **X**.
+- "Schritt n / 3", without the title, which the toolbar right above shows already, with **Weiter** (**Fertig** on the last step) and **X**.
 - Built once in `SettingsScreenActivity`, directly below the toolbar, and shown only if the intent carries the wizard
   extra. At the top it stays clear of the three screens' own bottom inset handling.
 - **Weiter** opens the next step and closes the current one, whether or not anything was chosen. On step 2 without a chosen
   style it applies "both thumbs", as "Überspringen" does today (D-073, D-485); an existing style is never overwritten.
 - **X** finishes the wizard for good and changes no setting.
 - **Back** or leaving the app only pauses it.
-- To check while building: whether a running download or import survives leaving the screen. If not, Weiter must say so.
+- A download through the bridge survives leaving the screen. The import of a picked file may still have to ask about a
+  wrong checksum, so Weiter is blocked while it runs.
 
 ### 4. State
 
-- `OnboardingWizardState`: a pure class with unit tests (next, finish, pause and resume, review mode).
+- `OnboardingWizardState`: a pure class with unit tests (next, finish, pause and resume).
 - **Finished** reuses `OnboardingStore.KEY_COMPLETED`. Everyone who finished or skipped the old introduction therefore
   never sees the wizard after the update. As today, the flag travels with a backup.
 - **Current step** is a new key: internal bookkeeping, added to `NON_SETTINGS_KEYS` and `EXPORT_EXCLUDED_KEYS`.
 
 ### 5. Re-entry through Info
 
-The entry `onboarding_replay` becomes "Einrichtungs-Assistent" and starts at step 1 in review mode: the same steps and
-banner, but the stored state is not touched. This is also the way to test the wizard repeatedly.
+The entry `onboarding_replay` becomes "Einrichtungs-Assistent" and starts at step 1: the same steps and
+banner. A finished wizard stays finished, so the card does not come back. This is also the way to test the wizard repeatedly.
 
 ### 6. What is retired
 

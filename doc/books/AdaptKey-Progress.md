@@ -1267,6 +1267,13 @@ its note lives under Older Rounds). Never read this section in full - locate per
   installiert; ohne Kill unverändert; Picker-Abbruch bleibt still. Push fährt der Nutzer.
 
 
+- **D-672 [Onboarding Wizard] - stage 1 BUILT (1.6.25), device test open:** the setup wizard leads through language, typing and
+  mini-LLM, started from the card on "Try it out" and repeatable through the Info screen. `SettingsScreenActivity` carries the
+  banner, `OnboardingWizardState` the state. `OnboardingView`, its wiring in the service, the calibration offer and 21 strings are
+  gone; 3 strings x 32 locales are new. Before that, the speed profile "Quick" got a long-press delay of 140 instead of 220 ms, as
+  "Standard" had dropped to 200 (D-508). Tests: `OnboardingWizardStateTest`, `SetupWizardRoboTest`. Open: stage 2, headings within
+  the long settings pages. Plan `onboarding-wizard.md`, Spec §58.
+
 - **D-679 [Download Bridge] - BUILT (1.6.24), tried on the device 2026-12-28 except for minutes in the background:** language packs and the mini-LLM can be downloaded through an
   installed bridge such as Fetchling. The AIDL files in `app/src/main/aidl` are Fetchling's contract, unchanged; `BridgeClient` and
   `PartialFile` come from its demo app. `BridgeDownload` is the process-wide course, `BridgeUi` what both pages share. Installing is
