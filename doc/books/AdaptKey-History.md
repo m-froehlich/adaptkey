@@ -33736,3 +33736,18 @@ einer Chatnachricht genauso aussieht.
 
 **Gerätebestätigung (2026-12-28):** Der Nutzer über 1.6.30: "Der Test war höchst erfreulich und erfolgreich." Der Plan liegt in
 doc/plan/done/.
+
+
+## §713 - D-699: Shift bei einer Markierung (1.6.30)
+
+Auf Vorschlag des Nutzers wirkt Auto-Caps bei einer Markierung so, als stünde der markierte Text nicht da und der Cursor an ihrem
+Anfang. Ursache des alten Verhaltens: `onUpdateSelection` leitete Shift nur für einen Cursor ohne Markierung neu ab, sodass der
+Zustand der vorherigen Position stehen blieb.
+
+**Mit dem Nutzer vereinbart (2026-12-28):** Direkt hinter einem Punkt ohne Leerzeichen gilt das nicht, sonst würde aus "example.de"
+beim Ersetzen von "de" ein "example. Com". Die Großschreibung des ersetzten Wortes wird nicht übernommen.
+
+**Nebenbei:** Shift und die Umschalttasten löschten den markierten Text (seit D-269). Glide und Long-Press-Buchstaben konnten bei einem nur
+teilweise markierten Wort falschen Text ersetzen.
+
+**Gerätebestätigung (2026-12-28):** Der Nutzer: "Alles ist in einem frischen Paket erfolgreich getestet."
