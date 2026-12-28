@@ -1278,7 +1278,7 @@ its note lives under Older Rounds). Never read this section in full - locate per
   the selection; `takeSelection` catches up for a key faster than the debounce. Found on the way: Shift and the page keys deleted the
   selected text, and glide typing and long-press letters could replace the wrong text when only a part of a word was selected.
   Tests: `SelectionShiftRoboTest`. Spec, "Addendum to G-05 - Shift for a Selection".
-- **D-700 [Email Addresses in Ordinary Fields] - IMPLEMENTED 2026-12-28 (1.6.30), device test open:** an `@` directly behind a word starts
+- **D-700 [Email Addresses in Ordinary Fields] - RESOLVED (1.6.30), device-confirmed 2026-12-28:** an `@` directly behind a word starts
   address handling in every text field. `EmailTokenPolicy` reads it from the text before the caret, `commitAddressPart` commits verbatim,
   `AddressLead` remembers what was typed since the start of a single-line field for the repair, `CredentialRanking.addressesFor` orders the
   chips, also in real e-mail fields. No new strings or settings. Tests: `EmailAddressRoboTest`, `EmailTokenPolicyTest`, `AddressLeadTest`.

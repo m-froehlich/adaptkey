@@ -33721,3 +33721,18 @@ der gründlichen Bereinigung nach einem Wörterbuch-Update (D-691) bleiben geler
 "MSCI" auf Wunsch des Nutzers immer erhalten (1.6.28).
 
 **Gerätebestätigung (2026-12-28):** Der Nutzer über 1.6.29: "Sieht alles gut aus." Der Plan liegt in doc/plan/done/.
+
+
+## §712 - D-700: E-Mail-Adressen in gewöhnlichen Textfeldern (1.6.30)
+
+Viele Felder erwarten eine E-Mail-Adresse, sind aber nicht so gekennzeichnet. Auf Vorschlag des Nutzers gilt deshalb ab einem
+`@` direkt hinter einem Wort in jedem Textfeld für dieses eine Token das Verhalten eines E-Mail-Feldes, samt Vorschlägen.
+
+Die Prüfung am Code ergab, dass das allein zu spät greift: Das `@` committet das Wort davor, und aus "eva.mustermann" ist dann
+schon "Eva. Mustermann" geworden. Darum schützt das `@` auch das Wort direkt davor und stellt am Feldanfang das Getippte wieder her.
+
+**Entscheidung des Nutzers (2026-12-28):** Diese Reparatur gibt es nur in einzeiligen Feldern, weil "Danke.max@web.de" am Anfang
+einer Chatnachricht genauso aussieht.
+
+**Gerätebestätigung (2026-12-28):** Der Nutzer über 1.6.30: "Der Test war höchst erfreulich und erfolgreich." Der Plan liegt in
+doc/plan/done/.

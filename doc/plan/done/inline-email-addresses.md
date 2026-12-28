@@ -1,7 +1,6 @@
 # AdaptKey — Plan: E-Mail Addresses in Ordinary Text Fields (D-700)
 
-**Status: OPEN — plan created 2026-12-28 (D-700). Implemented 2026-12-28 (1.6.30),
-the device test is open.**
+**Status: DONE — created, implemented (1.6.30) and confirmed on the phone 2026-12-28.**
 
 Origin: the user's observation that many fields expecting an e-mail address are not declared as one, so
 autocorrect, learning, capitals and the space after a period all apply to the address.
