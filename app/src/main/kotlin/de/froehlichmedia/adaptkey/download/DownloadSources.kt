@@ -31,7 +31,7 @@ object DownloadSources {
      * The commit all language packs are downloaded from. With `main` instead, each pack update would break the checksums of all
      * older app versions. Maintained by `dictionaries/pack_checksum.py`; the commit must stay in the history of `main` for good.
      */
-    private const val PACK_COMMIT = "7a8ceed3efce744f98d0f49c3fafdeb33c46f1b7"
+    private const val PACK_COMMIT = "36ddc2257f9259acb26bb70c3ba066d2d9e1d7a7"
     
     private fun pack(code: String, sha256: String) = Download(
         "https://raw.githubusercontent.com/m-froehlich/adaptkey/$PACK_COMMIT/language-packs/adaptkey-lang-$code.zip", sha256
