@@ -1,7 +1,7 @@
 # AdaptKey — Plan: Onboarding Wizard (D-672)
 
 **Status: OPEN — created 2026-12-22, checked against the code and rewritten 2026-12-28. Stage 1, the wizard, is built
-(1.6.26) and waits for the device test. Stage 2, headings within the long settings pages, is open; the two do not depend
+(1.6.27) and waits for the device test. Stage 2, headings within the long settings pages, is open; the two do not depend
 on each other. The accordion that was planned here is dropped (§7). The two-tab shell, `try-it-out-field.md` (D-671
 (Try-It-Out Field)), is in place since 1.6.20.**
 
@@ -60,10 +60,12 @@ Download and import work on these screens as they do today, including the downlo
   never sees the wizard after the update. As today, the flag travels with a backup.
 - **Current step** is a new key: internal bookkeeping, added to `NON_SETTINGS_KEYS` and `EXPORT_EXCLUDED_KEYS`.
 
-### 5. Re-entry through Info
+### 5. Re-entry through the first row of Einrichten
 
-The entry `onboarding_replay` becomes "Einrichtungs-Assistent" and starts at step 1: the same steps and
-banner. A finished wizard stays finished, so the card does not come back. This is also the way to test the wizard repeatedly.
+"Einrichtungs-Assistent" is the first row of the Einrichten tab, above Kalibrierung, and starts at step 1: the same steps
+and banner. A finished wizard stays finished, so the card does not come back. The settings search finds the row. This is
+also the way to test the wizard repeatedly. The row was first an entry on the Info page, where the user did not look for
+it (moved 2026-12-28). Discussed and rejected: a card revealed by scrolling past the top, and a third tab that peeks in.
 
 ### 6. What is retired
 
@@ -87,7 +89,7 @@ to be tried on the phone. Table in the KDoc and tests along with it, as a commit
 1. Correct the "Schnell" profile.
 2. `OnboardingWizardState` with tests.
 3. Banner in `SettingsScreenActivity`, wizard mode of the three screens.
-4. Card on Ausprobieren, entry in Info.
+4. Card on Ausprobieren, row in Einrichten.
 5. Retire the old introduction.
 6. Strings in 32 locale files, search keywords of `onboarding_replay`, tests.
 7. Suite green in both variants, version bump as its own commit, build for the phone.
@@ -100,7 +102,7 @@ to be tried on the phone. Table in the KDoc and tests along with it, as a commit
 4. X on the card and X in the banner each finish the wizard for good.
 5. Step 2 left without a choice: "both thumbs" is set. With an existing style: unchanged.
 6. Update of an existing installation: no card, no wizard.
-7. Info → Einrichtungs-Assistent works repeatedly.
+7. Einrichten → Einrichtungs-Assistent works repeatedly.
 8. The field on Ausprobieren stays usable with card and open keyboard.
 
 ## Stage 2: headings within the long pages

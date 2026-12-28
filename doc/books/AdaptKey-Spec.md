@@ -4941,7 +4941,7 @@ screen. Back only pauses the wizard.
 
 **State** (`OnboardingWizardState`, `OnboardingStore`): finished, or the step shown last. Whoever had finished the former
 introduction is not offered the wizard. A finished wizard stays finished when it is opened again through "Setup
-assistant" on the Info screen.
+assistant", the first row of "Set up", which the settings search finds as well.
 
 ---
 
