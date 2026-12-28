@@ -1,7 +1,7 @@
 # AdaptKey — Plan: Onboarding Wizard (D-672)
 
 **Status: OPEN — created 2026-12-22, checked against the code and rewritten 2026-12-28. Stage 1, the wizard, is built
-(1.6.25) and waits for the device test. Stage 2, headings within the long settings pages, is open; the two do not depend
+(1.6.26) and waits for the device test. Stage 2, headings within the long settings pages, is open; the two do not depend
 on each other. The accordion that was planned here is dropped (§7). The two-tab shell, `try-it-out-field.md` (D-671
 (Try-It-Out Field)), is in place since 1.6.20.**
 
@@ -46,7 +46,8 @@ Download and import work on these screens as they do today, including the downlo
 - Built once in `SettingsScreenActivity`, directly below the toolbar, and shown only if the intent carries the wizard
   extra. At the top it stays clear of the three screens' own bottom inset handling.
 - **Weiter** opens the next step and closes the current one, whether or not anything was chosen. On step 2 without a chosen
-  style it applies "both thumbs", as "Überspringen" does today (D-073, D-485); an existing style is never overwritten.
+  style it applies "both thumbs", as "Überspringen" does today (D-073, D-485); an existing style and learned touch
+  zones are never overwritten.
 - **X** finishes the wizard for good and changes no setting.
 - **Back** or leaving the app only pauses it.
 - A download through the bridge survives leaving the screen. The import of a picked file may still have to ask about a

@@ -691,7 +691,7 @@ sentence-typing exercise - the style choice alone seeds the offset model (T-03).
 "Both Thumbs"; the model still converges during normal use, just somewhat more slowly. The step can be
 repeated at any time from Settings. The touch-zone visualisation screen (§17, T-06) doubles as the result
 view after a (re-)selection. It is a step of the setup wizard (§58), where moving on without a choice applies "Both
-Thumbs" but never overwrites an existing style (D-485). Opened from Settings it has a plain "OK" that just closes the
+Thumbs" but never overwrites an existing style or learned touch zones (D-485). Opened from Settings it has a plain "OK" that just closes the
 screen (everything is already saved). D-508: the screen also carries the input-tempo profiles (Standard / Deliberate / Quick) below
 the style picker - an apply-once action writing concrete values into the delay/swipe settings (see
 G-01's D-508 addendum and G-08's; deliberately no persistent profile state, the sliders stay the
