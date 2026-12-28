@@ -3004,7 +3004,8 @@ stock spells with another capitalisation. The edit dialog explains the mark in t
 differs from the stock entry is orange with a "≠". A third sort order, "In stock first", lists these words at the top.
 After a dictionary update, learned words are deleted that match the stock entry exactly or differ only in the case of the first
 letter; deliberate changes with an effect, other capitals ("TK") and names stay. The setting "Remove stock duplicates
-thoroughly" (default on) also deletes entries the stock spells or categorises differently; names always stay.
+thoroughly" (default on) also deletes deliberate changes of the first letter or the categories; other capitals ("MSCI" beside
+"msci") and names always stay.
 
 D-692: in the edit dialog, ticking categories adapts the first letter's case at once: small without a noun or name reading, capital
 if the word is only that (OTHER does not count). In languages other than German, only a name is capitalised, there and while typing. Words with a capital

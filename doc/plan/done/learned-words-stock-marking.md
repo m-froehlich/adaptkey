@@ -47,7 +47,7 @@ After every dictionary update the purge (D-639) deletes learned words the stock 
 | only the first letter's case differs, and the stock entry offers both cases anyway | deleted | deleted |
 | only the first letter's case differs otherwise ("Vielleicht"), never saved | deleted | deleted |
 | only the first letter's case differs otherwise, saved | kept | deleted |
-| other capitals ("TK" beside "Tk") | kept | deleted |
+| other capitals ("TK" beside "Tk") | kept | kept (since 1.6.28, by the user's decision; deleted before) |
 | a name beside an ordinary stock word ("Fröhlich" beside "fröhlich") | kept | kept |
 
 - **Setting:** "Remove stock duplicates thoroughly" in the dictionary settings (`d691_thorough_stock_cleanup`). The user's idea: hardly
