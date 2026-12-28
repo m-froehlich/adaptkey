@@ -675,5 +675,18 @@
     <string name="d673_show_original_summary">A corrected word has the original struck through in front of it.</string>
     <string name="d680_checksum_mismatch">The checksum does not match: this file is not the one AdaptKey expects. It may be damaged, outdated or manipulated.</string>
     <string name="d680_import_anyway">Import anyway</string>
+    <string name="d679_get">Get</string>
+    <string name="d679_import_file">Import a file</string>
+    <string name="d679_waiting">Waiting for the download app …</string>
+    <string name="d679_installing">Installing …</string>
+    <string name="d679_interrupted">The download was interrupted. The next attempt continues where it stopped.</string>
+    <string name="d679_declined">The download was not allowed.</string>
+    <string name="d679_blocked">The download app refuses this address. Its strict mode may be the reason.</string>
+    <string name="d679_busy">Another download is still running.</string>
+    <string name="d679_wrong_checksum">The received file is not the one AdaptKey expects and was discarded.</string>
+    <string name="d679_retry">Try again</string>
+    <string name="d679_browser">Use the browser</string>
+    <string name="d679_choose">Which app should download?</string>
+    <string name="d679_note">Each file is downloaded once and then works fully offline. Download app: %1$s. AdaptKey itself still has no internet permission.</string>
 </resources>
 

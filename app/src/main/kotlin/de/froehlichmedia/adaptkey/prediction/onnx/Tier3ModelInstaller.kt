@@ -52,14 +52,15 @@ object Tier3ModelInstaller {
     }
     
     /**
-     * Puts the copy made by [stage] into the place of the installed model.
+     * Moves the new model into the place of the installed one.
      *
-     * @param modelDir the private model directory
+     * @param modelDir the private model directory (created if absent)
+     * @param temp the new model, by default the copy made by [stage]
      * @return the size of the model in bytes
      * @throws IOException when the file cannot be renamed
      */
-    fun installStaged(modelDir: File): Long {
-        val temp = stagedFile(modelDir)
+    fun installStaged(modelDir: File, temp: File = stagedFile(modelDir)): Long {
+        modelDir.mkdirs()
         val bytes = temp.length()
         val target = File(modelDir, Tier3ModelFiles.MODEL_FILE)
         target.delete()
@@ -79,7 +80,8 @@ object Tier3ModelInstaller {
         stagedFile(modelDir).delete()
     }
     
-    private fun stagedFile(modelDir: File) = File(modelDir, Tier3ModelFiles.MODEL_FILE + TEMP_SUFFIX)
+    /** @return where [stage] puts its copy */
+    fun stagedFile(modelDir: File) = File(modelDir, Tier3ModelFiles.MODEL_FILE + TEMP_SUFFIX)
     
     /**
      * Removes the installed model graph (and any leftover temporary file), disabling the backend.

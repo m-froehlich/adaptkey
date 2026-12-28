@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Korjatun sanan edessä näkyy alkuperäinen yliviivattuna.</string>
     <string name="d680_checksum_mismatch">Tarkistussumma ei täsmää: tämä ei ole AdaptKeyn odottama tiedosto. Se voi olla vioittunut, vanhentunut tai peukaloitu.</string>
     <string name="d680_import_anyway">Tuo silti</string>
+    <string name="d679_get">Hae</string>
+    <string name="d679_import_file">Tuo tiedosto</string>
+    <string name="d679_waiting">Odotetaan lataussovellusta …</string>
+    <string name="d679_installing">Asennetaan …</string>
+    <string name="d679_interrupted">Lataus keskeytyi. Seuraava yritys jatkaa siitä, mihin se jäi.</string>
+    <string name="d679_declined">Latausta ei sallittu.</string>
+    <string name="d679_blocked">Lataussovellus hylkää tämän osoitteen. Syynä voi olla sen tiukka tila.</string>
+    <string name="d679_busy">Toinen lataus on vielä kesken.</string>
+    <string name="d679_wrong_checksum">Vastaanotettu tiedosto ei ole AdaptKeyn odottama, ja se hylättiin.</string>
+    <string name="d679_retry">Yritä uudelleen</string>
+    <string name="d679_browser">Käytä selainta</string>
+    <string name="d679_choose">Minkä sovelluksen pitäisi ladata?</string>
+    <string name="d679_note">Jokainen tiedosto ladataan kerran ja toimii sen jälkeen täysin ilman verkkoyhteyttä. Lataussovellus: %1$s. AdaptKeylla itsellään ei edelleenkään ole internet-lupaa.</string>
 </resources>
 

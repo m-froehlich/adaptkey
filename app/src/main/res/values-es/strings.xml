@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Delante de una palabra corregida aparece la original tachada.</string>
     <string name="d680_checksum_mismatch">La suma de comprobación no coincide: este no es el archivo que AdaptKey espera. Puede estar dañado, desactualizado o manipulado.</string>
     <string name="d680_import_anyway">Importar de todos modos</string>
+    <string name="d679_get">Obtener</string>
+    <string name="d679_import_file">Importar un archivo</string>
+    <string name="d679_waiting">Esperando a la aplicación de descargas …</string>
+    <string name="d679_installing">Instalando …</string>
+    <string name="d679_interrupted">La descarga se interrumpió. El próximo intento continuará donde se detuvo.</string>
+    <string name="d679_declined">No se permitió la descarga.</string>
+    <string name="d679_blocked">La aplicación de descargas rechaza esta dirección. El motivo puede ser su modo estricto.</string>
+    <string name="d679_busy">Todavía hay otra descarga en curso.</string>
+    <string name="d679_wrong_checksum">El archivo recibido no es el que AdaptKey espera y se descartó.</string>
+    <string name="d679_retry">Reintentar</string>
+    <string name="d679_browser">Usar el navegador</string>
+    <string name="d679_choose">¿Qué aplicación debe descargar?</string>
+    <string name="d679_note">Cada archivo se descarga una vez y después funciona totalmente sin conexión. Aplicación de descargas: %1$s. AdaptKey sigue sin tener permiso de internet.</string>
 </resources>
 

@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Kata asli yang dicoret muncul di depan kata yang dikoreksi.</string>
     <string name="d680_checksum_mismatch">Checksum tidak cocok: ini bukan file yang diharapkan AdaptKey. File ini mungkin rusak, usang, atau dimanipulasi.</string>
     <string name="d680_import_anyway">Tetap impor</string>
+    <string name="d679_get">Dapatkan</string>
+    <string name="d679_import_file">Impor file</string>
+    <string name="d679_waiting">Menunggu aplikasi pengunduh …</string>
+    <string name="d679_installing">Memasang …</string>
+    <string name="d679_interrupted">Unduhan terputus. Percobaan berikutnya melanjutkan dari tempat terhenti.</string>
+    <string name="d679_declined">Unduhan tidak diizinkan.</string>
+    <string name="d679_blocked">Aplikasi pengunduh menolak alamat ini. Penyebabnya mungkin mode ketatnya.</string>
+    <string name="d679_busy">Unduhan lain masih berjalan.</string>
+    <string name="d679_wrong_checksum">File yang diterima bukan yang diharapkan AdaptKey dan telah dibuang.</string>
+    <string name="d679_retry">Coba lagi</string>
+    <string name="d679_browser">Gunakan browser</string>
+    <string name="d679_choose">Aplikasi mana yang harus mengunduh?</string>
+    <string name="d679_note">Setiap file diunduh satu kali dan setelah itu berfungsi sepenuhnya offline. Aplikasi pengunduh: %1$s. AdaptKey sendiri tetap tidak memiliki izin internet.</string>
 </resources>
 

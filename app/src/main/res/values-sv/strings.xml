@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Framför ett rättat ord står originalet överstruket.</string>
     <string name="d680_checksum_mismatch">Kontrollsumman stämmer inte: det här är inte filen som AdaptKey förväntar sig. Den kan vara skadad, föråldrad eller manipulerad.</string>
     <string name="d680_import_anyway">Importera ändå</string>
+    <string name="d679_get">Hämta</string>
+    <string name="d679_import_file">Importera en fil</string>
+    <string name="d679_waiting">Väntar på nedladdningsappen …</string>
+    <string name="d679_installing">Installerar …</string>
+    <string name="d679_interrupted">Nedladdningen avbröts. Nästa försök fortsätter där den stannade.</string>
+    <string name="d679_declined">Nedladdningen tilläts inte.</string>
+    <string name="d679_blocked">Nedladdningsappen avvisar den här adressen. Orsaken kan vara dess strikta läge.</string>
+    <string name="d679_busy">En annan nedladdning pågår fortfarande.</string>
+    <string name="d679_wrong_checksum">Den mottagna filen är inte den som AdaptKey förväntar sig och kastades.</string>
+    <string name="d679_retry">Försök igen</string>
+    <string name="d679_browser">Använd webbläsaren</string>
+    <string name="d679_choose">Vilken app ska ladda ner?</string>
+    <string name="d679_note">Varje fil laddas ner en gång och fungerar sedan helt offline. Nedladdningsapp: %1$s. AdaptKey själv har fortfarande ingen internetbehörighet.</string>
 </resources>
 

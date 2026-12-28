@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Pred opraveným slovom stojí prečiarknutý originál.</string>
     <string name="d680_checksum_mismatch">Kontrolný súčet nesúhlasí: tento súbor nie je ten, ktorý AdaptKey očakáva. Môže byť poškodený, zastaraný alebo zmanipulovaný.</string>
     <string name="d680_import_anyway">Napriek tomu importovať</string>
+    <string name="d679_get">Získať</string>
+    <string name="d679_import_file">Importovať súbor</string>
+    <string name="d679_waiting">Čaká sa na aplikáciu na sťahovanie …</string>
+    <string name="d679_installing">Inštaluje sa …</string>
+    <string name="d679_interrupted">Sťahovanie bolo prerušené. Ďalší pokus bude pokračovať tam, kde sa zastavilo.</string>
+    <string name="d679_declined">Sťahovanie nebolo povolené.</string>
+    <string name="d679_blocked">Aplikácia na sťahovanie túto adresu odmieta. Dôvodom môže byť jej prísny režim.</string>
+    <string name="d679_busy">Iné sťahovanie ešte prebieha.</string>
+    <string name="d679_wrong_checksum">Prijatý súbor nie je ten, ktorý AdaptKey očakáva, a bol zahodený.</string>
+    <string name="d679_retry">Skúsiť znova</string>
+    <string name="d679_browser">Použiť prehliadač</string>
+    <string name="d679_choose">Ktorá aplikácia má sťahovať?</string>
+    <string name="d679_note">Každý súbor sa stiahne raz a potom funguje úplne offline. Aplikácia na sťahovanie: %1$s. Samotný AdaptKey stále nemá povolenie na internet.</string>
 </resources>
 

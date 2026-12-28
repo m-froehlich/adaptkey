@@ -14,6 +14,7 @@ All of these libraries are license-compatible with distributing AdaptKey under t
 | androidx.appcompat:appcompat | 1.7.0 | Apache License 2.0 |
 | com.google.android.material:material | 1.12.0 | Apache License 2.0 |
 | androidx.preference:preference-ktx | 1.2.1 | Apache License 2.0 |
+| Fetchling: Download Bridge Contract (`app/src/main/aidl/`) and demo client (`BridgeClient.kt`, `PartialFile.kt` in `download/bridge/`) | 1.0.0 | Apache License 2.0 |
 | ggml-org llama.cpp (vendored source, `app/src/main/cpp/llama.cpp/`) | 1.1.1 | MIT License |
 
 The Kotlin standard library (JetBrains) is Apache License 2.0. The vendored llama.cpp sources build

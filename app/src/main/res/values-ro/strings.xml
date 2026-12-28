@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">În fața unui cuvânt corectat apare originalul tăiat.</string>
     <string name="d680_checksum_mismatch">Suma de control nu se potrivește: acesta nu este fișierul pe care îl așteaptă AdaptKey. Poate fi deteriorat, învechit sau manipulat.</string>
     <string name="d680_import_anyway">Importă oricum</string>
+    <string name="d679_get">Obține</string>
+    <string name="d679_import_file">Importă un fișier</string>
+    <string name="d679_waiting">Se așteaptă aplicația de descărcare …</string>
+    <string name="d679_installing">Se instalează …</string>
+    <string name="d679_interrupted">Descărcarea a fost întreruptă. Următoarea încercare continuă de unde s-a oprit.</string>
+    <string name="d679_declined">Descărcarea nu a fost permisă.</string>
+    <string name="d679_blocked">Aplicația de descărcare refuză această adresă. Motivul poate fi modul ei strict.</string>
+    <string name="d679_busy">O altă descărcare este încă în curs.</string>
+    <string name="d679_wrong_checksum">Fișierul primit nu este cel pe care îl așteaptă AdaptKey și a fost eliminat.</string>
+    <string name="d679_retry">Încearcă din nou</string>
+    <string name="d679_browser">Folosește browserul</string>
+    <string name="d679_choose">Ce aplicație să descarce?</string>
+    <string name="d679_note">Fiecare fișier se descarcă o singură dată și apoi funcționează complet offline. Aplicație de descărcare: %1$s. AdaptKey însuși nu are în continuare permisiune pentru internet.</string>
 </resources>
 

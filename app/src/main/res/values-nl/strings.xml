@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Voor een gecorrigeerd woord staat het origineel doorgestreept.</string>
     <string name="d680_checksum_mismatch">De controlesom klopt niet: dit is niet het bestand dat AdaptKey verwacht. Het kan beschadigd, verouderd of gemanipuleerd zijn.</string>
     <string name="d680_import_anyway">Toch importeren</string>
+    <string name="d679_get">Ophalen</string>
+    <string name="d679_import_file">Bestand importeren</string>
+    <string name="d679_waiting">Wachten op de download-app …</string>
+    <string name="d679_installing">Installeren …</string>
+    <string name="d679_interrupted">De download is onderbroken. De volgende poging gaat verder waar hij stopte.</string>
+    <string name="d679_declined">De download is niet toegestaan.</string>
+    <string name="d679_blocked">De download-app weigert dit adres. De strikte modus kan de reden zijn.</string>
+    <string name="d679_busy">Er loopt nog een andere download.</string>
+    <string name="d679_wrong_checksum">Het ontvangen bestand is niet het bestand dat AdaptKey verwacht en is weggegooid.</string>
+    <string name="d679_retry">Opnieuw proberen</string>
+    <string name="d679_browser">Browser gebruiken</string>
+    <string name="d679_choose">Welke app moet downloaden?</string>
+    <string name="d679_note">Elk bestand wordt één keer gedownload en werkt daarna volledig offline. Download-app: %1$s. AdaptKey zelf heeft nog steeds geen internettoestemming.</string>
 </resources>
 

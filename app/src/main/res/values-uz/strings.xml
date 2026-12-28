@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Tuzatilgan so‘z oldida asl so‘z ustidan chizilgan holda turadi.</string>
     <string name="d680_checksum_mismatch">Nazorat summasi mos kelmadi: bu AdaptKey kutgan fayl emas. U shikastlangan, eskirgan yoki oʻzgartirilgan boʻlishi mumkin.</string>
     <string name="d680_import_anyway">Baribir import qilish</string>
+    <string name="d679_get">Olish</string>
+    <string name="d679_import_file">Faylni import qilish</string>
+    <string name="d679_waiting">Yuklab olish ilovasi kutilmoqda …</string>
+    <string name="d679_installing">Oʻrnatilmoqda …</string>
+    <string name="d679_interrupted">Yuklab olish uzildi. Keyingi urinish toʻxtagan joyidan davom etadi.</string>
+    <string name="d679_declined">Yuklab olishga ruxsat berilmadi.</string>
+    <string name="d679_blocked">Yuklab olish ilovasi bu manzilni rad etadi. Sababi uning qatʼiy rejimi boʻlishi mumkin.</string>
+    <string name="d679_busy">Boshqa yuklab olish hali davom etmoqda.</string>
+    <string name="d679_wrong_checksum">Olingan fayl AdaptKey kutgan fayl emas va oʻchirib tashlandi.</string>
+    <string name="d679_retry">Qayta urinish</string>
+    <string name="d679_browser">Brauzerdan foydalanish</string>
+    <string name="d679_choose">Qaysi ilova yuklab olsin?</string>
+    <string name="d679_note">Har bir fayl bir marta yuklab olinadi va keyin toʻliq oflayn ishlaydi. Yuklab olish ilovasi: %1$s. AdaptKeyning oʻzida hamon internet ruxsati yoʻq.</string>
 </resources>
 

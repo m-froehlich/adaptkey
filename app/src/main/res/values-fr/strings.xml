@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">L\'original barré est affiché devant le mot corrigé.</string>
     <string name="d680_checksum_mismatch">La somme de contrôle ne correspond pas : ce fichier n\'est pas celui qu\'AdaptKey attend. Il est peut-être endommagé, obsolète ou manipulé.</string>
     <string name="d680_import_anyway">Importer quand même</string>
+    <string name="d679_get">Obtenir</string>
+    <string name="d679_import_file">Importer un fichier</string>
+    <string name="d679_waiting">En attente de l\'application de téléchargement …</string>
+    <string name="d679_installing">Installation …</string>
+    <string name="d679_interrupted">Le téléchargement a été interrompu. La prochaine tentative reprendra là où il s\'est arrêté.</string>
+    <string name="d679_declined">Le téléchargement n\'a pas été autorisé.</string>
+    <string name="d679_blocked">L\'application de téléchargement refuse cette adresse. Son mode strict peut en être la raison.</string>
+    <string name="d679_busy">Un autre téléchargement est encore en cours.</string>
+    <string name="d679_wrong_checksum">Le fichier reçu n\'est pas celui qu\'AdaptKey attend et a été supprimé.</string>
+    <string name="d679_retry">Réessayer</string>
+    <string name="d679_browser">Utiliser le navigateur</string>
+    <string name="d679_choose">Quelle application doit télécharger ?</string>
+    <string name="d679_note">Chaque fichier est téléchargé une seule fois et fonctionne ensuite entièrement hors ligne. Application de téléchargement : %1$s. AdaptKey lui-même n\'a toujours pas d\'autorisation internet.</string>
 </resources>
 

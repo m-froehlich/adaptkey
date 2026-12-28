@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Parandatud sõna ees on originaal läbi kriipsutatud.</string>
     <string name="d680_checksum_mismatch">Kontrollsumma ei klapi: see ei ole fail, mida AdaptKey ootab. See võib olla rikutud, aegunud või manipuleeritud.</string>
     <string name="d680_import_anyway">Impordi ikkagi</string>
+    <string name="d679_get">Hangi</string>
+    <string name="d679_import_file">Impordi fail</string>
+    <string name="d679_waiting">Allalaadimisrakenduse ootamine …</string>
+    <string name="d679_installing">Paigaldamine …</string>
+    <string name="d679_interrupted">Allalaadimine katkes. Järgmine katse jätkab sealt, kus see pooleli jäi.</string>
+    <string name="d679_declined">Allalaadimist ei lubatud.</string>
+    <string name="d679_blocked">Allalaadimisrakendus keeldub sellest aadressist. Põhjuseks võib olla selle range režiim.</string>
+    <string name="d679_busy">Teine allalaadimine on veel pooleli.</string>
+    <string name="d679_wrong_checksum">Saadud fail ei ole see, mida AdaptKey ootab, ja see visati ära.</string>
+    <string name="d679_retry">Proovi uuesti</string>
+    <string name="d679_browser">Kasuta brauserit</string>
+    <string name="d679_choose">Milline rakendus peaks alla laadima?</string>
+    <string name="d679_note">Iga fail laaditakse alla üks kord ja töötab seejärel täiesti võrguühenduseta. Allalaadimisrakendus: %1$s. AdaptKeyl endal pole endiselt internetiluba.</string>
 </resources>
 

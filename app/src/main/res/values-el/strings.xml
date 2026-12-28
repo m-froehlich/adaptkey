@@ -613,5 +613,18 @@
     <string name="d673_show_original_summary">Πριν από τη διορθωμένη λέξη εμφανίζεται η αρχική διαγραμμένη.</string>
     <string name="d680_checksum_mismatch">Το άθροισμα ελέγχου δεν ταιριάζει: αυτό δεν είναι το αρχείο που περιμένει το AdaptKey. Μπορεί να είναι κατεστραμμένο, παλιό ή παραποιημένο.</string>
     <string name="d680_import_anyway">Εισαγωγή ούτως ή άλλως</string>
+    <string name="d679_get">Λήψη</string>
+    <string name="d679_import_file">Εισαγωγή αρχείου</string>
+    <string name="d679_waiting">Αναμονή για την εφαρμογή λήψης …</string>
+    <string name="d679_installing">Εγκατάσταση …</string>
+    <string name="d679_interrupted">Η λήψη διακόπηκε. Η επόμενη προσπάθεια συνεχίζει από εκεί που σταμάτησε.</string>
+    <string name="d679_declined">Η λήψη δεν επιτράπηκε.</string>
+    <string name="d679_blocked">Η εφαρμογή λήψης απορρίπτει αυτή τη διεύθυνση. Αιτία μπορεί να είναι η αυστηρή λειτουργία της.</string>
+    <string name="d679_busy">Μια άλλη λήψη είναι ακόμη σε εξέλιξη.</string>
+    <string name="d679_wrong_checksum">Το αρχείο που ελήφθη δεν είναι αυτό που περιμένει το AdaptKey και απορρίφθηκε.</string>
+    <string name="d679_retry">Νέα προσπάθεια</string>
+    <string name="d679_browser">Χρήση του προγράμματος περιήγησης</string>
+    <string name="d679_choose">Ποια εφαρμογή να κάνει τη λήψη;</string>
+    <string name="d679_note">Κάθε αρχείο λαμβάνεται μία φορά και μετά λειτουργεί εντελώς εκτός σύνδεσης. Εφαρμογή λήψης: %1$s. Το ίδιο το AdaptKey εξακολουθεί να μην έχει άδεια για το διαδίκτυο.</string>
 </resources>
 

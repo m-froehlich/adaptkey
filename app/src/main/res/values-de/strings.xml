@@ -616,5 +616,18 @@
     <string name="d673_show_original_summary">Vor einem korrigierten Wort steht das Original durchgestrichen.</string>
     <string name="d680_checksum_mismatch">Die Prüfsumme stimmt nicht: Das ist nicht die Datei, die AdaptKey erwartet. Sie kann beschädigt, veraltet oder manipuliert sein.</string>
     <string name="d680_import_anyway">Trotzdem importieren</string>
+    <string name="d679_get">Beziehen</string>
+    <string name="d679_import_file">Datei importieren</string>
+    <string name="d679_waiting">Warten auf die Download-App …</string>
+    <string name="d679_installing">Wird installiert …</string>
+    <string name="d679_interrupted">Der Download wurde unterbrochen. Der nächste Versuch macht dort weiter, wo er aufgehört hat.</string>
+    <string name="d679_declined">Der Download wurde nicht erlaubt.</string>
+    <string name="d679_blocked">Die Download-App lehnt diese Adresse ab. Der Grund kann ihr strenger Modus sein.</string>
+    <string name="d679_busy">Ein anderer Download läuft noch.</string>
+    <string name="d679_wrong_checksum">Die empfangene Datei ist nicht die, die AdaptKey erwartet, und wurde verworfen.</string>
+    <string name="d679_retry">Erneut versuchen</string>
+    <string name="d679_browser">Browser verwenden</string>
+    <string name="d679_choose">Welche App soll herunterladen?</string>
+    <string name="d679_note">Jede Datei wird einmal heruntergeladen und funktioniert danach vollständig offline. Download-App: %1$s. AdaptKey selbst hat weiterhin keine Internet-Berechtigung.</string>
 </resources>
 

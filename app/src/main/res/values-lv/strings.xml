@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Pirms izlabota vārda ir pārsvītrots oriģināls.</string>
     <string name="d680_checksum_mismatch">Kontrolsumma nesakrīt: šis nav fails, ko sagaida AdaptKey. Tas var būt bojāts, novecojis vai manipulēts.</string>
     <string name="d680_import_anyway">Tomēr importēt</string>
+    <string name="d679_get">Iegūt</string>
+    <string name="d679_import_file">Importēt failu</string>
+    <string name="d679_waiting">Gaida lejupielādes lietotni …</string>
+    <string name="d679_installing">Instalē …</string>
+    <string name="d679_interrupted">Lejupielāde tika pārtraukta. Nākamais mēģinājums turpinās no vietas, kur tā apstājās.</string>
+    <string name="d679_declined">Lejupielāde netika atļauta.</string>
+    <string name="d679_blocked">Lejupielādes lietotne noraida šo adresi. Iemesls var būt tās stingrais režīms.</string>
+    <string name="d679_busy">Cita lejupielāde vēl notiek.</string>
+    <string name="d679_wrong_checksum">Saņemtais fails nav tas, ko sagaida AdaptKey, un tika izmests.</string>
+    <string name="d679_retry">Mēģināt vēlreiz</string>
+    <string name="d679_browser">Izmantot pārlūku</string>
+    <string name="d679_choose">Kurai lietotnei lejupielādēt?</string>
+    <string name="d679_note">Katrs fails tiek lejupielādēts vienu reizi un pēc tam darbojas pilnībā bezsaistē. Lejupielādes lietotne: %1$s. Pašam AdaptKey joprojām nav interneta atļaujas.</string>
 </resources>
 

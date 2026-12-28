@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Foran et rettet ord står originalen gjennomstreket.</string>
     <string name="d680_checksum_mismatch">Kontrollsummen stemmer ikke: Dette er ikke filen AdaptKey forventer. Den kan være skadet, utdatert eller manipulert.</string>
     <string name="d680_import_anyway">Importer likevel</string>
+    <string name="d679_get">Hent</string>
+    <string name="d679_import_file">Importer en fil</string>
+    <string name="d679_waiting">Venter på nedlastingsappen …</string>
+    <string name="d679_installing">Installerer …</string>
+    <string name="d679_interrupted">Nedlastingen ble avbrutt. Neste forsøk fortsetter der den stoppet.</string>
+    <string name="d679_declined">Nedlastingen ble ikke tillatt.</string>
+    <string name="d679_blocked">Nedlastingsappen avviser denne adressen. Årsaken kan være den strenge modusen.</string>
+    <string name="d679_busy">En annen nedlasting pågår fortsatt.</string>
+    <string name="d679_wrong_checksum">Den mottatte filen er ikke den AdaptKey forventer, og ble forkastet.</string>
+    <string name="d679_retry">Prøv igjen</string>
+    <string name="d679_browser">Bruk nettleseren</string>
+    <string name="d679_choose">Hvilken app skal laste ned?</string>
+    <string name="d679_note">Hver fil lastes ned én gang og fungerer deretter helt uten nett. Nedlastingsapp: %1$s. AdaptKey selv har fortsatt ingen internettillatelse.</string>
 </resources>
 

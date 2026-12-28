@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Prieš pataisytą žodį rodomas perbrauktas originalas.</string>
     <string name="d680_checksum_mismatch">Kontrolinė suma nesutampa: tai ne tas failas, kurio tikisi „AdaptKey“. Jis gali būti sugadintas, pasenęs arba pakeistas.</string>
     <string name="d680_import_anyway">Vis tiek importuoti</string>
+    <string name="d679_get">Gauti</string>
+    <string name="d679_import_file">Importuoti failą</string>
+    <string name="d679_waiting">Laukiama atsisiuntimo programėlės …</string>
+    <string name="d679_installing">Diegiama …</string>
+    <string name="d679_interrupted">Atsisiuntimas nutrūko. Kitas bandymas tęs nuo ten, kur sustota.</string>
+    <string name="d679_declined">Atsisiųsti nebuvo leista.</string>
+    <string name="d679_blocked">Atsisiuntimo programėlė atmeta šį adresą. Priežastis gali būti jos griežtasis režimas.</string>
+    <string name="d679_busy">Dar vyksta kitas atsisiuntimas.</string>
+    <string name="d679_wrong_checksum">Gautas failas nėra tas, kurio tikisi „AdaptKey“, todėl buvo pašalintas.</string>
+    <string name="d679_retry">Bandyti dar kartą</string>
+    <string name="d679_browser">Naudoti naršyklę</string>
+    <string name="d679_choose">Kuri programėlė turėtų atsisiųsti?</string>
+    <string name="d679_note">Kiekvienas failas atsisiunčiamas vieną kartą ir po to veikia visiškai neprisijungus. Atsisiuntimo programėlė: %1$s. Pati „AdaptKey“ ir toliau neturi interneto leidimo.</string>
 </resources>
 

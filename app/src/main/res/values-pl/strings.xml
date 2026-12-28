@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Przed poprawionym słowem widać przekreślony oryginał.</string>
     <string name="d680_checksum_mismatch">Suma kontrolna się nie zgadza: to nie jest plik, którego oczekuje AdaptKey. Może być uszkodzony, nieaktualny lub zmanipulowany.</string>
     <string name="d680_import_anyway">Importuj mimo to</string>
+    <string name="d679_get">Pobierz</string>
+    <string name="d679_import_file">Importuj plik</string>
+    <string name="d679_waiting">Oczekiwanie na aplikację do pobierania …</string>
+    <string name="d679_installing">Instalowanie …</string>
+    <string name="d679_interrupted">Pobieranie zostało przerwane. Następna próba zacznie od miejsca, w którym się zatrzymało.</string>
+    <string name="d679_declined">Pobieranie nie zostało dozwolone.</string>
+    <string name="d679_blocked">Aplikacja do pobierania odrzuca ten adres. Powodem może być jej tryb ścisły.</string>
+    <string name="d679_busy">Inne pobieranie jeszcze trwa.</string>
+    <string name="d679_wrong_checksum">Otrzymany plik nie jest tym, którego oczekuje AdaptKey, i został odrzucony.</string>
+    <string name="d679_retry">Spróbuj ponownie</string>
+    <string name="d679_browser">Użyj przeglądarki</string>
+    <string name="d679_choose">Która aplikacja ma pobierać?</string>
+    <string name="d679_note">Każdy plik jest pobierany raz, a potem działa całkowicie offline. Aplikacja do pobierania: %1$s. Sam AdaptKey nadal nie ma uprawnienia do internetu.</string>
 </resources>
 

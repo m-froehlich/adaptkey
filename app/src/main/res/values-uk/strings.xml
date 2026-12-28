@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Перед виправленим словом стоїть закреслений оригінал.</string>
     <string name="d680_checksum_mismatch">Контрольна сума не збігається: це не той файл, який очікує AdaptKey. Він може бути пошкодженим, застарілим або підміненим.</string>
     <string name="d680_import_anyway">Усе одно імпортувати</string>
+    <string name="d679_get">Отримати</string>
+    <string name="d679_import_file">Імпортувати файл</string>
+    <string name="d679_waiting">Очікування застосунку для завантаження …</string>
+    <string name="d679_installing">Встановлення …</string>
+    <string name="d679_interrupted">Завантаження перервано. Наступна спроба продовжить з місця зупинки.</string>
+    <string name="d679_declined">Завантаження не було дозволено.</string>
+    <string name="d679_blocked">Застосунок для завантаження відхиляє цю адресу. Причиною може бути його суворий режим.</string>
+    <string name="d679_busy">Інше завантаження ще триває.</string>
+    <string name="d679_wrong_checksum">Отриманий файл не той, який очікує AdaptKey, і його видалено.</string>
+    <string name="d679_retry">Спробувати ще раз</string>
+    <string name="d679_browser">Використати браузер</string>
+    <string name="d679_choose">Який застосунок має завантажувати?</string>
+    <string name="d679_note">Кожен файл завантажується один раз і потім працює повністю офлайн. Застосунок для завантаження: %1$s. Сам AdaptKey, як і раніше, не має дозволу на інтернет.</string>
 </resources>
 

@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Perkataan asal yang dipotong dipaparkan di hadapan perkataan yang dibetulkan.</string>
     <string name="d680_checksum_mismatch">Checksum tidak sepadan: ini bukan fail yang dijangka oleh AdaptKey. Fail ini mungkin rosak, lapuk atau dimanipulasi.</string>
     <string name="d680_import_anyway">Import juga</string>
+    <string name="d679_get">Dapatkan</string>
+    <string name="d679_import_file">Import fail</string>
+    <string name="d679_waiting">Menunggu aplikasi muat turun …</string>
+    <string name="d679_installing">Memasang …</string>
+    <string name="d679_interrupted">Muat turun terganggu. Percubaan seterusnya menyambung dari tempat ia terhenti.</string>
+    <string name="d679_declined">Muat turun tidak dibenarkan.</string>
+    <string name="d679_blocked">Aplikasi muat turun menolak alamat ini. Puncanya mungkin mod ketatnya.</string>
+    <string name="d679_busy">Muat turun lain masih berjalan.</string>
+    <string name="d679_wrong_checksum">Fail yang diterima bukan yang dijangka oleh AdaptKey dan telah dibuang.</string>
+    <string name="d679_retry">Cuba lagi</string>
+    <string name="d679_browser">Guna pelayar</string>
+    <string name="d679_choose">Aplikasi mana yang patut memuat turun?</string>
+    <string name="d679_note">Setiap fail dimuat turun sekali dan selepas itu berfungsi sepenuhnya di luar talian. Aplikasi muat turun: %1$s. AdaptKey sendiri masih tiada kebenaran internet.</string>
 </resources>
 

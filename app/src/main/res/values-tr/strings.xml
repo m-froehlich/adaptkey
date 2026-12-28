@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Düzeltilen kelimenin önünde özgün kelime üstü çizili olarak durur.</string>
     <string name="d680_checksum_mismatch">Sağlama toplamı uyuşmuyor: bu, AdaptKey\'in beklediği dosya değil. Dosya bozuk, eski veya değiştirilmiş olabilir.</string>
     <string name="d680_import_anyway">Yine de içe aktar</string>
+    <string name="d679_get">Al</string>
+    <string name="d679_import_file">Dosya içe aktar</string>
+    <string name="d679_waiting">İndirme uygulaması bekleniyor …</string>
+    <string name="d679_installing">Yükleniyor …</string>
+    <string name="d679_interrupted">İndirme kesildi. Sonraki deneme kaldığı yerden devam eder.</string>
+    <string name="d679_declined">İndirmeye izin verilmedi.</string>
+    <string name="d679_blocked">İndirme uygulaması bu adresi reddediyor. Nedeni katı modu olabilir.</string>
+    <string name="d679_busy">Başka bir indirme hâlâ sürüyor.</string>
+    <string name="d679_wrong_checksum">Alınan dosya AdaptKey\'in beklediği dosya değil ve silindi.</string>
+    <string name="d679_retry">Yeniden dene</string>
+    <string name="d679_browser">Tarayıcıyı kullan</string>
+    <string name="d679_choose">Hangi uygulama indirsin?</string>
+    <string name="d679_note">Her dosya bir kez indirilir ve sonra tamamen çevrimdışı çalışır. İndirme uygulaması: %1$s. AdaptKey\'in kendisinin hâlâ internet izni yok.</string>
 </resources>
 

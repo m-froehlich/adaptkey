@@ -29,14 +29,14 @@ import de.froehlichmedia.adaptkey.backup.BackupJsonCodec
 import de.froehlichmedia.adaptkey.backup.LanguageSection
 import de.froehlichmedia.adaptkey.dictionary.DictionaryLoader
 import de.froehlichmedia.adaptkey.dictionary.LanguagePackCatalog
+import de.froehlichmedia.adaptkey.dictionary.LanguagePackImport
 import de.froehlichmedia.adaptkey.dictionary.LanguagePackInstaller
 import de.froehlichmedia.adaptkey.dictionary.LanguagePackStorage
 import de.froehlichmedia.adaptkey.download.DownloadFileSupport
+import de.froehlichmedia.adaptkey.download.bridge.BridgeDownload
 import de.froehlichmedia.adaptkey.download.copyWithSha256
-import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
 import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
 import de.froehlichmedia.adaptkey.language.Language
-import de.froehlichmedia.adaptkey.language.SpaceInstallFlashStore
 import java.io.File
 import java.text.Collator
 import java.text.SimpleDateFormat
@@ -74,6 +74,12 @@ class LanguagePacksActivity : SettingsScreenActivity() {
     private lateinit var container: LinearLayout
     private var pendingImportEntry: LanguagePackCatalog.Entry? = null
     private var busy = false
+    private var bridgeNote: String? = null
+    private val bridgeObserver = { onBridgeChanged() }
+    
+    /** The state of the bridge the rows were built for, and the view in them that shows the progress. */
+    private var shownState: Pair<BridgeDownload.Job?, BridgeDownload.Phase?> = null to null
+    private var progressView: TextView? = null
     
     /**
      * D-385-followup: the language named by [EXTRA_HIGHLIGHT_LANGUAGE_CODE] on the launching [Intent], if
@@ -145,7 +151,8 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         // D-385-followup: scroll straight to the suggested row once it has been laid out - only on this
         // initial build, never on a later rebuild() triggered by an in-progress install (setBusy), which
         // would otherwise yank the scroll position out from under the user mid-interaction.
-        highlightedRow?.let { row -> scrollRoot.post { scrollRoot.smoothScrollTo(0, row.top) } }
+        // Read only when it runs, as onResume may build the rows once more for a bridge.
+        scrollRoot.post { highlightedRow?.let { scrollRoot.smoothScrollTo(0, it.top) } }
     }
     
     /**
@@ -158,6 +165,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
      */
     private fun rebuild() {
         container.removeAllViews()
+        progressView = null
         val installed = InstalledLanguagesStore.load(this)
         val collator = Collator.getInstance()
         val entries = (LanguagePackCatalog.ENTRIES.map { it.language to it } + (Language.ENGLISH to null))
@@ -333,6 +341,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             updateAvailable = updateAvailable,
             catalogVersion = entry.version
         )
+        val job = BridgeDownload.job?.takeIf { it.language == entry.language }
         row.addView(
             buildStatusRow(
                 getString(status.resId, *status.args.toTypedArray()),
@@ -347,21 +356,91 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         if (installed) {
             row.addView(Button(this).apply {
                 setText(R.string.d280_remove)
-                isEnabled = !busy
+                isEnabled = !busy && job == null
                 setOnClickListener { confirmRemove(entry.language) }
             })
         }
+        // D-679: nothing gets through a bridge without a checksum, so such a pack keeps the way through the browser.
+        val bridge = bridgeNote != null && entry.download.sha256 != null
+        if (job != null) {
+            row.addView(TextView(this).apply {
+                text = BridgeUi.progress(this@LanguagePacksActivity, job)
+                progressView = this
+            })
+            row.addView(Button(this).apply {
+                setText(android.R.string.cancel)
+                isEnabled = job.phase != BridgeDownload.Phase.INSTALLING
+                setOnClickListener { BridgeDownload.cancel() }
+            })
+        } else if (!bridge) {
+            row.addView(Button(this).apply {
+                setText(R.string.d280_download)
+                isEnabled = !busy
+                setOnClickListener { openDownloadPage(entry.download.url) }
+            })
+        } else if (!installed || isBehind(entry)) {
+            row.addView(Button(this).apply {
+                setText(R.string.d679_get)
+                isEnabled = !busy
+                setOnClickListener { get(entry) }
+            })
+        }
         row.addView(Button(this).apply {
-            setText(R.string.d280_download)
-            isEnabled = !busy
-            setOnClickListener { openDownloadPage(entry.download.url) }
-        })
-        row.addView(Button(this).apply {
-            setText(R.string.d280_import)
-            isEnabled = !busy
+            setText(if (bridge) R.string.d679_import_file else R.string.d280_import)
+            isEnabled = !busy && job == null
             setOnClickListener { startImport(entry) }
         })
         return row
+    }
+    
+    /** D-679: whether the bridge would bring something newer than the installed pack. */
+    private fun isBehind(entry: LanguagePackCatalog.Entry): Boolean =
+        InstalledLanguagesStore.installedVersion(this, entry.language) < entry.version ||
+            InstalledLanguagesStore.installedDataLevel(this, entry.language) < entry.dataLevel
+    
+    private fun get(entry: LanguagePackCatalog.Entry) = BridgeUi.get(this, entry.language) { openDownloadPage(entry.download.url) }
+    
+    private fun onBridgeChanged() {
+        BridgeUi.openConfirmation(this)
+        val outcome = BridgeDownload.takeOutcome(forModel = false)
+        val entry = outcome?.language?.let { LanguagePackCatalog.entryFor(it) }
+        if (entry != null) {
+            if (outcome.pack != null) {
+                Toast.makeText(this, importedMessage(entry, outcome.pack), Toast.LENGTH_LONG).show()
+            } else if (outcome.failure != null) {
+                BridgeUi.showFailure(this, outcome.failure, { get(entry) }) { openDownloadPage(entry.download.url) }
+            }
+        }
+        val job = BridgeDownload.job
+        val state = job to job?.phase
+        if (state != shownState) {
+            shownState = state
+            rebuild()
+        } else if (job != null) {
+            // Rebuilding the rows here would swallow taps, as this happens several times a second.
+            progressView?.text = BridgeUi.progress(this, job)
+        }
+    }
+    
+    override fun onResume() {
+        super.onResume()
+        // The bridge may have been installed or removed meanwhile.
+        val note = BridgeUi.note(this)
+        if (note != bridgeNote) {
+            bridgeNote = note
+            findViewById<TextView>(R.id.language_packs_intro).text = note ?: getString(R.string.d280_intro)
+            rebuild()
+        }
+        BridgeDownload.deleteOldParts(this)
+        BridgeDownload.observer = bridgeObserver
+        onBridgeChanged()
+    }
+    
+    override fun onStop() {
+        if (BridgeDownload.observer === bridgeObserver) {
+            BridgeDownload.observer = null
+        }
+        super.onStop()
     }
     
     private fun openDownloadPage(url: String) {
@@ -445,8 +524,6 @@ class LanguagePacksActivity : SettingsScreenActivity() {
      * @param confirmed D-680: whether the user wants the staged archive although its checksum does not match
      */
     private fun importPack(uri: Uri, entry: LanguagePackCatalog.Entry, confirmed: Boolean = false) {
-        val language = entry.language
-        val alreadyInstalled = language in InstalledLanguagesStore.load(this)
         val staged = File(cacheDir, STAGED_ARCHIVE_FILE_NAME)
         val result = runCatching {
             // D-505: stage the picked archive into the cache first (fixed name, so a leftover from an
@@ -456,48 +533,11 @@ class LanguagePacksActivity : SettingsScreenActivity() {
                 requireNotNull(input) { "cannot open $uri" }
                 entry.download.matches(staged.outputStream().use { output -> input.copyWithSha256(output) })
             }
-            val header = LanguagePackInstaller.readHeader(staged, language)
-            val installedVersion = if (alreadyInstalled) InstalledLanguagesStore.installedVersion(this, language) else null
-            val check = LanguagePackInstaller.compareVersions(
-                header.version, installedVersion, header.dataLevel, InstalledLanguagesStore.installedDataLevel(this, language)
-            )
-            if (check == LanguagePackInstaller.VersionCheck.INSTALL && !expected) {
+            if (!expected && LanguagePackImport.check(this, staged, entry) == LanguagePackInstaller.VersionCheck.INSTALL) {
                 runOnUiThread { confirmUnexpectedPack(uri, entry, staged) }
                 return
             }
-            when (check) {
-                LanguagePackInstaller.VersionCheck.INSTALL -> {
-                    LanguagePackInstaller.install(staged, LanguagePackStorage.packDir(this), language)
-                    InstalledLanguagesStore.add(this, language, header.version, header.dataLevel)
-                    // D-596: the keyboard owes one green space-bar confirmation flash now - the
-                    // resident service consumes the flag at its next field focus (see
-                    // SpaceInstallFlashStore's own KDoc for why it is a prefs flag, not a service field).
-                    SpaceInstallFlashStore.markPending(this)
-                    // D-502: a genuinely fresh install - the language had no pack before this archive
-                    // was imported - selects the new language in the keyboard right away, so it is
-                    // actually visible the next time the keyboard opens (the reason a user installs a
-                    // pack in the first place). An update of an existing pack deliberately does NOT
-                    // touch the active language: re-importing a newer dictionary must never yank the
-                    // keyboard out from under whichever language the user is currently typing in.
-                    // The resident AdaptKeyService picks the persisted switch up via installStores()'s
-                    // own re-read of ActiveLanguageStore (no keyboard restart needed).
-                    if (!alreadyInstalled) {
-                        // D-615: a fresh install is an EXPLICIT switch (the user deliberately installed
-                        // the pack - confirmed as the explicit direction for D-502), so it takes its own
-                        // layout with it whenever layoutFollowsExplicitLanguageSwitch is on. The resident
-                        // service adopts both halves via installStores()'s own re-read below.
-                        ActiveLanguageStore.save(this, language, explicit = true)
-                    }
-                }
-                LanguagePackInstaller.VersionCheck.ALREADY_CURRENT, LanguagePackInstaller.VersionCheck.OLDER_THAN_INSTALLED -> {
-                    // D-334: the hosted archive is stale relative to the catalog's claimed version (or,
-                    // D-386-followup, older than what's installed) - suppress the "update available"
-                    // hint for this exact catalog version so it does not reappear on every rebuild()
-                    // until a future app release raises the catalog further.
-                    InstalledLanguagesStore.suppressCatalogVersion(this, language, entry.version, entry.dataLevel)
-                }
-            }
-            check
+            LanguagePackImport.run(this, staged, entry)
         }
         // D-505: the staged cache copy has served its purpose on every outcome - success, skip, or failure.
         staged.delete()
@@ -507,30 +547,27 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         runOnUiThread {
             setBusy(false)
             val mismatch = result.exceptionOrNull() as? LanguagePackInstaller.LanguageMismatchException
-            // D-600: a genuinely fresh install of a pack that still misses core classes the German
-            // reference has booked gets the base-quality notice INSTEAD of the plain success line
-            // (user call: fresh installers must not expect German-level correction behaviour).
-            // Updates never notify - installing the update that closes a core gap is exactly the
-            // moment the notice becomes obsolete. English is never installed, so it never toasts.
-            val importedMessage = if (
-                result.getOrNull() == LanguagePackInstaller.VersionCheck.INSTALL &&
-                !alreadyInstalled &&
-                entry.coreMissing.isNotEmpty()
-            ) {
-                getString(R.string.d601_imported_base_notice)
-            } else {
-                getString(R.string.d280_imported)
-            }
+            val outcome = result.getOrNull()
             val message = when {
                 mismatch != null -> getString(R.string.d280_language_mismatch, mismatch.declaredCode, mismatch.expectedCode)
-                result.isFailure -> getString(R.string.d280_import_failed)
-                result.getOrNull() == LanguagePackInstaller.VersionCheck.OLDER_THAN_INSTALLED -> getString(R.string.d280_older_than_installed)
-                result.getOrNull() == LanguagePackInstaller.VersionCheck.ALREADY_CURRENT -> getString(R.string.d280_already_current)
-                else -> importedMessage
+                outcome == null -> getString(R.string.d280_import_failed)
+                else -> getString(importedMessage(entry, outcome))
             }
             Toast.makeText(this, message, Toast.LENGTH_LONG).show()
             rebuild()
         }
+    }
+    
+    private fun importedMessage(entry: LanguagePackCatalog.Entry, outcome: LanguagePackImport.Outcome): Int = when (outcome.check) {
+        LanguagePackInstaller.VersionCheck.OLDER_THAN_INSTALLED -> R.string.d280_older_than_installed
+        LanguagePackInstaller.VersionCheck.ALREADY_CURRENT -> R.string.d280_already_current
+        // D-600: a genuinely fresh install of a pack that still misses core classes the German
+        // reference has booked gets the base-quality notice INSTEAD of the plain success line
+        // (user call: fresh installers must not expect German-level correction behaviour).
+        // Updates never notify - installing the update that closes a core gap is exactly the
+        // moment the notice becomes obsolete. English is never installed, so it never toasts.
+        LanguagePackInstaller.VersionCheck.INSTALL ->
+            if (outcome.fresh && entry.coreMissing.isNotEmpty()) R.string.d601_imported_base_notice else R.string.d280_imported
     }
     
     /** D-680: the checksum does not match, which is fine for a pack the user has built, so the user decides. */

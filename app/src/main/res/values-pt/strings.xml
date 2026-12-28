@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Antes de uma palavra corrigida aparece o original riscado.</string>
     <string name="d680_checksum_mismatch">A soma de verificação não coincide: este não é o ficheiro que o AdaptKey espera. Pode estar danificado, desatualizado ou manipulado.</string>
     <string name="d680_import_anyway">Importar mesmo assim</string>
+    <string name="d679_get">Obter</string>
+    <string name="d679_import_file">Importar um ficheiro</string>
+    <string name="d679_waiting">À espera da aplicação de transferências …</string>
+    <string name="d679_installing">A instalar …</string>
+    <string name="d679_interrupted">A transferência foi interrompida. A próxima tentativa continua onde parou.</string>
+    <string name="d679_declined">A transferência não foi permitida.</string>
+    <string name="d679_blocked">A aplicação de transferências recusa este endereço. O motivo pode ser o seu modo estrito.</string>
+    <string name="d679_busy">Ainda há outra transferência em curso.</string>
+    <string name="d679_wrong_checksum">O ficheiro recebido não é o que o AdaptKey espera e foi eliminado.</string>
+    <string name="d679_retry">Tentar novamente</string>
+    <string name="d679_browser">Usar o navegador</string>
+    <string name="d679_choose">Que aplicação deve transferir?</string>
+    <string name="d679_note">Cada ficheiro é transferido uma vez e depois funciona totalmente offline. Aplicação de transferências: %1$s. O próprio AdaptKey continua sem permissão de internet.</string>
 </resources>
 

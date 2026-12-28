@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Düzəldilmiş sözün önündə orijinal üstündən xətt çəkilmiş görünür.</string>
     <string name="d680_checksum_mismatch">Yoxlama cəmi uyğun gəlmir: bu, AdaptKey-in gözlədiyi fayl deyil. Fayl zədələnmiş, köhnəlmiş və ya dəyişdirilmiş ola bilər.</string>
     <string name="d680_import_anyway">Yenə də idxal et</string>
+    <string name="d679_get">Əldə et</string>
+    <string name="d679_import_file">Fayl idxal et</string>
+    <string name="d679_waiting">Yükləmə tətbiqi gözlənilir …</string>
+    <string name="d679_installing">Quraşdırılır …</string>
+    <string name="d679_interrupted">Yükləmə kəsildi. Növbəti cəhd qaldığı yerdən davam edəcək.</string>
+    <string name="d679_declined">Yükləməyə icazə verilmədi.</string>
+    <string name="d679_blocked">Yükləmə tətbiqi bu ünvanı rədd edir. Səbəb onun sərt rejimi ola bilər.</string>
+    <string name="d679_busy">Başqa bir yükləmə hələ davam edir.</string>
+    <string name="d679_wrong_checksum">Alınan fayl AdaptKey-in gözlədiyi fayl deyil və silindi.</string>
+    <string name="d679_retry">Yenidən cəhd et</string>
+    <string name="d679_browser">Brauzerdən istifadə et</string>
+    <string name="d679_choose">Hansı tətbiq yükləsin?</string>
+    <string name="d679_note">Hər fayl bir dəfə yüklənir və sonra tamamilə oflayn işləyir. Yükləmə tətbiqi: %1$s. AdaptKey-in özünün yenə də internet icazəsi yoxdur.</string>
 </resources>
 

@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">A javított szó előtt áthúzva áll az eredeti.</string>
     <string name="d680_checksum_mismatch">Az ellenőrző összeg nem egyezik: ez nem az a fájl, amelyet az AdaptKey vár. Lehet sérült, elavult vagy manipulált.</string>
     <string name="d680_import_anyway">Importálás mégis</string>
+    <string name="d679_get">Letöltés</string>
+    <string name="d679_import_file">Fájl importálása</string>
+    <string name="d679_waiting">Várakozás a letöltőalkalmazásra …</string>
+    <string name="d679_installing">Telepítés …</string>
+    <string name="d679_interrupted">A letöltés megszakadt. A következő próbálkozás onnan folytatja, ahol abbamaradt.</string>
+    <string name="d679_declined">A letöltés nem volt engedélyezve.</string>
+    <string name="d679_blocked">A letöltőalkalmazás elutasítja ezt a címet. Ennek oka a szigorú módja lehet.</string>
+    <string name="d679_busy">Egy másik letöltés még folyamatban van.</string>
+    <string name="d679_wrong_checksum">A kapott fájl nem az, amelyet az AdaptKey vár, ezért el lett dobva.</string>
+    <string name="d679_retry">Újra</string>
+    <string name="d679_browser">Böngésző használata</string>
+    <string name="d679_choose">Melyik alkalmazás töltse le?</string>
+    <string name="d679_note">Minden fájl egyszer töltődik le, utána teljesen offline működik. Letöltőalkalmazás: %1$s. Magának az AdaptKeynek továbbra sincs internetengedélye.</string>
 </resources>
 

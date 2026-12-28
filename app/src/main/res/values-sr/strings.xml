@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Испред исправљене речи стоји прецртани оригинал.</string>
     <string name="d680_checksum_mismatch">Контролни збир се не подудара: ово није датотека коју AdaptKey очекује. Може бити оштећена, застарела или измењена.</string>
     <string name="d680_import_anyway">Ипак увези</string>
+    <string name="d679_get">Преузми</string>
+    <string name="d679_import_file">Увези датотеку</string>
+    <string name="d679_waiting">Чека се апликација за преузимање …</string>
+    <string name="d679_installing">Инсталирање …</string>
+    <string name="d679_interrupted">Преузимање је прекинуто. Следећи покушај наставља тамо где је стало.</string>
+    <string name="d679_declined">Преузимање није дозвољено.</string>
+    <string name="d679_blocked">Апликација за преузимање одбија ову адресу. Разлог може бити њен строги режим.</string>
+    <string name="d679_busy">Друго преузимање је још у току.</string>
+    <string name="d679_wrong_checksum">Примљена датотека није она коју AdaptKey очекује и одбачена је.</string>
+    <string name="d679_retry">Покушај поново</string>
+    <string name="d679_browser">Користи прегледач</string>
+    <string name="d679_choose">Која апликација треба да преузме?</string>
+    <string name="d679_note">Свака датотека се преузима једном и затим ради потпуно без интернета. Апликација за преузимање: %1$s. Сам AdaptKey и даље нема дозволу за интернет.</string>
 </resources>
 

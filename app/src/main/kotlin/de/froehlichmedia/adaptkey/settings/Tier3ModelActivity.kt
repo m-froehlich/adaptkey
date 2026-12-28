@@ -17,7 +17,6 @@ import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
-import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
@@ -26,12 +25,15 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.download.DownloadFileSupport
 import de.froehlichmedia.adaptkey.download.DownloadSources
+import de.froehlichmedia.adaptkey.download.bridge.BridgeDownload
 import de.froehlichmedia.adaptkey.prediction.LlmStatistics
 import de.froehlichmedia.adaptkey.prediction.LlmStatistics.Count
 import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
+import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelImport
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelInstaller
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
@@ -69,13 +71,14 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     private lateinit var importButton: Button
     private lateinit var removeButton: Button
     private var busy = false
+    private var bridgeNote: String? = null
+    private val bridgeObserver = { onBridgeChanged() }
     private var unexpectedModelDialog: AlertDialog? = null
     
     private val openDocument = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val uri = result.data?.data
         if (result.resultCode == RESULT_OK && uri != null) {
             setBusy(true)
-            statusView.setText(R.string.c06_model_importing)
             Thread { importModel(uri) }.start()
         }
     }
@@ -108,10 +111,33 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         importButton = findViewById(R.id.tier3_import)
         removeButton = findViewById(R.id.tier3_remove)
         
-        downloadButton.setOnClickListener { openDownloadPage(DownloadSources.MODEL.url) }
+        downloadButton.setOnClickListener { download() }
         importButton.setOnClickListener { startImport() }
         removeButton.setOnClickListener { removeModel() }
         
+        refresh()
+    }
+    
+    /** D-679: through a bridge if there is one, otherwise in the browser. While a bridge is loading the model, the button cancels. */
+    private fun download() {
+        when {
+            modelJob() != null -> BridgeDownload.cancel()
+            bridgeNote != null -> BridgeUi.get(this, null) { openDownloadPage(DownloadSources.MODEL.url) }
+            else -> openDownloadPage(DownloadSources.MODEL.url)
+        }
+    }
+    
+    private fun modelJob(): BridgeDownload.Job? = BridgeDownload.job?.takeIf { it.language == null }
+    
+    private fun onBridgeChanged() {
+        BridgeUi.openConfirmation(this)
+        BridgeDownload.takeOutcome(forModel = true)?.let { outcome ->
+            if (outcome.failure == null) {
+                showInstalled(outcome.freedBytes)
+            } else {
+                BridgeUi.showFailure(this, outcome.failure, ::download) { openDownloadPage(DownloadSources.MODEL.url) }
+            }
+        }
         refresh()
     }
     
@@ -207,40 +233,24 @@ class Tier3ModelActivity : SettingsScreenActivity() {
      * @param staged whether its copy has succeeded
      */
     private fun installModel(uri: Uri, staged: Result<*>) {
-        var freedLegacyBytes = 0L
-        val result = staged.mapCatching { Tier3ModelInstaller.installStaged(Tier3ModelStorage.modelDir(this)) }
+        val result = staged.mapCatching { Tier3ModelImport.install(this, Tier3ModelInstaller.stagedFile(Tier3ModelStorage.modelDir(this))) }
         if (result.isSuccess) {
             DownloadFileSupport.deleteIfRecentlyCreated(this, uri, DownloadFileSupport.DELETE_MAX_AGE_MILLIS)
-            // D-641 finding 5: a freshly imported model is the crash guard's own recovery path - the
-            // generation history clears, granting one fresh trial regardless of past crashes.
-            Tier3RuntimeState.clearGenerationHistory(this)
-            // The plan's M4 cleanup: the legacy ONNX slot file leaves with the GGUF's arrival - the
-            // runtime cannot load it any more, and it must never linger unused.
-            freedLegacyBytes = Tier3ModelInstaller.clearLegacy(Tier3ModelStorage.modelDir(this))
-            Log.i(
-                "AdaptKeyLlm",
-                "tier3 import: gguf ok bytes=" + result.getOrDefault(0L) +
-                    " legacyFreedBytes=" + freedLegacyBytes
-            )
         }
         runOnUiThread {
             setBusy(false)
-            val message = when {
-                result.isFailure -> R.string.c06_model_import_failed
-                freedLegacyBytes > 0 -> R.string.c06_model_imported_freed
-                else -> R.string.c06_model_imported
-            }
-            if (result.isSuccess && freedLegacyBytes > 0) {
-                Toast.makeText(
-                    this,
-                    getString(message, formatMb(freedLegacyBytes)),
-                    Toast.LENGTH_LONG
-                ).show()
-            } else {
-                Toast.makeText(this, message, Toast.LENGTH_LONG).show()
-            }
+            result.fold({ showInstalled(it) }, { Toast.makeText(this, R.string.c06_model_import_failed, Toast.LENGTH_LONG).show() })
             refresh()
         }
+    }
+    
+    private fun showInstalled(freedLegacyBytes: Long) {
+        val message = if (freedLegacyBytes > 0) {
+            getString(R.string.c06_model_imported_freed, formatMb(freedLegacyBytes))
+        } else {
+            getString(R.string.c06_model_imported)
+        }
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
     }
     
     /**
@@ -291,15 +301,25 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     
     private fun setBusy(value: Boolean) {
         busy = value
-        downloadButton.isEnabled = !value
-        importButton.isEnabled = !value
-        removeButton.isEnabled = !value
+        refreshButtons()
     }
     
     /** The counters may have changed while the user was typing elsewhere. */
     override fun onResume() {
         super.onResume()
         showStatistics()
+        // The bridge may have been installed or removed meanwhile.
+        bridgeNote = BridgeUi.note(this)
+        BridgeDownload.deleteOldParts(this)
+        BridgeDownload.observer = bridgeObserver
+        onBridgeChanged()
+    }
+    
+    override fun onStop() {
+        if (BridgeDownload.observer === bridgeObserver) {
+            BridgeDownload.observer = null
+        }
+        super.onStop()
     }
     
     /** D-694: what the mini-LLM has contributed in the last days and what it has cost. */
@@ -349,7 +369,26 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             Tier3RuntimeState.isTooSlow(this) -> getString(R.string.d694_llm_too_slow)
             else -> getString(R.string.c06_model_present)
         }
-        removeButton.isEnabled = installed && !busy
+        refreshButtons()
+    }
+    
+    private fun refreshButtons() {
+        val job = modelJob()
+        if (busy) {
+            statusView.setText(R.string.c06_model_importing)
+        } else if (job != null) {
+            statusView.text = BridgeUi.progress(this, job)
+        }
+        val installed = Tier3ModelStorage.isModelInstalled(this)
+        val bridge = bridgeNote != null
+        downloadButton.setText(if (job != null) android.R.string.cancel else if (bridge) R.string.d679_get else R.string.c06_model_download)
+        downloadButton.isEnabled = !busy && job?.phase != BridgeDownload.Phase.INSTALLING
+        // The bridge would only bring the same file again, unless the installed one does not work.
+        downloadButton.isVisible = job != null || !bridge || !installed || Tier3RuntimeState.failure(this) != null
+        importButton.setText(if (bridge) R.string.d679_import_file else R.string.c06_model_import)
+        importButton.isEnabled = !busy && job == null
+        removeButton.isEnabled = installed && !busy && job == null
+        findViewById<TextView>(R.id.tier3_privacy).text = bridgeNote ?: getString(R.string.c06_model_privacy)
     }
     
     companion object {

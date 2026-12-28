@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Nakasulat nang may guhit ang orihinal bago ang naiwastong salita.</string>
     <string name="d680_checksum_mismatch">Hindi tugma ang checksum: hindi ito ang file na inaasahan ng AdaptKey. Maaaring sira, luma o minanipula ito.</string>
     <string name="d680_import_anyway">I-import pa rin</string>
+    <string name="d679_get">Kunin</string>
+    <string name="d679_import_file">Mag-import ng file</string>
+    <string name="d679_waiting">Hinihintay ang download app …</string>
+    <string name="d679_installing">Ini-install …</string>
+    <string name="d679_interrupted">Naputol ang download. Magpapatuloy ang susunod na subok kung saan ito huminto.</string>
+    <string name="d679_declined">Hindi pinayagan ang download.</string>
+    <string name="d679_blocked">Tinatanggihan ng download app ang address na ito. Maaaring ang strict mode nito ang dahilan.</string>
+    <string name="d679_busy">May isa pang download na tumatakbo pa.</string>
+    <string name="d679_wrong_checksum">Ang natanggap na file ay hindi ang inaasahan ng AdaptKey at itinapon ito.</string>
+    <string name="d679_retry">Subukan muli</string>
+    <string name="d679_browser">Gamitin ang browser</string>
+    <string name="d679_choose">Aling app ang dapat mag-download?</string>
+    <string name="d679_note">Isang beses lang dina-download ang bawat file at pagkatapos ay ganap nang gumagana offline. Download app: %1$s. Wala pa ring pahintulot sa internet ang AdaptKey mismo.</string>
 </resources>
 

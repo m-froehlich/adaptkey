@@ -554,5 +554,18 @@
     <string name="d673_show_original_summary">Neno la awali lililokatwa kwa mstari huonyeshwa kabla ya neno lililosahihishwa.</string>
     <string name="d680_checksum_mismatch">Checksum hailingani: hii si faili ambayo AdaptKey inatarajia. Huenda imeharibika, imepitwa na wakati au imebadilishwa kwa hila.</string>
     <string name="d680_import_anyway">Ingiza hata hivyo</string>
+    <string name="d679_get">Pata</string>
+    <string name="d679_import_file">Ingiza faili</string>
+    <string name="d679_waiting">Inasubiri programu ya kupakua …</string>
+    <string name="d679_installing">Inasakinisha …</string>
+    <string name="d679_interrupted">Upakuaji ulikatizwa. Jaribio lijalo litaendelea pale ulipoishia.</string>
+    <string name="d679_declined">Upakuaji haukuruhusiwa.</string>
+    <string name="d679_blocked">Programu ya kupakua inakataa anwani hii. Huenda sababu ni hali yake kali.</string>
+    <string name="d679_busy">Upakuaji mwingine bado unaendelea.</string>
+    <string name="d679_wrong_checksum">Faili iliyopokelewa si ile ambayo AdaptKey inatarajia na imetupwa.</string>
+    <string name="d679_retry">Jaribu tena</string>
+    <string name="d679_browser">Tumia kivinjari</string>
+    <string name="d679_choose">Programu gani ipakue?</string>
+    <string name="d679_note">Kila faili hupakuliwa mara moja kisha hufanya kazi nje ya mtandao kabisa. Programu ya kupakua: %1$s. AdaptKey yenyewe bado haina ruhusa ya intaneti.</string>
 </resources>
 
