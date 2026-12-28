@@ -136,12 +136,12 @@ class SetupWizardRoboTest {
     }
     
     @Test
-    fun `the Info entry opens the wizard again without bringing back the card`() {
+    fun `the first settings row opens the wizard again without bringing back the card`() {
         OnboardingStore.save(application, OnboardingWizardState(isFinished = true))
-        val app = Robolectric.buildActivity(SettingsActivity::class.java, SettingsActivity.intentFor(application, SettingsScreens.INFO)).setup().get()
+        val app = Robolectric.buildActivity(SettingsActivity::class.java, Intent(application, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_SHOW_SETUP, true)).setup().get()
         app.supportFragmentManager.executePendingTransactions()
         val fragment = app.supportFragmentManager.findFragmentById(R.id.settings_container) as SettingsActivity.SettingsFragment
-        fragment.findPreference<Preference>("onboarding_replay")!!.performClick()
+        fragment.findPreference<Preference>(SettingsScreens.WIZARD_KEY)!!.performClick()
         
         val (screen, intent) = startedScreen(app)
         assertEquals(LanguagePacksActivity::class.java.name, screen)

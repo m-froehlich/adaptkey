@@ -371,11 +371,18 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         fragment.showSearchResults(index.search(query))
     }
     
-    /** Closes the search and opens [item]'s screen, scrolled to and highlighting its preference. */
+    /** Closes the search and opens [item]'s screen, scrolled to and highlighting its preference, or the setup wizard. */
     internal fun openSearchResult(item: SettingsSearchItem) {
         searchItem?.collapseActionView()
-        openDeepLink(intentFor(this, item.screen, item.preferenceKey))
+        if (item.screen == null) {
+            startWizard()
+        } else {
+            openDeepLink(intentFor(this, item.screen, item.preferenceKey))
+        }
     }
+    
+    /** D-672: opens the setup wizard at its first step. */
+    internal fun startWizard() = startActivity(wizardIntent(this, WizardStep.entries.first()))
     
     override fun onResume() {
         super.onResume()
@@ -647,11 +654,6 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 }
             }
             
-            findPreference<Preference>("onboarding_replay")?.setOnPreferenceClickListener {
-                startActivity(wizardIntent(requireContext(), WizardStep.entries.first()))
-                true
-            }
-            
             // D-508: the input-tempo profiles - an apply-once dialog over the delay/swipe sliders in this
             // category (apply-once, no persistent profile state; see [CalibrationProfile]).
             findPreference<Preference>("d508_calibration_profile")?.setOnPreferenceClickListener {
@@ -706,7 +708,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             }
         }
         
-        /** The root page: one entry per sub-screen, with its glyph and a summary of its contents. */
+        /** The root page: the setup wizard (D-672), then one entry per sub-screen, with its glyph and a summary of its contents. */
         private fun buildRootScreen() {
             val context = preferenceManager.context
             // Inflating every screen once persists their XML defaults, as opening the former single page
@@ -715,6 +717,16 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 preferenceManager.inflateFromResource(context, screen.xmlRes, null)
             }
             val root = preferenceManager.createPreferenceScreen(context)
+            root.addPreference(Preference(context).apply {
+                key = SettingsScreens.WIZARD_KEY
+                setTitle(R.string.onboarding_replay_title)
+                setSummary(R.string.onboarding_replay_summary)
+                icon = GlyphIconDrawable(context, SettingsScreens.WIZARD_GLYPH)
+                setOnPreferenceClickListener {
+                    (activity as? SettingsActivity)?.startWizard()
+                    true
+                }
+            })
             for (child in SettingsScreens.childrenOf(null)) {
                 root.addPreference(Preference(context).apply {
                     key = child.id
@@ -752,7 +764,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                         }
                         append(item.summary)
                     }
-                    icon = GlyphIconDrawable(context, item.screen.glyph)
+                    icon = GlyphIconDrawable(context, item.screen?.glyph ?: SettingsScreens.WIZARD_GLYPH)
                     isPersistent = false
                     setOnPreferenceClickListener {
                         (activity as? SettingsActivity)?.openSearchResult(item)

@@ -20,7 +20,7 @@ enum class WizardStep {
 
 /**
  * D-672: how far the user got in the setup wizard. The wizard only guides, so nothing depends on the choices
- * made in a step. Once finished it stays finished, also when it is opened again from the Info screen.
+ * made in a step. Once finished it stays finished, also when it is opened again from the settings.
  *
  * @property isFinished whether the last step was completed or the wizard was closed for good
  * @property reached the step shown last, or null if the wizard was never started

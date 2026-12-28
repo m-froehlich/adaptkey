@@ -36,7 +36,7 @@ class SettingsSearchIndexRoboTest {
         }
         val ids = index.items.map { it.id }
         assertEquals(ids.size, ids.toSet().size)
-        assertEquals((keys + SettingsScreens.all.map { it.id }).toSet(), ids.toSet())
+        assertEquals((keys + SettingsScreens.all.map { it.id } + SettingsScreens.WIZARD_KEY).toSet(), ids.toSet())
         assertTrue(index.items.all { it.title.isNotBlank() })
         for (item in index.items.filter { it.preferenceKey != null }) {
             assertEquals(item.preferenceKey, item.id)
@@ -73,6 +73,8 @@ class SettingsSearchIndexRoboTest {
         assertEquals("d515_apostrophe_key_mode", top("'"))
         assertEquals("d515_apostrophe_key_mode", top("quote"))
         assertEquals("d278_backup", top("export"))
+        assertEquals(SettingsScreens.WIZARD_KEY, top("assistant"))
+        assertEquals(SettingsScreens.WIZARD_KEY, top("introduction"))
         assertEquals(SettingsScreens.BACKUP_DIAGNOSTICS.id, top("backup"))
         assertEquals("c09_number_row", top("number row"))
         assertEquals("c09_number_row", top("number"))

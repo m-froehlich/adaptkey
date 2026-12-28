@@ -20,11 +20,11 @@ import java.util.concurrent.Future
 
 /**
  * One settings search target: a sub-screen ([preferenceKey] null) or a preference on [screen], with the
- * texts a result row shows.
+ * texts a result row shows. The setup wizard (D-672) belongs to no screen, so its [screen] is null.
  */
 data class SettingsSearchItem(
     val id: String,
-    val screen: SettingsScreen,
+    val screen: SettingsScreen?,
     val preferenceKey: String?,
     val title: String,
     val breadcrumb: String,
@@ -114,6 +114,13 @@ class SettingsSearchIndex(val items: List<SettingsSearchItem>, private val engin
                 )
             }
 
+            val wizardSummary = text(resources, R.string.onboarding_replay_summary)
+            add(
+                SettingsSearchItem(
+                    SettingsScreens.WIZARD_KEY, null, null, text(resources, R.string.onboarding_replay_title), "", wizardSummary
+                ),
+                wizardSummary, ""
+            )
             for (screen in SettingsScreens.all) {
                 val path = screenPath(screen).map { text(resources, it.titleRes) }
                 val screenSummary = text(resources, screen.summaryRes)

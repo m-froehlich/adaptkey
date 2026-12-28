@@ -58,8 +58,9 @@ class SettingsSearchRoboTest {
         assertNotNull("index not built", activity.searchIndex)
     }
 
-    /** The root page's titles: one entry per screen. */
-    private fun rootTitles(): List<String> = SettingsScreens.all.map { activity.getString(it.titleRes) }
+    /** The root page's titles: the setup wizard, then one entry per screen. */
+    private fun rootTitles(): List<String> =
+        listOf(activity.getString(R.string.onboarding_replay_title)) + SettingsScreens.all.map { activity.getString(it.titleRes) }
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
 
@@ -185,6 +186,14 @@ class SettingsSearchRoboTest {
         val root = shownFragment()
         assertTrue(root.isRoot)
         assertEquals(rootTitles(), titles(root))
+        assertFalse(searchItem().isActionViewExpanded)
+    }
+
+    @Test
+    fun `the setup wizard's result starts the wizard`() {
+        search("wizard")
+        shownFragment().preferenceScreen.getPreference(0).performClick()
+        assertEquals(LanguagePacksActivity::class.java.name, shadowOf(activity).nextStartedActivity.component?.className)
         assertFalse(searchItem().isActionViewExpanded)
     }
 

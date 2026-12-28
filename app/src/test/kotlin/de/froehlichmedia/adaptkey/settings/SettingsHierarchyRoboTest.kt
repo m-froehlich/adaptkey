@@ -27,7 +27,7 @@ class SettingsHierarchyRoboTest {
     /** Every non-category key of the former single-page settings_preferences.xml, carried on through
      *  the split: post-split keys join here in screen order (D-636's d636_alt_hints_visible is the first). */
     private val formerKeys = setOf(
-        "info_privacy", "info_license", "info_version", "onboarding_replay", "d89_feature_overview",
+        "info_privacy", "info_license", "info_version", "d89_feature_overview",
         "d478_ui_language", "k01_calibration", "d474_touch_learning", "d280_language_packs",
         "d398_sustained_language_switch_threshold", "d615_layout_follows_explicit_language_switch",
         "c05_blacklist", "d177_learned_words", "d389_learned_word_expiry_window",
@@ -134,12 +134,12 @@ class SettingsHierarchyRoboTest {
     }
     
     @Test
-    fun `the root lists one entry per screen and has 5 to 9 entries`() {
+    fun `the root starts with the setup wizard and lists one entry per screen, 5 to 9 of them`() {
         val activity = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
         val root = shownFragment(activity).preferenceScreen
         
         assertTrue(SettingsScreens.all.size in 5..9)
-        assertEquals(SettingsScreens.all.map { it.id },
+        assertEquals(listOf(SettingsScreens.WIZARD_KEY) + SettingsScreens.all.map { it.id },
             (0 until root.preferenceCount).map { root.getPreference(it).key })
         for (screen in SettingsScreens.all) {
             assertEquals(screen, SettingsScreens.screenForKey(context, SettingsScreens.entriesOf(context, screen).last().key))

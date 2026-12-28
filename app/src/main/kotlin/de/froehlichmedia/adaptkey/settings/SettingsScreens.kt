@@ -50,11 +50,15 @@ data class SettingsScreenEntry(
 
 /**
  * The settings hierarchy: the root page ([SettingsActivity] with an argument-less [SettingsActivity.SettingsFragment])
- * lists [all] in order, each opening a [SettingsActivity.SettingsFragment] for its XML. Every screen is hosted by
+ * starts with the setup wizard and lists [all] in order, each opening a [SettingsActivity.SettingsFragment] for its XML. Every screen is hosted by
  * that fragment; open one directly (optionally scrolled to a key) with
  * [SettingsActivity.intentFor].
  */
 object SettingsScreens {
+
+    /** D-672: key and glyph of the root page's first row, which starts the setup wizard and belongs to no screen. */
+    const val WIZARD_KEY = "onboarding_replay"
+    const val WIZARD_GLYPH = "➤"
 
     private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
 
