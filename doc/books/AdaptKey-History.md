@@ -33751,3 +33751,14 @@ beim Ersetzen von "de" ein "example. Com". Die Großschreibung des ersetzten Wor
 teilweise markierten Wort falschen Text ersetzen.
 
 **Gerätebestätigung (2026-12-28):** Der Nutzer: "Alles ist in einem frischen Paket erfolgreich getestet."
+
+
+## §714 - D-415: Fokus-Aufgeben erneut geprüft, AccessibilityService abgelehnt (ohne Codeänderung)
+
+Der Nutzer wollte wissen, ob sich der Cursor nicht doch wieder aus einem Feld entfernen lässt. §336 bleibt richtig: Über die
+`InputConnection` geht es nicht. Damals nicht betrachtet wurde ein AccessibilityService, der auf dem fokussierten Feld
+`ACTION_CLEAR_FOCUS` ausführt. Laut Quellcode sollte das bei klassischen Views, Jetpack Compose und Chromium wirken, bei Flutter nicht.
+Auf einem Gerät getestet wurde es nicht. `TAB` und Pfeiltasten sind kein Ersatz, sie schieben den Fokus oft nur ins nächste Textfeld (D-401).
+
+**Entscheidung des Nutzers (2026-12-28):** Wird nicht gebaut. Die Funktion ist nicht wichtig genug, um mit einer solchen Berechtigung
+Vertrauen zu riskieren.

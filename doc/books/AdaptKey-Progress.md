@@ -3467,7 +3467,7 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
     logs, not guessed.
 
 - **D-414 [Manual Reclaim Button] - RESOLVED (§337, v1.0.89) for the Reclaim half; the Cycle half explicitly shelved by the user (revisit only on a genuinely new concept, not tracked as backlog).** Full record in History §337.
-- **D-415 [Focus Surrender (Declined)] - WON'T FIX (device-confirmed, 2026-09-01): KEYCODE_BACK does nothing, IME_ACTION_DONE only hides the keyboard - focus itself is retained either way.** Full record in History §335/§336.
+- **D-415 [Focus Surrender (Declined)] - WON'T FIX (device-confirmed, 2026-09-01): KEYCODE_BACK does nothing, IME_ACTION_DONE only hides the keyboard - focus itself is retained either way.** Re-examined 2026-12-28: an AccessibilityService (`ACTION_CLEAR_FOCUS`) would probably work, but the user declined it - not important enough to risk trust with such a permission. Full record in History §335/§336/§714.
 - **D-416 [Auto-Space Delayed] - RESOLVED (§333): A-12's eager auto-space replaced with the deferred model ("hat sich extrem bewährt und wird bleiben" - no return path kept; the plan + rollback docs deleted once superseded).** Full record in History §333.
 - **D-418 [Visual Hint (Open)] - OPEN, low priority, not started (2026-09-01).** A genuine in-text visual cue for D-416's deferred
   space/caps state (as opposed to the space-key dot that shipped) - user's own explicit call: "nicht so

@@ -473,7 +473,7 @@ Conventions:
 | D-413 | Download Mechanics (New) | (download directory control, spec §30) - RESOLVED, mechanism changed by D-413 (see below) |
 | D-414 | Manual Reclaim Button | RESOLVED (§337, v1.0.89) for the Reclaim half; the Cycle half explicitly shelved, not merely |
 | ↳ D-414-followup | Reclaim Chip in the Bar | follows the base number |
-| D-415 | Focus Surrender (Declined) | WON'T FIX (device-confirmed, 2026-09-01) |
+| D-415 | Focus Surrender (Declined) | WON'T FIX (device-confirmed, 2026-09-01); AccessibilityService route declined by the user 2026-12-28 (§714) |
 | D-416 | Auto-Space Delayed | RESOLVED (§333, see History.md for the full account) |
 | ↳ D-416-followup | Indicator Deletion + Materialisation Gap | follows the base number |
 | D-417 | 2-Key Popup Order | reorder the `2` key's popup - apostrophe ahead of the superscript |
