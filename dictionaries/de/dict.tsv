@@ -735,7 +735,6 @@ zählen	2735	VERB
 genau	7528	ADJECTIVE
 nimmt	2732	VERB	nehmen
 Kirchen	2728	NOUN	Kirche
-mathrm	2727	OTHER
 heiligen	2719	NOUN,ADJECTIVE,VERB
 unterschiedliche	2715	ADJECTIVE	unterschiedlich
 selben	2715	OTHER
@@ -1307,7 +1306,6 @@ Themen	1649	NOUN	Thema
 Handel	1645	NOUN,PROPER_NOUN
 Tagen	4042	NOUN,VERB
 parallel	1643	ADJECTIVE
-frac	1643	OTHER
 Staates	1641	NOUN	Staat
 Masse	1641	NOUN
 Nr	3608	NOUN
@@ -1381,7 +1379,6 @@ Nacht	3884	NOUN
 verlassen	1569	ADJECTIVE,VERB
 Architektur	1568	NOUN
 schreiben	4604	NOUN,VERB
-vec	1562	OTHER
 weiß	1561	NOUN,ADJECTIVE,VERB
 Linien	1561	NOUN	Linie
 Eltern	4674	NOUN
@@ -2304,7 +2301,6 @@ Söhne	944	NOUN	Sohn
 Schauspieler	944	NOUN
 Forscher	943	NOUN
 Star	943	NOUN,PROPER_NOUN
-tfrac	943	OTHER
 Fahrzeuge	942	NOUN	Fahrzeug
 beschäftigte	942	NOUN,ADJECTIVE,VERB
 scheiterte	941	VERB	scheitern
@@ -3439,7 +3435,6 @@ abgebaut	627	ADJECTIVE,VERB	abbauen
 Löwen	626	NOUN,PROPER_NOUN
 solches	626	ADJECTIVE,OTHER	solch
 angeordnet	626	ADJECTIVE,VERB	anordnen
-mathbb	625	OTHER
 Zeichnungen	625	NOUN	Zeichnung
 derartige	624	ADJECTIVE	derartig
 fehlt	1546	VERB	fehlen
@@ -4039,7 +4034,6 @@ Abstimmung	533	NOUN
 staatlich	533	ADJECTIVE
 Gefängnis	533	NOUN
 ausgelöst	533	ADJECTIVE,VERB	auslösen
-sqrt	533	OTHER
 anstatt	532	OTHER
 behauptet	532	ADJECTIVE,VERB	behaupten
 Geistes	532	NOUN	Geist
@@ -5774,7 +5768,6 @@ Gläubigen	359	NOUN,ADJECTIVE	Gläubige
 Basketball	359	NOUN
 Abwehr	359	NOUN
 hervorgegangen	359	ADJECTIVE,VERB	hervorgehen
-mathcal	359	OTHER
 Chromosomen	90	NOUN	Chromosom
 Standorten	359	NOUN	Standort
 Restaurants	359	NOUN	Restaurant
@@ -5881,7 +5874,6 @@ verbrannt	352	ADJECTIVE,VERB	verbrennen
 verteidigen	352	VERB
 Hoffmann	352	NOUN
 kB	352	OTHER
-overline	352	OTHER
 beibehalten	351	ADJECTIVE,VERB
 vereinfacht	351	ADJECTIVE,VERB	vereinfachen
 Motiven	351	NOUN	Motiv
@@ -6370,7 +6362,7 @@ Republikaner	321	NOUN
 retten	709	VERB
 Helligkeit	321	NOUN
 Bridge	321	NOUN
-rangle	321	VERB
+rangle	2	VERB
 Brando	321	NOUN,PROPER_NOUN
 durchzuführen	320	VERB	durchführen
 Orange	320	NOUN,ADJECTIVE
@@ -6410,7 +6402,6 @@ begrenzten	318	ADJECTIVE,VERB	begrenzen
 Tagebuch	318	NOUN
 Debatten	318	NOUN	Debatte
 Tisch	1024	NOUN
-operatorname	318	OTHER
 Herzogtums	51	NOUN	Herzogtum
 analogen	318	ADJECTIVE	analog
 Kurve	318	NOUN
@@ -6779,7 +6770,6 @@ Leonhard	297	NOUN
 Array	297	NOUN,OTHER
 Département	297	NOUN
 Türme	297	NOUN	Turm
-infty	297	OTHER
 Titan	296	NOUN
 trennte	296	VERB	trennen
 weißer	296	ADJECTIVE	weiß
@@ -7074,7 +7064,6 @@ Kombinationen	282	NOUN	Kombination
 Erklärungen	282	NOUN	Erklärung
 dünn	282	ADJECTIVE,VERB
 Substantiv	282	NOUN
-dotsc	282	OTHER
 Klagenfurt	282	NOUN
 Reichsstadt	282	NOUN
 Magdeburger	282	NOUN
@@ -8694,7 +8683,6 @@ Sojus	224	NOUN
 Brauch	516	NOUN,VERB
 Gazastreifen	224	NOUN
 Tel	547	NOUN
-approx	224	OTHER
 olympische	224	ADJECTIVE	olympisch
 Personalunion	224	NOUN
 Gnome	224	NOUN
@@ -8809,7 +8797,6 @@ rationale	220	ADJECTIVE	rational
 fossilen	220	ADJECTIVE	fossil
 Realisierung	220	NOUN
 Académie	220	NOUN,PROPER_NOUN
-circ	220	OTHER
 Faraday	220	NOUN,PROPER_NOUN
 Tiefebene	220	NOUN
 Bachs	220	NOUN	Bach
@@ -9071,7 +9058,6 @@ Inuit	35	NOUN	Inuk
 Pfarrei	212	NOUN
 Scharfschützen	82	NOUN	Scharfschütze
 Operette	212	NOUN
-leq	212	OTHER
 Raumstation	212	NOUN
 Elster	212	NOUN
 Sommerzeit	212	NOUN
@@ -9532,7 +9518,6 @@ Aktiengesellschaft	200	NOUN
 Kantate	200	NOUN
 Thematik	200	NOUN
 Blumen	468	NOUN	Blume
-mathbf	200	OTHER
 nachdenken	468	NOUN,VERB
 verwechselt	199	ADJECTIVE,VERB	verwechseln
 starkem	199	ADJECTIVE	stark
@@ -10057,7 +10042,6 @@ Disketten	48	NOUN	Diskette
 päpstliche	187	ADJECTIVE	päpstlich
 Homöopathie	187	NOUN
 Burgenland	187	NOUN
-ldots	187	OTHER
 einflussreichsten	80	ADJECTIVE	einflussreich
 Insolvenz	186	NOUN
 bediente	186	ADJECTIVE,VERB	bedienen
@@ -11316,7 +11300,6 @@ Fonds	422	NOUN
 ununterbrochen	162	ADJECTIVE
 Kai	365	NOUN
 Zinsen	488	NOUN	Zins
-rightarrow	162	OTHER
 Abendmahl	162	NOUN
 Segment	162	NOUN
 Gläubiger	162	NOUN,ADJECTIVE
@@ -12784,7 +12767,6 @@ Gehör	2452	NOUN,VERB
 Kondensator	140	NOUN
 anatomisch	140	ADJECTIVE
 AE	140	NOUN
-textstyle	140	OTHER
 Kurie	140	NOUN
 Berges	140	NOUN	Berg
 Kompatibilität	140	NOUN
@@ -13681,7 +13663,6 @@ Landesinneren	35	NOUN	Landesinneres
 überlagert	129	ADJECTIVE,VERB	überlagern
 Byron	129	NOUN,PROPER_NOUN
 Netzhaut	129	NOUN
-geq	129	OTHER
 Viskosität	129	NOUN
 Vornamenscharts	129	NOUN
 vorläufige	129	ADJECTIVE	vorläufig
@@ -13957,7 +13938,6 @@ Glanz	288	NOUN
 Tagebücher	126	NOUN	Tagebuch
 Body	126	NOUN,OTHER
 Trojaner	126	NOUN
-textcolor	126	OTHER
 Ringelnatz	126	NOUN,PROPER_NOUN
 IDE	126	NOUN
 Rechners	36	NOUN	Rechner
@@ -14066,7 +14046,6 @@ Molybdän	125	NOUN
 Ungleichung	125	NOUN
 Südafrikas	125	NOUN,PROPER_NOUN	Südafrika
 holsteinischen	125	ADJECTIVE	holsteinisch
-otimes	125	OTHER
 Qubits	9	NOUN	Qubit
 abschloss	124	VERB	abschließen
 Hauptgrund	124	NOUN
@@ -14151,7 +14130,6 @@ Herrnhuter	124	NOUN
 Gertrude	124	NOUN
 Vokabular	124	NOUN
 Globen	20	NOUN	Globus
-mapsto	124	OTHER
 Hauptinsel	124	NOUN
 Villeneuve	124	NOUN
 Zwickauer	124	NOUN
@@ -15501,7 +15479,6 @@ Untergruppen	48	NOUN	Untergruppe
 Wood	111	NOUN
 Arabern	111	NOUN	Araber
 Afrikaans	111	NOUN
-langle	111	OTHER
 verabreicht	111	ADJECTIVE,VERB	verabreichen
 ablehnen	252	VERB
 blockieren	111	VERB
@@ -15530,7 +15507,6 @@ Allende	111	NOUN,PROPER_NOUN
 VW	398	NOUN
 Riesling	111	NOUN
 Engeln	111	NOUN	Engel
-cdots	111	OTHER
 Gorillas	46	NOUN	Gorilla
 Lacan	111	NOUN,PROPER_NOUN
 beachte	110	VERB	beachten
@@ -15938,7 +15914,6 @@ kosmische	107	ADJECTIVE	kosmisch
 Scharon	107	NOUN,PROPER_NOUN
 Species	107	NOUN,OTHER
 Larry	107	NOUN,PROPER_NOUN
-neq	107	OTHER
 Absage	107	NOUN
 Mitgliederzahl	107	NOUN
 Reformationszeit	107	NOUN
@@ -17588,7 +17563,6 @@ Bündnisse	94	NOUN	Bündnis
 Fahrzeugs	94	NOUN	Fahrzeug
 vorschlug	94	VERB	vorschlagen
 vertauscht	94	ADJECTIVE,VERB	vertauschen
-subseteq	94	OTHER
 reformatorischen	26	ADJECTIVE	reformatorisch
 Urteils	94	NOUN	Urteil
 behaart	94	ADJECTIVE,VERB
@@ -17997,7 +17971,6 @@ Hawking	92	NOUN,PROPER_NOUN
 Riemen	92	NOUN
 Wasserfall	92	NOUN
 Hermannstadt	92	NOUN
-equiv	92	OTHER
 Kreisgebietsreform	92	NOUN
 Backsteingotik	92	NOUN
 Akupunktur	92	NOUN
@@ -18222,7 +18195,6 @@ Sitzplätze	90	NOUN	Sitzplatz
 Klimawandels	90	NOUN	Klimawandel
 ausreicht	90	VERB	ausreichen
 Steigung	90	NOUN
-lim	90	OTHER
 Dichtern	90	NOUN	Dichter
 Domes	90	NOUN	Dom
 auszeichnen	90	VERB
@@ -18355,7 +18327,6 @@ proklamiert	89	ADJECTIVE,VERB	proklamieren
 Todesfällen	89	NOUN	Todesfall
 Fürsorge	89	NOUN
 unterer	89	ADJECTIVE	unter
-underline	89	OTHER
 Stifter	89	NOUN
 fossil	89	NOUN,ADJECTIVE
 ausgezeichneten	89	ADJECTIVE	auszeichnen
@@ -21787,7 +21758,6 @@ Bildmitte	72	NOUN
 Regierungspräsidenten	72	NOUN	Regierungspräsident
 Qubit	72	NOUN
 Gian	72	NOUN,PROPER_NOUN
-setminus	72	OTHER
 Musculus	72	NOUN
 Bohrung	72	NOUN
 Konvektion	72	NOUN
@@ -23757,7 +23727,6 @@ Klick	198	NOUN,VERB
 Bundesgericht	64	NOUN
 Privatsender	64	NOUN
 Salpeter	64	NOUN
-subset	64	OTHER
 Guardian	64	NOUN
 Zivilrecht	64	NOUN
 Transmission	64	NOUN
@@ -24646,7 +24615,6 @@ Kunstmarkt	61	NOUN
 Gerichtes	61	NOUN	Gericht
 PE	61	NOUN,PROPER_NOUN,OTHER
 Moosen	22	NOUN	Moos
-vartheta	61	OTHER
 verdoppeln	61	VERB
 Aristophanes	61	NOUN,PROPER_NOUN
 Sud	61	NOUN
@@ -26006,7 +25974,6 @@ Haftbefehl	167	NOUN
 Gewalten	26	NOUN	Gewalt
 geflügelte	57	ADJECTIVE	Flügeln
 Briefwahl	57	NOUN
-emptyset	57	OTHER
 kommutativ	57	ADJECTIVE
 bandkeramischen	57	OTHER
 Zeitabschnitt	57	NOUN
@@ -31687,7 +31654,6 @@ Happening	44	NOUN
 getrenntgeschlechtig	44	ADJECTIVE
 Wake	44	NOUN
 Krebszellen	44	NOUN	Krebszelle
-smallmatrix	44	OTHER
 eingereichten	44	ADJECTIVE
 Alkibiades	44	NOUN,PROPER_NOUN
 Nutztiere	44	NOUN	Nutztier
@@ -31811,8 +31777,6 @@ Marktzins	44	NOUN
 Emder	44	NOUN,PROPER_NOUN
 Geruchssinn	44	NOUN
 Himmelskugel	44	NOUN
-lfloor	44	OTHER
-rfloor	44	OTHER
 ästhetischer	44	ADJECTIVE	ästhetisch
 Basistunnel	44	NOUN
 obendrein	116	OTHER
@@ -32341,7 +32305,6 @@ Extremismus	43	NOUN
 städtebaulich	43	ADJECTIVE
 Phantasien	43	NOUN	Phantasie
 Energietechnik	43	NOUN
-underbrace	43	OTHER
 Verantwortlichkeit	43	NOUN
 Stadtgraben	43	NOUN
 Pic	43	NOUN,PROPER_NOUN
@@ -33229,7 +33192,6 @@ Karen	108	NOUN	kar
 Ordensgemeinschaft	41	NOUN
 spröde	41	ADJECTIVE
 Standarddeutschen	7	NOUN,OTHER	Standarddeutsch
-longrightarrow	41	OTHER
 Tetraeders	6	NOUN	Tetraeder
 hergestelltes	41	ADJECTIVE	herstellen
 freisetzen	41	VERB
@@ -36654,7 +36616,6 @@ intravenöse	14	ADJECTIVE	intravenös
 nüchternen	36	ADJECTIVE	nüchtern
 Fleiß	36	NOUN
 Sehschärfe	36	NOUN
-mbox	36	OTHER
 Tubus	36	NOUN
 Élysées	36	NOUN,PROPER_NOUN
 Hausa	36	NOUN
@@ -37658,7 +37619,6 @@ Fondation	35	NOUN
 hydraulischen	35	ADJECTIVE	hydraulisch
 abzuschätzen	35	VERB	abschätzen
 Obergericht	35	NOUN
-forall	35	OTHER
 Trog	35	NOUN,VERB
 unruhigen	35	ADJECTIVE	unruhig
 Jamaat	35	NOUN,PROPER_NOUN
@@ -37799,7 +37759,6 @@ Keuschheit	35	NOUN
 Hogarth	35	NOUN,PROPER_NOUN
 Lesers	35	NOUN	Leser
 LV	76	NOUN,PROPER_NOUN
-mathit	35	OTHER
 zweiteilige	35	ADJECTIVE	zweiteilig
 Nachkriegsdeutschland	35	NOUN
 Klan	35	NOUN
@@ -41695,7 +41654,6 @@ Ramkhamhaeng	31	NOUN,PROPER_NOUN
 ang	30	OTHER
 ausgeschlossenen	30	ADJECTIVE	ausschließen
 hinreichender	30	ADJECTIVE	hinreichend
-Leftrightarrow	30	NOUN,PROPER_NOUN,OTHER
 herzuleiten	30	VERB	herleiten
 Drehbüchern	13	NOUN	Drehbuch
 Filmbranche	30	NOUN
@@ -42631,7 +42589,6 @@ Wehrs	10	NOUN	Wehr
 Karlstadt	30	NOUN
 Lobus	30	NOUN
 Tierversuche	30	NOUN	Tierversuch
-displaystyle	30	OTHER
 ausschliesslich	30	OTHER
 geschmückten	30	ADJECTIVE	schmücken
 KVG	30	NOUN,PROPER_NOUN
@@ -43758,7 +43715,6 @@ Niedersorbisch	29	NOUN,ADJECTIVE
 ukr	29	OTHER
 Phraseologismen	4	NOUN	Phraseologismus
 Cassegrain	29	NOUN,PROPER_NOUN
-widehat	29	OTHER
 ungeschriebenen	29	OTHER
 Wyborcza	29	NOUN,PROPER_NOUN
 Penicilline	4	NOUN	Penicillin
@@ -48291,7 +48247,6 @@ Volkseinkommen	25	NOUN
 Rohbau	25	NOUN
 Rodney	25	NOUN,PROPER_NOUN
 versenkten	25	ADJECTIVE,VERB	versenken
-uparrow	25	OTHER
 BS	59	NOUN,OTHER
 Schwarzwaldes	25	NOUN
 Grossteil	25	NOUN
@@ -50397,7 +50352,6 @@ salomonischen	8	ADJECTIVE	salomonisch
 Bernays	24	NOUN,PROPER_NOUN
 singende	24	ADJECTIVE
 Schulmedizin	24	NOUN
-mathfrak	24	OTHER
 Kohlenstoffverbindungen	5	NOUN	Kohlenstoffverbindung
 mundartlich	24	ADJECTIVE
 Notgeld	24	NOUN
@@ -50538,7 +50492,6 @@ POUM	24	NOUN,PROPER_NOUN
 kriegswichtige	5	ADJECTIVE	kriegswichtig
 Hagenau	24	NOUN,PROPER_NOUN
 Persephone	24	NOUN
-downarrow	24	OTHER
 Agata	24	NOUN,PROPER_NOUN
 Sachsenspiegel	24	NOUN
 Wissenschaftsrat	24	NOUN,PROPER_NOUN
@@ -53670,7 +53623,6 @@ Zöllner	54	NOUN
 Anhängsel	22	NOUN
 berittenen	22	ADJECTIVE	beritten
 gewesenen	28	ADJECTIVE
-tbinom	22	OTHER
 regulierte	22	ADJECTIVE,VERB	regulieren
 symptomatisch	22	ADJECTIVE
 Lösungsmittels	7	NOUN	Lösungsmittel
@@ -54540,7 +54492,6 @@ umkreiste	8	ADJECTIVE,VERB	umkreisen
 Augenschein	49	NOUN
 Mondgestein	21	NOUN
 Mohn	48	NOUN
-ddot	21	OTHER
 länglichen	21	ADJECTIVE	länglich
 Nitroglycerin	21	NOUN
 befindliches	21	ADJECTIVE	befindlich
@@ -55472,7 +55423,6 @@ Erschliessung	21	NOUN
 abzweigen	21	VERB
 Rankings	21	NOUN	Ranking
 Rotfuchs	21	NOUN
-leftarrow	21	OTHER
 Wiesel	21	NOUN
 weh	932	NOUN,ADJECTIVE,OTHER
 Encyclopædia	21	NOUN,PROPER_NOUN
@@ -59714,7 +59664,6 @@ Oberleitungen	19	NOUN	Oberleitung
 präzisere	19	ADJECTIVE	präzise
 Komtur	19	NOUN
 Überseehandel	19	NOUN
-varrho	19	OTHER
 gegensätzlich	19	ADJECTIVE
 Reserveoffizier	19	NOUN
 Überlappungen	19	NOUN
@@ -64341,7 +64290,6 @@ Kobayashi	17	NOUN,PROPER_NOUN
 Regolith	17	NOUN,PROPER_NOUN
 Girokonto	40	NOUN
 Marktwert	48	NOUN
-alignat	17	OTHER
 Fabrikgebäude	17	NOUN
 leistenden	17	ADJECTIVE
 fortbestehende	17	ADJECTIVE
@@ -66981,7 +66929,6 @@ Raspberry	43	NOUN,PROPER_NOUN,OTHER
 gleichmächtig	16	OTHER
 kontextfreie	3	ADJECTIVE	kontextfrei
 Experimentes	16	NOUN	Experiment
-rightsquigarrow	16	OTHER
 Mammakarzinom	16	NOUN
 Menopause	16	NOUN
 Händigkeit	16	NOUN
@@ -68101,7 +68048,6 @@ Missionsgesellschaft	16	NOUN
 Venezolaner	16	NOUN
 Einlösung	16	NOUN
 Grenzort	16	NOUN
-mathord	16	OTHER
 mieteten	16	VERB	mieten
 neobarocken	16	OTHER
 Sachwalter	16	NOUN
@@ -71063,8 +71009,6 @@ Oberkirche	15	NOUN
 Sterbedatum	15	NOUN
 lebhafter	15	ADJECTIVE	lebhaft
 Konkatenation	15	NOUN
-lbrace	15	OTHER
-rbrace	15	OTHER
 einfallendes	15	ADJECTIVE
 Denkrichtung	15	NOUN
 Großregionen	15	NOUN	Großregion
@@ -81279,7 +81223,6 @@ Langmuir	12	NOUN
 Gino	39	NOUN,PROPER_NOUN
 salzartige	12	OTHER
 Mendelevium	12	NOUN
-xrightarrow	12	OTHER
 vierfacher	12	OTHER	vierfach
 unreflektiert	12	ADJECTIVE
 Schichtungen	5	NOUN	Schichtung
@@ -86261,7 +86204,6 @@ Litwinow	12	NOUN,PROPER_NOUN
 Zargen	12	NOUN	Zarge
 Bogenstange	12	NOUN
 Bulbi	12	NOUN,OTHER
-vmatrix	12	OTHER
 Gabelbaum	12	NOUN
 aufblasbaren	12	ADJECTIVE	aufblasbar
 Melioration	12	NOUN
@@ -91238,7 +91180,6 @@ wiederzugewinnen	11	VERB	wiedergewinnen
 Antennendiagramm	11	NOUN
 Magnetrons	1	NOUN	Magnetron
 Antennengewinn	11	NOUN
-boldsymbol	11	OTHER
 Tatzeit	11	NOUN
 Götze	158	NOUN
 nachgeschlagen	11	ADJECTIVE,VERB	nachschlagen
@@ -96159,7 +96100,6 @@ Reichsgerichts	10	NOUN	Reichsgericht
 ergangene	10	OTHER
 GewStG	10	NOUN,PROPER_NOUN
 veräußerten	10	ADJECTIVE,VERB	veräußern
-scriptstyle	10	OTHER
 Strahlungs	4	NOUN	Strahlung
 Gasfüllung	10	NOUN
 kinematischen	10	ADJECTIVE
@@ -97874,7 +97814,6 @@ Klumpp	10	NOUN,PROPER_NOUN
 Stockmaß	10	NOUN
 Großsäuger	10	NOUN
 Besetzungszahlen	10	NOUN
-stackrel	10	OTHER
 enharmonische	10	OTHER
 gekapselt	4	ADJECTIVE,VERB	Kapseln
 Steuerfunktionen	10	NOUN
@@ -97947,7 +97886,6 @@ Radarsensoren	10	NOUN
 Phased	10	NOUN,PROPER_NOUN
 Ramsee	10	NOUN,PROPER_NOUN
 Konversen	3	NOUN,ADJECTIVE	Konverse
-overset	10	OTHER
 námestie	10	OTHER
 Madschlis	10	NOUN,PROPER_NOUN
 Matamoros	10	NOUN
@@ -100504,7 +100442,6 @@ mitverursacht	9	VERB
 Oberflächenbeschaffenheit	9	NOUN
 Reflexionseigenschaften	9	NOUN
 gleichschenklig	9	ADJECTIVE
-subsetneq	9	OTHER
 Zartheit	9	NOUN
 mitprägen	9	VERB
 Madeleines	9	NOUN
@@ -111953,7 +111890,6 @@ Plenarvortrag	8	NOUN,PROPER_NOUN
 Leendert	8	NOUN,PROPER_NOUN
 katalytischer	3	ADJECTIVE	katalytisch
 Leonor	8	NOUN,PROPER_NOUN
-ddagger	8	OTHER
 Effektoren	8	NOUN
 allosterische	8	OTHER
 Hinreaktion	8	NOUN,PROPER_NOUN
@@ -207907,7 +207843,7 @@ holzwerken	5	NOUN,VERB
 Holzwerker	5	NOUN
 Juniordepot	5	NOUN
 Kurswachstum	5	NOUN
-LLM	5	NOUN
+LLM	200	NOUN
 Lastkurve	5	NOUN
 Laternenbasteln	5	NOUN
 MQTT	5	NOUN
@@ -208071,7 +208007,7 @@ Holzwerkers	1	NOUN	Holzwerker
 Jars	2	NOUN	Jar
 Juniordepots	1	NOUN	Juniordepot
 Kurswachstums	1	NOUN	Kurswachstum
-LLMs	1	NOUN	LLM
+LLMs	40	NOUN	LLM
 Lastkurven	1	NOUN	Lastkurve
 Laternenbastelns	1	NOUN	Laternenbasteln
 Leerraums	1	NOUN	Leerraum

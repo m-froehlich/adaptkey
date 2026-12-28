@@ -11,6 +11,7 @@ import de.froehlichmedia.adaptkey.dictionary.WordFamilies
 import de.froehlichmedia.adaptkey.dictionary.WordForm
 import de.froehlichmedia.adaptkey.dictionary.WordFormsResult
 import de.froehlichmedia.adaptkey.language.CaseProbe
+import de.froehlichmedia.adaptkey.suggestion.Acronym
 import de.froehlichmedia.adaptkey.suggestion.Suggestion
 import java.util.Optional
 import java.util.concurrent.ConcurrentHashMap
@@ -226,6 +227,7 @@ class CasusEngine private constructor(
         /**
          * Puts the suggestions into the right form. Every word family is offered once, in its best place. In a language that keeps
          * the other forms, the right one is placed before them instead, and predictions stay as they are.
+         * An acronym always stays, with the right form after it: "llm" typed after "für" offers "LLM", then "LLMs".
          *
          * @param suggestions the suggestions, the best one first
          * @param typed what the user has typed of the word so far, empty for a prediction. A form that takes back typed letters
@@ -242,6 +244,9 @@ class CasusEngine private constructor(
             val result = LinkedHashMap<String, Suggestion>()
             val changes = HashMap<String, String>()
             for (suggestion in suggestions) {
+                if (!keepsOtherForms && Acronym.isAcronymish(suggestion.word)) {
+                    result.putIfAbsent(suggestion.word.lowercase(), suggestion)
+                }
                 val right = rightForm(suggestion.word)
                 val fits = right != null && (right.text.startsWith(typed, ignoreCase = true) || right.lexeme.lemma.startsWith(typed, ignoreCase = true))
                 val word = if (right != null && fits) right.text else suggestion.word

@@ -809,6 +809,18 @@ class DictionarySuggestionProviderTest {
     }
     
     @Test
+    fun `D-558 a known acronym never competes and keeps its exact-match rank`() {
+        val acronymProvider = localProvider(
+            WordEntry("LLM", 5L, setOf(PartOfSpeech.NOUN)),
+            WordEntry("LLMs", 1L, setOf(PartOfSpeech.NOUN)),
+            WordEntry("lim", 90L, setOf(PartOfSpeech.OTHER))
+        )
+        assertNull(acronymProvider.competingLowercaseWord("llm"))
+        assertNull(acronymProvider.competingLowercaseWord("llms"))
+        assertEquals("LLM", acronymProvider.suggestionsFor("llm", null, includeExpensiveFallbacks = true).first().word)
+    }
+    
+    @Test
     fun `D-558 the canonical capital form sinks below its lowercase competitor in the deferred ranking`() {
         val competitorProvider = localProvider(
             WordEntry("Dur", 10L, setOf(PartOfSpeech.NOUN)),

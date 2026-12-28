@@ -1391,6 +1391,11 @@ class DictionarySuggestionProvider(
         if (!(pos.isNotEmpty() && pos.all { it == PartOfSpeech.NOUN || it == PartOfSpeech.PROPER_NOUN })) {
             return null
         }
+        // The capitals of a known acronym are its spelling, not a rule-3 decision, and the commit restores them before
+        // it asks this gate. So "lim" must not take the "LLM" chip away from a typed "llm".
+        if (store.entryOf(token)?.word?.let(Acronym::isAcronymish) == true) {
+            return null
+        }
         val folded = diacriticFolding.fold(token)
         var best: String? = null
         var bestFrequency = 0L

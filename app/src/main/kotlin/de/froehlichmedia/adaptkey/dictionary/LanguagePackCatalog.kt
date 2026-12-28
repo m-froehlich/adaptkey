@@ -708,8 +708,8 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: 14,950 everyday words that were missing, so that autocorrect changed them ("drinnen" to "dringen"). Numbers and
             // decisions: `AdaptKey-Dictionary.md`. Version 77 adds "Zwischenstand", version 78 "Zwischensumme" and
-            // "Bearbeitungsstand".
-            version = 78,
+            // "Bearbeitungsstand". Version 79 raises "LLM" and removes 64 LaTeX commands such as "lim".
+            version = 79,
             quality = 68,
             dataLevel = LanguagePackDataLevel.WORD_FORMS,
             // D-600: German is the base-notice reference - it has every German-booked core class by

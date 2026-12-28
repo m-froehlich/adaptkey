@@ -191,3 +191,11 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
   request with its family as pack version 77. Build published packs with `build_pack.py`; the old `de/build_zip.py` leaves out the data level.
 - **Added next,** as pack version 78, again on the user's request: "Zwischensumme" and "Bearbeitungsstand" with their families, found while adding
   "Zwischenstand".
+
+### 2026-12-28 — "LLM" raised, "lim" removed (D-558, D-694)
+- **Found by:** the user's report that the "LLM" chip often disappears. "lim" (90) next to "LLM" (5) made a typed "llm" look like a slip.
+- **Changed,** as pack version 79: "LLM" 5 -> 200, "LLMs" 1 -> 40, by hand, since the sources are older than the word's spread. "lim" is gone:
+  it came from the formulas of Wikipedia (`\lim`) and is no German word.
+- **Also removed,** on the user's decision: 63 more LaTeX commands from the same formulas ("mathrm" 2727, "frac" 1643, "vec", "tfrac", "mathbb").
+  "rangle" stays as a form of "rangeln", but with 2 instead of 321.
+- **Kept:** commands that are also words or usual abbreviations ("log", "cos", "arctan", "color", "right", "partial"), with their frequencies.

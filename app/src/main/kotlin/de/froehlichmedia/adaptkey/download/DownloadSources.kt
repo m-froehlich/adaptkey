@@ -39,7 +39,7 @@ object DownloadSources {
     
     /** The language packs. The checksums are written by `dictionaries/pack_checksum.py`. */
     val PACKS: Map<Language, Download> = mapOf(
-        Language.GERMAN to pack("de", "bc33f92c450c5b15736d2eb8acef4d2fb3f57d447d8d58d1bb35aafa4424f1f2"),
+        Language.GERMAN to pack("de", "8316f5dda8f9d10c1d9ffd8216bb81d8a9055227aa353b4ac3a3d1967be80969"),
         Language.GREEK to pack("el", "86c4f3a4901bb24e7bf00163f253b9744cfde20a12bdce2582b99739cf8d31da"),
         Language.FRENCH to pack("fr", "6614bff148e91907d70cd56816466ea5eb1165c7d6c8fe227c59c01e46529ebe"),
         Language.SPANISH to pack("es", "d1995f984d0ebdc965cf3d3bee075c079115fc9d29a277c710a0666d31468955"),

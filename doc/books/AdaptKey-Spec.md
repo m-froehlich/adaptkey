@@ -1935,6 +1935,8 @@ exists and is scored one fuzzy-decay step down, so "dir" ranks above "Dur" while
 and the S-06 pending pair (the verbatim "keep as typed" chip exists only for a pending replacement) is
 correctly absent, since the commit side now applies no change for such a token. Without a competitor
 nothing changes: "haus" still force-capitalises to "Haus" and the capital chip keeps its exact rank.
+A known acronym (`Acronym.isAcronymish`) has no competitor at all: its capitals are its spelling, and the commit restores them
+before this gate anyway (D-457/D-612). A typed "llm" keeps its "LLM" chip whatever lies next to it on the keyboard.
 
 D-457: a candidate word that is itself a deliberate all-caps acronym (`Acronym.isAcronym()`, D-403/
 D-404-followup - at least two letters, every one uppercase) is never touched by `capitalise()`'s own "no
@@ -4692,7 +4694,8 @@ That is every language but German and the five of D-698 below; in ten others the
   last part of a compound ("Testpaket" like "Paket", if "Test" is a word too) or from an ending that nearly always behaves the same
   ("-ung"). If two readings lead to different forms, or none is found ("Blorx"), the word stays as it is. The mini-LLM has no part in
   this, and nothing is stored: a better dictionary replaces the derivation by itself.
-- **One suggestion per word family**, in the right form and in the best place of the family.
+- **One suggestion per word family**, in the right form and in the best place of the family. Acronyms are the exception: the offered form
+  stays, and the right one follows it ("für llm" offers "LLM", then "LLMs").
 - **When it is asked:** once at every word end, except at a sentence start. The bar stands at once; the words change in their
   places when the answer arrives. The same answer serves the completions of the next word. Whoever taps into a word triggers one
   question about the text before it as soon as the caret has rested for a moment; typing on in the word keeps it. While a finger

@@ -116,6 +116,15 @@ class CasusEngineTest {
     }
     
     @Test
+    fun `an acronym stays, with the right form after it`() {
+        val (suggestions, changes) = answer("Das ist gut für", "Männer").apply(listOf(Suggestion("LLM", 2.0), Suggestion("Kind", 1.0)), "")
+        assertEquals(listOf("LLM", "LLMs", "Kinder"), suggestions.map { it.word })
+        assertEquals(mapOf("llms" to "LLM", "kinder" to "Kind"), changes)
+        assertEquals(listOf("LLM", "LLMs"), answer("Das ist gut für", "Männer").words("llm", "LLM", "LLMs"))
+        assertEquals(listOf("LLM"), answer("Das ist ein", "Mann").words("llm", "LLM"))
+    }
+    
+    @Test
     fun `typed letters are never taken back`() {
         assertEquals(listOf("Kinder"), answer("Ich sehe das", "Mann").words("Kinde", "Kinder"))
         assertEquals(listOf("Kind"), answer("Ich sehe das", "Mann").words("Kin", "Kinder"))
