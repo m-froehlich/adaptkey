@@ -38,11 +38,22 @@ class CalibrationProfileTest {
     @Test
     fun `QUICK shortens every hold window and every swipe distance`() {
         val values = CalibrationProfile.settingsFor(CalibrationProfile.QUICK)
-        assertEquals(220, values[SettingsStore.KEY_LONGPRESS_DELAY])
+        assertEquals(140, values[SettingsStore.KEY_LONGPRESS_DELAY])
         assertEquals(300, values[SettingsStore.KEY_DOUBLE_TAP_DELAY])
         assertEquals(85, values[SettingsStore.KEY_SPACE_SWIPE_SCALE])
         assertEquals(85, values[SettingsStore.KEY_FIELD_SWIPE_SCALE])
         assertEquals(350, values[SettingsStore.KEY_BACKSPACE_REPEAT_INITIAL_DELAY])
+    }
+    
+    @Test
+    fun `QUICK stays below and DELIBERATE above STANDARD for every key`() {
+        val standard = CalibrationProfile.settingsFor(CalibrationProfile.STANDARD)
+        val quick = CalibrationProfile.settingsFor(CalibrationProfile.QUICK)
+        val deliberate = CalibrationProfile.settingsFor(CalibrationProfile.DELIBERATE)
+        for ((key, value) in standard) {
+            assertTrue(key, quick.getValue(key) < value)
+            assertTrue(key, deliberate.getValue(key) > value)
+        }
     }
     
     @Test

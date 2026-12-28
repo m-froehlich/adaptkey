@@ -23,7 +23,7 @@ import android.content.Context
  * 
  * | Key | Standard | Deliberate | Quick |
  * |---|---|---|---|
- * | [SettingsStore.KEY_LONGPRESS_DELAY] | 200 | 500 | 220 |
+ * | [SettingsStore.KEY_LONGPRESS_DELAY] | 200 | 500 | 140 |
  * | [SettingsStore.KEY_DOUBLE_TAP_DELAY] (shared G-05/D-348/D-361 window) | 400 | 550 | 300 |
  * | [SettingsStore.KEY_SPACE_SWIPE_SCALE] | 100 % | 135 % | 85 % |
  * | [SettingsStore.KEY_FIELD_SWIPE_SCALE] | 100 % | 130 % | 85 % |
@@ -53,7 +53,7 @@ enum class CalibrationProfile {
             val (longPress, doubleTap, spaceScale, fieldScale, backspaceInitial) = when (profile) {
                 STANDARD -> listOf(200, 400, 100, 100, 400)
                 DELIBERATE -> listOf(500, 550, 135, 130, 600)
-                QUICK -> listOf(220, 300, 85, 85, 350)
+                QUICK -> listOf(140, 300, 85, 85, 350)
             }
             return mapOf(
                 SettingsStore.KEY_LONGPRESS_DELAY to longPress,
