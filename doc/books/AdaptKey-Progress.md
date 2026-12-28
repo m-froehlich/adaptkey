@@ -1278,6 +1278,11 @@ its note lives under Older Rounds). Never read this section in full - locate per
   the selection; `takeSelection` catches up for a key faster than the debounce. Found on the way: Shift and the page keys deleted the
   selected text, and glide typing and long-press letters could replace the wrong text when only a part of a word was selected.
   Tests: `SelectionShiftRoboTest`. Spec, "Addendum to G-05 - Shift for a Selection".
+- **D-700 [Email Addresses in Ordinary Fields] - IMPLEMENTED 2026-12-28 (1.6.30), device test open:** an `@` directly behind a word starts
+  address handling in every text field. `EmailTokenPolicy` reads it from the text before the caret, `commitAddressPart` commits verbatim,
+  `AddressLead` remembers what was typed since the start of a single-line field for the repair, `CredentialRanking.addressesFor` orders the
+  chips, also in real e-mail fields. No new strings or settings. Tests: `EmailAddressRoboTest`, `EmailTokenPolicyTest`, `AddressLeadTest`.
+  Plan `inline-email-addresses.md`, Spec E-02.
 
 - **D-679 [Download Bridge] - BUILT (1.6.24), tried on the device 2026-12-28 except for minutes in the background:** language packs and the mini-LLM can be downloaded through an
   installed bridge such as Fetchling. The AIDL files in `app/src/main/aidl` are Fetchling's contract, unchanged; `BridgeClient` and

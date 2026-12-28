@@ -59,4 +59,24 @@ object CredentialRanking {
             .map { it.key }
             .take(limit)
     }
+    
+    /**
+     * D-700: the completions of an address whose `@` has been typed: the whole addresses that start like it, then the local part
+     * with the user's own domains (see [emailDomainsFor]). A rare address is thus found although its domain is rare.
+     *
+     * @param entries every learned credential entry
+     * @param typed the address as typed so far, including the `@`
+     * @param limit the maximum number of addresses to return
+     *
+     * @return the addresses without duplicates and without [typed] itself
+     */
+    fun addressesFor(entries: List<CredentialEntry>, typed: String, limit: Int): List<String> {
+        if (limit <= 0) {
+            return emptyList()
+        }
+        val localPart = typed.substringBefore('@')
+        val whole = suggestionsFor(entries, typed, entries.size)
+        val completed = emailDomainsFor(entries, typed.substringAfter('@'), entries.size).map { "$localPart@$it" }
+        return (whole + completed).filterNot { it.equals(typed, ignoreCase = true) }.distinctBy { it.lowercase() }.take(limit)
+    }
 }

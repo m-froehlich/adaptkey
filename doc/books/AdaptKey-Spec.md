@@ -2906,6 +2906,23 @@ own ccTLD, `.net`, `.org`) with the ccTLD pre-selected at the popup's centred po
 only a plain glyph (never the language label) and the language-switch swipe (G-01) is disabled on it. All
 fragments commit verbatim: no autocorrect, no §6 capitalisation, no learning, and Shift is never auto-armed.
 
+### E-02 - E-Mail Addresses in Ordinary Fields
+D-700: many fields expect an e-mail address without declaring it. In every ordinary text field, an `@` typed directly behind a
+letter, a digit or one of `._%+-` therefore starts an address, at any position in the text. A mention (`@peter`) does not.
+
+- **Extent:** the address goes on as long as letters, digits, `.` and `-` follow. This is read from the text before the caret, so it
+  also holds after a backspace or a caret move. Any other character ends it and behaves as usual: `a@x.de,` owes a space before the
+  next word, `max@web.de?` arms Shift.
+- **Inside an address**, including the word directly before the `@`: verbatim, no autocorrect, no capital, no automatic space, no
+  learning. Glide typing is off. The bottom row stays as it is.
+- **A period behind an address** may continue it, so it owes no space. The double-space period (D-670) writes the space at once there.
+- **Repair at the start of a single-line field:** if everything typed so far belongs to the local part, the `@` takes back
+  autocorrections, automatic capitals, automatic spaces and what was learned: `Eva. Mustermann` becomes `eva.mustermann@`. A capital
+  typed on purpose stays. A typed space, an edit or a caret move in between ends this. Multi-line fields are never repaired, since
+  `Danke.max@web.de` at the start of a message looks the same.
+- **Bar:** saved addresses as in P-02, with contacts if P-03 is on. Nothing in incognito and password fields. A freely typed address is not
+  saved; an accepted one counts, unless P-04 forbids it.
+
 ---
 
 ## 11. URL Mode
@@ -2932,7 +2949,8 @@ Username/email values typed into a detected login field are learned immediately 
 credential store entirely separate from the ordinary dictionary; while such a field is focused, its
 suggestions are drawn exclusively from this store, bypassing the ordinary dictionary/tier-1/tier-3 pipeline.
 A password field is never learned from and never offered suggestions, unconditionally. After `@` in an
-email-shaped login field, live frequency-ranked domain completion is offered from previously seen domains.
+email-shaped login field, the matching saved addresses are offered, then the typed local part with previously seen domains, both
+ranked by frequency (D-700).
 
 ### P-03 - Opt-In Contact-Derived Email Suggestions *(default off)*
 When enabled, on-device contacts are read live (never persisted) to widen email-suggestion ranking. The

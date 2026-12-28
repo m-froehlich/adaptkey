@@ -92,4 +92,19 @@ class CredentialRankingTest {
         
         assertEquals(2, CredentialRanking.emailDomainsFor(entries, "", 2).size)
     }
+    
+    @Test
+    fun `addressesFor puts whole addresses before domains, without duplicates and without the typed one`() {
+        val entries = listOf(
+            CredentialEntry("max@rare.org", LoginFieldKind.EMAIL, 1L),
+            CredentialEntry("max@web.de", LoginFieldKind.EMAIL, 2L),
+            CredentialEntry("eva@gmail.com", LoginFieldKind.EMAIL, 9L)
+        )
+        
+        assertEquals(listOf("max@web.de", "max@rare.org", "max@gmail.com"), CredentialRanking.addressesFor(entries, "max@", 10))
+        assertEquals(listOf("max@web.de"), CredentialRanking.addressesFor(entries, "max@", 1))
+        assertEquals(listOf("tim@rare.org"), CredentialRanking.addressesFor(entries, "tim@r", 10))
+        assertTrue(CredentialRanking.addressesFor(entries, "Max@web.de", 10).isEmpty())
+        assertTrue(CredentialRanking.addressesFor(entries, "max@", 0).isEmpty())
+    }
 }

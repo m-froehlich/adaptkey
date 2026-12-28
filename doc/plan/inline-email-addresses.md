@@ -1,6 +1,7 @@
 # AdaptKey — Plan: E-Mail Addresses in Ordinary Text Fields (D-700)
 
-**Status: OPEN — plan created 2026-12-28 (D-700). All calls are settled, nothing is implemented.**
+**Status: OPEN — plan created 2026-12-28 (D-700). Implemented 2026-12-28 (1.6.30),
+the device test is open.**
 
 Origin: the user's observation that many fields expecting an e-mail address are not declared as one, so
 autocorrect, learning, capitals and the space after a period all apply to the address.
@@ -161,8 +162,6 @@ No new strings, settings or backup changes.
 
 **Order:** steps 1 to 3 first, they are useful alone. Then 5, then 4 as the riskiest part.
 
-**Overlap:** D-699 is in progress, uncommitted, and changes the same functions. Start after it is committed.
-
 ---
 
 ## 5. Tests
@@ -186,6 +185,7 @@ No new strings, settings or backup changes.
 ## 6. Accepted limits
 
 - In a multi-line field, or behind other text, `max.mustermann@` stays `Max. Mustermann@`.
+- The repair needs an unbroken run: a backspace over a period, hyphen or digit already typed, or a caret move, ends it.
 - After an address that ends a sentence (`max@web.de.`), the space must be typed.
 - Before the `@` nothing indicates an address, so the bar shows ordinary suggestions until then.
 - Editing the local part of a finished address is not recognised, because the `@` is behind the caret.

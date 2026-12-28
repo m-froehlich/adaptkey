@@ -73,9 +73,11 @@ import de.froehlichmedia.adaptkey.capitalisation.CasingRulesRegistry
 import de.froehlichmedia.adaptkey.capitalisation.SentenceBoundary
 import de.froehlichmedia.adaptkey.capitalisation.ShiftGrace
 import de.froehlichmedia.adaptkey.capitalisation.WordEndShift
+import de.froehlichmedia.adaptkey.credential.AddressLead
 import de.froehlichmedia.adaptkey.credential.CredentialEntry
 import de.froehlichmedia.adaptkey.credential.CredentialRanking
 import de.froehlichmedia.adaptkey.credential.CredentialStore
+import de.froehlichmedia.adaptkey.credential.EmailTokenPolicy
 import de.froehlichmedia.adaptkey.credential.LoginFieldDetector
 import de.froehlichmedia.adaptkey.diagnostics.DiagnosticLog
 import de.froehlichmedia.adaptkey.credential.LoginFieldKind
@@ -886,6 +888,20 @@ class AdaptKeyService : InputMethodService() {
     // for the current field completes (or was never started); never persisted - see the class's own KDoc
     // reference to D-191 in AdaptSettings.
     private var contactEmailCache: List<String>? = null
+    
+    // D-700: an e-mail address typed in an ordinary field, see EmailTokenPolicy. addressActive is only the last answer for what
+    // the bar and the glide gate show; everything that changes text asks addressBefore().
+    private var addressActive = false
+    private var addressContactsRequested = false
+    private val addressLead = AddressLead<LearnRecord>()
+    private var addressLeadPossible = false
+    
+    // D-700: what the commits have learned since the outermost finalizeAndCommit started, for addressLead.
+    private val commitLearnRecords: MutableList<LearnRecord> = ArrayList()
+    
+    // D-700: whether Shift was armed by a press, and whether the composing word got its capital without one.
+    private var shiftPressed = false
+    private var tokenAutoCapital = false
     private val contactsExecutor = Executors.newSingleThreadExecutor()
     
     // Address-book names as in-memory known words (d191_contact_names_enabled): one lexicon shared by the
@@ -3161,8 +3177,9 @@ class AdaptKeyService : InputMethodService() {
         // arm skipped, long-press-fired strands committing) is scoped to the session where the loss
         // was actually observed, and a HEALTHY field re-enables the full feature set.
         keyboardView?.touchUpLossDetected = false
-        glideFieldAllowed = loginFieldKind == LoginFieldKind.NONE && !urlMode && !emailMode && !noSuggestionsField
-        keyboardView?.glideFieldAllowed = glideFieldAllowed
+        addressActive = false
+        shiftPressed = false
+        refreshGlideFieldAllowed()
         credentialCaptured = false
         credentialModeManuallyActivated = false
         credentialSnapshot.setLength(0)
@@ -3176,6 +3193,12 @@ class AdaptKeyService : InputMethodService() {
         // re-loaded from scratch only for a genuine EMAIL field, never per keystroke - see
         // loadContactEmailsAsync's own KDoc.
         contactEmailCache = null
+        addressContactsRequested = false
+        addressLead.close()
+        commitLearnRecords.clear()
+        val inputType = info?.inputType ?: 0
+        addressLeadPossible = !isPasswordField && inputType and InputType.TYPE_MASK_CLASS == InputType.TYPE_CLASS_TEXT &&
+            inputType and (InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_IME_MULTI_LINE) == 0
         if (loginFieldKind == LoginFieldKind.EMAIL) {
             loadContactEmailsAsync()
         }
@@ -4122,9 +4145,8 @@ class AdaptKeyService : InputMethodService() {
      * while typing a password would be a pointless information leak, and this feature never learns from
      * one anyway (see [captureCredentialIfLoginField]). A username/email field shows the saved credential
      * list instead of the ordinary dictionary - a normal word is never something the user would want to
-     * type here. Once the value typed so far in an email field contains `@`, the list switches to the
-     * user's own most-used domains completing the address instead of matching whole saved addresses,
-     * since the local part is already fixed and only the domain is still open.
+     * type here. Once the value typed so far in an email field contains `@`, the user's own most-used
+     * domains completing the address follow the matching saved addresses (D-700).
      * 
      * Reads the field's own text via [InputConnection.getTextBeforeCursor] rather than [composing]:
      * [commitVerbatimFieldFragment] commits every `.`/`@`/`-`/`_` as its own delimiter, so `composing` alone
@@ -4159,9 +4181,7 @@ class AdaptKeyService : InputMethodService() {
         val entries = mergedCredentialEntries()
         val atIndex = input.indexOf('@')
         val values = if (loginFieldKind == LoginFieldKind.EMAIL && atIndex >= 0) {
-            val localPart = input.substring(0, atIndex)
-            val domainPrefix = input.substring(atIndex + 1)
-            CredentialRanking.emailDomainsFor(entries, domainPrefix, config.maxSuggestions).map { "$localPart@$it" }
+            CredentialRanking.addressesFor(entries, input, config.maxSuggestions)
         } else {
             CredentialRanking.suggestionsFor(entries, input, config.maxSuggestions)
         }
@@ -4170,6 +4190,138 @@ class AdaptKeyService : InputMethodService() {
             .map { SuggestionController.DisplayItem(it, SuggestionController.Kind.CREDENTIAL, it) }
         setSuggestionBarItems(items)
         suggestionBar?.visibility = View.VISIBLE
+    }
+    
+    /**
+     * D-700: the e-mail address being typed at the caret of an ordinary field. While a word is composing, this needs no editor read.
+     *
+     * @param ic the current input connection
+     *
+     * @return the address up to the caret, or null when there is none or the whole field has rules of its own
+     */
+    private fun addressBefore(ic: InputConnection): String? {
+        if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField) {
+            return null
+        }
+        return EmailTokenPolicy.addressBefore(textBeforeForAddress(ic))
+    }
+    
+    private fun textBeforeForAddress(ic: InputConnection): CharSequence {
+        return if (composing.isNotEmpty()) {
+            tokenContextBefore + composing.substring(0, composingCursor)
+        } else {
+            ic.getTextBeforeCursor(CREDENTIAL_LOOKBACK, 0) ?: ""
+        }
+    }
+    
+    /** D-700: whether [delimiter] is typed inside an address, starts one or ends its last part, so that nothing may be changed or learned. */
+    private fun commitsAddress(ic: InputConnection, delimiter: String): Boolean {
+        if (addressBefore(ic) != null) {
+            return composing.isNotEmpty() || delimiter.isNotEmpty() && delimiter.all(EmailTokenPolicy::isDomainChar)
+        }
+        return startsAddress(ic, delimiter)
+    }
+    
+    private fun startsAddress(ic: InputConnection, delimiter: String): Boolean {
+        return delimiter == "@" && loginFieldKind == LoginFieldKind.NONE && !urlMode && !noSuggestionsField &&
+            EmailTokenPolicy.startsAddress(textBeforeForAddress(ic))
+    }
+    
+    /**
+     * D-700: commits a part of an address exactly as typed. The address is no context for the words behind it.
+     *
+     * @param ic the current input connection
+     * @param delimiter the character behind the part
+     *
+     * @return the number of characters committed, see [finalizeAndCommit]
+     */
+    private fun commitAddressPart(ic: InputConnection, delimiter: String): Int {
+        val length = if (composing.isEmpty()) {
+            ic.commitText(delimiter, 1)
+            clearUndo()
+            delimiter.length
+        } else {
+            commitVerbatimFieldFragment(ic, delimiter)
+        }
+        pendingSuggestionSpace = false
+        previousWord = null
+        previousPreviousWord = null
+        hyphenChain.clear()
+        casus.forget()
+        clearSuggestions()
+        armShiftForNextWordUnlessOpener(ic, delimiter)
+        return length
+    }
+    
+    /**
+     * D-700: takes back what was changed and learned in front of an `@` that is about to be typed, if everything since the start of
+     * a single-line field belongs to the local part: "Max. Mustermann" becomes "max.mustermann" again.
+     */
+    private fun restoreTypedLocalPart(ic: InputConnection) {
+        if (!addressLeadPossible || composingCursor != composing.length || !startsAddress(ic, "@")) {
+            return
+        }
+        val shown = ic.getTextBeforeCursor(CREDENTIAL_LOOKBACK, 0)?.toString().orEmpty()
+        val typed = addressLead.typedUpTo(typedToken(), composing.toString(), shown)
+        addressLead.close()
+        if (typed == null || shown.length >= CREDENTIAL_LOOKBACK) {
+            return
+        }
+        typed.learned.asReversed().forEach {
+            unlearnWord(it)
+            recentLearnRecords.remove(it)
+        }
+        if (typed.text != shown) {
+            ic.beginBatchEdit()
+            try {
+                ic.finishComposingText()
+                clearComposing()
+                ic.deleteSurroundingText(shown.length, 0)
+                ic.commitText(typed.text, 1)
+            } finally {
+                ic.endBatchEdit()
+            }
+        }
+    }
+    
+    /** D-700: the composing word without a capital the user has not asked for. */
+    private fun typedToken(): String {
+        val word = composing.toString()
+        return if (tokenAutoCapital) word.replaceFirstChar { it.lowercaseChar() } else word
+    }
+    
+    private fun setAddressActive(active: Boolean) {
+        if (addressActive != active) {
+            addressActive = active
+            refreshGlideFieldAllowed()
+        }
+    }
+    
+    /**
+     * D-700: fills the bar with addresses while one is typed in an ordinary field, in place of words.
+     *
+     * @return false when no address is being typed, the bar is then untouched
+     */
+    private fun showAddressSuggestions(): Boolean {
+        val typed = currentInputConnection?.let { addressBefore(it) }
+        setAddressActive(typed != null)
+        if (typed == null) {
+            return false
+        }
+        clearSuggestions()
+        // Text of the address behind the caret would stay behind an accepted one.
+        if (incognitoEffective || isPasswordField || composingCursor < composing.length) {
+            return true
+        }
+        if (!addressContactsRequested) {
+            addressContactsRequested = true
+            loadContactEmailsAsync()
+        }
+        setSuggestionBarItems(
+            CredentialRanking.addressesFor(mergedCredentialEntries(), typed, config.maxSuggestions)
+                .map { SuggestionController.DisplayItem(it, SuggestionController.Kind.CREDENTIAL, it) }
+        )
+        return true
     }
     
     /** Resolves each contact name's dictionary membership per language off the main thread. */
@@ -4201,7 +4353,8 @@ class AdaptKeyService : InputMethodService() {
     /**
      * D-191: kicks off a background `ContactsContract` query for every address-book email (capped at
      * [CONTACT_EMAIL_LIMIT]), applied to [contactEmailCache] on the main thread once it completes - run
-     * once per EMAIL field focus (see `onStartInput`), never per keystroke, mirroring D-160's own
+     * once per EMAIL field focus (see `onStartInput`) or, D-700, at the first address in another field, never per keystroke,
+     * mirroring D-160's own
      * "not on the hot path" reasoning for an external, unpredictably-sized read (a large address book read
      * synchronously could jank the very moment a field gains focus). A no-op unless both the user's own
      * [AdaptSettings.contactsSuggestionsEnabled] preference and the actual live `READ_CONTACTS` grant are
@@ -4228,7 +4381,12 @@ class AdaptKeyService : InputMethodService() {
                     result.toList()
                 }.orEmpty()
             }.getOrElse { emptyList() }
-            handler.post { contactEmailCache = addresses }
+            handler.post {
+                contactEmailCache = addresses
+                if (addressActive) {
+                    showSuggestions()
+                }
+            }
         }
     }
     
@@ -4976,6 +5134,7 @@ class AdaptKeyService : InputMethodService() {
                                 reclaimSurroundingWord(ic, TapPoint(x, y, weight))
                             }
                             val ch = if (isWordLetter && isUpperArmed()) raw.uppercaseChar() else raw
+                            noteTokenStart()
                             // T-05 / D-39 / D-62: keeps composingFlags/composingTaps in lockstep and lands the new
                             // character at the logical edit point (the end, unless a reclaim left a tail after it).
                             insertComposingChar(ch, ambiguity.kind, TapPoint(x, y, weight))
@@ -5033,6 +5192,10 @@ class AdaptKeyService : InputMethodService() {
                             suppressNextReclaimSpaceReset = true
                             ic.deleteSurroundingText(1, 0)
                             handlePunctuationDelimiter(ic, '.')
+                            // D-700: a period may continue an address and so owes no space, but here a sentence has ended.
+                            if (addressActive) {
+                                finalizeAndCommit(ic, " ")
+                            }
                         } finally {
                             ic.endBatchEdit()
                         }
@@ -6204,6 +6367,7 @@ class AdaptKeyService : InputMethodService() {
                 reclaimSurroundingWord(ic, tap = null)
             }
             val upper = isUpperArmed()
+            noteTokenStart()
             for (ch in letters) {
                 composing.insert(composingCursor, if (upper) ch.uppercaseChar() else ch)
                 composingFlags.add(composingCursor, TapAmbiguity.NONE)
@@ -7578,11 +7742,11 @@ class AdaptKeyService : InputMethodService() {
     
     /**
      * D-516/G-09: re-derives the glide field gate from the current field kind/mode state and pushes
-     * it into the view. Called wherever the state it reads changes mid-field (the extra row's two
-     * toggles); onStartInput's own derivation mirrors this expression inline.
+     * it into the view. Called wherever the state it reads changes: at the field start, by the extra row's two
+     * toggles and, D-700, when an e-mail address begins or ends.
      */
     private fun refreshGlideFieldAllowed() {
-        glideFieldAllowed = loginFieldKind == LoginFieldKind.NONE && !urlMode && !emailMode && !noSuggestionsField
+        glideFieldAllowed = loginFieldKind == LoginFieldKind.NONE && !urlMode && !emailMode && !noSuggestionsField && !addressActive
         keyboardView?.glideFieldAllowed = glideFieldAllowed
     }
     
@@ -8028,11 +8192,26 @@ class AdaptKeyService : InputMethodService() {
             finalizeAndCommit(ic, raw.toString())
             return
         }
+        // D-700: inside an address nothing is owed and nothing ends. A character that ends one is handled as usual.
+        val insideAddress = addressBefore(ic) != null
+        val belongsToAddress = if (insideAddress) EmailTokenPolicy.isDomainChar(raw) else startsAddress(ic, raw.toString())
+        if (belongsToAddress) {
+            ic.beginBatchEdit()
+            try {
+                if (!insideAddress) {
+                    restoreTypedLocalPart(ic)
+                }
+                finalizeAndCommit(ic, raw.toString())
+            } finally {
+                ic.endBatchEdit()
+            }
+            return
+        }
         ic.beginBatchEdit()
         try {
             val lookback = if (composing.isEmpty()) ic.getTextBeforeCursor(2, 0)?.toString() ?: "" else ""
             val pendingMark = pendingSentenceMark(lookback)
-            val pending = pendingMark != null && !replacesSelection
+            val pending = pendingMark != null && !replacesSelection && !insideAddress
             val continuesRun = pending && raw in SENTENCE_PUNCTUATION
             val gluesDigit = pending && raw.isDigit() &&
                 PunctuationSpaceGlue.gluesDigit(
@@ -8106,9 +8285,24 @@ class AdaptKeyService : InputMethodService() {
         val startedAt = SystemClock.uptimeMillis()
         val outerTrace = commitPlanTrace
         commitPlanTrace = null
+        // D-700: the word as typed, for a later "@" at the start of a single-line field.
+        val context = if (composing.isEmpty()) null else tokenContextBefore
+        val word = typedToken()
+        val isWhole = composingCursor == composing.length
+        val learnedBefore = commitLearnRecords.size
         try {
-            return commitComposingToken(ic, delimiter, spaceInferred)
+            val length = commitComposingToken(ic, delimiter, spaceInferred)
+            if (addressLeadPossible) {
+                val learned = commitLearnRecords.drop(learnedBefore)
+                if (!isWhole || context != null && !addressLead.accepts(context) || !delimiter.all(EmailTokenPolicy::isLocalPartChar)) {
+                    addressLead.close()
+                } else {
+                    addressLead.add(context, word, delimiter, ic.getTextBeforeCursor(CREDENTIAL_LOOKBACK, 0)?.toString().orEmpty(), learned)
+                }
+            }
+            return length
         } finally {
+            commitLearnRecords.subList(learnedBefore, commitLearnRecords.size).clear()
             // One line per word commit that reached the correction chain: main-thread time of the whole
             // commit vs the background time of the plan it used.
             commitPlanTrace?.let { trace ->
@@ -8147,6 +8341,10 @@ class AdaptKeyService : InputMethodService() {
                 return delimiter.length
             }
             return commitVerbatimFieldFragment(ic, delimiter)
+        }
+        
+        if (commitsAddress(ic, delimiter)) {
+            return commitAddressPart(ic, delimiter)
         }
         
         if (composing.isEmpty()) {
@@ -9484,6 +9682,7 @@ class AdaptKeyService : InputMethodService() {
         composingTaps.clear()
         composingCursor = 0
         composingAnchor = -1
+        tokenAutoCapital = false
         tokenEndFollowerKnown = false
         // D-536: the pending glide word's whole point is its still-live composing preview - no
         // preview, no boundary commit. Every teardown path that goes through here (field changes,
@@ -9877,6 +10076,9 @@ class AdaptKeyService : InputMethodService() {
         // suggestions at all (see showCredentialSuggestions).
         if (loginFieldKind != LoginFieldKind.NONE) {
             showCredentialSuggestions()
+            return
+        }
+        if (showAddressSuggestions()) {
             return
         }
         val input = composing.toString()
@@ -10714,6 +10916,10 @@ class AdaptKeyService : InputMethodService() {
         pendingFavoriteDelete?.let { emoji ->
             setSuggestionBarItems(listOf(favoriteDeleteChip(emoji)))
             suggestionBar?.visibility = View.VISIBLE
+            return
+        }
+        // D-700: as long as an address is typed, the bar belongs to it, whatever renders in between.
+        if (addressActive && showAddressSuggestions()) {
             return
         }
         // D-657: the digit-run state's own takeover - while time-completion chips are live, they ARE
@@ -11912,7 +12118,7 @@ class AdaptKeyService : InputMethodService() {
                 LearnOutcome.PENDING
             }
         }
-        return LearnRecord(compound, null, null, outcome)
+        return LearnRecord(compound, null, null, outcome).also { commitLearnRecords.add(it) }
     }
     
     /**
@@ -11970,6 +12176,7 @@ class AdaptKeyService : InputMethodService() {
             return
         }
         recentLearnRecords.add(record)
+        commitLearnRecords.add(record)
         while (recentLearnRecords.size > RECENT_LEARN_HISTORY_SIZE) {
             recentLearnRecords.removeAt(0)
         }
@@ -12354,15 +12561,18 @@ class AdaptKeyService : InputMethodService() {
             SuggestionController.Kind.CREDENTIAL -> {
                 ic.finishComposingText()
                 clearComposing()
-                val existing = ic.getTextBeforeCursor(CREDENTIAL_LOOKBACK, 0)?.toString()
+                val address = addressBefore(ic)
+                val existing = address ?: ic.getTextBeforeCursor(CREDENTIAL_LOOKBACK, 0)?.toString()
                     ?.takeLastWhile { !it.isWhitespace() }.orEmpty()
                 if (existing.isNotEmpty()) {
                     ic.deleteSurroundingText(existing.length, 0)
                 }
                 ic.commitText(item.word, 1)
                 val actualKind = if (item.word.contains('@')) LoginFieldKind.EMAIL else loginFieldKind
-                CredentialStore.learn(this, item.word, actualKind)
-                credentialCaptured = true
+                if (address == null || settings.saveCredentials) {
+                    CredentialStore.learn(this, item.word, actualKind)
+                }
+                credentialCaptured = address == null
                 clearSuggestions()
             }
             
@@ -12596,7 +12806,7 @@ class AdaptKeyService : InputMethodService() {
         // for now - exactly like B-02's own pre-existing proper-noun exception already was, silently
         // capitalising at commit without ever live-arming Shift either.
         tokenShiftLiveArmed = tokenPreviousHyphenSegment != null && !tokenPreviousHyphenSegmentAtSentenceStart &&
-            tokenPreviousHyphenSegment?.firstOrNull()?.isUpperCase() == true
+            tokenPreviousHyphenSegment?.firstOrNull()?.isUpperCase() == true && EmailTokenPolicy.addressBefore(before) == null
         if (tokenShiftLiveArmed) {
             keyboardView?.shifted = true
             // D-404-followup: also arms the C-07 grace guard - a hyphen-chain segment capitalising only
@@ -12842,6 +13052,8 @@ class AdaptKeyService : InputMethodService() {
      * override. Called after every commit and when the input view (re)starts.
      */
     private fun armShiftForNextWord(ic: InputConnection) {
+        shiftPressed = false
+        setAddressActive(addressBefore(ic) != null)
         // D-163: an email address is conventionally lower-case throughout - auto-capitalising the first
         // word (field entry) or the word after every `.`/`-`/`_` segment (every commit) would fight the
         // user constantly. This runs after every commit as well as on field entry, so the one guard here
@@ -12858,7 +13070,7 @@ class AdaptKeyService : InputMethodService() {
         // address bar auto-capitalising its first letter). Matches the exact
         // `loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField` condition already used consistently at every
         // other §6-bypass point in this file (finalizeAndCommit, handlePunctuationDelimiter).
-        if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField) {
+        if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || addressActive) {
             keyboardView?.shifted = false
             keyboardView?.pendingSpaceIndicator = false
             shiftGuardedArm = false
@@ -12922,7 +13134,7 @@ class AdaptKeyService : InputMethodService() {
     private fun updatePendingSpaceIndicator(ic: InputConnection) {
         keyboardView?.pendingSpaceIndicator = loginFieldKind == LoginFieldKind.NONE && !urlMode && !noSuggestionsField &&
             composing.isEmpty() && selectionCollapsed &&
-            pendingSentenceMark(ic.getTextBeforeCursor(2, 0)?.toString() ?: "") != null
+            pendingSentenceMark(ic.getTextBeforeCursor(2, 0)?.toString() ?: "") != null && addressBefore(ic) == null
     }
     
     /**
@@ -13042,6 +13254,7 @@ class AdaptKeyService : InputMethodService() {
         // landing inside the ~100 ms reclaim window was silently wiped moments later. See the flag's own
         // KDoc; rearmShiftForCaretMove() consumes it and skips exactly one derivation.
         shiftSetByManualPress = true
+        shiftPressed = view.shifted
         diag("AdaptKeyJitter", "handleShift: manual toggle -> shifted=${view.shifted}, caret re-derivation guarded")
         if (shiftGuardedArm && wasUpper && !view.shifted) {
             fieldMandateOverridden = true
@@ -13122,6 +13335,7 @@ class AdaptKeyService : InputMethodService() {
             return
         }
         val flipped = WordEndShift.flipFirst(composing.toString())
+        tokenAutoCapital = false
         composing.setLength(0)
         composing.append(flipped)
     }
@@ -13205,7 +13419,8 @@ class AdaptKeyService : InputMethodService() {
      * @return true when a real space should actually be committed before the next character
      */
     private fun shouldMaterializeSpace(pendingMark: Char?, ic: InputConnection): Boolean {
-        return DeferredSpacePolicy.shouldMaterializeSpace(
+        // D-700: the period inside an address owes nothing.
+        return (pendingMark == null || addressBefore(ic) == null) && DeferredSpacePolicy.shouldMaterializeSpace(
             isPasswordField = isPasswordField,
             pendingMark = pendingMark,
             upperArmed = isUpperArmed(),
@@ -13213,7 +13428,15 @@ class AdaptKeyService : InputMethodService() {
         )
     }
     
+    /** D-700: called before each letter, notes for the first one of a word whether its capital is automatic. */
+    private fun noteTokenStart() {
+        if (composing.isEmpty()) {
+            tokenAutoCapital = keyboardView?.shifted == true && keyboardView?.capsLock != true && !shiftPressed
+        }
+    }
+    
     private fun consumeShift() {
+        shiftPressed = false
         // D-15: Caps Lock is persistent, so only the one-shot Shift is cleared after a letter.
         if (keyboardView?.shifted == true) {
             keyboardView?.shifted = false
