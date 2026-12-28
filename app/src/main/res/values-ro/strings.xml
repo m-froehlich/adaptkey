@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Copie de rezervă și restaurare a setărilor</string>
     <string name="d89_f27_desc">Exportă setările, numele de utilizator/e-mailurile salvate și tot ce a învățat tastatura într-un singur fișier și importă-l din nou pe alt dispozitiv — parolele nu sunt niciodată incluse, fiindcă nu sunt stocate niciodată.</string>
     <string name="d89_f28_title">Instalarea de limbi suplimentare</string>
-    <string name="d89_f28_desc">Doar engleza vine cu aplicația; celelalte limbi se descarcă și se importă ca pachete lingvistice separate, opționale, din setări, fără ca aplicația însăși să aibă nevoie de permisiunea de internet. Fiecare pachet arată versiunea instalată, actualizarea disponibilă și un scor de calitate care crește cu fiecare rundă de dicționar.</string>
+    <string name="d89_f28_desc">Doar engleza vine cu aplicația; celelalte limbi se descarcă și se importă ca pachete lingvistice separate, opționale, din setări, fără ca aplicația însăși să aibă nevoie de permisiunea de internet. Cu aplicația opțională Fetchling este suficientă o singură atingere. Fiecare pachet arată versiunea instalată, actualizarea disponibilă și un scor de calitate care crește cu fiecare rundă de dicționar.</string>
     <string name="d89_f29_title">Completează un cuvânt cu cratimă repetat</string>
     <string name="d89_f29_desc">După ce ai scris de câteva ori în întregime un compus cu cratimă precum «Rhein-Main-Gebiet», primele lui litere ajung ca să-l ofere întreg ca sugestie fixată — atinge-o, iar un Backspace rapid anulează doar asta dacă nu era ce voiai.</string>
     <string name="d89_f30_title">Confirmarea «Învățat: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Folosește browserul</string>
     <string name="d679_choose">Ce aplicație să descarce?</string>
     <string name="d679_note">Fiecare fișier se descarcă o singură dată și apoi funcționează complet offline. Aplicație de descărcare: %1$s. AdaptKey însuși nu are în continuare permisiune pentru internet.</string>
+    <string name="d679_hint_title">Descărcare cu o singură atingere</string>
+    <string name="d679_hint">Aplicația opțională Fetchling descarcă pachete lingvistice și mini-LLM-ul pentru AdaptKey. AdaptKey însuși nu are în continuare acces la internet.</string>
+    <string name="d679_hint_view">Vezi</string>
+    <string name="d679_hint_decline">Nu, mulțumesc</string>
 </resources>
 

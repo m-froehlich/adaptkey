@@ -1,7 +1,7 @@
 # AdaptKey — Plan: Anbindung der Download-Bridge
 
-**Status: IN ARBEIT (2026-12-28) — M1 und M2 sind mit 1.6.24 fertig und am Gerät ausprobiert (§10). Fetchling 1.0.0 ist veröffentlicht und
-auf dem Gerät des Nutzers installiert; der Antrag bei F-Droid ist gestellt. Auf die Aufnahme dort wartet nur M3 (Hinweis-Karte).**
+**Status: IN ARBEIT (2026-12-28) — M1 und M2 sind mit 1.6.24 fertig und am Gerät ausprobiert (§10). M3 (Hinweis-Karte) ist mit 1.6.31
+gebaut, die Bestätigung am Gerät steht aus. Fetchling 1.0.0 ist veröffentlicht, der Aufnahmeantrag bei F-Droid ist gemergt.**
 
 Origin: Nutzer-Diskussionen (2026-12-22 und 2026-12-27). Die Bridge selbst ist ein eigenes, neutrales Projekt: **Fetchling**
 (`de.froehlichmedia.fetchling`, Repo `../fetchling`). Contract, Rückfrage, Netz-Regeln und Strict-Mode stehen dort im Plan
@@ -57,7 +57,10 @@ Origin: Nutzer-Diskussionen (2026-12-22 und 2026-12-27). Die Bridge selbst ist e
   Präsentation, NIEMALS der Fähigkeit.
 - **Hinweis auf die Bridge (2026-12-27):** wer sie brauchen kann, soll von ihr erfahren; wer sie nicht will, wird nicht
   weiter behelligt.
-  - Erst einbauen, wenn Fetchling bei F-Droid gelistet ist, weil der Link sonst ins Leere führt (M3).
+  - Die Karte wartet NICHT darauf, dass Fetchling bei F-Droid sichtbar ist (Nutzer-Entscheid 2026-12-28, ersetzt den vom Vortag): F-Droid
+    veröffentlicht alles aus einem Durchlauf gemeinsam, und der Aufnahmeantrag ist gemergt. Ein danach getaggtes AdaptKey erscheint
+    dort also nicht vor Fetchling. In Kauf genommen: wer die Version direkt von GitHub lädt, trifft kurzzeitig auf eine leere Seite,
+    und wenn der Build von Fetchling bei F-Droid scheitert, auch länger.
   - Eine Karte oben auf der Sprachpaket- und der Modell-Seite, solange keine Bridge installiert ist. Dort landet jeder,
     der lädt oder aktualisiert, auch aus dem Onboarding und über den Update-Marker der Leertaste. Sinngemäß: "Laden mit
     einem Tipp: Die optionale App Fetchling holt Sprachpakete für AdaptKey. AdaptKey selbst bleibt ohne Internetzugriff."
@@ -120,8 +123,8 @@ Dazu die Stufe-2-Disziplin als dokumentierte Regel mit Audit-Pins (§6).
   Pack-Import und das 378-MB-Modell über Fetchling, Prüfsummen-Kette, Abbruch und Fortsetzen, Prozess-Death-Verhalten nach
   D-663-Präzedenz.
 - **M2 — Dokumentation:** Spec-Absatz in §30 (mit M1 erledigt).
-- **M3 — Hinweis-Karte:** Karte, Zeile in den Einstellungen und die F-Droid-Adresse in der Registry, sobald Fetchling bei F-Droid
-  gelistet ist. Dazu Feature-Overview-Eintrag und README-Satz, weil auch sie auf Fetchling verweisen.
+- **M3 — Hinweis-Karte:** Karte, Zeile in den Einstellungen und die F-Droid-Adresse in der Registry, ohne auf die Listung von Fetchling
+  zu warten (§5). Dazu ein Satz in der Feature-Overview und einer im README, weil auch sie auf Fetchling verweisen.
 
 ## 9. Abweichungen bei der Umsetzung
 
@@ -131,6 +134,10 @@ Dazu die Stufe-2-Disziplin als dokumentierte Regel mit Audit-Pins (§6).
   Schutz. Zurzeit gibt es kein solches Pack.
 - **Immer nur ein Download,** über beide Seiten hinweg. Ein zweiter Versuch bekommt eine Meldung.
 - **Teildateien werden nach einer Woche gelöscht,** damit ein aufgegebener Modell-Download nicht dauerhaft Platz belegt.
+- **Die Zeile in den Einstellungen steht immer da,** ganz unten unter "Info", nicht erst nach "Nein, danke". Sonst müsste die Suche in den
+  Einstellungen einen Eintrag kennen, der mal da ist und mal nicht.
+- **Kein eigener Eintrag in der Feature-Overview,** sondern ein Satz bei den Sprachpaketen: nach der Regel in `FeatureCatalog` gehören
+  Varianten derselben Funktion in deren Eintrag.
 
 ## 10. Gerätetest (1.6.24, 2026-12-28)
 

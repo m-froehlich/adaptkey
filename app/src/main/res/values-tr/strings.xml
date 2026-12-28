@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Ayarları yedekleme ve geri yükleme</string>
     <string name="d89_f27_desc">Ayarlarını, kayıtlı kullanıcı adlarını/e-postalarını ve klavyenin öğrendiği her şeyi tek bir dosyaya aktar ve başka bir cihazda yeniden içe aktar — parolalar asla dahil edilmez, çünkü hiçbir zaman saklanmaz.</string>
     <string name="d89_f28_title">Ek diller yükleme</string>
-    <string name="d89_f28_desc">Uygulamayla yalnızca İngilizce geliyor; öteki diller ayrı, isteğe bağlı dil paketleri olarak ayarlardan indirilip içe aktarılıyor, uygulamanın kendisinin internet iznine gerek yok. Her paket kurulu sürümü, mevcut güncellemeyi ve her sözlük turuyla büyüyen bir kalite puanını gösteriyor.</string>
+    <string name="d89_f28_desc">Uygulamayla yalnızca İngilizce geliyor; öteki diller ayrı, isteğe bağlı dil paketleri olarak ayarlardan indirilip içe aktarılıyor, uygulamanın kendisinin internet iznine gerek yok. İsteğe bağlı Fetchling uygulamasıyla bunun için tek dokunuş yeterli. Her paket kurulu sürümü, mevcut güncellemeyi ve her sözlük turuyla büyüyen bir kalite puanını gösteriyor.</string>
     <string name="d89_f29_title">Tekrarlanan tireli sözcüğü tamamlar</string>
     <string name="d89_f29_desc">«Rhein-Main-Gebiet» gibi tireli bir birleşik sözcüğü birkaç kez tam olarak yazdığında, ilk birkaç harfi bile bütününü sabitlenmiş bir öneri olarak sunar — ona dokun; kastettiğin bu değilse hızlı bir Geri Sil yalnızca bunu geri alır.</string>
     <string name="d89_f30_title">«Öğrenildi: X» onayı</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Tarayıcıyı kullan</string>
     <string name="d679_choose">Hangi uygulama indirsin?</string>
     <string name="d679_note">Her dosya bir kez indirilir ve sonra tamamen çevrimdışı çalışır. İndirme uygulaması: %1$s. AdaptKey\'in kendisinin hâlâ internet izni yok.</string>
+    <string name="d679_hint_title">Tek dokunuşla indirme</string>
+    <string name="d679_hint">İsteğe bağlı Fetchling uygulaması, AdaptKey için dil paketlerini ve mini-LLM\'i indirir. AdaptKey\'in kendisinin hâlâ internet erişimi yok.</string>
+    <string name="d679_hint_view">Görüntüle</string>
+    <string name="d679_hint_decline">Hayır, teşekkürler</string>
 </resources>
 

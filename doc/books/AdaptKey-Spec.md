@@ -3650,6 +3650,12 @@ such an app everything is as described above.
 - **Resuming:** what has arrived is kept in `noBackupFilesDir/downloads` under the checksum as its name, and the next attempt continues
   there. Parts of other versions and parts older than a week are deleted. The finished model is moved into place, not copied.
 - **Failure:** every failure is explained and offers another attempt or the browser. Cancelling, here or in the bridge, is no failure. An up-to-date pack and a working model have no "Get".
+- **Pointing to it:** without a bridge, a card at the top of both pages names Fetchling as an optional app. "View" opens its F-Droid page
+  (`DownloadSources.FETCHLING_PAGE`), "No, thanks" hides the card on both pages for good. A line at the end of the settings' info page
+  always leads there, too. A bridge installed later is found regardless. There is deliberately no step in the setup wizard and no
+  tip in the suggestion bar: it must never look as if AdaptKey needed two apps.
+- **What may be opened:** only addresses from `DownloadSources`: the downloads, the form for sharing words (D-693) and the page of
+  Fetchling. Typed words are never part of a link.
 
 **D-663 (the import survives the picker's process death).** The language a pack row's Import button was
 tapped for (`LanguagePacksActivity.pendingImportEntry`) rides the saved instance state and is restored in

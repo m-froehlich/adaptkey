@@ -17,6 +17,8 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.preference.Preference
+import androidx.preference.PreferenceFragmentCompat
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.dictionary.LanguagePackCatalog
 import de.froehlichmedia.adaptkey.download.DownloadSources
@@ -240,6 +242,59 @@ class BridgeRoboTest {
         assertEquals(app.getString(R.string.c06_model_download), model.findViewById<Button>(R.id.tier3_download).text)
         assertEquals(View.VISIBLE, model.findViewById<Button>(R.id.tier3_download).visibility)
     }
+    
+    @Test
+    fun theCardOpensThePageOfFetchling() {
+        shadowOf(app.packageManager).removeService(component)
+        val activity = open()
+        assertEquals(View.VISIBLE, hint(activity).visibility)
+        activity.findViewById<Button>(R.id.bridge_hint_view).performClick()
+        val intent = shadowOf(activity).nextStartedActivity
+        assertEquals(Intent.ACTION_VIEW, intent.action)
+        assertEquals(DownloadSources.FETCHLING_PAGE, intent.dataString)
+        assertEquals(View.VISIBLE, hint(activity).visibility)
+    }
+    
+    @Test
+    fun decliningTheCardHidesItOnBothPagesButNotABridge() {
+        shadowOf(app.packageManager).removeService(component)
+        val model = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()
+        assertEquals(View.VISIBLE, hint(model).visibility)
+        model.findViewById<Button>(R.id.bridge_hint_decline).performClick()
+        assertEquals(View.GONE, hint(model).visibility)
+        assertEquals(View.GONE, hint(open()).visibility)
+        assertEquals(View.GONE, hint(Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()).visibility)
+        installBridge()
+        assertNotNull(button(open(), R.string.d679_get))
+    }
+    
+    @Test
+    fun withABridgeThereIsNoCard() {
+        assertEquals(View.GONE, hint(open()).visibility)
+        assertEquals(View.GONE, hint(Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()).visibility)
+    }
+    
+    @Test
+    fun installingABridgeRemovesTheCard() {
+        shadowOf(app.packageManager).removeService(component)
+        val page = Robolectric.buildActivity(LanguagePacksActivity::class.java).setup()
+        assertEquals(View.VISIBLE, hint(page.get()).visibility)
+        page.pause().stop()
+        installBridge()
+        page.restart().start().resume()
+        assertEquals(View.GONE, hint(page.get()).visibility)
+    }
+    
+    @Test
+    fun theSettingsKeepALineThatOpensThePageOfFetchling() {
+        val activity = Robolectric.buildActivity(SettingsActivity::class.java, SettingsActivity.intentFor(app, SettingsScreens.INFO)).setup().get()
+        activity.supportFragmentManager.executePendingTransactions()
+        val fragment = activity.supportFragmentManager.findFragmentById(R.id.settings_container) as PreferenceFragmentCompat
+        fragment.findPreference<Preference>("d679_fetchling")!!.performClick()
+        assertEquals(DownloadSources.FETCHLING_PAGE, shadowOf(activity).nextStartedActivity.dataString)
+    }
+    
+    private fun hint(activity: Activity): View = activity.findViewById(R.id.bridge_hint)
     
     private fun open(): LanguagePacksActivity = Robolectric.buildActivity(LanguagePacksActivity::class.java).setup().get()
     

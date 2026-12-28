@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Backup e ripristino delle impostazioni</string>
     <string name="d89_f27_desc">Esporta le impostazioni, i nomi utente/e-mail salvati e tutto ciò che la tastiera ha imparato in un unico file e importalo di nuovo su un altro dispositivo — le password non sono mai incluse, perché non vengono mai salvate.</string>
     <string name="d89_f28_title">Installare lingue aggiuntive</string>
-    <string name="d89_f28_desc">Solo l\'inglese è incluso nell\'app; le altre lingue vengono scaricate e importate come pacchetti linguistici opzionali separati dalle impostazioni, senza che l\'app stessa abbia bisogno del permesso internet. Ogni pacchetto mostra la versione installata, l\'aggiornamento disponibile e un punteggio di qualità che cresce a ogni giro di dizionario.</string>
+    <string name="d89_f28_desc">Solo l\'inglese è incluso nell\'app; le altre lingue vengono scaricate e importate come pacchetti linguistici opzionali separati dalle impostazioni, senza che l\'app stessa abbia bisogno del permesso internet. Con l\'app facoltativa Fetchling basta un tocco. Ogni pacchetto mostra la versione installata, l\'aggiornamento disponibile e un punteggio di qualità che cresce a ogni giro di dizionario.</string>
     <string name="d89_f29_title">Completa una parola con trattino ripetuta</string>
     <string name="d89_f29_desc">Dopo aver scritto per intero un paio di volte un composto con trattino come «Rhein-Main-Gebiet», bastano le sue prime lettere per proporlo tutto come suggerimento fissato — toccalo, poi un rapido Backspace annulla solo quello se non era ciò che volevi.</string>
     <string name="d89_f30_title">Conferma «Appreso: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Usa il browser</string>
     <string name="d679_choose">Quale app deve scaricare?</string>
     <string name="d679_note">Ogni file viene scaricato una volta e poi funziona completamente offline. App di download: %1$s. AdaptKey stesso continua a non avere l\'autorizzazione a internet.</string>
+    <string name="d679_hint_title">Download con un tocco</string>
+    <string name="d679_hint">L\'app facoltativa Fetchling scarica i pacchetti linguistici e il mini-LLM per AdaptKey. AdaptKey stesso continua a non avere accesso a internet.</string>
+    <string name="d679_hint_view">Vedi</string>
+    <string name="d679_hint_decline">No, grazie</string>
 </resources>
 

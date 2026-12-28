@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Parametrlərinizi ehtiyat nüsxəyə alın və bərpa edin</string>
     <string name="d89_f27_desc">Parametrlərinizi, saxlanmış istifadəçi adlarını/e-poçtları və klaviaturanın öyrəndiyi hər şeyi bir fayla ixrac edin və başqa cihaza idxal edin — parollar heç vaxt daxil edilmir, çünki heç vaxt saxlanmır.</string>
     <string name="d89_f28_title">Əlavə dillər quraşdırın</string>
-    <string name="d89_f28_desc">Tətbiqlə yalnız ingilis dili gəlir; digər dillər ayrı, istəyə bağlı dil paketləri kimi tənzimləmələrdən yüklənib idxal edilir, tətbiqin özünə internet icazəsi lazım deyil. Hər paket quraşdırılmış versiyanı, mövcud yeniləməni və hər lüğət turu ilə böyüyən keyfiyyət balını göstərir.</string>
+    <string name="d89_f28_desc">Tətbiqlə yalnız ingilis dili gəlir; digər dillər ayrı, istəyə bağlı dil paketləri kimi tənzimləmələrdən yüklənib idxal edilir, tətbiqin özünə internet icazəsi lazım deyil. İstəyə bağlı Fetchling tətbiqi ilə bunun üçün bir toxunuş kifayətdir. Hər paket quraşdırılmış versiyanı, mövcud yeniləməni və hər lüğət turu ilə böyüyən keyfiyyət balını göstərir.</string>
     <string name="d89_f29_title">Təkrarlanan defisli sözü tamamlayır</string>
     <string name="d89_f29_desc">«Rhein-Main-Gebiet» kimi defisli mürəkkəb sözü bir neçə dəfə tam yazdıqdan sonra onun yalnız ilk bir neçə hərfi bütün sözü sancaqlanmış təklif kimi təqdim etməyə kifayət edir — toxunun, əgər bunu nəzərdə tutmamısınızsa, sürətli Backspace yalnız bunu geri qaytarır.</string>
     <string name="d89_f30_title">«Öyrənildi: X» təsdiqi</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Brauzerdən istifadə et</string>
     <string name="d679_choose">Hansı tətbiq yükləsin?</string>
     <string name="d679_note">Hər fayl bir dəfə yüklənir və sonra tamamilə oflayn işləyir. Yükləmə tətbiqi: %1$s. AdaptKey-in özünün yenə də internet icazəsi yoxdur.</string>
+    <string name="d679_hint_title">Bir toxunuşla yükləmə</string>
+    <string name="d679_hint">İstəyə bağlı Fetchling tətbiqi AdaptKey üçün dil paketlərini və mini-LLM-i yükləyir. AdaptKey-in özünün yenə də internetə çıxışı yoxdur.</string>
+    <string name="d679_hint_view">Bax</string>
+    <string name="d679_hint_decline">Xeyr, sağ olun</string>
 </resources>
 

@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Backup e restauração das configurações</string>
     <string name="d89_f27_desc">Exporte suas configurações, os nomes de usuário/e-mails salvos e tudo o que o teclado aprendeu para um único arquivo, e importe-o de novo em outro dispositivo — as senhas nunca são incluídas, já que nunca são armazenadas.</string>
     <string name="d89_f28_title">Instalar idiomas adicionais</string>
-    <string name="d89_f28_desc">Só o inglês vem com o aplicativo; os demais idiomas são baixados e importados como pacotes de idioma opcionais separados nos ajustes, sem que o aplicativo em si precise da permissão de internet. Cada pacote mostra a versão instalada, a atualização disponível e uma pontuação de qualidade que cresce a cada rodada de dicionário.</string>
+    <string name="d89_f28_desc">Só o inglês vem com o aplicativo; os demais idiomas são baixados e importados como pacotes de idioma opcionais separados nos ajustes, sem que o aplicativo em si precise da permissão de internet. Com a aplicação opcional Fetchling, basta um toque. Cada pacote mostra a versão instalada, a atualização disponível e uma pontuação de qualidade que cresce a cada rodada de dicionário.</string>
     <string name="d89_f29_title">Completa uma palavra com hífen repetida</string>
     <string name="d89_f29_desc">Depois que você digita por inteiro, algumas vezes, um composto com hífen como «Rhein-Main-Gebiet», as primeiras letras bastam para oferecê-lo inteiro como sugestão fixada — toque nela, e um Backspace rápido desfaz só isso se não era o que você queria.</string>
     <string name="d89_f30_title">Confirmação «Aprendida: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Usar o navegador</string>
     <string name="d679_choose">Que aplicação deve transferir?</string>
     <string name="d679_note">Cada ficheiro é transferido uma vez e depois funciona totalmente offline. Aplicação de transferências: %1$s. O próprio AdaptKey continua sem permissão de internet.</string>
+    <string name="d679_hint_title">Transferências com um toque</string>
+    <string name="d679_hint">A aplicação opcional Fetchling transfere pacotes de idioma e o mini-LLM para o AdaptKey. O próprio AdaptKey continua sem acesso à internet.</string>
+    <string name="d679_hint_view">Ver</string>
+    <string name="d679_hint_decline">Não, obrigado</string>
 </resources>
 

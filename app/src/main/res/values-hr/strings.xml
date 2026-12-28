@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Sigurnosna kopija i vraćanje postavki</string>
     <string name="d89_f27_desc">Izvezite postavke, spremljena korisnička imena/e-adrese i sve što je tipkovnica naučila u jednu datoteku i ponovno je uvezite na drugom uređaju — lozinke nikad nisu uključene jer se nikad ne pohranjuju.</string>
     <string name="d89_f28_title">Instaliranje dodatnih jezika</string>
-    <string name="d89_f28_desc">U aplikaciji je samo engleski; ostali jezici preuzimaju se i uvode kao zasebni, po izboru jezični paketi iz postavki, samoj aplikaciji dopuštenje za internet nije potrebno. Svaki paket prikazuje instaliranu verziju, dostupno ažuriranje i ocjenu kvalitete koja raste sa svakim rječničkim krugom.</string>
+    <string name="d89_f28_desc">U aplikaciji je samo engleski; ostali jezici preuzimaju se i uvode kao zasebni, po izboru jezični paketi iz postavki, samoj aplikaciji dopuštenje za internet nije potrebno. Uz neobaveznu aplikaciju Fetchling za to je dovoljan jedan dodir. Svaki paket prikazuje instaliranu verziju, dostupno ažuriranje i ocjenu kvalitete koja raste sa svakim rječničkim krugom.</string>
     <string name="d89_f29_title">Dovršava ponovljenu riječ sa spojnicom</string>
     <string name="d89_f29_desc">Kad složenicu sa spojnicom poput «Rhein-Main-Gebiet» nekoliko puta utipkate u cijelosti, dovoljno je nekoliko njezinih prvih slova da se cijela ponudi kao prikvačen prijedlog — dodirnite ga, a brzi Backspace poništava samo to ako to niste željeli.</string>
     <string name="d89_f30_title">Potvrda «Naučeno: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Koristi preglednik</string>
     <string name="d679_choose">Koja aplikacija treba preuzeti?</string>
     <string name="d679_note">Svaka se datoteka preuzima jednom i zatim radi potpuno izvanmrežno. Aplikacija za preuzimanje: %1$s. Sam AdaptKey i dalje nema dopuštenje za internet.</string>
+    <string name="d679_hint_title">Preuzimanje jednim dodirom</string>
+    <string name="d679_hint">Neobavezna aplikacija Fetchling preuzima jezične pakete i mini-LLM za AdaptKey. Sam AdaptKey i dalje nema pristup internetu.</string>
+    <string name="d679_hint_view">Prikaži</string>
+    <string name="d679_hint_decline">Ne, hvala</string>
 </resources>
 

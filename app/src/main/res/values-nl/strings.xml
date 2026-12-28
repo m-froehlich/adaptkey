@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Instellingen back-uppen en herstellen</string>
     <string name="d89_f27_desc">Exporteer je instellingen, opgeslagen gebruikersnamen/e-mailadressen en alles wat het toetsenbord heeft geleerd naar één bestand en importeer het op een ander apparaat weer — wachtwoorden zitten er nooit bij, omdat ze nooit worden opgeslagen.</string>
     <string name="d89_f28_title">Extra talen installeren</string>
-    <string name="d89_f28_desc">Alleen Engels zit in de app; andere talen worden als aparte, optionele taalpakketten via de instellingen gedownload en geïmporteerd, zonder dat de app zelf de internettoestemming nodig heeft. Elk pakket toont de geïnstalleerde versie, de beschikbare update en een kwaliteitsscore die met elke woordenboekronde groeit.</string>
+    <string name="d89_f28_desc">Alleen Engels zit in de app; andere talen worden als aparte, optionele taalpakketten via de instellingen gedownload en geïmporteerd, zonder dat de app zelf de internettoestemming nodig heeft. Met de optionele app Fetchling is één tik genoeg. Elk pakket toont de geïnstalleerde versie, de beschikbare update en een kwaliteitsscore die met elke woordenboekronde groeit.</string>
     <string name="d89_f29_title">Maakt een herhaald woord met koppelteken af</string>
     <string name="d89_f29_desc">Als je een samenstelling met koppelteken zoals «Rhein-Main-Gebiet» een paar keer helemaal hebt getypt, biedt alleen al het begin ervan het geheel aan als vastgezette suggestie — tik erop, en een snelle Backspace maakt alleen dat ongedaan als het niet was wat je bedoelde.</string>
     <string name="d89_f30_title">Bevestiging «Geleerd: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Browser gebruiken</string>
     <string name="d679_choose">Welke app moet downloaden?</string>
     <string name="d679_note">Elk bestand wordt één keer gedownload en werkt daarna volledig offline. Download-app: %1$s. AdaptKey zelf heeft nog steeds geen internettoestemming.</string>
+    <string name="d679_hint_title">Downloaden met één tik</string>
+    <string name="d679_hint">De optionele app Fetchling downloadt taalpakketten en het mini-LLM voor AdaptKey. AdaptKey zelf heeft nog steeds geen internettoegang.</string>
+    <string name="d679_hint_view">Bekijken</string>
+    <string name="d679_hint_decline">Nee, bedankt</string>
 </resources>
 

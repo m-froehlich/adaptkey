@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Beállítások mentése és visszaállítása</string>
     <string name="d89_f27_desc">Exportáld a beállításaidat, a mentett felhasználóneveket/e-mail-címeket és mindent, amit a billentyűzet megtanult, egyetlen fájlba, és importáld újra egy másik eszközön — jelszavak soha nem kerülnek bele, mert soha nem tárolódnak.</string>
     <string name="d89_f28_title">További nyelvek telepítése</string>
-    <string name="d89_f28_desc">Az alkalmazásban csak az angol van; a további nyelvek külön, opcionális nyelvcsomagként töltődnek le és importálódnak a beállításokból, magának az alkalmazásnak nincs szüksége internet-engedélyre. Minden csomag mutatja a telepített verziót, az elérhető frissítést és egy minőségi pontszámot, ami minden szótári körrel nő.</string>
+    <string name="d89_f28_desc">Az alkalmazásban csak az angol van; a további nyelvek külön, opcionális nyelvcsomagként töltődnek le és importálódnak a beállításokból, magának az alkalmazásnak nincs szüksége internet-engedélyre. A nem kötelező Fetchling alkalmazással ehhez egyetlen koppintás elég. Minden csomag mutatja a telepített verziót, az elérhető frissítést és egy minőségi pontszámot, ami minden szótári körrel nő.</string>
     <string name="d89_f29_title">Kiegészíti az ismétlődő kötőjeles szót</string>
     <string name="d89_f29_desc">Miután egy kötőjeles összetételt, például a «Rhein-Main-Gebiet»-et, néhányszor teljesen begépeltél, már az első néhány betűje elég, hogy az egészet rögzített javaslatként felkínálja — érintsd meg, és ha nem ezt akartad, egy gyors Backspace csak ezt vonja vissza.</string>
     <string name="d89_f30_title">«Megtanulva: X» megerősítés</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Böngésző használata</string>
     <string name="d679_choose">Melyik alkalmazás töltse le?</string>
     <string name="d679_note">Minden fájl egyszer töltődik le, utána teljesen offline működik. Letöltőalkalmazás: %1$s. Magának az AdaptKeynek továbbra sincs internetengedélye.</string>
+    <string name="d679_hint_title">Letöltés egy koppintással</string>
+    <string name="d679_hint">A nem kötelező Fetchling alkalmazás letölti a nyelvcsomagokat és a mini-LLM-et az AdaptKey számára. Magának az AdaptKeynek továbbra sincs internet-hozzáférése.</string>
+    <string name="d679_hint_view">Megtekintés</string>
+    <string name="d679_hint_decline">Nem, köszönöm</string>
 </resources>
 

@@ -40,5 +40,10 @@
             android:data="package:de.froehlichmedia.adaptkey" />
     </Preference>
 
+    <!-- D-679: opened by SettingsActivity, as the address must stay in DownloadSources. -->
+    <Preference
+        android:key="d679_fetchling"
+        android:title="@string/d679_hint_title"
+        android:summary="@string/d679_hint" />
 
 </PreferenceScreen>

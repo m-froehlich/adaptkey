@@ -152,7 +152,13 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         // initial build, never on a later rebuild() triggered by an in-progress install (setBusy), which
         // would otherwise yank the scroll position out from under the user mid-interaction.
         // Read only when it runs, as onResume may build the rows once more for a bridge.
-        scrollRoot.post { highlightedRow?.let { scrollRoot.smoothScrollTo(0, it.top) } }
+        // D-679: far enough to show the whole row, however much stands above the list.
+        scrollRoot.post {
+            highlightedRow?.let {
+                val visibleHeight = scrollRoot.height - scrollRoot.paddingTop - scrollRoot.paddingBottom
+                scrollRoot.smoothScrollTo(0, maxOf(it.top, container.top + it.bottom - visibleHeight))
+            }
+        }
     }
     
     /**
@@ -431,6 +437,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             findViewById<TextView>(R.id.language_packs_intro).text = note ?: getString(R.string.d280_intro)
             rebuild()
         }
+        BridgeUi.updateHint(this, note != null)
         BridgeDownload.deleteOldParts(this)
         BridgeDownload.observer = bridgeObserver
         onBridgeChanged()

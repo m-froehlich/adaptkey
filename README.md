@@ -22,6 +22,10 @@ Even the optional on-device mini-LLM (see below) keeps this promise: the app nev
 provide the model file once via your browser + the system file picker, and the keyboard keeps working
 entirely offline afterwards.
 
+If you like, the separate app [Fetchling](https://github.com/m-froehlich/fetchling) downloads language packs and the model with one tap.
+It is optional: AdaptKey only tells it an address and checks the received file against a built-in checksum, and still has no internet
+permission itself.
+
 ## Features
 
 - **Gboard-style QWERTZ layout** with freely configurable key proportions (space bar / comma / full

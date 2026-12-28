@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Záloha a obnovenie nastavení</string>
     <string name="d89_f27_desc">Exportujte nastavenia, uložené používateľské mená/e-maily a všetko, čo sa klávesnica naučila, do jediného súboru a znova ho importujte na inom zariadení — heslá nie sú nikdy zahrnuté, pretože sa nikdy neukladajú.</string>
     <string name="d89_f28_title">Inštalácia ďalších jazykov</string>
-    <string name="d89_f28_desc">V aplikácii je len angličtina; ďalšie jazyky sa sťahujú a importujú ako samostatné, voliteľné jazykové balíčky z nastavení, samotná aplikácia nepotrebuje povolenie na internet. Každý balíček ukazuje nainštalovanú verziu, dostupnú aktualizáciu a skóre kvality rastúce s každým slovníkovým kolom.</string>
+    <string name="d89_f28_desc">V aplikácii je len angličtina; ďalšie jazyky sa sťahujú a importujú ako samostatné, voliteľné jazykové balíčky z nastavení, samotná aplikácia nepotrebuje povolenie na internet. S voliteľnou aplikáciou Fetchling na to stačí jedno ťuknutie. Každý balíček ukazuje nainštalovanú verziu, dostupnú aktualizáciu a skóre kvality rastúce s každým slovníkovým kolom.</string>
     <string name="d89_f29_title">Doplní opakované slovo so spojovníkom</string>
     <string name="d89_f29_desc">Keď ste zloženinu so spojovníkom ako «Rhein-Main-Gebiet» niekoľkokrát napísali celú, stačí prvých pár písmen a ponúkne sa celá ako pripnutý návrh — klepnite na ňu a ak to nebolo to, čo ste chceli, rýchly Backspace vráti len to.</string>
     <string name="d89_f30_title">Potvrdenie «Naučené: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Použiť prehliadač</string>
     <string name="d679_choose">Ktorá aplikácia má sťahovať?</string>
     <string name="d679_note">Každý súbor sa stiahne raz a potom funguje úplne offline. Aplikácia na sťahovanie: %1$s. Samotný AdaptKey stále nemá povolenie na internet.</string>
+    <string name="d679_hint_title">Sťahovanie jedným ťuknutím</string>
+    <string name="d679_hint">Voliteľná aplikácia Fetchling sťahuje jazykové balíčky a mini-LLM pre AdaptKey. Samotný AdaptKey stále nemá prístup na internet.</string>
+    <string name="d679_hint_view">Zobraziť</string>
+    <string name="d679_hint_decline">Nie, ďakujem</string>
 </resources>
 

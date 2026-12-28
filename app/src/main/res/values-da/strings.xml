@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Sikkerhedskopiér og gendan indstillinger</string>
     <string name="d89_f27_desc">Eksportér dine indstillinger, gemte brugernavne/e-mailadresser og alt, hvad tastaturet har lært, til én enkelt fil, og importér den igen på en anden enhed — adgangskoder er aldrig med, da de aldrig gemmes.</string>
     <string name="d89_f28_title">Installér flere sprog</string>
-    <string name="d89_f28_desc">Kun engelsk følger med appen; andre sprog hentes og importeres som separate, valgfrie sprogpakker fra indstillingerne, uden at appen selv har brug for internet-tilladelsen. Hver pakke viser installeret version, tilgængelig opdatering og en kvalitetsscore, der vokser med hver ordbogsrunde.</string>
+    <string name="d89_f28_desc">Kun engelsk følger med appen; andre sprog hentes og importeres som separate, valgfrie sprogpakker fra indstillingerne, uden at appen selv har brug for internet-tilladelsen. Med den valgfrie app Fetchling er ét tryk nok. Hver pakke viser installeret version, tilgængelig opdatering og en kvalitetsscore, der vokser med hver ordbogsrunde.</string>
     <string name="d89_f29_title">Fuldfører et gentaget ord med bindestreg</string>
     <string name="d89_f29_desc">Når du et par gange har skrevet en sammensætning med bindestreg som «Rhein-Main-Gebiet» helt ud, er de første bogstaver nok til at tilbyde det hele som et fastgjort forslag — tryk på det, og en hurtig Tilbage fortryder kun det, hvis det ikke var det, du mente.</string>
     <string name="d89_f30_title">Bekræftelsen «Lært: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Brug browseren</string>
     <string name="d679_choose">Hvilken app skal downloade?</string>
     <string name="d679_note">Hver fil hentes én gang og virker derefter helt offline. Download-app: %1$s. AdaptKey selv har stadig ingen internettilladelse.</string>
+    <string name="d679_hint_title">Hent med ét tryk</string>
+    <string name="d679_hint">Den valgfrie app Fetchling henter sprogpakker og mini-LLM\'en til AdaptKey. AdaptKey selv har stadig ingen internetadgang.</string>
+    <string name="d679_hint_view">Vis</string>
+    <string name="d679_hint_decline">Nej tak</string>
 </resources>
 

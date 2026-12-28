@@ -661,6 +661,11 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 true
             }
             
+            findPreference<Preference>("d679_fetchling")?.setOnPreferenceClickListener {
+                BridgeUi.openFetchlingPage(requireContext())
+                true
+            }
+            
             updateCalibrationSummary()
             
             // D-302: the C-04 highlight-colour preference shows its own colour as the summary's text

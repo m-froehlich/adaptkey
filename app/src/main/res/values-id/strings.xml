@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Cadangkan dan pulihkan pengaturan Anda</string>
     <string name="d89_f27_desc">Ekspor pengaturan, nama pengguna/email tersimpan, dan semua yang telah dipelajari papan ketik ke satu berkas, lalu impor lagi di perangkat lain — kata sandi tidak pernah disertakan, karena tidak pernah disimpan.</string>
     <string name="d89_f28_title">Pasang bahasa tambahan</string>
-    <string name="d89_f28_desc">Hanya bahasa Inggris yang disertakan dalam aplikasi; bahasa lain diunduh dan diimpor sebagai paket bahasa opsional terpisah dari pengaturan, tanpa aplikasi itu sendiri perlu izin internet. Setiap paket menampilkan versi terpasang, pembaruan yang tersedia, dan skor kualitas yang tumbuh dengan setiap putaran kamus.</string>
+    <string name="d89_f28_desc">Hanya bahasa Inggris yang disertakan dalam aplikasi; bahasa lain diunduh dan diimpor sebagai paket bahasa opsional terpisah dari pengaturan, tanpa aplikasi itu sendiri perlu izin internet. Dengan aplikasi opsional Fetchling, satu ketukan saja sudah cukup. Setiap paket menampilkan versi terpasang, pembaruan yang tersedia, dan skor kualitas yang tumbuh dengan setiap putaran kamus.</string>
     <string name="d89_f29_title">Melengkapi kata bertanda hubung yang berulang</string>
     <string name="d89_f29_desc">Setelah Anda mengetik kata majemuk bertanda hubung seperti «Rhein-Main-Gebiet» secara lengkap beberapa kali, beberapa huruf pertamanya saja sudah menawarkan seluruhnya sebagai saran yang disematkan — ketuk, lalu Backspace cepat membatalkan hanya itu jika bukan yang Anda maksud.</string>
     <string name="d89_f30_title">Konfirmasi «Dipelajari: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Gunakan browser</string>
     <string name="d679_choose">Aplikasi mana yang harus mengunduh?</string>
     <string name="d679_note">Setiap file diunduh satu kali dan setelah itu berfungsi sepenuhnya offline. Aplikasi pengunduh: %1$s. AdaptKey sendiri tetap tidak memiliki izin internet.</string>
+    <string name="d679_hint_title">Unduh dengan satu ketukan</string>
+    <string name="d679_hint">Aplikasi opsional Fetchling mengunduh paket bahasa dan mini-LLM untuk AdaptKey. AdaptKey sendiri tetap tidak memiliki akses internet.</string>
+    <string name="d679_hint_view">Lihat</string>
+    <string name="d679_hint_decline">Tidak, terima kasih</string>
 </resources>
 

@@ -86,7 +86,7 @@
     <string name="d89_f27_title">Einstellungen sichern und wiederherstellen</string>
     <string name="d89_f27_desc">Exportiere deine Einstellungen, gespeicherten Benutzernamen/E-Mails und alles, was die Tastatur gelernt hat, in eine einzige Datei, und importiere sie auf einem anderen Gerät wieder - Passwörter sind nie enthalten, da sie ohnehin nie gespeichert werden.</string>
     <string name="d89_f28_title">Weitere Sprachen installieren</string>
-    <string name="d89_f28_desc">Nur Englisch ist in der App enthalten; weitere Sprachen werden als eigene, optionale Sprachpakete aus den Einstellungen heruntergeladen und importiert, ohne dass die App selbst eine Internet-Berechtigung benötigt. Jedes Paket zeigt installierte Version, verfügbares Update und einen Qualitäts-Score, der mit jeder Wörterbuch-Runde wächst.</string>
+    <string name="d89_f28_desc">Nur Englisch ist in der App enthalten; weitere Sprachen werden als eigene, optionale Sprachpakete aus den Einstellungen heruntergeladen und importiert, ohne dass die App selbst eine Internet-Berechtigung benötigt. Mit der optionalen App Fetchling genügt dafür ein Tipp. Jedes Paket zeigt installierte Version, verfügbares Update und einen Qualitäts-Score, der mit jeder Wörterbuch-Runde wächst.</string>
     <string name="d89_f29_title">Vervollständigt ein wiederholtes Bindestrich-Wort</string>
     <string name="d89_f29_desc">Sobald du ein zusammengesetztes Wort wie "Rhein-Main-Gebiet" ein paar Mal vollständig getippt hast, bietet schon dessen Anfang das ganze Wort als angehefteten Vorschlag an - antippen, und eine schnelle Rückschritttaste macht genau das rückgängig, falls es nicht gemeint war.</string>
     <string name="d89_f30_title">Bestätigung "Gelernt: X"</string>
@@ -625,5 +625,9 @@
     <string name="d679_browser">Browser verwenden</string>
     <string name="d679_choose">Welche App soll herunterladen?</string>
     <string name="d679_note">Jede Datei wird einmal heruntergeladen und funktioniert danach vollständig offline. Download-App: %1$s. AdaptKey selbst hat weiterhin keine Internet-Berechtigung.</string>
+    <string name="d679_hint_title">Laden mit einem Tipp</string>
+    <string name="d679_hint">Die optionale App Fetchling holt Sprachpakete und das Mini-LLM für AdaptKey. AdaptKey selbst bleibt ohne Internetzugriff.</string>
+    <string name="d679_hint_view">Ansehen</string>
+    <string name="d679_hint_decline">Nein, danke</string>
 </resources>
 

@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Sandaran dan pulihkan tetapan anda</string>
     <string name="d89_f27_desc">Eksport tetapan anda, nama pengguna/e-mel yang disimpan, dan segala yang telah dipelajari papan kekunci ke satu fail, kemudian import semula pada peranti lain — kata laluan tidak pernah disertakan, kerana ia tidak pernah disimpan.</string>
     <string name="d89_f28_title">Pasang bahasa tambahan</string>
-    <string name="d89_f28_desc">Hanya bahasa Inggeris disertakan dalam aplikasi; bahasa lain dimuat turun dan diimport sebagai pakej bahasa pilihan berasingan daripada tetapan, tanpa aplikasi itu sendiri memerlukan kebenaran internet. Setiap pakej menunjukkan versi terpasang, kemas kini yang tersedia dan skor kualiti yang membesar dengan setiap pusingan kamus.</string>
+    <string name="d89_f28_desc">Hanya bahasa Inggeris disertakan dalam aplikasi; bahasa lain dimuat turun dan diimport sebagai pakej bahasa pilihan berasingan daripada tetapan, tanpa aplikasi itu sendiri memerlukan kebenaran internet. Dengan aplikasi pilihan Fetchling, satu ketikan sudah memadai. Setiap pakej menunjukkan versi terpasang, kemas kini yang tersedia dan skor kualiti yang membesar dengan setiap pusingan kamus.</string>
     <string name="d89_f29_title">Melengkapkan perkataan bersempang yang berulang</string>
     <string name="d89_f29_desc">Setelah anda menaip perkataan majmuk bersempang seperti «Rhein-Main-Gebiet» sepenuhnya beberapa kali, beberapa huruf pertamanya sahaja sudah menawarkan keseluruhannya sebagai cadangan yang disematkan — ketik ia, dan Backspace pantas membuat asal hanya itu jika bukan itu yang anda maksudkan.</string>
     <string name="d89_f30_title">Pengesahan «Dipelajari: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Guna pelayar</string>
     <string name="d679_choose">Aplikasi mana yang patut memuat turun?</string>
     <string name="d679_note">Setiap fail dimuat turun sekali dan selepas itu berfungsi sepenuhnya di luar talian. Aplikasi muat turun: %1$s. AdaptKey sendiri masih tiada kebenaran internet.</string>
+    <string name="d679_hint_title">Muat turun dengan satu ketikan</string>
+    <string name="d679_hint">Aplikasi pilihan Fetchling memuat turun pakej bahasa dan mini-LLM untuk AdaptKey. AdaptKey sendiri masih tiada akses internet.</string>
+    <string name="d679_hint_view">Lihat</string>
+    <string name="d679_hint_decline">Tidak, terima kasih</string>
 </resources>
 

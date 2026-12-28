@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Sikkerhetskopier og gjenopprett innstillinger</string>
     <string name="d89_f27_desc">Eksporter innstillingene, lagrede brukernavn/e-postadresser og alt tastaturet har lært til én enkelt fil, og importer den igjen på en annen enhet — passord er aldri med, siden de aldri lagres.</string>
     <string name="d89_f28_title">Installer flere språk</string>
-    <string name="d89_f28_desc">Bare engelsk følger med appen; andre språk lastes ned og importeres som separate, valgfrie språkpakker fra innstillingene, uten at appen selv trenger internett-tillatelsen. Hver pakke viser installert versjon, tilgjengelig oppdatering og en kvalitetsscore som vokser med hver ordbokrunde.</string>
+    <string name="d89_f28_desc">Bare engelsk følger med appen; andre språk lastes ned og importeres som separate, valgfrie språkpakker fra innstillingene, uten at appen selv trenger internett-tillatelsen. Med den valgfrie appen Fetchling er ett trykk nok. Hver pakke viser installert versjon, tilgjengelig oppdatering og en kvalitetsscore som vokser med hver ordbokrunde.</string>
     <string name="d89_f29_title">Fullfører et gjentatt ord med bindestrek</string>
     <string name="d89_f29_desc">Når du har skrevet en sammensetning med bindestrek som «Rhein-Main-Gebiet» fullt ut et par ganger, er de første bokstavene nok til å tilby hele ordet som et festet forslag — trykk på det, så angrer en rask Tilbake bare det hvis det ikke var det du mente.</string>
     <string name="d89_f30_title">Bekreftelsen «Lært: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Bruk nettleseren</string>
     <string name="d679_choose">Hvilken app skal laste ned?</string>
     <string name="d679_note">Hver fil lastes ned én gang og fungerer deretter helt uten nett. Nedlastingsapp: %1$s. AdaptKey selv har fortsatt ingen internettillatelse.</string>
+    <string name="d679_hint_title">Last ned med ett trykk</string>
+    <string name="d679_hint">Den valgfrie appen Fetchling laster ned språkpakker og mini-LLM-en for AdaptKey. AdaptKey selv har fortsatt ingen internettilgang.</string>
+    <string name="d679_hint_view">Vis</string>
+    <string name="d679_hint_decline">Nei takk</string>
 </resources>
 

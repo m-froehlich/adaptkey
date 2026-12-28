@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Säkerhetskopiera och återställ inställningar</string>
     <string name="d89_f27_desc">Exportera dina inställningar, sparade användarnamn/e-postadresser och allt tangentbordet lärt sig till en enda fil och importera den igen på en annan enhet — lösenord ingår aldrig, eftersom de aldrig sparas.</string>
     <string name="d89_f28_title">Installera ytterligare språk</string>
-    <string name="d89_f28_desc">Endast engelska följer med appen; fler språk laddas ner och importeras som separata, valfria språkpaket från inställningarna, utan att appen själv behöver internet-tillståndet. Varje paket visar installerad version, tillgänglig uppdatering och en kvalitetspoäng som växer med varje ordboksomgång.</string>
+    <string name="d89_f28_desc">Endast engelska följer med appen; fler språk laddas ner och importeras som separata, valfria språkpaket från inställningarna, utan att appen själv behöver internet-tillståndet. Med den valfria appen Fetchling räcker det med ett tryck. Varje paket visar installerad version, tillgänglig uppdatering och en kvalitetspoäng som växer med varje ordboksomgång.</string>
     <string name="d89_f29_title">Fyller i ett upprepat ord med bindestreck</string>
     <string name="d89_f29_desc">När du skrivit en sammansättning med bindestreck som «Rhein-Main-Gebiet» i sin helhet ett par gånger räcker de första bokstäverna för att erbjuda hela ordet som ett fastnålat förslag — tryck på det, så ångrar en snabb Backsteg bara det om det inte var det du menade.</string>
     <string name="d89_f30_title">Bekräftelsen «Inlärt: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Använd webbläsaren</string>
     <string name="d679_choose">Vilken app ska ladda ner?</string>
     <string name="d679_note">Varje fil laddas ner en gång och fungerar sedan helt offline. Nedladdningsapp: %1$s. AdaptKey själv har fortfarande ingen internetbehörighet.</string>
+    <string name="d679_hint_title">Ladda ner med ett tryck</string>
+    <string name="d679_hint">Den valfria appen Fetchling laddar ner språkpaket och mini-LLM:en åt AdaptKey. AdaptKey själv har fortfarande ingen internetåtkomst.</string>
+    <string name="d679_hint_view">Visa</string>
+    <string name="d679_hint_decline">Nej tack</string>
 </resources>
 

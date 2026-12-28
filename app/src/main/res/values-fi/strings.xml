@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Asetusten varmuuskopiointi ja palautus</string>
     <string name="d89_f27_desc">Vie asetuksesi, tallennetut käyttäjätunnukset/sähköpostiosoitteet ja kaikki, mitä näppäimistö on oppinut, yhteen tiedostoon ja tuo se uudelleen toisella laitteella — salasanoja ei koskaan sisällytetä, koska niitä ei koskaan tallenneta.</string>
     <string name="d89_f28_title">Lisäkielien asentaminen</string>
-    <string name="d89_f28_desc">Vain englanti sisältyy sovellukseen; muut kielet ladataan ja tuodaan erillisinä, valinnaisina kielipaketteina asetuksista, ilman että sovellus itse tarvitsee internet-lupaa. Jokainen paketti näyttää asennetun version, saatavilla olevan päivityksen ja laatupistemäärän, joka kasvaa jokaisella sanakirjakierroksella.</string>
+    <string name="d89_f28_desc">Vain englanti sisältyy sovellukseen; muut kielet ladataan ja tuodaan erillisinä, valinnaisina kielipaketteina asetuksista, ilman että sovellus itse tarvitsee internet-lupaa. Valinnaisella Fetchling-sovelluksella siihen riittää yksi napautus. Jokainen paketti näyttää asennetun version, saatavilla olevan päivityksen ja laatupistemäärän, joka kasvaa jokaisella sanakirjakierroksella.</string>
     <string name="d89_f29_title">Täydentää toistuvan yhdysmerkillisen sanan</string>
     <string name="d89_f29_desc">Kun olet kirjoittanut yhdysmerkillisen yhdyssanan, kuten «Rhein-Main-Gebiet», kokonaan pari kertaa, sen ensimmäiset kirjaimet riittävät tarjoamaan koko sanan kiinnitettynä ehdotuksena — napauta sitä, niin nopea Askelpalautin kumoaa vain sen, jos se ei ollut sitä, mitä tarkoitit.</string>
     <string name="d89_f30_title">Vahvistus «Opittu: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Käytä selainta</string>
     <string name="d679_choose">Minkä sovelluksen pitäisi ladata?</string>
     <string name="d679_note">Jokainen tiedosto ladataan kerran ja toimii sen jälkeen täysin ilman verkkoyhteyttä. Lataussovellus: %1$s. AdaptKeylla itsellään ei edelleenkään ole internet-lupaa.</string>
+    <string name="d679_hint_title">Lataus yhdellä napautuksella</string>
+    <string name="d679_hint">Valinnainen Fetchling-sovellus lataa kielipaketit ja mini-LLM:n AdaptKeylle. AdaptKeylla itsellään ei edelleenkään ole pääsyä internetiin.</string>
+    <string name="d679_hint_view">Näytä</string>
+    <string name="d679_hint_decline">Ei kiitos</string>
 </resources>
 

@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Iestatījumu dublēšana un atjaunošana</string>
     <string name="d89_f27_desc">Eksportējiet savus iestatījumus, saglabātos lietotājvārdus/e-pasta adreses un visu, ko tastatūra ir apguvusi, vienā failā un vēlreiz importējiet to citā ierīcē — paroles nekad netiek iekļautas, jo tās nekad netiek glabātas.</string>
     <string name="d89_f28_title">Papildu valodu instalēšana</string>
-    <string name="d89_f28_desc">Līdz ar lietotni nāk tikai angļu valoda; pārējās valodas tiek lejupielādētas un importētas kā atsevišķas, pēc izvēles valodu pakotnes no iestatījumiem, bez tam, lai lietotnei pašai būtu nepieciešama interneta atļauja. Katra pakotne rāda uzstādīto versiju, pieejamo atjauninājumu un kvalitātes vērtējumu, kas aug ar katru vārdnīcas kārtu.</string>
+    <string name="d89_f28_desc">Līdz ar lietotni nāk tikai angļu valoda; pārējās valodas tiek lejupielādētas un importētas kā atsevišķas, pēc izvēles valodu pakotnes no iestatījumiem, bez tam, lai lietotnei pašai būtu nepieciešama interneta atļauja. Ar neobligāto lietotni Fetchling tam pietiek ar vienu pieskārienu. Katra pakotne rāda uzstādīto versiju, pieejamo atjauninājumu un kvalitātes vērtējumu, kas aug ar katru vārdnīcas kārtu.</string>
     <string name="d89_f29_title">Pabeidz atkārtotu vārdu ar defisi</string>
     <string name="d89_f29_desc">Kad esat pāris reizes pilnībā uzrakstījis saliktenī ar defisi, piemēram, «Rhein-Main-Gebiet», pietiek ar tā pirmajiem burtiem, lai piedāvātu visu kā piespraustu ieteikumu — pieskarieties tam, un ātra Atpakaļdzēse atsauc tikai to, ja tas nebija tas, ko domājāt.</string>
     <string name="d89_f30_title">Apstiprinājums «Apgūts: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Izmantot pārlūku</string>
     <string name="d679_choose">Kurai lietotnei lejupielādēt?</string>
     <string name="d679_note">Katrs fails tiek lejupielādēts vienu reizi un pēc tam darbojas pilnībā bezsaistē. Lejupielādes lietotne: %1$s. Pašam AdaptKey joprojām nav interneta atļaujas.</string>
+    <string name="d679_hint_title">Lejupielāde ar vienu pieskārienu</string>
+    <string name="d679_hint">Neobligātā lietotne Fetchling lejupielādē valodu pakotnes un mini-LLM lietotnei AdaptKey. Pašam AdaptKey joprojām nav piekļuves internetam.</string>
+    <string name="d679_hint_view">Skatīt</string>
+    <string name="d679_hint_decline">Nē, paldies</string>
 </resources>
 

@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Hifadhi nakala na urejeshe mipangilio yako</string>
     <string name="d89_f27_desc">Hamisha mipangilio yako, majina ya mtumiaji/barua pepe zilizohifadhiwa, na kila kitu ambacho kibodi imejifunza kwenye faili moja, kisha liingize tena kwenye kifaa kingine — manenosiri hayajumuishwi kamwe, kwa sababu hayahifadhiwi kamwe.</string>
     <string name="d89_f28_title">Sakinisha lugha za ziada</string>
-    <string name="d89_f28_desc">Kiingereza pekee kinaletwa na programu; lugha nyingine zinapakuliwa na kuingizwa kama vifurushi vya lugha vya hiari tofauti kutoka kwa mipangilio, bila programu yenyewe kuhitaji ruhusa ya intaneti. Kila furushi linaonyesha toleo lililosakinishwa, sasisho lililopo na alama ya ubora inayokua na kila raundi ya kamusi.</string>
+    <string name="d89_f28_desc">Kiingereza pekee kinaletwa na programu; lugha nyingine zinapakuliwa na kuingizwa kama vifurushi vya lugha vya hiari tofauti kutoka kwa mipangilio, bila programu yenyewe kuhitaji ruhusa ya intaneti. Kwa programu ya hiari ya Fetchling, mguso mmoja unatosha. Kila furushi linaonyesha toleo lililosakinishwa, sasisho lililopo na alama ya ubora inayokua na kila raundi ya kamusi.</string>
     <string name="d89_f29_title">Hukamilisha neno lenye kistari linalorudiwa</string>
     <string name="d89_f29_desc">Ukishaandika neno mchanganyiko lenye kistari kama «Rhein-Main-Gebiet» kikamilifu mara kadhaa, herufi zake chache za mwanzo tu hutoa neno lote kama pendekezo lililobandikwa — ligusa, kisha Backspace ya haraka hutengua hilo tu kama halikuwa ulilokusudia.</string>
     <string name="d89_f30_title">Uthibitisho wa «Imejifunzwa: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Tumia kivinjari</string>
     <string name="d679_choose">Programu gani ipakue?</string>
     <string name="d679_note">Kila faili hupakuliwa mara moja kisha hufanya kazi nje ya mtandao kabisa. Programu ya kupakua: %1$s. AdaptKey yenyewe bado haina ruhusa ya intaneti.</string>
+    <string name="d679_hint_title">Pakua kwa mguso mmoja</string>
+    <string name="d679_hint">Programu ya hiari ya Fetchling hupakua vifurushi vya lugha na mini-LLM kwa ajili ya AdaptKey. AdaptKey yenyewe bado haina ufikiaji wa intaneti.</string>
+    <string name="d679_hint_view">Tazama</string>
+    <string name="d679_hint_decline">Hapana, asante</string>
 </resources>
 

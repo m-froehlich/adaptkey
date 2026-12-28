@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Copia de seguridad y restauración de los ajustes</string>
     <string name="d89_f27_desc">Exporta tus ajustes, los usuarios y correos guardados y todo lo que el teclado ha aprendido a un solo archivo, e impórtalo de nuevo en otro dispositivo — las contraseñas nunca se incluyen, porque nunca se guardan.</string>
     <string name="d89_f28_title">Instalar idiomas adicionales</string>
-    <string name="d89_f28_desc">Solo el inglés viene con la aplicación; los demás idiomas se descargan e importan como paquetes de idioma opcionales separados desde los ajustes, sin que la aplicación misma necesite el permiso de internet. Cada paquete muestra su versión instalada, la actualización disponible y una puntuación de calidad que crece con cada ronda de diccionario.</string>
+    <string name="d89_f28_desc">Solo el inglés viene con la aplicación; los demás idiomas se descargan e importan como paquetes de idioma opcionales separados desde los ajustes, sin que la aplicación misma necesite el permiso de internet. Con la aplicación opcional Fetchling basta un toque. Cada paquete muestra su versión instalada, la actualización disponible y una puntuación de calidad que crece con cada ronda de diccionario.</string>
     <string name="d89_f29_title">Completa una palabra con guion repetida</string>
     <string name="d89_f29_desc">Cuando has escrito completo un par de veces un compuesto con guion como «Rhein-Main-Gebiet», bastan sus primeras letras para ofrecerlo entero como sugerencia fijada — tócala, y un Retroceso rápido deshace solo eso si no era lo que querías.</string>
     <string name="d89_f30_title">Confirmación «Aprendida: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Usar el navegador</string>
     <string name="d679_choose">¿Qué aplicación debe descargar?</string>
     <string name="d679_note">Cada archivo se descarga una vez y después funciona totalmente sin conexión. Aplicación de descargas: %1$s. AdaptKey sigue sin tener permiso de internet.</string>
+    <string name="d679_hint_title">Descargas con un toque</string>
+    <string name="d679_hint">La aplicación opcional Fetchling descarga paquetes de idioma y el mini-LLM para AdaptKey. AdaptKey sigue sin tener acceso a internet.</string>
+    <string name="d679_hint_view">Ver</string>
+    <string name="d679_hint_decline">No, gracias</string>
 </resources>
 

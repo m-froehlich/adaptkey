@@ -778,11 +778,12 @@ its note lives under Older Rounds). Never read this section in full - locate per
   chips, also in real e-mail fields. No new strings or settings. Tests: `EmailAddressRoboTest`, `EmailTokenPolicyTest`, `AddressLeadTest`.
   Plan `inline-email-addresses.md`, Spec E-02.
 
-- **D-679 [Download Bridge] - BUILT (1.6.24), device-confirmed 2026-12-28, the card pointing to Fetchling still open:** language packs and the mini-LLM can be downloaded through an
+- **D-679 [Download Bridge] - BUILT (1.6.24), device-confirmed 2026-12-28; the card pointing to Fetchling BUILT (1.6.31), device test open:** language packs and the mini-LLM can be downloaded through an
   installed bridge such as Fetchling. The AIDL files in `app/src/main/aidl` are Fetchling's contract, unchanged; `BridgeClient` and
   `PartialFile` come from its demo app. `BridgeDownload` is the process-wide course, `BridgeUi` what both pages share. Installing is
   separated from the pages (`LanguagePackImport`, `Tier3ModelImport`) and shared with the file picker. 13 strings x 32 locales. Tests:
-  `BridgeRoboTest` with a fake bridge, `PartialFileTest`. Open: the card and the settings line once Fetchling is on F-Droid. Plan
+  `BridgeRoboTest` with a fake bridge, `PartialFileTest`. The card is `view_bridge_hint.xml`, included in both pages and controlled by
+  `BridgeUi.updateHint`; `d679_fetchling` is the line on the info page. 4 more strings and a sentence in f28 x 32 locales. Plan
   `one-way-download-bridge.md`, Spec §30.
 
 - **D-680 [Catalog Checksum Verification] - RESOLVED (1.6.23), device-confirmed 2026-12-28:** `DownloadSources` holds all internet

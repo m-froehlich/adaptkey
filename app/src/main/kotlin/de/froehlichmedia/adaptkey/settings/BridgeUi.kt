@@ -3,18 +3,59 @@
 
 package de.froehlichmedia.adaptkey.settings
 
+import android.content.ActivityNotFoundException
 import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.text.format.Formatter
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.download.DownloadSources
 import de.froehlichmedia.adaptkey.download.bridge.BridgeClient
 import de.froehlichmedia.adaptkey.download.bridge.BridgeDownload
 import de.froehlichmedia.adaptkey.language.Language
 
-/** D-679: what the pages for language packs and for the mini-LLM have in common when a download bridge is installed. */
+/** D-679: what the pages for language packs and for the mini-LLM have in common when a download bridge is installed or could be. */
 internal object BridgeUi {
+    
+    private const val PREFS = "download_bridge"
+    private const val KEY_HINT_DECLINED = "hint_declined"
+    
+    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    
+    /**
+     * Opens the page of Fetchling in F-Droid or in the browser.
+     *
+     * @param context the visible page
+     */
+    fun openFetchlingPage(context: Context) {
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(DownloadSources.FETCHLING_PAGE)))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(context, R.string.d280_no_browser, Toast.LENGTH_LONG).show()
+        }
+    }
+    
+    /**
+     * Shows the card that points to Fetchling, unless there is a bridge or the user has declined it on either page.
+     *
+     * @param activity the visible page, whose layout includes `view_bridge_hint`
+     * @param hasBridge whether a bridge is installed
+     */
+    fun updateHint(activity: AppCompatActivity, hasBridge: Boolean) {
+        val hint = activity.findViewById<View>(R.id.bridge_hint)
+        hint.isVisible = !hasBridge && !prefs(activity).getBoolean(KEY_HINT_DECLINED, false)
+        activity.findViewById<View>(R.id.bridge_hint_view).setOnClickListener { openFetchlingPage(activity) }
+        activity.findViewById<View>(R.id.bridge_hint_decline).setOnClickListener {
+            prefs(activity).edit().putBoolean(KEY_HINT_DECLINED, true).apply()
+            hint.isVisible = false
+        }
+    }
     
     /**
      * @param activity the visible page

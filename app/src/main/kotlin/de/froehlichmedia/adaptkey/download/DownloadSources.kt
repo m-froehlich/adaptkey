@@ -80,4 +80,7 @@ object DownloadSources {
     
     /** The page with the form for sharing words (D-693), not a download. */
     const val WORD_DONATION_FORM = "https://github.com/m-froehlich/adaptkey/issues/new"
+    
+    /** The page of Fetchling, the optional download bridge (D-679), not a download. */
+    const val FETCHLING_PAGE = "https://f-droid.org/packages/de.froehlichmedia.fetchling/"
 }

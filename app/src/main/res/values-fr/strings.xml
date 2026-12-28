@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Sauvegarder et restaurer vos paramètres</string>
     <string name="d89_f27_desc">Exportez vos paramètres, vos identifiants et e-mails enregistrés et tout ce que le clavier a appris dans un seul fichier, puis importez-le sur un autre appareil — les mots de passe n\'y figurent jamais, puisqu\'ils ne sont jamais enregistrés.</string>
     <string name="d89_f28_title">Installer des langues supplémentaires</string>
-    <string name="d89_f28_desc">Seul l\'anglais est intégré à l\'application ; les autres langues sont téléchargées et importées comme paquets de langue optionnels distincts depuis les réglages, sans que l\'application elle-même n\'ait besoin de l\'autorisation internet. Chaque paquet affiche sa version installée, la mise à jour disponible et un score de qualité qui grandit à chaque tour de dictionnaire.</string>
+    <string name="d89_f28_desc">Seul l\'anglais est intégré à l\'application ; les autres langues sont téléchargées et importées comme paquets de langue optionnels distincts depuis les réglages, sans que l\'application elle-même n\'ait besoin de l\'autorisation internet. Avec l\'application facultative Fetchling, un seul appui suffit. Chaque paquet affiche sa version installée, la mise à jour disponible et un score de qualité qui grandit à chaque tour de dictionnaire.</string>
     <string name="d89_f29_title">Complète un mot composé à trait d\'union répété</string>
     <string name="d89_f29_desc">Une fois que vous avez saisi en entier, quelques fois, un mot composé à trait d\'union comme « Rhein-Main-Gebiet », ses premières lettres suffisent à le proposer en entier comme suggestion épinglée — touchez-la, puis un rapide Retour arrière n\'annule que cela si ce n\'était pas ce que vous vouliez.</string>
     <string name="d89_f30_title">Confirmation « Appris : X »</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Utiliser le navigateur</string>
     <string name="d679_choose">Quelle application doit télécharger ?</string>
     <string name="d679_note">Chaque fichier est téléchargé une seule fois et fonctionne ensuite entièrement hors ligne. Application de téléchargement : %1$s. AdaptKey lui-même n\'a toujours pas d\'autorisation internet.</string>
+    <string name="d679_hint_title">Téléchargement en un geste</string>
+    <string name="d679_hint">L\'application facultative Fetchling télécharge les packs de langue et le mini-LLM pour AdaptKey. AdaptKey lui-même n\'a toujours pas accès à internet.</string>
+    <string name="d679_hint_view">Voir</string>
+    <string name="d679_hint_decline">Non, merci</string>
 </resources>
 

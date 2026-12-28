@@ -79,7 +79,7 @@
     <string name="d89_f27_title">Nustatymų atsarginė kopija ir atkūrimas</string>
     <string name="d89_f27_desc">Eksportuokite nustatymus, išsaugotus naudotojų vardus/el. pašto adresus ir viską, ką klaviatūra išmoko, į vieną failą ir vėl importuokite jį kitame įrenginyje — slaptažodžiai niekada neįtraukiami, nes jie niekada nesaugomi.</string>
     <string name="d89_f28_title">Papildomų kalbų diegimas</string>
-    <string name="d89_f28_desc">Su programa ateina tik anglų kalba; kitos kalbos atsisiunčiamos ir importuojamos kaip atskiros, pasirinktinės kalbų paketės iš nustatymų, be to, kad pačiai programai reikėtų interneto leidimo. Kiekvienas paketas rodo įdiegtą versiją, galimą atnaujinimą ir kokybės įvertinimą, augantį su kiekviena žodyno rata.</string>
+    <string name="d89_f28_desc">Su programa ateina tik anglų kalba; kitos kalbos atsisiunčiamos ir importuojamos kaip atskiros, pasirinktinės kalbų paketės iš nustatymų, be to, kad pačiai programai reikėtų interneto leidimo. Su neprivaloma programėle „Fetchling“ tam pakanka vieno bakstelėjimo. Kiekvienas paketas rodo įdiegtą versiją, galimą atnaujinimą ir kokybės įvertinimą, augantį su kiekviena žodyno rata.</string>
     <string name="d89_f29_title">Užbaigia pasikartojantį žodį su brūkšneliu</string>
     <string name="d89_f29_desc">Kai kelis kartus visą įvedėte sudurtinį žodį su brūkšneliu, pvz., «Rhein-Main-Gebiet», pakanka kelių pirmųjų jo raidžių, kad visas būtų pasiūlytas kaip prisegtas pasiūlymas — palieskite jį, o jei to nenorėjote, greitas Backspace atšaukia tik tai.</string>
     <string name="d89_f30_title">Patvirtinimas «Išmokta: X»</string>
@@ -563,5 +563,9 @@
     <string name="d679_browser">Naudoti naršyklę</string>
     <string name="d679_choose">Kuri programėlė turėtų atsisiųsti?</string>
     <string name="d679_note">Kiekvienas failas atsisiunčiamas vieną kartą ir po to veikia visiškai neprisijungus. Atsisiuntimo programėlė: %1$s. Pati „AdaptKey“ ir toliau neturi interneto leidimo.</string>
+    <string name="d679_hint_title">Atsisiuntimas vienu bakstelėjimu</string>
+    <string name="d679_hint">Neprivaloma programėlė „Fetchling“ atsiunčia kalbų paketus ir mini-LLM, skirtus „AdaptKey“. Pati „AdaptKey“ ir toliau neturi interneto prieigos.</string>
+    <string name="d679_hint_view">Peržiūrėti</string>
+    <string name="d679_hint_decline">Ne, ačiū</string>
 </resources>
 

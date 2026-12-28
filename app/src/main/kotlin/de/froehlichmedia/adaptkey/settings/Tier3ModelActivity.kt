@@ -311,6 +311,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         showStatistics()
         // The bridge may have been installed or removed meanwhile.
         bridgeNote = BridgeUi.note(this)
+        BridgeUi.updateHint(this, bridgeNote != null)
         BridgeDownload.deleteOldParts(this)
         BridgeDownload.observer = bridgeObserver
         onBridgeChanged()
