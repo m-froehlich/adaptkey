@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ids of views that are created in code. -->
+<resources>
+    <item name="wizard_step" type="id" />
+    <item name="wizard_next" type="id" />
+    <item name="wizard_close" type="id" />
+</resources>

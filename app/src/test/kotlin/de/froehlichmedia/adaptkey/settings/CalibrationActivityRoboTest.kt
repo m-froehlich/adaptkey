@@ -10,6 +10,7 @@ import android.widget.Button
 import androidx.appcompat.app.AlertDialog
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.keyboard.AdaptKeyboardView
+import de.froehlichmedia.adaptkey.onboarding.WizardStep
 import de.froehlichmedia.adaptkey.touch.OffsetModel
 import de.froehlichmedia.adaptkey.touch.OffsetStore
 import de.froehlichmedia.adaptkey.touch.TypingPattern
@@ -81,14 +82,6 @@ class CalibrationActivityRoboTest {
     }
     
     @Test
-    fun `opened from the settings there is only OK, never Skip`() {
-        val calibration = Robolectric.buildActivity(CalibrationActivity::class.java).setup().get()
-        
-        assertEquals(View.GONE, calibration.findViewById<Button>(R.id.calibration_skip).visibility)
-        assertEquals(View.VISIBLE, calibration.findViewById<Button>(R.id.calibration_done).visibility)
-    }
-    
-    @Test
     fun `OK closes the screen without touching an existing style or its learned zones`() {
         val context = RuntimeEnvironment.getApplication()
         val learned = OffsetModel()
@@ -105,54 +98,48 @@ class CalibrationActivityRoboTest {
     }
     
     @Test
-    fun `onboarding offers Skip until a style is chosen, then OK instead`() {
-        val calibration = Robolectric
-            .buildActivity(CalibrationActivity::class.java, onboardingIntent())
-            .setup()
-            .get()
-        
-        assertEquals(View.VISIBLE, calibration.findViewById<Button>(R.id.calibration_skip).visibility)
-        assertEquals(View.GONE, calibration.findViewById<Button>(R.id.calibration_done).visibility)
-        
-        calibration.findViewById<Button>(R.id.calibration_right_thumb).performClick()
-        confirmDialog()
-        
-        assertEquals(View.GONE, calibration.findViewById<Button>(R.id.calibration_skip).visibility)
+    fun `OK is shown outside the setup wizard only`() {
+        val calibration = Robolectric.buildActivity(CalibrationActivity::class.java).setup().get()
         assertEquals(View.VISIBLE, calibration.findViewById<Button>(R.id.calibration_done).visibility)
+        assertNull(calibration.findViewById<Button>(R.id.wizard_next))
+        
+        val wizard = Robolectric.buildActivity(CalibrationActivity::class.java, wizardIntent()).setup().get()
+        assertEquals(View.GONE, wizard.findViewById<Button>(R.id.calibration_done).visibility)
+        assertEquals(View.VISIBLE, wizard.findViewById<Button>(R.id.wizard_next).visibility)
     }
     
     @Test
-    fun `onboarding Skip applies the both-thumbs default when nothing was chosen`() {
-        val calibration = Robolectric
-            .buildActivity(CalibrationActivity::class.java, onboardingIntent())
-            .setup()
-            .get()
+    fun `moving on in the wizard applies the both-thumbs default when nothing was chosen`() {
+        val calibration = Robolectric.buildActivity(CalibrationActivity::class.java, wizardIntent()).setup().get()
         
-        calibration.findViewById<Button>(R.id.calibration_skip).performClick()
+        calibration.findViewById<Button>(R.id.wizard_next).performClick()
         
         assertTrue(calibration.isFinishing)
         assertEquals(TypingPattern.TWO_THUMBS, OffsetStore.loadDetectedPattern(calibration))
+        assertTrue(OffsetStore.load(calibration).totalSamples > 0L)
     }
     
     @Test
-    fun `Skip never overwrites an already chosen style (D-485)`() {
-        val context = RuntimeEnvironment.getApplication()
-        OffsetStore.saveDetectedPattern(context, TypingPattern.LEFT_THUMB)
-        val calibration = Robolectric
-            .buildActivity(CalibrationActivity::class.java, onboardingIntent())
-            .setup()
-            .get()
+    fun `moving on in the wizard never overwrites an already chosen style (D-485)`() {
+        OffsetStore.saveDetectedPattern(RuntimeEnvironment.getApplication(), TypingPattern.LEFT_THUMB)
+        val calibration = Robolectric.buildActivity(CalibrationActivity::class.java, wizardIntent()).setup().get()
         
-        // Hidden already (a style exists), but the handler must hold up on its own too.
-        calibration.findViewById<Button>(R.id.calibration_skip).performClick()
+        calibration.findViewById<Button>(R.id.wizard_next).performClick()
         
         assertEquals(TypingPattern.LEFT_THUMB, OffsetStore.loadDetectedPattern(calibration))
     }
     
-    private fun onboardingIntent(): Intent {
-        return Intent(RuntimeEnvironment.getApplication(), CalibrationActivity::class.java)
-            .putExtra(CalibrationActivity.EXTRA_FROM_ONBOARDING, true)
+    @Test
+    fun `closing the wizard here chooses no style`() {
+        val calibration = Robolectric.buildActivity(CalibrationActivity::class.java, wizardIntent()).setup().get()
+        
+        calibration.findViewById<Button>(R.id.wizard_close).performClick()
+        
+        assertTrue(calibration.isFinishing)
+        assertEquals(TypingPattern.UNKNOWN, OffsetStore.loadDetectedPattern(calibration))
     }
+    
+    private fun wizardIntent(): Intent = SettingsScreenActivity.wizardIntent(RuntimeEnvironment.getApplication(), WizardStep.TYPING)
     
     private fun latestAlertDialog(): AlertDialog {
         return ShadowDialog.getLatestDialog() as AlertDialog

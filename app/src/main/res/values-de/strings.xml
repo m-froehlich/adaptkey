@@ -283,28 +283,16 @@
     <string name="d689_back_up_first">Vorher sichern</string>
     <string name="d280_no_browser">Kein Browser gefunden. Bitte die Datei manuell herunterladen und importieren.</string>
 
-    <!-- First-run onboarding (shown above the keyboard). -->
+    <!-- Setup wizard (D-672). -->
     <string name="onboarding_step_indicator">Schritt %1$d / %2$d</string>
     <string name="onboarding_next">Weiter</string>
     <string name="onboarding_finish">Fertig</string>
-    <string name="onboarding_skip">Überspringen</string>
     <string name="onboarding_welcome_title">Willkommen bei AdaptKey</string>
-    <string name="onboarding_welcome_body">AdaptKey lernt, wie DU tippst – und bleibt dabei komplett offline.\n\n• Nachweisbar offline: gar keine Internet-Berechtigung – im System überprüfbar. Nichts wird je „nach Hause telefoniert\", kein Tracking.\n• Liest deine echten Tipp-Punkte, nicht nur die Buchstaben: merkt sich genau, wo jeder Tipp wirklich landet, und kann ein Wort selbst dann retten, wenn ein Vertipper komplett die falsche Taste getroffen hat – nicht nur die Nachbartaste. Eine kurze Kalibrierung sitzt von Anfang an.\n• Clevere Korrektur: behebt Vertipper auf Nachbartasten und fehlende Umlaute (z. B. „komplezz\" → „komplett\") und repariert vergessene oder versehentliche Leerzeichen.\n• Lernt behutsam mit: Vorschläge und Autokorrektur werden mit der Zeit besser, aber nur bei einem verlässlichen Muster – ein einzelner Ausrutscher wirft nichts um.\n• Englisch ist eingebaut; Deutsch, Griechisch und weitere Sprachen kannst du jederzeit als kleinen, von der Community gepflegten Download hinzufügen.\n• Optionale Mini-KI auf dem Gerät für noch bessere Vorschläge – einmal herunterladen, trotzdem kein Internet.\n• Freie Software (GPLv3), ohne Werbung, ohne Konto.</string>
-    <string name="onboarding_language_title">Deine Sprache hinzufügen</string>
-    <string name="onboarding_language_body">Englisch funktioniert sofort. Jede weitere Sprache - Deutsch, Griechisch und weitere, sobald die Community sie beisteuert - ist ein kleiner, optionaler Download, damit die App für alle klein bleibt. Sprachen kannst du jederzeit später in den Einstellungen hinzufügen oder entfernen.</string>
-    <string name="onboarding_language_suggested">Basierend auf deinem Gerät könntest du gebrauchen: %1$s.</string>
-    <string name="onboarding_language_action">Sprache hinzufügen</string>
-    <string name="onboarding_language_action_suggested">%1$s herunterladen</string>
-    <string name="onboarding_model_title">Optionale Mini-KI</string>
-    <string name="onboarding_model_body">Optional prüft eine kleine KI (Mini-LLM) beim Glide-Typing und bei der Autokorrektur, welches Wort zum Satz passt, und wählt im Deutschen auch die Wortform - ausschließlich auf dem Gerät. Das Modell (~378 MB, Qwen3-GGUF) ist nicht enthalten: du lädst es einmalig über den Browser herunter und importierst es. Danach bleibt alles offline. Du kannst das jetzt überspringen und jederzeit später nachholen.</string>
-    <string name="onboarding_model_action">Modell einrichten</string>
-    <string name="onboarding_calibration_title">Wie tippst du?</string>
-    <string name="onboarding_calibration_body">Zum Schluss verrätst du AdaptKey, wie du normalerweise tippst. Damit werden sofort realistische Trefferzonen für deine Finger eingerichtet und behutsam weiter verfeinert, während du tippst. Optional und jederzeit später änderbar.</string>
-    <string name="onboarding_calibration_action">Tipp-Stil festlegen</string>
-    <string name="onboarding_footer_hint">Diese Einführung erreichst du später jederzeit über Einstellungen → Info &amp; Datenschutz → „Einführung erneut anzeigen\".</string>
-    <string name="onboarding_replay_title">Einführung erneut anzeigen</string>
-    <string name="onboarding_replay_summary">Zeigt die Erstnutzer-Einführung beim nächsten Öffnen der Tastatur wieder an.</string>
-    <string name="onboarding_replay_done">Einführung wird beim nächsten Öffnen der Tastatur angezeigt.</string>
+    <string name="wizard_welcome">Alles bleibt auf diesem Gerät: AdaptKey hat keine Internet-Berechtigung. Das Einrichten besteht aus drei kurzen Schritten.</string>
+    <string name="wizard_continue">Einrichtung fortsetzen</string>
+    <string name="wizard_close">Einrichtung beenden</string>
+    <string name="onboarding_replay_title">Einrichtungs-Assistent</string>
+    <string name="onboarding_replay_summary">Sprache, Tipp-Stil und Mini-LLM, Schritt für Schritt</string>
 
     <!-- Reset learned touch data (offset model T-03 + typing style T-04), double-confirmed. -->
     <string name="reset_learning_title">Touch-Kalibrierung zurücksetzen</string>
@@ -337,13 +325,9 @@
     <string name="k01_current_style">Aktuell: %1$s</string>
     <string name="k01_activity_title">Tipp-Stil</string>
     <string name="k01_intro">Wie tippst du normalerweise? Damit werden sofort realistische Trefferzonen für deine Finger eingerichtet; normales Tippen verfeinert sie danach behutsam weiter.</string>
-    <string name="k01_skip">Überspringen</string>
     <string name="k01_switch_confirm_title">Tipp-Stil wechseln?</string>
     <string name="k01_switch_confirm_message">Die Touch-Kalibrierung wird auf sinnvolle Standardwerte für „%1$s“ zurückgesetzt. Fortfahren?</string>
     <string name="k01_switch_done">Tipp-Stil aktualisiert.</string>
-    <string name="k01_offer_title">Tipp-Stil festlegen?</string>
-    <string name="k01_offer_message">Möchtest du AdaptKey sagen, wie du tippst? Das richtet sofort realistische Trefferzonen ein. Du kannst das jederzeit in den Einstellungen nachholen.</string>
-    <string name="k01_offer_start">Jetzt festlegen</string>
     <string name="k01_offer_later">Später</string>
 
     <!-- Blacklist editor (C-05). -->
@@ -505,8 +489,6 @@
     <string name="d621_tip_nextword_chip">✨ Die Leiste schlägt dein nächstes Wort vor - tippen genügt.</string>
     <string name="d622_tip_language_chip">✨ Ab jetzt %1$s - AdaptKey ist dem Sprachwechsel gefolgt. Auf der Leertaste wischen wechselt manuell.</string>
     <string name="d623_tip_glide_chip">✨ Das war Glide: aus deinem Wisch wurde „%1$s“.</string>
-    <string name="onboarding_gestures_title">Gesten: eine Wisch genügt</string>
-    <string name="onboarding_gestures_body">AdaptKey ist voller Gesten - die fünf für jeden Tag:\\n• Über die Tastatur wischen: zwischen Buchstaben und Symbolen wechseln\\n• Auf der Entfernen-Taste wischen: das ganze Wort löschen\\n• Die Leertaste halten: Cursor und Auswahl steuern\\n• Auf der Leertaste wischen: die Sprache wechseln\\n• Nach unten wischen: die Tastatur ausblenden\\n\\nMehr Gesten und Tricks stehen auf der „Was AdaptKey alles kann“-Seite (in den Einstellungen).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Wisch über die Tastatur - so wechselst du zwischen Buchstaben und Symbolen.</string>
     <string name="d626_tip_gesture_word_delete">✨ Auf ⌫ wischen löscht das ganze Wort - probier es aus!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Leertaste halten: Cursor und Auswahl lassen sich so präzise steuern.</string>

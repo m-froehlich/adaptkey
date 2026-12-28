@@ -44,7 +44,7 @@ import java.util.Locale
 
 /**
  * D-280: install/remove screen for the languages beyond English (always bundled) - reachable from Settings
- * at any time, and also opened directly from the onboarding language-selection step.
+ * at any time, and also opened directly as a step of the setup wizard.
  * 
  * Mirrors [Tier3ModelActivity]'s own browser-download + SAF-import flow exactly (the app has no internet
  * permission, so the network step is delegated to the browser: "download" opens the pack's URL, "import"
@@ -83,7 +83,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
     
     /**
      * D-385-followup: the language named by [EXTRA_HIGHLIGHT_LANGUAGE_CODE] on the launching [Intent], if
-     * any - onboarding's own language-selection step passes its top device-locale suggestion here so this
+     * any - the setup wizard's language step passes its top device-locale suggestion here so this
      * screen can jump straight to that one row instead of opening on the full alphabetical list. An
      * unresolvable/absent code (a plain "open the language list" launch, e.g. from Settings) leaves this
      * null and the screen behaves exactly as it always has.
@@ -318,7 +318,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
                 topMargin = dp(16)
             }
-            // D-385-followup: the one row named by highlightLanguage (onboarding's own top device-locale
+            // D-385-followup: the one row named by highlightLanguage (the setup wizard's own top device-locale
             // suggestion, see EXTRA_HIGHLIGHT_LANGUAGE_CODE) gets its own background tint and inner padding
             // so it visually stands out from the plain alphabetical list around it, plus is captured for the
             // caller's own post-layout scroll-to.
@@ -671,6 +671,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
     
     private fun setBusy(value: Boolean) {
         busy = value
+        setWizardNextEnabled(!value)
         rebuild()
     }
     
@@ -679,7 +680,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
     companion object {
         
         /**
-         * D-385-followup: the [Intent] extra key onboarding's own language-selection step uses to name its
+         * D-385-followup: the [Intent] extra key the setup wizard's language step uses to name its
          * top device-locale suggestion ([Language.code]) when launching this activity - see
          * [highlightLanguage].
          */

@@ -349,33 +349,16 @@
     <string name="d689_back_up_first">Back up first</string>
     <string name="d280_no_browser">No browser found. Please download and import the file manually.</string>
 
-    <!-- First-run onboarding (shown above the keyboard). -->
+    <!-- Setup wizard (D-672). -->
     <string name="onboarding_step_indicator">Step %1$d / %2$d</string>
     <string name="onboarding_next">Next</string>
     <string name="onboarding_finish">Done</string>
-    <string name="onboarding_skip">Skip</string>
     <string name="onboarding_welcome_title">Welcome to AdaptKey</string>
-    <string name="onboarding_welcome_body">AdaptKey learns how YOU type — and stays completely offline while doing so.\n\n• Provably offline: no internet permission at all — you can check it in the system. Nothing is ever "phoned home", and there is no tracking.\n• Reads your actual taps, not just your typing: it remembers exactly where each tap really lands, so it can recover a word even when a slip landed on the wrong key entirely — not just a neighbouring letter. A short calibration gets it right from the start.\n• Smart correction: fixes typos on neighbouring keys and missing accents (e.g. "komplezz" → "komplett"), and repairs missed or accidental spaces.\n• Learns gently over time: suggestions and autocorrect keep improving, but only from a steady pattern — a single mistake never throws a key off.\n• English is built in; add German, Greek or another language any time as a small download, kept up to date by the community.\n• Optional on-device mini-AI for even better suggestions — downloaded once, still no internet.\n• Free software (GPLv3), no ads, no accounts.</string>
-    <string name="onboarding_language_title">Add your language</string>
-    <string name="onboarding_language_body">English works right away. Every other language - German, Greek, and more as the community adds them - is a small, optional download, so the app stays small for everyone. You can add or remove languages any time later from Settings.</string>
-    <string name="onboarding_language_suggested">Based on your device, you might want: %1$s.</string>
-    <string name="onboarding_language_action">Add a language</string>
-    <string name="onboarding_language_action_suggested">Download %1$s</string>
-    <!-- D-625: the gestures step - the five everyday gestures in one multi-line body (the
-         onboarding_welcome_body precedent). Keep every locale's line structure; the bullets and
-         the reference to the overview page travel with the translation. -->
-    <string name="onboarding_gestures_title">Gestures: one swipe is enough</string>
-    <string name="onboarding_gestures_body">AdaptKey is full of gestures - the five for every day:\n• Swipe across the keyboard: switch between letters and symbols\n• Swipe on backspace: delete the whole word\n• Hold the space bar: control cursor and selection\n• Swipe on the space bar: switch the language\n• Swipe down: hide the keyboard\n\nMore gestures and tricks live on the \"What AdaptKey can do\" page (Settings).</string>
-    <string name="onboarding_model_title">Optional mini-AI</string>
-    <string name="onboarding_model_body">Optionally, a small AI (mini-LLM) checks in glide typing and autocorrect which word fits the sentence, and in German also chooses the word form, entirely on the device. The model (~378 MB, Qwen3 GGUF) is not included: you download it once via the browser and import it. Afterwards everything stays offline. You can skip this now and add it any time later.</string>
-    <string name="onboarding_model_action">Set up model</string>
-    <string name="onboarding_calibration_title">How do you type?</string>
-    <string name="onboarding_calibration_body">Finally, tell AdaptKey how you usually type. It sets up realistic touch zones for your fingers right away, then keeps refining them gently as you type. Optional and changeable any time later.</string>
-    <string name="onboarding_calibration_action">Set typing style</string>
-    <string name="onboarding_footer_hint">You can reach this introduction any time via Settings → Info &amp; Privacy → "Show introduction again".</string>
-    <string name="onboarding_replay_title">Show introduction again</string>
-    <string name="onboarding_replay_summary">Shows the first-run introduction again the next time you open the keyboard.</string>
-    <string name="onboarding_replay_done">The introduction will be shown the next time you open the keyboard.</string>
+    <string name="wizard_welcome">Everything stays on this device: AdaptKey has no internet permission. Setup takes three short steps.</string>
+    <string name="wizard_continue">Continue setup</string>
+    <string name="wizard_close">End setup</string>
+    <string name="onboarding_replay_title">Setup assistant</string>
+    <string name="onboarding_replay_summary">Language, typing style and mini-LLM, step by step</string>
 
     <!-- Reset learned touch data (offset model T-03 + typing style T-04), double-confirmed. -->
     <string name="reset_learning_title">Reset touch calibration</string>
@@ -408,13 +391,9 @@
     <string name="k01_current_style">Currently: %1$s</string>
     <string name="k01_activity_title">Typing style</string>
     <string name="k01_intro">How do you usually type? This sets up realistic touch zones for your fingers right away; ordinary typing keeps refining them gently from there.</string>
-    <string name="k01_skip">Skip</string>
     <string name="k01_switch_confirm_title">Switch typing style?</string>
     <string name="k01_switch_confirm_message">Touch calibration resets to sensible defaults for %1$s. Continue?</string>
     <string name="k01_switch_done">Typing style updated.</string>
-    <string name="k01_offer_title">Set your typing style?</string>
-    <string name="k01_offer_message">Would you like to tell AdaptKey how you type? It sets up realistic touch zones right away. You can do this any time in the settings.</string>
-    <string name="k01_offer_start">Set it now</string>
     <string name="k01_offer_later">Later</string>
 
     <!-- Blacklist editor (C-05). -->

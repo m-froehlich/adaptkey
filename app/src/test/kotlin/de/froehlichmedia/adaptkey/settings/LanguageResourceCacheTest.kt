@@ -49,6 +49,7 @@ class LanguageResourceCacheTest {
         assertFalse(SettingsStore.affectsSettings(SettingsStore.KEY_CALIBRATION_OFFERED))
         assertFalse(SettingsStore.affectsSettings(SettingsStore.KEY_LEGACY_RESORT_DELAY))
         assertFalse(SettingsStore.affectsSettings(OnboardingStore.KEY_COMPLETED))
+        assertFalse(SettingsStore.affectsSettings(OnboardingStore.KEY_STEP))
     }
     
     @Test

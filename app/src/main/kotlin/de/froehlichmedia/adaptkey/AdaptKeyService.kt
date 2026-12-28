@@ -94,7 +94,6 @@ import de.froehlichmedia.adaptkey.dictionary.DictionaryWriter
 import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.DictionarySuggestionProvider
 import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
-import de.froehlichmedia.adaptkey.dictionary.LanguagePackCatalog
 import de.froehlichmedia.adaptkey.dictionary.LearnedWordExpirySweep
 import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
 import de.froehlichmedia.adaptkey.dictionary.PendingLearnStore
@@ -153,7 +152,6 @@ import de.froehlichmedia.adaptkey.language.LanguageCycle
 import de.froehlichmedia.adaptkey.language.LanguageProfileLoader
 import de.froehlichmedia.adaptkey.language.LanguageRules
 import de.froehlichmedia.adaptkey.language.LanguageRulesRegistry
-import de.froehlichmedia.adaptkey.language.SuggestedLanguages
 import de.froehlichmedia.adaptkey.language.SpaceInstallFlashStore
 import de.froehlichmedia.adaptkey.onboarding.ActiveTip
 import de.froehlichmedia.adaptkey.onboarding.DoubleShiftTipPolicy
@@ -161,8 +159,6 @@ import de.froehlichmedia.adaptkey.onboarding.FeatureTipId
 import de.froehlichmedia.adaptkey.onboarding.FeatureTips
 import de.froehlichmedia.adaptkey.onboarding.FeatureTipStore
 import de.froehlichmedia.adaptkey.onboarding.GestureTipQueue
-import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
-import de.froehlichmedia.adaptkey.onboarding.OnboardingView
 import de.froehlichmedia.adaptkey.prediction.AutocorrectBrake
 import de.froehlichmedia.adaptkey.prediction.CasusAssistant
 import de.froehlichmedia.adaptkey.prediction.CasusContext
@@ -186,7 +182,6 @@ import de.froehlichmedia.adaptkey.proofread.ProofreadReview
 import de.froehlichmedia.adaptkey.proofread.ProofreadRun
 import de.froehlichmedia.adaptkey.proofread.ProofreadText
 import de.froehlichmedia.adaptkey.settings.AdaptSettings
-import de.froehlichmedia.adaptkey.settings.CalibrationActivity
 import de.froehlichmedia.adaptkey.settings.LanguagePacksActivity
 import de.froehlichmedia.adaptkey.settings.SettingsActivity
 import de.froehlichmedia.adaptkey.settings.SettingsStore
@@ -323,7 +318,6 @@ class AdaptKeyService : InputMethodService() {
     private var clipboardPeekAvailable = false
     private var emojiPanel: EmojiPanelView? = null
     private var extraRow: ExtraRowView? = null
-    private var onboardingView: OnboardingView? = null
     private var proofreadPanel: ProofreadPanelView? = null
     
     /** The letters, the symbols and the emoji panel. */
@@ -700,7 +694,7 @@ class AdaptKeyService : InputMethodService() {
     // onDestroy(), mirroring prefsListener's own registration discipline below.
     private val clipboardPrimaryClipListener = ClipboardManager.OnPrimaryClipChangedListener { refreshClipboardSnapshotAsync() }
     
-    // Only real settings keys reload the configuration (not feature-tip/onboarding/sweep bookkeeping),
+    // Only real settings keys reload the configuration (not feature-tip/setup-wizard/sweep bookkeeping),
     // and a burst of writes (backup import, migrations) is coalesced into one reload on the next loop.
     private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (SettingsStore.affectsSettings(key) && !settingsReloadPending) {
@@ -737,7 +731,7 @@ class AdaptKeyService : InputMethodService() {
     
     /**
      * D-280: mirrors [offsetModelPrefsListener] - a language pack installed or removed from
-     * `LanguagePacksActivity` (or the D-280 onboarding step) reloads the dictionary stores right away,
+     * `LanguagePacksActivity` (or the setup wizard, D-672) reloads the dictionary stores right away,
      * rather than only the next time this service happens to restart.
      */
     private val installedLanguagesPrefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
@@ -2054,9 +2048,9 @@ class AdaptKeyService : InputMethodService() {
         container.addView(panel)
         keyboardContainer = container
         
-        // First-run onboarding panel, stacked above the keyboard (§2). When shown, the whole input view is
-        // forced to the screen height (root minimumHeight) and the panel takes all the space above the keys
-        // (weight 1) — i.e. 100% minus the keyboard height; when hidden, the root collapses to the keyboard.
+        // While the proofreading panel is stacked above the keyboard, the whole input view is forced to the screen
+        // height (root minimumHeight) and the panel takes all the space above the keys (weight 1); when hidden, the
+        // root collapses to the keyboard.
         val root = LinearLayout(this)
         root.orientation = LinearLayout.VERTICAL
         // D-53: the keyboard container's popup overflow must also escape the root, so it can overlap the
@@ -2068,32 +2062,6 @@ class AdaptKeyService : InputMethodService() {
         // without this it let whatever sits behind the IME window show through underneath the keyboard.
         root.setBackgroundColor(ContextCompat.getColor(this, R.color.keyboard_background))
         inputRoot = root
-        val onboarding = OnboardingView(this)
-        onboarding.onFinished = { hideOnboarding() }
-        onboarding.onOpenLanguagePacks = { code ->
-            launchFromKeyboard(LanguagePacksActivity::class.java) {
-                if (code != null) {
-                    putExtra(LanguagePacksActivity.EXTRA_HIGHLIGHT_LANGUAGE_CODE, code)
-                }
-            }
-        }
-        onboarding.onOpenModelImport = { launchFromKeyboard(Tier3ModelActivity::class.java) }
-        onboarding.onOpenCalibration = {
-            launchFromKeyboard(CalibrationActivity::class.java) {
-                putExtra(CalibrationActivity.EXTRA_FROM_ONBOARDING, true)
-            }
-        }
-        // D-280: purely offline - the device's own configured locales against the languages that actually
-        // have a real pack (LanguagePackCatalog), so the language-selection step can name a concrete
-        // suggestion (e.g. "Deutsch") instead of a generic prompt. D-385-followup: also drives a direct,
-        // per-language "Download X" action (topSuggestedLanguageCode) instead of only the plain sentence.
-        val suggestedLanguages = SuggestedLanguages.from(
-            resources.configuration.locales.let { list -> (0 until list.size()).map { list[it] } },
-            LanguagePackCatalog.ENTRIES.map { it.language }
-        )
-        onboarding.suggestedLanguageNames = suggestedLanguages.map { it.endonym }
-        onboarding.topSuggestedLanguageCode = suggestedLanguages.firstOrNull()?.code
-        onboardingView = onboarding
         val proofread = ProofreadPanelView(this)
         proofread.listener = proofreadPanelListener
         proofread.visibility = View.GONE
@@ -2177,18 +2145,17 @@ class AdaptKeyService : InputMethodService() {
         extraRow = row
         
         val barHeight = (SUGGESTION_BAR_HEIGHT_DP * resources.displayMetrics.density).toInt()
-        root.addView(onboarding, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
         root.addView(proofread, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
         root.addView(row, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0))
         root.addView(suggestionRow, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, barHeight))
         root.addView(inlineBar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, barHeight))
         root.addView(container, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
-        setOnboardingShown(!OnboardingStore.isCompleted(this))
+        stretchInputView(proofreading != null)
         
         // Android 15 (targetSdk 35) draws edge-to-edge, so the input view would otherwise extend under the
         // gesture navigation pill / IME-switch button, which then overlap the bottom row (space / full stop)
         // and steal taps. Pad the whole input view up by the bottom system-bar + gesture inset. D-81: while
-        // onboarding is shown, root is stretched to the full screen height (setOnboardingShown()), so its
+        // proofreading is shown, root is stretched to the full screen height (stretchInputView()), so its
         // top can now also reach the status bar / a front-camera cutout - pad that too. During ordinary
         // typing root only wraps the (bottom-anchored) keyboard, so the window never overlaps the top
         // inset region and this reports (and adds) zero padding there, exactly like the bottom inset
@@ -2217,25 +2184,6 @@ class AdaptKeyService : InputMethodService() {
         ))
         inputWrapper = wrapper
         return wrapper
-    }
-    
-    /**
-     * Hides the onboarding panel and records the flow as completed, so it does not reappear on its own
-     * (it stays reachable via the settings screen).
-     */
-    private fun hideOnboarding() {
-        OnboardingStore.setCompleted(this, true)
-        setOnboardingShown(false)
-    }
-    
-    /**
-     * Shows or hides the onboarding panel and resizes the input view accordingly: forced to the screen
-     * height while shown (so the panel fills everything above the keyboard), collapsed to the keyboard
-     * height while hidden.
-     */
-    private fun setOnboardingShown(show: Boolean) {
-        onboardingView?.visibility = if (show) View.VISIBLE else View.GONE
-        stretchInputView(show || proofreading != null)
     }
     
     /** Stretches the input view to the screen height for a panel above the keyboard, or lets it wrap the keyboard. */
@@ -2344,7 +2292,7 @@ class AdaptKeyService : InputMethodService() {
     
     /**
      * §42 / D-136: pads the whole input view up by the bottom system-bar + gesture inset (and, while
-     * onboarding stretches [inputRoot] to the full screen height, the top status-bar/cutout inset too) -
+     * proofreading stretches [inputRoot] to the full screen height, the top status-bar/cutout inset too) -
      * see the KDoc above the [ViewCompat.setOnApplyWindowInsetsListener] call in [onCreateInputView] for
      * the full reasoning. Extracted so [windowInsetsRecheckRunnable] (D-161) can re-apply the exact same
      * computation from a fresh, synchronously-read [WindowInsetsCompat], not only from the listener's own
@@ -2383,11 +2331,11 @@ class AdaptKeyService : InputMethodService() {
      */
     /**
      * The status-bar/cutout padding at the top of [inputRoot]. With the stable full-height window the
-     * window always overlaps the status bar, so the padding only applies while onboarding stretches the
+     * window always overlaps the status bar, so the padding only applies while proofreading stretches the
      * input view to the top - the only case in which the old wrap-content window reached it.
      */
     private fun topInsetPaddingFor(insets: WindowInsetsCompat): Int {
-        if (stableWindowActive && onboardingView?.visibility != View.VISIBLE && proofreading == null) {
+        if (stableWindowActive && proofreading == null) {
             return 0
         }
         val statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars())
@@ -3743,7 +3691,6 @@ class AdaptKeyService : InputMethodService() {
         }
         // D-126: applySettings() above already calls reconcileLlmModel() (it must also re-check on an
         // ordinary settings-screen change while the service stays resident, not only per field focus).
-        reconcileOnboarding()
         currentInputConnection?.let { armShiftForNextWord(it) }
         // D-36-followup: refreshed on every fresh field, independently of showedSpecialInitialChip below -
         // the peek button lives in its own square, not the suggestion-bar slot the special initial chips
@@ -4579,19 +4526,6 @@ class AdaptKeyService : InputMethodService() {
         // suppressed trigger already gated elsewhere for this gesture.
         clipboardPeekButtonView?.visibility =
             if (!cursorControlSessionActive && !showsClipboard && clipboardPeekAvailable) View.VISIBLE else View.GONE
-    }
-    
-    /**
-     * Shows or hides the first-run onboarding panel to match the persisted completion flag, restarting the
-     * flow from the top when it reappears (e.g. after the user re-triggered it from the settings screen).
-     */
-    private fun reconcileOnboarding() {
-        val panel = onboardingView ?: return
-        val show = !OnboardingStore.isCompleted(this)
-        if (show && panel.visibility != View.VISIBLE) {
-            panel.restart()
-        }
-        setOnboardingShown(show)
     }
     
     /**
@@ -6648,7 +6582,7 @@ class AdaptKeyService : InputMethodService() {
     
     /**
      * D-595: the space-bar update marker's long-press target - straight into the language packs screen
-     * with the active language highlighted, the same launch-and-highlight shape onboarding's own
+     * with the active language highlighted, the same launch-and-highlight shape the setup wizard's own
      * language step already uses. The predicate only ever marks the *active* language, so the highlight
      * names exactly the one row the user came here for.
      */
@@ -6870,7 +6804,7 @@ class AdaptKeyService : InputMethodService() {
     
     /**
      * §48: the extra row's gear button - launches [SettingsActivity], the same `launchFromKeyboard`
-     * mechanism already used for the onboarding calibration/model-import screens. D-187: no longer closes
+     * mechanism already used for the model-import screen. D-187: no longer closes
      * the row - see [closeExtraRow]'s own KDoc. D-671: opens the setup tab; single-top, so a tap while typing
      * in the settings app's own try-it-out field switches the running screen instead of stacking a second one.
      */
@@ -7281,7 +7215,7 @@ class AdaptKeyService : InputMethodService() {
         } else if (incognitoEffective) {
             extraRow?.open()
         }
-        stretchInputView(current != null || onboardingView?.visibility == View.VISIBLE)
+        stretchInputView(current != null)
     }
     
     /** D-673: "back" leaves the word being typed, then the panel, and only then the keyboard. */

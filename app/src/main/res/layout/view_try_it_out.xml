@@ -12,11 +12,29 @@
         android:layout_height="wrap_content"
         android:textAppearance="?attr/textAppearanceBodyLarge" />
 
-    <Button
-        android:id="@+id/try_it_out_action"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" />
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/try_it_out_action"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <!-- Ends the setup wizard for good (D-672). -->
+        <Button
+            android:id="@+id/try_it_out_close"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:contentDescription="@string/wizard_close"
+            android:text="✕"
+            android:visibility="gone" />
+    </LinearLayout>
 
     <FrameLayout
         android:layout_width="match_parent"

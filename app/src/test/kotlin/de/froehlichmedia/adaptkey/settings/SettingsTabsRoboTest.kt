@@ -11,14 +11,11 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.ActionBar
-import androidx.preference.PreferenceManager
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.tabs.TabLayout
 import de.froehlichmedia.adaptkey.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,7 +25,6 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
-import org.robolectric.shadows.ShadowDialog
 
 /** D-671: the settings shell - which tab opens when, and what toolbar, back and search do on each. */
 @RunWith(RobolectricTestRunner::class)
@@ -73,11 +69,6 @@ class SettingsTabsRoboTest {
     
     private fun showsUpArrow(activity: SettingsActivity): Boolean =
         activity.supportActionBar!!.displayOptions and ActionBar.DISPLAY_HOME_AS_UP != 0
-    
-    private fun setCalibrationOffered(offered: Boolean) {
-        PreferenceManager.getDefaultSharedPreferences(application).edit()
-            .putBoolean(SettingsStore.KEY_CALIBRATION_OFFERED, offered).commit()
-    }
     
     @Test
     fun `the app opens on the try-it-out tab without search`() {
@@ -183,17 +174,6 @@ class SettingsTabsRoboTest {
         
         selectTab(activity, 0)
         assertFalse(searchItem(activity).isActionViewExpanded)
-    }
-    
-    @Test
-    fun `the calibration offer waits until the setup tab is shown`() {
-        setCalibrationOffered(false)
-        ShadowDialog.reset()
-        val activity = launch().get()
-        assertNull(ShadowDialog.getLatestDialog())
-        
-        selectTab(activity, 1)
-        assertNotNull(ShadowDialog.getLatestDialog())
     }
     
     @Test

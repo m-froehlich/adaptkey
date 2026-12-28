@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.keyboard.AdaptKeyboardView
 import de.froehlichmedia.adaptkey.keyboard.LayoutRegistry
@@ -27,7 +28,7 @@ import java.util.Locale
 
 /**
  * Typing-pattern picker (K-01, skippable) and touch-zone visualisation (D-24), merged into one screen
- * (D-237) - reachable from onboarding and any time later from settings.
+ * (D-237) - reachable from the setup wizard and any time later from settings.
  * 
  * D-68: this used to be a three-sentence typing exercise whose result then had to be auto-classified into
  * a typing pattern (T-04) - too little data to classify reliably, and a wrong guess could seed some key
@@ -57,14 +58,10 @@ class CalibrationActivity : SettingsScreenActivity() {
     private lateinit var emptyText: TextView
     private val patternButtons = HashMap<TypingPattern, Button>()
     
-    // D-485: opened from the keyboard's onboarding (see [EXTRA_FROM_ONBOARDING]) rather than the settings.
-    private var fromOnboarding = false
-    
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_calibration)
         title = getString(R.string.k01_activity_title)
-        fromOnboarding = intent.getBooleanExtra(EXTRA_FROM_ONBOARDING, false)
         
         // §13 / K-01 fix: Android 15 (targetSdk 35) draws the activity edge-to-edge, so the embedded
         // keyboard's bottom row would sit under the gesture pill / navigation bar. Pad the whole screen up
@@ -113,20 +110,11 @@ class CalibrationActivity : SettingsScreenActivity() {
         for ((pattern, button) in patternButtons) {
             button.setOnClickListener { previewAndConfirm(pattern) }
         }
-        // D-73: skipping is not "do nothing" - by far the most common pattern (both thumbs) is applied
-        // quietly (no feedback dialog, unlike an explicit choice) so an undecided user still ends up with
-        // sensible touch zones instead of an unseeded, purely geometric model. D-485: only when no style
-        // has been chosen yet - the button used to overwrite an existing choice and wipe its learned zones
-        // when opened from the settings; it is no longer even shown there, this is the second line of defence.
-        findViewById<Button>(R.id.calibration_skip).setOnClickListener {
-            if (OffsetStore.loadDetectedPattern(this) == TypingPattern.UNKNOWN) {
-                persistPattern(TypingPattern.TWO_THUMBS)
-            }
-            finish()
-        }
         // D-485: everything is saved the moment it is chosen, so this only closes the screen - it is purely
-        // the reassurance that nothing more needs to be confirmed.
-        findViewById<Button>(R.id.calibration_done).setOnClickListener { finish() }
+        // the reassurance that nothing more needs to be confirmed. In the setup wizard its banner takes that role.
+        val done = findViewById<Button>(R.id.calibration_done)
+        done.isVisible = wizardStep == null
+        done.setOnClickListener { finish() }
         findViewById<Button>(R.id.calibration_reset).setOnClickListener { confirmReset() }
         
         // D-508: the input-tempo profiles, asked right where this screen already asks "how do you type".
@@ -159,19 +147,17 @@ class CalibrationActivity : SettingsScreenActivity() {
         keyboard.offsetModel = model
         emptyText.visibility = if (model.totalSamples == 0L) View.VISIBLE else View.GONE
         highlightButtonFor(OffsetStore.loadDetectedPattern(this))
-        updateExitButtons()
         keyboard.invalidate()
     }
     
     /**
-     * D-485: exactly one exit button is visible. "Skip" (which applies the both-thumbs default, D-73) only
-     * makes sense while onboarding has not got a style chosen yet; in every other case - a style exists, or
-     * the screen was opened from the settings - the plain "OK" just closes the screen.
+     * D-73: moving on without a choice is not "do nothing" - by far the most common pattern (both thumbs) is applied
+     * quietly, so an undecided user still ends up with sensible touch zones. D-485: never over an existing choice.
      */
-    private fun updateExitButtons() {
-        val skipOffered = fromOnboarding && OffsetStore.loadDetectedPattern(this) == TypingPattern.UNKNOWN
-        findViewById<Button>(R.id.calibration_skip).visibility = if (skipOffered) View.VISIBLE else View.GONE
-        findViewById<Button>(R.id.calibration_done).visibility = if (skipOffered) View.GONE else View.VISIBLE
+    override fun onWizardNext() {
+        if (OffsetStore.loadDetectedPattern(this) == TypingPattern.UNKNOWN) {
+            persistPattern(TypingPattern.TWO_THUMBS)
+        }
     }
     
     private fun highlightButtonFor(pattern: TypingPattern) {
@@ -230,7 +216,6 @@ class CalibrationActivity : SettingsScreenActivity() {
         keyboard.typingPattern = pattern
         keyboard.offsetModel = model
         highlightButtonFor(pattern)
-        updateExitButtons()
         keyboard.invalidate()
     }
     
@@ -278,13 +263,5 @@ class CalibrationActivity : SettingsScreenActivity() {
                 TypingPattern.UNKNOWN -> R.string.t04_pattern_unknown
             }
         )
-    }
-    
-    companion object {
-        /**
-         * D-485: [Intent] boolean extra set by the keyboard's onboarding (and only by it) so this screen offers
-         * "Skip" while no style is chosen yet. Without it (opened from the settings) there is never a "Skip".
-         */
-        const val EXTRA_FROM_ONBOARDING = "de.froehlichmedia.adaptkey.extra.FROM_ONBOARDING"
     }
 }

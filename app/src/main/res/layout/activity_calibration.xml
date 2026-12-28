@@ -124,18 +124,7 @@
             android:layout_marginTop="8dp"
             android:text="@string/d508_profile_quick" />
 
-        <!-- D-485: exactly one of these two is visible (see CalibrationActivity.updateExitButtons()): "Skip"
-             only while onboarding has not chosen a style yet, otherwise the plain "OK" that just closes. -->
-        <Button
-            android:id="@+id/calibration_skip"
-            style="?android:attr/buttonBarButtonStyle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:visibility="gone"
-            android:text="@string/k01_skip" />
-
+        <!-- Hidden in the setup wizard, whose banner leads on. -->
         <Button
             android:id="@+id/calibration_done"
             style="?android:attr/buttonBarButtonStyle"

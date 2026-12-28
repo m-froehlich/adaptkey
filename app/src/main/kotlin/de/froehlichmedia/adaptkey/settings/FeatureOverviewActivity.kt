@@ -77,7 +77,7 @@ class FeatureOverviewActivity : SettingsScreenActivity() {
     /**
      * D-565: the reset's confirmation step - the flag clear is one tap and irreversible for the
      * current state (until each feature triggers again), so it gets the app's standard dialog shape
-     * and a toast confirmation, mirroring the settings screen's own onboarding replay entry.
+     * and a toast confirmation.
      */
     private fun confirmResetFeatureTips() {
         AlertDialog.Builder(this)

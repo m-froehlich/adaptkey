@@ -93,7 +93,7 @@
         <item>info_privacy|privacy, internet, tracking, data, offline, permissions</item>
         <item>info_license|license, licence, gpl, open source, copyright</item>
         <item>info_version|version, build, about, update</item>
-        <item>onboarding_replay|tutorial, introduction, welcome, onboarding, help, guide</item>
+        <item>onboarding_replay|tutorial, introduction, welcome, onboarding, help, guide, wizard, assistant, first steps</item>
         <item>d89_feature_overview|features, help, about, overview, guide</item>
         <item>d478_ui_language|language, translation, locale, interface, app language</item>
     </string-array>

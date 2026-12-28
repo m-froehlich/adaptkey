@@ -301,6 +301,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     
     private fun setBusy(value: Boolean) {
         busy = value
+        setWizardNextEnabled(!value)
         refreshButtons()
     }
     

@@ -49,7 +49,6 @@ import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
-import androidx.preference.PreferenceManager
 import androidx.preference.PreferenceScreen
 import androidx.preference.SeekBarPreference
 import androidx.preference.SwitchPreferenceCompat
@@ -59,7 +58,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
-import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
+import de.froehlichmedia.adaptkey.onboarding.WizardStep
 import de.froehlichmedia.adaptkey.touch.OffsetStore
 import de.froehlichmedia.adaptkey.touch.TypingPattern
 
@@ -649,8 +648,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             }
             
             findPreference<Preference>("onboarding_replay")?.setOnPreferenceClickListener {
-                OnboardingStore.setCompleted(requireContext(), false)
-                Toast.makeText(requireContext(), R.string.onboarding_replay_done, Toast.LENGTH_SHORT).show()
+                startActivity(wizardIntent(requireContext(), WizardStep.entries.first()))
                 true
             }
             
@@ -1114,10 +1112,6 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         
         /** The resumed screen became visible to the user: on resume, or when its tab is switched to (D-671). */
         internal fun onShown() {
-            if (screen == null) {
-                maybeOfferCalibration()
-            }
-            
             // D-685: the accident moment is the swipe LEAVING the app - the re-show of the newest
             // unconsumed change on return is the undo offer exactly when it is needed (plan §3).
             // Dismiss deliberately does not consume: the entry stays until acted on, expired, or
@@ -1135,27 +1129,6 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             preferenceManager.sharedPreferences
                 ?.unregisterOnSharedPreferenceChangeListener(keyboardSideToggleListener)
             super.onPause()
-        }
-        
-        /**
-         * Offers the K-01 calibration once, the first time the settings screen is shown. The "offered"
-         * flag is set before the dialog appears, so the offer never repeats regardless of the choice;
-         * calibration stays reachable any time via its permanent settings entry.
-         */
-        private fun maybeOfferCalibration() {
-            val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
-            if (prefs.getBoolean(SettingsStore.KEY_CALIBRATION_OFFERED, false)) {
-                return
-            }
-            prefs.edit().putBoolean(SettingsStore.KEY_CALIBRATION_OFFERED, true).apply()
-            AlertDialog.Builder(requireContext())
-                .setTitle(R.string.k01_offer_title)
-                .setMessage(R.string.k01_offer_message)
-                .setPositiveButton(R.string.k01_offer_start) { _, _ ->
-                    startActivity(Intent(requireContext(), CalibrationActivity::class.java))
-                }
-                .setNegativeButton(R.string.k01_offer_later, null)
-                .show()
         }
         
         /**

@@ -283,28 +283,16 @@
     <string name="d689_back_up_first">Πρώτα αντίγραφο ασφαλείας</string>
     <string name="d280_no_browser">Δεν βρέθηκε περιηγητής. Κατέβασε και εισήγαγε το αρχείο χειροκίνητα.</string>
 
-    <!-- First-run onboarding (shown above the keyboard). -->
+    <!-- Setup wizard (D-672). -->
     <string name="onboarding_step_indicator">Βήμα %1$d / %2$d</string>
     <string name="onboarding_next">Επόμενο</string>
     <string name="onboarding_finish">Τέλος</string>
-    <string name="onboarding_skip">Παράλειψη</string>
     <string name="onboarding_welcome_title">Καλώς όρισες στο AdaptKey</string>
-    <string name="onboarding_welcome_body">Το AdaptKey μαθαίνει πώς πληκτρολογείς ΕΣΥ — και παραμένει εντελώς εκτός σύνδεσης.\n\n• Αποδεδειγμένα εκτός σύνδεσης: καμία απολύτως άδεια για ίντερνετ — επαληθεύσιμο στο σύστημα. Τίποτα δεν αποστέλλεται ποτέ, καμία παρακολούθηση.\n• Διαβάζει το πραγματικό σου άγγιγμα, όχι μόνο τι πληκτρολόγησες: θυμάται ακριβώς πού προσγειώνεται κάθε άγγιγμα, και μπορεί να σώσει μια λέξη ακόμη κι όταν ένα λάθος χτύπημα πήγε εντελώς σε λάθος πλήκτρο — όχι μόνο στο διπλανό. Μια σύντομη βαθμονόμηση το ρυθμίζει σωστά από την αρχή.\n• Έξυπνη διόρθωση: διορθώνει λάθη σε γειτονικά πλήκτρα και τόνους που λείπουν (π.χ. «komplezz» → «komplett») και επιδιορθώνει κενά που ξεχάστηκαν ή μπήκαν κατά λάθος.\n• Μαθαίνει με μέτρο: οι προτάσεις και η αυτόματη διόρθωση βελτιώνονται με τον καιρό, αλλά μόνο από ένα σταθερό μοτίβο — ένα μεμονωμένο λάθος δεν αλλάζει τίποτα.\n• Τα Αγγλικά είναι ενσωματωμένα· πρόσθεσε Γερμανικά, Ελληνικά ή άλλη γλώσσα όποτε θέλεις, ως μικρή λήψη που συντηρεί η κοινότητα.\n• Προαιρετική μίνι-ΤΝ στη συσκευή για ακόμη καλύτερες προτάσεις — μία λήψη, χωρίς ίντερνετ.\n• Ελεύθερο λογισμικό (GPLv3), χωρίς διαφημίσεις, χωρίς λογαριασμό.</string>
-    <string name="onboarding_language_title">Πρόσθεσε τη γλώσσα σου</string>
-    <string name="onboarding_language_body">Τα Αγγλικά δουλεύουν αμέσως. Κάθε άλλη γλώσσα - Γερμανικά, Ελληνικά, και άλλες όσο τις προσθέτει η κοινότητα - είναι μια μικρή, προαιρετική λήψη, ώστε η εφαρμογή να παραμένει μικρή για όλους. Μπορείς να προσθέσεις ή να αφαιρέσεις γλώσσες οποιαδήποτε στιγμή αργότερα από τις Ρυθμίσεις.</string>
-    <string name="onboarding_language_suggested">Με βάση τη συσκευή σου, μπορεί να θέλεις: %1$s.</string>
-    <string name="onboarding_language_action">Προσθήκη γλώσσας</string>
-    <string name="onboarding_language_action_suggested">Λήψη %1$s</string>
-    <string name="onboarding_model_title">Προαιρετική μίνι-ΤΝ</string>
-    <string name="onboarding_model_body">Προαιρετικά, μια μικρή AI (mini-LLM) ελέγχει στην πληκτρολόγηση με ολίσθηση και στην αυτόματη διόρθωση ποια λέξη ταιριάζει στην πρόταση και στα γερμανικά επιλέγει και τον τύπο της λέξης - εξ ολοκλήρου στη συσκευή. Το μοντέλο (~378 MB, Qwen3 GGUF) δεν περιλαμβάνεται: το κατεβάζεις μία φορά μέσω του browser και το εισάγεις. Μετά όλα παραμένουν offline. Μπορείς να το παραλείψεις τώρα και να το συμπληρώσεις όποτε θέλεις.</string>
-    <string name="onboarding_model_action">Ρύθμιση μοντέλου</string>
-    <string name="onboarding_calibration_title">Πώς πληκτρολογείς;</string>
-    <string name="onboarding_calibration_body">Τέλος, πες στο AdaptKey πώς πληκτρολογείς συνήθως. Έτσι ρυθμίζονται αμέσως ρεαλιστικές ζώνες αφής για τα δάχτυλά σου, οι οποίες βελτιώνονται με μέτρο καθώς πληκτρολογείς. Προαιρετικό και αλλάξιμο οποιαδήποτε στιγμή αργότερα.</string>
-    <string name="onboarding_calibration_action">Ορισμός στυλ πληκτρολόγησης</string>
-    <string name="onboarding_footer_hint">Μπορείς να δεις ξανά αυτή την εισαγωγή οποιαδήποτε στιγμή από Ρυθμίσεις → Πληροφορίες &amp; Απόρρητο → «Εμφάνιση εισαγωγής ξανά».</string>
-    <string name="onboarding_replay_title">Εμφάνιση εισαγωγής ξανά</string>
-    <string name="onboarding_replay_summary">Εμφανίζει ξανά την εισαγωγή πρώτης χρήσης την επόμενη φορά που θα ανοίξεις το πληκτρολόγιο.</string>
-    <string name="onboarding_replay_done">Η εισαγωγή θα εμφανιστεί την επόμενη φορά που θα ανοίξεις το πληκτρολόγιο.</string>
+    <string name="wizard_welcome">Όλα μένουν σε αυτή τη συσκευή: το AdaptKey δεν έχει άδεια για ίντερνετ. Η ρύθμιση έχει τρία σύντομα βήματα.</string>
+    <string name="wizard_continue">Συνέχεια ρύθμισης</string>
+    <string name="wizard_close">Τερματισμός ρύθμισης</string>
+    <string name="onboarding_replay_title">Βοηθός ρύθμισης</string>
+    <string name="onboarding_replay_summary">Γλώσσα, στυλ πληκτρολόγησης και Μίνι-LLM, βήμα προς βήμα</string>
 
     <!-- Reset learned touch data (offset model T-03 + typing style T-04), double-confirmed. -->
     <string name="reset_learning_title">Επαναφορά βαθμονόμησης αφής</string>
@@ -337,13 +325,9 @@
     <string name="k01_current_style">Τρέχον: %1$s</string>
     <string name="k01_activity_title">Στυλ πληκτρολόγησης</string>
     <string name="k01_intro">Πώς πληκτρολογείς συνήθως; Έτσι ρυθμίζονται αμέσως ρεαλιστικές ζώνες αφής για τα δάχτυλά σου· το κανονικό πληκτρολόγημα τις βελτιώνει με μέτρο από εκεί και πέρα.</string>
-    <string name="k01_skip">Παράλειψη</string>
     <string name="k01_switch_confirm_title">Αλλαγή στυλ πληκτρολόγησης;</string>
     <string name="k01_switch_confirm_message">Η βαθμονόμηση αφής επαναφέρεται σε λογικές προεπιλογές για «%1$s». Συνέχεια;</string>
     <string name="k01_switch_done">Το στυλ πληκτρολόγησης ενημερώθηκε.</string>
-    <string name="k01_offer_title">Ορισμός στυλ πληκτρολόγησης;</string>
-    <string name="k01_offer_message">Θέλεις να πεις στο AdaptKey πώς πληκτρολογείς; Αυτό ρυθμίζει αμέσως ρεαλιστικές ζώνες αφής. Μπορείς να το κάνεις οποιαδήποτε στιγμή στις ρυθμίσεις.</string>
-    <string name="k01_offer_start">Ορισμός τώρα</string>
     <string name="k01_offer_later">Αργότερα</string>
 
     <!-- Blacklist editor (C-05). -->
@@ -502,8 +486,6 @@
     <string name="d621_tip_nextword_chip">✨ Η μπάρα προτείνει την επόμενη λέξη σας - ένα άγγιγμα αρκεί.</string>
     <string name="d622_tip_language_chip">✨ Από εδώ και στο εξής %1$s - το AdaptKey ακολούθησε την αλλαγή γλώσσας. Σαρώστε το πλήκτρο διαστήματος για χειροκίνητη αλλαγή.</string>
     <string name="d623_tip_glide_chip">✨ Αυτό ήταν glide: η σάρωσή σας έγινε «%1$s».</string>
-    <string name="onboarding_gestures_title">Χειρονομίες: μία σάρωση αρκεί</string>
-    <string name="onboarding_gestures_body">Το AdaptKey είναι γεμάτο χειρονομίες - τις πέντε για κάθε μέρα:\\n• Σαρώστε πάνω από το πληκτρολόγιο: εναλλαγή μεταξύ γραμμάτων και συμβόλων\\n• Σαρώστε στο backspace: σβήνει ολόκληρη τη λέξη\\n• Κρατήστε το πλήκτρο διαστήματος: έλεγχος δρομέα και επιλογής\\n• Σαρώστε στο πλήκτρο διαστήματος: αλλαγή γλώσσας\\n• Σαρώστε προς τα κάτω: απόκρυψη του πληκτρολογίου\\n\\nΠερισσότερες χειρονομίες και κόλπα στη σελίδα «Τι μπορεί το AdaptKey» ( στις ρυθμίσεις).</string>
     <string name="d626_tip_gesture_page_swipe">✨ Σαρώστε πάνω από το πληκτρολόγιο - έτσι εναλλάσσετε γράμματα και σύμβολα.</string>
     <string name="d626_tip_gesture_word_delete">✨ Σάρωση στο backspace σβήνει ολόκληρη τη λέξη - δοκιμάστε το!</string>
     <string name="d626_tip_gesture_cursor_control">✨ Κρατήστε το πλήκτρο διαστήματος: δρομέας και επιλογή ελέγχονται ακριβώς έτσι.</string>

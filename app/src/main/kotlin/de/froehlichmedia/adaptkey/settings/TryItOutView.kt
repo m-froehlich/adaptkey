@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.provider.Settings
 import android.util.AttributeSet
+import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
@@ -18,10 +19,14 @@ import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
+import de.froehlichmedia.adaptkey.onboarding.OnboardingWizardState
+import de.froehlichmedia.adaptkey.onboarding.WizardStep
 
 /**
  * D-671: the settings app's "Try it out" tab - a text field that brings up the real keyboard with every
- * current setting, below a card that leads through enabling and selecting AdaptKey first.
+ * current setting, below a card that leads through enabling and selecting AdaptKey first and then offers the
+ * setup wizard (D-672).
  *
  * The field asks for no personalized learning, so trying things out teaches the keyboard nothing. It fills the
  * tab and carries the app version as a watermark, which makes way for text that reaches it.
@@ -30,6 +35,7 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
     
     private val status: TextView
     private val action: Button
+    private val close: View
     private val field: EditText
     private val version: TextView
     
@@ -40,12 +46,17 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
         inflate(context, R.layout.view_try_it_out, this)
         status = findViewById(R.id.try_it_out_status)
         action = findViewById(R.id.try_it_out_action)
+        close = findViewById(R.id.try_it_out_close)
         field = findViewById(R.id.try_it_out_field)
         version = findViewById(R.id.try_it_out_version)
         // android:imeOptions has no value for this flag.
         field.imeOptions = field.imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
         action.setOnClickListener {
             onActionClicked()
+        }
+        close.setOnClickListener {
+            OnboardingStore.save(context, OnboardingStore.load(context).finished())
+            refresh()
         }
         // Posted: the text's line layout is only up to date after the pending layout pass.
         field.doAfterTextChanged {
@@ -63,6 +74,19 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
         refresh()
     }
     
+    /** Lets the card welcome the user to the setup wizard, or offer to continue a paused one. */
+    private fun showWizard(wizard: OnboardingWizardState) {
+        val reached = wizard.reached
+        if (reached == null) {
+            status.text = "${context.getString(R.string.onboarding_welcome_title)}\n${context.getString(R.string.wizard_welcome)}"
+            action.setText(R.string.tab_setup)
+        } else {
+            val step = context.getString(R.string.onboarding_step_indicator, reached.position, WizardStep.entries.size)
+            status.text = "${context.getString(R.string.wizard_continue)}\n$step"
+            action.setText(R.string.onboarding_next)
+        }
+    }
+    
     /**
      * Re-reads whether AdaptKey is enabled and selected and updates card and field. To be called whenever that
      * may have changed: on resume, and on regained window focus, as the input-method picker is a mere dialog.
@@ -71,6 +95,8 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
     fun refresh() {
         val state = KeyboardSetup.current(context)
         val ready = state == KeyboardSetupState.DONE
+        val wizard = OnboardingStore.load(context)
+        val offersWizard = ready && !wizard.isFinished
         when (state) {
             KeyboardSetupState.ENABLE -> {
                 status.setText(R.string.keyboard_setup_enable_summary)
@@ -80,9 +106,10 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
                 status.setText(R.string.keyboard_setup_switch_summary)
                 action.setText(R.string.keyboard_setup_switch_title)
             }
-            KeyboardSetupState.DONE -> status.setText(R.string.try_it_out_status_ready)
+            KeyboardSetupState.DONE -> if (offersWizard) showWizard(wizard) else status.setText(R.string.try_it_out_status_ready)
         }
-        action.isVisible = !ready
+        action.isVisible = !ready || offersWizard
+        close.isVisible = offersWizard
         if (field.isEnabled != ready) {
             field.isEnabled = ready
             field.isFocusable = ready
@@ -154,7 +181,14 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
                 context.startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))
             }
             KeyboardSetupState.SWITCH -> inputMethodManager()?.showInputMethodPicker()
-            KeyboardSetupState.DONE -> refresh()
+            KeyboardSetupState.DONE -> {
+                val wizard = OnboardingStore.load(context)
+                if (wizard.isFinished) {
+                    refresh()
+                } else {
+                    context.startActivity(SettingsScreenActivity.wizardIntent(context, wizard.openStep))
+                }
+            }
         }
     }
 }

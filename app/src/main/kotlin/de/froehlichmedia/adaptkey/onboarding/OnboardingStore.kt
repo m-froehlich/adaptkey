@@ -4,32 +4,40 @@
 package de.froehlichmedia.adaptkey.onboarding
 
 import android.content.Context
+import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 
-/**
- * Persists whether the first-run onboarding has been completed, in the default shared preferences (so
- * the settings screen can also reset it to re-show the introduction).
- */
+/** Persists the [OnboardingWizardState] in the default shared preferences. */
 object OnboardingStore {
     
-    /** Default-prefs flag: the onboarding flow has been finished or skipped. */
+    /**
+     * The wizard is over. The introduction above the keyboard, which the wizard replaced (D-672), used the same
+     * flag, so whoever had finished that one is not offered the wizard.
+     */
     const val KEY_COMPLETED = "onboarding_completed"
+    
+    /** Name of the [WizardStep] shown last; absent if the wizard was never started or is over. */
+    const val KEY_STEP = "onboarding_step"
     
     /**
      * @param context any valid context
-     * @return true once the onboarding has been finished or skipped
+     *
+     * @return the stored state
      */
-    fun isCompleted(context: Context): Boolean {
-        return PreferenceManager.getDefaultSharedPreferences(context).getBoolean(KEY_COMPLETED, false)
+    fun load(context: Context): OnboardingWizardState {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        val step = prefs.getString(KEY_STEP, null)
+        return OnboardingWizardState(prefs.getBoolean(KEY_COMPLETED, false), WizardStep.entries.firstOrNull { it.name == step })
     }
     
     /**
-     * Records the onboarding as completed (or resets it to show again).
-     *
      * @param context any valid context
-     * @param completed whether the onboarding is now completed
+     * @param state the state to store
      */
-    fun setCompleted(context: Context, completed: Boolean) {
-        PreferenceManager.getDefaultSharedPreferences(context).edit().putBoolean(KEY_COMPLETED, completed).apply()
+    fun save(context: Context, state: OnboardingWizardState) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit {
+            putBoolean(KEY_COMPLETED, state.isFinished)
+            putString(KEY_STEP, state.reached?.name)
+        }
     }
 }

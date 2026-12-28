@@ -19,6 +19,8 @@ import com.google.android.material.tabs.TabLayout
 import de.froehlichmedia.adaptkey.AdaptKeyService
 import de.froehlichmedia.adaptkey.IncognitoPolicy
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
+import de.froehlichmedia.adaptkey.onboarding.OnboardingWizardState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -102,9 +104,10 @@ class TryItOutViewRoboTest {
     }
     
     @Test
-    fun `enabled and current hides the button and opens the field`() {
+    fun `enabled, current and set up hides the buttons and opens the field`() {
         setEnabled(true)
         setDefault(true)
+        OnboardingStore.save(application, OnboardingWizardState(isFinished = true))
         val activity = launch()
         
         assertEquals(application.getString(R.string.try_it_out_status_ready), status(activity))
@@ -115,6 +118,7 @@ class TryItOutViewRoboTest {
     
     @Test
     fun `regaining window focus after the picker re-checks the card`() {
+        OnboardingStore.save(application, OnboardingWizardState(isFinished = true))
         setEnabled(true)
         setDefault(false)
         val activity = launch()

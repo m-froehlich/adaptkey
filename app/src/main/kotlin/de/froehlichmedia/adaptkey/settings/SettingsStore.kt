@@ -176,10 +176,8 @@ object SettingsStore {
     const val KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP = "d389_learned_word_expiry_last_sweep"
     
     /**
-     * D-304: the one-time K-01 calibration-offer flag ([SettingsActivity.SettingsFragment.maybeOfferCalibration]) -
-     * not a `settings_*.xml` row at all, but still stored in this same default preferences file.
-     * Moved here (from a private constant on that fragment) so [exportableSettings] can exclude it by name
-     * instead of it silently falling through that function's own "any other stored key" fallback.
+     * D-304: the flag of a former one-time calibration offer, which the setup wizard replaced (D-672). Nothing reads
+     * it any more, but installs still hold it, and [exportableSettings] has to exclude it by name.
      */
     const val KEY_CALIBRATION_OFFERED = "k01_calibration_offered"
     
@@ -609,14 +607,15 @@ object SettingsStore {
         KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP,
         KEY_CALIBRATION_OFFERED,
         KEY_LEGACY_RESORT_DELAY,
-        de.froehlichmedia.adaptkey.onboarding.OnboardingStore.KEY_COMPLETED
+        de.froehlichmedia.adaptkey.onboarding.OnboardingStore.KEY_COMPLETED,
+        de.froehlichmedia.adaptkey.onboarding.OnboardingStore.KEY_STEP
     )
     
     /**
      * @param key the changed key as delivered by an [SharedPreferences.OnSharedPreferenceChangeListener]
      *        (null when the whole file was cleared)
      * @return whether a change of [key] can change [load]'s result - false for feature-tip flags,
-     *         onboarding/calibration-offer flags and the expiry-sweep stamp
+     *         setup-wizard/calibration-offer flags and the expiry-sweep stamp
      */
     fun affectsSettings(key: String?): Boolean {
         if (key == null) {
@@ -744,7 +743,7 @@ object SettingsStore {
      */
     val EXPORT_EXCLUDED_KEYS = setOf(
         KEY_DIAGNOSTIC_LOG_ENABLED, KEY_DIAGNOSTIC_LOG_INCOGNITO_LOGGING, KEY_CALIBRATION_OFFERED,
-        KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP
+        KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP, de.froehlichmedia.adaptkey.onboarding.OnboardingStore.KEY_STEP
     )
     
     /**
