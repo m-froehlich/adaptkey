@@ -186,7 +186,7 @@
     <string name="d389_title">Olvidar palabras sin usar</string>
     <string name="d389_summary">Cuánto tiempo puede una palabra aprendida quedar sin usar antes de desaprenderse automáticamente. Volver a usarla reinicia el contador.</string>
     <string name="d691_thorough_stock_cleanup_title">Eliminar a fondo los duplicados del diccionario</string>
-    <string name="d691_thorough_stock_cleanup_summary">Tras actualizar el diccionario, elimina también las palabras aprendidas que este escribe o clasifica de otra forma. Los nombres propios se conservan.</string>
+    <string name="d691_thorough_stock_cleanup_summary">Tras actualizar el diccionario, elimina también las palabras aprendidas que este escribe o clasifica de otra forma. Los nombres propios y las siglas se conservan.</string>
     <string name="d389_window_early">1 mes</string>
     <string name="d389_window_medium">4 meses</string>
     <string name="d389_window_late">1 año</string>

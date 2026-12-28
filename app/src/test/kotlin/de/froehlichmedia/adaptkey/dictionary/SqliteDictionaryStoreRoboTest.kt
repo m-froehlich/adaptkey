@@ -1263,11 +1263,15 @@ class SqliteDictionaryStoreRoboTest {
         val store = store("stock-purge-setting.db")
         store.putWord(WordEntry("Tk", 3L, setOf(PartOfSpeech.NOUN)))
         store.learn("TK", "die")
+        store.putWord(WordEntry("vielleicht", 3L, setOf(PartOfSpeech.OTHER)))
+        store.learn("Vielleicht", null, categoryHint = PartOfSpeech.NOUN)
+        store.markLearnedUserEdited("Vielleicht")
         
         SettingsStore.prefs(context).edit().putBoolean(SettingsStore.KEY_THOROUGH_STOCK_CLEANUP, false).commit()
         assertTrue(LearnedStockPurge.sweep(context, store).isEmpty())
         SettingsStore.prefs(context).edit().remove(SettingsStore.KEY_THOROUGH_STOCK_CLEANUP).commit()
-        assertEquals("on by default", listOf("tk"), LearnedStockPurge.sweep(context, store))
+        assertEquals("on by default", listOf("vielleicht"), LearnedStockPurge.sweep(context, store))
+        assertEquals("other capitals stay", "TK", store.learnedCasingOf("tk"))
         store.close()
     }
     

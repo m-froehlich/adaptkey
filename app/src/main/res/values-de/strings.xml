@@ -201,7 +201,7 @@
     <string name="d389_title">Ungenutzte Wörter entlernen</string>
     <string name="d389_summary">Wie lange ein gelerntes Wort ungenutzt bleiben darf, bevor es automatisch entlernt wird. Erneute Nutzung setzt die Uhr zurück.</string>
     <string name="d691_thorough_stock_cleanup_title">Stock-Duplikate gründlich entfernen</string>
-    <string name="d691_thorough_stock_cleanup_summary">Entfernt nach einem Wörterbuch-Update auch gelernte Wörter, die im Stock anders geschrieben oder eingeordnet sind. Eigennamen bleiben.</string>
+    <string name="d691_thorough_stock_cleanup_summary">Entfernt nach einem Wörterbuch-Update auch gelernte Wörter, die im Stock anders geschrieben oder eingeordnet sind. Eigennamen und Abkürzungen bleiben.</string>
     <string name="d389_window_early">1 Monat</string>
     <string name="d389_window_medium">4 Monate</string>
     <string name="d389_window_late">1 Jahr</string>

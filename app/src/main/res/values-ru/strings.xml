@@ -186,7 +186,7 @@
     <string name="d389_title">Забывать неиспользуемые слова</string>
     <string name="d389_summary">Как долго запомненное слово может не использоваться, прежде чем будет автоматически забыто. Повторное использование сбрасывает отсчёт.</string>
     <string name="d691_thorough_stock_cleanup_title">Тщательно удалять дубликаты словаря</string>
-    <string name="d691_thorough_stock_cleanup_summary">После обновления словаря удаляет и запомненные слова, которые словарь пишет или классифицирует иначе. Имена собственные остаются.</string>
+    <string name="d691_thorough_stock_cleanup_summary">После обновления словаря удаляет и запомненные слова, которые словарь пишет или классифицирует иначе. Имена собственные и аббревиатуры остаются.</string>
     <string name="d389_window_early">1 месяц</string>
     <string name="d389_window_medium">4 месяца</string>
     <string name="d389_window_late">1 год</string>

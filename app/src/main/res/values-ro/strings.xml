@@ -186,7 +186,7 @@
     <string name="d389_title">Uită cuvintele nefolosite</string>
     <string name="d389_summary">Cât timp poate rămâne nefolosit un cuvânt învățat înainte de a fi dezvățat automat. Refolosirea lui resetează cronometrul.</string>
     <string name="d691_thorough_stock_cleanup_title">Elimină temeinic dublurile din dicționar</string>
-    <string name="d691_thorough_stock_cleanup_summary">După o actualizare a dicționarului elimină și cuvintele învățate pe care acesta le scrie sau le clasifică altfel. Numele proprii rămân.</string>
+    <string name="d691_thorough_stock_cleanup_summary">După o actualizare a dicționarului elimină și cuvintele învățate pe care acesta le scrie sau le clasifică altfel. Numele proprii și acronimele rămân.</string>
     <string name="d389_window_early">1 lună</string>
     <string name="d389_window_medium">4 luni</string>
     <string name="d389_window_late">1 an</string>

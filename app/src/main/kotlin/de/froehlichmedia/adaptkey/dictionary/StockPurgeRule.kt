@@ -16,7 +16,7 @@ import de.froehlichmedia.adaptkey.capitalisation.CapitalisationEngine
  * | only the first letter's case differs, stock offers both cases anyway | goes | goes |
  * | only the first letter's case differs otherwise, never saved | goes | goes |
  * | only the first letter's case differs otherwise, saved | stays | goes |
- * | other capitals ("MSCI" beside "msci") | stays | goes |
+ * | other capitals ("MSCI" beside "msci") | stays | stays |
  * | a proper noun whose stock entry is neither noun nor name ("Fröhlich" beside "fröhlich") | stays | stays |
  *
  * "Saved" is the row's `user_edited` flag: an explicit Save in the Learned Words editor, or a case changed by a double Shift.
@@ -49,10 +49,7 @@ object StockPurgeRule {
         if (PartOfSpeech.PROPER_NOUN in categories && stockCategories.none { it in NOMINAL }) {
             return false
         }
-        if (thorough) {
-            return true
-        }
         val onlyFirstLetter = word.drop(1) == stockWord.drop(1)
-        return onlyFirstLetter && (!userEdited || CapitalisationEngine.isAmbiguousCasing(stockCategories))
+        return onlyFirstLetter && (thorough || !userEdited || CapitalisationEngine.isAmbiguousCasing(stockCategories))
     }
 }

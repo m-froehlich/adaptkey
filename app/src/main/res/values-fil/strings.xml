@@ -186,7 +186,7 @@
     <string name="d389_title">Kalimutan ang mga hindi nagagamit na salita</string>
     <string name="d389_summary">Gaano katagal maaaring hindi magamit ang isang natutunang salita bago awtomatikong makalimutan. Ang muling paggamit dito ay nire-reset ang orasan.</string>
     <string name="d691_thorough_stock_cleanup_title">Masusing alisin ang mga duplikado sa diksyonaryo</string>
-    <string name="d691_thorough_stock_cleanup_summary">Pagkatapos ng update ng diksyonaryo, inaalis din ang mga natutunang salitang iba ang baybay o kategorya sa diksyonaryo. Mananatili ang mga pangngalang pantangi.</string>
+    <string name="d691_thorough_stock_cleanup_summary">Pagkatapos ng update ng diksyonaryo, inaalis din ang mga natutunang salitang iba ang baybay o kategorya sa diksyonaryo. Mananatili ang mga pangngalang pantangi at akronim.</string>
     <string name="d389_window_early">1 buwan</string>
     <string name="d389_window_medium">4 na buwan</string>
     <string name="d389_window_late">1 taon</string>

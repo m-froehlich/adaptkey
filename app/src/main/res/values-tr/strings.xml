@@ -186,7 +186,7 @@
     <string name="d389_title">Kullanılmayan sözcükleri unut</string>
     <string name="d389_summary">Öğrenilmiş bir sözcüğün otomatik olarak unutulmadan önce ne kadar süre kullanılmadan kalabileceği. Yeniden kullanmak sayacı sıfırlar.</string>
     <string name="d691_thorough_stock_cleanup_title">Sözlük yinelemelerini tamamen kaldır</string>
-    <string name="d691_thorough_stock_cleanup_summary">Sözlük güncellemesinden sonra, sözlüğün farklı yazdığı veya sınıflandırdığı öğrenilen sözcükleri de kaldırır. Özel adlar kalır.</string>
+    <string name="d691_thorough_stock_cleanup_summary">Sözlük güncellemesinden sonra, sözlüğün farklı yazdığı veya sınıflandırdığı öğrenilen sözcükleri de kaldırır. Özel adlar ve kısaltmalar kalır.</string>
     <string name="d389_window_early">1 ay</string>
     <string name="d389_window_medium">4 ay</string>
     <string name="d389_window_late">1 yıl</string>

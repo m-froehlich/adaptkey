@@ -186,7 +186,7 @@
     <string name="d389_title">Zabudnúť nepoužívané slová</string>
     <string name="d389_summary">Ako dlho môže naučené slovo zostať nepoužité, kým sa automaticky odnaučí. Jeho opätovné použitie vynuluje čas.</string>
     <string name="d691_thorough_stock_cleanup_title">Dôkladne odstrániť duplicity slovníka</string>
-    <string name="d691_thorough_stock_cleanup_summary">Po aktualizácii slovníka odstráni aj naučené slová, ktoré slovník zapisuje alebo zaraďuje inak. Vlastné mená zostanú.</string>
+    <string name="d691_thorough_stock_cleanup_summary">Po aktualizácii slovníka odstráni aj naučené slová, ktoré slovník zapisuje alebo zaraďuje inak. Vlastné mená a skratky zostanú.</string>
     <string name="d389_window_early">1 mesiac</string>
     <string name="d389_window_medium">4 mesiace</string>
     <string name="d389_window_late">1 rok</string>

@@ -186,7 +186,7 @@
     <string name="d389_title">Dimentica le parole inutilizzate</string>
     <string name="d389_summary">Per quanto tempo una parola appresa può restare inutilizzata prima di essere disimparata automaticamente. Usarla di nuovo azzera il contatore.</string>
     <string name="d691_thorough_stock_cleanup_title">Rimuovi a fondo i duplicati del dizionario</string>
-    <string name="d691_thorough_stock_cleanup_summary">Dopo un aggiornamento del dizionario rimuove anche le parole apprese che questo scrive o classifica diversamente. I nomi propri restano.</string>
+    <string name="d691_thorough_stock_cleanup_summary">Dopo un aggiornamento del dizionario rimuove anche le parole apprese che questo scrive o classifica diversamente. I nomi propri e le sigle restano.</string>
     <string name="d389_window_early">1 mese</string>
     <string name="d389_window_medium">4 mesi</string>
     <string name="d389_window_late">1 anno</string>

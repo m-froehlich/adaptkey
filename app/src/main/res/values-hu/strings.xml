@@ -186,7 +186,7 @@
     <string name="d389_title">Nem használt szavak elfelejtése</string>
     <string name="d389_summary">Mennyi ideig maradhat egy megtanult szó használatlanul, mielőtt automatikusan elfelejtődik. Újbóli használata nullázza az órát.</string>
     <string name="d691_thorough_stock_cleanup_title">Szótári ismétlődések alapos törlése</string>
-    <string name="d691_thorough_stock_cleanup_summary">Szótárfrissítés után azokat a megtanult szavakat is törli, amelyeket a szótár másként ír vagy sorol be. A tulajdonnevek megmaradnak.</string>
+    <string name="d691_thorough_stock_cleanup_summary">Szótárfrissítés után azokat a megtanult szavakat is törli, amelyeket a szótár másként ír vagy sorol be. A tulajdonnevek és a betűszók megmaradnak.</string>
     <string name="d389_window_early">1 hónap</string>
     <string name="d389_window_medium">4 hónap</string>
     <string name="d389_window_late">1 év</string>

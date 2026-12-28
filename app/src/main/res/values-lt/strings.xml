@@ -186,7 +186,7 @@
     <string name="d389_title">Pamiršti nenaudojamus žodžius</string>
     <string name="d389_summary">Kiek ilgai išmoktas žodis gali likti nenaudojamas, kol bus automatiškai užmirštas. Naudojant jį vėl, laikrodis nunulinamas.</string>
     <string name="d691_thorough_stock_cleanup_title">Kruopščiai šalinti žodyno dublikatus</string>
-    <string name="d691_thorough_stock_cleanup_summary">Atnaujinus žodyną pašalina ir išmoktus žodžius, kuriuos žodynas rašo ar priskiria kitaip. Tikriniai vardai lieka.</string>
+    <string name="d691_thorough_stock_cleanup_summary">Atnaujinus žodyną pašalina ir išmoktus žodžius, kuriuos žodynas rašo ar priskiria kitaip. Tikriniai vardai ir santrumpos lieka.</string>
     <string name="d389_window_early">1 mėnuo</string>
     <string name="d389_window_medium">4 mėnesiai</string>
     <string name="d389_window_late">1 metai</string>

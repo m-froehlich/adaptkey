@@ -186,7 +186,7 @@
     <string name="d389_title">Zaboravi nekorištene riječi</string>
     <string name="d389_summary">Koliko dugo naučena riječ smije ostati nekorištena prije nego što se automatski odnauči. Ponovno korištenje vraća sat na početak.</string>
     <string name="d691_thorough_stock_cleanup_title">Temeljito ukloni duplikate iz rječnika</string>
-    <string name="d691_thorough_stock_cleanup_summary">Nakon ažuriranja rječnika uklanja i naučene riječi koje su u osnovnom rječniku drugačije napisane ili svrstane. Vlastita imena ostaju.</string>
+    <string name="d691_thorough_stock_cleanup_summary">Nakon ažuriranja rječnika uklanja i naučene riječi koje su u osnovnom rječniku drugačije napisane ili svrstane. Vlastita imena i skraćenice ostaju.</string>
     <string name="d389_window_early">1 mjesec</string>
     <string name="d389_window_medium">4 mjeseca</string>
     <string name="d389_window_late">1 godina</string>

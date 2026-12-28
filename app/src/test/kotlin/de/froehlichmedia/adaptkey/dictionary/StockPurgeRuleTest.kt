@@ -39,9 +39,11 @@ class StockPurgeRuleTest {
     }
     
     @Test
-    fun `other capitals need the thorough setting`() {
-        check(false, true, "TK", setOf(NOUN), false, "Tk", setOf(NOUN))
-        check(false, true, "RyZen", setOf(NOUN), true, "Ryzen", setOf(NOUN, PROPER_NOUN))
+    fun `other capitals such as those of an acronym always stay`() {
+        check(false, false, "MSCI", setOf(NOUN), false, "msci", setOf(OTHER))
+        check(false, false, "TK", setOf(NOUN), false, "Tk", setOf(NOUN))
+        check(false, false, "IT", setOf(NOUN), true, "it", setOf(OTHER))
+        check(false, false, "RyZen", setOf(NOUN), true, "Ryzen", setOf(NOUN, PROPER_NOUN))
     }
     
     @Test

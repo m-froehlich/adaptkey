@@ -186,7 +186,7 @@
     <string name="d389_title">Aizmirst neizmantotos vārdus</string>
     <string name="d389_summary">Cik ilgi apgūts vārds drīkst palikt neizmantots, pirms tas tiek automātiski atmests. Atkārtota lietošana atiestata pulksteni.</string>
     <string name="d691_thorough_stock_cleanup_title">Rūpīgi noņemt vārdnīcas dublikātus</string>
-    <string name="d691_thorough_stock_cleanup_summary">Pēc vārdnīcas atjaunināšanas noņem arī apgūtos vārdus, kurus vārdnīca raksta vai klasificē citādi. Īpašvārdi paliek.</string>
+    <string name="d691_thorough_stock_cleanup_summary">Pēc vārdnīcas atjaunināšanas noņem arī apgūtos vārdus, kurus vārdnīca raksta vai klasificē citādi. Īpašvārdi un saīsinājumi paliek.</string>
     <string name="d389_window_early">1 mēnesis</string>
     <string name="d389_window_medium">4 mēneši</string>
     <string name="d389_window_late">1 gads</string>
