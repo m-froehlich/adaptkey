@@ -33705,3 +33705,19 @@ wo Android auf eine Vollbild-Eingabe umschalten kann). Damit wäre der Footer be
 Vorschlag des Nutzers steht die Version deshalb als Wasserzeichen unten rechts im Feld und verschwindet, sobald Text
 sie berührt. Der Footer bleibt nur in "Einrichten". Vom Nutzer am
 Gerät bestätigt (2026-12-28): "Funktioniert perfekt."
+
+
+## §711 - D-672: Einrichtungs-Assistent und Zwischenüberschriften in den Einstellungen (1.6.25 bis 1.6.29)
+
+Der Plan (onboarding-wizard.md) wurde vor der Umsetzung gegen den Code geprüft und umgeschrieben: drei statt vier
+Schritte, weil Tipp-Stil und Tempo schon auf einer Seite liegen, und eine Karte auf "Ausprobieren" statt über der Tastatur.
+
+**Entscheidungen des Nutzers (2026-12-28):** Das Akkordeon entfällt, die Unterseiten bleiben; stattdessen gliedern 13
+Überschriften die vier langen Seiten. Der Assistent steht als erste Zeile in "Einrichten" statt unter "Info", wo der Nutzer
+ihn nicht gefunden hatte. Beim Weitergehen ohne Auswahl bleibt alles erhalten, auch angelernte Trefferzonen (1.6.26).
+
+**Nebenbei:** Das Profil "Schnell" (D-508) hatte einen längeren Long-Press als "Standard" und liegt jetzt bei 140 ms. Bei
+der gründlichen Bereinigung nach einem Wörterbuch-Update (D-691) bleiben gelernte Wörter mit anderer Großschreibung wie
+"MSCI" auf Wunsch des Nutzers immer erhalten (1.6.28).
+
+**Gerätebestätigung (2026-12-28):** Der Nutzer über 1.6.29: "Sieht alles gut aus." Der Plan liegt in doc/plan/done/.

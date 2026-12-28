@@ -1,9 +1,8 @@
 # AdaptKey — Plan: Onboarding Wizard (D-672)
 
-**Status: OPEN — created 2026-12-22, checked against the code and rewritten 2026-12-28. Both stages are built: the wizard
-(1.6.25 to 1.6.27) and the headings within the long settings pages (1.6.29). Open: the device test. The accordion that was
-planned here is dropped (§7). The two-tab shell, `try-it-out-field.md` (D-671 (Try-It-Out Field)), is in place since
-1.6.20.**
+**Status: DONE — created 2026-12-22, checked against the code and rewritten 2026-12-28, implemented and confirmed on the
+phone the same day: the wizard (1.6.25 to 1.6.27) and the headings within the long settings pages (1.6.29). The accordion
+that was planned here is dropped (§7).**
 
 Two principles from the planning chats of 2026-12-21/22 remain: no parallel onboarding UI (the wizard walks through the
 real settings screens), and no gating (the wizard is guidance, never a lock).

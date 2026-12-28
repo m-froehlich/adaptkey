@@ -1267,7 +1267,7 @@ its note lives under Older Rounds). Never read this section in full - locate per
   installiert; ohne Kill unverändert; Picker-Abbruch bleibt still. Push fährt der Nutzer.
 
 
-- **D-672 [Onboarding Wizard] - both stages BUILT (1.6.27, 1.6.29), device test open:** the setup wizard leads through language, typing and
+- **D-672 [Onboarding Wizard] - RESOLVED (1.6.27, 1.6.29), device-confirmed 2026-12-28:** the setup wizard leads through language, typing and
   mini-LLM, started from the card on "Try it out" and repeatable through the first row of "Set up". `SettingsScreenActivity` carries the
   banner, `OnboardingWizardState` the state. `OnboardingView`, its wiring in the service, the calibration offer and 21 strings are
   gone; 3 strings x 32 locales are new. Before that, the speed profile "Quick" got a long-press delay of 140 instead of 220 ms, as
