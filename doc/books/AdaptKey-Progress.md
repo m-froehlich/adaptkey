@@ -1267,6 +1267,13 @@ its note lives under Older Rounds). Never read this section in full - locate per
   installiert; ohne Kill unverändert; Picker-Abbruch bleibt still. Push fährt der Nutzer.
 
 
+- **D-679 [Download Bridge] - BUILT (1.6.24), tried on the device 2026-12-28 except for minutes in the background:** language packs and the mini-LLM can be downloaded through an
+  installed bridge such as Fetchling. The AIDL files in `app/src/main/aidl` are Fetchling's contract, unchanged; `BridgeClient` and
+  `PartialFile` come from its demo app. `BridgeDownload` is the process-wide course, `BridgeUi` what both pages share. Installing is
+  separated from the pages (`LanguagePackImport`, `Tier3ModelImport`) and shared with the file picker. 13 strings x 32 locales. Tests:
+  `BridgeRoboTest` with a fake bridge, `PartialFileTest`. Open: the card and the settings line once Fetchling is on F-Droid. Plan
+  `one-way-download-bridge.md`, Spec §30.
+
 - **D-680 [Catalog Checksum Verification] - RESOLVED (1.6.23), device-confirmed 2026-12-28:** `DownloadSources` holds all internet
   addresses with the checksums of packs and model; `InputStream.copyWithSha256` checks a picked file while it is copied, and
   `LanguagePacksActivity` and `Tier3ModelActivity` ask before they import an unexpected one. `Tier3ModelInstaller` is split into `stage`

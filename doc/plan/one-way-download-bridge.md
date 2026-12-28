@@ -1,9 +1,7 @@
 # AdaptKey — Plan: Anbindung der Download-Bridge
 
-**Status: PLAN (2026-12-22, überarbeitet 2026-12-28) — keine Zeile Code, kein Spec-Absatz. Beginnt, sobald die Prüfsummen aus
-`catalog-checksum-verification.md` gelandet sind. Fetchling 1.0.0 ist veröffentlicht und auf dem Gerät des Nutzers installiert;
-der Antrag bei F-Droid ist gestellt (2026-12-28). Auf die Aufnahme dort wartet nur die Hinweis-Karte (M3): ohne installierte Bridge
-bleibt alles andere unsichtbar.**
+**Status: IN ARBEIT (2026-12-28) — M1 und M2 sind mit 1.6.24 fertig und am Gerät ausprobiert (§10). Fetchling 1.0.0 ist veröffentlicht und
+auf dem Gerät des Nutzers installiert; der Antrag bei F-Droid ist gestellt. Auf die Aufnahme dort wartet nur M3 (Hinweis-Karte).**
 
 Origin: Nutzer-Diskussionen (2026-12-22 und 2026-12-27). Die Bridge selbst ist ein eigenes, neutrales Projekt: **Fetchling**
 (`de.froehlichmedia.fetchling`, Repo `../fetchling`). Contract, Rückfrage, Netz-Regeln und Strict-Mode stehen dort im Plan
@@ -121,7 +119,23 @@ Dazu die Stufe-2-Disziplin als dokumentierte Regel mit Audit-Pins (§6).
 - **M1 — Anbindung:** Discovery, Beziehen-Fluss mit Fortsetzen und Fallback, Audit-Pins. GERÄT-Verifikation:
   Pack-Import und das 378-MB-Modell über Fetchling, Prüfsummen-Kette, Abbruch und Fortsetzen, Prozess-Death-Verhalten nach
   D-663-Präzedenz.
-- **M2 — Dokumentation:** Spec-Absatz (Erweiterung von Spec §30 und das zweistufige Versprechen), Feature-Overview-Eintrag,
-  README-Satz.
+- **M2 — Dokumentation:** Spec-Absatz in §30 (mit M1 erledigt).
 - **M3 — Hinweis-Karte:** Karte, Zeile in den Einstellungen und die F-Droid-Adresse in der Registry, sobald Fetchling bei F-Droid
-  gelistet ist.
+  gelistet ist. Dazu Feature-Overview-Eintrag und README-Satz, weil auch sie auf Fetchling verweisen.
+
+## 9. Abweichungen bei der Umsetzung
+
+- **"Beziehen" entfällt, wo es nichts zu holen gibt:** bei einem aktuellen Sprachpaket und einem funktionierenden Modell. Die Bridge
+  brächte nur dieselbe Datei noch einmal.
+- **Packs ohne Prüfsumme gehen nie über die Bridge,** sondern behalten den Browser-Weg. Bei einer feindlichen Bridge gäbe es sonst keinen
+  Schutz. Zurzeit gibt es kein solches Pack.
+- **Immer nur ein Download,** über beide Seiten hinweg. Ein zweiter Versuch bekommt eine Meldung.
+- **Teildateien werden nach einer Woche gelöscht,** damit ein aufgegebener Modell-Download nicht dauerhaft Platz belegt.
+
+## 10. Gerätetest (1.6.24, 2026-12-28)
+
+- Der Nutzer: "Was ich ausprobiert habe, war erfolgreich."
+- **Nicht geprüft:** mehr als zwei Minuten im Hintergrund. Beim Nutzer lädt auch das Modell viel schneller. Ob Android AdaptKey als
+  aktive Tastatur wirklich nicht einfriert, ist damit offen; das Fortsetzen fängt einen Abbruch auf.
+- **Abbrechen in Fetchling** beendet den Download in AdaptKey ohne Meldung, wie das Abbrechen in AdaptKey selbst: der Contract hat für
+  beides denselben Status. Der Nutzer findet das in Ordnung. Eine Meldung gibt es nur, wenn die Rückfrage abgelehnt wird.

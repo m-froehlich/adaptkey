@@ -3607,6 +3607,19 @@ checksum is calculated while the picked file is copied. If it does not match, th
 outdated or manipulated, and can import it anyway: packs built by the user and other quantisations of the model stay usable. The
 other checks (language, version, GGUF signature) come first and cannot be overridden. A pack without a checksum is imported as before.
 
+**D-679 (download bridge).** If an app is installed that implements the Download Bridge Contract, such as Fetchling, the pages for
+language packs and for the mini-LLM offer one "Get" button instead of the browser download; importing a file stays possible. Without
+such an app everything is as described above.
+- **Finding it:** `BridgeClient.findBridges` asks Android's PackageManager for services with the contract's action; the manifest
+  names this action under `queries`. There is no broadcast, and the app still has no internet permission. With several bridges, the user chooses.
+- **Trust:** the bridge learns only the address from `DownloadSources`, word for word. A file whose checksum does not match is always
+  discarded, without the "Import anyway" of a picked file. Which bridge it is does not matter, so its signature is not checked.
+- **Course:** `BridgeDownload` belongs to the process, so rotating or leaving the page does not end a download. One runs at a time. The
+  bridge asks the user itself; the page only opens its question.
+- **Resuming:** what has arrived is kept in `noBackupFilesDir/downloads` under the checksum as its name, and the next attempt continues
+  there. Parts of other versions and parts older than a week are deleted. The finished model is moved into place, not copied.
+- **Failure:** every failure is explained and offers another attempt or the browser. Cancelling, here or in the bridge, is no failure. An up-to-date pack and a working model have no "Get".
+
 **D-663 (the import survives the picker's process death).** The language a pack row's Import button was
 tapped for (`LanguagePacksActivity.pendingImportEntry`) rides the saved instance state and is restored in
 `onCreate`, so a freshly-picked archive is still imported when the system kills and recreates the activity
