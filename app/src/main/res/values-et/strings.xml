@@ -552,5 +552,7 @@
     <string name="d673_failed">Mini-LLM ei suutnud kontrolli lõpetada.</string>
     <string name="d673_show_original_title">Näita korrektuuris originaali</string>
     <string name="d673_show_original_summary">Parandatud sõna ees on originaal läbi kriipsutatud.</string>
+    <string name="d680_checksum_mismatch">Kontrollsumma ei klapi: see ei ole fail, mida AdaptKey ootab. See võib olla rikutud, aegunud või manipuleeritud.</string>
+    <string name="d680_import_anyway">Impordi ikkagi</string>
 </resources>
 

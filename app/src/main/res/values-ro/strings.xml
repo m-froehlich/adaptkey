@@ -552,5 +552,7 @@
     <string name="d673_failed">Mini-LLM-ul nu a putut încheia verificarea.</string>
     <string name="d673_show_original_title">Arată originalul la corectură</string>
     <string name="d673_show_original_summary">În fața unui cuvânt corectat apare originalul tăiat.</string>
+    <string name="d680_checksum_mismatch">Suma de control nu se potrivește: acesta nu este fișierul pe care îl așteaptă AdaptKey. Poate fi deteriorat, învechit sau manipulat.</string>
+    <string name="d680_import_anyway">Importă oricum</string>
 </resources>
 

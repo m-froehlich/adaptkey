@@ -673,5 +673,7 @@
     <string name="d673_failed">The mini-LLM could not finish the check.</string>
     <string name="d673_show_original_title">Show original while proofreading</string>
     <string name="d673_show_original_summary">A corrected word has the original struck through in front of it.</string>
+    <string name="d680_checksum_mismatch">The checksum does not match: this file is not the one AdaptKey expects. It may be damaged, outdated or manipulated.</string>
+    <string name="d680_import_anyway">Import anyway</string>
 </resources>
 

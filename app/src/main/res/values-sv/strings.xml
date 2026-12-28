@@ -552,5 +552,7 @@
     <string name="d673_failed">Mini-LLM:en kunde inte slutföra kontrollen.</string>
     <string name="d673_show_original_title">Visa originalet vid korrekturläsning</string>
     <string name="d673_show_original_summary">Framför ett rättat ord står originalet överstruket.</string>
+    <string name="d680_checksum_mismatch">Kontrollsumman stämmer inte: det här är inte filen som AdaptKey förväntar sig. Den kan vara skadad, föråldrad eller manipulerad.</string>
+    <string name="d680_import_anyway">Importera ändå</string>
 </resources>
 

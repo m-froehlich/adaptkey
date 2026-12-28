@@ -552,5 +552,7 @@
     <string name="d673_failed">De mini-LLM kon de controle niet afronden.</string>
     <string name="d673_show_original_title">Origineel tonen bij proeflezen</string>
     <string name="d673_show_original_summary">Voor een gecorrigeerd woord staat het origineel doorgestreept.</string>
+    <string name="d680_checksum_mismatch">De controlesom klopt niet: dit is niet het bestand dat AdaptKey verwacht. Het kan beschadigd, verouderd of gemanipuleerd zijn.</string>
+    <string name="d680_import_anyway">Toch importeren</string>
 </resources>
 

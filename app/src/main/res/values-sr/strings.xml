@@ -552,5 +552,7 @@
     <string name="d673_failed">Мини-LLM није могао да заврши проверу.</string>
     <string name="d673_show_original_title">Прикажи оригинал при лектури</string>
     <string name="d673_show_original_summary">Испред исправљене речи стоји прецртани оригинал.</string>
+    <string name="d680_checksum_mismatch">Контролни збир се не подудара: ово није датотека коју AdaptKey очекује. Може бити оштећена, застарела или измењена.</string>
+    <string name="d680_import_anyway">Ипак увези</string>
 </resources>
 

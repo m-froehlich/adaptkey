@@ -552,5 +552,7 @@
     <string name="d673_failed">A mini-LLM nem tudta befejezni az ellenőrzést.</string>
     <string name="d673_show_original_title">Eredeti megjelenítése korrektúrakor</string>
     <string name="d673_show_original_summary">A javított szó előtt áthúzva áll az eredeti.</string>
+    <string name="d680_checksum_mismatch">Az ellenőrző összeg nem egyezik: ez nem az a fájl, amelyet az AdaptKey vár. Lehet sérült, elavult vagy manipulált.</string>
+    <string name="d680_import_anyway">Importálás mégis</string>
 </resources>
 

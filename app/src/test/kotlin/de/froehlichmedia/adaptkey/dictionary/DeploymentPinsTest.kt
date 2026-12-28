@@ -3,11 +3,13 @@
 
 package de.froehlichmedia.adaptkey.dictionary
 
+import de.froehlichmedia.adaptkey.download.copyWithSha256
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.Test
 import java.io.File
+import java.io.OutputStream
 import java.util.zip.ZipFile
 
 /**
@@ -19,7 +21,7 @@ import java.util.zip.ZipFile
  *   line of its language's `dictionaries/<code>/version.txt` (D-579's regression: the catalog sat
  *   on 52 while the packs 53/54 shipped - the "update available" hint lied in both directions).
  * - **Archive == catalog == repo source**: every hosted archive `language-packs/adaptkey-lang-<code>.zip`
- *   (the catalog's own downloadUrl target - the hosted archive IS this repo file served raw)
+ *   (the target of the catalog's own download address - the hosted archive IS this repo file served raw)
  *   must carry the same version inside its `version.txt` (D-580's regression: the hosted archive
  *   sat on 52 while device imports expected 54). The zip is rebuilt and committed in the same
  *   commit as the version.txt bump (Guide §6), so all three planes can only move together.
@@ -75,7 +77,7 @@ class DeploymentPinsTest {
     @Test
     fun `D-588 every hosted pack archive carries its catalog version inside`() {
         LanguagePackCatalog.ENTRIES.forEach { entry ->
-            val archive = entry.downloadUrl.substringAfterLast('/')
+            val archive = entry.download.url.substringAfterLast('/')
             val file = find("../language-packs/$archive", "language-packs/$archive")
             assumeTrue(file != null, "repo tree without language-packs/ - archive pin not runnable")
             ZipFile(file).use { zip ->
@@ -93,6 +95,20 @@ class DeploymentPinsTest {
                         "rebuild the zip from dictionaries/ and commit it in the same bump"
                 )
             }
+        }
+    }
+    
+    @Test
+    fun `D-680 every hosted pack archive has its pinned checksum`() {
+        LanguagePackCatalog.ENTRIES.forEach { entry ->
+            val archive = entry.download.url.substringAfterLast('/')
+            val file = find("../language-packs/$archive", "language-packs/$archive")
+            assumeTrue(file != null, "repo tree without language-packs/ - checksum pin not runnable")
+            assertEquals(
+                entry.download.sha256,
+                file!!.inputStream().use { it.copyWithSha256(OutputStream.nullOutputStream()) },
+                "$archive has changed - run dictionaries/pack_checksum.py --update"
+            )
         }
     }
     

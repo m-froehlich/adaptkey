@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.dictionary
 
+import de.froehlichmedia.adaptkey.download.DownloadSources
 import de.froehlichmedia.adaptkey.language.Language
 
 /**
@@ -25,9 +26,6 @@ object LanguagePackCatalog {
      * One installable language pack.
      * 
      * @property language the language this pack seeds a dictionary for
-     * @property downloadUrl a stable, public URL for the zipped pack (see the language-contribution guide
-     *           for the expected archive shape - a `dict_<code>.tsv` entry, optionally a `bigram_<code>.tsv`
-     *           one)
      * @property version D-307: this pack's own version, bumped by hand whenever its *hosted* content
      *           actually changes (a dictionary-data fix like D-306, a new/updated bigram set, ...) -
      *           compared against [de.froehlichmedia.adaptkey.language.InstalledLanguagesStore.installedVersion]
@@ -61,12 +59,14 @@ object LanguagePackCatalog {
      */
     data class Entry(
         val language: Language,
-        val downloadUrl: String,
         val version: Int,
         val quality: Int,
         val coreMissing: Set<String> = DEFAULT_CORE_MISSING,
         val dataLevel: Int = LanguagePackDataLevel.BASIC
-    )
+    ) {
+        /** D-680: where the zipped pack is, and its checksum. */
+        val download: DownloadSources.Download get() = DownloadSources.PACKS.getValue(language)
+    }
     
     // D-600: the default [Entry.coreMissing] for every pack that has booked NONE of the German
     // reference's core classes (the typing-behaviour expectation, see the ledger's `core` column
@@ -104,7 +104,6 @@ object LanguagePackCatalog {
     val ENTRIES: List<Entry> = listOf(
         Entry(
             Language.GERMAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-de.zip",
             // D-306: dict_de.tsv cleaned of 43 confirmed Wikipedia-extraction-noise entries.
             // D-329: bigram_de.tsv rebuilt without the "mein" -> "kampf" row (D-327's own fix had only
             // corrected the repo source file and the app-side runtime purge, not the hosted archive itself).
@@ -720,7 +719,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.GREEK,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-el.zip",
             // D-386-followup: same `version.txt` language-code addition as German above ("el").
             // `dictionaries/el/version.txt` 1 -> 2 (dict.tsv/bigram.tsv themselves unchanged - verified
             // byte-identical after rebuild), `LanguagePackCatalog` version 1 -> 2.
@@ -865,7 +863,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.FRENCH,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-fr.zip",
             // D-441: first French language pack, built following the Language Contribution Guide's own
             // §8 "one-shot pipeline" end to end (D-314's AZERTY geometry already existed; this round is
             // the dictionary/hints/diacritics/abbreviations/rules half).
@@ -987,7 +984,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.SPANISH,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-es.zip",
             // D-443: first Spanish language pack, built directly to the real-corpus/real-lexicon method
             // D-441-followup (French, AdaptKey-History.md §415) ended up on - not the earlier, explicitly-
             // superseded first pass (a small OpenSubtitles-derived list, heuristic suffix-based POS tagging,
@@ -1127,7 +1123,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.PORTUGUESE,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-pt.zip",
             // D-445: first Portuguese language pack, built via the Language Contribution Guide's own §8
             // real-corpus/real-lexicon pipeline in one continuous autonomous run together with Italian
             // (D-446) and Dutch (D-447), per explicit user instruction - see those Entries below for their
@@ -1258,7 +1253,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.ITALIAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-it.zip",
             // D-446: first Italian language pack - see the Portuguese Entry (D-445) directly above for the
             // shared context (the same one-shot autonomous pt/it/nl round, full-dump-only per the user's own
             // mid-round correction, the multiprocessing/hapax-pruning extractor). Italian already used
@@ -1347,7 +1341,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.DUTCH,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-nl.zip",
             // D-447: first Dutch language pack, third and final of the pt/it/nl overnight one-shot round -
             // see the Portuguese Entry (D-445) directly above for the shared context (full-dump-only per the
             // user's own mid-round correction, the multiprocessing/hapax-pruning extractor). Dutch already
@@ -1454,7 +1447,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.POLISH,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-pl.zip",
             // D-448: first Polish language pack, built via the Language Contribution Guide's own §8
             // real-corpus/real-lexicon pipeline, first of a second two-language (pl/tr) autonomous round
             // (following directly after the pt/it/nl round above and D-445-followup) on explicit user
@@ -1558,7 +1550,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.TURKISH,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-tr.zip",
             // D-449: first Turkish language pack, second and final of the pl/tr autonomous round - see the
             // Polish Entry (D-448) directly above for the shared context. Turkish already used ordinary
             // QWERTY (the dominant real-world "Turkish Q" convention, not the historical, now largely
@@ -1704,7 +1695,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.SWEDISH,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-sv.zip",
             // D-450: first of a large (18-language) autonomous round - see AdaptKey-Progress.md's own D-450
             // entry for the full structural context (which of the 18 have a native kaikki.org Wiktionary
             // edition and which do not, confirmed directly against `kaikki.org/dictionary/rawdata.html` before
@@ -1812,7 +1802,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.NORWEGIAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-nb.zip",
             // D-450 (continued): second language of the same 18-language round, right after Swedish - see the
             // Swedish Entry directly above for the shared structural context (the fallback-source decision,
             // and the mandatory "what's thinner + concrete app impact" documentation requirement this entry
@@ -1907,7 +1896,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.DANISH,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-da.zip",
             // D-450 (continued): third language of the same 18-language round, right after Norwegian Bokmål -
             // see the Swedish/Norwegian Entries directly above for the shared structural context. Added
             // `Language.DANISH` (`"da"`, endonym `"Dansk"`) to the enum.
@@ -1994,7 +1982,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.FINNISH,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-fi.zip",
             // D-450 (continued): fourth and final language of the Nordic batch within the same 18-language
             // round, right after Danish - see the Swedish/Norwegian/Danish Entries directly above for the
             // shared structural context. Added `Language.FINNISH` (`"fi"`, endonym `"Suomi"`) to the enum.
@@ -2116,7 +2103,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.CZECH,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-cs.zip",
             // D-450 (continued): fifth language of the same 18-language round, first of the cs/sk/hu/ro
             // group - see the Swedish Entry earlier in this file for the shared structural context (the
             // fallback-source decision, and the mandatory "what's thinner + concrete app impact"
@@ -2215,7 +2201,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.SLOVAK,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-sk.zip",
             // D-450 (continued): sixth language of the same 18-language round, right after Czech - see the
             // Swedish Entry earlier in this file for the shared structural context. Added `Language.SLOVAK`
             // (`"sk"`, endonym `"Slovenčina"`) to the enum.
@@ -2328,7 +2313,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.HUNGARIAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-hu.zip",
             // D-450 (continued): seventh language of the same 18-language round, right after Slovak - see the
             // Swedish Entry earlier in this file for the shared structural context. Added `Language.HUNGARIAN`
             // (`"hu"`, endonym `"Magyar"`) to the enum.
@@ -2454,7 +2438,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.ROMANIAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-ro.zip",
             // D-450 (continued): eighth language of the same 18-language round, closing out the cs/sk/hu/ro
             // group right after Hungarian - see the Swedish Entry earlier in this file for the shared
             // structural context. Added `Language.ROMANIAN` (`"ro"`, endonym `"Română"`) to the enum.
@@ -2551,7 +2534,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.CROATIAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-hr.zip",
             // D-450 (continued): ninth language of the same 18-language round, starting the Croatian/Bosnian/
             // Serbian trio - see the Swedish Entry earlier in this file for the shared structural context.
             // Added `Language.CROATIAN` (`"hr"`, endonym `"Hrvatski"`) to the enum.
@@ -2675,7 +2657,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.BOSNIAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-bs.zip",
             // D-450 (continued): tenth language of the same 18-language round, reusing the identical shared
             // "Serbo-Croatian" Wiktionary extraction Croatian's own entry (directly above) documents in full
             // - see that entry for the shared structural context (the pitch-accent recovery, the
@@ -2768,7 +2749,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.ESTONIAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-et.zip",
             // D-450 (continued): eleventh language of the same 18-language round, starting the Estonian/
             // Latvian/Lithuanian (Baltic) trio - see the Swedish Entry earlier in this file for the shared
             // structural context. Added `Language.ESTONIAN` (`"et"`, endonym `"Eesti"`) to the enum. No
@@ -2850,7 +2830,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.LATVIAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-lv.zip",
             // D-450 (continued): twelfth language of the same 18-language round, continuing the Baltic trio -
             // see the Estonian Entry directly above for the shared structural context. Added
             // `Language.LATVIAN` (`"lv"`, endonym `"Latviešu"`) to the enum. No native Latvian Wiktionary
@@ -2932,7 +2911,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.LITHUANIAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-lt.zip",
             // D-450 (continued): thirteenth language of the same 18-language round, closing the Baltic trio -
             // see the Estonian/Latvian Entries directly above for the shared structural context. Added
             // `Language.LITHUANIAN` (`"lt"`, endonym `"Lietuvių"`) to the enum. No native Lithuanian
@@ -3022,7 +3000,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.MALAY,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-ms.zip",
             // D-450 (continued): seventeenth language of the same 18-language round. Added `Language.MALAY`
             // (`"ms"`, endonym `"Bahasa Melayu"`) to the enum. Malay DOES have a native Wiktionary edition
             // on kaikki.org - one of only three languages in this round with real native coverage (alongside
@@ -3118,7 +3095,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.INDONESIAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-id.zip",
             // D-450 (continued): eighteenth and FINAL language of this round, closing the 18-language batch
             // begun with Swedish. Added `Language.INDONESIAN` (`"id"`, endonym `"Bahasa Indonesia"`) to the
             // enum. Indonesian DOES have a native Wiktionary edition on kaikki.org -
@@ -3228,7 +3204,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.SWAHILI,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-sw.zip",
             // D-450 (continued): the penultimate language of the 18-language round. Added `Language.SWAHILI`
             // (`"sw"`, endonym `"Kiswahili"`) to the enum. No native Swahili Wiktionary edition exists -
             // built from the English Wiktionary's own coverage instead (7.0MB).
@@ -3325,7 +3300,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.TAGALOG,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-tl.zip",
             // D-450 (continued): the EIGHTEENTH AND FINAL language of this round. Added `Language.TAGALOG`
             // (`"tl"`, endonym `"Tagalog"`) to the enum. No native Tagalog Wiktionary edition exists - built
             // from the English Wiktionary's own coverage instead (14.7MB).
@@ -3421,7 +3395,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.SERBIAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-sr.zip",
             // D-450-followup: closes the one deferred exception from the 18-language D-450 round - Serbian
             // needed a real Cyrillic keyboard layout (see `keyboard/SerbianLayout.kt`'s own KDoc: the real
             // Microsoft/JUSCII-descended `KBDYCC` standard, researched directly against `kbdlayout.info`/
@@ -3551,7 +3524,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.RUSSIAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-ru.zip",
             // D-450-followup: first of the four language packs following D-450-followup's own keyboard-only
             // round (Russian/Ukrainian/Azerbaijani/Uzbek, `JcukenLayout.kt`/`AzerbaijaniLayout.kt` already
             // built and committed separately). Uses the already-existing `LayoutKind.RUSSIAN_CYRILLIC`
@@ -3663,7 +3635,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.UKRAINIAN,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-uk.zip",
             // D-450-followup: second of the four §441 keyboard-layout-only languages to get a real dictionary
             // (Russian first). Uses the already-existing `LayoutKind.UKRAINIAN_CYRILLIC`
             // (`JcukenLayout.rows(ukrainian = true)`) - no new keyboard code needed this round.
@@ -3752,7 +3723,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.AZERBAIJANI,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-az.zip",
             // D-450-followup: third of the four §441 keyboard-layout-only languages to get a real dictionary.
             // Uses the already-existing `LayoutKind.LATIN_AZERBAIJANI` (`AzerbaijaniLayout.kt`, a genuine
             // cross-row restructuring built in the previous round, all 32 alphabet letters on the three
@@ -3866,7 +3836,6 @@ object LanguagePackCatalog {
         ),
         Entry(
             Language.UZBEK,
-            "https://raw.githubusercontent.com/m-froehlich/adaptkey/main/language-packs/adaptkey-lang-uz.zip",
             // D-450-followup: last of the four §441 keyboard-layout-only languages to get a real dictionary.
             // Needs no new keyboard code at all - Uzbek's own real standard is Latin-QWERTY-compatible
             // (confirmed during the layout-only round), so this pack uses `LayoutKind.LATIN_QWERTY` like

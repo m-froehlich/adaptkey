@@ -614,5 +614,7 @@
     <string name="d673_failed">Das Mini-LLM konnte die Prüfung nicht beenden.</string>
     <string name="d673_show_original_title">Original beim Korrekturlesen zeigen</string>
     <string name="d673_show_original_summary">Vor einem korrigierten Wort steht das Original durchgestrichen.</string>
+    <string name="d680_checksum_mismatch">Die Prüfsumme stimmt nicht: Das ist nicht die Datei, die AdaptKey erwartet. Sie kann beschädigt, veraltet oder manipuliert sein.</string>
+    <string name="d680_import_anyway">Trotzdem importieren</string>
 </resources>
 

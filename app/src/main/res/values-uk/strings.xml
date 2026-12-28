@@ -552,5 +552,7 @@
     <string name="d673_failed">Міні-LLM не вдалося завершити перевірку.</string>
     <string name="d673_show_original_title">Показувати оригінал під час перевірки</string>
     <string name="d673_show_original_summary">Перед виправленим словом стоїть закреслений оригінал.</string>
+    <string name="d680_checksum_mismatch">Контрольна сума не збігається: це не той файл, який очікує AdaptKey. Він може бути пошкодженим, застарілим або підміненим.</string>
+    <string name="d680_import_anyway">Усе одно імпортувати</string>
 </resources>
 

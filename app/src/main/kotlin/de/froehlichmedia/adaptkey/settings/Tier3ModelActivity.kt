@@ -28,6 +28,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.download.DownloadFileSupport
+import de.froehlichmedia.adaptkey.download.DownloadSources
 import de.froehlichmedia.adaptkey.prediction.LlmStatistics
 import de.froehlichmedia.adaptkey.prediction.LlmStatistics.Count
 import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
@@ -68,6 +69,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     private lateinit var importButton: Button
     private lateinit var removeButton: Button
     private var busy = false
+    private var unexpectedModelDialog: AlertDialog? = null
     
     private val openDocument = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val uri = result.data?.data
@@ -106,7 +108,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         importButton = findViewById(R.id.tier3_import)
         removeButton = findViewById(R.id.tier3_remove)
         
-        downloadButton.setOnClickListener { openDownloadPage(MODEL_URL) }
+        downloadButton.setOnClickListener { openDownloadPage(DownloadSources.MODEL.url) }
         importButton.setOnClickListener { startImport() }
         removeButton.setOnClickListener { removeModel() }
         
@@ -161,13 +163,52 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             }
             return
         }
-        var freedLegacyBytes = 0L
-        val result = runCatching {
+        val sha256 = runCatching {
             contentResolver.openInputStream(uri).use { input ->
                 requireNotNull(input) { "cannot open $uri" }
-                Tier3ModelInstaller.install(input, Tier3ModelStorage.modelDir(this))
+                Tier3ModelInstaller.stage(input, Tier3ModelStorage.modelDir(this))
             }
         }
+        if (sha256.isSuccess && !DownloadSources.MODEL.matches(sha256.getOrThrow())) {
+            runOnUiThread { confirmUnexpectedModel(uri) }
+        } else {
+            installModel(uri, sha256)
+        }
+    }
+    
+    /** D-680: the checksum does not match, which is fine for another quantisation of the model, so the user decides. */
+    private fun confirmUnexpectedModel(uri: Uri) {
+        if (isFinishing || isDestroyed) {
+            Tier3ModelInstaller.discardStaged(Tier3ModelStorage.modelDir(this))
+            return
+        }
+        unexpectedModelDialog = AlertDialog.Builder(this)
+            .setMessage(R.string.d680_checksum_mismatch)
+            .setPositiveButton(R.string.d680_import_anyway) { _, _ -> Thread { installModel(uri, Result.success(Unit)) }.start() }
+            .setNegativeButton(android.R.string.cancel) { dialog, _ -> dialog.cancel() }
+            .setOnCancelListener {
+                Tier3ModelInstaller.discardStaged(Tier3ModelStorage.modelDir(this))
+                setBusy(false)
+                refresh()
+            }
+            .show()
+    }
+    
+    /** An unanswered question goes with the activity, and so must the large file it is about. */
+    override fun onDestroy() {
+        unexpectedModelDialog?.takeIf { it.isShowing }?.cancel()
+        super.onDestroy()
+    }
+    
+    /**
+     * The second half of [importModel], on a background thread.
+     *
+     * @param uri the picked model file
+     * @param staged whether its copy has succeeded
+     */
+    private fun installModel(uri: Uri, staged: Result<*>) {
+        var freedLegacyBytes = 0L
+        val result = staged.mapCatching { Tier3ModelInstaller.installStaged(Tier3ModelStorage.modelDir(this)) }
         if (result.isSuccess) {
             DownloadFileSupport.deleteIfRecentlyCreated(this, uri, DownloadFileSupport.DELETE_MAX_AGE_MILLIS)
             // D-641 finding 5: a freshly imported model is the crash guard's own recovery path - the
@@ -312,14 +353,6 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     }
     
     companion object {
-        
-        /**
-         * Public, stable Hugging Face URL of the pinned Qwen3-0.6B-Base Q4_K_M GGUF (Apache-2.0; the
-         * mradermacher conversion, the plan's chosen one - exactly 396,704,960 bytes ~378 MB, sha256
-         * 1c728e4fe4abb28cde33b59cd66396e62b2ef755f53db44cdb54e9655b863782, verified on HF).
-         */
-        private const val MODEL_URL =
-            "https://huggingface.co/mradermacher/Qwen3-0.6B-Base-GGUF/resolve/main/Qwen3-0.6B-Base.Q4_K_M.gguf?download=true"
         
         /**
          * @param context any valid context

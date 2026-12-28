@@ -552,5 +552,7 @@
     <string name="d673_failed">Mini-LLM ei saanut tarkistusta valmiiksi.</string>
     <string name="d673_show_original_title">Näytä alkuperäinen oikoluvussa</string>
     <string name="d673_show_original_summary">Korjatun sanan edessä näkyy alkuperäinen yliviivattuna.</string>
+    <string name="d680_checksum_mismatch">Tarkistussumma ei täsmää: tämä ei ole AdaptKeyn odottama tiedosto. Se voi olla vioittunut, vanhentunut tai peukaloitu.</string>
+    <string name="d680_import_anyway">Tuo silti</string>
 </resources>
 

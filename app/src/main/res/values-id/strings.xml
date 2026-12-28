@@ -552,5 +552,7 @@
     <string name="d673_failed">Mini-LLM tidak dapat menyelesaikan pemeriksaan.</string>
     <string name="d673_show_original_title">Tampilkan kata asli saat koreksi</string>
     <string name="d673_show_original_summary">Kata asli yang dicoret muncul di depan kata yang dikoreksi.</string>
+    <string name="d680_checksum_mismatch">Checksum tidak cocok: ini bukan file yang diharapkan AdaptKey. File ini mungkin rusak, usang, atau dimanipulasi.</string>
+    <string name="d680_import_anyway">Tetap impor</string>
 </resources>
 

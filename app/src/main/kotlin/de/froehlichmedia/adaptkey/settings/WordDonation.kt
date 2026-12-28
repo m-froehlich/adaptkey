@@ -8,6 +8,7 @@ import android.net.Uri
 import de.froehlichmedia.adaptkey.capitalisation.CasingRulesRegistry
 import de.froehlichmedia.adaptkey.dictionary.LearnedWordEntry
 import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
+import de.froehlichmedia.adaptkey.download.DownloadSources
 import de.froehlichmedia.adaptkey.language.Language
 import java.text.Collator
 import java.util.Locale
@@ -24,7 +25,6 @@ object WordDonation {
     /** GitHub cuts an issue at 65,536 characters; the rest of the form needs some of them. */
     private const val MAX_CHARS = 60_000
     private const val MAX_WORD_LENGTH = 40
-    private const val FORM_URL = "https://github.com/m-froehlich/adaptkey/issues/new"
     private const val PREFS = "word_donation"
     private const val KEY_DECLINED = "declined"
     private const val KEY_SHARED_PREFIX = "shared_"
@@ -102,7 +102,7 @@ object WordDonation {
      */
     fun formAddress(language: Language, version: String): Uri {
         val name = "${language.endonym} (${language.code})"
-        return Uri.parse(FORM_URL).buildUpon()
+        return Uri.parse(DownloadSources.WORD_DONATION_FORM).buildUpon()
             .appendQueryParameter("template", "word-donation.yml")
             .appendQueryParameter("title", "Words for $name")
             .appendQueryParameter("language", name)

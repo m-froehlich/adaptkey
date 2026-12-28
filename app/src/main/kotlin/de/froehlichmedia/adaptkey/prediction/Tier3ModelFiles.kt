@@ -41,8 +41,8 @@ object Tier3ModelFiles {
     
     /**
      * The pinned import expectation: the mradermacher Q4_K_M conversion of Qwen3-0.6B-Base is
-     * exactly 396,704,960 bytes (verified on Hugging Face, sha256
-     * 1c728e4fe4abb28cde33b59cd66396e62b2ef755f53db44cdb54e9655b863782). The import sanity uses
+     * exactly 396,704,960 bytes (verified on Hugging Face; the checksum is in
+     * [de.froehlichmedia.adaptkey.download.DownloadSources.MODEL]). The import sanity uses
      * a deliberately LOOSE floor derived from it (see [SIZE_SANITY_FLOOR_BYTES]) - the pinned
      * value documents WHICH file the download button fetches, it does not reject sibling quants
      * or a legitimately larger import.

@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.prediction.onnx
 
+import de.froehlichmedia.adaptkey.download.copyWithSha256
 import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
 import java.io.File
 import java.io.IOException
@@ -30,11 +31,36 @@ object Tier3ModelInstaller {
      * @throws IOException when the directory cannot be created or the temporary file cannot be renamed
      */
     fun install(source: InputStream, modelDir: File): Long {
+        stage(source, modelDir)
+        return installStaged(modelDir)
+    }
+    
+    /**
+     * D-680: copies [source] into [modelDir] without touching the installed model yet; [installStaged] or [discardStaged] has to
+     * follow.
+     *
+     * @param source the model bytes (closed by the caller)
+     * @param modelDir the private model directory (created if absent)
+     * @return the SHA-256 of the copied file
+     * @throws IOException when the directory cannot be created or the copy fails
+     */
+    fun stage(source: InputStream, modelDir: File): String {
         if (!modelDir.isDirectory && !modelDir.mkdirs()) {
             throw IOException("cannot create model directory: $modelDir")
         }
-        val temp = File(modelDir, Tier3ModelFiles.MODEL_FILE + TEMP_SUFFIX)
-        val bytes = temp.outputStream().use { out -> source.copyTo(out) }
+        return stagedFile(modelDir).outputStream().use { out -> source.copyWithSha256(out) }
+    }
+    
+    /**
+     * Puts the copy made by [stage] into the place of the installed model.
+     *
+     * @param modelDir the private model directory
+     * @return the size of the model in bytes
+     * @throws IOException when the file cannot be renamed
+     */
+    fun installStaged(modelDir: File): Long {
+        val temp = stagedFile(modelDir)
+        val bytes = temp.length()
         val target = File(modelDir, Tier3ModelFiles.MODEL_FILE)
         target.delete()
         if (!temp.renameTo(target)) {
@@ -43,6 +69,17 @@ object Tier3ModelInstaller {
         }
         return bytes
     }
+    
+    /**
+     * Deletes the copy made by [stage].
+     *
+     * @param modelDir the private model directory
+     */
+    fun discardStaged(modelDir: File) {
+        stagedFile(modelDir).delete()
+    }
+    
+    private fun stagedFile(modelDir: File) = File(modelDir, Tier3ModelFiles.MODEL_FILE + TEMP_SUFFIX)
     
     /**
      * Removes the installed model graph (and any leftover temporary file), disabling the backend.

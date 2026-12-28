@@ -552,5 +552,7 @@
     <string name="d673_failed">Mini LLM nevarēja pabeigt pārbaudi.</string>
     <string name="d673_show_original_title">Pārbaudē rādīt oriģinālu</string>
     <string name="d673_show_original_summary">Pirms izlabota vārda ir pārsvītrots oriģināls.</string>
+    <string name="d680_checksum_mismatch">Kontrolsumma nesakrīt: šis nav fails, ko sagaida AdaptKey. Tas var būt bojāts, novecojis vai manipulēts.</string>
+    <string name="d680_import_anyway">Tomēr importēt</string>
 </resources>
 

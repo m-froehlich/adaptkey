@@ -552,5 +552,7 @@
     <string name="d673_failed">Hindi natapos ng mini-LLM ang pagsusuri.</string>
     <string name="d673_show_original_title">Ipakita ang orihinal sa pagwawasto</string>
     <string name="d673_show_original_summary">Nakasulat nang may guhit ang orihinal bago ang naiwastong salita.</string>
+    <string name="d680_checksum_mismatch">Hindi tugma ang checksum: hindi ito ang file na inaasahan ng AdaptKey. Maaaring sira, luma o minanipula ito.</string>
+    <string name="d680_import_anyway">I-import pa rin</string>
 </resources>
 

@@ -13,10 +13,10 @@ import org.junit.jupiter.api.Test
 class LanguagePackCatalogTest {
     
     @Test
-    fun `the catalog is not empty and every entry has a plausible https URL`() {
+    fun `the catalog is not empty and every entry has a download`() {
         assertTrue(LanguagePackCatalog.ENTRIES.isNotEmpty())
         LanguagePackCatalog.ENTRIES.forEach { entry ->
-            assertTrue(entry.downloadUrl.startsWith("https://"))
+            assertTrue(entry.download.url.endsWith("adaptkey-lang-${entry.language.code}.zip"))
         }
     }
     

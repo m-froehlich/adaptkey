@@ -32,6 +32,7 @@ import de.froehlichmedia.adaptkey.dictionary.LanguagePackCatalog
 import de.froehlichmedia.adaptkey.dictionary.LanguagePackInstaller
 import de.froehlichmedia.adaptkey.dictionary.LanguagePackStorage
 import de.froehlichmedia.adaptkey.download.DownloadFileSupport
+import de.froehlichmedia.adaptkey.download.copyWithSha256
 import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
 import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
 import de.froehlichmedia.adaptkey.language.Language
@@ -353,7 +354,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         row.addView(Button(this).apply {
             setText(R.string.d280_download)
             isEnabled = !busy
-            setOnClickListener { openDownloadPage(entry.downloadUrl) }
+            setOnClickListener { openDownloadPage(entry.download.url) }
         })
         row.addView(Button(this).apply {
             setText(R.string.d280_import)
@@ -441,23 +442,29 @@ class LanguagePacksActivity : SettingsScreenActivity() {
      * @param entry the row whose Import button was tapped - only [LanguagePackCatalog.Entry.language] is
      *        actually used for the install itself; [LanguagePackCatalog.Entry.version] is not consulted for
      *        the apply-or-skip decision, only recorded as the suppressed version on a skip
+     * @param confirmed D-680: whether the user wants the staged archive although its checksum does not match
      */
-    private fun importPack(uri: Uri, entry: LanguagePackCatalog.Entry) {
+    private fun importPack(uri: Uri, entry: LanguagePackCatalog.Entry, confirmed: Boolean = false) {
         val language = entry.language
         val alreadyInstalled = language in InstalledLanguagesStore.load(this)
         val staged = File(cacheDir, STAGED_ARCHIVE_FILE_NAME)
         val result = runCatching {
             // D-505: stage the picked archive into the cache first (fixed name, so a leftover from an
             // interrupted earlier attempt is simply overwritten rather than accumulated).
-            contentResolver.openInputStream(uri).use { input ->
+            // D-680: after the user's confirmation, it is there already.
+            val expected = confirmed || contentResolver.openInputStream(uri).use { input ->
                 requireNotNull(input) { "cannot open $uri" }
-                staged.outputStream().use { output -> input.copyTo(output) }
+                entry.download.matches(staged.outputStream().use { output -> input.copyWithSha256(output) })
             }
             val header = LanguagePackInstaller.readHeader(staged, language)
             val installedVersion = if (alreadyInstalled) InstalledLanguagesStore.installedVersion(this, language) else null
             val check = LanguagePackInstaller.compareVersions(
                 header.version, installedVersion, header.dataLevel, InstalledLanguagesStore.installedDataLevel(this, language)
             )
+            if (check == LanguagePackInstaller.VersionCheck.INSTALL && !expected) {
+                runOnUiThread { confirmUnexpectedPack(uri, entry, staged) }
+                return
+            }
             when (check) {
                 LanguagePackInstaller.VersionCheck.INSTALL -> {
                     LanguagePackInstaller.install(staged, LanguagePackStorage.packDir(this), language)
@@ -524,6 +531,23 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             Toast.makeText(this, message, Toast.LENGTH_LONG).show()
             rebuild()
         }
+    }
+    
+    /** D-680: the checksum does not match, which is fine for a pack the user has built, so the user decides. */
+    private fun confirmUnexpectedPack(uri: Uri, entry: LanguagePackCatalog.Entry, staged: File) {
+        if (isFinishing || isDestroyed) {
+            staged.delete()
+            return
+        }
+        AlertDialog.Builder(this)
+            .setMessage(R.string.d680_checksum_mismatch)
+            .setPositiveButton(R.string.d680_import_anyway) { _, _ -> Thread { importPack(uri, entry, confirmed = true) }.start() }
+            .setNegativeButton(android.R.string.cancel) { dialog, _ -> dialog.cancel() }
+            .setOnCancelListener {
+                staged.delete()
+                setBusy(false)
+            }
+            .show()
     }
     
     /**

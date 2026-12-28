@@ -552,5 +552,7 @@
     <string name="d673_failed">El mini-LLM no ha podido terminar la revisión.</string>
     <string name="d673_show_original_title">Mostrar el original al corregir</string>
     <string name="d673_show_original_summary">Delante de una palabra corregida aparece la original tachada.</string>
+    <string name="d680_checksum_mismatch">La suma de comprobación no coincide: este no es el archivo que AdaptKey espera. Puede estar dañado, desactualizado o manipulado.</string>
+    <string name="d680_import_anyway">Importar de todos modos</string>
 </resources>
 

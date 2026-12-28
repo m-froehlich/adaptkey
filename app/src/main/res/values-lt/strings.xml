@@ -552,5 +552,7 @@
     <string name="d673_failed">Mini LLM nepavyko užbaigti tikrinimo.</string>
     <string name="d673_show_original_title">Tikrinant rodyti originalą</string>
     <string name="d673_show_original_summary">Prieš pataisytą žodį rodomas perbrauktas originalas.</string>
+    <string name="d680_checksum_mismatch">Kontrolinė suma nesutampa: tai ne tas failas, kurio tikisi „AdaptKey“. Jis gali būti sugadintas, pasenęs arba pakeistas.</string>
+    <string name="d680_import_anyway">Vis tiek importuoti</string>
 </resources>
 

@@ -552,5 +552,7 @@
     <string name="d673_failed">Mini-LLM yoxlamanı bitirə bilmədi.</string>
     <string name="d673_show_original_title">Yoxlamada orijinalı göstər</string>
     <string name="d673_show_original_summary">Düzəldilmiş sözün önündə orijinal üstündən xətt çəkilmiş görünür.</string>
+    <string name="d680_checksum_mismatch">Yoxlama cəmi uyğun gəlmir: bu, AdaptKey-in gözlədiyi fayl deyil. Fayl zədələnmiş, köhnəlmiş və ya dəyişdirilmiş ola bilər.</string>
+    <string name="d680_import_anyway">Yenə də idxal et</string>
 </resources>
 

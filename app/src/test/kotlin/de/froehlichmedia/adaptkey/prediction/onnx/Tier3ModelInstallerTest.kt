@@ -19,6 +19,19 @@ import java.io.File
 class Tier3ModelInstallerTest {
     
     @Test
+    fun `D-680 a staged model replaces the installed one only on demand`(@TempDir dir: File) {
+        val installed = File(dir, Tier3ModelFiles.MODEL_FILE)
+        Tier3ModelInstaller.install(ByteArrayInputStream(byteArrayOf(1)), dir)
+        Tier3ModelInstaller.stage(ByteArrayInputStream(byteArrayOf(2, 2)), dir)
+        assertEquals(1L, installed.length())
+        Tier3ModelInstaller.discardStaged(dir)
+        assertEquals(listOf(installed), dir.listFiles().orEmpty().toList())
+        Tier3ModelInstaller.stage(ByteArrayInputStream(byteArrayOf(2, 2)), dir)
+        assertEquals(2L, Tier3ModelInstaller.installStaged(dir))
+        assertEquals(listOf(installed), dir.listFiles().orEmpty().toList())
+    }
+    
+    @Test
     fun `install writes the model and reports it complete`(@TempDir dir: File) {
         val data = byteArrayOf(1, 2, 3, 4, 5)
         val bytes = Tier3ModelInstaller.install(ByteArrayInputStream(data), dir)

@@ -552,5 +552,7 @@
     <string name="d673_failed">Il mini-LLM non è riuscito a completare il controllo.</string>
     <string name="d673_show_original_title">Mostra l\'originale durante la correzione</string>
     <string name="d673_show_original_summary">Davanti a una parola corretta compare l\'originale barrato.</string>
+    <string name="d680_checksum_mismatch">Il checksum non corrisponde: questo non è il file che AdaptKey si aspetta. Potrebbe essere danneggiato, obsoleto o manipolato.</string>
+    <string name="d680_import_anyway">Importa comunque</string>
 </resources>
 

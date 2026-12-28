@@ -552,5 +552,7 @@
     <string name="d673_failed">Mini-LLM tidak dapat menyelesaikan semakan.</string>
     <string name="d673_show_original_title">Tunjukkan perkataan asal semasa semakan</string>
     <string name="d673_show_original_summary">Perkataan asal yang dipotong dipaparkan di hadapan perkataan yang dibetulkan.</string>
+    <string name="d680_checksum_mismatch">Checksum tidak sepadan: ini bukan fail yang dijangka oleh AdaptKey. Fail ini mungkin rosak, lapuk atau dimanipulasi.</string>
+    <string name="d680_import_anyway">Import juga</string>
 </resources>
 

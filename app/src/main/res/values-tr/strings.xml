@@ -552,5 +552,7 @@
     <string name="d673_failed">Mini LLM denetimi tamamlayamadı.</string>
     <string name="d673_show_original_title">Düzeltmede özgün kelimeyi göster</string>
     <string name="d673_show_original_summary">Düzeltilen kelimenin önünde özgün kelime üstü çizili olarak durur.</string>
+    <string name="d680_checksum_mismatch">Sağlama toplamı uyuşmuyor: bu, AdaptKey\'in beklediği dosya değil. Dosya bozuk, eski veya değiştirilmiş olabilir.</string>
+    <string name="d680_import_anyway">Yine de içe aktar</string>
 </resources>
 

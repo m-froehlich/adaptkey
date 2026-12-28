@@ -552,5 +552,7 @@
     <string name="d673_failed">Mini-LLM haikuweza kumaliza ukaguzi.</string>
     <string name="d673_show_original_title">Onyesha neno la awali wakati wa kusahihisha</string>
     <string name="d673_show_original_summary">Neno la awali lililokatwa kwa mstari huonyeshwa kabla ya neno lililosahihishwa.</string>
+    <string name="d680_checksum_mismatch">Checksum hailingani: hii si faili ambayo AdaptKey inatarajia. Huenda imeharibika, imepitwa na wakati au imebadilishwa kwa hila.</string>
+    <string name="d680_import_anyway">Ingiza hata hivyo</string>
 </resources>
 

@@ -552,5 +552,7 @@
     <string name="d673_failed">Le mini-LLM n\'a pas pu terminer la vérification.</string>
     <string name="d673_show_original_title">Afficher l\'original pendant la relecture</string>
     <string name="d673_show_original_summary">L\'original barré est affiché devant le mot corrigé.</string>
+    <string name="d680_checksum_mismatch">La somme de contrôle ne correspond pas : ce fichier n\'est pas celui qu\'AdaptKey attend. Il est peut-être endommagé, obsolète ou manipulé.</string>
+    <string name="d680_import_anyway">Importer quand même</string>
 </resources>
 

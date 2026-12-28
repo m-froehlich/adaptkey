@@ -552,5 +552,7 @@
     <string name="d673_failed">Mini-LLM tekshiruvni yakunlay olmadi.</string>
     <string name="d673_show_original_title">Tekshirishda asl so‘zni ko‘rsatish</string>
     <string name="d673_show_original_summary">Tuzatilgan so‘z oldida asl so‘z ustidan chizilgan holda turadi.</string>
+    <string name="d680_checksum_mismatch">Nazorat summasi mos kelmadi: bu AdaptKey kutgan fayl emas. U shikastlangan, eskirgan yoki oʻzgartirilgan boʻlishi mumkin.</string>
+    <string name="d680_import_anyway">Baribir import qilish</string>
 </resources>
 

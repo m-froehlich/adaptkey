@@ -552,5 +552,7 @@
     <string name="d673_failed">Mini-LLM nedokázal kontrolu dokončiť.</string>
     <string name="d673_show_original_title">Zobraziť originál pri korektúre</string>
     <string name="d673_show_original_summary">Pred opraveným slovom stojí prečiarknutý originál.</string>
+    <string name="d680_checksum_mismatch">Kontrolný súčet nesúhlasí: tento súbor nie je ten, ktorý AdaptKey očakáva. Môže byť poškodený, zastaraný alebo zmanipulovaný.</string>
+    <string name="d680_import_anyway">Napriek tomu importovať</string>
 </resources>
 

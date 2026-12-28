@@ -611,5 +611,7 @@
     <string name="d673_failed">Το μίνι LLM δεν μπόρεσε να ολοκληρώσει τον έλεγχο.</string>
     <string name="d673_show_original_title">Εμφάνιση αρχικού στη διόρθωση</string>
     <string name="d673_show_original_summary">Πριν από τη διορθωμένη λέξη εμφανίζεται η αρχική διαγραμμένη.</string>
+    <string name="d680_checksum_mismatch">Το άθροισμα ελέγχου δεν ταιριάζει: αυτό δεν είναι το αρχείο που περιμένει το AdaptKey. Μπορεί να είναι κατεστραμμένο, παλιό ή παραποιημένο.</string>
+    <string name="d680_import_anyway">Εισαγωγή ούτως ή άλλως</string>
 </resources>
 
