@@ -1,6 +1,6 @@
 # AdaptKey — Plan: Multilingual Typing (D-684)
 
-**Status: IMPLEMENTED in 1.6.32, the device round (§7) is open. Created 2026-12-23, extended 2026-12-24 by the setting "Fremdsprachige
+**Status: DONE. Implemented in 1.6.32, device test passed on 2026-12-28. Created 2026-12-23, extended 2026-12-24 by the setting "Fremdsprachige
 Wörter", revised 2026-12-28 after a check against the code of 1.6.31. §10 lists what the revision changed.**
 
 Origin: `doc/analysis/feature-gap-vs-mainstream-keyboards.md`, Tier 2, "Multilingual simultaneous prediction". AdaptKey uses exactly one

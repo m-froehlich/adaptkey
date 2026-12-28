@@ -778,7 +778,7 @@ its note lives under Older Rounds). Never read this section in full - locate per
   chips, also in real e-mail fields. No new strings or settings. Tests: `EmailAddressRoboTest`, `EmailTokenPolicyTest`, `AddressLeadTest`.
   Plan `inline-email-addresses.md`, Spec E-02.
 
-- **D-684 [Multilingual Typing (DE+EN)] - IMPLEMENTED (1.6.32), device test open:** the setting "Fremdsprachige Wörter" with the levels
+- **D-684 [Multilingual Typing (DE+EN)] - RESOLVED (1.6.32), device-confirmed 2026-12-28:** the setting "Fremdsprachige Wörter" with the levels
   Korrigieren, Akzeptieren (default, as before) and Vorschlagen, and one chip from a chosen second language in third place (spec §59).
   Learning from the chip and next-word predictions in the second language are left for later. Plan `multilingual-typing.md`.
 - **D-679 [Download Bridge] - RESOLVED (1.6.24, the card pointing to Fetchling 1.6.31), device-confirmed 2026-12-28:** language packs and the mini-LLM can be downloaded through an

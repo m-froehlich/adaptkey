@@ -36822,3 +36822,5 @@ der Chip bei 22 von 859 Tastendrücken (2,6 %). Von 48 häufigen englischen Wör
 20, etwa "meeting", "tomorrow" und "because", stehen schon in der deutschen Leiste, weil das deutsche Wörterbuch sie kennt.
 
 **Grenze:** Mit drei Buchstaben wäre die Leiste nach einer groben Vorabrechnung deutlich unruhiger geworden; genau gemessen wurde das nicht.
+
+**Gerätebestätigung (2026-12-28):** Der Nutzer: "Das hat funktioniert."
