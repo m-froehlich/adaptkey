@@ -14,6 +14,8 @@ import de.froehlichmedia.adaptkey.keyboard.BottomInsetMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
 import de.froehlichmedia.adaptkey.keyboard.KeyboardHeightPreset
+import de.froehlichmedia.adaptkey.language.ForeignWordLevel
+import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
 import de.froehlichmedia.adaptkey.theme.KeyboardSkin
@@ -128,6 +130,10 @@ data class RawSettings(
      * [AdaptSettings.layoutFollowsExplicitLanguageSwitch] for the full semantics.
      */
     val layoutFollowsExplicitLanguageSwitch: Boolean = true,
+    /** D-684: the stored level for foreign words; unknown or missing values resolve to [ForeignWordLevel.DEFAULT]. */
+    val foreignWordLevelKey: String? = null,
+    /** D-684: the code of the chosen second language, or null if the user made no choice. */
+    val secondLanguageCode: String? = null,
     /** The stored keyboard skin key; unknown or missing values resolve to [KeyboardSkin.DEFAULT]. */
     val keyboardSkinKey: String? = null
 )
@@ -440,6 +446,8 @@ object SettingsMapper {
             showAltHints = raw.showAltHints,
             altPopupHysteresisDp = raw.altPopupHysteresisDp.coerceIn(MIN_ALT_POPUP_HYSTERESIS_DP, MAX_ALT_POPUP_HYSTERESIS_DP),
             layoutFollowsExplicitLanguageSwitch = raw.layoutFollowsExplicitLanguageSwitch,
+            foreignWordLevel = ForeignWordLevel.fromKey(raw.foreignWordLevelKey),
+            secondLanguage = raw.secondLanguageCode?.let(Language::fromCode),
             keyboardSkin = KeyboardSkin.fromKey(raw.keyboardSkinKey)
         )
     }

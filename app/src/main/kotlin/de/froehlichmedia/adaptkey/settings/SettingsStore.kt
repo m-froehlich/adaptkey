@@ -115,6 +115,10 @@ object SettingsStore {
     // AutoMergeAggressiveness's own KDoc for why. Defaults to "off" in settings_correction.xml, matching
     // AdaptSettings.autoMergeEnabled's own fail-closed default for a never-touched preference.
     const val KEY_AUTO_MERGE_AGGRESSIVENESS = "d391_auto_merge_aggressiveness"
+    /** D-684: the level for foreign words ([de.froehlichmedia.adaptkey.language.ForeignWordLevel.key]). */
+    const val KEY_FOREIGN_WORDS = "d684_foreign_words"
+    /** D-684: the second language's code; missing until the user chooses one. */
+    const val KEY_SECOND_LANGUAGE = "d684_multilingual_second"
     const val KEY_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD = "d398_sustained_language_switch_threshold"
     // D-615: whether an explicit language switch (G-01 space swipe, D-502 fresh install) takes the new
     // language's own physical layout with it - see AdaptSettings.layoutFollowsExplicitLanguageSwitch.
@@ -355,6 +359,8 @@ object SettingsStore {
             autoSplitModeKey = p.getString(KEY_AUTO_SPLIT_MODE, null),
             autocorrectAggressivenessKey = p.getString(KEY_AUTOCORRECT_AGGRESSIVENESS, null),
             autoMergeAggressivenessKey = p.getString(KEY_AUTO_MERGE_AGGRESSIVENESS, null),
+            foreignWordLevelKey = p.getString(KEY_FOREIGN_WORDS, null),
+            secondLanguageCode = p.getString(KEY_SECOND_LANGUAGE, null),
             sustainedLanguageSwitchThreshold = p.getInt(
                 KEY_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD, DEF_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD
             ),
@@ -685,6 +691,8 @@ object SettingsStore {
         KEY_AUTO_SPLIT_MODE,
         KEY_AUTOCORRECT_AGGRESSIVENESS,
         KEY_AUTO_MERGE_AGGRESSIVENESS,
+        KEY_FOREIGN_WORDS,
+        KEY_SECOND_LANGUAGE,
         KEY_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD,
         KEY_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH,
         KEY_DOUBLE_TAP_BACKSPACE_UNDO,

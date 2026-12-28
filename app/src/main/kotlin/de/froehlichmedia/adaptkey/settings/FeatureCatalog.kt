@@ -105,6 +105,8 @@ object FeatureCatalog {
         Section(R.string.d89_cat_05_title, listOf(
             Entry(R.string.d89_f09_title, R.string.d89_f09_desc),
             Entry(R.string.d89_f17_title, R.string.d89_f17_desc),
+            // D-684: 44 entries became 45.
+            Entry(R.string.d89_f52_title, R.string.d89_f52_desc),
             // D-661: f28's description carries the former f43 as a closing sentence.
             Entry(R.string.d89_f28_title, R.string.d89_f28_desc),
         )),

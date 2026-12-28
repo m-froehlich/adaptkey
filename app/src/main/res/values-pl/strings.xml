@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Mały model językowy (Qwen3, ~378 MB) można raz pobrać i zaimportować — czyta całe zdanie i uzupełnia lub poprawia słowa na podstawie tego kontekstu. Działa w całości na urządzeniu, więc gwarancja pracy offline nigdy się nie zmienia.</string>
     <string name="d89_f17_title">Automatyczna zmiana języka</string>
     <string name="d89_f17_desc">Wpisz kilka słów z rzędu w innym zainstalowanym języku, a AdaptKey sam się przełączy — świadome przesunięcie po spacji dalej działa obok.</string>
+    <string name="d89_f52_title">Słowa z drugiego języka</string>
+    <string name="d89_f52_desc">Mieszasz języki? Ustaw „Obce słowa” na „Podpowiadaj”, a pasek będzie podpowiadał też słowa z drugiego języka, oznaczone małą etykietą. Nigdy nie wstawiają się same.</string>
     <string name="d89_f18_title">Udowodnialnie offline</string>
     <string name="d89_f18_desc">Ta klawiatura w ogóle nie prosi o uprawnienia do internetu — sprawdź to sam w ustawieniach aplikacji systemu.</string>
     <string name="d89_f19_title">Pamięta Twoje nazwy użytkownika i e-maile</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Ta aplikacja nie ma uprawnień do internetu ani do pamięci. Pobieranie odbywa się przez przeglądarkę; aplikacja odczytuje tylko jeden plik wybrany w systemowym selektorze plików.</string>
     <string name="d280_pref_title">Języki</string>
     <string name="d280_pref_summary">Instaluj lub usuwaj dodatkowe języki pisania (C-19).</string>
+    <string name="d684_foreign_words_title">Obce słowa</string>
+    <string name="d684_foreign_words_summary">Co się dzieje ze słowami z innych zainstalowanych języków. Poprawiaj: są poprawiane jak literówki, a klawiatura nigdy sama nie zmienia języka. Akceptuj: zostają tak, jak je wpisano. Podpowiadaj: zostają tak, jak je wpisano, a pasek podpowiada też słowa z drugiego języka.</string>
+    <string name="d684_foreign_words_correct">Poprawiaj</string>
+    <string name="d684_foreign_words_accept">Akceptuj</string>
+    <string name="d684_foreign_words_suggest">Podpowiadaj</string>
+    <string name="d684_second_language_title">Drugi język</string>
+    <string name="d684_second_language_summary">Pasek podpowiada też słowa z tego języka. Są wstawiane tylko po dotknięciu.</string>
+    <string name="d684_second_language_none">Nie zainstalowano jeszcze innego języka. Możesz go dodać w sekcji „Języki”.</string>
     <string name="d398_title">Automatyczna zmiana języka</string>
     <string name="d398_summary">Kolejne wyrazy w innym języku, po których klawiatura sama się na niego przełączy (0 = wyłączone, tylko zmiana ręczna).</string>
     <string name="d615_title">Zmień układ przy zmianie języka</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Podwójne dotknięcie Shift odwraca wielkość liter wpisanego wyrazu - raz za razem; podpowiedzi i wyuczone słowa podążają.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Chcesz poprawić już wpisane? Przywróć wyraz i dotknij Shift dwa razy - wielkość liter się odwraca.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Bursztynowe litery: Mini-LLM dopasował to słowo do zdania.</string>
+    <string name="d684_tip_second_language_chip">✨ Słowo z małą etykietą pochodzi z drugiego języka: %1$s. Dotknij go, aby je wstawić.</string>
     <string name="d641_llm_nextword_suggestions_summary">Zmienione litery są bursztynowe. Zużywa trochę baterii; w trybie oszczędzania sam się wstrzymuje.</string>
     <string name="learned_words_export_button">Eksportuj jako stockowy TSV</string>
     <string name="learned_words_export_done">Wyeksportowano: %1$d wpisów.</string>

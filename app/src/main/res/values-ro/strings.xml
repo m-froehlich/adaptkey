@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Un mic model de limbă (Qwen3, ~378 MB) poate fi descărcat o dată și importat — citește propoziția întreagă și completează sau ajustează cuvinte din acest context. Rulează în întregime pe dispozitiv, deci garanția de funcționare offline nu se schimbă niciodată.</string>
     <string name="d89_f17_title">Schimbare automată de limbă</string>
     <string name="d89_f17_desc">Scrie câteva cuvinte la rând într-o altă limbă instalată și AdaptKey trece singur la ea — glisarea deliberată pe bara de spațiu continuă să funcționeze alături.</string>
+    <string name="d89_f52_title">Cuvinte dintr-o a doua limbă</string>
+    <string name="d89_f52_desc">Amesteci limbile? Setează „Cuvinte străine” la „Sugerează”, iar bara oferă și cuvinte dintr-o a doua limbă, marcate cu o etichetă mică. Nu sunt inserate niciodată singure.</string>
     <string name="d89_f18_title">Dovedit offline</string>
     <string name="d89_f18_desc">Această tastatură nu cere deloc permisiune pentru internet — verifică singur în setările aplicațiilor din sistem.</string>
     <string name="d89_f19_title">Își amintește numele tale de utilizator și e-mailurile</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Această aplicație nu are permisiune pentru internet și nici pentru stocare. Descărcarea se face prin browserul tău; aplicația citește doar fișierul pe care îl alegi cu selectorul de fișiere al sistemului.</string>
     <string name="d280_pref_title">Limbi</string>
     <string name="d280_pref_summary">Instalează sau elimină limbi de scriere suplimentare (C-19).</string>
+    <string name="d684_foreign_words_title">Cuvinte străine</string>
+    <string name="d684_foreign_words_summary">Ce se întâmplă cu cuvintele din celelalte limbi instalate. Corectează: sunt corectate ca greșeli de tastare, iar tastatura nu schimbă niciodată singură limba. Acceptă: rămân așa cum le-ai scris. Sugerează: rămân așa cum le-ai scris, iar bara oferă și cuvinte dintr-o a doua limbă.</string>
+    <string name="d684_foreign_words_correct">Corectează</string>
+    <string name="d684_foreign_words_accept">Acceptă</string>
+    <string name="d684_foreign_words_suggest">Sugerează</string>
+    <string name="d684_second_language_title">A doua limbă</string>
+    <string name="d684_second_language_summary">Bara oferă și cuvinte din această limbă. Sunt inserate doar când le atingi.</string>
+    <string name="d684_second_language_none">Nu este instalată încă nicio altă limbă. Poți adăuga una la „Limbi”.</string>
     <string name="d398_title">Schimbare automată a limbii</string>
     <string name="d398_summary">Cuvinte consecutive într-o altă limbă înainte ca tastatura să treacă singură la ea (0 = dezactivat, doar schimbare manuală).</string>
     <string name="d615_title">Schimbă aranjamentul la schimbarea limbii</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ O dublă atingere pe Shift inversează majuscula cuvântului tastat - iar și iar; sugestiile și cuvintele învățate urmează.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vrei să corectezi ceva ulterior? Recuperează cuvântul și atinge Shift de două ori - majuscula se inversează.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Litere chihlimbarii: Mini-LLM a adaptat acest cuvânt la propoziție.</string>
+    <string name="d684_tip_second_language_chip">✨ Cuvântul cu eticheta mică este din a doua ta limbă: %1$s. Atinge-l pentru a-l insera.</string>
     <string name="d641_llm_nextword_suggestions_summary">Literele schimbate sunt chihlimbarii. Consumă puțină baterie și se oprește singur în modul de economisire.</string>
     <string name="learned_words_export_button">Exportă ca TSV de bază</string>
     <string name="learned_words_export_done">Exportate: %1$d intrări.</string>

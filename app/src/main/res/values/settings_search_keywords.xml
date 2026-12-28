@@ -20,6 +20,8 @@
 
         <!-- Dictionary -->
         <item>d280_language_packs|languages, language packs, dictionaries, download, install, add language</item>
+        <item>d684_foreign_words|loanwords, foreign, english words, multilingual, bilingual, mixed languages</item>
+        <item>d684_multilingual_second|loanwords, foreign, english words, multilingual, bilingual, mixed languages</item>
         <item>d398_sustained_language_switch_threshold|language detection, multilingual, bilingual, auto switch, automatic</item>
         <item>d615_layout_follows_explicit_language_switch|qwerty, qwertz, azerty, layout, keyboard layout, language</item>
         <item>c05_blacklist|block, banned, ignore, exclude, blocklist, words</item>

@@ -1325,6 +1325,13 @@ class DictionarySuggestionProvider(
         }
     }
     
+    override fun neighbouringKeyWords(input: String, bundledOnly: Boolean, isCancelled: () -> Boolean): List<Suggestion> {
+        return fuzzyNeighbours(languageRules.lowercase(input), isCancelled)
+            .filter { (word, cost) -> cost <= ADJACENT_SUB_COST && !store.isBlacklisted(word) && (!bundledOnly || store.isBundledWord(word)) }
+            .map { (word, cost) -> Suggestion(word, scoreWithCost(word, store.frequencyOf(word), null, null, cost, bundledOnly)) }
+            .sortedByDescending { it.score }
+    }
+    
     // Like a known word (A-01), a blacklisted form has no protection.
     override fun isUsualForm(word: String): Boolean = languageRules.lowercase(word).let { !store.isBlacklisted(it) && store.isUsualForm(it) }
     

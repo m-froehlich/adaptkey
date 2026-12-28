@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Malý jazykový model (Qwen3, ~378 MB) sa dá raz stiahnuť a importovať — číta celú vetu a z tohto kontextu dopĺňa alebo upravuje slová. Beží celý v zariadení, takže záruka offline prevádzky sa nikdy nemení.</string>
     <string name="d89_f17_title">Automatická zmena jazyka</string>
     <string name="d89_f17_desc">Napíšte niekoľko slov za sebou v inom nainštalovanom jazyku a AdaptKey sa prepne sám — úmyselné prejdenie po medzerníku ďalej funguje vedľa.</string>
+    <string name="d89_f52_title">Slová druhého jazyka</string>
+    <string name="d89_f52_desc">Miešaš jazyky? Nastav „Cudzie slová“ na „Navrhovať“ a lišta ponúkne aj slová druhého jazyka, označené malou značkou. Samy sa nikdy nevložia.</string>
     <string name="d89_f18_title">Preukázateľne offline</string>
     <string name="d89_f18_desc">Táto klávesnica vôbec nežiada o povolenie na internet — overte si to sami v nastaveniach aplikácií v systéme.</string>
     <string name="d89_f19_title">Pamätá si vaše používateľské mená a e-maily</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Táto aplikácia nemá povolenie na internet ani na úložisko. Sťahovanie prebieha cez váš prehliadač; aplikácia číta len ten jeden súbor, ktorý vyberiete systémovým výberom súborov.</string>
     <string name="d280_pref_title">Jazyky</string>
     <string name="d280_pref_summary">Inštalácia alebo odstránenie ďalších jazykov písania (C-19).</string>
+    <string name="d684_foreign_words_title">Cudzie slová</string>
+    <string name="d684_foreign_words_summary">Čo sa stane so slovami tvojich ďalších nainštalovaných jazykov. Opravovať: opravia sa ako preklepy a klávesnica nikdy sama nezmení jazyk. Prijímať: zostanú tak, ako boli napísané. Navrhovať: zostanú tak, ako boli napísané, a lišta navyše ponúka slová druhého jazyka.</string>
+    <string name="d684_foreign_words_correct">Opravovať</string>
+    <string name="d684_foreign_words_accept">Prijímať</string>
+    <string name="d684_foreign_words_suggest">Navrhovať</string>
+    <string name="d684_second_language_title">Druhý jazyk</string>
+    <string name="d684_second_language_summary">Lišta ponúka aj slová tohto jazyka. Vložia sa len vtedy, keď na ne ťukneš.</string>
+    <string name="d684_second_language_none">Zatiaľ nie je nainštalovaný žiadny ďalší jazyk. Pridať ho môžeš v časti „Jazyky“.</string>
     <string name="d398_title">Automatické prepínanie jazyka</string>
     <string name="d398_summary">Po sebe idúce slová v inom jazyku, po ktorých klávesnica naň prepne sama (0 = vypnuté, len ručné prepínanie).</string>
     <string name="d615_title">Prepnúť rozloženie pri zmene jazyka</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Dvojité klepnutie na Shift otočí veľkosť písmen napísaného slova - znova a znova; návrhy aj naučené slová sa prispôsobia.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Chcete niečo opraviť dodatočne? Vráťte slovo späť a dvakrát klepnite na Shift - veľkosť písmen sa otočí.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Jantárové písmená: Mini-LLM prispôsobilo toto slovo vete.</string>
+    <string name="d684_tip_second_language_chip">✨ Slovo s malou značkou je z tvojho druhého jazyka: %1$s. Ťuknutím ho vložíš.</string>
     <string name="d641_llm_nextword_suggestions_summary">Zmenené písmená sú jantárové. Spotrebuje trochu batérie, v úspornom režime sa samo pozastaví.</string>
     <string name="learned_words_export_button">Exportovať ako stock TSV</string>
     <string name="learned_words_export_done">Exportované: %1$d položiek.</string>

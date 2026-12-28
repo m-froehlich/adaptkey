@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Egy kis nyelvi modell (Qwen3, ~378 MB) egyszer letölthető és importálható — egész mondatokat olvas, és ebből a kontextusból egészít ki vagy igazít szavakat. Teljesen az eszközön fut, így az offline garancia soha nem változik.</string>
     <string name="d89_f17_title">Automatikus nyelvváltás</string>
     <string name="d89_f17_desc">Írj néhány szót egymás után egy másik telepített nyelven, és az AdaptKey magától átáll — a szóköz gombon végzett kimondott söprés továbbra is működik mellette.</string>
+    <string name="d89_f52_title">Egy második nyelv szavai</string>
+    <string name="d89_f52_desc">Kevered a nyelveket? Állítsd az „Idegen szavak” beállítást „Javaslat” értékre, és a sáv egy második nyelv szavait is felkínálja, kis címkével jelölve. Maguktól soha nem kerülnek be.</string>
     <string name="d89_f18_title">Bizonyíthatóan offline</string>
     <string name="d89_f18_desc">Ez a billentyűzet egyáltalán nem kér internetengedélyt — ellenőrizd magad a rendszer alkalmazásbeállításaiban.</string>
     <string name="d89_f19_title">Megjegyzi a felhasználóneveidet és e-mail-címeidet</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Ennek az alkalmazásnak nincs internet- és tárhelyengedélye. A letöltés a böngésződön át történik; az alkalmazás csak azt az egy fájlt olvassa, amelyet a rendszer saját fájlválasztójával kiválasztasz.</string>
     <string name="d280_pref_title">Nyelvek</string>
     <string name="d280_pref_summary">További gépelési nyelvek telepítése vagy eltávolítása (C-19).</string>
+    <string name="d684_foreign_words_title">Idegen szavak</string>
+    <string name="d684_foreign_words_summary">Mi történik a többi telepített nyelved szavaival. Javítás: elgépelésként kijavítja őket, és a billentyűzet soha nem vált magától nyelvet. Elfogadás: úgy maradnak, ahogy beírtad őket. Javaslat: úgy maradnak, ahogy beírtad őket, és a sáv egy második nyelv szavait is felkínálja.</string>
+    <string name="d684_foreign_words_correct">Javítás</string>
+    <string name="d684_foreign_words_accept">Elfogadás</string>
+    <string name="d684_foreign_words_suggest">Javaslat</string>
+    <string name="d684_second_language_title">Második nyelv</string>
+    <string name="d684_second_language_summary">A sáv ennek a nyelvnek a szavait is felkínálja. Csak akkor kerülnek be, ha rájuk koppintasz.</string>
+    <string name="d684_second_language_none">Még nincs másik nyelv telepítve. A „Nyelvek” alatt adhatsz hozzá egyet.</string>
     <string name="d398_title">Automatikus nyelvváltás</string>
     <string name="d398_summary">Egymást követő szavak egy másik nyelven, mielőtt a billentyűzet magától átvált arra (0 = ki, csak kézi váltás).</string>
     <string name="d615_title">Elrendezés váltása nyelvváltáskor</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Dupla koppintás a Shiftre megfordítja a beírt szó kis-/nagybetűjét - újra és újra; a javaslatok és a tanultak követik.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Utólagos javítás? Hozd vissza a szót, és koppints kétszer a Shiftre - a kis-/nagybetű megfordul.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Borostyánsárga betűk: a mini-LLM a mondathoz igazította ezt a szót.</string>
+    <string name="d684_tip_second_language_chip">✨ A kis címkés szó a második nyelvedből való: %1$s. Koppints rá a beillesztéshez.</string>
     <string name="d641_llm_nextword_suggestions_summary">A módosított betűk borostyánsárgák. Kicsit fogyasztja az akkumulátort, energiatakarékos módban magától szünetel.</string>
     <string name="learned_words_export_button">Exportálás stock TSV-ként</string>
     <string name="learned_words_export_done">Exportálva: %1$d bejegyzés.</string>

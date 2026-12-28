@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Maaaring i-download nang isang beses ang maliit na language model (Qwen3, ~378 MB) at i-import — binabasa nito ang buong pangungusap at kinukumpleto o iniaangkop ang mga salita mula sa kontekstong iyon. Tumatakbo ito nang buo sa device, kaya hindi kailanman nagbabago ang garantiya ng offline.</string>
     <string name="d89_f17_title">Awtomatikong paglipat ng wika</string>
     <string name="d89_f17_desc">Mag-type ng ilang salita magkasunod sa ibang naka-install na wika at maglilipat ang AdaptKey mag-isa — ang sadyang swipe sa space bar ay nananatiling gumagana sa tabi.</string>
+    <string name="d89_f52_title">Mga salita ng pangalawang wika</string>
+    <string name="d89_f52_desc">Naghahalo ka ba ng mga wika? Itakda ang “Mga salitang banyaga” sa “Magmungkahi” at mag-aalok din ang bar ng mga salita ng pangalawang wika, na may maliit na tatak. Hindi kailanman kusang ipinapasok ang mga ito.</string>
     <string name="d89_f18_title">Napatunayang offline</string>
     <string name="d89_f18_desc">Ang keyboard na ito ay hindi humihingi ng anumang pahintulot sa internet — tingnan mo mismo sa mga setting ng app ng system.</string>
     <string name="d89_f19_title">Naaalala ang mga username at email mo</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Ang app na ito ay walang pahintulot sa internet o storage. Ang pag-download ay dumadaan sa browser mo; binabasa lang ng app ang isang file na pipiliin mo sa pamamagitan ng sariling file picker ng system.</string>
     <string name="d280_pref_title">Mga wika</string>
     <string name="d280_pref_summary">Mag-install o mag-alis ng karagdagang mga wika sa pagta-type (C-19).</string>
+    <string name="d684_foreign_words_title">Mga salitang banyaga</string>
+    <string name="d684_foreign_words_summary">Kung ano ang nangyayari sa mga salita ng iba mo pang naka-install na wika. Itama: itinatama ang mga ito na parang maling type, at hindi kailanman kusang nagpapalit ng wika ang keyboard. Tanggapin: nananatili ang mga ito ayon sa pagkaka-type mo. Magmungkahi: nananatili rin ang mga ito, at nag-aalok pa ang bar ng mga salita mula sa pangalawang wika.</string>
+    <string name="d684_foreign_words_correct">Itama</string>
+    <string name="d684_foreign_words_accept">Tanggapin</string>
+    <string name="d684_foreign_words_suggest">Magmungkahi</string>
+    <string name="d684_second_language_title">Pangalawang wika</string>
+    <string name="d684_second_language_summary">Nag-aalok din ang bar ng mga salita ng wikang ito. Ipinapasok lang ang mga ito kapag tinapik mo.</string>
+    <string name="d684_second_language_none">Wala pang ibang wikang naka-install. Makakapagdagdag ka sa ilalim ng “Mga wika”.</string>
     <string name="d398_title">Awtomatikong pagpapalit ng wika</string>
     <string name="d398_summary">Magkakasunod na salita sa ibang wika bago kusang lumipat doon ang keyboard (0 = naka-off, manwal na pagpapalit lang).</string>
     <string name="d615_title">Palitan ang layout sa pagpalit ng wika</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ I-double-tap ang Shift para baligtarin ang laki ng letra ng na-type na salita - paulit-ulit; ang mga suhestiyon at natutunan ay sumusunod.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Gusto mo bang itama pagkatapos? Ibalik ang salita at i-double-tap ang Shift - babaliktarin ang laki ng letra.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Mga titik na kulay-amber: iniangkop ng mini-LLM ang salitang ito sa pangungusap.</string>
+    <string name="d684_tip_second_language_chip">✨ Ang salitang may maliit na tatak ay mula sa pangalawa mong wika: %1$s. Tapikin ito para maipasok.</string>
     <string name="d641_llm_nextword_suggestions_summary">Kulay-amber ang mga binagong titik. Kumokonsumo ng kaunting baterya; kusang humihinto sa battery saver.</string>
     <string name="learned_words_export_button">I-export bilang stock TSV</string>
     <string name="learned_words_export_done">Na-export: %1$d na entry.</string>

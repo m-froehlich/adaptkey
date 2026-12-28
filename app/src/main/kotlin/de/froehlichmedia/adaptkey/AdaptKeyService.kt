@@ -147,6 +147,7 @@ import de.froehlichmedia.adaptkey.keyboard.SymbolLayout
 import de.froehlichmedia.adaptkey.keyboard.VisualCaretServo
 import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
 import de.froehlichmedia.adaptkey.language.CharNgramProfile
+import de.froehlichmedia.adaptkey.language.ForeignWordLevel
 import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
 import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.language.LanguageClassifier
@@ -154,6 +155,7 @@ import de.froehlichmedia.adaptkey.language.LanguageCycle
 import de.froehlichmedia.adaptkey.language.LanguageProfileLoader
 import de.froehlichmedia.adaptkey.language.LanguageRules
 import de.froehlichmedia.adaptkey.language.LanguageRulesRegistry
+import de.froehlichmedia.adaptkey.language.SecondLanguage
 import de.froehlichmedia.adaptkey.language.SpaceInstallFlashStore
 import de.froehlichmedia.adaptkey.onboarding.ActiveTip
 import de.froehlichmedia.adaptkey.onboarding.DoubleShiftTipPolicy
@@ -209,6 +211,7 @@ import de.froehlichmedia.adaptkey.suggestion.PendingPreview
 import de.froehlichmedia.adaptkey.suggestion.RawCoordinateCorrection
 import de.froehlichmedia.adaptkey.suggestion.SuggestionBarView
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
+import de.froehlichmedia.adaptkey.suggestion.SecondLanguageChip
 import de.froehlichmedia.adaptkey.suggestion.Suggestion
 import de.froehlichmedia.adaptkey.suggestion.SuggestionController
 import de.froehlichmedia.adaptkey.suggestion.SuggestionProvider
@@ -10396,6 +10399,7 @@ class AdaptKeyService : InputMethodService() {
                 includeExpensiveFallbacks = false, bundledOnly = snapshot.bundledOnly
             ) { !hotSuggestionGate.isCurrent(token) }
             val ambiguousCasing = ambiguousCasingChips(input, candidates, snapshot.store)
+            val foreign = foreignSuggestion(input, snapshot, includeSlips = false) { !hotSuggestionGate.isCurrent(token) }
             // D-694: looked up here, so that the main thread finds the answers ready.
             casusAnswer?.let { answer -> candidates.forEach { answer.rightForm(it.word) } }
             val bgMs = SystemClock.uptimeMillis() - startedAt
@@ -10405,6 +10409,7 @@ class AdaptKeyService : InputMethodService() {
                     return@post
                 }
                 val applyStartedAt = SystemClock.uptimeMillis()
+                foreignSuggestion = foreign
                 refreshSuggestions(precomputedHot = HotPassResult(candidates, ambiguousCasing))
                 val appliedAt = SystemClock.uptimeMillis()
                 diag("AdaptKeyHaptics") {
@@ -10414,6 +10419,60 @@ class AdaptKeyService : InputMethodService() {
                 }
             }
         }
+    }
+    
+    /**
+     * D-684: a word of the second language for the letters [typed].
+     *
+     * @property typed the letters it was looked up for
+     * @property language its language
+     * @property word the word in its dictionary's casing
+     */
+    private class ForeignSuggestion(val typed: String, val language: Language, val word: String)
+    
+    /** D-684: the last answer of the background search; valid only while its letters are still the ones being typed. */
+    private var foreignSuggestion: ForeignSuggestion? = null
+    
+    /** D-684: looks up the second language's word. Runs in the background. */
+    private fun foreignSuggestion(input: String, snapshot: PipelineSnapshot, includeSlips: Boolean, isCancelled: () -> Boolean): ForeignSuggestion? {
+        val language = snapshot.secondLanguage ?: return null
+        val startedAt = SystemClock.uptimeMillis()
+        val word = SecondLanguageChip.choose(
+            input, snapshot.provider, snapshot.providers.getValue(language), includeSlips, snapshot.bundledOnly, isCancelled
+        )?.word
+        diag("AdaptKeySuggest") { "secondLanguage: input=\"$input\" language=${language.code} slips=$includeSlips word=$word tookMs=${SystemClock.uptimeMillis() - startedAt}" }
+        return word?.let { ForeignSuggestion(input, language, it) }
+    }
+    
+    /**
+     * D-684: puts the second language's word into [items], in that language's casing. Not beside a pending correction; a mere change
+     * of case is none.
+     */
+    private fun withSecondLanguage(items: List<SuggestionController.DisplayItem>): List<SuggestionController.DisplayItem> {
+        val typed = composing.toString()
+        val foreign = foreignSuggestion?.takeIf { it.typed == typed && typed.isNotEmpty() } ?: return items
+        val engine = engines[foreign.language] ?: return items
+        if (controller.pendingAutocorrect?.equals(typed, ignoreCase = true) == false) {
+            return items
+        }
+        val word = engine.capitalise(foreign.word, contextFor(typed))
+        val chip = SuggestionController.DisplayItem(
+            text = word, kind = SuggestionController.Kind.SECOND_LANGUAGE, word = word, languageLabel = foreign.language.code.uppercase()
+        )
+        val folding = diacriticFoldingFor(activeLanguage)
+        val shown = SecondLanguageChip.insert(items, chip, config.maxSuggestions) { folding.fold(it.lowercase()) }
+        if (shown !== items) {
+            maybeArmSecondLanguageTip(foreign.language)
+        }
+        return shown
+    }
+    
+    /** D-684: the language the bar may offer one word of; null if the word already goes to that language's dictionary. */
+    private fun secondLanguageFor(choice: DictChoice): Language? {
+        if (settings.foreignWordLevel != ForeignWordLevel.SUGGEST) {
+            return null
+        }
+        return SecondLanguage.of(settings.secondLanguage, providers.keys, activeLanguage)?.takeIf { it != choice.language }
     }
     
     /**
@@ -10438,7 +10497,9 @@ class AdaptKeyService : InputMethodService() {
             spaceAmbiguousIndices = spaceAmbiguousIndices(),
             bundledOnly = incognitoEffective,
             tapAlternatives = tapAlternatives(),
-            textBefore = tokenContextBefore
+            textBefore = tokenContextBefore,
+            foreignWords = settings.foreignWordLevel,
+            secondLanguage = secondLanguageFor(choice)
         )
     }
     
@@ -10527,7 +10588,7 @@ class AdaptKeyService : InputMethodService() {
                 it.providers === providers && it.stores === stores && it.activeLanguage == activeLanguage &&
                 // D-669: a mid-field toggle re-derived the mode - the reused snapshot must not carry
                 // the old bundled-only answer into the new mode's bar (or vice versa).
-                it.bundledOnly == incognitoEffective
+                it.bundledOnly == incognitoEffective && it.foreignWords == settings.foreignWordLevel
         } ?: pipelineSnapshot(selectActiveDictionary("$tokenContextBefore$input"))
         val barrier = dictionaryWriter.barrier()
         // Usually already held from the hot pass; covers a token no hot pass ran for.
@@ -10549,6 +10610,7 @@ class AdaptKeyService : InputMethodService() {
             } else {
                 null
             }
+            val foreign = foreignSuggestion(input, snapshot, includeSlips = true) { seq != expensiveSuggestionSeq.get() }
             val pendingCandidate = pendingCorrectionCandidate(input, previous, snapshot)
             // D-452-followup: computed here, on this same background executor, rather than left for
             // refreshSuggestions()'s own extras block to call synchronously on the main thread (twice, per
@@ -10560,6 +10622,7 @@ class AdaptKeyService : InputMethodService() {
                     // D-346: the deferred search's result is about to be applied - the loading placeholder
                     // (if shown) will be replaced by the real results (or an empty bar) in refreshSuggestions.
                     expensiveSuggestionPending = false
+                    foreignSuggestion = foreign
                     pendingCandidate?.let { askBrake(input, it) }
                     refreshSuggestions(
                         includeExpensiveFallbacks = true,
@@ -10606,7 +10669,7 @@ class AdaptKeyService : InputMethodService() {
         if (diacriticCandidate != null) {
             return Correction(diacriticCandidate, highConfidence = true)
         }
-        val knownElsewhere = CommitPlanner.knownElsewhere(input, snapshot.store, snapshot.providers, language)
+        val knownElsewhere = CommitPlanner.knownElsewhere(input, snapshot.store, snapshot.providers, language, snapshot.foreignWords)
         return if (knownElsewhere) {
             CommitPlanner.nearMissCandidate(CommitPlanner.nearMiss(snapshot, input))
         } else {
@@ -10741,6 +10804,11 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun maybeArmGlideTip(word: String) {
         maybeArmFeatureTip(FeatureTipId.GLIDE, getString(R.string.d623_tip_glide_chip, word))
+    }
+    
+    /** D-684: the tip for the second language, armed when its first chip is shown; it appears with the next refresh. */
+    private fun maybeArmSecondLanguageTip(language: Language) {
+        maybeArmFeatureTip(FeatureTipId.SECOND_LANGUAGE, getString(R.string.d684_tip_second_language_chip, languageLabel(language)))
     }
     
     /** D-624 / D-694: the mini-LLM tip, armed when it changes a word in the bar for the first time. It explains the amber letters. */
@@ -11091,10 +11159,11 @@ class AdaptKeyService : InputMethodService() {
         // real results (or an empty bar) once the deferred search completes (expensiveSuggestionPending is
         // cleared before the deferred refreshSuggestions re-enters, so this never shows alongside real
         // results, nor lingers after the search is done).
-        val withLoading = if (withCompound.isEmpty() && expensiveSuggestionPending) {
+        val withForeign = withSecondLanguage(withCompound)
+        val withLoading = if (withForeign.isEmpty() && expensiveSuggestionPending) {
             listOf(SuggestionController.DisplayItem(text = "…", kind = SuggestionController.Kind.LOADING, word = ""))
         } else {
-            withCompound
+            withForeign
         }
         // D-414-followup: migrated from the extra row's own dedicated button - a true visibility toggle
         // instead of an enabled/disabled one, and shown right where the reclaim would actually land instead
@@ -12514,6 +12583,23 @@ class AdaptKeyService : InputMethodService() {
                 armShiftForNextWord(ic)
             }
             
+            // D-684: a word of the second language. Nothing is learned, not even as a word pair: the active language's dictionary must
+            // not take it up, so the chain of previous words ends here as at the start of a sentence.
+            SuggestionController.Kind.SECOND_LANGUAGE -> {
+                val trailingSpace = suggestionTrailingSpace(ic)
+                ic.commitText(item.word + trailingSpace, 1)
+                clearComposing()
+                previousWord = null
+                previousPreviousWord = null
+                noteWordCommitted()
+                notifySuggestionAccepted(item.word)
+                showNextWordPredictions()
+                pendingSuggestionSpace = trailingSpace.isNotEmpty()
+                if (trailingSpace.isNotEmpty()) noteSpaceWritten()
+                suppressNextReclaimSpaceReset = true
+                armShiftForNextWord(ic)
+            }
+            
             // §38 (reverted from D-36 / D-60's commitText()): fires the editor's own native paste action
             // instead of committing the clipboard text directly, so an app whose paste handling does
             // something beyond plain text insertion (e.g. a notes app splitting pasted lines into separate
@@ -12861,8 +12947,13 @@ class AdaptKeyService : InputMethodService() {
      * about this text is actually foreign to that language); everything else - Greek, an uninstalled
      * sibling, or [cyrillicClassifier] itself returning [Language.UNKNOWN] (too little text, or genuinely
      * ambiguous between siblings) - falls through to trusting the active language, unchanged from before.
+     *
+     * D-684: at [ForeignWordLevel.CORRECT] every word belongs to the active language, among Cyrillic siblings as well.
      */
     private fun resolveDict(context: String): DictChoice {
+        if (!settings.foreignWordLevel.isProtecting) {
+            return DictChoice(activeLanguage, suppressAutocorrect = false)
+        }
         if (activeLanguage in LayoutRegistry.CYRILLIC_LANGUAGES) {
             val sibling = cyrillicClassifier.classify(LanguageClassifier.lastWords(context, LANGUAGE_WINDOW))
             if (sibling.language != activeLanguage && sibling.language in LayoutRegistry.CYRILLIC_LANGUAGES &&
@@ -12984,7 +13075,7 @@ class AdaptKeyService : InputMethodService() {
     private fun knownInOtherLanguage(token: String, activeLang: Language = activeLanguage): Boolean {
         // Main thread only (it writes the verdict cache); background work calls CommitPlanner.knownElsewhere
         // with a PipelineSnapshot instead.
-        val known = CommitPlanner.knownElsewhere(token, dictionaryStore, providers, activeLang)
+        val known = CommitPlanner.knownElsewhere(token, dictionaryStore, providers, activeLang, settings.foreignWordLevel)
         knownElsewhereVerdictToken = token
         knownElsewhereVerdict = known
         return known
@@ -13604,7 +13695,8 @@ class AdaptKeyService : InputMethodService() {
             SuggestionController.Kind.NORMAL,
             SuggestionController.Kind.VERBATIM,
             SuggestionController.Kind.COMPOUND,
-            SuggestionController.Kind.AMBIGUOUS_CASE
+            SuggestionController.Kind.AMBIGUOUS_CASE,
+            SuggestionController.Kind.SECOND_LANGUAGE
         )
         
         // D-401-followup: the text-window size lineBoundsFor()/adjacentLineStart() request

@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Un petit modèle de langage (Qwen3, ~378 Mo) peut être téléchargé une fois puis importé — il lit la phrase entière et complète ou ajuste les mots à partir de ce contexte. Il fonctionne entièrement sur l\'appareil, la garantie hors ligne ne change donc jamais.</string>
     <string name="d89_f17_title">Changement de langue automatique</string>
     <string name="d89_f17_desc">Tapez quelques mots d\'affilée dans une autre langue installée et AdaptKey bascule tout seul — le balayage délibéré sur la barre d\'espace continue de fonctionner à côté.</string>
+    <string name="d89_f52_title">Mots d\'une deuxième langue</string>
+    <string name="d89_f52_desc">Vous mélangez les langues ? Réglez « Mots étrangers » sur « Suggérer » et la barre propose aussi des mots d\'une deuxième langue, signalés par une petite étiquette. Ils ne sont jamais insérés tout seuls.</string>
     <string name="d89_f18_title">Hors ligne, preuve à l\'appui</string>
     <string name="d89_f18_desc">Ce clavier ne demande aucune autorisation Internet — vérifiez-le vous-même dans les paramètres système des applications.</string>
     <string name="d89_f19_title">Mémorise vos identifiants et e-mails</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Cette application n\'a aucune autorisation Internet ni de stockage. Le téléchargement passe par votre navigateur ; l\'application ne lit que le fichier que vous choisissez avec le sélecteur de fichiers du système.</string>
     <string name="d280_pref_title">Langues</string>
     <string name="d280_pref_summary">Installer ou supprimer des langues de saisie supplémentaires (C-19).</string>
+    <string name="d684_foreign_words_title">Mots étrangers</string>
+    <string name="d684_foreign_words_summary">Ce qui arrive aux mots de vos autres langues installées. Corriger : ils sont corrigés comme des fautes de frappe et le clavier ne change jamais de langue de lui-même. Accepter : ils restent tels que vous les avez tapés. Suggérer : ils restent tels quels et la barre propose en plus des mots d\'une deuxième langue.</string>
+    <string name="d684_foreign_words_correct">Corriger</string>
+    <string name="d684_foreign_words_accept">Accepter</string>
+    <string name="d684_foreign_words_suggest">Suggérer</string>
+    <string name="d684_second_language_title">Deuxième langue</string>
+    <string name="d684_second_language_summary">La barre propose aussi des mots de cette langue. Ils ne sont insérés que si vous les touchez.</string>
+    <string name="d684_second_language_none">Aucune autre langue n\'est encore installée. Vous pouvez en ajouter une sous « Langues ».</string>
     <string name="d398_title">Changement de langue automatique</string>
     <string name="d398_summary">Nombre de mots consécutifs dans une autre langue avant que le clavier bascule de lui-même (0 = désactivé, changement manuel uniquement).</string>
     <string name="d615_title">Changer la disposition lors du changement de langue</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Un double appui sur Maj inverse la casse du mot tapé - encore et encore ; suggestions et apprentissages suivent.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Un mot déjà écrit à corriger ? Récupérez-le puis appuyez deux fois sur Maj - la casse bascule.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Lettres ambrées : le mini-LLM a adapté ce mot à la phrase.</string>
+    <string name="d684_tip_second_language_chip">✨ Le mot avec la petite étiquette vient de votre deuxième langue : %1$s. Touchez-le pour l\'insérer.</string>
     <string name="d641_llm_nextword_suggestions_summary">Les lettres changées sont ambrées. Consomme un peu de batterie et se met en pause en mode économie d’énergie.</string>
     <string name="learned_words_export_button">Exporter en TSV de base</string>
     <string name="learned_words_export_done">Exporté : %1$d entrées.</string>

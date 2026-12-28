@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Een klein taalmodel (Qwen3, ~378 MB) kan eenmalig worden gedownload en geïmporteerd — het leest de hele zin en maakt woorden uit die context af of past ze aan. Het draait volledig op het apparaat, dus de offlinegarantie verandert nooit.</string>
     <string name="d89_f17_title">Automatische taalwissel</string>
     <string name="d89_f17_desc">Typ een paar woorden achter elkaar in een andere geïnstalleerde taal en AdaptKey schakelt vanzelf over — de bewuste veeg over de spatiebalk blijft daarnaast gewoon werken.</string>
+    <string name="d89_f52_title">Woorden uit een tweede taal</string>
+    <string name="d89_f52_desc">Gebruik je talen door elkaar? Zet ‘Anderstalige woorden’ op ‘Voorstellen’ en de balk biedt ook woorden uit een tweede taal aan, herkenbaar aan een klein label. Ze worden nooit vanzelf ingevoegd.</string>
     <string name="d89_f18_title">Aantoonbaar offline</string>
     <string name="d89_f18_desc">Dit toetsenbord vraagt helemaal geen internetmachtiging aan — controleer het zelf in de app-instellingen van het systeem.</string>
     <string name="d89_f19_title">Onthoudt je gebruikersnamen en e-mailadressen</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Deze app heeft geen internet- en geen opslagmachtiging. De download loopt via je browser; de app leest alleen het ene bestand dat je kiest via de eigen bestandskiezer van het systeem.</string>
     <string name="d280_pref_title">Talen</string>
     <string name="d280_pref_summary">Extra typetalen installeren of verwijderen (C-19).</string>
+    <string name="d684_foreign_words_title">Anderstalige woorden</string>
+    <string name="d684_foreign_words_summary">Wat er gebeurt met woorden uit je andere geïnstalleerde talen. Corrigeren: ze worden als typefouten gecorrigeerd en het toetsenbord wisselt nooit vanzelf van taal. Accepteren: ze blijven zoals je ze hebt getypt. Voorstellen: ze blijven zoals je ze hebt getypt en de balk biedt ook woorden uit een tweede taal aan.</string>
+    <string name="d684_foreign_words_correct">Corrigeren</string>
+    <string name="d684_foreign_words_accept">Accepteren</string>
+    <string name="d684_foreign_words_suggest">Voorstellen</string>
+    <string name="d684_second_language_title">Tweede taal</string>
+    <string name="d684_second_language_summary">De balk biedt ook woorden uit deze taal aan. Ze worden alleen ingevoegd als je erop tikt.</string>
+    <string name="d684_second_language_none">Er is nog geen andere taal geïnstalleerd. Je kunt er een toevoegen onder ‘Talen’.</string>
     <string name="d398_title">Automatisch van taal wisselen</string>
     <string name="d398_summary">Opeenvolgende woorden in een andere taal voordat het toetsenbord er zelf naar overschakelt (0 = uit, alleen handmatig wisselen).</string>
     <string name="d615_title">Layout mee-wisselen bij taalwissel</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Een dubbeltik op Shift wisselt het hoofdlettergebruik van het getypte woord - telkens opnieuw; suggesties en geleerde woorden volgen.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Iets achteraf aanpassen? Haal het woord terug en tik twee keer op Shift - het hoofdlettergebruik wisselt.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Amberkleurige letters: de mini-LLM heeft dit woord aan de zin aangepast.</string>
+    <string name="d684_tip_second_language_chip">✨ Het woord met het kleine label komt uit je tweede taal: %1$s. Tik erop om het in te voegen.</string>
     <string name="d641_llm_nextword_suggestions_summary">Veranderde letters zijn amberkleurig. Kost wat batterij; pauzeert vanzelf in de batterijbesparing.</string>
     <string name="learned_words_export_button">Exporteren als stock-TSV</string>
     <string name="learned_words_export_done">Geëxporteerd: %1$d items.</string>

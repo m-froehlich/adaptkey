@@ -10,6 +10,7 @@ import de.froehlichmedia.adaptkey.dictionary.DictionarySuggestionProvider
 import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.TokenRepair
 import de.froehlichmedia.adaptkey.dictionary.WordEntry
+import de.froehlichmedia.adaptkey.language.ForeignWordLevel
 import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.suggestion.Umlaut
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -46,11 +47,12 @@ class CommitPlannerTest {
         stores: Map<Language, DictionaryStore> = this.stores,
         textBefore: String = "",
         taps: Map<String, Double> = emptyMap(),
-        tokenLanguage: Language = Language.GERMAN
+        tokenLanguage: Language = Language.GERMAN,
+        foreignWords: ForeignWordLevel = ForeignWordLevel.DEFAULT
     ) = PipelineSnapshot(
         tokenLanguage, Language.GERMAN, contextSuppresses, provider, german, repair, providers, stores,
         previousWord, null, autocorrectEnabled, autoSplitMode, autoCapitalisation = true, spaceAmbiguousIndices = ambiguous,
-        tapAlternatives = taps, textBefore = textBefore
+        tapAlternatives = taps, textBefore = textBefore, foreignWords = foreignWords
     )
     
     /** The synchronous chain's steps, in finalizeAndCommit's order, without the raw-coordinate fallback. */
@@ -101,6 +103,28 @@ class CommitPlannerTest {
         assertNull(plan.bestCorrection)
         assertEquals("für", plan.expectedCorrected)
         assertEquals(synchronousChain(snapshot, "fur"), planFields(plan))
+    }
+    
+    @Test
+    fun `D-684 without protection a foreign word is corrected as if its language were not installed`() {
+        german.putWord(WordEntry("wird", 5000L))
+        english.putWord(WordEntry("word", 5000L))
+        val alone = CommitPlanner.plan(snapshot(stores = mapOf(Language.GERMAN to german), foreignWords = ForeignWordLevel.CORRECT), "word", clock)!!
+        val plan = CommitPlanner.plan(snapshot(foreignWords = ForeignWordLevel.CORRECT), "word", clock)!!
+        assertFalse(plan.knownElsewhere)
+        assertNull(plan.nearMiss)
+        assertEquals("wird", plan.bestCorrection?.word)
+        assertEquals(planFields(alone), planFields(plan))
+    }
+    
+    @Test
+    fun `D-684 suggesting foreign words decides like accepting them, and no level uses another one's plan`() {
+        german.putWord(WordEntry("wird", 5000L))
+        english.putWord(WordEntry("word", 5000L))
+        val plans = ForeignWordLevel.entries.associateWith { CommitPlanner.plan(snapshot(foreignWords = it), "word", clock)!! }
+        assertEquals(planFields(plans.getValue(ForeignWordLevel.ACCEPT)), planFields(plans.getValue(ForeignWordLevel.SUGGEST)))
+        assertTrue(plans.getValue(ForeignWordLevel.SUGGEST).knownElsewhere)
+        assertEquals(3, plans.values.map { it.key }.distinct().size)
     }
     
     @Test

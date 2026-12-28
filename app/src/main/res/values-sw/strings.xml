@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Modeli ndogo ya lugha (Qwen3, ~378 MB) inaweza kupakuliwa mara moja na kuingizwa — inasoma sentensi nzima na kukamilisha au kurekebisha maneno kutoka kwa muktadha huo. Huendeshwa kabisa kwenye kifaa, kwa hivyo hakikisho la kutotumia mtandao halibadiliki kamwe.</string>
     <string name="d89_f17_title">Kubadilisha lugha kiotomatiki</string>
     <string name="d89_f17_desc">Andika maneno machache mfululizo kwa lugha nyingine iliyosakinishwa na AdaptKey inabadilika yenyewe — kusogeza kwa makusudi juu ya kitufe cha nafasi kinaendelea kufanya kazi kando.</string>
+    <string name="d89_f52_title">Maneno ya lugha ya pili</string>
+    <string name="d89_f52_desc">Unachanganya lugha? Weka “Maneno ya kigeni” kuwa “Pendekeza”, na upau utapendekeza pia maneno ya lugha ya pili yenye lebo ndogo. Hayaingizwi yenyewe kamwe.</string>
     <string name="d89_f18_title">Imethibitika kutotumia mtandao</string>
     <string name="d89_f18_desc">Kibodi hii haiombi ruhusa ya intaneti kabisa — angalia mwenyewe kwenye mipangilio ya programu ya mfumo.</string>
     <string name="d89_f19_title">Hukumbuka majina yako ya mtumiaji na barua pepe</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Programu hii haina ruhusa ya intaneti wala ya hifadhi. Upakuaji hupitia kivinjari chako; programu husoma tu faili ile moja unayochagua kupitia kichagua faili cha mfumo wenyewe.</string>
     <string name="d280_pref_title">Lugha</string>
     <string name="d280_pref_summary">Sakinisha au ondoa lugha za ziada za kuandika (C-19).</string>
+    <string name="d684_foreign_words_title">Maneno ya kigeni</string>
+    <string name="d684_foreign_words_summary">Kinachotokea kwa maneno ya lugha zako nyingine zilizosakinishwa. Sahihisha: yanasahihishwa kama makosa ya kuandika, na kibodi haibadilishi lugha yenyewe kamwe. Kubali: yanabaki kama ulivyoyaandika. Pendekeza: yanabaki kama ulivyoyaandika, na upau unapendekeza pia maneno ya lugha ya pili.</string>
+    <string name="d684_foreign_words_correct">Sahihisha</string>
+    <string name="d684_foreign_words_accept">Kubali</string>
+    <string name="d684_foreign_words_suggest">Pendekeza</string>
+    <string name="d684_second_language_title">Lugha ya pili</string>
+    <string name="d684_second_language_summary">Upau unapendekeza pia maneno ya lugha hii. Yanaingizwa tu unapoyagusa.</string>
+    <string name="d684_second_language_none">Hakuna lugha nyingine iliyosakinishwa bado. Unaweza kuongeza moja chini ya “Lugha”.</string>
     <string name="d398_title">Kubadilisha lugha kiotomatiki</string>
     <string name="d398_summary">Maneno mfululizo katika lugha nyingine kabla kibodi haijabadilika yenyewe kwenda lugha hiyo (0 = imezimwa, ubadilishaji wa mkono pekee).</string>
     <string name="d615_title">Badilisha mpangilio unapobadilisha lugha</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Gusa Shift mara mbili kugeuza ukubwa wa herufi za neno uliloandika - mara kwa mara; mapendekezo na vilivyofunzwa vinafuata.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Unataka kurekebisha baadaye? Rudisha neno na gusa Shift mara mbili - ukubwa wa herufi hugeuka.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Herufi za rangi ya kaharabu: Mini-LLM imelinganisha neno hili na sentensi.</string>
+    <string name="d684_tip_second_language_chip">✨ Neno lenye lebo ndogo ni la lugha yako ya pili: %1$s. Liguse ili kuliingiza.</string>
     <string name="d641_llm_nextword_suggestions_summary">Herufi zilizobadilishwa zina rangi ya kaharabu. Hutumia betri kidogo; husimama yenyewe katika hali ya kuokoa betri.</string>
     <string name="learned_words_export_button">Hamisha kama TSV ya msingi</string>
     <string name="learned_words_export_done">Kuhamishwa: %1$d vifungu.</string>

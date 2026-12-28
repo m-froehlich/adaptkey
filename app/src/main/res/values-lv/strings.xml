@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Nelielu valodas modeli (Qwen3, ~378 MB) var vienreiz lejupielādēt un importēt — tas lasa veselu teikumu un no šī konteksta papildina vai pielāgo vārdus. Tas darbojas pilnībā ierīcē, tāpēc bezsaistes garantija nekad nemainās.</string>
     <string name="d89_f17_title">Automātiska valodu maiņa</string>
     <string name="d89_f17_desc">Rakstiet dažus vārdus pēc kārtas citā uzstādītajā valodā, un AdaptKey pārslēdzas pats — apzināta vilkšana pa atstarpes taustiņu turpina strādāt blakus.</string>
+    <string name="d89_f52_title">Otrās valodas vārdi</string>
+    <string name="d89_f52_desc">Jaucat valodas? Iestatiet “Svešvalodu vārdi” uz “Ieteikt”, un josla piedāvās arī otrās valodas vārdus ar mazu atzīmi. Paši tie nekad netiek ievietoti.</string>
     <string name="d89_f18_title">Pierādāmi bezsaistē</string>
     <string name="d89_f18_desc">Šī tastatūra vispār neprasa interneta atļauju — pārbaudiet paši sistēmas lietotņu iestatījumos.</string>
     <string name="d89_f19_title">Atceras jūsu lietotājvārdus un e-pasta adreses</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Šai lietotnei nav ne interneta, ne krātuves atļaujas. Lejupielāde notiek caur jūsu pārlūku; lietotne nolasa tikai to vienu failu, ko izvēlaties ar sistēmas paša failu atlasītāju.</string>
     <string name="d280_pref_title">Valodas</string>
     <string name="d280_pref_summary">Instalējiet vai noņemiet papildu rakstīšanas valodas (C-19).</string>
+    <string name="d684_foreign_words_title">Svešvalodu vārdi</string>
+    <string name="d684_foreign_words_summary">Kas notiek ar citu instalēto valodu vārdiem. Labot: tie tiek laboti kā drukas kļūdas, un tastatūra nekad pati nemaina valodu. Pieņemt: tie paliek tādi, kādus tos uzrakstījāt. Ieteikt: tie paliek tādi, kādus tos uzrakstījāt, un josla piedāvā arī otrās valodas vārdus.</string>
+    <string name="d684_foreign_words_correct">Labot</string>
+    <string name="d684_foreign_words_accept">Pieņemt</string>
+    <string name="d684_foreign_words_suggest">Ieteikt</string>
+    <string name="d684_second_language_title">Otrā valoda</string>
+    <string name="d684_second_language_summary">Josla piedāvā arī šīs valodas vārdus. Tie tiek ievietoti tikai tad, kad tiem pieskaraties.</string>
+    <string name="d684_second_language_none">Cita valoda vēl nav instalēta. To varat pievienot sadaļā “Valodas”.</string>
     <string name="d398_title">Automātiska valodas maiņa</string>
     <string name="d398_summary">Secīgi vārdi citā valodā, pēc kuriem tastatūra pati pārslēdzas uz to (0 = izslēgts, tikai manuāla maiņa).</string>
     <string name="d615_title">Mainīt izkārtojumu, mainot valodu</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Dubultpieskāriens Shift apgriež ierakstītā vārda reģistru - atkal un atkal; ieteikumi un iemācītais seko līdzi.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vai vēlaties kaut ko labot vēlāk? Atgrieziet vārdu un divreiz pieskarieties Shift - reģistrs apgriežas.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Burti dzintara krāsā: Mini-LLM pielāgoja šo vārdu teikumam.</string>
+    <string name="d684_tip_second_language_chip">✨ Vārds ar mazo atzīmi ir no jūsu otrās valodas: %1$s. Pieskarieties, lai to ievietotu.</string>
     <string name="d641_llm_nextword_suggestions_summary">Mainītie burti ir dzintara krāsā. Tērē nedaudz akumulatora; taupīšanas režīmā apstājas pats.</string>
     <string name="learned_words_export_button">Eksportēt kā stock TSV</string>
     <string name="learned_words_export_done">Eksportēts: %1$d ierakstu.</string>

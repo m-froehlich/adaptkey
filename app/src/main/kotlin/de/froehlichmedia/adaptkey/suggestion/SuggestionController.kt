@@ -189,7 +189,11 @@ class SuggestionController(private val config: SuggestionConfig) {
          * established), never routed through [update]/[displayed] - there is no composing token to
          * rank it against. Purely informational: a tap dismisses the tip and never commits anything
          * (see [word]'s own emptiness). */
-        FEATURE_TIP
+        FEATURE_TIP,
+        
+        /** D-684: a word of the second language, see [SecondLanguageChip]. Inserted by the service, never ranked; a tap commits it as
+         * shown and learns nothing. */
+        SECOND_LANGUAGE
     }
     
     /**
@@ -214,6 +218,7 @@ class SuggestionController(private val config: SuggestionConfig) {
      *           prefix - a full replacement renders all amber, the D-648 whole-chip semantics). A
      *           render-only index beside [fromLlm] - the same D-624 design: [Suggestion] itself stays
      *           origin-free.
+     * @property languageLabel D-684: the short label of the word's language, shown small behind it; empty for the active language
      */
     data class DisplayItem(
         val text: String,
@@ -221,7 +226,8 @@ class SuggestionController(private val config: SuggestionConfig) {
         val word: String,
         val pinned: Boolean = false,
         val fromLlm: Boolean = false,
-        val llmDiffStart: Int = -1
+        val llmDiffStart: Int = -1,
+        val languageLabel: String = ""
     )
     
     private var input: String = ""
@@ -294,6 +300,10 @@ class SuggestionController(private val config: SuggestionConfig) {
      */
     val showsVerbatimChip: Boolean
         get() = pendingReplacement != null && config.showVerbatimChip
+    
+    /** S-06: the replacement the next delimiter would apply, or null. */
+    val pendingAutocorrect: String?
+        get() = pendingReplacement
     
     /** Clears all state, e.g. after a token has been committed. */
     fun clear() {

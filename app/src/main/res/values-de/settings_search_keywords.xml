@@ -18,6 +18,8 @@
 
         <!-- Wörterbuch -->
         <item>d280_language_packs|Sprachen, Sprachpakete, Wörterbücher, herunterladen, installieren, Sprache hinzufügen</item>
+        <item>d684_foreign_words|Fremdwörter, englische Wörter, mehrsprachig, zweisprachig, gemischt, Denglisch</item>
+        <item>d684_multilingual_second|Fremdwörter, englische Wörter, mehrsprachig, zweisprachig, gemischt, Denglisch</item>
         <item>d398_sustained_language_switch_threshold|Spracherkennung, mehrsprachig, zweisprachig, automatisch wechseln</item>
         <item>d615_layout_follows_explicit_language_switch|QWERTZ, QWERTY, AZERTY, Tastaturlayout, Sprache</item>
         <item>c05_blacklist|sperren, blockieren, ignorieren, ausschließen, Sperrliste, Wörter</item>

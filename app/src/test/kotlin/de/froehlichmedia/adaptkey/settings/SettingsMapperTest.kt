@@ -16,6 +16,8 @@ import de.froehlichmedia.adaptkey.keyboard.KeyboardHeightPreset
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
 import de.froehlichmedia.adaptkey.theme.KeyboardSkin
+import de.froehlichmedia.adaptkey.language.ForeignWordLevel
+import de.froehlichmedia.adaptkey.language.Language
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -395,6 +397,16 @@ class SettingsMapperTest {
             AutoMergeAggressiveness.DEFAULT,
             SettingsMapper.toAutoMergeAggressiveness(RawSettings(autoMergeAggressivenessKey = "bogus"))
         )
+    }
+    
+    @Test
+    fun `D-684 a missing or unknown level leaves foreign words as they were before the setting existed`() {
+        assertEquals(ForeignWordLevel.ACCEPT, SettingsMapper.toAdaptSettings(RawSettings()).foreignWordLevel)
+        assertEquals(ForeignWordLevel.ACCEPT, SettingsMapper.toAdaptSettings(RawSettings(foreignWordLevelKey = "?")).foreignWordLevel)
+        assertEquals(ForeignWordLevel.CORRECT, SettingsMapper.toAdaptSettings(RawSettings(foreignWordLevelKey = "correct")).foreignWordLevel)
+        assertEquals(ForeignWordLevel.SUGGEST, SettingsMapper.toAdaptSettings(RawSettings(foreignWordLevelKey = "suggest")).foreignWordLevel)
+        assertEquals(null, SettingsMapper.toAdaptSettings(RawSettings()).secondLanguage)
+        assertEquals(Language.FRENCH, SettingsMapper.toAdaptSettings(RawSettings(secondLanguageCode = "fr")).secondLanguage)
     }
     
     @Test

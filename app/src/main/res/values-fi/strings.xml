@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Pienen kielimallin (Qwen3, ~378 Mt) voi ladata kerran ja tuoda — se lukee koko virkkeen ja täydentää tai sovittaa sanoja sen kontekstista. Se toimii kokonaan laitteella, joten offline-takuu ei koskaan muutu.</string>
     <string name="d89_f17_title">Automaattinen kielenvaihto</string>
     <string name="d89_f17_desc">Kirjoita pari sanaa peräkkäin toisella asennetulla kielellä ja AdaptKey vaihtaa itse — tarkoituksellinen välilyöntinäppäimen pyyhkäisy toimii edelleen vierellä.</string>
+    <string name="d89_f52_title">Toisen kielen sanat</string>
+    <string name="d89_f52_desc">Sekoitatko kieliä? Aseta ”Vieraskieliset sanat” arvoon ”Ehdota”, niin palkki tarjoaa myös toisen kielen sanoja pienellä tunnuksella merkittyinä. Niitä ei koskaan lisätä itsestään.</string>
     <string name="d89_f18_title">Todistettavasti offline</string>
     <string name="d89_f18_desc">Tämä näppäimistö ei pyydä lainkaan internet-oikeutta — tarkista se itse järjestelmän sovellusasetuksista.</string>
     <string name="d89_f19_title">Muistaa käyttäjätunnuksesi ja sähköpostiosoitteesi</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Tällä sovelluksella ei ole internet- eikä tallennustilaoikeutta. Lataus tapahtuu selaimesi kautta; sovellus lukee vain sen yhden tiedoston, jonka valitset järjestelmän omalla tiedostonvalitsimella.</string>
     <string name="d280_pref_title">Kielet</string>
     <string name="d280_pref_summary">Asenna tai poista lisäkirjoituskieliä (C-19).</string>
+    <string name="d684_foreign_words_title">Vieraskieliset sanat</string>
+    <string name="d684_foreign_words_summary">Mitä muiden asennettujen kieltesi sanoille tapahtuu. Korjaa: ne korjataan kuin kirjoitusvirheet, eikä näppäimistö koskaan vaihda kieltä itse. Hyväksy: ne jäävät sellaisiksi kuin ne kirjoitit. Ehdota: ne jäävät sellaisiksi kuin ne kirjoitit, ja palkki tarjoaa lisäksi toisen kielen sanoja.</string>
+    <string name="d684_foreign_words_correct">Korjaa</string>
+    <string name="d684_foreign_words_accept">Hyväksy</string>
+    <string name="d684_foreign_words_suggest">Ehdota</string>
+    <string name="d684_second_language_title">Toinen kieli</string>
+    <string name="d684_second_language_summary">Palkki tarjoaa myös tämän kielen sanoja. Ne lisätään vain, kun napautat niitä.</string>
+    <string name="d684_second_language_none">Muita kieliä ei ole vielä asennettu. Voit lisätä kielen kohdassa ”Kielet”.</string>
     <string name="d398_title">Automaattinen kielenvaihto</string>
     <string name="d398_summary">Peräkkäisiä sanoja toisella kielellä ennen kuin näppäimistö vaihtaa siihen itse (0 = pois, vain käsin vaihto).</string>
     <string name="d615_title">Vaihda asettelua kielen vaihtuessa</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Shiftin kaksoisnapautus kääntää kirjoitetun sanan kirjainkoon - yhä uudelleen; ehdotukset ja opitut seuraavat mukaan.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Haluatko korjata jotain jälkeenpäin? Palauta sana ja napauta Shiftiä kahdesti - kirjainkoko kääntyy.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Meripihkan väriset kirjaimet: Mini-LLM sovitti tämän sanan lauseeseen.</string>
+    <string name="d684_tip_second_language_chip">✨ Pienellä tunnuksella merkitty sana on toisesta kielestäsi: %1$s. Lisää se napauttamalla.</string>
     <string name="d641_llm_nextword_suggestions_summary">Muutetut kirjaimet ovat meripihkan värisiä. Kuluttaa hieman akkua ja pysähtyy itse virransäästötilassa.</string>
     <string name="learned_words_export_button">Vie stock-TSV:nä</string>
     <string name="learned_words_export_done">Viety: %1$d riviä.</string>

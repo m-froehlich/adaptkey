@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Küçük bir dil modeli (Qwen3, ~378 MB) bir kez indirilip içe aktarılabilir — tüm cümleyi okur ve bu bağlamdan sözcükleri tamamlar ya da uyarlar. Tamamen cihazda çalışır, bu yüzden çevrimdışı garantisi hiç değişmez.</string>
     <string name="d89_f17_title">Otomatik dil geçişi</string>
     <string name="d89_f17_desc">Kurulu başka bir dilde birkaç sözcük art arda yaz, AdaptKey kendisi geçer — boşluk çubuğundaki kasıtlı kaydırma yanında çalışmayı sürdürür.</string>
+    <string name="d89_f52_title">İkinci bir dilin sözcükleri</string>
+    <string name="d89_f52_desc">Dilleri karıştırıyor musun? “Yabancı sözcükler” ayarını “Öner” yap; çubuk ikinci bir dilin sözcüklerini de küçük bir etiketle önersin. Hiçbir zaman kendiliğinden eklenmezler.</string>
     <string name="d89_f18_title">Kanıtlanabilir biçimde çevrimdışı</string>
     <string name="d89_f18_desc">Bu klavye hiçbir internet izni istemez — sistemin uygulama ayarlarından kendin kontrol edebilirsin.</string>
     <string name="d89_f19_title">Kullanıcı adlarını ve e-postalarını hatırlar</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Bu uygulamanın internet ve depolama izni yoktur. İndirme tarayıcın üzerinden yapılır; uygulama yalnızca sistemin kendi dosya seçicisiyle seçtiğin tek dosyayı okur.</string>
     <string name="d280_pref_title">Diller</string>
     <string name="d280_pref_summary">Ek yazma dillerini yükle veya kaldır (C-19).</string>
+    <string name="d684_foreign_words_title">Yabancı sözcükler</string>
+    <string name="d684_foreign_words_summary">Yüklü diğer dillerinin sözcüklerine ne olacağı. Düzelt: yazım hatası gibi düzeltilir ve klavye dili hiçbir zaman kendiliğinden değiştirmez. Kabul et: yazdığın gibi kalır. Öner: yazdığın gibi kalır ve çubuk ikinci bir dilin sözcüklerini de önerir.</string>
+    <string name="d684_foreign_words_correct">Düzelt</string>
+    <string name="d684_foreign_words_accept">Kabul et</string>
+    <string name="d684_foreign_words_suggest">Öner</string>
+    <string name="d684_second_language_title">İkinci dil</string>
+    <string name="d684_second_language_summary">Çubuk bu dilin sözcüklerini de önerir. Yalnızca dokunduğunda eklenirler.</string>
+    <string name="d684_second_language_none">Henüz başka bir dil yüklü değil. “Diller” altından ekleyebilirsin.</string>
     <string name="d398_title">Otomatik dil değiştirme</string>
     <string name="d398_summary">Klavyenin kendiliğinden o dile geçmesinden önce başka bir dilde art arda yazılan sözcükler (0 = kapalı, yalnızca elle değiştirme).</string>
     <string name="d615_title">Dil değişiminde düzeni de değiştir</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Shift\'e çift dokunuş yazılan sözcüğün büyük/küçük harfini çevirir - tekrar tekrar; öneriler ve öğrenilenler izler.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Sonradan bir şeyi düzeltmek mi istiyorsunuz? Sözcüğü geri alın ve Shift\'e iki kez dokunun - büyük/küçük harf çevrilir.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Kehribar rengi harfler: Mini-LLM bu sözcüğü cümleye uydurdu.</string>
+    <string name="d684_tip_second_language_chip">✨ Küçük etiketli sözcük ikinci dilinden: %1$s. Eklemek için dokun.</string>
     <string name="d641_llm_nextword_suggestions_summary">Değişen harfler kehribar rengindedir. Biraz pil harcar, pil tasarrufu modunda kendiliğinden durur.</string>
     <string name="learned_words_export_button">Stok TSV olarak dışa aktar</string>
     <string name="learned_words_export_done">Dışa aktarıldı: %1$d kayıt.</string>

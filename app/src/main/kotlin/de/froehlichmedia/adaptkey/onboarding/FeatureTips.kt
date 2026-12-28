@@ -59,6 +59,9 @@ enum class FeatureTipId {
      */
     TIER3_REFINE,
     
+    /** D-684: the first word of the second language in the bar. Armed when it is shown, not at a tap that may never come. */
+    SECOND_LANGUAGE,
+    
     /**
      * D-632: the first swipe-opened period/comma alt popup - the instant-popup gesture itself is the
      * trigger (both of the view's swipe-open sites report it, the mid-stroke open and the fast-flick

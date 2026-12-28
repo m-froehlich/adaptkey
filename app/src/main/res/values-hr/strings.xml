@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Mali jezični model (Qwen3, ~378 MB) može se jednom preuzeti i uvesti — čita cijelu rečenicu i iz tog konteksta dopunjuje ili prilagođava riječi. Radi u potpunosti na uređaju, pa se jamstvo rada bez interneta nikad ne mijenja.</string>
     <string name="d89_f17_title">Automatska promjena jezika</string>
     <string name="d89_f17_desc">Utipkajte nekoliko riječi zaredom na drugom instaliranom jeziku i AdaptKey će sam prijeći na njega — izravno povlačenje po razmaknici dalje radi uz to.</string>
+    <string name="d89_f52_title">Riječi drugog jezika</string>
+    <string name="d89_f52_desc">Miješaš jezike? Postavi „Strane riječi” na „Predloži” i traka će nuditi i riječi drugog jezika, označene malom oznakom. Nikad se ne umeću same.</string>
     <string name="d89_f18_title">Dokazivo izvan mreže</string>
     <string name="d89_f18_desc">Ova tipkovnica uopće ne traži dopuštenje za internet — provjerite sami u postavkama aplikacija u sustavu.</string>
     <string name="d89_f19_title">Pamti vaša korisnička imena i e-adrese</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Ova aplikacija nema dopuštenje za internet ni za pohranu. Preuzimanje ide preko vašeg preglednika; aplikacija čita samo onu jednu datoteku koju odaberete sustavskim odabirom datoteka.</string>
     <string name="d280_pref_title">Jezici</string>
     <string name="d280_pref_summary">Instalirajte ili uklonite dodatne jezike tipkanja (C-19).</string>
+    <string name="d684_foreign_words_title">Strane riječi</string>
+    <string name="d684_foreign_words_summary">Što se događa s riječima tvojih drugih instaliranih jezika. Ispravi: ispravljaju se kao pogreške u tipkanju, a tipkovnica nikad sama ne mijenja jezik. Prihvati: ostaju kako su utipkane. Predloži: ostaju kako su utipkane, a traka nudi i riječi drugog jezika.</string>
+    <string name="d684_foreign_words_correct">Ispravi</string>
+    <string name="d684_foreign_words_accept">Prihvati</string>
+    <string name="d684_foreign_words_suggest">Predloži</string>
+    <string name="d684_second_language_title">Drugi jezik</string>
+    <string name="d684_second_language_summary">Traka nudi i riječi ovog jezika. Umeću se samo kad ih dodirneš.</string>
+    <string name="d684_second_language_none">Nijedan drugi jezik još nije instaliran. Možeš ga dodati pod „Jezici”.</string>
     <string name="d398_title">Automatska promjena jezika</string>
     <string name="d398_summary">Uzastopne riječi na drugom jeziku nakon kojih tipkovnica sama prelazi na njega (0 = isključeno, samo ručna promjena).</string>
     <string name="d615_title">Promijeni raspored kod promjene jezika</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Dvostruki dodir na Shift preokreće veličinu slova upisane riječi - iznova i iznova; prijedlozi i naučene riječi prate.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Želite li nešto popraviti naknadno? Vratite riječ i dvaput dodirnite Shift - veličina slova se preokreće.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Slova jantarne boje: Mini-LLM prilagodio je ovu riječ rečenici.</string>
+    <string name="d684_tip_second_language_chip">✨ Riječ s malom oznakom je iz tvog drugog jezika: %1$s. Dodirni je da je umetneš.</string>
     <string name="d641_llm_nextword_suggestions_summary">Promijenjena slova jantarne su boje. Troši nešto baterije, a u načinu štednje sam se zaustavlja.</string>
     <string name="learned_words_export_button">Izvezi kao stock TSV</string>
     <string name="learned_words_export_done">Izvezeno: %1$d unosa.</string>

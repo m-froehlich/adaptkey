@@ -64,6 +64,8 @@
     <string name="d89_f16_desc">Ein kleines Sprachmodell (Qwen3, ~378 MB) lässt sich einmalig herunterladen und einbinden - es liest den ganzen Satz und vervollständigt oder passt Wörter aus diesem Kontext. Es läuft vollständig auf dem Gerät, an der Offline-Garantie ändert sich nichts.</string>
     <string name="d89_f17_title">Automatischer Sprachwechsel</string>
     <string name="d89_f17_desc">Tippt du mehrere Wörter hintereinander in einer anderen installierten Sprache, wechselt AdaptKey von selbst dorthin - der ausdrückliche Wisch auf der Leertaste bleibt daneben.</string>
+    <string name="d89_f52_title">Wörter einer zweiten Sprache</string>
+    <string name="d89_f52_desc">Du mischst Sprachen? Stelle „Fremdsprachige Wörter“ auf „Vorschlagen“, dann bietet die Leiste auch Wörter einer zweiten Sprache an, erkennbar am kleinen Kürzel. Von selbst eingefügt werden sie nie.</string>
     <string name="d89_f18_title">Nachweisbar offline</string>
     <string name="d89_f18_desc">Diese Tastatur fordert überhaupt keine Internet-Berechtigung an – das lässt sich in den System-App-Einstellungen selbst nachprüfen.</string>
 
@@ -256,6 +258,14 @@
     <string name="d280_pref_title">Sprachen</string>
     <string name="d280_pref_summary">Weitere Eingabesprachen installieren oder entfernen (C-19).</string>
 
+    <string name="d684_foreign_words_title">Fremdsprachige Wörter</string>
+    <string name="d684_foreign_words_summary">Was mit Wörtern deiner anderen installierten Sprachen passiert. Korrigieren: Sie werden wie Tippfehler korrigiert, und die Tastatur wechselt nie von selbst die Sprache. Akzeptieren: Sie bleiben, wie du sie getippt hast. Vorschlagen: Sie bleiben ebenfalls, und die Leiste bietet zusätzlich Wörter einer zweiten Sprache an.</string>
+    <string name="d684_foreign_words_correct">Korrigieren</string>
+    <string name="d684_foreign_words_accept">Akzeptieren</string>
+    <string name="d684_foreign_words_suggest">Vorschlagen</string>
+    <string name="d684_second_language_title">Zweite Sprache</string>
+    <string name="d684_second_language_summary">Die Leiste bietet auch Wörter dieser Sprache an. Eingefügt werden sie nur, wenn du sie antippst.</string>
+    <string name="d684_second_language_none">Es ist noch keine andere Sprache installiert. Unter Sprachen kannst du eine hinzufügen.</string>
     <string name="d398_title">Automatischer Sprachwechsel</string>
     <string name="d398_summary">Aufeinanderfolgende Wörter in einer anderen Sprache, bevor die Tastatur von selbst dorthin wechselt (0 = aus, nur manueller Wechsel).</string>
     <string name="d615_title">Layout beim Sprachwechsel umschalten</string>
@@ -536,6 +546,7 @@
     <string name="d647_tip_case_change_chip">✨ Doppeltipp auf Umschalt kippt das getippte Wort groß/klein - auch mehrfach; Vorschläge und Gelerntes folgen.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Nachträglich etwas ändern? Hol das Wort zurück und tipp zweimal auf Umschalt - es kippt groß/klein.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Amberfarbene Buchstaben: Das Mini-LLM hat dieses Wort an den Satz angepasst.</string>
+    <string name="d684_tip_second_language_chip">✨ Das Wort mit dem kleinen Kürzel ist %1$s, deine zweite Sprache. Tippe es an, um es einzufügen.</string>
     <string name="d641_llm_nextword_suggestions_summary">Geänderte Buchstaben sind amber. Kostet etwas Akku, im Energiesparmodus pausiert es von selbst.</string>
     <string name="learned_words_export_button">Als Stock-TSV exportieren</string>
     <string name="learned_words_export_done">Exportiert: %1$d Einträge.</string>

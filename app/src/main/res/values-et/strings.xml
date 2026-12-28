@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Väikese keelemudeli (Qwen3, ~378 MB) saab ühe korra alla laadida ja importida — see loeb terviklause ja sellest kontekstist sõnu lõpetab või kohandab. See töötab täielikult seadmes, seega võrguühenduseta töö garantii ei muutu kunagi.</string>
     <string name="d89_f17_title">Automaatne keelelülitus</string>
     <string name="d89_f17_desc">Kirjuta paar sõna järjest teises paigaldatud keeles ja AdaptKey lülitub ise — sihilik tühikuklahvi pühkimine töötab edasi kõrval.</string>
+    <string name="d89_f52_title">Teise keele sõnad</string>
+    <string name="d89_f52_desc">Kas segad keeli? Vali seade „Võõrkeelsed sõnad“ väärtuseks „Paku“ ja riba pakub ka teise keele sõnu, tähistatuna väikese märgisega. Iseenesest neid kunagi ei sisestata.</string>
     <string name="d89_f18_title">Tõendatavalt võrguühenduseta</string>
     <string name="d89_f18_desc">See klaviatuur ei küsi üldse interneti õigust — kontrolli ise süsteemi rakendusteseadetes.</string>
     <string name="d89_f19_title">Jätab meelde sinu kasutajanimed ja e-posti aadressid</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Sellel rakendusel pole interneti- ega salvestusruumi luba. Allalaadimine käib sinu brauseri kaudu; rakendus loeb ainult ühte faili, mille valid süsteemi enda failivalijaga.</string>
     <string name="d280_pref_title">Keeled</string>
     <string name="d280_pref_summary">Installi või eemalda täiendavaid kirjutuskeeli (C-19).</string>
+    <string name="d684_foreign_words_title">Võõrkeelsed sõnad</string>
+    <string name="d684_foreign_words_summary">Mis juhtub sinu teiste paigaldatud keelte sõnadega. Paranda: need parandatakse nagu trükivead ja klaviatuur ei vaheta kunagi ise keelt. Aktsepteeri: need jäävad nii, nagu sa need kirjutasid. Paku: need jäävad nii, nagu sa need kirjutasid, ja riba pakub ka teise keele sõnu.</string>
+    <string name="d684_foreign_words_correct">Paranda</string>
+    <string name="d684_foreign_words_accept">Aktsepteeri</string>
+    <string name="d684_foreign_words_suggest">Paku</string>
+    <string name="d684_second_language_title">Teine keel</string>
+    <string name="d684_second_language_summary">Riba pakub ka selle keele sõnu. Need sisestatakse ainult siis, kui neid puudutad.</string>
+    <string name="d684_second_language_none">Ühtegi teist keelt pole veel paigaldatud. Selle saad lisada jaotises „Keeled“.</string>
     <string name="d398_title">Automaatne keelevahetus</string>
     <string name="d398_summary">Järjestikused sõnad teises keeles, enne kui klaviatuur sellele ise üle lülitub (0 = väljas, ainult käsitsi vahetus).</string>
     <string name="d615_title">Paigutus ka keele vahetamisel</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Shifti topeltpuudutus pöörab kirjutatud sõna suur-/väiketähelisust - ikka ja jälle; soovitused ja õpitu järgivad.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Tahad midagi järelt parandada? Too sõna tagasi ja puuduta Shifti kaks korda - suur-/väiketähelisus pöördub.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Merevaigukollased tähed: Mini-LLM kohandas selle sõna lausega.</string>
+    <string name="d684_tip_second_language_chip">✨ Väikese märgisega sõna on sinu teisest keelest: %1$s. Sisestamiseks puuduta seda.</string>
     <string name="d641_llm_nextword_suggestions_summary">Muudetud tähed on merevaigukollased. Kulutab veidi akut, akusäästurežiimis peatub ise.</string>
     <string name="learned_words_export_button">Ekspordi stock TSV-na</string>
     <string name="learned_words_export_done">Eksporditud: %1$d kirjet.</string>

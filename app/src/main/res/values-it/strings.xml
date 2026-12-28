@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Un piccolo modello linguistico (Qwen3, ~378 MB) può essere scaricato una volta e importato — legge l\'intera frase e completa o adatta le parole a partire da quel contesto. Funziona interamente sul dispositivo, quindi la garanzia di funzionamento offline non cambia mai.</string>
     <string name="d89_f17_title">Cambio lingua automatico</string>
     <string name="d89_f17_desc">Scrivi qualche parola di fila in un\'altra lingua installata e AdaptKey cambia da solo — lo scorrimento deliberato sulla barra spaziatrice continua a funzionare accanto.</string>
+    <string name="d89_f52_title">Parole di una seconda lingua</string>
+    <string name="d89_f52_desc">Mescoli le lingue? Imposta «Parole straniere» su «Suggerisci» e la barra proporrà anche parole di una seconda lingua, contrassegnate da una piccola etichetta. Non vengono mai inserite da sole.</string>
     <string name="d89_f18_title">Offline dimostrabile</string>
     <string name="d89_f18_desc">Questa tastiera non richiede alcuna autorizzazione a internet — controllalo tu stesso nelle impostazioni delle app del sistema.</string>
     <string name="d89_f19_title">Ricorda i tuoi nomi utente e le tue e-mail</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Questa app non ha alcuna autorizzazione a internet né allo spazio di archiviazione. Il download passa dal tuo browser; l\'app legge solo il file che scegli con il selettore di file del sistema.</string>
     <string name="d280_pref_title">Lingue</string>
     <string name="d280_pref_summary">Installa o rimuovi lingue di scrittura aggiuntive (C-19).</string>
+    <string name="d684_foreign_words_title">Parole straniere</string>
+    <string name="d684_foreign_words_summary">Cosa succede alle parole delle altre lingue installate. Correggi: vengono corrette come errori di battitura e la tastiera non cambia mai lingua da sola. Accetta: restano come le hai scritte. Suggerisci: restano come le hai scritte e la barra propone anche parole di una seconda lingua.</string>
+    <string name="d684_foreign_words_correct">Correggi</string>
+    <string name="d684_foreign_words_accept">Accetta</string>
+    <string name="d684_foreign_words_suggest">Suggerisci</string>
+    <string name="d684_second_language_title">Seconda lingua</string>
+    <string name="d684_second_language_summary">La barra propone anche parole di questa lingua. Vengono inserite solo quando le tocchi.</string>
+    <string name="d684_second_language_none">Non è ancora installata nessun\'altra lingua. Puoi aggiungerne una in «Lingue».</string>
     <string name="d398_title">Cambio lingua automatico</string>
     <string name="d398_summary">Parole consecutive in un\'altra lingua prima che la tastiera passi da sola a quella lingua (0 = disattivato, solo cambio manuale).</string>
     <string name="d615_title">Cambia disposizione al cambio di lingua</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Un doppio tocco su Maiusc inverte la maiuscola della parola scritta - ancora e ancora; suggerimenti e apprendimenti la seguono.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vuoi corregere qualcosa dopo? Recupera la parola e tocca due volte Maiusc - la maiuscola si inverte.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Lettere color ambra: il mini-LLM ha adattato questa parola alla frase.</string>
+    <string name="d684_tip_second_language_chip">✨ La parola con la piccola etichetta è della tua seconda lingua: %1$s. Toccala per inserirla.</string>
     <string name="d641_llm_nextword_suggestions_summary">Le lettere cambiate sono color ambra. Consuma un po’ di batteria e si ferma da solo in modalità risparmio energetico.</string>
     <string name="learned_words_export_button">Esporta come TSV di base</string>
     <string name="learned_words_export_done">Esportate: %1$d voci.</string>

@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">En lille sprogmodel (Qwen3, ~378 MB) kan hentes én gang og importeres — den læser hele sætningen og fuldender eller tilpasser ord ud fra den kontekst. Den kører helt på enheden, så garantien for offlinebrug ændrer sig aldrig.</string>
     <string name="d89_f17_title">Automatisk sprogskift</string>
     <string name="d89_f17_desc">Skriv et par ord i træk på et andet installeret sprog, og AdaptKey skifter selv — det bevidste stryg på mellemrumstasten virker fortsat ved siden af.</string>
+    <string name="d89_f52_title">Ord fra et andet sprog</string>
+    <string name="d89_f52_desc">Blander du sprog? Sæt „Fremmede ord“ til „Foreslå“, så tilbyder linjen også ord fra et andet sprog, markeret med et lille mærke. De indsættes aldrig af sig selv.</string>
     <string name="d89_f18_title">Bevisligt offline</string>
     <string name="d89_f18_desc">Dette tastatur beder slet ikke om internettilladelse — tjek det selv i systemets appindstillinger.</string>
     <string name="d89_f19_title">Husker dine brugernavne og e-mailadresser</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Denne app har ingen internet- eller lagertilladelse. Hentningen går via din browser; appen læser kun den ene fil, du vælger med systemets egen filvælger.</string>
     <string name="d280_pref_title">Sprog</string>
     <string name="d280_pref_summary">Installér eller fjern flere skrivesprog (C-19).</string>
+    <string name="d684_foreign_words_title">Fremmede ord</string>
+    <string name="d684_foreign_words_summary">Hvad der sker med ord fra dine andre installerede sprog. Ret: De rettes som tastefejl, og tastaturet skifter aldrig sprog af sig selv. Acceptér: De bliver, som du skrev dem. Foreslå: De bliver, som du skrev dem, og linjen tilbyder også ord fra et andet sprog.</string>
+    <string name="d684_foreign_words_correct">Ret</string>
+    <string name="d684_foreign_words_accept">Acceptér</string>
+    <string name="d684_foreign_words_suggest">Foreslå</string>
+    <string name="d684_second_language_title">Andet sprog</string>
+    <string name="d684_second_language_summary">Linjen tilbyder også ord fra dette sprog. De indsættes kun, når du trykker på dem.</string>
+    <string name="d684_second_language_none">Der er endnu ikke installeret andre sprog. Du kan tilføje et under „Sprog“.</string>
     <string name="d398_title">Automatisk sprogskift</string>
     <string name="d398_summary">Efterfølgende ord på et andet sprog, før tastaturet skifter til det af sig selv (0 = fra, kun manuelt skift).</string>
     <string name="d615_title">Skift layout ved sprogskift</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Dobbelttryk på Skift vender store/små bogstaver på det indtastede ord - igen og igen; forslag og indlæring følger med.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vil du ændre noget bagefter? Hent ordet tilbage og tryk to gange på Skift - store/små bogstaver vender.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Ravfarvede bogstaver: Mini-LLM har tilpasset dette ord til sætningen.</string>
+    <string name="d684_tip_second_language_chip">✨ Ordet med det lille mærke er fra dit andet sprog: %1$s. Tryk på det for at indsætte det.</string>
     <string name="d641_llm_nextword_suggestions_summary">Ændrede bogstaver er ravfarvede. Bruger lidt batteri og holder selv pause i strømsparetilstand.</string>
     <string name="learned_words_export_button">Eksporter som stock-TSV</string>
     <string name="learned_words_export_done">Eksporteret: %1$d poster.</string>

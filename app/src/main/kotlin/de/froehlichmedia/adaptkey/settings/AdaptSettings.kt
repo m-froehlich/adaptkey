@@ -14,6 +14,8 @@ import de.froehlichmedia.adaptkey.keyboard.BottomInsetMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
 import de.froehlichmedia.adaptkey.keyboard.KeyboardHeightPreset
+import de.froehlichmedia.adaptkey.language.ForeignWordLevel
+import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
 import de.froehlichmedia.adaptkey.theme.KeyboardSkin
@@ -211,6 +213,9 @@ import de.froehlichmedia.adaptkey.theme.KeyboardSkin
  *           or off - the original D-400 rationale stays true exactly for the case it was made for. The
  *           non-Latin override (Greek, Cyrillic) is unaffected either way: it is a physical necessity,
  *           not a preference.
+ * @property foreignWordLevel D-684: what happens to words of another installed language (default [ForeignWordLevel.DEFAULT]).
+ * @property secondLanguage D-684: the chosen second language for [ForeignWordLevel.SUGGEST], or null if the user made no choice (see
+ *           [de.froehlichmedia.adaptkey.language.SecondLanguage]).
  * @property keyboardSkin the keyboard's look (default [KeyboardSkin.ORIGINAL], today's colours and shapes).
  */
 data class AdaptSettings(
@@ -271,6 +276,8 @@ data class AdaptSettings(
     val showAltHints: Boolean = true, // D-636: corner alt-hint glyphs drawn on keys (draw-only, default on)
     val altPopupHysteresisDp: Int = DEFAULT_ALT_POPUP_HYSTERESIS_DP, // D-614: the alt-popup smear hysteresis
     val layoutFollowsExplicitLanguageSwitch: Boolean = true, // D-615: explicit switches take their layout along
+    val foreignWordLevel: ForeignWordLevel = ForeignWordLevel.DEFAULT,
+    val secondLanguage: Language? = null,
     val keyboardSkin: KeyboardSkin = KeyboardSkin.DEFAULT
 ) {
     

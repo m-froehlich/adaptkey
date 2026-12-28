@@ -36809,3 +36809,16 @@ sie auf beiden Seiten dauerhaft aus; unter "Info" in den Einstellungen bleibt ei
 Durchlauf gemeinsam, ein danach getaggtes AdaptKey erscheint dort also nicht vor Fetchling.
 
 **Gerätebestätigung (2026-12-28):** Der Nutzer: "Die Karte ist hiermit bestätigt."
+
+
+## §718 - D-684: Fremdsprachige Wörter in drei Stufen, Chip der zweiten Sprache (1.6.32)
+
+**Entscheidungen des Nutzers (2026-12-28):** Der Chip steht an dritter Stelle, y/z-Tausch und Lernen aus dem Chip entfallen vorerst,
+"Korrigieren" gilt auch zwischen kyrillischen Sprachen. Die 0 des automatischen Sprachwechsels bleibt: Ohne sie könnte niemand fremde Wörter
+schützen oder vorschlagen lassen und trotzdem immer in seiner Sprache bleiben.
+
+**Messung** (`SecondLanguageChipTest`, drei deutsche Alltagstexte, Buchstabe für Buchstabe): Ab vier Buchstaben und Häufigkeit 300 erscheint
+der Chip bei 22 von 859 Tastendrücken (2,6 %). Von 48 häufigen englischen Wörtern bietet er 28 an, bevor sie fertig getippt sind. Die übrigen
+20, etwa "meeting", "tomorrow" und "because", stehen schon in der deutschen Leiste, weil das deutsche Wörterbuch sie kennt.
+
+**Grenze:** Mit drei Buchstaben wäre die Leiste nach einer groben Vorabrechnung deutlich unruhiger geworden; genau gemessen wurde das nicht.

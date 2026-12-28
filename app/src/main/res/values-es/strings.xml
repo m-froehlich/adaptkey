@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Se puede descargar una vez un pequeño modelo de lenguaje (Qwen3, ~378 MB) e importarlo — lee la frase entera y completa o ajusta palabras a partir de ese contexto. Funciona por completo en el dispositivo, así que la garantía de uso sin conexión no cambia nunca.</string>
     <string name="d89_f17_title">Cambio de idioma automático</string>
     <string name="d89_f17_desc">Escribe unas palabras seguidas en otro idioma instalado y AdaptKey cambia por sí solo — el deslizamiento deliberado sobre la barra espaciadora sigue funcionando al lado.</string>
+    <string name="d89_f52_title">Palabras de un segundo idioma</string>
+    <string name="d89_f52_desc">¿Mezclas idiomas? Pon «Palabras extranjeras» en «Sugerir» y la barra ofrecerá también palabras de un segundo idioma, marcadas con una pequeña etiqueta. Nunca se insertan solas.</string>
     <string name="d89_f18_title">Sin conexión demostrable</string>
     <string name="d89_f18_desc">Este teclado no solicita ningún permiso de internet — compruébalo tú mismo en los ajustes de aplicaciones del sistema.</string>
     <string name="d89_f19_title">Recuerda tus usuarios y correos</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Esta aplicación no tiene permiso de internet ni de almacenamiento. La descarga se hace con tu navegador; la aplicación solo lee el archivo que eliges con el selector de archivos del propio sistema.</string>
     <string name="d280_pref_title">Idiomas</string>
     <string name="d280_pref_summary">Instalar o eliminar idiomas de escritura adicionales (C-19).</string>
+    <string name="d684_foreign_words_title">Palabras extranjeras</string>
+    <string name="d684_foreign_words_summary">Qué ocurre con las palabras de tus otros idiomas instalados. Corregir: se corrigen como erratas y el teclado nunca cambia de idioma por sí solo. Aceptar: se quedan como las escribiste. Sugerir: se quedan como las escribiste y la barra ofrece además palabras de un segundo idioma.</string>
+    <string name="d684_foreign_words_correct">Corregir</string>
+    <string name="d684_foreign_words_accept">Aceptar</string>
+    <string name="d684_foreign_words_suggest">Sugerir</string>
+    <string name="d684_second_language_title">Segundo idioma</string>
+    <string name="d684_second_language_summary">La barra ofrece también palabras de este idioma. Solo se insertan cuando las tocas.</string>
+    <string name="d684_second_language_none">Todavía no hay otro idioma instalado. Puedes añadir uno en «Idiomas».</string>
     <string name="d398_title">Cambio de idioma automático</string>
     <string name="d398_summary">Palabras seguidas en otro idioma antes de que el teclado cambie a él por sí solo (0 = desactivado, solo cambio manual).</string>
     <string name="d615_title">Cambiar distribución al cambiar de idioma</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Un doble toque en Mayús invierte la mayúscula de la palabra escrita - una y otra vez; sugerencias y aprendizajes la siguen.</string>
     <string name="d647_tip_reclaim_case_chip">✨ ¿Quieres corregir algo después? Recupera la palabra y toca dos veces Mayús - la mayúscula se invierte.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Letras de color ámbar: el mini-LLM ha adaptado esta palabra a la frase.</string>
+    <string name="d684_tip_second_language_chip">✨ La palabra con la pequeña etiqueta es de tu segundo idioma: %1$s. Tócala para insertarla.</string>
     <string name="d641_llm_nextword_suggestions_summary">Las letras cambiadas son de color ámbar. Gasta algo de batería y se detiene solo en el modo de ahorro.</string>
     <string name="learned_words_export_button">Exportar como TSV base</string>
     <string name="learned_words_export_done">Exportadas: %1$d entradas.</string>

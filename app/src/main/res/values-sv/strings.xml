@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">En liten språkmodell (Qwen3, ~378 MB) kan laddas ner en gång och importeras — den läser hela meningen och fullbordar eller anpassar ord ut från den kontexten. Den körs helt på enheten, så garantin för offlineanvändning ändras aldrig.</string>
     <string name="d89_f17_title">Automatiskt språkbyte</string>
     <string name="d89_f17_desc">Skriv några ord i rad på ett annat installerat språk och AdaptKey byter själv — det medvetna svepet på mellanslagstangenten fortsätter fungera bredvid.</string>
+    <string name="d89_f52_title">Ord från ett andra språk</string>
+    <string name="d89_f52_desc">Blandar du språk? Ställ in ”Främmande ord” på ”Föreslå”, så erbjuder raden även ord från ett andra språk, märkta med en liten etikett. De infogas aldrig av sig själva.</string>
     <string name="d89_f18_title">Bevisligen offline</string>
     <string name="d89_f18_desc">Det här tangentbordet begär ingen internetbehörighet alls — kontrollera själv i systemets appinställningar.</string>
     <string name="d89_f19_title">Kommer ihåg dina användarnamn och e-postadresser</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Den här appen har ingen internet- eller lagringsbehörighet. Nedladdningen sker via din webbläsare; appen läser bara den enda fil du väljer med systemets egen filväljare.</string>
     <string name="d280_pref_title">Språk</string>
     <string name="d280_pref_summary">Installera eller ta bort ytterligare skrivspråk (C-19).</string>
+    <string name="d684_foreign_words_title">Främmande ord</string>
+    <string name="d684_foreign_words_summary">Vad som händer med ord från dina andra installerade språk. Rätta: de rättas som skrivfel, och tangentbordet byter aldrig språk av sig självt. Acceptera: de står kvar som du skrev dem. Föreslå: de står kvar som du skrev dem, och raden erbjuder även ord från ett andra språk.</string>
+    <string name="d684_foreign_words_correct">Rätta</string>
+    <string name="d684_foreign_words_accept">Acceptera</string>
+    <string name="d684_foreign_words_suggest">Föreslå</string>
+    <string name="d684_second_language_title">Andra språk</string>
+    <string name="d684_second_language_summary">Raden erbjuder även ord från det här språket. De infogas bara när du trycker på dem.</string>
+    <string name="d684_second_language_none">Inget annat språk är installerat ännu. Du kan lägga till ett under ”Språk”.</string>
     <string name="d398_title">Automatiskt språkbyte</string>
     <string name="d398_summary">Efterföljande ord på ett annat språk innan tangentbordet byter till det av sig självt (0 = av, bara manuellt byte).</string>
     <string name="d615_title">Byt layout vid språkbyte</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Dubbeltryck på Skift vänder skiftläget på det skrivna ordet - gång på gång; förslag och inlärt följer med.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Vill du ändra något i efterhand? Hämta ordet tillbaka och tryck två gånger på Skift - skiftläget vänder.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Bärnstensfärgade bokstäver: Mini-LLM har anpassat ordet till meningen.</string>
+    <string name="d684_tip_second_language_chip">✨ Ordet med den lilla etiketten är från ditt andra språk: %1$s. Tryck på det för att infoga det.</string>
     <string name="d641_llm_nextword_suggestions_summary">Ändrade bokstäver är bärnstensfärgade. Drar lite batteri och pausar själv i batterisparläge.</string>
     <string name="learned_words_export_button">Exportera som bas-TSV</string>
     <string name="learned_words_export_done">Exporterade: %1$d poster.</string>

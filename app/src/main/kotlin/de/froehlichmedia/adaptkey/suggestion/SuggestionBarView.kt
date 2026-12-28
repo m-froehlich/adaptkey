@@ -12,6 +12,7 @@ import android.graphics.drawable.GradientDrawable
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
 import android.util.AttributeSet
 import android.util.Log
 import android.util.TypedValue
@@ -346,7 +347,7 @@ class SuggestionBarView @JvmOverloads constructor(
             chip.text = spannable
             chip.setTextColor(prefixColour)
         } else {
-            chip.text = item.text
+            chip.text = labelled(item)
             chip.setTextColor(whole)
         }
         val style = when (item.kind) {
@@ -360,6 +361,16 @@ class SuggestionBarView @JvmOverloads constructor(
             else -> Typeface.NORMAL
         }
         chip.setTypeface(chip.baseTypeface, style)
+    }
+    
+    /** The chip's text; D-684: with the language's short label behind it if the word belongs to the second language. */
+    private fun labelled(item: SuggestionController.DisplayItem): CharSequence {
+        if (item.languageLabel.isEmpty()) {
+            return item.text
+        }
+        val text = SpannableString("${item.text} ${item.languageLabel}")
+        text.setSpan(RelativeSizeSpan(LANGUAGE_LABEL_SCALE), item.text.length, text.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+        return text
     }
     
     private fun chipTextColor(item: SuggestionController.DisplayItem): Int {
@@ -413,6 +424,8 @@ class SuggestionBarView @JvmOverloads constructor(
             // and amber/loading orange stay reserved (D-648/D-362). The suffix variant itself keeps the
             // ordinary chip colour (the else branch below).
             item.kind == SuggestionController.Kind.TIME_COMPLETION_BARE -> skin.barQueryText
+            // D-684: quiet like the bare time, never amber, which marks the mini-LLM.
+            item.kind == SuggestionController.Kind.SECOND_LANGUAGE -> skin.barQueryText
             else -> skin.barText
         }
     }
@@ -452,7 +465,7 @@ class SuggestionBarView @JvmOverloads constructor(
             // item.text's static "…" glyph - previously shown as a static placeholder until the view's
             // onAttachStateChangeListener fired and posted the first real tick, a visible gap before the
             // animation actually started.
-            text = if (loading) ".".repeat(LOADING_MAX_DOTS) else item.text
+            text = if (loading) ".".repeat(LOADING_MAX_DOTS) else labelled(item)
             gravity = Gravity.CENTER
             setTextColor(chipTextColor(item))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, if (loading) LOADING_TEXT_SP else 16f)
@@ -1182,6 +1195,9 @@ class SuggestionBarView @JvmOverloads constructor(
         // 44dp row, vertically inset by the same 4dp on top and bottom) and an 8dp trailing gap so
         // the pinned takeover chip keeps a little air against whatever neighbour follows it later.
         private const val FEATURE_TIP_CORNER_RADIUS_DP = 18
+        
+        /** D-684: the language label's size compared with the word's. */
+        private const val LANGUAGE_LABEL_SCALE = 0.65f
         private const val FEATURE_TIP_VERTICAL_INSET_DP = 4
         private const val FEATURE_TIP_TRAILING_GAP_DP = 8
     }

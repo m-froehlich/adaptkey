@@ -48,6 +48,19 @@
         <item>never</item>
     </string-array>
 
+    <!-- D-684: what happens to foreign words (label / stored value, matching ForeignWordLevel's keys). -->
+    <string-array name="d684_foreign_words_labels">
+        <item>@string/d684_foreign_words_correct</item>
+        <item>@string/d684_foreign_words_accept</item>
+        <item>@string/d684_foreign_words_suggest</item>
+    </string-array>
+
+    <string-array name="d684_foreign_words_values">
+        <item>correct</item>
+        <item>accept</item>
+        <item>suggest</item>
+    </string-array>
+
     <!-- D-352 auto-split mode (label / stored value, matching AutoSplitMode's own enum names). -->
     <!-- D-409: "Off" leftmost, matching C-22's own slider order (see below). -->
     <string-array name="d352_auto_split_mode_labels">

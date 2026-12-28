@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Kiçik dil modelini (Qwen3, ~378 MB) bir dəfə yükləyib idxal etmək olar — bütün cümləni oxuyur və bu kontekstdən sözləri tamamlayır və ya uyğunlaşdırır. Tamamilə cihazda işləyir, ona görə oflayn zəmanəti heç vaxt dəyişmir.</string>
     <string name="d89_f17_title">Avtomatik dil keçidi</string>
     <string name="d89_f17_desc">Quraşdırılmış başqa dildə bir neçə söz ardıcıl yazın, AdaptKey özü keçir — boşluq düyməsindəki qəsdən sürüşdürmə yanında işləməyə davam edir.</string>
+    <string name="d89_f52_title">İkinci dilin sözləri</string>
+    <string name="d89_f52_desc">Dilləri qarışdırırsınız? «Xarici sözlər» ayarını «Təklif et» edin və təklif zolağı ikinci dilin sözlərini də kiçik işarə ilə təklif etsin. Onlar heç vaxt öz-özünə daxil edilmir.</string>
     <string name="d89_f18_title">Yoxlanılmış oflayn işləmə</string>
     <string name="d89_f18_desc">Bu klaviatura ümumiyyətlə internet icazəsi istəmir — sistemin tətbiq parametrlərində özünüz yoxlayın.</string>
     <string name="d89_f19_title">İstifadəçi adlarınızı və e-poçtlarınızı xatırlayır</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Bu tətbiqin nə internet, nə də yaddaş icazəsi var. Yükləmə brauzeriniz vasitəsilə gedir; tətbiq yalnız sistemin öz fayl seçicisi ilə seçdiyiniz tək faylı oxuyur.</string>
     <string name="d280_pref_title">Dillər</string>
     <string name="d280_pref_summary">Əlavə yazı dillərini quraşdırın və ya silin (C-19).</string>
+    <string name="d684_foreign_words_title">Xarici sözlər</string>
+    <string name="d684_foreign_words_summary">Digər quraşdırılmış dillərinizin sözləri ilə nə baş verir. Düzəlt: yazı səhvi kimi düzəldilir və klaviatura dili heç vaxt özü dəyişmir. Qəbul et: yazdığınız kimi qalır. Təklif et: yazdığınız kimi qalır və təklif zolağı ikinci dilin sözlərini də təklif edir.</string>
+    <string name="d684_foreign_words_correct">Düzəlt</string>
+    <string name="d684_foreign_words_accept">Qəbul et</string>
+    <string name="d684_foreign_words_suggest">Təklif et</string>
+    <string name="d684_second_language_title">İkinci dil</string>
+    <string name="d684_second_language_summary">Təklif zolağı bu dilin sözlərini də təklif edir. Onlar yalnız toxunduqda daxil edilir.</string>
+    <string name="d684_second_language_none">Hələ başqa dil quraşdırılmayıb. Onu «Dillər» bölməsində əlavə edə bilərsiniz.</string>
     <string name="d398_title">Avtomatik dil dəyişmə</string>
     <string name="d398_summary">Klaviaturanın özü həmin dilə keçməzdən əvvəl başqa dildə ardıcıl sözlərin sayı (0 = söndürülüb, yalnız əl ilə dəyişmə).</string>
     <string name="d615_title">Dil dəyişməsində düzümü də dəyiş</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Shift-ə iki dəfə toxunmaq yazılan sözün böyüklüyünü dəyişir - dəfələrlə; təkliflər və öyrənilənlər onu izləyir.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Sonradan nəsə düzəltmək istəyirsiniz? Sözü geri qaytarın və Shift-ə iki dəfə toxunun - böyüklük dəyişir.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Kəhrəba rəngli hərflər: Mini-LLM bu sözü cümləyə uyğunlaşdırıb.</string>
+    <string name="d684_tip_second_language_chip">✨ Kiçik işarəli söz ikinci dilinizdəndir: %1$s. Daxil etmək üçün ona toxunun.</string>
     <string name="d641_llm_nextword_suggestions_summary">Dəyişən hərflər kəhrəba rəngindədir. Bir az batareya sərf edir, enerjiyə qənaət rejimində özü dayanır.</string>
     <string name="learned_words_export_button">Stock TSV kimi ixrac et</string>
     <string name="learned_words_export_done">İxrac edildi: %1$d giriş.</string>

@@ -58,6 +58,11 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
+import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
+import de.froehlichmedia.adaptkey.language.ForeignWordLevel
+import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
+import de.froehlichmedia.adaptkey.language.Language
+import de.froehlichmedia.adaptkey.language.SecondLanguage
 import de.froehlichmedia.adaptkey.onboarding.WizardStep
 import de.froehlichmedia.adaptkey.touch.OffsetStore
 import de.froehlichmedia.adaptkey.touch.TypingPattern
@@ -689,6 +694,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             setupListPreferenceCurrentValueSummary(SettingsStore.KEY_COMBINED_KEY_MODE, R.string.d507_combined_key_summary)
             setupListPreferenceCurrentValueSummary(SettingsStore.KEY_APOSTROPHE_KEY_MODE, R.string.d515_apostrophe_key_mode_summary)
             setupListPreferenceCurrentValueSummary(SettingsStore.KEY_KEYBOARD_SKIN, R.string.d644_keyboard_skin_summary)
+            setupForeignWords()
             
             // D-191: the runtime permission dialog only appears the moment the user actually opts in here,
             // never proactively - turning the toggle on with the permission not yet granted blocks the
@@ -1259,6 +1265,40 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             updateListPreferenceCurrentValueSummary(key, baseSummaryRes)
             findPreference<ListPreference>(key)?.setOnPreferenceChangeListener { _, newValue ->
                 updateListPreferenceCurrentValueSummary(key, baseSummaryRes, newValue as String)
+                true
+            }
+        }
+        
+        /**
+         * D-684: the level for foreign words, the second language that belongs to [ForeignWordLevel.SUGGEST] only, and the automatic
+         * switch, which has no effect at [ForeignWordLevel.CORRECT].
+         */
+        private fun setupForeignWords() {
+            val levels = findPreference<ListPreference>(SettingsStore.KEY_FOREIGN_WORDS) ?: return
+            val languages = findPreference<ListPreference>(SettingsStore.KEY_SECOND_LANGUAGE) ?: return
+            val installed = (InstalledLanguagesStore.load(requireContext()) + Language.ENGLISH).sorted()
+            val hasChoice = installed.size > 1
+            languages.entries = installed.map { it.endonym }.toTypedArray()
+            languages.entryValues = installed.map { it.code }.toTypedArray()
+            languages.isEnabled = hasChoice
+            if (hasChoice) {
+                val chosen = languages.value?.let(Language::fromCode)
+                val current = SecondLanguage.of(chosen, installed.toSet(), ActiveLanguageStore.load(requireContext())) ?: chosen
+                setupListPreferenceCurrentValueSummary(SettingsStore.KEY_SECOND_LANGUAGE, R.string.d684_second_language_summary)
+                updateListPreferenceCurrentValueSummary(SettingsStore.KEY_SECOND_LANGUAGE, R.string.d684_second_language_summary, current?.code)
+            } else {
+                languages.setSummary(R.string.d684_second_language_none)
+            }
+            
+            fun show(level: ForeignWordLevel) {
+                languages.isVisible = level == ForeignWordLevel.SUGGEST
+                findPreference<Preference>(SettingsStore.KEY_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD)?.isEnabled = level.isProtecting
+            }
+            show(ForeignWordLevel.fromKey(levels.value))
+            updateListPreferenceCurrentValueSummary(SettingsStore.KEY_FOREIGN_WORDS, R.string.d684_foreign_words_summary)
+            levels.setOnPreferenceChangeListener { _, newValue ->
+                updateListPreferenceCurrentValueSummary(SettingsStore.KEY_FOREIGN_WORDS, R.string.d684_foreign_words_summary, newValue as String)
+                show(ForeignWordLevel.fromKey(newValue))
                 true
             }
         }

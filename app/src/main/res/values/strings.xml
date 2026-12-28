@@ -78,6 +78,8 @@
     <string name="d89_f16_desc">A small language model (Qwen3, ~378 MB) can be downloaded once and imported — it reads the whole sentence and completes or adjusts words from that context. It runs entirely on the device, so the offline guarantee never changes.</string>
     <string name="d89_f17_title">Automatic language switch</string>
     <string name="d89_f17_desc">Type a few words in a row in another installed language and AdaptKey switches over on its own - the deliberate swipe on the space bar keeps working alongside.</string>
+    <string name="d89_f52_title">Words of a second language</string>
+    <string name="d89_f52_desc">Do you mix languages? Set \"Foreign words\" to \"Suggest\", and the bar also offers words of a second language, marked with a small label. They are never inserted on their own.</string>
     <string name="d89_f18_title">Provably offline</string>
     <string name="d89_f18_desc">This keyboard requests no internet permission at all — check it yourself in the system\'s app settings.</string>
 
@@ -310,6 +312,14 @@
     <string name="d280_pref_title">Languages</string>
     <string name="d280_pref_summary">Install or remove additional typing languages (C-19).</string>
 
+    <string name="d684_foreign_words_title">Foreign words</string>
+    <string name="d684_foreign_words_summary">What happens to words of your other installed languages. Correct: they are corrected like typos, and the keyboard never changes the language on its own. Accept: they stay as typed. Suggest: they stay as typed, and the bar also offers words of a second language.</string>
+    <string name="d684_foreign_words_correct">Correct</string>
+    <string name="d684_foreign_words_accept">Accept</string>
+    <string name="d684_foreign_words_suggest">Suggest</string>
+    <string name="d684_second_language_title">Second language</string>
+    <string name="d684_second_language_summary">The bar also offers words of this language. They are only inserted when you tap them.</string>
+    <string name="d684_second_language_none">No other language is installed yet. You can add one under Languages.</string>
     <string name="d398_title">Automatic language switch</string>
     <string name="d398_summary">Consecutive words in another language before the keyboard switches to it on its own (0 = off, manual switch only).</string>
     <string name="d615_title">Switch layout on language swipe</string>
@@ -603,6 +613,7 @@
     <string name="d644_keyboard_skin_original">Original AdaptKey</string>
     <string name="d644_keyboard_skin_gboard">Gboard style</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Amber letters: the mini-LLM has fitted this word to the sentence.</string>
+    <string name="d684_tip_second_language_chip">✨ The word with the small label is %1$s, your second language. Tap it to insert it.</string>
     <string name="d641_llm_nextword_suggestions_summary">Changed letters are amber. Costs some battery; pauses by itself in battery-saver mode.</string>
     <string name="learned_words_export_button">Export as stock TSV</string>
     <string name="learned_words_export_done">Exported: %1$d entries.</string>

@@ -228,6 +228,17 @@ interface SuggestionProvider {
     fun foreignNearMisses(input: String, bundledOnly: Boolean = false): List<ForeignNearMiss.Target> = emptyList()
     
     /**
+     * D-684: the known words that differ from [input] by one neighbouring key at most, or by diacritics only.
+     *
+     * @param input the typed word
+     * @param bundledOnly whether learned words must not be used (D-669)
+     * @param isCancelled polled during the search; once true the result is worthless
+     *
+     * @return the words, best first
+     */
+    fun neighbouringKeyWords(input: String, bundledOnly: Boolean = false, isCancelled: () -> Boolean = { false }): List<Suggestion> = emptyList()
+    
+    /**
      * D-558: a competing, far more frequent lowercase reading of a noun-only [input], or null.
      *
      * §6 rule 3 force-capitalises a word that exists only as a noun - a rule that is deliberately

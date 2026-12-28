@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Nedidelį kalbos modelį (Qwen3, ~378 MB) galima vieną kartą atsisiųsti ir importuoti — jis skaito visą sakymą ir iš šio konteksto užbaigia ar koreguoja žodžius. Jis veikia visiškai įrenginyje, todėl veikimo be interneto garantija niekada nesikeičia.</string>
     <string name="d89_f17_title">Automatinis kalbos pakeitimas</string>
     <string name="d89_f17_desc">Parašykite kelis žodžius iš eilės kita įdiegota kalba ir AdaptKey persijungia pats — tyčia atliktas braukimas per tarpą veikia toliau šalia.</string>
+    <string name="d89_f52_title">Antrosios kalbos žodžiai</string>
+    <string name="d89_f52_desc">Maišote kalbas? Nustatykite „Svetimi žodžiai“ į „Siūlyti“, ir juosta siūlys ir antrosios kalbos žodžių, pažymėtų maža žyma. Patys jie niekada neįterpiami.</string>
     <string name="d89_f18_title">Įrodomai neprisijungus prie interneto</string>
     <string name="d89_f18_desc">Ši klaviatūra visai neprašo interneto leidimo — patikrinkite patys sistemos programų nustatymuose.</string>
     <string name="d89_f19_title">Prisimena jūsų naudotojo vardus ir el. pašto adresus</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Ši programa neturi nei interneto, nei saugyklos leidimo. Atsisiuntimas vyksta per jūsų naršyklę; programa nuskaito tik tą vieną failą, kurį pasirenkate sistemos failų parinkikliu.</string>
     <string name="d280_pref_title">Kalbos</string>
     <string name="d280_pref_summary">Įdiekite ar pašalinkite papildomas rašymo kalbas (C-19).</string>
+    <string name="d684_foreign_words_title">Svetimi žodžiai</string>
+    <string name="d684_foreign_words_summary">Kas nutinka kitų įdiegtų kalbų žodžiams. Taisyti: jie taisomi kaip rašybos klaidos, o klaviatūra niekada pati nekeičia kalbos. Priimti: jie lieka tokie, kokius įvedėte. Siūlyti: jie lieka tokie, kokius įvedėte, o juosta siūlo ir antrosios kalbos žodžių.</string>
+    <string name="d684_foreign_words_correct">Taisyti</string>
+    <string name="d684_foreign_words_accept">Priimti</string>
+    <string name="d684_foreign_words_suggest">Siūlyti</string>
+    <string name="d684_second_language_title">Antroji kalba</string>
+    <string name="d684_second_language_summary">Juosta siūlo ir šios kalbos žodžių. Jie įterpiami tik tada, kai juos paliečiate.</string>
+    <string name="d684_second_language_none">Kita kalba dar neįdiegta. Ją galite pridėti skiltyje „Kalbos“.</string>
     <string name="d398_title">Automatinis kalbos keitimas</string>
     <string name="d398_summary">Iš eilės einantys žodžiai kita kalba, po kurių klaviatūra pati persijungia į ją (0 = išjungta, tik rankinis keitimas).</string>
     <string name="d615_title">Keisti išdėstymą keičiant kalbą</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Dukart palietus Shift apverčiamas įrašyto žodžio registras - vėl ir vėl; siūlymai ir išmokta seka paskui.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Norite kažką pataisyti vėliau? Grąžinkite žodį ir du kartus palieskite Shift - registras apverčiamas.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Gintaro spalvos raidės: Mini-LLM pritaikė šį žodį prie sakinio.</string>
+    <string name="d684_tip_second_language_chip">✨ Žodis su maža žyma yra iš jūsų antrosios kalbos: %1$s. Palieskite jį, kad įterptumėte.</string>
     <string name="d641_llm_nextword_suggestions_summary">Pakeistos raidės yra gintaro spalvos. Naudoja šiek tiek baterijos, taupymo režimu sustoja pats.</string>
     <string name="learned_words_export_button">Eksportuoti kaip stock TSV</string>
     <string name="learned_words_export_done">Eksportuota: %1$d įrašų.</string>

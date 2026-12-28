@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Model bahasa kecil (Qwen3, ~378 MB) boleh dimuat turun sekali dan diimport — ia membaca ayat penuh dan melengkapkan atau menyesuaikan perkataan daripada konteks itu. Ia berjalan sepenuhnya pada peranti, jadi jaminan luar talian tidak pernah berubah.</string>
     <string name="d89_f17_title">Pertukaran bahasa automatik</string>
     <string name="d89_f17_desc">Taip beberapa kata berturut-turut dalam bahasa terpasang yang lain dan AdaptKey bertukar sendiri — lusan yang sengaja pada bar ruang kekal berfungsi di sisinya.</string>
+    <string name="d89_f52_title">Perkataan bahasa kedua</string>
+    <string name="d89_f52_desc">Suka mencampurkan bahasa? Tetapkan “Perkataan asing” kepada “Cadangkan”, dan bar turut menawarkan perkataan bahasa kedua dengan label kecil. Perkataan itu tidak sekali-kali dimasukkan sendiri.</string>
     <string name="d89_f18_title">Terbukti luar talian</string>
     <string name="d89_f18_desc">Papan kekunci ini langsung tidak meminta kebenaran internet — semak sendiri dalam tetapan aplikasi sistem.</string>
     <string name="d89_f19_title">Mengingati nama pengguna dan e-mel anda</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Aplikasi ini tidak mempunyai kebenaran internet mahupun storan. Muat turun berjalan melalui pelayar anda; aplikasi hanya membaca satu fail yang anda pilih melalui pemilih fail sistem sendiri.</string>
     <string name="d280_pref_title">Bahasa</string>
     <string name="d280_pref_summary">Pasang atau alih keluar bahasa penaipan tambahan (C-19).</string>
+    <string name="d684_foreign_words_title">Perkataan asing</string>
+    <string name="d684_foreign_words_summary">Apa yang berlaku pada perkataan daripada bahasa lain yang dipasang. Betulkan: dibetulkan seperti salah taip, dan papan kekunci tidak sekali-kali menukar bahasa sendiri. Terima: kekal seperti yang anda taip. Cadangkan: kekal seperti yang anda taip, dan bar turut menawarkan perkataan bahasa kedua.</string>
+    <string name="d684_foreign_words_correct">Betulkan</string>
+    <string name="d684_foreign_words_accept">Terima</string>
+    <string name="d684_foreign_words_suggest">Cadangkan</string>
+    <string name="d684_second_language_title">Bahasa kedua</string>
+    <string name="d684_second_language_summary">Bar turut menawarkan perkataan bahasa ini. Perkataan hanya dimasukkan apabila anda mengetiknya.</string>
+    <string name="d684_second_language_none">Belum ada bahasa lain dipasang. Anda boleh menambahnya di bawah “Bahasa”.</string>
     <string name="d398_title">Pertukaran bahasa automatik</string>
     <string name="d398_summary">Perkataan berturut-turut dalam bahasa lain sebelum papan kekunci beralih sendiri kepada bahasa itu (0 = mati, pertukaran manual sahaja).</string>
     <string name="d615_title">Tukar susun atur bila tukar bahasa</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Ketik dua kali Shift membalikkan huruf besar/kecil perkataan yang ditaip - berulang kali; cadangan dan yang dipelajari mengikutinya.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Nak pembetulan selepasnya? Kembalikan perkataan dan ketik dua kali Shift - huruf besar/kecil berbalik.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Huruf berwarna ambar: Mini-LLM telah menyesuaikan perkataan ini dengan ayat.</string>
+    <string name="d684_tip_second_language_chip">✨ Perkataan dengan label kecil ialah daripada bahasa kedua anda: %1$s. Ketik untuk memasukkannya.</string>
     <string name="d641_llm_nextword_suggestions_summary">Huruf yang diubah berwarna ambar. Menggunakan sedikit bateri; berhenti sendiri dalam mod penjimatan bateri.</string>
     <string name="learned_words_export_button">Eksport sebagai TSV stok</string>
     <string name="learned_words_export_done">Dieksport: %1$d entri.</string>

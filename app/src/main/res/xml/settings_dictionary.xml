@@ -14,6 +14,21 @@
                 android:targetClass="de.froehlichmedia.adaptkey.settings.LanguagePacksActivity" />
         </Preference>
 
+        <!-- D-684: a second language belongs to the level "suggest" only and is hidden otherwise; its entries are the installed
+             languages, filled in by SettingsActivity. -->
+        <ListPreference
+            android:key="d684_foreign_words"
+            android:title="@string/d684_foreign_words_title"
+            android:summary="@string/d684_foreign_words_summary"
+            android:entries="@array/d684_foreign_words_labels"
+            android:entryValues="@array/d684_foreign_words_values"
+            android:defaultValue="accept" />
+
+        <ListPreference
+            android:key="d684_multilingual_second"
+            android:title="@string/d684_second_language_title"
+            android:summary="@string/d684_second_language_summary" />
+
         <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
             android:key="d398_sustained_language_switch_threshold"
             android:title="@string/d398_title"

@@ -832,7 +832,7 @@ language swipe above and the backspace word-delete swipe (G-02) are distinct ges
 unaffected by the switch. In addition to this manual switch, the active language switches automatically after
 a configurable number of consecutive words committed in a different language than the one currently active
 (C-23, D-398: a slider from 0 to 8, default 5 - a stored `0` disables the automatic switch entirely, leaving
-only the manual swipe); every switch - manual or automatic - cross-fades the space-bar's language label
+only the manual swipe; it rests as well while foreign words are corrected, C-31, §59); every switch - manual or automatic - cross-fades the space-bar's language label
 (260 ms) as a visible acknowledgement.
 
 **D-531 addendum: the swipe cycle follows the D-531 key chain.** The cycle is
@@ -2188,6 +2188,8 @@ field onward. A real device log confirmed this genuinely confuses the classifier
 an otherwise perfectly ordinary short second word as foreign, suppressing every suggestion for it - fixed at
 both call sites that build this string.
 
+D-684: the whole detection rests while the setting "Foreign words" is at "Correct" (C-31, §59).
+
 D-557: the verdict's reach is narrowed to what A-03 always meant. Holding autocorrect back at commit time
 stays (that is "leave the text as typed"); emptying the suggestion bar on the same verdict is gone - chips
 are display-only and can never rewrite text, so a foreign context now shows the ordinary completions, pinned
@@ -3388,6 +3390,8 @@ Unconditionally excludes any content typed into a password field, regardless of 
 | C-28 | Auto-capitalisation (§6, D-500) | On / Off | On |
 | C-29 | Double-space makes a period (the gesture, D-670) | On / Off | On |
 | C-30 | Record diagnostics in incognito fields (X-01, D-675) | On / Off | Off |
+| C-31 | Foreign words (§59, D-684) | Correct / Accept / Suggest | Accept |
+| C-32 | Second language (§59, D-684), shown at "Suggest" only | One of the installed languages | English, or the first other one if English is active |
 
 Individual feature sections above also document domain-specific, non-configurable defaults (e.g. the
 calculator layout's fixed key weights) that intentionally are not exposed here.
@@ -4983,6 +4987,38 @@ screen. Back only pauses the wizard.
 **State** (`OnboardingWizardState`, `OnboardingStore`): finished, or the step shown last. Whoever had finished the former
 introduction is not offered the wizard. A finished wizard stays finished when it is opened again through "Setup
 assistant", the first row of "Set up", which the settings search finds as well.
+
+---
+
+## 59. Foreign Words and the Second Language (D-684) [Multilingual Typing (DE+EN)]
+
+**The setting "Foreign words"** (C-31, key `d684_foreign_words`) says what happens to a word of another installed language:
+
+| Level | Protection from autocorrect and learning (D-106, D-494) | Routing to another dictionary (A-03), automatic switch (C-23) | Chip of a second language |
+|---|---|---|---|
+| Correct | off | off, among Cyrillic siblings too | off |
+| Accept (default) | on | on | off |
+| Suggest | on | on | on |
+
+"Correct" is for writing in one language only: a foreign word is corrected and learned like any unknown word, and the slider for the
+automatic switch is greyed out. The manual switch (G-01) always works. "Suggest" decides every commit exactly like "Accept".
+
+**The second language** (C-32, key `d684_multilingual_second`) is one of the installed languages. If its pack is removed, the choice rests until
+the pack is back. It is no language switch: layout and active language stay.
+
+**The chip** (`SecondLanguageChip`) is one word of the second language in third place, dimmed and with the language's code behind it. It
+replaces the last word of a full bar.
+- It is the best completion of the letters typed, otherwise, in the deferred search, the best word one neighbouring key away. The latter only if
+  neither language knows the typed word and no word of the active language begins with it.
+- From four letters on, and only words with a frequency of at least 300 in their own language. The frequencies of the two languages are never
+  compared, and the detected language plays no part.
+- None if the word already goes to the second language's dictionary, if the bar shows the word anyway, beside a pending correction (a mere
+  change of case is none), and in fields without suggestions. In incognito fields only bundled words.
+
+**A tap** inserts the word in its own language's casing. Nothing is learned, neither the word nor a word pair: the chain of previous words ends
+as at a sentence start. It does not count towards the automatic switch and has no undo, like every word chip.
+
+**Never:** autocorrect from the second language, one ranking of both dictionaries, word pairs across languages.
 
 ---
 

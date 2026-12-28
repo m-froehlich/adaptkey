@@ -9,6 +9,7 @@ import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.SplitResult
 import de.froehlichmedia.adaptkey.dictionary.TokenRepair
 import de.froehlichmedia.adaptkey.language.DiacriticFoldingRegistry
+import de.froehlichmedia.adaptkey.language.ForeignWordLevel
 import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.suggestion.Correction
 import de.froehlichmedia.adaptkey.suggestion.ForeignNearMiss
@@ -38,6 +39,8 @@ import de.froehlichmedia.adaptkey.suggestion.SuggestionProvider
  * @property tapAlternatives D-687: the token with one letter replaced by that of the next-best key for its tap, in lower case, and
  *           the gap between the two keys (see [de.froehlichmedia.adaptkey.suggestion.RawCoordinateCorrection.Respelling])
  * @property textBefore D-687: the text before the token
+ * @property foreignWords D-684: what happens to words of another installed language
+ * @property secondLanguage D-684: the language the bar offers one word of, or null; it never takes part in the commit decision
  */
 internal class PipelineSnapshot(
     val tokenLanguage: Language,
@@ -56,7 +59,9 @@ internal class PipelineSnapshot(
     val spaceAmbiguousIndices: Set<Int>,
     val bundledOnly: Boolean = false,
     val tapAlternatives: Map<String, Double> = emptyMap(),
-    val textBefore: String = ""
+    val textBefore: String = "",
+    val foreignWords: ForeignWordLevel = ForeignWordLevel.DEFAULT,
+    val secondLanguage: Language? = null
 ) {
 
     /**
@@ -67,7 +72,7 @@ internal class PipelineSnapshot(
     fun planKey(typed: String, revertConfirmed: Boolean): CommitPlanKey {
         return CommitPlanKey(
             typed, previousWord, previousPreviousWord, tokenLanguage, activeLanguage, contextSuppressesAutocorrect,
-            autocorrectEnabled, autoSplitMode, autoCapitalisation, revertConfirmed, spaceAmbiguousIndices, bundledOnly,
+            autocorrectEnabled, autoSplitMode, autoCapitalisation, revertConfirmed, spaceAmbiguousIndices, bundledOnly, foreignWords,
             PipelineIdentity(provider, store, tokenRepair, providers, stores)
         )
     }
@@ -94,6 +99,7 @@ internal data class CommitPlanKey(
     val revertConfirmed: Boolean,
     val spaceAmbiguousIndices: Set<Int>,
     val bundledOnly: Boolean,
+    val foreignWords: ForeignWordLevel,
     val pipeline: PipelineIdentity
 )
 
@@ -159,15 +165,17 @@ internal object CommitPlanner {
 
     /**
      * D-106 stage 2 / D-587: whether [token] is an established word of a language other than
-     * [activeLanguage]. A token blacklisted in the token language's own store waives the shield.
+     * [activeLanguage]. A token blacklisted in the token language's own store waives the shield. D-684: so does [foreignWords] if it
+     * protects no foreign words.
      */
     fun knownElsewhere(
         token: String,
         tokenStore: DictionaryStore,
         providers: Map<Language, SuggestionProvider>,
-        activeLanguage: Language
+        activeLanguage: Language,
+        foreignWords: ForeignWordLevel = ForeignWordLevel.DEFAULT
     ): Boolean {
-        if (tokenStore.isBlacklisted(token)) {
+        if (!foreignWords.isProtecting || tokenStore.isBlacklisted(token)) {
             return false
         }
         return providers.any { (language, otherProvider) ->
@@ -326,7 +334,7 @@ internal object CommitPlanner {
         val generation = snapshot.storeGeneration() ?: return null
         val startedAt = clock()
         val previous = snapshot.previousWord
-        val knownElsewhere = knownElsewhere(typed, snapshot.store, snapshot.providers, snapshot.activeLanguage)
+        val knownElsewhere = knownElsewhere(typed, snapshot.store, snapshot.providers, snapshot.activeLanguage, snapshot.foreignWords)
         val suppress = suppressAutocorrect(
             snapshot.contextSuppressesAutocorrect, knownElsewhere, snapshot.autocorrectEnabled, revertConfirmed = false
         )

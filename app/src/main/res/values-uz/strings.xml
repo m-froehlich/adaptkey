@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Kichik til modelini (Qwen3, ~378 MB) bir marta yuklab olib import qilish mumkin — u butun gapni o‘qiydi va shu kontekstdan so‘zlarni to‘ldiradi yoki moslashtiradi. U butunlay qurilmada ishlaydi, shuning uchun oflayn kafolat hech qachon o‘zgarmaydi.</string>
     <string name="d89_f17_title">Avtomatik til almashinuvi</string>
     <string name="d89_f17_desc">O\'rnatilgan boshqa tilda bir nechta so\'z ketma-ket yozsangiz, AdaptKey o\'zi o\'tadi — probel tugmasidagi atayin surish yonida ishlashda davom etadi.</string>
+    <string name="d89_f52_title">Ikkinchi til soʻzlari</string>
+    <string name="d89_f52_desc">Tillarni aralashtirasizmi? “Xorijiy soʻzlar” sozlamasini “Taklif qilish” qiling, shunda panel ikkinchi til soʻzlarini ham kichik belgi bilan taklif qiladi. Ular hech qachon oʻzi qoʻyilmaydi.</string>
     <string name="d89_f18_title">Tasdiqlangan oflayn ishlash</string>
     <string name="d89_f18_desc">Bu klaviatura umuman internetga ruxsat so‘ramaydi — tizimning ilova sozlamalarida o‘zingiz tekshiring.</string>
     <string name="d89_f19_title">Foydalanuvchi nomlari va e-pochtalaringizni eslab qoladi</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Bu ilovaning na internetga, na xotiraga ruxsati bor. Yuklab olish brauzeringiz orqali amalga oshadi; ilova faqat tizimning o‘z fayl tanlagichi orqali tanlagan yagona faylingizni o‘qiydi.</string>
     <string name="d280_pref_title">Tillar</string>
     <string name="d280_pref_summary">Qo‘shimcha yozish tillarini o‘rnating yoki o‘chiring (C-19).</string>
+    <string name="d684_foreign_words_title">Xorijiy soʻzlar</string>
+    <string name="d684_foreign_words_summary">Boshqa oʻrnatilgan tillaringiz soʻzlari bilan nima boʻladi. Tuzatish: ular imlo xatosi kabi tuzatiladi va klaviatura tilni hech qachon oʻzi almashtirmaydi. Qabul qilish: ular siz yozganingizdek qoladi. Taklif qilish: ular siz yozganingizdek qoladi va panel ikkinchi til soʻzlarini ham taklif qiladi.</string>
+    <string name="d684_foreign_words_correct">Tuzatish</string>
+    <string name="d684_foreign_words_accept">Qabul qilish</string>
+    <string name="d684_foreign_words_suggest">Taklif qilish</string>
+    <string name="d684_second_language_title">Ikkinchi til</string>
+    <string name="d684_second_language_summary">Panel bu til soʻzlarini ham taklif qiladi. Ular faqat ustiga bosganingizda qoʻyiladi.</string>
+    <string name="d684_second_language_none">Hali boshqa til oʻrnatilmagan. Uni “Tillar” boʻlimida qoʻshishingiz mumkin.</string>
     <string name="d398_title">Avtomatik til almashtirish</string>
     <string name="d398_summary">Klaviatura o‘zi o‘sha tilga o‘tishidan oldin boshqa tildagi ketma-ket so‘zlar soni (0 = o‘chiq, faqat qo‘lda almashtirish).</string>
     <string name="d615_title">Til almashganda tartibni ham almashtirish</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Shift\'ni ikki marta bosish yozilgan so‘z registrini almashtiradi - yana va yana; takliflar va o‘rganilganlar ergashadi.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Keyinroq tuzatmoqchimisiz? So‘zni qaytaring va Shift\'ni ikki marta bosing - registr almashadi.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Qahrabo rangli harflar: Mini-LLM bu soʻzni gapga moslashtirdi.</string>
+    <string name="d684_tip_second_language_chip">✨ Kichik belgili soʻz ikkinchi tilingizdan: %1$s. Qoʻyish uchun ustiga bosing.</string>
     <string name="d641_llm_nextword_suggestions_summary">Oʻzgargan harflar qahrabo rangda. Biroz batareya sarflaydi, quvvat tejash rejimida oʻzi toʻxtaydi.</string>
     <string name="learned_words_export_button">Stock TSV sifatida eksport qilish</string>
     <string name="learned_words_export_done">Eksport qilindi: %1$d yozuv.</string>

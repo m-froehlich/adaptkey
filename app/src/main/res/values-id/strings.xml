@@ -58,6 +58,8 @@
     <string name="d89_f16_desc">Model bahasa kecil (Qwen3, ~378 MB) dapat diunduh sekali dan diimpor — ia membaca seluruh kalimat dan melengkapi atau menyesuaikan kata dari konteks itu. Berjalan sepenuhnya di perangkat, sehingga jaminan luring tidak pernah berubah.</string>
     <string name="d89_f17_title">Pergantian bahasa otomatis</string>
     <string name="d89_f17_desc">Ketik beberapa kata berturut-turut dalam bahasa terpasang lain dan AdaptKey beralih sendiri — geseran disengaja pada bilah spasi tetap berfungsi di sampingnya.</string>
+    <string name="d89_f52_title">Kata dari bahasa kedua</string>
+    <string name="d89_f52_desc">Suka mencampur bahasa? Atur “Kata asing” ke “Sarankan”, dan bilah juga menawarkan kata dari bahasa kedua dengan label kecil. Kata itu tidak pernah disisipkan sendiri.</string>
     <string name="d89_f18_title">Terbukti luring</string>
     <string name="d89_f18_desc">Papan ketik ini sama sekali tidak meminta izin internet — periksa sendiri di pengaturan aplikasi sistem.</string>
     <string name="d89_f19_title">Mengingat nama pengguna dan email Anda</string>
@@ -229,6 +231,14 @@
     <string name="c06_model_privacy">Aplikasi ini tidak memiliki izin internet maupun penyimpanan. Pengunduhan berjalan lewat peramban Anda; aplikasi hanya membaca satu berkas yang Anda pilih lewat pemilih berkas bawaan sistem.</string>
     <string name="d280_pref_title">Bahasa</string>
     <string name="d280_pref_summary">Pasang atau hapus bahasa pengetikan tambahan (C-19).</string>
+    <string name="d684_foreign_words_title">Kata asing</string>
+    <string name="d684_foreign_words_summary">Apa yang terjadi pada kata dari bahasa lain yang terpasang. Koreksi: dikoreksi seperti salah ketik, dan keyboard tidak pernah berganti bahasa sendiri. Terima: tetap seperti yang Anda ketik. Sarankan: tetap seperti yang Anda ketik, dan bilah juga menawarkan kata dari bahasa kedua.</string>
+    <string name="d684_foreign_words_correct">Koreksi</string>
+    <string name="d684_foreign_words_accept">Terima</string>
+    <string name="d684_foreign_words_suggest">Sarankan</string>
+    <string name="d684_second_language_title">Bahasa kedua</string>
+    <string name="d684_second_language_summary">Bilah juga menawarkan kata dari bahasa ini. Kata hanya disisipkan saat Anda mengetuknya.</string>
+    <string name="d684_second_language_none">Belum ada bahasa lain yang terpasang. Anda dapat menambahkannya di “Bahasa”.</string>
     <string name="d398_title">Pergantian bahasa otomatis</string>
     <string name="d398_summary">Kata berturut-turut dalam bahasa lain sebelum papan ketik beralih sendiri ke bahasa itu (0 = mati, hanya pergantian manual).</string>
     <string name="d615_title">Ubah tata letak saat ganti bahasa</string>
@@ -474,6 +484,7 @@
     <string name="d647_tip_case_change_chip">✨ Ketuk dua kali Shift membalik kapitalisasi kata yang diketik - berulang kali; saran dan yang dipelajari mengikutinya.</string>
     <string name="d647_tip_reclaim_case_chip">✨ Ingin memperbaiki sesuatu setelahnya? Kembalikan kata dan ketuk dua kali Shift - kapitalisasi berbalik.</string>
     <string name="d641_tip_tier3_nextword_chip">✨ Huruf kuning sawo: Mini-LLM menyesuaikan kata ini dengan kalimat.</string>
+    <string name="d684_tip_second_language_chip">✨ Kata dengan label kecil berasal dari bahasa kedua Anda: %1$s. Ketuk untuk menyisipkannya.</string>
     <string name="d641_llm_nextword_suggestions_summary">Huruf yang diubah berwarna kuning sawo. Memakai sedikit baterai; berhenti sendiri dalam mode hemat baterai.</string>
     <string name="learned_words_export_button">Ekspor sebagai TSV stok</string>
     <string name="learned_words_export_done">Diekspor: %1$d entri.</string>
