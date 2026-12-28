@@ -831,4 +831,6 @@ Conventions:
 
 | D-698 | Swapped Letters and Close Corrections | swapped letters ("nahc") are repaired like a missing letter, also at the start of a word; among equally close corrections the mini-LLM picks the one that fits the sentence in ten languages; in Polish, Czech, Slovak, Croatian and Serbian the fitting form of a noun is placed before the others while it is typed | ← User decision "take the smaller points along as long as nothing gets worse" 2026-12-26, plan `llm-autocorrect-glide.md` |
 
-**Next free number: D-699.** (Highest assigned: D-698.)
+| D-700 | Email Addresses in Ordinary Fields | an `@` typed directly behind a word starts address handling for that token in every text field: no autocorrect, learning, automatic capital or automatic space; damage done before the `@` is repaired at the start of a single-line field, and saved addresses are offered | ← User proposal 2026-12-28, plan `inline-email-addresses.md` |
+
+**Next free number: D-701.** (Highest assigned: D-700.)
