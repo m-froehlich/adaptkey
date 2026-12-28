@@ -1,154 +1,124 @@
-# AdaptKey — Plan: Einrichten Accordion + Onboarding Wizard (D-672)
+# AdaptKey — Plan: Onboarding Wizard (D-672)
 
-**Status: OPEN — plan created 2026-12-22 (D-672), execution-ready, waiting for the round's go.
-Companion plan: `try-it-out-field.md` (D-671) — its two-tab shell (Ausprobieren | Einrichten) and
-version footer are the hard precondition and must land first; this plan marries the onboarding
-into the Einrichten tab and dissolves the root list into the accordion.**
+**Status: OPEN — created 2026-12-22, checked against the code and rewritten 2026-12-28, waits for the go. Stage 1 is the
+wizard, stage 2 headings within the long settings pages; the two do not depend on each other. The accordion that was
+planned here is dropped (§7). The two-tab shell, `try-it-out-field.md` (D-671 (Try-It-Out Field)), is in place since
+1.6.20.**
 
-Origin: the destination concept worked out in the planning chats of 2026-12-21/22 — the app's
-entry experience is the try-it-out tab (D-671), and the onboarding becomes a walkthrough through
-the REAL settings categories, hosted by the new Einrichten tab. Two decisions shaped this plan:
-no parallel onboarding UI (the wizard walks through the settings everyone uses afterwards — the
-same dogfooding discipline as the demo field), and no gating (the wizard is guidance, never a
-lock).
+Two principles from the planning chats of 2026-12-21/22 remain: no parallel onboarding UI (the wizard walks through the
+real settings screens), and no gating (the wizard is guidance, never a lock).
 
-## 1. The Einrichten accordion
+## 0. What changed on 2026-12-28
 
-- The Einrichten tab's root list (today's eight entry rows) becomes a classic accordion: the eight
-  screens' preferences render inline as collapsible sections, **one open at a time**, in the
-  established `SettingsScreens.all` order (Kalibrierung is already first). Section headers carry
-  today's glyph + title + summary (the root rows become the headers); the page scrolls normally.
-- **Internal per-category orders stay untouched** — the D-300 (Two Reorder Requests) discipline:
-  the accordion re-homes the categories onto one page, it does not re-invent their contents.
-- **The screen XMLs remain the single source of truth**: the search index (`SettingsScreens.entriesOf`),
-  the persisted defaults and `UiLocaleConsistencyTest` keep working unchanged. Recommended
-  implementation: one hosted preference hierarchy per section, merged programmatically into the
-  fragment (each screen's XML inflated under its toggleable section wrapper); the micro-mechanics
-  are an implementation decision with this approach as the recommendation.
-- Sub-screen fragment navigation on the Einrichten tab retires. Separate activities (Languages,
-  Learned Words, Blacklist, the tier-3 model screens, the feature catalog) keep opening as today.
-- Deep links (`EXTRA_SCREEN` + `EXTRA_PREFERENCE_KEY`, used by the settings search, tips and the
-  catalog) become: activate the Einrichten tab → expand the target section → scroll to the key
-  (the existing scroll-once machinery adapts to section coordinates).
+| Before | Now | Why |
+|---|---|---|
+| Four steps | Three | `CalibrationActivity` already asks for typing style and typing speed on one screen; the Kalibrierung page only links to it. The re-bundling of settings is dropped. |
+| Typing style first | Language first | The calibration screen previews the layout of the active language, so the user should see their own. Not a matter of correctness: `OffsetModel.fillMissingSeedStats` seeds letters of a layout added later. |
+| Wizard inside an accordion | No accordion | All three steps are activities of their own, nothing expands inline; further reasons in §7. |
+| Residual card above the keyboard in any app | Card on the Ausprobieren tab | Since 1.6.21 that tab opens the keyboard at once, so the first keyboard open is normally there. |
+| Start tab depends on the wizard | Always Ausprobieren | The card sits there. The gear button and deep links keep opening Einrichten. |
+| Weiter, Überspringen and an undefined X | Weiter and X | Weiter and Überspringen did the same thing. |
 
-## 2. The wizard (the walkthrough)
+## Stage 1: the wizard
 
-- Four steps, in the chat's decided order — each targets REAL settings:
-  1. **Tippmuster** → the Kalibrierung section (the typing-style picker lives in the section,
-     D-068 (Calibration: Ask the Typing Style)).
-  2. **Tippgeschwindigkeit** → its section after the minimal re-bundling (§5).
-  3. **Sprachwahl** → the Languages screen (activity step).
-  4. **LLM-Verwaltung** → the tier-3 model screen (activity step; import happens there as today).
-- The wizard is a slim **banner on the Einrichten tab**, above the accordion:
-  "Schritt n/4 · \<step title\>" with **Weiter** and **Überspringen**. Section steps expand their
-  section inline; activity steps open the activity, and in wizard mode the activity shows the SAME
-  slim banner footer (the intent carries the wizard context — the generalized
-  `EXTRA_FROM_ONBOARDING` pattern), so Weiter/Überspringen work identically on every step type and
-  "hat man es bestätigt, wird man weitergeleitet" holds everywhere.
-- **Auto-start:** first app open with no completed/dismissed flag → the Einrichten tab with step 1
-  (Kalibrierung expanded) instead of the Ausprobieren start tab, once AdaptKey is the current
-  keyboard. **Start-tab rule from here on**, first match wins (replacing D-671's rule):
-  1. `KeyboardSetup` is not `DONE` (AdaptKey not enabled or not selected) → Ausprobieren, because the
-     activation card sits there and nothing else works without it.
-  2. Wizard incomplete → Einrichten with the banner.
-  3. Otherwise → Ausprobieren.
+### 1. Entry: the card on Ausprobieren
 
-  The rule only picks the tab when the app is opened; activating the keyboard does not switch tabs by
-  itself. D-671's exceptions stay: the gear button and deep links always open Einrichten.
-- **Completion:** all four steps seen — visited or skipped — retires the banner (a short visible
-  completion beat is welcome). Nothing is gated: the checklist is guidance, never a lock; every
-  navigation away pauses, never aborts.
-- **State:** a tiny persisted step-flags set (the tip-store shown-flags precedent), consulted for
-  the banner, the start tab and the completion. The step machine (flags, next/skip/resume) is a
-  pure class, JVM-unit-tested per the house split (the `IncognitoPolicy`/`LoginFieldDetector`
-  precedent).
+- Shown when `KeyboardSetup` is `DONE` and the wizard is not finished. Before that, the existing activation card is shown.
+- Not started yet: a short welcome with the offline promise (no internet permission, nothing leaves the phone) and the
+  button "Einrichten". This replaces the long welcome text of the old introduction. The full feature list stays in the
+  feature overview.
+- Started and paused: "Einrichtung fortsetzen · Schritt n/3" with the button "Weiter", opening the last open step.
+- The X on the card finishes the wizard for good.
+- The card must leave the field usable while the keyboard is open, so the text is two sentences at most.
 
-## 3. Re-entry — always available (the skip-repair AND the testability path)
+### 2. The three steps
 
-- The Info screen's `onboarding_replay` entry (`onboarding_replay_title`/`_summary`/`_done`, the
-  D-625 (Onboarding Step "Gestures") era) is re-worded into the **"Einrichtungs-Assistent"**: always
-  reachable, it opens the wizard in **review mode** — all four steps freely visitable in any order,
-  banner shown, and a review run does NOT touch the completion state. This is both the "I skipped
-  something unintentionally" repair and the repeatable path that makes the wizard testable at all.
-- Named, deliberately small follow-up candidate (not built in V1): a persistent "Einrichtung
-  fortsetzen" pill on the Ausprobieren tab while the wizard is incomplete. V1 ships the banner +
-  the Info entry.
+1. **Sprache** — `LanguagePacksActivity`, with the suggested language highlighted (`SuggestedLanguages`,
+   `EXTRA_HIGHLIGHT_LANGUAGE_CODE`, as the old introduction does).
+2. **Tippen** — `CalibrationActivity`: typing style and speed profile. Its own exit buttons are hidden in wizard mode.
+3. **Mini-LLM** — `Tier3ModelActivity`.
 
-## 4. The keyboard-side residual card (nothing from the old intro is silently lost)
+Download and import work on these screens as they do today, including the download bridge (D-679 (Download Bridge)).
 
-- While the wizard is incomplete, the first KEYBOARD open in any app shows ONE lightweight card —
-  replacing today's multi-step intro: "Tastatur ist aktiv — Einrichtung in der App fertigstellen"
-  + button → opens the app (Einrichten tab, wizard at the last open step). Never blocks typing,
-  dismissible, a shown-once flag per install (the Info entry covers every further re-entry).
-- Where every old intro step went:
-  - **Language selection** → wizard step 3 (the Languages screen stays reachable any time).
-  - **Model import** → wizard step 4 (import happens on the model screen as today).
-  - **Typing style / calibration** → wizard step 1, visited inline in the Kalibrierung section; the
-    `EXTRA_FROM_ONBOARDING` exit behaviour of `CalibrationActivity` (D-485) retires as dead code
-    together with the old intro (the activity keeps its normal settings entry).
-  - **Gestures** (D-625 (Onboarding Step "Gestures")) → teaching moves entirely to the tip queue
-    (D-626 (Gesture-Tip-Queue), fires while typing anywhere — the demo field included) plus the
-    gesture cheat-sheet on the Ausprobieren tab as the named follow-up candidate (§3's neighbor).
-  - **Replay** → the Einrichtungs-Assistent (§3).
+### 3. The banner
 
-## 5. The "Tippgeschwindigkeit" re-bundling (minimal principle)
+- "Schritt n/3 · \<title\>" with **Weiter** (**Fertig** on the last step) and **X**.
+- Built once in `SettingsScreenActivity`, directly below the toolbar, and shown only if the intent carries the wizard
+  extra. At the top it stays clear of the three screens' own bottom inset handling.
+- **Weiter** opens the next step and closes the current one, whether or not anything was chosen. On step 2 without a chosen
+  style it applies "both thumbs", as "Überspringen" does today (D-073, D-485); an existing style is never overwritten.
+- **X** finishes the wizard for good and changes no setting.
+- **Back** or leaving the app only pauses it.
+- To check while building: whether a running download or import survives leaving the screen. If not, Weiter must say so.
 
-- Re-bundle ONLY where the wizard narrative and the everyday logic agree. The concrete move list
-  (candidates today: the long-press delay and kin are scattered across Kalibrierung/Tasten/Feedback)
-  is a small analysis at implementation start, bounded by three rules: internal per-category orders
-  stay (D-300 (Two Reorder Requests) discipline), the search index rides automatically (it reads
-  the XMLs), and 32-locale strings change only where a title/summary actually changes.
-- Explicit alternative kept open: wizard step 2 simply VISITS the two existing places without any
-  move (zero re-bundling). If the device round prefers that, §5 shrinks to nothing.
+### 4. State
 
-## 6. FAQ
+- `OnboardingWizardState`: a pure class with unit tests (next, finish, pause and resume, review mode).
+- **Finished** reuses `OnboardingStore.KEY_COMPLETED`. Everyone who finished or skipped the old introduction therefore
+  never sees the wizard after the update. As today, the flag travels with a backup.
+- **Current step** is a new key: internal bookkeeping, added to `NON_SETTINGS_KEYS` and `EXPORT_EXCLUDED_KEYS`.
 
-- **Does the wizard block the settings?** No — it is a banner over the normal accordion; the user
-  can adjust anything, anytime, and the wizard pauses/resumes around it.
-- **What if the user never completes it?** The banner keeps riding the Einrichten tab (and the
-  start-tab rule keeps opening Einrichten once the keyboard is active) until completed or explicitly
-  dismissed — the explicit "never again" lives at the re-entry point (the assistant entry), not in every step.
-- **Interaction with the tips?** Untouched — the tip queue (D-626 (Gesture-Tip-Queue)) keeps its
-  own once-per-session rhythm; the wizard does not arm or suppress tips.
-- **Strings × 32 locale files** (`UiLocaleConsistencyTest` chases them).
+### 5. Re-entry through Info
 
-## 7. Implementation sketch
+The entry `onboarding_replay` becomes "Einrichtungs-Assistent" and starts at step 1 in review mode: the same steps and
+banner, but the stored state is not touched. This is also the way to test the wizard repeatedly.
 
-1. Accordion host on the Einrichten tab: merged per-section hierarchies, toggleable wrappers,
-   deep-link expand + scroll.
-2. `OnboardingWizardState` (pure) + tests: flags, next/skip/pause/resume/completion, review mode.
-3. The banner (Einrichten tab + the activity footer variant), step targeting, start-tab rule.
-4. The keyboard-side residual card in the service's first-open slot; retire the old intro flow,
-   the `EXTRA_FROM_ONBOARDING` branch and the sub-screen root list.
-5. §5's re-bundling (if the move list survives the analysis).
-6. Strings × 32 locale files; `UiLocaleConsistencyTest`; suite green in both variants.
-7. History § and Progress entry at round end.
+### 6. What is retired
 
-## 8. Device list (device confirmation, round rhythm)
+- `OnboardingView`, `Onboarding`, and their wiring in `AdaptKeyService` (`reconcileOnboarding`, `setOnboardingShown`).
+  `stretchInputView` stays, the proofreading panel uses it.
+- `EXTRA_FROM_ONBOARDING`, replaced by the wizard extra.
+- The one-time calibration dialog (`maybeOfferCalibration`), which would otherwise appear on Einrichten in addition to the
+  wizard. Its string `k01_offer_later` stays, `LearnedWordsActivity` uses it.
+- The gestures step (D-625 (Onboarding Step "Gestures")): the gesture tips while typing (D-626 (Gesture-Tip-Queue)) and
+  the feature overview cover it.
+- The strings no longer used, in all 32 locale files.
 
-1. Fresh install, first app open: Ausprobieren with the activation card. After enabling and selecting
-   AdaptKey, the next app open: Einrichten tab, banner "Schritt 1/4 · Tippmuster", Kalibrierung
-   expanded; Weiter walks 1 → 4 (Tippmuster → Tippgeschwindigkeit → Sprachwahl → LLM-Verwaltung),
-   landing on the right target each time and returning; the activity steps carry the banner footer.
-2. Überspringen marks a step seen and advances; the flow reaches completion and the banner retires;
-   afterwards the app starts on the Ausprobieren tab.
-3. X (or a tab switch) pauses; the next app entry resumes at the last open step; nothing was lost.
-4. **Re-entry via Info works REPEATEDLY** (the testability requirement): the assistant opens any
-   step in any order, the completion state stays untouched.
-5. Keyboard-side residual card: fresh activation + first keyboard open while incomplete → the card
-   once, it opens the app in the wizard; typing was never blocked; the old multi-step intro does
-   not appear (no double onboarding).
-6. Accordion: exactly one section open at a time; scroll behaviour sane; a deep link (search
-   result, tip, catalog) activates Einrichten, expands the right section and lands on the key.
-7. Separate activities (Languages, model screens, Learned Words, Blacklist, catalog) open fine from
-   their sections/rows.
-8. Internal category orders unchanged versus today; search finds everything it found before.
-9. Strings × 32 green (`UiLocaleConsistencyTest`), suite green in both variants.
+### Precondition: the "Schnell" profile
 
-## 9. Number, commits, version
+`CalibrationProfile.QUICK` sets the long-press delay to 220 ms, `STANDARD` to 200 ms, so "Schnell" is slower. Cause: on
+2026-12-17 the default dropped from 320 to 200 ms (D-032) and Quick was not adjusted. Proposal: 140 ms, the former ratio,
+to be tried on the phone. Table in the KDoc and tests along with it, as a commit of its own before the wizard.
 
-- Topics row D-672 is booked together with this plan file (the topics rule: a new number gets its
-  row in the same Docs-Commit; the file-end marker moves on).
-- `rules/version-bump.md`: one closing bump as its own commit after a green suite (both variants),
-  before the device-glance build.
-- Plan moves to done/ (`git mv`, ABGESCHLOSSEN header) after the user's device confirmation.
+### Order of work
+
+1. Correct the "Schnell" profile.
+2. `OnboardingWizardState` with tests.
+3. Banner in `SettingsScreenActivity`, wizard mode of the three screens.
+4. Card on Ausprobieren, entry in Info.
+5. Retire the old introduction.
+6. Strings in 32 locale files, search keywords of `onboarding_replay`, tests.
+7. Suite green in both variants, version bump as its own commit, build for the phone.
+
+### Device list
+
+1. Fresh install: activation card first, then the welcome card; the old introduction appears nowhere, in no app.
+2. Weiter leads through language, typing and mini-LLM; after "Fertig" the card is gone.
+3. Back in step 2, app closed and reopened: the card offers step 2.
+4. X on the card and X in the banner each finish the wizard for good.
+5. Step 2 left without a choice: "both thumbs" is set. With an existing style: unchanged.
+6. Update of an existing installation: no card, no wizard.
+7. Info → Einrichtungs-Assistent works repeatedly.
+8. The field on Ausprobieren stays usable with card and open keyboard.
+
+## Stage 2: headings within the long pages
+
+### Scope
+
+- Wörterbuch (12 entries), Korrektur (14), Tasten (14) and Layout (15) have no headings today. Each gets a few, as
+  `PreferenceCategory` in its XML, like the ones on the backup and diagnostics page.
+- Existing orders stay (D-300 (Two Reorder Requests)): a heading is only set where neighbouring entries already belong
+  together. Where that does not work out, the page stays as it is, or the user decides about moving an entry.
+- The proposed headings are shown to the user before the strings are translated into the 32 locale files.
+- The settings search already handles categories (`SettingsScreenEntry.groupKey`); its tests and the pinned key sets are
+  extended.
+
+### 7. Dropped: the accordion (user decision 2026-12-28)
+
+The eight sub-pages would have become collapsible sections on the Einrichten tab, one open at a time. Not built, because:
+
+- With a section of 12 to 15 entries open, the following headers are several screens away, and the overview the root list
+  gives is lost.
+- It would only save the way back when changing categories; the settings search already leads straight to an entry.
+- The wizard does not need inline sections.
+- Deep links, back, search, scroll position and highlighting would all have to be rebuilt without a gain in function.
