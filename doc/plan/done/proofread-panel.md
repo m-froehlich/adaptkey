@@ -513,8 +513,11 @@ unknown words without any alternative. The lines are written at the end of the r
 
 **The time limit** per sentence is 30 seconds now.
 
-**Cost:** German needs 228 instead of 74 tokens per sentence. By the values of the phone measurement that is roughly 2 to 3 seconds per sentence on the Pixel 9a. This is an
-estimate, not a measurement. Reading the alternatives less far would save about a quarter and lose one of about 640 errors.
+**Cost:** German needs 228 instead of 74 tokens per sentence. Reading the alternatives less far would save about a quarter and lose one of about 640 errors.
+
+**Confirmed on the phone (Pixel 9a, 1.6.22, 2026-12-28):** the friend's text with 4 sentences took 13.1 s including 0.6 s for loading the model, the sentences 1.3 to 4.5 s,
+3.1 s on average. All 13 errors were found, without a false alarm. The leads differ from the desktop by up to 1.8; "macht" was close (2.8 with a limit of 2.5), so was
+"wills" (6.4 with 6). Nearly every sentence with errors is compared twice, so a text with few errors should be faster. The user finds it clearly slower, but worth it.
 
 All example texts were measured again in all languages:
 
@@ -592,7 +595,7 @@ New strings: 1) the panel title ("Korrekturlesen"), 2) the length-cap note (plac
 
 Not pursued when the plan was closed; each one is worth a look only if it shows up in use.
 
-- The speed on the phone since the more thorough check of 1.6.22, in German and in the further languages (§8.6).
+- The speed of the further languages on the phone; German is measured (§8.6).
 - The five locked languages: a better model or, for Uzbek and Swahili, a larger dictionary first (§8.5, §8.6).
 - Phase 0: the button on unreadable fields (now a message), the entry point on
   narrow rows.
