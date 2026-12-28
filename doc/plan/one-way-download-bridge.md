@@ -135,6 +135,7 @@ Dazu die Stufe-2-Disziplin als dokumentierte Regel mit Audit-Pins (§6).
 ## 10. Gerätetest (1.6.24, 2026-12-28)
 
 - Der Nutzer: "Was ich ausprobiert habe, war erfolgreich."
+- **Nachtrag (2026-12-28):** Der Nutzer hat das Thema insgesamt als am Gerät bestätigt gemeldet, auf die Frage, die den folgenden Punkt nannte.
 - **Nicht geprüft:** mehr als zwei Minuten im Hintergrund. Beim Nutzer lädt auch das Modell viel schneller. Ob Android AdaptKey als
   aktive Tastatur wirklich nicht einfriert, ist damit offen; das Fortsetzen fängt einen Abbruch auf.
 - **Abbrechen in Fetchling** beendet den Download in AdaptKey ohne Meldung, wie das Abbrechen in AdaptKey selbst: der Contract hat für

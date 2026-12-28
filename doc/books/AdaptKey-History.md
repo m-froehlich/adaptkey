@@ -36784,3 +36784,17 @@ so their ledger texts are kept here unchanged, in the order of the ledger. They 
   for the proof and the numbers. Chain flattening (the larger share of the originally measured defect
   volume) is completely unaffected by this and ran exactly as planned. 446,015 lemma-column rows changed
   across the 31 packs; every pack passes `lemma_check.py` and `quality_gate.py`.
+
+
+## §716 - Gerätebestätigung für D-663, D-664, D-665, D-667, D-679 und D-690 (ohne Codeänderung)
+
+Beim Aufräumen der Bücher vor dem nächsten F-Droid-Release standen sechs neuere Themen noch als nicht oder nicht ganz am Gerät bestätigt
+da. Der Nutzer (2026-12-28): "Alle sechs bestätigt".
+
+- **D-663 (Import Survives Picker Process Death)**, §698.
+- **D-664 (RGI Emoji Dataset)**, §699.
+- **D-665 (Emoji Favorites)**, §700.
+- **D-667 (Feature Overview: Emoji Entry)**, §702.
+- **D-679 (Download Bridge)**, 1.6.24: jetzt auch mit Downloads über Minuten im Hintergrund. Offen bleibt nur die Hinweis-Karte, sobald
+  Fetchling bei F-Droid steht.
+- **D-690 (Glide Release Pass)**, 1.5.62.
