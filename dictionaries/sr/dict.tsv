@@ -1143,7 +1143,7 @@
 британски	1739	ADJECTIVE
 учествовала	1739	OTHER	учествовати
 рођена	1737	ADJECTIVE	рођен
-ун	1735	PROPER_NOUN
+ун	1735	NOUN,PROPER_NOUN,OTHER
 спољашње	1734	ADJECTIVE	спољашњи
 цркви	1734	NOUN,OTHER	црква
 групу	1731	NOUN,OTHER	група
@@ -11344,7 +11344,7 @@
 нелсон	182	PROPER_NOUN
 религији	182	NOUN,OTHER	религија
 мен	182	OTHER
-тери	182	PROPER_NOUN
+тери	182	NOUN,PROPER_NOUN,OTHER
 церемонија	182	NOUN,OTHER
 једноставне	182	ADJECTIVE	једноставан
 ирански	182	ADJECTIVE
@@ -12091,7 +12091,7 @@
 весели	170	ADJECTIVE	весео
 забавни	170	ADJECTIVE	забаван
 ужас	170	NOUN,OTHER
-еве	170	PROPER_NOUN
+еве	170	NOUN,PROPER_NOUN,OTHER
 издаја	170	NOUN,OTHER
 суботе	170	NOUN,OTHER	субота
 лаже	170	OTHER	лагати
@@ -17713,7 +17713,7 @@
 резултирала	109	OTHER
 повећано	109	OTHER	повећати
 контролисао	109	OTHER	контролисати
-ослу	109	PROPER_NOUN
+ослу	109	NOUN,PROPER_NOUN,OTHER
 лара	109	PROPER_NOUN
 свакодневне	109	ADJECTIVE	свакодневан
 неуспешно	109	ADJECTIVE	неуспешан
@@ -17926,7 +17926,7 @@
 тонова	107	NOUN,OTHER	тон
 ђакон	107	NOUN,OTHER
 рехабилитацију	107	NOUN,OTHER	рехабилитација
-вес	107	PROPER_NOUN
+вес	107	NOUN,PROPER_NOUN,OTHER
 обавештајна	107	ADJECTIVE	обавештајни
 крупа	107	NOUN,OTHER
 обновљене	107	OTHER	обновити
@@ -18706,7 +18706,7 @@
 гробови	102	NOUN,OTHER	гроб
 епске	102	OTHER	епски
 дијалекти	102	OTHER
-аугуст	102	PROPER_NOUN
+аугуст	102	NOUN,PROPER_NOUN,OTHER
 санџаку	102	OTHER
 додавања	102	NOUN,OTHER	додавање
 шетње	102	NOUN,OTHER	шетња
@@ -19315,7 +19315,7 @@
 клинике	98	OTHER
 изузетну	98	ADJECTIVE	изузетан
 јевтић	98	OTHER
-симо	98	PROPER_NOUN
+симо	98	NOUN,PROPER_NOUN,OTHER
 следио	98	OTHER	следити
 краков	98	PROPER_NOUN
 гајић	98	PROPER_NOUN
@@ -31169,7 +31169,7 @@
 корозију	53	NOUN,OTHER	корозија
 отимају	53	OTHER	отимати
 зглобове	53	NOUN,OTHER	зглоб
-тер	53	PROPER_NOUN
+тер	53	NOUN,PROPER_NOUN,OTHER
 наићи	53	VERB
 звуче	53	NOUN,OTHER	звук
 банкари	53	NOUN,OTHER	банкар
@@ -35084,7 +35084,7 @@
 шонен	46	OTHER
 бач	46	OTHER
 нан	46	OTHER
-хам	46	PROPER_NOUN
+хам	46	NOUN,PROPER_NOUN,OTHER
 наг	46	ADJECTIVE
 винковаца	46	OTHER
 дјеловала	46	OTHER
@@ -36436,7 +36436,7 @@
 превози	44	OTHER	превозити
 изгласан	44	OTHER
 констанција	44	OTHER
-спира	44	PROPER_NOUN
+спира	44	NOUN,PROPER_NOUN,OTHER
 виталне	44	ADJECTIVE	виталан
 конвенцијом	44	NOUN,OTHER	конвенција
 грађевинарства	44	NOUN,OTHER	грађевинарство
@@ -37312,7 +37312,7 @@
 разреде	43	NOUN,OTHER	разред
 издавачко	43	OTHER	издавачки
 судијама	43	NOUN,OTHER	судија
-зика	43	PROPER_NOUN
+зика	43	NOUN,PROPER_NOUN,OTHER
 борцу	43	NOUN,OTHER	борац
 одраслима	43	OTHER	одрастао
 ферментације	43	OTHER
@@ -43798,7 +43798,7 @@
 оптимиста	37	OTHER
 приједлоге	37	NOUN,OTHER	приједлог
 доводити	37	VERB
-морт	37	PROPER_NOUN
+морт	37	NOUN,PROPER_NOUN,OTHER
 смешни	37	ADJECTIVE	смешан
 снијегу	37	NOUN,OTHER	снијег
 благословена	37	OTHER	благословен
@@ -45517,7 +45517,7 @@
 емигрирала	35	OTHER	емигрирати
 леванту	35	NOUN,OTHER	леванат
 кала	35	NOUN,OTHER	кал
-осла	35	PROPER_NOUN
+осла	35	NOUN,PROPER_NOUN,OTHER
 каша	35	NOUN,OTHER
 деоба	35	NOUN,OTHER
 карипске	35	ADJECTIVE	карипски
@@ -51758,7 +51758,7 @@
 дворник	31	OTHER
 жандарми	31	OTHER
 магда	31	PROPER_NOUN
-фара	31	PROPER_NOUN
+фара	31	NOUN,PROPER_NOUN,OTHER
 умешана	31	OTHER	умешати
 бомбардована	31	OTHER	бомбардовати
 очекивању	31	NOUN,OTHER	очекивање
@@ -58841,7 +58841,7 @@
 луиђи	27	OTHER
 интерконтинентални	27	OTHER
 пикови	27	OTHER
-рива	27	PROPER_NOUN
+рива	27	NOUN,PROPER_NOUN,OTHER
 жиронда	27	OTHER
 челсија	27	OTHER
 матевала	27	OTHER
@@ -63964,7 +63964,7 @@
 одредбу	25	NOUN,OTHER	одредба
 корин	25	OTHER
 славији	25	OTHER
-пем	25	PROPER_NOUN
+пем	25	NOUN,PROPER_NOUN,OTHER
 иванковић	25	OTHER
 армстронга	25	PROPER_NOUN
 тиволи	25	PROPER_NOUN
@@ -66582,7 +66582,7 @@
 праисторији	24	NOUN,OTHER	праисторија
 конзули	24	NOUN,OTHER	конзул
 избегавајући	24	VERB	избегавати
-анда	24	PROPER_NOUN
+анда	24	NOUN,PROPER_NOUN,OTHER
 конан	24	OTHER
 најџел	24	OTHER
 варда	24	PROPER_NOUN
@@ -67244,7 +67244,7 @@
 обилазећи	24	VERB	обилазити
 калиновику	24	OTHER
 бадер	24	PROPER_NOUN
-орел	24	PROPER_NOUN
+орел	24	NOUN,PROPER_NOUN,OTHER
 чистка	24	NOUN,OTHER
 партенона	24	OTHER
 коринтског	24	OTHER	коринтски
@@ -71638,7 +71638,7 @@
 степ	23	OTHER
 филолошко-уметнички	23	OTHER
 оперским	23	OTHER	оперски
-нили	23	PROPER_NOUN
+нили	23	NOUN,PROPER_NOUN,OTHER
 пожељне	23	ADJECTIVE	пожељан
 сврстане	23	OTHER	сврстати
 генерисане	23	OTHER	генерисати
@@ -71844,7 +71844,7 @@
 неформалним	23	OTHER	неформалан
 увећано	23	OTHER	увећати
 анкаре	23	PROPER_NOUN
-свобода	23	PROPER_NOUN
+свобода	23	NOUN,PROPER_NOUN,OTHER
 натан	23	PROPER_NOUN
 билтена	23	NOUN,OTHER	билтен
 периодична	23	OTHER	периодичан
@@ -77207,7 +77207,7 @@
 реактаната	21	OTHER
 венског	21	ADJECTIVE	венски
 корошкем	21	OTHER
-тере	21	PROPER_NOUN
+тере	21	NOUN,PROPER_NOUN,OTHER
 лф	21	OTHER
 сердарства	21	OTHER
 миксовање	21	OTHER
@@ -84890,7 +84890,7 @@
 преки	18	OTHER	прек
 хернандез	18	OTHER
 африканац	18	PROPER_NOUN
-нена	18	PROPER_NOUN
+нена	18	NOUN,PROPER_NOUN,OTHER
 електрану	18	NOUN,OTHER	електрана
 преиначена	18	OTHER
 жан-клод	18	OTHER
@@ -85908,7 +85908,7 @@
 терман	18	PROPER_NOUN
 проруских	18	OTHER	проруски
 гонцић	18	OTHER
-тица	18	PROPER_NOUN
+тица	18	NOUN,PROPER_NOUN,OTHER
 индустријалаца	18	OTHER
 салса	18	OTHER
 чаки	18	OTHER
@@ -108205,7 +108205,7 @@
 пропан	12	NOUN,OTHER
 олујом	12	NOUN,OTHER	олуја
 пустињаци	12	NOUN,OTHER	пустињак
-тота	12	PROPER_NOUN
+тота	12	NOUN,PROPER_NOUN,OTHER
 критске	12	OTHER	критски
 бриљантно	12	OTHER	бриљантан
 сумерском	12	ADJECTIVE	сумерски
@@ -119026,7 +119026,7 @@
 свештеничких	10	OTHER	свештенички
 дисјункција	10	NOUN,OTHER
 полиноме	10	OTHER	полин
-ене	10	PROPER_NOUN
+ене	10	NOUN,PROPER_NOUN,OTHER
 хлороводоничне	10	OTHER
 раљама	10	OTHER
 битној	10	ADJECTIVE	битан
@@ -120415,7 +120415,7 @@
 подгоричког	10	OTHER	подгорички
 пенс	10	OTHER
 ливри	10	OTHER
-карон	10	PROPER_NOUN
+карон	10	NOUN,PROPER_NOUN,OTHER
 клаић	10	OTHER
 сугијама	10	OTHER
 монтирано	10	OTHER	монтирати
@@ -126058,7 +126058,7 @@
 гласинца	9	OTHER
 раковцу	9	OTHER
 кроника	9	OTHER
-фак	9	PROPER_NOUN
+фак	9	NOUN,PROPER_NOUN,OTHER
 експериментишући	9	OTHER
 духовници	9	NOUN,OTHER	духовник
 кетеринг	9	OTHER
@@ -126727,7 +126727,7 @@
 дисиденте	9	NOUN,OTHER	дисидент
 узбечке	9	OTHER	узбечки
 ескишехир	9	OTHER
-ете	9	PROPER_NOUN
+ете	9	NOUN,PROPER_NOUN,OTHER
 рогати	9	OTHER
 градоначелнике	9	NOUN,OTHER	градоначелник
 фотоелектрични	9	OTHER
@@ -129203,7 +129203,7 @@
 фам	9	OTHER
 ћирилички	9	ADJECTIVE
 оцењивању	9	OTHER
-ање	9	PROPER_NOUN
+ање	9	NOUN,PROPER_NOUN,OTHER
 ранке	9	PROPER_NOUN
 грчко-римског	9	OTHER	грчко-римски
 звончићи	9	OTHER
@@ -129967,7 +129967,7 @@
 харизме	9	OTHER
 брдар	9	OTHER
 карактерних	9	OTHER
-хава	9	PROPER_NOUN
+хава	9	NOUN,PROPER_NOUN,OTHER
 грнчарског	9	OTHER	грнчарски
 чипсет	9	OTHER
 подешене	9	OTHER	подесити
@@ -136908,7 +136908,7 @@
 херинг	8	PROPER_NOUN
 дилејни	8	OTHER
 припалу	8	OTHER
-изток	8	PROPER_NOUN
+изток	8	NOUN,PROPER_NOUN,OTHER
 џанковић	8	OTHER
 марвела	8	OTHER
 хпа	8	OTHER
@@ -143860,7 +143860,7 @@
 комплете	7	NOUN,OTHER	комплет
 патролирању	7	OTHER
 адара	7	OTHER
-суни	7	PROPER_NOUN
+суни	7	NOUN,PROPER_NOUN,OTHER
 рендија	7	PROPER_NOUN
 обрисан	7	OTHER	обрисати
 бронха	7	OTHER
@@ -146103,7 +146103,7 @@
 ренијума	7	OTHER
 телур	7	OTHER
 конфисковали	7	OTHER
-саја	7	PROPER_NOUN
+саја	7	NOUN,PROPER_NOUN,OTHER
 оспособљене	7	OTHER	оспособити
 апокрифна	7	ADJECTIVE	апокрифан
 рашчишћавање	7	OTHER
@@ -147243,7 +147243,7 @@
 хорну	7	NOUN,OTHER	хорна
 пештеру	7	OTHER
 камењара	7	OTHER
-сојка	7	PROPER_NOUN
+сојка	7	NOUN,PROPER_NOUN,OTHER
 виминацијуму	7	OTHER
 пошле	7	OTHER	поћи
 баљевац	7	OTHER
@@ -148707,7 +148707,7 @@
 паблом	7	OTHER
 нелсону	7	PROPER_NOUN
 десетоструко	7	OTHER
-тоти	7	PROPER_NOUN
+тоти	7	NOUN,PROPER_NOUN,OTHER
 ђимонди	7	OTHER
 талиб	7	OTHER
 книнџа	7	OTHER
@@ -148901,7 +148901,7 @@
 смиљане	7	OTHER
 обожење	7	OTHER
 атилије	7	OTHER
-брити	7	PROPER_NOUN
+брити	7	NOUN,PROPER_NOUN,OTHER
 нумидија	7	OTHER
 херула	7	OTHER
 сарматских	7	OTHER	сарматски
@@ -157007,7 +157007,7 @@
 свакодневици	6	NOUN,OTHER	свакодневица
 верд	6	OTHER
 ромање	6	OTHER
-морти	6	PROPER_NOUN
+морти	6	NOUN,PROPER_NOUN,OTHER
 кировској	6	OTHER
 мостобране	6	OTHER
 очерк	6	OTHER
@@ -160729,7 +160729,7 @@
 малпаис	6	OTHER
 прељубници	6	OTHER
 мирошниченко	6	OTHER
-мумин	6	PROPER_NOUN
+мумин	6	NOUN,PROPER_NOUN,OTHER
 присети	6	OTHER	присетити
 токсоплазмоза	6	OTHER
 феминизмом	6	NOUN,OTHER	феминизам
@@ -161354,7 +161354,7 @@
 чујности	6	OTHER
 партиципативне	6	OTHER
 новозаветни	6	OTHER
-суне	6	PROPER_NOUN
+суне	6	NOUN,PROPER_NOUN,OTHER
 мамун	6	OTHER
 налагали	6	OTHER
 најинтересантнијих	6	ADJECTIVE	интересантан
@@ -162256,7 +162256,7 @@
 дунђеровић	6	OTHER
 циљања	6	OTHER
 видала	6	OTHER
-агитпроп	6	PROPER_NOUN
+агитпроп	6	NOUN,PROPER_NOUN,OTHER
 белеслин	6	OTHER
 стакленици	6	NOUN,OTHER	стакленик
 тегет	6	OTHER
@@ -166589,7 +166589,7 @@
 лорина	6	PROPER_NOUN
 калиманићи	6	OTHER
 пармезан	6	OTHER
-рине	6	PROPER_NOUN
+рине	6	NOUN,PROPER_NOUN,OTHER
 чикириз	6	OTHER
 станичење	6	OTHER
 аутентификација	6	OTHER
@@ -167239,7 +167239,7 @@
 гречко	6	OTHER
 асафа	6	PROPER_NOUN
 хвостански	6	OTHER
-ефта	6	PROPER_NOUN
+ефта	6	NOUN,PROPER_NOUN,OTHER
 реорганизовани	6	OTHER	реорганизовати
 противофанзива	6	OTHER
 асуанске	6	OTHER
@@ -173200,7 +173200,7 @@
 јеј	5	OTHER
 штибар	5	OTHER
 кубека	5	OTHER
-јуси	5	PROPER_NOUN
+јуси	5	NOUN,PROPER_NOUN,OTHER
 мпус	5	OTHER
 ависпа	5	OTHER
 сенаторса	5	OTHER
@@ -175317,7 +175317,7 @@
 есхин	5	OTHER
 незнанац	5	NOUN,OTHER
 смештајним	5	ADJECTIVE	смештајни
-ити	5	PROPER_NOUN
+ити	5	NOUN,PROPER_NOUN,OTHER
 фантоми	5	NOUN,OTHER	фантом
 тароту	5	OTHER
 итератори	5	OTHER
@@ -175416,7 +175416,7 @@
 бленд	5	OTHER
 избезумљена	5	ADJECTIVE	избезумљен
 одмак	5	NOUN,OTHER
-назар	5	PROPER_NOUN
+назар	5	NOUN,PROPER_NOUN,OTHER
 солари	5	NOUN,OTHER	солар
 балашов	5	OTHER
 суседград	5	OTHER
@@ -176710,7 +176710,7 @@
 влажења	5	OTHER
 сујеверни	5	ADJECTIVE	сујеверан
 скромнија	5	ADJECTIVE	скроман
-тута	5	PROPER_NOUN
+тута	5	NOUN,PROPER_NOUN,OTHER
 хомбург	5	OTHER
 надежди	5	OTHER
 шокирало	5	OTHER	шокирати
@@ -178607,7 +178607,7 @@
 гервиг	5	OTHER
 корнилија	5	OTHER
 хелд	5	PROPER_NOUN
-тоту	5	PROPER_NOUN
+тоту	5	NOUN,PROPER_NOUN,OTHER
 горанка	5	OTHER
 слатери	5	OTHER
 стипишић	5	OTHER
@@ -182437,7 +182437,7 @@
 сабл	5	OTHER
 налепницу	5	OTHER
 калмикије	5	OTHER
-рипа	5	PROPER_NOUN
+рипа	5	NOUN,PROPER_NOUN,OTHER
 ричфилд	5	OTHER
 клавирима	5	NOUN,OTHER	клавир
 черњајева	5	OTHER
@@ -183361,7 +183361,7 @@
 ближом	5	ADJECTIVE	близак
 драженовић	5	OTHER
 тито-шубашић	5	OTHER
-драгун	5	PROPER_NOUN
+драгун	5	NOUN,PROPER_NOUN,OTHER
 пирмајер	5	OTHER
 замениће	5	OTHER	заменити
 патролирао	5	OTHER
@@ -183792,7 +183792,7 @@
 мезозоику	5	OTHER
 блекстоун	5	OTHER
 хурон	5	OTHER
-рину	5	PROPER_NOUN
+рину	5	NOUN,PROPER_NOUN,OTHER
 макмастер	5	OTHER
 биомедицине	5	OTHER
 калјумет	5	OTHER
@@ -188355,7 +188355,7 @@
 регистровану	5	OTHER	регистровати
 дебијем	5	NOUN,OTHER	деби
 диспаритета	5	OTHER
-суну	5	PROPER_NOUN
+суну	5	NOUN,PROPER_NOUN,OTHER
 нарциси	5	NOUN,OTHER	нарцис
 донија	5	OTHER
 џејем	5	OTHER
@@ -205986,7 +205986,7 @@
 људождери	4	NOUN,OTHER	људождер
 бестселеру	4	NOUN,OTHER	бестселер
 клијавац	4	OTHER
-махер	4	PROPER_NOUN
+махер	4	NOUN,PROPER_NOUN,OTHER
 одужили	4	OTHER	одужити
 криптографи	4	OTHER
 накајама	4	OTHER
@@ -209520,7 +209520,7 @@
 крављим	4	OTHER	крављи
 нко	4	OTHER
 рох	4	OTHER
-пинтар	4	PROPER_NOUN
+пинтар	4	NOUN,PROPER_NOUN,OTHER
 ћорсокака	4	NOUN,OTHER	ћорсокак
 идеализмом	4	NOUN,OTHER	идеализам
 веренику	4	NOUN,OTHER	вереник
@@ -210349,7 +210349,7 @@
 мошусна	4	OTHER	мошусни
 лимунаде	4	NOUN,OTHER	лимунада
 вуловићева	4	OTHER
-сори	4	PROPER_NOUN
+сори	4	NOUN,PROPER_NOUN,OTHER
 прекршено	4	OTHER	прекршити
 нобунагом	4	OTHER
 лимфоцитне	4	OTHER
@@ -217223,7 +217223,7 @@
 батлава	4	OTHER
 дољане	4	OTHER
 стрезовце	4	OTHER
-рини	4	PROPER_NOUN
+рини	4	NOUN,PROPER_NOUN,OTHER
 изворишним	4	OTHER	изворишни
 докмир	4	OTHER
 разглас	4	OTHER
@@ -237191,7 +237191,7 @@
 дучићи	3	OTHER
 кестењасто	3	ADJECTIVE	кестењаст
 холографија	3	OTHER
-пелц	3	PROPER_NOUN
+пелц	3	NOUN,PROPER_NOUN,OTHER
 арбус	3	OTHER
 уако	3	OTHER
 акцидената	3	OTHER
@@ -244043,7 +244043,7 @@
 жонас	3	OTHER
 енкамп	3	OTHER
 провладине	3	OTHER	провладин
-касале	3	PROPER_NOUN
+касале	3	NOUN,PROPER_NOUN,OTHER
 неплодни	3	ADJECTIVE	неплодан
 триполис	3	OTHER
 гурнуле	3	OTHER	гурнути
@@ -244263,7 +244263,7 @@
 вукоичић	3	OTHER
 јорјо	3	OTHER
 венц	3	OTHER
-фук	3	PROPER_NOUN
+фук	3	NOUN,PROPER_NOUN,OTHER
 отклониле	3	OTHER	отклонити
 алези	3	OTHER
 сцо	3	OTHER
@@ -268700,7 +268700,7 @@
 темељит	1	ADJECTIVE
 дифузивност	1	NOUN,OTHER
 трнка	1	NOUN,OTHER
-зајац	1	PROPER_NOUN
+зајац	1	NOUN,PROPER_NOUN,OTHER
 рустичан	1	ADJECTIVE
 поган	1	NOUN,ADJECTIVE
 напити	1	VERB

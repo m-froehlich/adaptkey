@@ -5,6 +5,7 @@ package de.froehlichmedia.adaptkey.dictionary
 
 import de.froehlichmedia.adaptkey.suggestion.Umlaut
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -49,6 +50,23 @@ class BundledDictionaryDataTest {
         
         // Index 4 is the 's' between "Tipp" and "til" - flagged space-ambiguous in the real device report.
         assertNull(repair.trySplit("Tippstil", setOf(4)))
+    }
+
+    @Test
+    fun `D-611 names split by chance into compound parts are PROPER_NOUN and real compounds stay plain nouns`() {
+        val byWord = DictionaryAssetParser.parseWords(read("../dictionaries/de/dict.tsv", "dictionaries/de/dict.tsv"))
+            .associateBy { it.word }
+        // "petro" + "grad" and "mich" + "elle" had passed as compounds in D-610.
+        for (name in listOf("Petrograd", "Michelle", "Murrhardt")) {
+            assertTrue(byWord.getValue(name).partsOfSpeech.contains(PartOfSpeech.PROPER_NOUN), name)
+        }
+        for (noun in listOf("Entstehungsort", "Nobelpreis", "Bart")) {
+            assertTrue(byWord.containsKey(noun), noun)
+        }
+        for (noun in listOf("Nobelpreis", "Bart", "Pfeffer")) {
+            assertFalse(byWord.getValue(noun).partsOfSpeech.contains(PartOfSpeech.PROPER_NOUN), noun)
+        }
+        assertFalse(byWord.containsKey("Hubbard"))
     }
 
     @Test

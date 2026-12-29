@@ -199,3 +199,34 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
 - **Also removed,** on the user's decision: 63 more LaTeX commands from the same formulas ("mathrm" 2727, "frac" 1643, "vec", "tfrac", "mathbb").
   "rangle" stays as a form of "rangeln", but with 2 instead of 321.
 - **Kept:** commands that are also words or usual abbreviations ("log", "cos", "arctan", "color", "right", "partial"), with their frequencies.
+
+### 2026-12-29 — Names out of the German nouns, rare names removed (D-611, D-610)
+- **Why:** the noun penalty of autocorrect can only go when the plain nouns are free of names. A census found about 7 % names, foreign words and
+  first parts of compounds from frequency 12 to 299.
+- **Cause:** the compound check of D-610 accepted splits by chance ("petro" + "grad", "mich" + "elle").
+- **Sources:** the name labels of the German Wiktionary extract and of `german-pos-dict`, for the rare names also the everyday frequencies of wordfreq.
+- **Changed,** as pack version 80: 3,610 rows became PROPER_NOUN, "Vorhinein" became OTHER. 11,778 rows are gone: names below frequency 50 that no
+  lexicon knows, "Hubbard" and 20 invented plurals such as "Fitnessen". 223,405 -> 211,627 rows. 155 word pairs went too, 35 of them left over from
+  the LaTeX commands of version 79.
+- **Decisions of the user:** rare unknown names go, well-known ones stay. That a removed name is corrected at first is fine, since AdaptKey
+  learns the few names somebody types often.
+- **Corrected before release:** "Off", "Western", "Ion", "Handling" and ten more had been taken for foreign words; a test found "Off".
+- **Kept although rare:** 244 English words and short forms one slip away from a common German word, such as "Wine". Unknown to German, "wine" would
+  have been corrected to "eine" (D-687, Foreign Near-Miss Words); a test found it.
+- **Kept on purpose:** names of inhabitants of known places, abbreviations, and first parts such as "Rettungs", which are typed in "Rettungs- und".
+- **Rule that came out of a mistake:** a word tagged as a name need not be one. Among the rows to delete were 497 real words such as
+  "Entstehungsort" and "Epithel"; a sample of the deletions has to be read before they are applied.
+- **Open:** a sample of 400 per band still shows 2 to 3 % names from frequency 50 to 299, about 1 % below.
+- **Tools:** `scratchpad/d611_*.py`, the review list is `scratchpad/d611_review_list.md`.
+
+### 2026-12-29 — The same for the other languages (D-611)
+- **Why:** the user asked to carry the German round over to the other languages and to book it in the ledger.
+- **Measured:** the 30 other downloadable languages with `name_evidence.py` and `name_round.py`; English had its own round (D-616). The sources are
+  those of D-688. Apart from three packs nearly nothing was left to do, since D-688 had sorted names with the same sources. A check against
+  the names of the other languages found only "lenin" (Turkish) and "nikolai" (Lithuanian) among the nouns.
+- **Greek,** version 76: 8,795 rare names that no source knows are gone, 157,022 -> 148,227 rows. Forms of known names stay.
+- **Turkish,** version 76: 775 rare names are gone, 709,566 -> 708,791 rows. Ten words such as "almas" no longer get a capital by force, "lenin" does.
+- **Serbian,** version 75: 59 words such as "свобода" and "зајац" were tagged as names only and got a capital by force; now they may be written small.
+- **Ledger:** Q18 is `x` for Greek, Turkish and Serbian and `n` (measured clean) for the other 27. So Q18 is no longer missing anywhere.
+- **Not applied:** the proposal to make "l'amour" or "dell'arte" names. The sources know only the surname "L'Amour", the elided word is an ordinary one.
+- **Not checked by a speaker:** the Greek, Turkish and Serbian lists were only read in samples by the session.

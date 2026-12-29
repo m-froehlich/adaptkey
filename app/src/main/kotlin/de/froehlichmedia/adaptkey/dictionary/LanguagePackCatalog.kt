@@ -78,8 +78,9 @@ object LanguagePackCatalog {
     // booked Q10 (the confusables audit - zero silent pairs outside the curated blacklist),
     // widening it once more. D-589: German booked Q17 (the verb-tail purge), widening it again.
     // D-610: German booked Q18 (the plain-NOUN proper-name/brand purge), widening it again.
+    // D-611: Q18 is gone again, every other language has it booked or was measured clean.
     val DEFAULT_CORE_MISSING: Set<String> =
-        setOf("Q01", "Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14", "Q17", "Q18")
+        setOf("Q01", "Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14", "Q17")
     
     /**
      * D-600: the bundled English dictionary's [Entry.coreMissing] analogue - English has no [Entry]
@@ -709,7 +710,9 @@ object LanguagePackCatalog {
             // D-696: 14,950 everyday words that were missing, so that autocorrect changed them ("drinnen" to "dringen"). Numbers and
             // decisions: `AdaptKey-Dictionary.md`. Version 77 adds "Zwischenstand", version 78 "Zwischensumme" and
             // "Bearbeitungsstand". Version 79 raises "LLM" and removes 64 LaTeX commands such as "lim".
-            version = 79,
+            // D-611: version 80 moves 3,610 names and foreign words out of the plain nouns and removes 11,778 rare names
+            // that no lexicon knows. Numbers and decisions: `AdaptKey-Dictionary.md`.
+            version = 80,
             quality = 68,
             dataLevel = LanguagePackDataLevel.WORD_FORMS,
             // D-600: German is the base-notice reference - it has every German-booked core class by
@@ -850,8 +853,9 @@ object LanguagePackCatalog {
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
-            version = 75,
-            quality = 34,
+            // D-611: version 76 removes 8,795 rare names that no source knows. Numbers: `AdaptKey-Dictionary.md`.
+            version = 76,
+            quality = 38,
             dataLevel = LanguagePackDataLevel.WORD_FORMS,
             // D-600: Greek has the Q01 noise sweep (D-425/D-426) but none of the other German-booked
             // core classes - its notice set is the reference minus Q01 (the default would overstate
@@ -859,7 +863,8 @@ object LanguagePackCatalog {
             // booked it. D-586: the reference widened by Q10 (the confusables audit), ditto.
             // D-589: the reference widened by Q17 (the verb-tail purge), ditto.
             // D-610: the reference widened by Q18 (the plain-NOUN proper-name/brand purge), ditto.
-            coreMissing = setOf("Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14", "Q17", "Q18")
+            // D-611: Greek has booked Q18.
+            coreMissing = setOf("Q02", "Q07", "Q08", "Q09", "Q10", "Q11", "Q12", "Q14", "Q17")
         ),
         Entry(
             Language.FRENCH,
@@ -1689,8 +1694,9 @@ object LanguagePackCatalog {
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
-            version = 75,
-            quality = 30,
+            // D-611: version 76 removes 775 rare names that no source knows, and ten words no longer get a capital. Numbers: `AdaptKey-Dictionary.md`.
+            version = 76,
+            quality = 34,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(
@@ -3518,8 +3524,9 @@ object LanguagePackCatalog {
             // `LanguagePackCatalog` version 1 -> 2. Data-only; no Kotlin touched.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 74,
-            quality = 29,
+            // D-611: version 75 lets 59 words such as "свобода" that were taken for names keep their small letter. Numbers: `AdaptKey-Dictionary.md`.
+            version = 75,
+            quality = 33,
             dataLevel = LanguagePackDataLevel.WORD_FORMS
         ),
         Entry(

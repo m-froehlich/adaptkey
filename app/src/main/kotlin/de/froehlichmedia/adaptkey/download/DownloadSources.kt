@@ -39,15 +39,15 @@ object DownloadSources {
     
     /** The language packs. The checksums are written by `dictionaries/pack_checksum.py`. */
     val PACKS: Map<Language, Download> = mapOf(
-        Language.GERMAN to pack("de", "8316f5dda8f9d10c1d9ffd8216bb81d8a9055227aa353b4ac3a3d1967be80969"),
-        Language.GREEK to pack("el", "86c4f3a4901bb24e7bf00163f253b9744cfde20a12bdce2582b99739cf8d31da"),
+        Language.GERMAN to pack("de", "eb80d8f7fc850d6a4aacce95ce7c25980251f311cc0106edab5d190ad56dc37e"),
+        Language.GREEK to pack("el", "052f4c86518e374589d2472ff9c98b3f330b77c865a5879f6aa06cd790097498"),
         Language.FRENCH to pack("fr", "6614bff148e91907d70cd56816466ea5eb1165c7d6c8fe227c59c01e46529ebe"),
         Language.SPANISH to pack("es", "d1995f984d0ebdc965cf3d3bee075c079115fc9d29a277c710a0666d31468955"),
         Language.PORTUGUESE to pack("pt", "1b15346b3ac8396d9c75f77ce17f6472375b5f7b44aa6cf65feba07c59375e4e"),
         Language.ITALIAN to pack("it", "9c83c6c1b5b8ea9d46998492645429c380079e1c70699b0a08fd4e7e6cc89bb4"),
         Language.DUTCH to pack("nl", "166c6604d0ec04464256d75507efc4cc529a402a92fb822a5784f8505ad3ae1b"),
         Language.POLISH to pack("pl", "e040cba6cc451bfffe3e9a61a9e822deac627f0840bdc3f64c9853d16d12c0e6"),
-        Language.TURKISH to pack("tr", "037e54b7d5d792c1ec7faf24f201e5d20e559145f582d02d7ea1b060b6335db1"),
+        Language.TURKISH to pack("tr", "de8e825fedbf08eb40833244e998cf025276a92479c9654b2ed6ed2a1780ea2f"),
         Language.SWEDISH to pack("sv", "af152537657a029f32a6a9db4b683050c4176ab7cb2c46e12ed9c366359428bf"),
         Language.NORWEGIAN to pack("nb", "8f9cb47d96b137ee82863cb1663dcb8ce6b01dd253d966bc5c1df156540dc491"),
         Language.DANISH to pack("da", "5ac032a77392673c44a4d0edb385a332de341514466c5b1dddb7c464a81daa3c"),
@@ -65,7 +65,7 @@ object DownloadSources {
         Language.INDONESIAN to pack("id", "effe85862e1aa72cfb9ea788b9c94ec4fd39f574abb8976ee77c62020e0e757b"),
         Language.SWAHILI to pack("sw", "d5a4907dda1bd2681471eaba66bd153ab27999b5a1caed0b6398baeb2ef961df"),
         Language.TAGALOG to pack("tl", "823421f2ffbcbdecc659db3226ebc7341c5c4c645089553bae575d6a6f0f4a5a"),
-        Language.SERBIAN to pack("sr", "522b5b20df0d3f6676f6cbc39e8cb508fff5f7d3601999567d64801773406959"),
+        Language.SERBIAN to pack("sr", "ca30f47c18a51e0e126b9ce0c2ed2986b3712f5eeb2d262d4d61c70a536ab2e2"),
         Language.RUSSIAN to pack("ru", "5cb34c6b2d3f980245b9fa1ac766c56a005c855b0c6f57977d7468a8b09dcc9c"),
         Language.UKRAINIAN to pack("uk", "6a3c47e55a15ae5f5888766a7526c90e606b47b5025a31ca8d2a3bf01017f040"),
         Language.AZERBAIJANI to pack("az", "895be95b18cb74e8e5f129805f8c50a45ad0acbc716b166d80f6ae5093bf679b"),

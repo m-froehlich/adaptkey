@@ -679,6 +679,22 @@ whose plain-NOUN class is smaller books less work - the procedure counts, not th
 Reference: de's D-610 (116,389 rows: 93,308 proven keep, 20,637 retag, 1,364 tag fixes, 112
 renames, 968 drops + 59 orphan-lemma followups; 184,223 -> 183,195 rows; bigram 78,254 -> 77,746).
 
+**The second pass and the other languages (D-611).** The compound shield above lets names through that split into words by
+chance ("Petrograd" = petro + grad). Ask the sources for the label "name" instead: the German Wiktionary extract and
+`german-pos-dict` have it. Outside German nouns are written small, so the class looks different: names carry the tag PROPER_NOUN,
+and that tag forces a capital. So a word only gets it if the sources know it as a name and nothing else, never for want of
+evidence. Run in `dictionaries/`:
+
+1. `name_evidence.py <code>` reads what the sources say about every word (name, word, capital) into `dumps/<code>/`.
+2. `name_round.py <code>` shows the changes, read `dumps/<code>/name_round.tsv`. It deletes names below frequency 50 that no source and no
+   everyday language knows and that are no form of a known name. Decisions by hand go to `<code>/round_exceptions.tsv`.
+3. `name_round.py --write <code>`, then `repair_links.py`, `quality_gate.py` and `build_pack.py`.
+
+**`n` cells:** a language is measured clean if the sources find no name among its nouns, no rare unknown names, and
+the nouns no source knows are not known as names to other languages either. On 2026-12-29 that held for all but Greek, Turkish and
+Serbian, since D-688 had already sorted names with the same sources. Up to three stray words per language were left alone.
+A new language books `x` only after an own round.
+
 #### Q19 to Q25 — word families, frequencies, spelling and vocabulary (D-688)
 Seven classes that are worked through in one go, because they share their sources and tools. Reference: German, plan
 `dictionary-word-forms.md`, which also has all numbers. **`language_round.py <code>` runs all steps in the right order**, always from

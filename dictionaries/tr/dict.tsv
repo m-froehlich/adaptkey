@@ -17853,7 +17853,7 @@ değildin	193	NOUN,OTHER	değil
 error	193	NOUN,OTHER
 geçebilirsiniz	193	VERB	geçmek
 göremiyoruz	193	VERB	görmek
-lenin	193	NOUN,OTHER	le
+lenin	193	PROPER_NOUN	le
 olurda	193	NOUN,OTHER
 oturduk	193	VERB	oturmak
 saatlerdir	193	NOUN,OTHER	saat
@@ -77322,7 +77322,6 @@ döşeli	49	ADJECTIVE
 klibiyle	49	OTHER
 rakiplere	49	OTHER
 tanesinde	49	OTHER
-ılısu	49	PROPER_NOUN
 linkedın	49	OTHER
 bitleri	49	NOUN,OTHER	bitler
 mayası	49	NOUN,OTHER	maya
@@ -84271,7 +84270,6 @@ doomsday	47	OTHER
 gökler	47	NOUN,PROPER_NOUN	gök
 tcl	47	OTHER
 yırtıcılar	47	NOUN,OTHER
-doran	47	PROPER_NOUN
 çevrecilik	47	NOUN,OTHER
 alımları	47	NOUN,OTHER	alım
 planladılar	47	OTHER	planlamak
@@ -90657,7 +90655,6 @@ tanıtılır	45	VERB	tanıtılmak
 yanlılığı	45	NOUN,OTHER	yanlılık
 pazardaki	45	OTHER
 asar-ı	45	OTHER
-cav	45	PROPER_NOUN
 akrabalığı	45	NOUN,OTHER	akrabalık
 elindedir	45	OTHER
 ayrılıyordu	45	VERB	ayrılmak
@@ -93165,7 +93162,6 @@ dynamo	44	OTHER
 forster	44	OTHER
 tatarlar	44	NOUN,PROPER_NOUN	tatar
 romalıları	44	PROPER_NOUN
-turku	44	PROPER_NOUN
 uruk	44	NOUN,OTHER
 roh	44	OTHER
 opus	44	NOUN,OTHER
@@ -93320,7 +93316,6 @@ mccann	44	OTHER
 laporte	44	OTHER
 oluşturmaktadırlar	44	OTHER	oluşturmak
 erdirildi	44	OTHER
-yul	44	PROPER_NOUN
 karşılanmadı	44	VERB	karşılanmak
 açıklanmasının	44	OTHER	açıklanmak
 kelsey	44	OTHER
@@ -95627,7 +95622,6 @@ museo	43	OTHER
 lovb	43	OTHER
 avrupası	43	OTHER
 makao	43	PROPER_NOUN
-beker	43	PROPER_NOUN
 perm	43	OTHER
 assassin	43	OTHER
 seoul	43	OTHER
@@ -96298,7 +96292,6 @@ zimbabveli	43	OTHER
 şenocak	43	PROPER_NOUN
 alen	43	OTHER
 boksördür	43	OTHER
-tural	43	PROPER_NOUN
 ladislav	43	OTHER
 bennington	43	OTHER
 valverde	43	OTHER
@@ -96329,7 +96322,6 @@ idamından	43	NOUN,OTHER	idam
 coronado	43	OTHER
 banca	43	OTHER
 sada	43	NOUN,OTHER
-talay	43	PROPER_NOUN
 çalıştayı	43	NOUN,OTHER	çalıştay
 ancelotti	43	OTHER
 dayanmayan	43	OTHER	dayanmak
@@ -99966,7 +99958,6 @@ kayaç	42	NOUN,OTHER
 ceres	42	PROPER_NOUN
 rainer	42	OTHER
 izotop	42	ADJECTIVE
-artur	42	PROPER_NOUN
 boemondo	42	OTHER
 digor	42	PROPER_NOUN
 avlanırken	42	OTHER	avlanmak
@@ -100678,7 +100669,6 @@ sinemacılar	42	NOUN,OTHER	sinemacı
 tekrarlayarak	42	OTHER	tekrarlamak
 bener	42	PROPER_NOUN
 jimmie	42	OTHER
-bilig	42	PROPER_NOUN
 makamların	42	OTHER
 alanıydı	42	OTHER
 duyular	42	NOUN,OTHER	duyu
@@ -103922,7 +103912,6 @@ efsanelerinde	41	OTHER
 tanıtarak	41	OTHER	tanıtmak
 çarpımının	41	NOUN,OTHER	çarpım
 dolaştığı	41	OTHER	dolaşmak
-baga	41	PROPER_NOUN
 kurtiz	41	OTHER
 girilirken	41	OTHER	girilmek
 önbelleğe	41	NOUN,OTHER	önbellek
@@ -108417,7 +108406,6 @@ nitelendirildi	40	OTHER	nitelendirilmek
 gagarin	40	OTHER
 aleksandra	40	OTHER
 sadr	40	OTHER
-ıba	40	PROPER_NOUN
 fsv	40	OTHER
 consadole	40	OTHER
 hollyhock	40	OTHER
@@ -109471,7 +109459,6 @@ oynayanlar	40	OTHER	oynamak
 etaptan	40	OTHER
 esinlenmiş	40	OTHER	esinlenmek
 skorunu	40	OTHER
-ağırbaş	40	PROPER_NOUN
 klu	40	OTHER
 konglomera	40	NOUN,OTHER
 adf	40	OTHER
@@ -114792,7 +114779,6 @@ yarışmacısı	39	OTHER
 erskine	39	OTHER
 zlatko	39	OTHER
 lillard	39	OTHER
-celasun	39	PROPER_NOUN
 bili	39	NOUN,OTHER
 jong-un	39	OTHER
 potomac	39	OTHER
@@ -114812,7 +114798,6 @@ villanueva	39	OTHER
 arpacık	39	NOUN,OTHER
 cong	39	OTHER
 misha	39	OTHER
-erez	39	PROPER_NOUN
 belgrano	39	OTHER
 zaferlerini	39	NOUN,OTHER	zafer
 cod	39	OTHER
@@ -115340,7 +115325,6 @@ fabiano	39	OTHER
 bruegel	39	OTHER
 engizisyonu	39	NOUN,OTHER	engizisyon
 kaşan	39	NOUN,OTHER
-kaydu	39	PROPER_NOUN
 rla	39	OTHER
 pulur	39	OTHER
 opeth	39	OTHER
@@ -119664,7 +119648,6 @@ ordusundaki	38	OTHER
 vaucluse	38	OTHER
 sturm	38	OTHER
 tucson	38	OTHER
-erboğa	38	PROPER_NOUN
 melton	38	OTHER
 sapiens	38	OTHER
 ilhakı	38	OTHER
@@ -120764,7 +120747,6 @@ gurlular	38	OTHER
 etkileşimlerinin	38	NOUN,OTHER	etkileşim
 rouse	38	OTHER
 bahçelerinin	38	NOUN,OTHER	bahçe
-evcimik	38	PROPER_NOUN
 şiddetsiz	38	OTHER
 ilgazi	38	PROPER_NOUN
 değerlendirmelerde	38	OTHER
@@ -126752,7 +126734,7 @@ prom	37	OTHER
 veliko	37	OTHER
 butan	37	PROPER_NOUN
 eba	37	NOUN,OTHER
-almas	37	PROPER_NOUN
+almas	37	NOUN,PROPER_NOUN,OTHER
 ındigenous	37	OTHER
 raytheon	37	OTHER
 sportive	37	OTHER
@@ -137607,7 +137589,6 @@ bamya	35	NOUN,OTHER
 karacahisar	35	PROPER_NOUN
 mahallelerini	35	NOUN,OTHER	mahalle
 ilerlemekte	35	OTHER	ilerlemek
-aşur	35	PROPER_NOUN
 feldspat	35	NOUN,OTHER
 sergilerin	35	OTHER
 anıtıdır	35	OTHER
@@ -143458,7 +143439,7 @@ judocu	34	NOUN,OTHER
 tının	34	NOUN,OTHER	tın
 gösteremedi	34	OTHER	göstermek
 asteroitlerin	34	NOUN,OTHER	asteroit
-yam	34	PROPER_NOUN
+yam	34	NOUN,PROPER_NOUN,OTHER
 sürümüyle	34	OTHER
 genomu	34	NOUN,OTHER	genom
 demirciler	34	NOUN,PROPER_NOUN	demirci
@@ -143608,7 +143589,6 @@ traor	34	OTHER
 haim	34	OTHER
 repin	34	OTHER
 dachau	34	OTHER
-teymur	34	PROPER_NOUN
 oyuncuydu	34	OTHER
 revizyonist	34	NOUN,OTHER
 starship	34	OTHER
@@ -144151,7 +144131,6 @@ koçluğunu	34	OTHER
 emeritus	34	OTHER
 splash	34	OTHER
 şalpazarı	34	PROPER_NOUN
-bod	34	PROPER_NOUN
 kubok	34	OTHER
 tanacetum	34	OTHER
 alianza	34	OTHER
@@ -144355,7 +144334,6 @@ janos	34	OTHER
 kazaların	34	NOUN,OTHER	kaza
 iscehisar	34	PROPER_NOUN
 dassin	34	OTHER
-besen	34	PROPER_NOUN
 jari	34	OTHER
 hınçak	34	OTHER
 killa	34	OTHER
@@ -144552,7 +144530,6 @@ kaynaşması	34	OTHER	kaynaşmak
 tıpatıp	34	OTHER
 retikulum	34	OTHER
 halihazırdaki	34	OTHER
-udur	34	PROPER_NOUN
 çizilmesi	34	OTHER	çizilmek
 kırmızı-beyaz	34	OTHER
 transandantal	34	ADJECTIVE
@@ -145437,7 +145414,6 @@ izomeri	34	NOUN,OTHER
 dizinleri	34	OTHER
 bitirenler	34	OTHER	bitirmek
 konuşmaktadırlar	34	OTHER	konuşmak
-bumin	34	PROPER_NOUN
 görevlerle	34	OTHER
 germinal	34	OTHER
 itmek	34	VERB
@@ -150670,7 +150646,6 @@ kontrpuan	33	NOUN,OTHER
 başlığa	33	NOUN,OTHER	başlık
 pilotuydu	33	OTHER
 flamsteed	33	OTHER
-buka	33	PROPER_NOUN
 vericileri	33	NOUN,OTHER	verici
 müzecilik	33	ADJECTIVE
 kaçınılmalıdır	33	OTHER
@@ -150776,7 +150751,6 @@ luger	33	OTHER
 boksörü	33	NOUN,OTHER	boksör
 iskemi	33	NOUN,OTHER
 uzaklaştırılmıştır	33	OTHER	uzaklaştırılmak
-ergil	33	PROPER_NOUN
 yürümüştür	33	OTHER	yürümek
 hendeği	33	NOUN,OTHER	hendek
 culkin	33	OTHER
@@ -153894,7 +153868,6 @@ tanguy	32	OTHER
 reddederken	32	OTHER	reddetmek
 çekiminden	32	NOUN,OTHER	çekim
 çambel	32	PROPER_NOUN
-bugay	32	PROPER_NOUN
 tekelioğlu	32	PROPER_NOUN
 kolombo	32	OTHER
 solucanı	32	NOUN,OTHER	solucan
@@ -154253,7 +154226,6 @@ tullio	32	OTHER
 valo	32	OTHER
 reedus	32	OTHER
 muvahhit	32	ADJECTIVE
-kuruç	32	PROPER_NOUN
 emden	32	OTHER
 nalbantoğlu	32	PROPER_NOUN
 korcan	32	OTHER
@@ -156887,7 +156859,6 @@ darbede	31	NOUN,OTHER	darbe
 bulgurlu	31	ADJECTIVE
 herold	31	OTHER
 shogun	31	OTHER
-kalmuk	31	PROPER_NOUN
 reçber	31	PROPER_NOUN
 savunuculuğunu	31	OTHER
 kazanılabilir	31	OTHER	kazanılmak
@@ -157037,7 +157008,6 @@ akçaağacı	31	NOUN,OTHER	akçaağaç
 alata	31	OTHER
 ürer	31	VERB	üremek
 aletle	31	OTHER
-toga	31	PROPER_NOUN
 zucker	31	OTHER
 savaştığını	31	OTHER	savaşmak
 kliği	31	NOUN,OTHER	klik
@@ -157468,7 +157438,6 @@ variola	31	OTHER
 arsinspor	31	OTHER
 ıslay	31	OTHER
 sub-zero	31	OTHER
-alka	31	PROPER_NOUN
 lıner	31	OTHER
 patrikios	31	OTHER
 lyrae	31	OTHER
@@ -158948,7 +158917,6 @@ insularis	30	OTHER
 götürülmesi	30	OTHER	götürülmek
 crunch	30	OTHER
 populus	30	OTHER
-böri	30	PROPER_NOUN
 iyle	30	OTHER
 busra	30	OTHER
 eşcinselliğe	30	OTHER
@@ -159960,7 +159928,6 @@ taahhüdü	30	OTHER
 buffett	30	OTHER
 vitaminleri	30	OTHER
 rfen	30	OTHER
-toku	30	PROPER_NOUN
 alegorisi	30	OTHER
 imparatordan	30	NOUN,OTHER	imparator
 apec	30	OTHER
@@ -164411,7 +164378,6 @@ uçabilen	28	OTHER	uçmak
 somers	28	OTHER
 ekinler	28	NOUN,OTHER	ekin
 rind	28	OTHER
-tapduk	28	PROPER_NOUN
 komiserler	28	NOUN,OTHER	komiser
 antonina	28	OTHER
 şebekeleri	28	OTHER
@@ -164807,7 +164773,6 @@ noli	28	OTHER
 üzümcü	28	NOUN,OTHER
 galle	28	OTHER
 rüçhan	28	NOUN,OTHER
-tilmaç	28	PROPER_NOUN
 lasalle	28	OTHER
 pekuysal	28	OTHER
 eskihisar	28	PROPER_NOUN
@@ -164822,7 +164787,6 @@ tekniker	28	NOUN,OTHER
 huggins	28	OTHER
 gees	28	OTHER
 jeroen	28	OTHER
-arkun	28	PROPER_NOUN
 simsarı	28	NOUN,OTHER	simsar
 honshu	28	OTHER
 tudeh	28	OTHER
@@ -165281,7 +165245,6 @@ reece	28	OTHER
 stevan	28	OTHER
 baez	28	OTHER
 bonheur	28	OTHER
-berge	28	PROPER_NOUN
 borja	28	OTHER
 reddetmesiyle	28	OTHER	reddetmek
 mombasa	28	OTHER
@@ -170593,7 +170556,6 @@ highbury	26	OTHER
 biggs	26	OTHER
 kümelenmiş	26	OTHER
 abdo	26	OTHER
-yonat	26	PROPER_NOUN
 koalisyonuna	26	OTHER
 saip	26	PROPER_NOUN
 hanke	26	OTHER
@@ -173180,7 +173142,6 @@ medreselerin	25	OTHER
 tepelerinden	25	NOUN,OTHER	tepe
 olunduğu	25	OTHER	olunmak
 sikkelerinin	25	OTHER
-ıhlara	25	PROPER_NOUN
 zayıflamıştı	25	VERB	zayıflamak
 kızılhisar	25	PROPER_NOUN
 göründüğünden	25	OTHER	görünmek
@@ -173941,7 +173902,6 @@ yuvalı	25	ADJECTIVE
 doriath	25	OTHER
 platinyum	25	OTHER
 bauru	25	OTHER
-oyrat	25	PROPER_NOUN
 schott	25	OTHER
 lemur	25	NOUN,OTHER
 harrogate	25	OTHER
@@ -182225,7 +182185,6 @@ medellin	23	OTHER
 katlettiler	23	OTHER	katletmek
 fugger	23	OTHER
 özdenören	23	OTHER
-erem	23	PROPER_NOUN
 shimada	23	OTHER
 aleksis	23	OTHER
 alon	23	OTHER
@@ -183855,7 +183814,6 @@ slovenska	23	OTHER
 kengo	23	OTHER
 godiva	23	OTHER
 pori	23	OTHER
-amul	23	PROPER_NOUN
 hmac	23	OTHER
 ogpu	23	OTHER
 national-football-teams	23	OTHER
@@ -184235,7 +184193,6 @@ tumba	23	NOUN,OTHER
 bolaman	23	PROPER_NOUN
 operayı	23	NOUN,OTHER	opera
 nestorius	23	OTHER
-kanak	23	PROPER_NOUN
 ebegümeci	23	NOUN,OTHER
 oluşturduktan	23	OTHER	oluşturmak
 öldürmüşlerdir	23	OTHER	öldürmek
@@ -187005,7 +186962,6 @@ mürid	22	OTHER
 yayınlanıyordu	22	OTHER	yayınlanmak
 zindanı	22	NOUN,OTHER	zindan
 luster	22	OTHER
-artuç	22	PROPER_NOUN
 feribotlar	22	NOUN,OTHER	feribot
 bulunmazlar	22	VERB	bulunmak
 dalgalanması	22	NOUN,OTHER	dalgalanma
@@ -188814,7 +188770,6 @@ oturmasına	22	NOUN,OTHER	oturmak
 sınırlamayı	22	NOUN,OTHER	sınırlama
 sunmasını	22	NOUN,OTHER	sunmak
 edinmişlerdir	22	OTHER	edinmek
-anat	22	PROPER_NOUN
 girebilmesi	22	OTHER	girmek
 mizahçı	22	NOUN,OTHER
 çizgilik	22	NOUN,OTHER
@@ -189073,7 +189028,6 @@ gelinir	22	VERB	gelinmek
 tonks	22	OTHER
 lojmanları	22	OTHER
 bıs	22	OTHER
-laozi	22	PROPER_NOUN
 zaferiydi	22	OTHER
 bozunum	22	OTHER
 americano	22	OTHER
@@ -189381,7 +189335,6 @@ yöneteceğini	22	OTHER	yönetmek
 ortaöğretimini	22	OTHER
 valor	22	OTHER
 atışa	22	OTHER	atmak
-ıla	22	PROPER_NOUN
 yiv	22	NOUN,OTHER
 ogeday	22	OTHER
 silly	22	OTHER
@@ -191871,7 +191824,6 @@ bakumatsu	21	OTHER
 vikontu	21	OTHER
 halkbilimci	21	OTHER
 el-şeyh	21	OTHER
-ışılay	21	PROPER_NOUN
 loughlin	21	OTHER
 tanburi	21	OTHER
 favorilerinden	21	OTHER
@@ -196042,7 +195994,6 @@ tabyaları	20	OTHER
 lightfoot	20	OTHER
 cezalandırılmasına	20	OTHER	cezalandırılmak
 orsi	20	OTHER
-erçin	20	PROPER_NOUN
 erişebildiği	20	OTHER	erişmek
 yazışmalarını	20	OTHER
 inkılabı	20	NOUN,OTHER	inkılap
@@ -196352,7 +196303,6 @@ kapmaca	20	ADJECTIVE
 border-collapse	20	OTHER
 trelleborg	20	OTHER
 atabay	20	PROPER_NOUN
-katun	20	PROPER_NOUN
 basler	20	OTHER
 gücer	20	PROPER_NOUN
 lms	20	OTHER
@@ -198760,7 +198710,6 @@ urart	20	OTHER
 yengeci	20	NOUN,OTHER	yengeç
 aranjesi	20	OTHER
 başhekimliği	20	NOUN,OTHER	başhekimlik
-toğrul	20	PROPER_NOUN
 ırakli	20	OTHER
 foliküler	20	OTHER
 samice	20	OTHER
@@ -204258,7 +204207,6 @@ asileri	19	OTHER
 adete	19	NOUN,OTHER	adet
 düy	19	OTHER
 hizmetiyle	19	OTHER
-börklüce	19	PROPER_NOUN
 kuzeydoğu-güneybatı	19	OTHER
 dokuzuncusu	19	OTHER
 miyane	19	OTHER
@@ -210090,7 +210038,6 @@ morro	18	OTHER
 mcbeal	18	OTHER
 bechdel	18	OTHER
 melikov	18	OTHER
-yınal	18	PROPER_NOUN
 dard	18	OTHER
 paskeviç	18	OTHER
 alesia	18	OTHER
@@ -214309,7 +214256,6 @@ nanotüpler	17	OTHER
 ersever	17	OTHER
 tinbergen	17	OTHER
 mladi	17	OTHER
-buga	17	PROPER_NOUN
 samedov	17	OTHER
 breslin	17	OTHER
 sakininin	17	OTHER
@@ -214407,7 +214353,6 @@ francesc	17	OTHER
 ertelenmesini	17	OTHER	ertelenmek
 perran	17	OTHER
 dizeyi	17	NOUN,OTHER	dize
-tabgaç	17	PROPER_NOUN
 atayabilir	17	OTHER	atamak
 hili	17	OTHER
 kuyruktan	17	OTHER
@@ -215806,7 +215751,6 @@ muhabiridir	17	OTHER
 evrimleşti	17	OTHER
 transferden	17	OTHER
 gürkaynak	17	PROPER_NOUN
-kızılarslan	17	PROPER_NOUN
 cauchy-riemann	17	OTHER
 aulis	17	OTHER
 sönme	17	NOUN,VERB	sönmek
@@ -215910,7 +215854,6 @@ gişesinde	17	OTHER
 satışlardan	17	OTHER	satmak
 bestelemek	17	VERB
 untouchables	17	OTHER
-mergen	17	PROPER_NOUN
 bilineer	17	OTHER
 habe	17	OTHER
 glutamin	17	OTHER
@@ -216454,7 +216397,6 @@ algıya	17	NOUN,OTHER	algı
 dinleyicilerle	17	OTHER
 görevliyken	17	OTHER
 despotik	17	ADJECTIVE
-tulga	17	PROPER_NOUN
 astm	17	OTHER
 kalıplarına	17	NOUN,OTHER	kalıp
 devresine	17	OTHER
@@ -216994,7 +216936,6 @@ stratovolkan	17	OTHER
 mattersburg	17	OTHER
 zombiye	17	NOUN,OTHER	zombi
 rakiplerle	17	OTHER
-anuş	17	PROPER_NOUN
 bushmills	17	OTHER
 freude	17	OTHER
 pygmaeus	17	OTHER
@@ -217231,7 +217172,6 @@ tavandaki	17	OTHER
 halina	17	OTHER
 noboru	17	OTHER
 soriano	17	OTHER
-yunt	17	PROPER_NOUN
 iskeleleri	17	OTHER
 kompleksteki	17	OTHER
 söylemezoğlu	17	OTHER
@@ -221791,7 +221731,6 @@ ayakkabıcı	16	NOUN,OTHER
 tehliryan	16	OTHER
 şirince	16	PROPER_NOUN
 güvenpark	16	OTHER
-bayur	16	PROPER_NOUN
 klaas	16	OTHER
 baruthane	16	NOUN,OTHER
 paragon	16	OTHER
@@ -221820,7 +221759,6 @@ karahıtaylar	16	PROPER_NOUN
 yeoh	16	OTHER
 mkp	16	OTHER
 dihedral	16	OTHER
-bür	16	PROPER_NOUN
 taşımacılığın	16	OTHER
 negredo	16	OTHER
 dieudonn	16	OTHER
@@ -222899,7 +222837,6 @@ sözleşmelerine	16	NOUN,OTHER	sözleşme
 tanta	16	OTHER
 alphen	16	OTHER
 yusa	16	OTHER	yumak
-budan	16	PROPER_NOUN
 massenet	16	OTHER
 senta	16	OTHER
 hudal	16	OTHER
@@ -222962,7 +222899,6 @@ küçükkaya	16	PROPER_NOUN
 desteklemiyor	16	OTHER	desteklemek
 hanedanlığında	16	OTHER
 cenevizlilere	16	OTHER
-ılıpınar	16	PROPER_NOUN
 zangezur	16	OTHER
 sıkıştırılmamış	16	OTHER	sıkıştırılmak
 lieben	16	OTHER
@@ -223220,7 +223156,6 @@ liturji	16	OTHER
 afgani	16	OTHER
 şutları	16	OTHER
 durmasından	16	OTHER	durmak
-bukan	16	PROPER_NOUN
 tasvirlerde	16	NOUN,OTHER	tasvir
 interferometre	16	NOUN,OTHER
 kurbağaların	16	NOUN,OTHER	kurbağa
@@ -226948,7 +226883,6 @@ maldanidae	15	OTHER
 pauropodidae	15	OTHER
 ponerini	15	OTHER
 payava	15	OTHER
-börte	15	PROPER_NOUN
 yaklaştıkları	15	OTHER	yaklaşmak
 arzusunda	15	OTHER
 yurtlarında	15	OTHER
@@ -228433,7 +228367,6 @@ ketta	15	OTHER
 urartuca	15	OTHER
 eratalay	15	OTHER
 alço	15	OTHER
-atala	15	PROPER_NOUN
 shira	15	OTHER
 eigen	15	OTHER
 chitose	15	OTHER
@@ -229230,7 +229163,6 @@ kısmeti	15	OTHER
 suçlularla	15	OTHER
 saur	15	OTHER
 pauciflora	15	OTHER
-kürboğa	15	PROPER_NOUN
 leones	15	OTHER
 caterham	15	OTHER
 vrov	15	OTHER
@@ -230500,7 +230432,6 @@ tof	15	OTHER
 rocking	15	OTHER
 reichsgau	15	OTHER
 j-zempl	15	OTHER
-tokta	15	PROPER_NOUN
 fouilles	15	OTHER
 saldırısıydı	15	OTHER
 nettuno	15	OTHER
@@ -235229,7 +235160,6 @@ kommando	14	OTHER
 chıp	14	OTHER
 hosea	14	OTHER
 filomena	14	OTHER
-tirek	14	PROPER_NOUN
 cucumis	14	OTHER
 tile	14	OTHER
 koalisyonda	14	OTHER
@@ -235597,7 +235527,6 @@ tanımlanırsa	14	OTHER	tanımlanmak
 yapılanmalar	14	NOUN,OTHER	yapılanma
 başmühendis	14	NOUN,OTHER
 bankalararası	14	OTHER
-bitig	14	PROPER_NOUN
 ünlüyle	14	OTHER
 oyan	14	NOUN,OTHER	oymak
 toharca	14	PROPER_NOUN
@@ -235810,7 +235739,6 @@ folies	14	OTHER
 varley	14	OTHER
 uranyumu	14	NOUN,OTHER	uranyum
 danko	14	OTHER
-konat	14	PROPER_NOUN
 mieszko	14	OTHER
 semtlere	14	NOUN,OTHER	semt
 etkinliklerdir	14	OTHER
@@ -236367,7 +236295,6 @@ rusya-türkiye	14	OTHER
 çiçekçilik	14	NOUN,OTHER
 öldürülmekten	14	OTHER	öldürülmek
 virajın	14	NOUN,OTHER	viraj
-bangu	14	PROPER_NOUN
 narodnik	14	OTHER
 numuneyi	14	NOUN,OTHER	numune
 efendisidir	14	OTHER
@@ -236665,7 +236592,6 @@ malhotra	14	OTHER
 saintes	14	OTHER
 müderrisleri	14	OTHER
 snitch	14	OTHER
-algu	14	PROPER_NOUN
 atinalılara	14	PROPER_NOUN
 metamalzeme	14	OTHER
 taktiklerin	14	OTHER
@@ -237189,7 +237115,6 @@ masanobu	14	OTHER
 narv	14	OTHER
 pictor	14	OTHER
 burci	14	OTHER
-turak	14	PROPER_NOUN
 badalamenti	14	OTHER
 gündoğumu	14	OTHER
 grinevitski	14	OTHER
@@ -237262,7 +237187,6 @@ raşidov	14	OTHER
 sansürüne	14	OTHER
 holofernes	14	OTHER
 koolhaas	14	OTHER
-tuka	14	PROPER_NOUN
 shagrath	14	OTHER
 ıreton	14	OTHER
 algar	14	OTHER
@@ -237298,7 +237222,6 @@ ordzhonikidze	14	OTHER
 şahbuz	14	PROPER_NOUN
 köprülerle	14	OTHER
 taşıyıcısının	14	OTHER
-birge	14	PROPER_NOUN
 susskind	14	OTHER
 canlandırdıkları	14	OTHER	canlandırmak
 kozmogoni	14	NOUN,OTHER
@@ -237740,7 +237663,6 @@ sezonununda	14	OTHER
 çözeltilerin	14	OTHER
 demidov	14	OTHER
 kavgalarına	14	OTHER
-geray	14	PROPER_NOUN
 nizza	14	OTHER
 rheindorf	14	OTHER
 sambafoot	14	OTHER
@@ -237900,7 +237822,6 @@ nebulae	14	OTHER
 rosette	14	OTHER
 sertoğlu	14	PROPER_NOUN
 dobro	14	OTHER
-biket	14	PROPER_NOUN
 capitolina	14	OTHER
 yıldızlarında	14	NOUN,OTHER	yıldız
 şutla	14	OTHER
@@ -238549,7 +238470,6 @@ rochette	14	OTHER
 anais	14	OTHER
 langton	14	OTHER
 alfieri	14	OTHER
-tabar	14	PROPER_NOUN
 naveen	14	OTHER
 aşir	14	NOUN,OTHER
 kurucularındandı	14	OTHER
@@ -238631,7 +238551,6 @@ sömürgeciliğine	14	NOUN,OTHER	sömürgecilik
 giambologna	14	OTHER
 yörgüç	14	PROPER_NOUN
 ansiklopedisinin	14	NOUN,OTHER	ansiklopedi
-duva	14	PROPER_NOUN
 metokhites	14	OTHER
 molay	14	OTHER
 burchard	14	OTHER
@@ -239158,7 +239077,6 @@ teyzeleri	14	OTHER
 mecdi	14	OTHER
 nöroanatomi	14	OTHER
 rahmin	14	OTHER
-atışalanı	14	PROPER_NOUN
 batken	14	PROPER_NOUN
 doğurmuştu	14	VERB	doğurmak
 kamelot	14	OTHER
@@ -242143,7 +242061,6 @@ eun-jung	13	OTHER
 alyaksandr	13	OTHER
 czartoryski	13	OTHER
 sarto	13	OTHER
-canku	13	PROPER_NOUN
 giacinto	13	OTHER
 mihailovi	13	OTHER
 osmanağaoğlu	13	OTHER
@@ -242212,7 +242129,6 @@ nance	13	OTHER
 kai-shek	13	OTHER
 elson	13	OTHER
 venter	13	OTHER
-basu	13	PROPER_NOUN
 reuven	13	OTHER
 cellini	13	OTHER
 borb	13	OTHER
@@ -242873,7 +242789,6 @@ seslenme	13	NOUN,OTHER	seslenmek
 gümüşlük	13	PROPER_NOUN
 takibinden	13	NOUN,OTHER	takip
 altınların	13	OTHER
-atun	13	PROPER_NOUN
 yoğrulur	13	OTHER
 kaçakçılıkla	13	OTHER
 girebilmektedir	13	OTHER
@@ -243966,7 +243881,6 @@ dördüne	13	NOUN,OTHER	dört
 topluluklardaki	13	OTHER
 hacmiyle	13	OTHER
 birleşmişlerdir	13	OTHER	birleşmek
-tatu	13	PROPER_NOUN
 dönülmesini	13	OTHER	dönülmek
 torbalarda	13	NOUN,OTHER	torba
 çiğnediği	13	OTHER	çiğnemek
@@ -244580,7 +244494,6 @@ buller	13	OTHER
 aşinaydı	13	OTHER
 yayıldıkları	13	OTHER	yayılmak
 altay-sayan	13	OTHER
-atuk	13	PROPER_NOUN
 foederati	13	OTHER
 olasılığıyla	13	OTHER
 allport	13	OTHER
@@ -244796,7 +244709,6 @@ kuryeler	13	NOUN,OTHER	kurye
 kalibreye	13	OTHER
 vitality	13	OTHER
 tep	13	VERB	tepmek
-dirse	13	PROPER_NOUN
 snickers	13	OTHER
 garsonu	13	NOUN,OTHER	garson
 amulius	13	OTHER
@@ -245928,7 +245840,6 @@ tabasaran	13	OTHER
 hicazk	13	OTHER
 yumar	13	VERB	yummak
 atrofik	13	OTHER
-aşkar	13	PROPER_NOUN
 düzenlemektir	13	OTHER
 grafiklerde	13	OTHER
 kızgınlıkla	13	OTHER
@@ -246270,7 +246181,6 @@ leoben	13	OTHER
 gosford	13	OTHER
 taşınmazlar	13	NOUN,OTHER	taşınmak
 telaffuza	13	OTHER
-fidias	13	PROPER_NOUN
 zırhlara	13	NOUN,OTHER	zırh
 johar	13	OTHER
 mangini	13	OTHER
@@ -252261,7 +252171,6 @@ mezuniyetini	12	OTHER
 renn	12	OTHER
 dendera	12	OTHER
 temizer	12	OTHER
-aygan	12	PROPER_NOUN
 hunlarla	12	OTHER
 basilius	12	OTHER
 beçin	12	PROPER_NOUN
@@ -253070,7 +252979,6 @@ yarbayı	12	NOUN,OTHER	yarbay
 cibulkov	12	OTHER
 mayes	12	OTHER
 tesislerindeki	12	OTHER
-bige	12	PROPER_NOUN
 zahran	12	OTHER
 cumhuriyetlerden	12	NOUN,OTHER	cumhuriyet
 eftal	12	ADJECTIVE
@@ -253211,7 +253119,6 @@ direndiği	12	OTHER	direnmek
 doktriner	12	OTHER
 vilas	12	OTHER
 kier	12	OTHER
-butak	12	PROPER_NOUN
 yürüyüşlere	12	VERB	yürüyüş
 pluşenko	12	OTHER
 dağılımıyla	12	OTHER
@@ -255377,7 +255284,6 @@ huşgiller	12	OTHER
 hydrangea	12	OTHER
 zelkova	12	OTHER
 on-ok	12	OTHER
-tarduş	12	PROPER_NOUN
 çiçeğinden	12	OTHER
 arttırırlar	12	OTHER	arttırmak
 eksikliklerine	12	OTHER
@@ -255386,7 +255292,6 @@ aydınlatmanın	12	NOUN,OTHER	aydınlatma
 tempelhof	12	OTHER
 fotos	12	OTHER
 rivale	12	OTHER
-ertokuş	12	PROPER_NOUN
 tahtacılar	12	OTHER
 gassaniler	12	OTHER
 artışından	12	OTHER	artmak
@@ -256621,7 +256526,6 @@ augur	12	OTHER
 kutlanmasını	12	OTHER	kutlanmak
 pradhan	12	OTHER
 accuse	12	OTHER
-tolan	12	PROPER_NOUN
 delibes	12	OTHER
 cernan	12	OTHER
 boşanır	12	VERB	boşanmak
@@ -256630,7 +256534,6 @@ toptaşı	12	OTHER
 suçlamıştı	12	OTHER	suçlamak
 samast	12	OTHER
 ıtagaki	12	OTHER
-targan	12	PROPER_NOUN
 kruni	12	OTHER
 rosenkavalier	12	OTHER
 cicely	12	OTHER
@@ -256786,12 +256689,10 @@ poivre	12	OTHER
 shaka	12	OTHER
 pitrelli	12	OTHER
 ın-guk	12	OTHER
-inel	12	PROPER_NOUN
 parisot	12	OTHER
 guardini	12	OTHER
 dida	12	OTHER
 müezzinzade	12	OTHER
-atlığ	12	PROPER_NOUN
 sauckel	12	OTHER
 anthea	12	OTHER
 gökdel	12	OTHER
@@ -257747,7 +257648,6 @@ el-abbas	12	OTHER
 vakumla	12	OTHER
 vatoz	12	NOUN,OTHER
 bienne	12	OTHER
-telengit	12	PROPER_NOUN
 çayırbağı	12	PROPER_NOUN
 lüsid	12	OTHER
 familles	12	OTHER
@@ -257812,7 +257712,6 @@ karaözü	12	PROPER_NOUN
 loras	12	OTHER
 tömük	12	PROPER_NOUN
 serender	12	OTHER
-babat	12	PROPER_NOUN
 slovakların	12	OTHER
 parçaydı	12	OTHER
 güzelsu	12	PROPER_NOUN
@@ -262886,7 +262785,6 @@ panosunda	11	OTHER
 gerçekleşebilecek	11	OTHER	gerçekleşmek
 vüs	11	OTHER
 boothe	11	OTHER
-alkaş	11	PROPER_NOUN
 bridgette	11	OTHER
 dobkin	11	OTHER
 salahov	11	OTHER
@@ -263247,7 +263145,6 @@ itirazların	11	OTHER
 ekimden	11	NOUN,OTHER	ek
 tarasov	11	OTHER
 kau	11	OTHER
-hristiyanlaşması	11	PROPER_NOUN
 ülkeleridir	11	OTHER
 yaklaşımlarında	11	OTHER
 memler	11	OTHER
@@ -263688,7 +263585,6 @@ reaktörünün	11	NOUN,OTHER	reaktör
 el-cem	11	OTHER
 monz	11	OTHER
 izmitli	11	OTHER
-ilek	11	PROPER_NOUN
 maceracılar	11	OTHER
 durağanlık	11	NOUN,OTHER
 rekabetinde	11	OTHER
@@ -264503,7 +264399,6 @@ halkalarına	11	NOUN,OTHER	halka
 kümeleridir	11	OTHER
 fiyatlardan	11	NOUN,OTHER	fiyat
 pekiştirilmesi	11	OTHER
-tecimer	11	PROPER_NOUN
 yulayev	11	OTHER
 macar-amerikalı	11	OTHER
 suppes	11	OTHER
@@ -264526,7 +264421,6 @@ değerlendirilmez	11	VERB	değerlendirilmek
 önlemekle	11	OTHER	önlemek
 philolaos	11	OTHER
 bırakmadığını	11	OTHER	bırakmak
-bögü	11	PROPER_NOUN
 hlarının	11	OTHER
 indisli	11	OTHER
 tüketimiyle	11	OTHER
@@ -265550,7 +265444,6 @@ benekleri	11	NOUN,OTHER	benek
 sandalı	11	NOUN,OTHER	sandal
 hamileliğinin	11	NOUN,OTHER	hamilelik
 kanatlıdır	11	OTHER
-birben	11	PROPER_NOUN
 ümid	11	OTHER
 itik	11	OTHER
 taktiğine	11	OTHER
@@ -266045,7 +265938,6 @@ prekazi	11	OTHER
 terminolojiyi	11	NOUN,OTHER	terminoloji
 gazisidir	11	OTHER
 annedir	11	OTHER
-tulgar	11	PROPER_NOUN
 nesillerden	11	OTHER
 cordier	11	OTHER
 durdurduktan	11	OTHER	durdurmak
@@ -266175,7 +266067,6 @@ diklorometan	11	OTHER
 ağartıcı	11	NOUN,OTHER
 büyüsüdür	11	OTHER
 boncuklarla	11	OTHER
-turagay	11	PROPER_NOUN
 petank	11	OTHER
 darecan	11	OTHER
 georgica	11	OTHER
@@ -266445,7 +266336,6 @@ pirro	11	OTHER
 kotov	11	OTHER
 tohti	11	OTHER
 hausskn	11	OTHER
-opuz	11	PROPER_NOUN
 borisovna	11	OTHER
 koski	11	OTHER
 bogi	11	OTHER
@@ -266890,7 +266780,6 @@ lvoviç	11	OTHER
 zaentz	11	OTHER
 sakis	11	OTHER
 kriszti	11	OTHER
-babrak	11	PROPER_NOUN
 nedanlığı	11	OTHER
 dugin	11	OTHER
 hallie	11	OTHER
@@ -267306,7 +267195,6 @@ adlandırmasını	11	OTHER	adlandırmak
 monteil	11	OTHER
 mangrovlar	11	OTHER
 labuan	11	OTHER
-bung	11	PROPER_NOUN
 roue	11	OTHER
 bayerischen	11	OTHER
 düzenlerdi	11	OTHER	düzenlemek
@@ -275150,7 +275038,6 @@ leoncavallo	10	OTHER
 manne	10	OTHER
 yakubu	10	OTHER
 akınlı	10	PROPER_NOUN
-ayata	10	PROPER_NOUN
 hopkin	10	OTHER
 yargılanmaları	10	OTHER
 rickey	10	OTHER
@@ -276197,7 +276084,6 @@ hellcat	10	OTHER
 mezamorta	10	OTHER
 divrigi	10	OTHER
 tebr	10	OTHER
-uruş	10	PROPER_NOUN
 olgunlukta	10	OTHER
 glikozitler	10	NOUN,OTHER	glikozit
 sevmekte	10	OTHER	sevmek
@@ -276787,7 +276673,7 @@ biriya	10	OTHER
 savalan	10	PROPER_NOUN
 moravsk	10	OTHER
 mısost	10	OTHER
-tükel	10	PROPER_NOUN
+tükel	10	NOUN,PROPER_NOUN,OTHER
 langham	10	OTHER
 loul	10	OTHER
 mahsum	10	PROPER_NOUN
@@ -276929,7 +276815,6 @@ portrede	10	NOUN,OTHER	portre
 papuna	10	OTHER
 otia	10	OTHER
 keyeast	10	OTHER
-tülüş	10	PROPER_NOUN
 dorinda	10	OTHER
 hilfe	10	OTHER
 riksm	10	OTHER
@@ -278516,7 +278401,6 @@ boşluklarla	10	OTHER
 kütüklü	10	PROPER_NOUN
 ekiplerde	10	NOUN,OTHER	ekip
 el-melik	10	OTHER
-sülemiş	10	PROPER_NOUN
 sebastianus	10	OTHER
 constantina	10	OTHER
 ruhbanlık	10	NOUN,OTHER
@@ -278872,7 +278756,6 @@ kutudaki	10	OTHER
 denedikten	10	OTHER	denemek
 inine	10	OTHER
 tubalar	10	NOUN,OTHER	tuba
-buyan	10	PROPER_NOUN
 farı	10	NOUN,OTHER	far
 sakinini	10	OTHER
 taffy	10	OTHER
@@ -279114,7 +278997,6 @@ chornomorets	10	OTHER
 batdal	10	PROPER_NOUN
 nasiri	10	NOUN,OTHER	nasir
 compagno	10	OTHER
-özüdoğru	10	PROPER_NOUN
 gluteus	10	OTHER
 aculeata	10	OTHER
 ıyo	10	OTHER
@@ -280029,7 +279911,6 @@ azz	10	OTHER
 dehn	10	OTHER
 hirsi	10	OTHER
 erifovi	10	OTHER
-çipli	10	PROPER_NOUN
 lizardi	10	OTHER
 minori	10	OTHER
 hisarcıklıoğlu	10	OTHER
@@ -280316,7 +280197,6 @@ okumalara	10	OTHER
 vinaya	10	OTHER
 tripitaka	10	OTHER
 geçicilik	10	NOUN,OTHER
-argan	10	PROPER_NOUN
 hamiye	10	OTHER
 yaşayacakları	10	OTHER	yaşamak
 materyalle	10	OTHER
@@ -281249,7 +281129,6 @@ nanesi	10	NOUN,OTHER	nane
 tiak	10	OTHER
 aboneli	10	OTHER
 akışkana	10	OTHER
-uruz	10	PROPER_NOUN
 salıcı	10	PROPER_NOUN
 olamayacaklarını	10	OTHER	olmak
 cou	10	OTHER
@@ -283118,7 +282997,6 @@ sambucus	10	OTHER
 nisb	10	OTHER
 kağanlığının	10	OTHER
 ozmış	10	OTHER
-tudun	10	PROPER_NOUN
 locanın	10	OTHER
 şövalyeliği	10	NOUN,OTHER	şövalyelik
 demoda	10	OTHER
@@ -290080,7 +289958,6 @@ subhas	9	OTHER
 varlıer	9	PROPER_NOUN
 radyumun	9	OTHER
 nevaf	9	OTHER
-buzan	9	PROPER_NOUN
 karşılıklarını	9	OTHER
 taryn	9	OTHER
 haroun	9	OTHER
@@ -290112,7 +289989,6 @@ kida	9	OTHER
 ganna	9	OTHER
 lafont	9	OTHER
 jacinda	9	OTHER
-eygi	9	PROPER_NOUN
 esenbel	9	PROPER_NOUN
 volkoff	9	OTHER
 sugihara	9	OTHER
@@ -290121,7 +289997,6 @@ raketi	9	NOUN,OTHER	raket
 tutkuya	9	OTHER
 mrinal	9	OTHER
 tansuğ	9	OTHER
-çıdamlı	9	PROPER_NOUN
 carrizo	9	OTHER
 gülerman	9	OTHER
 osmanlı-ingiliz	9	OTHER
@@ -291360,7 +291235,6 @@ haksun	9	OTHER
 maceralarda	9	OTHER
 sponsorluğuyla	9	OTHER
 çamdalı	9	PROPER_NOUN
-abar	9	PROPER_NOUN
 komisyonundan	9	OTHER
 ünivesitesi	9	OTHER
 mander	9	OTHER
@@ -291785,7 +291659,6 @@ beıc	9	OTHER
 bayon	9	OTHER
 nicolette	9	OTHER
 princesses	9	OTHER
-tonka	9	PROPER_NOUN
 vezirinin	9	OTHER
 fudan	9	OTHER
 eğilimlerinden	9	OTHER
@@ -292835,7 +292708,6 @@ taemin	9	OTHER
 shibutani	9	OTHER
 moyal	9	OTHER
 italyan-fransız	9	OTHER
-toğaç	9	PROPER_NOUN
 affettiğini	9	OTHER	affetmek
 özyer	9	PROPER_NOUN
 loyolalı	9	OTHER
@@ -293026,7 +292898,6 @@ toparlayarak	9	OTHER	toparlamak
 yönelmesinde	9	NOUN,OTHER	yönelme
 tiyosiyanat	9	OTHER
 şartından	9	NOUN,OTHER	şart
-beder	9	PROPER_NOUN
 dönmezer	9	OTHER
 pagliacci	9	OTHER
 kürsch	9	OTHER
@@ -293045,7 +292916,6 @@ santillana	9	OTHER
 hirotaka	9	OTHER
 reitsch	9	OTHER
 kaldırınca	9	OTHER	kaldırmak
-akhan	9	PROPER_NOUN
 dağdaş	9	PROPER_NOUN
 luuk	9	OTHER
 bıçaklama	9	NOUN,OTHER
@@ -293092,7 +292962,6 @@ spinney	9	OTHER
 döktüler	9	VERB	dökmek
 nutcracker	9	OTHER
 raimo	9	OTHER
-yeprem	9	PROPER_NOUN
 ılus	9	OTHER
 ıvry	9	OTHER
 külahlı	9	ADJECTIVE
@@ -293905,7 +293774,6 @@ yenilse	9	OTHER	yenilmek
 konumlarıyla	9	OTHER
 bilinenden	9	OTHER	bilinmek
 gugark	9	OTHER
-bahşi	9	PROPER_NOUN
 endometrium	9	OTHER
 soyadlarına	9	OTHER
 phare	9	OTHER
@@ -294094,7 +293962,6 @@ kuçluk	9	OTHER
 eşiğe	9	OTHER
 parametrize	9	OTHER
 arbat	9	OTHER
-yaşıl	9	PROPER_NOUN
 prosopografik	9	OTHER
 filozofuydu	9	OTHER
 uçtukları	9	OTHER	uçmak
@@ -294172,7 +294039,6 @@ koleksiyoneri	9	OTHER
 raymond-roupen	9	OTHER
 sauma	9	OTHER
 aelianus	9	OTHER
-uldız	9	PROPER_NOUN
 jovinus	9	OTHER
 callinicum	9	OTHER
 göktürk-sasani	9	OTHER
@@ -294648,7 +294514,6 @@ hazırlandıkları	9	OTHER	hazırlanmak
 pelikanın	9	NOUN,OTHER	pelikan
 tzeltal	9	OTHER
 sauria	9	OTHER
-tiri	9	PROPER_NOUN
 trampa	9	NOUN,OTHER
 bagajı	9	NOUN,OTHER	bagaj
 ortmann	9	OTHER
@@ -294809,7 +294674,6 @@ aeson	9	OTHER
 erigone	9	OTHER
 librae	9	OTHER
 phineus	9	OTHER
-almalık	9	PROPER_NOUN
 yıllandırılmış	9	OTHER
 elda	9	OTHER
 türbesidir	9	OTHER
@@ -296358,7 +296222,6 @@ tanımasından	9	OTHER	tanımak
 çığırından	9	NOUN,OTHER	çığır
 yönetilenler	9	OTHER	yönetilmek
 çeşitlenir	9	OTHER
-ugan	9	PROPER_NOUN
 gemicilerin	9	OTHER
 espagnole	9	OTHER
 tlön	9	OTHER
@@ -296789,7 +296652,6 @@ inanılmaktaydı	9	OTHER
 partnerlerin	9	NOUN,OTHER	partner
 hantuchov	9	OTHER
 ulusçuluk	9	NOUN,OTHER
-boga	9	PROPER_NOUN
 azaltmaktı	9	OTHER
 merkezle	9	OTHER
 dilican	9	OTHER
@@ -297571,7 +297433,6 @@ realpolitik	9	OTHER
 marginatum	9	OTHER
 radicans	9	OTHER
 barboza	9	OTHER
-urga	9	PROPER_NOUN
 teklilerin	9	NOUN,OTHER	tekli
 debray	9	OTHER
 başlayabileceğini	9	OTHER	başlamak
@@ -299228,7 +299089,6 @@ graetz	9	OTHER
 aminu	9	OTHER
 kehrer	9	OTHER
 agayev	9	OTHER
-yumlu	9	PROPER_NOUN
 aidoo	9	OTHER
 alisson	9	OTHER
 gökşin	9	NOUN,OTHER
@@ -300335,7 +300195,6 @@ yetişmişti	9	VERB	yetişmek
 listesindeydi	9	OTHER
 peneus	9	OTHER
 utı	9	OTHER
-gümüştegin	9	PROPER_NOUN
 şahitliğini	9	OTHER
 keseye	9	OTHER
 naud	9	OTHER
@@ -301828,7 +301687,6 @@ ragonot	9	OTHER
 steenis	9	OTHER
 rivetina	9	OTHER
 mcmenamin	9	OTHER
-ayban	9	PROPER_NOUN
 t-tayyib	9	OTHER
 labrinth	9	OTHER
 saıyedna	9	OTHER
@@ -308775,7 +308633,6 @@ sürücülerine	8	OTHER
 frist	8	OTHER
 kadrolarından	8	NOUN,OTHER	kadro
 theopompus	8	OTHER
-yaruk	8	PROPER_NOUN
 olçok	8	OTHER
 güldeste	8	NOUN,OTHER
 kurucusuna	8	OTHER
@@ -312473,7 +312330,6 @@ vovin	8	OTHER
 grevinden	8	NOUN,OTHER	grev
 rumenleri	8	NOUN,OTHER	rumen
 tekerleklerinin	8	OTHER
-bulgan	8	PROPER_NOUN
 derlenmesiyle	8	OTHER	derlenmek
 ameliyatsız	8	OTHER
 yetkiliden	8	OTHER
@@ -312706,7 +312562,6 @@ ilgezdi	8	PROPER_NOUN
 kocahasanlı	8	PROPER_NOUN
 camas	8	OTHER
 yoğunoluk	8	PROPER_NOUN
-ışıktepe	8	PROPER_NOUN
 akkum	8	PROPER_NOUN
 mamülleri	8	OTHER
 çeteleriyle	8	OTHER
@@ -313331,7 +313186,6 @@ travmasının	8	NOUN,OTHER	travma
 gyarados	8	OTHER
 cleft	8	OTHER
 climent	8	OTHER
-başdaş	8	PROPER_NOUN
 yılmaztürk	8	OTHER
 dogo	8	OTHER
 gylfaginning	8	OTHER
@@ -316089,7 +315943,6 @@ voltajları	8	OTHER
 hafifletilebilir	8	OTHER
 çeliklerde	8	NOUN,OTHER	çelik
 ostrogotlara	8	OTHER
-irnek	8	PROPER_NOUN
 unıma	8	OTHER
 istikrarsızdı	8	OTHER	istikrarsız
 terlemeyi	8	NOUN,OTHER	terleme
@@ -316425,7 +316278,6 @@ hissedarlarına	8	OTHER
 maynila	8	OTHER
 tipu	8	OTHER
 ışık-gölge	8	OTHER
-alkar	8	PROPER_NOUN
 kösrelik	8	PROPER_NOUN
 ninotsminda	8	OTHER
 gökdağ	8	PROPER_NOUN
@@ -316435,7 +316287,6 @@ babakale	8	PROPER_NOUN
 kiremitlerle	8	OTHER
 başaranlar	8	OTHER	başarmak
 ödüllendirilmektedir	8	OTHER	ödüllendirilmek
-otman	8	PROPER_NOUN
 alaylarında	8	OTHER
 kuzey-kuzeydoğu	8	OTHER
 kurapalati	8	OTHER
@@ -317057,7 +316908,6 @@ alman-macar	8	OTHER
 gasımov	8	OTHER
 çıkmazda	8	NOUN,OTHER	çıkmaz
 başbayanları	8	OTHER
-bergi	8	PROPER_NOUN
 cormier	8	OTHER
 spomenik	8	OTHER
 yevstafi	8	OTHER
@@ -317113,7 +316963,6 @@ vsk	8	OTHER
 zenaida	8	OTHER
 harmoniklerin	8	OTHER
 synjur	8	OTHER
-yank	8	PROPER_NOUN
 getiriler	8	NOUN,OTHER	getiri
 akama	8	OTHER
 gleize	8	OTHER
@@ -317347,7 +317196,6 @@ coccinelloidea	8	OTHER
 neftchi	8	OTHER
 neotamias	8	OTHER
 komünikan	8	OTHER
-tuli	8	PROPER_NOUN
 hubbelllar	8	OTHER
 helmsley	8	OTHER
 tarımspor	8	OTHER
@@ -325270,7 +325118,6 @@ sintigrafisi	7	OTHER
 tümörlerinde	7	OTHER
 yaygınlığının	7	OTHER
 sinovyal	7	OTHER
-alk	7	PROPER_NOUN
 sasan	7	OTHER
 başkalarında	7	OTHER
 başvurularına	7	OTHER
@@ -328769,7 +328616,6 @@ valeyard	7	OTHER
 motoyama	7	OTHER
 raggi	7	OTHER
 chunky	7	OTHER
-belet	7	PROPER_NOUN
 humala	7	OTHER
 tapınakçılara	7	OTHER
 doumbouya	7	OTHER
@@ -330587,7 +330433,6 @@ tremula	7	OTHER
 çalılardır	7	OTHER
 clematis	7	OTHER
 nbr	7	OTHER
-amrak	7	PROPER_NOUN
 çula	7	OTHER
 çik	7	OTHER
 fetihlerde	7	NOUN,OTHER	fetih
@@ -332199,7 +332044,6 @@ eşbütünleşme	7	OTHER
 kapatılacaktır	7	OTHER	kapatılmak
 hotter	7	OTHER
 imzalarlar	7	VERB	imzalamak
-ezim	7	PROPER_NOUN
 surma	7	OTHER
 habarov	7	OTHER
 near-earth	7	OTHER
@@ -332895,7 +332739,6 @@ encemine	7	OTHER
 asphodelus	7	OTHER
 centaurların	7	OTHER
 ambiente	7	OTHER
-kuşuk	7	PROPER_NOUN
 chambois	7	OTHER
 inec	7	OTHER
 hikayelerden	7	OTHER
@@ -333538,7 +333381,6 @@ foklarının	7	NOUN,OTHER	fok
 porci	7	OTHER
 söylerlerdi	7	OTHER	söylemek
 başlanmalıdır	7	OTHER	başlanmak
-bugu	7	PROPER_NOUN
 rahiplerle	7	OTHER
 corrente	7	OTHER
 eşrefpaşalı	7	OTHER
@@ -333987,7 +333829,6 @@ sekizler	7	NOUN,OTHER	sekiz
 urumiye	7	OTHER
 komitacı	7	NOUN,OTHER
 boutella	7	OTHER
-adıyeke	7	PROPER_NOUN
 mckeon	7	OTHER
 angeliki	7	OTHER
 thouless	7	OTHER
@@ -334336,7 +334177,6 @@ propagandasıyla	7	OTHER
 hissettirmeye	7	NOUN,OTHER	hissettirmek
 tüketiyordu	7	OTHER	tüketmek
 rezervlere	7	OTHER
-ılıcaköy	7	PROPER_NOUN
 uğratmasıyla	7	OTHER	uğratmak
 hummalı	7	ADJECTIVE
 halısının	7	OTHER
@@ -334803,7 +334643,6 @@ ayrılmadığını	7	OTHER	ayrılmak
 yangınlarıyla	7	OTHER
 çıkıntılarla	7	OTHER
 silsilesinden	7	OTHER
-ıspartalı	7	PROPER_NOUN
 christodoulou	7	OTHER
 florencio	7	OTHER
 sevgide	7	OTHER
@@ -335117,7 +334956,6 @@ ekümeniklik	7	OTHER
 antiparçacık	7	OTHER
 chigorin	7	OTHER
 stolipin	7	OTHER
-dolgan	7	PROPER_NOUN
 romancılarından	7	NOUN,OTHER	romancı
 numismatic	7	OTHER
 tarihlendirilmesinde	7	OTHER
@@ -335526,7 +335364,6 @@ esnemez	7	VERB,PROPER_NOUN	esnemek
 boylanan	7	OTHER	boylanmak
 hoşnutsuzluğunun	7	OTHER
 aranmakta	7	OTHER	aranmak
-ıldır	7	PROPER_NOUN
 kurttur	7	OTHER
 pomodoro	7	OTHER
 augustulus	7	OTHER
@@ -335767,7 +335604,6 @@ dazn	7	OTHER
 durdurulmasından	7	OTHER	durdurulmak
 tantan	7	NOUN,OTHER
 minibüsle	7	OTHER
-benk	7	PROPER_NOUN
 sitin	7	OTHER
 halkbilimciler	7	OTHER
 ındien	7	OTHER
@@ -335927,7 +335763,6 @@ istenmez	7	VERB	istenmek
 spektrometreleri	7	OTHER
 şasileri	7	OTHER
 gümrüklü	7	ADJECTIVE
-muncuk	7	PROPER_NOUN
 süreyyapaşa	7	OTHER
 uzatmasının	7	NOUN,OTHER	uzatma
 aavso	7	OTHER
@@ -338822,7 +338657,6 @@ gyökeres	7	OTHER
 burle	7	OTHER
 apgar	7	OTHER
 nonnie	7	OTHER
-dakak	7	PROPER_NOUN
 musık	7	OTHER
 konovalov	7	OTHER
 lipinski	7	OTHER
@@ -339429,7 +339263,6 @@ voyna	7	OTHER
 thirtysomething	7	OTHER
 diktikleri	7	OTHER	dikmek
 özüm	7	NOUN,OTHER	öz
-tamgaç	7	PROPER_NOUN
 devidir	7	OTHER
 periyoduyla	7	OTHER
 kutsaldı	7	OTHER
@@ -340244,7 +340077,6 @@ etkilenilerek	7	OTHER
 tekinden	7	OTHER
 satırla	7	NOUN,OTHER	satır
 rüzgarlarıyla	7	OTHER
-tokak	7	PROPER_NOUN
 yayınlanırdı	7	OTHER	yayınlanmak
 sınırlandırılmamış	7	OTHER
 eritilen	7	OTHER	eritilmek
@@ -342214,7 +342046,6 @@ tortum-narman	7	OTHER
 sahitya	7	OTHER
 claudian	7	OTHER
 salzkammergut	7	OTHER
-barık	7	PROPER_NOUN
 balpınar	7	PROPER_NOUN
 commence	7	OTHER
 reubens	7	OTHER
@@ -342865,7 +342696,6 @@ schönenberg	7	OTHER
 topcc	7	OTHER
 mogontiacum	7	OTHER
 gbbb	7	OTHER
-bitigen	7	PROPER_NOUN
 gaın	7	OTHER
 olonho	7	OTHER
 bartoccini-mc	7	OTHER
@@ -351034,7 +350864,6 @@ değişeceği	6	OTHER	değişmek
 salpa	6	ADJECTIVE
 çıkarılanlar	6	OTHER	çıkarılmak
 çıkmazdan	6	NOUN,OTHER	çıkmaz
-cebenoyan	6	PROPER_NOUN
 içildiğinde	6	OTHER	içilmek
 kaplıcada	6	OTHER
 kaldırak	6	OTHER
@@ -353250,7 +353079,6 @@ macarius	6	OTHER
 singara	6	OTHER
 mursa	6	OTHER
 kassian	6	OTHER
-dengizik	6	PROPER_NOUN
 patrisyen	6	OTHER
 clotaire	6	OTHER
 sadeleştirilerek	6	OTHER
@@ -353361,7 +353189,6 @@ cenotaph	6	OTHER
 fethedilince	6	OTHER
 yemlerin	6	OTHER
 javanicus	6	OTHER
-beken	6	PROPER_NOUN
 aşoğlu	6	OTHER
 adranos	6	OTHER
 göstereceğine	6	OTHER	göstermek
@@ -353709,7 +353536,6 @@ moğolcadaki	6	OTHER
 amoy	6	OTHER
 ngum	6	OTHER
 skizzen	6	OTHER
-barsgan	6	PROPER_NOUN
 girmediler	6	VERB	girmek
 hemze	6	OTHER
 citrullus	6	OTHER
@@ -355232,7 +355058,6 @@ sturgis	6	OTHER
 çatalköprü	6	PROPER_NOUN
 mineralnye	6	OTHER
 yaşındakiler	6	OTHER
-gerez	6	PROPER_NOUN
 spiridov	6	OTHER
 meretz	6	OTHER
 medyatava	6	OTHER
@@ -355401,7 +355226,6 @@ signatus	6	OTHER
 senpai	6	OTHER
 degesch	6	OTHER
 askısız	6	NOUN,OTHER
-badur	6	PROPER_NOUN
 figure-four	6	OTHER
 ballpark	6	OTHER
 bogotensis	6	OTHER
@@ -357573,7 +357397,6 @@ kolossos	6	OTHER
 sayıldıkları	6	OTHER	sayılmak
 panaetius	6	OTHER
 mitolojiyi	6	NOUN,OTHER	mitoloji
-nyks	6	PROPER_NOUN
 kelebekleme	6	OTHER
 türkçü-turancı	6	OTHER
 togar	6	OTHER
@@ -357834,7 +357657,6 @@ duglas	6	OTHER
 miyanduab	6	OTHER
 şahindej	6	OTHER
 tüccarlarını	6	OTHER
-tölis	6	PROPER_NOUN
 yaştaydı	6	OTHER
 toyun	6	NOUN,VERB,OTHER	tomak
 ünvanlarından	6	OTHER
@@ -359311,7 +359133,6 @@ tezyin	6	NOUN,OTHER
 yıpratmaya	6	OTHER	yıpratmak
 cücelerle	6	OTHER
 alaf	6	OTHER
-esendemir	6	PROPER_NOUN
 oluşturmaktayken	6	OTHER
 motosikletlerinin	6	NOUN,OTHER	motosiklet
 faydalanılan	6	OTHER	faydalanılmak
@@ -361627,7 +361448,6 @@ euroformula	6	OTHER
 diepenheim	6	OTHER
 bondonny	6	OTHER
 yaprakarısı	6	OTHER
-kurbas	6	PROPER_NOUN
 ballota	6	OTHER
 glazman	6	OTHER
 bahile	6	OTHER
@@ -362519,7 +362339,6 @@ korff	6	OTHER
 militanlarca	6	OTHER
 ursavaş	6	OTHER
 grauert	6	OTHER
-darga	6	PROPER_NOUN
 villa-lobos	6	OTHER
 bogdanoviç	6	OTHER
 ölçeğiyle	6	OTHER
@@ -364167,7 +363986,6 @@ slavica	6	OTHER
 niens	6	OTHER
 fotoelektron	6	NOUN,OTHER
 mikra	6	OTHER
-erzi	6	PROPER_NOUN
 kaf-ı	6	OTHER
 duraklayarak	6	OTHER	duraklamak
 erjing	6	OTHER
@@ -364517,7 +364335,6 @@ mikroorganizmalardır	6	OTHER
 reif	6	OTHER
 kantini	6	NOUN,OTHER	kantin
 aldıran	6	OTHER	aldırmak
-kazılık	6	PROPER_NOUN
 kazdal	6	PROPER_NOUN
 belirtilenden	6	OTHER	belirtilmek
 hasada	6	OTHER
@@ -368167,7 +367984,6 @@ aritmetiğinin	6	NOUN,OTHER	aritmetik
 kuramlarda	6	OTHER
 özener	6	OTHER
 damiens	6	OTHER
-benice	6	PROPER_NOUN
 sufilerinden	6	NOUN,OTHER	sufi
 büre	6	OTHER
 acak	6	OTHER
@@ -371105,7 +370921,6 @@ artırabileceğine	6	OTHER	artırmak
 catopuma	6	OTHER
 parad	6	OTHER
 basketbolcuydu	6	OTHER
-turdu	6	PROPER_NOUN
 süleymanşah	6	OTHER
 hulagu	6	OTHER
 şahlarının	6	OTHER
@@ -371346,7 +371161,6 @@ derilerin	6	NOUN,OTHER	deri
 kondil	6	OTHER
 jutro	6	OTHER
 chaleur	6	OTHER
-tilmen	6	PROPER_NOUN
 mesihlik	6	OTHER
 şövalyesinin	6	OTHER
 maravich	6	OTHER
@@ -373309,7 +373123,6 @@ borl	6	OTHER
 ronneby	6	OTHER
 varberg	6	OTHER
 grli	6	OTHER
-taga	6	PROPER_NOUN
 montegiardino	6	OTHER
 lazzari	6	OTHER
 fareyle	6	OTHER
@@ -373720,7 +373533,6 @@ rosebery	6	OTHER
 fantastica	6	OTHER
 ngoy	6	OTHER
 ndombele	6	OTHER
-duvan	6	PROPER_NOUN
 ayımbetov	6	OTHER
 muarem	6	OTHER
 el-musrati	6	OTHER
@@ -373949,7 +373761,6 @@ diggins	6	OTHER
 el-beyy	6	OTHER
 crickets	6	OTHER
 bellingen	6	OTHER
-ışbara	6	PROPER_NOUN
 krisko	6	OTHER
 pyrrhosoma	6	OTHER
 temsilciliğidir	6	OTHER
@@ -387054,7 +386865,6 @@ canciğer	5	ADJECTIVE
 müteşabih	5	ADJECTIVE
 acemilik	5	NOUN,OTHER
 havi	5	ADJECTIVE
-erzene	5	PROPER_NOUN
 bakioğlu	5	PROPER_NOUN
 yetkisizlik	5	NOUN,OTHER
 hırpalandı	5	VERB
@@ -387143,7 +386953,6 @@ mırra	5	NOUN,OTHER
 manalı	5	ADJECTIVE
 kılcallık	5	NOUN,OTHER
 kasılmasına	5	NOUN,OTHER	kasılma
-terazidere	5	PROPER_NOUN
 besime	5	PROPER_NOUN
 yüksektepe	5	PROPER_NOUN
 kavuşmamış	5	VERB	kavuşmak
@@ -387157,7 +386966,6 @@ açabilme	5	NOUN,OTHER	açmak
 birikirler	5	VERB
 şecaattin	5	PROPER_NOUN
 numarasız	5	ADJECTIVE
-taragay	5	PROPER_NOUN
 yürümeden	5	NOUN,OTHER	yürümek
 ağlamış	5	VERB	ağlamak
 utandırmak	5	VERB
@@ -387170,7 +386978,6 @@ seçkinlik	5	NOUN,OTHER
 düzme	5	NOUN,VERB,ADJECTIVE	düzmek
 harmanlıyor	5	VERB	harmanlamak
 gruplandırır	5	VERB	gruplandırmak
-arsalan	5	PROPER_NOUN
 avantür	5	NOUN,ADJECTIVE
 boksörlük	5	NOUN,OTHER
 varsağı	5	NOUN,OTHER
@@ -387264,7 +387071,6 @@ tungus	5	PROPER_NOUN
 gözükara	5	PROPER_NOUN
 karaçuk	5	PROPER_NOUN
 basmıl	5	PROPER_NOUN
-çaruk	5	PROPER_NOUN
 fadile	5	PROPER_NOUN
 sarıkemer	5	PROPER_NOUN
 gökçeköy	5	PROPER_NOUN
@@ -387440,7 +387246,6 @@ demirışık	5	PROPER_NOUN
 aralıkoz	5	PROPER_NOUN
 trençkot	5	NOUN,OTHER
 bozatlı	5	PROPER_NOUN
-uragan	5	PROPER_NOUN
 olkan	5	PROPER_NOUN
 pandan	5	NOUN,OTHER	panda
 adrastos	5	PROPER_NOUN
@@ -387714,7 +387519,6 @@ sırr	5	NOUN,OTHER
 mezarkabul	5	NOUN,OTHER
 kabaoğlu	5	PROPER_NOUN
 ibrişim	5	NOUN,OTHER
-yöndem	5	PROPER_NOUN
 gözetleyici	5	NOUN,OTHER
 isaköy	5	PROPER_NOUN
 sepi	5	NOUN,OTHER
@@ -387786,7 +387590,6 @@ füzeden	5	NOUN,OTHER	füze
 ilerlemez	5	VERB	ilerlemek
 veliyullah	5	NOUN,OTHER
 otçu	5	NOUN,OTHER
-tarman	5	PROPER_NOUN
 olgunlaşmasının	5	NOUN,OTHER	olgunlaşma
 tatlandırma	5	NOUN,OTHER
 karaurgan	5	PROPER_NOUN
@@ -387915,11 +387718,9 @@ kuşetli	5	ADJECTIVE
 fırlama	5	NOUN,OTHER	fırlamak
 rugbi	5	NOUN,OTHER
 fungusit	5	NOUN,OTHER
-elez	5	PROPER_NOUN
 payen	5	ADJECTIVE
 çekişir	5	VERB	çekişmek
 gümüşkavak	5	PROPER_NOUN
-bugan	5	PROPER_NOUN
 tornacı	5	NOUN,OTHER
 çamurcun	5	NOUN,OTHER
 manikürcü	5	NOUN,OTHER
@@ -387969,7 +387770,6 @@ yalaza	5	PROPER_NOUN
 kaydedilmez	5	VERB	kaydedilmek
 karatop	5	PROPER_NOUN
 derekapı	5	PROPER_NOUN
-tabuk	5	PROPER_NOUN
 dikyar	5	PROPER_NOUN
 düztaş	5	PROPER_NOUN
 uluyatır	5	PROPER_NOUN
@@ -388013,7 +387813,6 @@ partisip	5	NOUN,OTHER
 klasifikasyon	5	NOUN,OTHER
 malathion	5	NOUN,OTHER
 kalencik	5	PROPER_NOUN
-temüge	5	PROPER_NOUN
 fethedecek	5	VERB	fethetmek
 değiştirebilmek	5	VERB	değiştirmek
 çizici	5	ADJECTIVE
@@ -388059,7 +387858,6 @@ balıkadam	5	NOUN,OTHER
 korte	5	NOUN,OTHER
 esham	5	NOUN,OTHER
 cibutili	5	NOUN,ADJECTIVE
-batuk	5	PROPER_NOUN
 cehre	5	NOUN,OTHER
 çekoslovakyalı	5	PROPER_NOUN
 termokimya	5	NOUN,OTHER
@@ -388110,7 +387908,6 @@ gasilhane	5	NOUN,OTHER
 keçiden	5	NOUN,OTHER	keçi
 alevlenmiş	5	VERB
 dokumak	5	VERB
-balaka	5	PROPER_NOUN
 mandacı	5	ADJECTIVE
 hasırcılar	5	NOUN,PROPER_NOUN	hasırcı
 aktarılırlar	5	VERB	aktarılmak
@@ -388179,7 +387976,6 @@ istifadan	5	NOUN,OTHER	istifa
 simgecilik	5	NOUN,OTHER
 dönü	5	NOUN,OTHER
 silindirsel	5	ADJECTIVE
-kadak	5	PROPER_NOUN
 bilgilenme	5	NOUN,VERB
 görüntülenecek	5	VERB	görüntülenmek
 yönetilme	5	NOUN,OTHER	yönetilmek
@@ -388275,7 +388071,6 @@ aneminin	5	NOUN,OTHER	anemi
 feruz	5	PROPER_NOUN
 vebalı	5	NOUN,ADJECTIVE
 algıladılar	5	VERB	algılamak
-baybora	5	PROPER_NOUN
 yeğenağa	5	PROPER_NOUN
 kalkankaya	5	PROPER_NOUN
 şezlong	5	NOUN,OTHER
@@ -388406,7 +388201,7 @@ papağangiller	5	NOUN,OTHER
 özgürlükçülük	5	NOUN,OTHER
 dilekkaya	5	PROPER_NOUN
 tesirsiz	5	ADJECTIVE
-öyük	5	PROPER_NOUN
+öyük	5	NOUN,PROPER_NOUN,OTHER
 tuncelili	5	PROPER_NOUN
 gözlemleyebilmek	5	VERB	gözlemlemek
 tutuculuk	5	NOUN,OTHER
@@ -388444,7 +388239,6 @@ karavel	5	NOUN,OTHER
 osteoblast	5	NOUN,OTHER
 kütikül	5	NOUN,OTHER
 viskiden	5	NOUN,OTHER	viski
-tugan	5	PROPER_NOUN
 şalcı	5	PROPER_NOUN
 erenkaya	5	PROPER_NOUN
 dokuzlu	5	ADJECTIVE
@@ -388452,7 +388246,6 @@ keziban	5	PROPER_NOUN
 ruban	5	NOUN,OTHER	ruba
 özkurt	5	PROPER_NOUN
 konuluyor	5	VERB	konulmak
-yış	5	PROPER_NOUN
 andropoz	5	NOUN,OTHER
 hüsnükuruntu	5	NOUN,OTHER
 alışırım	5	VERB	alışmak
@@ -388544,7 +388337,6 @@ serindere	5	PROPER_NOUN
 tepedüzü	5	PROPER_NOUN
 keşfetmelerini	5	NOUN,OTHER	keşfetme
 kabakköy	5	PROPER_NOUN
-tegen	5	PROPER_NOUN
 sudre	5	NOUN,OTHER
 transpalet	5	NOUN,OTHER
 okuroğlu	5	PROPER_NOUN
@@ -388552,7 +388344,6 @@ rabona	5	NOUN,OTHER
 dirsekkaya	5	PROPER_NOUN
 kırantepe	5	PROPER_NOUN
 kunai	5	NOUN,OTHER
-bekmez	5	PROPER_NOUN
 langur	5	NOUN,OTHER
 darca	5	ADJECTIVE
 gaylan	5	PROPER_NOUN
@@ -388571,7 +388362,6 @@ dağbeli	5	PROPER_NOUN
 gerçekleştirilme	5	NOUN,OTHER	gerçekleştirilmek
 semendergiller	5	NOUN,OTHER
 bayıltılır	5	VERB
-sezik	5	PROPER_NOUN
 yanaştırma	5	NOUN,OTHER
 tekbaş	5	PROPER_NOUN
 çerçevelemek	5	VERB
@@ -401317,7 +401107,6 @@ leşker	4	NOUN,OTHER
 ilerletmiş	4	VERB	ilerletmek
 ruhiye	4	PROPER_NOUN
 üzrek	4	PROPER_NOUN
-baykoca	4	PROPER_NOUN
 boyunluk	4	NOUN,OTHER
 osteoloji	4	NOUN,OTHER
 kabara	4	NOUN,VERB	kabarmak
@@ -401338,7 +401127,6 @@ terapiden	4	NOUN,OTHER	terapi
 kaçınmadı	4	VERB	kaçınmak
 muhal	4	NOUN,OTHER
 buke	4	NOUN,OTHER
-yulu	4	PROPER_NOUN
 paleontolojist	4	NOUN,OTHER
 zenginer	4	PROPER_NOUN
 pediatrist	4	NOUN,OTHER
@@ -401473,7 +401261,6 @@ cezalandırılırlar	4	VERB	cezalandırılmak
 adarlar	4	VERB	adamak
 hanbelilik	4	PROPER_NOUN
 kurtbağrı	4	NOUN,OTHER
-teriş	4	PROPER_NOUN
 öngörme	4	NOUN,OTHER	öngörmek
 kötüleme	4	NOUN,OTHER
 klavsenci	4	NOUN,OTHER
@@ -401640,7 +401427,6 @@ pirlibey	4	PROPER_NOUN
 uzunçam	4	PROPER_NOUN
 kadah	4	PROPER_NOUN
 elbaşı	4	PROPER_NOUN
-çomul	4	PROPER_NOUN
 kısılma	4	NOUN,VERB	kısılmak
 keşfetmeden	4	NOUN,OTHER	keşfetmek
 kolcular	4	NOUN,PROPER_NOUN	kolcu
@@ -401752,7 +401538,6 @@ hareketlendirmek	4	VERB
 nemlendirme	4	NOUN,OTHER
 bildirmeyi	4	NOUN,OTHER	bildirme
 nuribey	4	PROPER_NOUN
-ınan	4	PROPER_NOUN
 anımsatmak	4	VERB
 soğutkan	4	ADJECTIVE
 dağaşan	4	PROPER_NOUN
@@ -401847,7 +401632,6 @@ kusurluluk	4	NOUN,OTHER
 kesicinin	4	NOUN,OTHER	kesici
 rahib	4	NOUN,OTHER
 hayrioğlu	4	PROPER_NOUN
-delibalta	4	PROPER_NOUN
 karşılaştırırlar	4	VERB	karşılaştırmak
 altunkaya	4	PROPER_NOUN
 özgecil	4	ADJECTIVE
@@ -401868,12 +401652,10 @@ beyören	4	PROPER_NOUN
 kıroğlu	4	PROPER_NOUN
 akçakoyun	4	PROPER_NOUN
 güneycik	4	PROPER_NOUN
-yiğen	4	PROPER_NOUN
 kocamanbaşı	4	PROPER_NOUN
 sarıkadı	4	PROPER_NOUN
 dereyurt	4	PROPER_NOUN
 denizbükü	4	PROPER_NOUN
-takır	4	PROPER_NOUN
 yerlisu	4	PROPER_NOUN
 epizot	4	NOUN,OTHER
 taşeronluk	4	NOUN,OTHER
@@ -401918,7 +401700,6 @@ harmanpınar	4	PROPER_NOUN
 bolometre	4	NOUN,OTHER
 nalçakan	4	PROPER_NOUN
 tapi	4	NOUN,OTHER
-talkan	4	PROPER_NOUN
 grogi	4	NOUN,OTHER
 bölükbaş	4	PROPER_NOUN
 akbez	4	PROPER_NOUN
@@ -401989,11 +401770,9 @@ karasungur	4	PROPER_NOUN
 semerciler	4	NOUN,PROPER_NOUN	semerci
 mensubiyet	4	NOUN,OTHER
 kumcuoğlu	4	PROPER_NOUN
-bakay	4	PROPER_NOUN
 hazarşah	4	PROPER_NOUN
 arsu	4	PROPER_NOUN
 düzenletti	4	VERB
-etrek	4	PROPER_NOUN
 kömürköy	4	PROPER_NOUN
 biriktirirler	4	VERB	biriktirmek
 okutulmak	4	VERB
@@ -402131,8 +401910,6 @@ bayılması	4	NOUN,OTHER	bayılmak
 cehennemlik	4	ADJECTIVE
 asılmadan	4	NOUN,OTHER	asılmak
 bekletir	4	VERB	bekletmek
-bulaç	4	PROPER_NOUN
-algün	4	PROPER_NOUN
 faydalanmalarını	4	NOUN,OTHER	faydalanma
 fethibey	4	PROPER_NOUN
 şathiye	4	NOUN,OTHER
@@ -402400,7 +402177,6 @@ tuzik	4	PROPER_NOUN
 dümenler	4	NOUN,PROPER_NOUN	dümen
 kellen	4	NOUN,OTHER	kelle
 akmadan	4	NOUN,OTHER	akmak
-uşun	4	PROPER_NOUN
 spermatosit	4	NOUN,OTHER
 gözükecek	4	VERB	gözükmek
 kudurdu	4	VERB	kudurmak
@@ -402518,7 +402294,6 @@ zıpçıktı	4	NOUN,ADJECTIVE
 karageçit	4	PROPER_NOUN
 siperlikli	4	ADJECTIVE
 meder	4	NOUN,OTHER
-başel	4	PROPER_NOUN
 halfeli	4	PROPER_NOUN
 yetkilendirmek	4	VERB
 ilgililik	4	NOUN,OTHER
@@ -402554,9 +402329,7 @@ uşanka	4	NOUN,OTHER
 özetlenme	4	NOUN,OTHER
 traken	4	NOUN,OTHER	trake
 yalıtaşı	4	NOUN,OTHER
-yaldır	4	PROPER_NOUN
 izlemedi	4	VERB	izlemek
-ötemiş	4	PROPER_NOUN
 müdüriyet	4	NOUN,OTHER
 ezgili	4	ADJECTIVE
 çatırtı	4	NOUN,OTHER
@@ -402615,7 +402388,6 @@ mobilyacı	4	NOUN,OTHER
 solbek	4	NOUN,OTHER
 aşıkpaşa	4	PROPER_NOUN
 gerçekleştirmez	4	VERB	gerçekleştirmek
-bög	4	PROPER_NOUN
 çizmeden	4	NOUN,OTHER	çizmek
 şakire	4	PROPER_NOUN
 biçenek	4	NOUN,OTHER
@@ -402713,7 +402485,6 @@ cazgır	4	NOUN,OTHER
 ulubeyler	4	PROPER_NOUN
 beis	4	NOUN,OTHER
 şafiilik	4	PROPER_NOUN
-irkin	4	PROPER_NOUN
 göndermelerin	4	NOUN,OTHER
 uzlaşım	4	NOUN,OTHER
 cicoz	4	NOUN,OTHER
@@ -402953,7 +402724,6 @@ dedeşen	4	PROPER_NOUN
 binbaşak	4	PROPER_NOUN
 yamaçyolu	4	PROPER_NOUN
 eşeler	4	VERB,PROPER_NOUN	eşelemek
-ışıkeli	4	PROPER_NOUN
 türkmenli	4	ADJECTIVE
 korunaksız	4	ADJECTIVE
 ertuğrulköy	4	PROPER_NOUN
@@ -403062,7 +402832,6 @@ dönüşümcü	4	NOUN,OTHER
 bulgurcu	4	NOUN,OTHER
 misl	4	NOUN,OTHER
 fümerol	4	NOUN,OTHER
-ürüng	4	PROPER_NOUN
 pullanma	4	NOUN,OTHER
 torero	4	NOUN,OTHER
 argıl	4	PROPER_NOUN
@@ -403099,7 +402868,6 @@ bayıralan	4	PROPER_NOUN
 karahamzalı	4	PROPER_NOUN
 sırapınar	4	PROPER_NOUN
 gümüşay	4	PROPER_NOUN
-argıç	4	PROPER_NOUN
 düriye	4	PROPER_NOUN
 irkilir	4	VERB
 kalemtıraş	4	NOUN,OTHER
@@ -403242,7 +403010,6 @@ beycuma	4	PROPER_NOUN
 kaşkorse	4	NOUN,OTHER
 perma	4	NOUN,OTHER
 okarina	4	NOUN,OTHER
-absyrtos	4	PROPER_NOUN
 süzmek	4	VERB
 yukarıgöklü	4	PROPER_NOUN
 elenirler	4	VERB	elenmek
@@ -403347,7 +403114,6 @@ oruçgazi	4	PROPER_NOUN
 ünür	4	PROPER_NOUN
 ikizören	4	PROPER_NOUN
 çırakman	4	NOUN,OTHER
-alkaevli	4	PROPER_NOUN
 magnezyumlu	4	ADJECTIVE
 saçaklık	4	NOUN,OTHER
 ikisu	4	PROPER_NOUN
@@ -403710,7 +403476,6 @@ zerdalilik	4	PROPER_NOUN
 sulamayı	4	NOUN,OTHER	sulama
 urlu	4	ADJECTIVE
 gürlük	4	NOUN,OTHER
-ırgıllı	4	PROPER_NOUN
 sarıdere	4	PROPER_NOUN
 erence	4	PROPER_NOUN
 çılbır	4	NOUN,OTHER
@@ -420299,7 +420064,6 @@ dipsizgöl	3	PROPER_NOUN
 düğü	3	NOUN,OTHER	dük
 terbiyenin	3	NOUN,OTHER	terbiye
 üçyıldız	3	PROPER_NOUN
-cibelik	3	PROPER_NOUN
 göndermelerinin	3	NOUN,OTHER
 dayandırmış	3	VERB	dayandırmak
 puşi	3	PROPER_NOUN
@@ -420328,7 +420092,6 @@ boşaltmadan	3	NOUN,OTHER	boşaltmak
 boşaltacak	3	VERB	boşaltmak
 gönlüşen	3	PROPER_NOUN
 denizlili	3	ADJECTIVE
-erzik	3	PROPER_NOUN
 alibaz	3	PROPER_NOUN
 kadrosuz	3	ADJECTIVE
 feshetmesinin	3	NOUN,OTHER	feshetmek
@@ -420463,7 +420226,6 @@ sırlama	3	NOUN,OTHER
 inilti	3	NOUN,OTHER
 abalar	3	NOUN,PROPER_NOUN	aba
 nazarlık	3	NOUN,OTHER
-ırmakyanı	3	PROPER_NOUN
 logodan	3	NOUN,OTHER	logo
 kavurur	3	VERB	kavurmak
 ekizce	3	PROPER_NOUN
@@ -420481,7 +420243,6 @@ ortan	3	NOUN,OTHER	orta
 hatia	3	NOUN,OTHER
 mantıksızlık	3	NOUN,OTHER
 kaşe	3	NOUN,OTHER
-belgü	3	PROPER_NOUN
 anlatış	3	NOUN,OTHER	anlatmak
 sinitik	3	ADJECTIVE
 zıbın	3	NOUN,OTHER
@@ -420550,7 +420311,6 @@ eziyor	3	VERB	ezmek
 üvezli	3	PROPER_NOUN
 yayımlatmak	3	VERB
 karaoğlanlar	3	PROPER_NOUN
-ötügen	3	PROPER_NOUN
 uzcan	3	PROPER_NOUN
 adaören	3	PROPER_NOUN
 aşağıgüney	3	PROPER_NOUN
@@ -420682,7 +420442,6 @@ ergü	3	PROPER_NOUN
 öc	3	NOUN,OTHER
 kontrolörlük	3	NOUN,OTHER
 ajitatör	3	ADJECTIVE
-ırlıganlı	3	PROPER_NOUN
 kenetleme	3	NOUN,VERB
 sulamadan	3	NOUN,OTHER	sulama
 aryanın	3	NOUN,OTHER	arya
@@ -420755,7 +420514,6 @@ handere	3	PROPER_NOUN
 okçulu	3	PROPER_NOUN
 cesim	3	ADJECTIVE
 acıdere	3	PROPER_NOUN
-ışıkveren	3	PROPER_NOUN
 kireçhane	3	PROPER_NOUN
 yekün	3	NOUN,OTHER
 aşağıtekke	3	PROPER_NOUN
@@ -420871,7 +420629,6 @@ amut	3	NOUN,OTHER
 rezzak	3	NOUN,OTHER
 serinleme	3	NOUN,OTHER
 ihtisaslaşma	3	NOUN,OTHER
-çiner	3	PROPER_NOUN
 şimşekli	3	ADJECTIVE
 solipsizm	3	NOUN,OTHER
 seçilmelerini	3	NOUN,OTHER	seçilmeleri
@@ -420885,7 +420642,6 @@ sulhiye	3	PROPER_NOUN
 balkıca	3	PROPER_NOUN
 başlatılmak	3	VERB
 cambazlar	3	NOUN,PROPER_NOUN	cambaz
-tekeş	3	PROPER_NOUN
 lalanga	3	NOUN,OTHER
 ıstakozlar	3	NOUN,OTHER	ıstakoz
 müktesebat	3	NOUN,OTHER
@@ -420898,14 +420654,12 @@ hizipçi	3	NOUN,OTHER
 medüz	3	NOUN,OTHER
 bulundurmalarını	3	NOUN,OTHER	bulundurmaları
 yardımcıdan	3	NOUN,OTHER	yardımcı
-berik	3	PROPER_NOUN
 koşuşturma	3	NOUN,OTHER
 darüleytam	3	NOUN,OTHER
 karşılamazlar	3	VERB	karşılamak
 döşemeci	3	NOUN,OTHER
 aydınlatırsın	3	VERB	aydınlatmak
 çokçapınar	3	PROPER_NOUN
-çeber	3	PROPER_NOUN
 andılar	3	VERB	anmak
 borazancı	3	NOUN,OTHER
 kısırlaştırmak	3	VERB
@@ -420918,7 +420672,7 @@ sözgelişi	3	NOUN,OTHER
 övmeyi	3	NOUN,OTHER	övme
 ebabiller	3	NOUN,OTHER
 turnamsılar	3	NOUN,OTHER
-kuçan	3	PROPER_NOUN
+kuçan	3	NOUN,PROPER_NOUN,OTHER
 korulu	3	PROPER_NOUN
 demirce	3	PROPER_NOUN
 rahil	3	NOUN,OTHER
@@ -420953,7 +420707,6 @@ bağırış	3	NOUN,OTHER
 çulhalı	3	PROPER_NOUN
 ikizli	3	ADJECTIVE
 gökören	3	PROPER_NOUN
-ılıcabaşı	3	PROPER_NOUN
 kirmen	3	NOUN,OTHER
 tatlıkuyu	3	PROPER_NOUN
 kaşlıca	3	PROPER_NOUN
@@ -420986,7 +420739,6 @@ kazanpınar	3	PROPER_NOUN
 yağdonduran	3	PROPER_NOUN
 azıklı	3	ADJECTIVE
 karaburçak	3	NOUN,OTHER
-ırmakköy	3	PROPER_NOUN
 sırakonak	3	PROPER_NOUN
 dönerdere	3	PROPER_NOUN
 dikan	3	PROPER_NOUN
@@ -421039,7 +420791,6 @@ kahpenin	3	NOUN,OTHER	kahpe
 ıslatır	3	VERB	ıslatmak
 konukbekler	3	PROPER_NOUN
 nebiye	3	PROPER_NOUN
-ılıcapınar	3	PROPER_NOUN
 kızılgeçit	3	PROPER_NOUN
 toklular	3	NOUN,PROPER_NOUN	toklu
 belda	3	PROPER_NOUN
@@ -421100,7 +420851,6 @@ yeşilbağcılar	3	PROPER_NOUN
 ikizlilik	3	NOUN,OTHER
 çapkınoğlu	3	PROPER_NOUN
 karaderili	3	ADJECTIVE
-yanç	3	PROPER_NOUN
 davultepe	3	PROPER_NOUN
 atabağı	3	PROPER_NOUN
 yumuk	3	ADJECTIVE
@@ -421114,7 +420864,6 @@ ekincier	3	PROPER_NOUN
 düşürebilmek	3	VERB	düşürmek
 çağırmalarını	3	NOUN,OTHER	çağırmaları
 biriktirmesine	3	NOUN,OTHER	biriktirmek
-yakak	3	PROPER_NOUN
 larenks	3	NOUN,OTHER
 koşulması	3	NOUN,OTHER	koşulmak
 tarımbilim	3	NOUN,OTHER
@@ -421257,7 +421006,6 @@ cüretli	3	ADJECTIVE
 vahanın	3	NOUN,OTHER	vaha
 kaptırma	3	NOUN,OTHER	kaptırmak
 sökülme	3	NOUN,OTHER	sökülmek
-motun	3	PROPER_NOUN
 mürdüm	3	NOUN,OTHER
 doymaz	3	ADJECTIVE	doymak
 çalıştırmada	3	NOUN,OTHER	çalıştırmak
@@ -421395,7 +421143,6 @@ köygöçüren	3	NOUN,OTHER
 öldürtme	3	NOUN,OTHER	öldürtmek
 kirmastı	3	PROPER_NOUN
 köylük	3	NOUN,OTHER
-tokol	3	PROPER_NOUN
 asalaklık	3	NOUN,OTHER
 büyütecek	3	VERB	büyütmek
 aşağıkızılca	3	PROPER_NOUN
@@ -421435,7 +421182,6 @@ eğlendi	3	VERB	eğlenmek
 bilmecenin	3	NOUN,OTHER	bilmece
 vandallık	3	NOUN,OTHER
 dizey	3	NOUN,OTHER
-beygu	3	PROPER_NOUN
 kopyalamasına	3	NOUN,OTHER	kopyalama
 esenceli	3	PROPER_NOUN
 vezaret	3	NOUN,OTHER
@@ -421576,7 +421322,6 @@ konuşulurlar	3	VERB	konuşulmak
 yanaşık	3	ADJECTIVE
 tırmalama	3	NOUN,OTHER
 gülfer	3	PROPER_NOUN
-batrak	3	PROPER_NOUN
 toleranssız	3	ADJECTIVE
 soğukgöze	3	PROPER_NOUN
 diplomasız	3	NOUN,OTHER
@@ -421703,7 +421448,6 @@ milletli	3	ADJECTIVE
 yadsıma	3	NOUN,OTHER
 budaması	3	NOUN,OTHER
 aşın	3	NOUN,OTHER	aşı
-ilaçtı	3	PROPER_NOUN
 öglena	3	NOUN,OTHER
 hapsedilmek	3	VERB
 dersiam	3	NOUN,OTHER
@@ -421725,7 +421469,6 @@ tesmiye	3	NOUN,OTHER
 yükseltilme	3	NOUN,OTHER	yükseltilmek
 prefabrikasyon	3	NOUN,OTHER
 çarıkçı	3	NOUN,OTHER
-tagay	3	PROPER_NOUN
 hopak	3	PROPER_NOUN
 elkızı	3	NOUN,OTHER
 yırtmak	3	VERB
@@ -421733,7 +421476,6 @@ pirokinezi	3	NOUN,OTHER
 abdüktör	3	NOUN,OTHER
 eğitimsizlik	3	NOUN,OTHER
 kirpiksi	3	ADJECTIVE
-alayuntlu	3	PROPER_NOUN
 şarpi	3	NOUN,OTHER
 pedisel	3	NOUN,OTHER
 eleştirmeden	3	NOUN,OTHER	eleştirmek
@@ -421756,7 +421498,6 @@ terliksi	3	ADJECTIVE
 hepatosit	3	NOUN,OTHER
 büyütülmek	3	VERB
 dilme	3	NOUN,OTHER
-ırkıl	3	PROPER_NOUN
 blucin	3	NOUN,OTHER
 guguklu	3	NOUN,OTHER
 baltalandı	3	VERB
@@ -421764,7 +421505,6 @@ istifra	3	NOUN,OTHER
 barıştırmak	3	VERB
 oymalıtepe	3	PROPER_NOUN
 ululuk	3	NOUN,OTHER
-masar	3	PROPER_NOUN
 stepne	3	NOUN,OTHER
 magri	3	NOUN,OTHER
 karacaşehir	3	PROPER_NOUN
@@ -421873,7 +421613,6 @@ kemalli	3	PROPER_NOUN
 mehmetbeyli	3	PROPER_NOUN
 demirşeyh	3	PROPER_NOUN
 akçatarla	3	PROPER_NOUN
-senge	3	PROPER_NOUN
 çobanbeyli	3	PROPER_NOUN
 dedepınarı	3	PROPER_NOUN
 çenk	3	NOUN,OTHER
@@ -422022,7 +421761,6 @@ z-kütüphane	3	NOUN,OTHER
 yaylıca	3	PROPER_NOUN
 balb	3	NOUN,OTHER
 burgaç	3	NOUN,OTHER
-ayıntap	3	PROPER_NOUN
 tenreksiler	3	NOUN,OTHER
 kaynaşmamış	3	VERB	kaynaşmak
 yukarıçiğil	3	PROPER_NOUN
@@ -422076,7 +421814,6 @@ kurumlu	3	ADJECTIVE
 kiledere	3	PROPER_NOUN
 bükardı	3	PROPER_NOUN
 yenimuhacir	3	PROPER_NOUN
-tiril	3	PROPER_NOUN
 erbin	3	NOUN,OTHER
 mükeyyif	3	NOUN,OTHER
 ovaazatlı	3	PROPER_NOUN
@@ -422084,7 +421821,6 @@ satun	3	NOUN,OTHER
 unculuk	3	NOUN,OTHER
 karete	3	NOUN,OTHER
 kaybetmelerin	3	NOUN,OTHER
-küregen	3	PROPER_NOUN
 bilimciden	3	NOUN,OTHER	bilimci
 yetişebilmek	3	VERB	yetişmek
 bilinme	3	NOUN,OTHER	bilinmek
@@ -422122,7 +421858,6 @@ bayılmalar	3	NOUN,OTHER	bayılma
 kesişirler	3	VERB	kesişmek
 naçiz	3	ADJECTIVE
 bereketoğlu	3	PROPER_NOUN
-borka	3	PROPER_NOUN
 bölüştürme	3	NOUN,OTHER
 özyosun	3	PROPER_NOUN
 slavist	3	PROPER_NOUN
@@ -422134,7 +421869,6 @@ rodezyalı	3	PROPER_NOUN
 kampanyacı	3	NOUN,OTHER
 mamun	3	NOUN,OTHER
 eylik	3	NOUN,OTHER
-abala	3	PROPER_NOUN
 darmstadtiyum	3	NOUN,OTHER
 palanlı	3	PROPER_NOUN
 lapina	3	NOUN,OTHER
@@ -422181,7 +421915,6 @@ sivrikale	3	PROPER_NOUN
 gideğen	3	NOUN,OTHER
 alacamescit	3	PROPER_NOUN
 elvançelebi	3	PROPER_NOUN
-karayülük	3	PROPER_NOUN
 yukarıkale	3	PROPER_NOUN
 yarseli	3	PROPER_NOUN
 yeşildal	3	PROPER_NOUN
@@ -422225,7 +421958,6 @@ arıoğlu	3	PROPER_NOUN
 kanımın	3	NOUN,OTHER	kan
 savunmacının	3	NOUN,OTHER
 çoğaltırlar	3	VERB	çoğaltmak
-kıtay	3	PROPER_NOUN
 çıkırıkçı	3	PROPER_NOUN
 anektod	3	NOUN,OTHER
 paşayiğit	3	PROPER_NOUN
@@ -422289,7 +422021,6 @@ biçimbirim	3	NOUN,OTHER
 erdağı	3	PROPER_NOUN
 pıt	3	NOUN,OTHER
 lafız	3	NOUN,OTHER
-yalt	3	PROPER_NOUN
 çalımlı	3	NOUN,ADJECTIVE
 obalı	3	PROPER_NOUN
 pudralı	3	ADJECTIVE
@@ -422308,7 +422039,6 @@ jeosantrik	3	ADJECTIVE
 konarı	3	PROPER_NOUN
 hınçer	3	PROPER_NOUN
 uyabilmek	3	VERB	uymak
-artut	3	PROPER_NOUN
 tenisçiden	3	NOUN,OTHER	tenisçi
 kabartır	3	VERB	kabartmak
 avlamaları	3	NOUN,OTHER
@@ -422498,7 +422228,6 @@ globülin	3	NOUN,OTHER
 gilaburu	3	NOUN,OTHER
 menus	3	ADJECTIVE
 yuları	3	NOUN,PROPER_NOUN	yular
-kençek	3	PROPER_NOUN
 külhani	3	NOUN,OTHER
 tıklamaya	3	NOUN,OTHER	tıklamak
 çatalören	3	PROPER_NOUN
@@ -422536,7 +422265,6 @@ makinecilik	3	NOUN,OTHER
 tuştakımı	3	NOUN,OTHER
 aroman	3	NOUN,OTHER	aroma
 ladikli	3	ADJECTIVE
-galın	3	PROPER_NOUN
 avlağı	3	NOUN,PROPER_NOUN	avlak
 çaltıkoru	3	PROPER_NOUN
 yetişmesinden	3	NOUN,OTHER	yetişmek
@@ -422613,7 +422341,6 @@ fidanlı	3	PROPER_NOUN
 samatlar	3	PROPER_NOUN
 örmeci	3	PROPER_NOUN
 genellemek	3	VERB
-kavurt	3	PROPER_NOUN
 serpin	3	VERB,PROPER_NOUN	serpmek
 batağangiller	3	NOUN,OTHER
 migmatit	3	NOUN,OTHER
@@ -422863,7 +422590,6 @@ yunusköy	3	PROPER_NOUN
 korkusuzluk	3	NOUN,OTHER
 korunmalar	3	NOUN,OTHER
 asimptot	3	NOUN,OTHER
-karategin	3	PROPER_NOUN
 borucuk	3	NOUN,OTHER
 akılalmaz	3	ADJECTIVE
 müstecep	3	PROPER_NOUN
@@ -423004,7 +422730,6 @@ tetikli	3	ADJECTIVE
 mütegallibe	3	ADJECTIVE
 yalınlaşma	3	NOUN,OTHER
 kırkyama	3	NOUN,OTHER
-çalapkulu	3	PROPER_NOUN
 predasyon	3	NOUN,OTHER
 kuyualan	3	PROPER_NOUN
 büyükaltınbulak	3	PROPER_NOUN
@@ -423018,13 +422743,11 @@ abartmadan	3	NOUN,OTHER	abartmak
 eskibağlar	3	PROPER_NOUN
 ısıtmayı	3	NOUN,OTHER	ısıtma
 pürüzsüzlük	3	NOUN,OTHER
-alkır	3	PROPER_NOUN
 nadiye	3	PROPER_NOUN
 esrarkeş	3	NOUN,OTHER
 tersinme	3	NOUN,OTHER
 yağmalamalarına	3	NOUN,OTHER	yağmalama
 ettirilme	3	NOUN,OTHER
-bürge	3	PROPER_NOUN
 kurya	3	NOUN,OTHER
 yüceltmesi	3	NOUN,OTHER	yüceltmek
 arabul	3	PROPER_NOUN
@@ -423047,7 +422770,6 @@ taksimetre	3	NOUN,OTHER
 maranta	3	NOUN,OTHER
 zağara	3	NOUN,OTHER
 söylemezgiller	3	PROPER_NOUN
-badan	3	PROPER_NOUN
 tasmalı	3	ADJECTIVE
 nakliyatçı	3	NOUN,OTHER
 arıtır	3	VERB	arıtmak
@@ -423057,7 +422779,6 @@ aleh	3	NOUN,OTHER
 zeri	3	NOUN,OTHER
 suspus	3	ADJECTIVE
 sabitfikir	3	NOUN,OTHER
-toksu	3	PROPER_NOUN
 kürdolog	3	NOUN,OTHER
 özbayraktar	3	PROPER_NOUN
 izlenmek	3	VERB
@@ -423068,7 +422789,6 @@ bloksuz	3	ADJECTIVE
 radyoelektronik	3	NOUN,OTHER
 vigla	3	NOUN,OTHER
 kurmadılar	3	VERB	kurmak
-atağ	3	PROPER_NOUN
 kuşalanı	3	PROPER_NOUN
 şamatalı	3	ADJECTIVE
 duymadılar	3	VERB	duymak
@@ -423080,7 +422800,6 @@ hizalamaların	3	NOUN,OTHER
 güçlüköy	3	PROPER_NOUN
 keşfetmede	3	NOUN,OTHER	keşfetmek
 diştaş	3	PROPER_NOUN
-çaşka	3	PROPER_NOUN
 kendigelen	3	ADJECTIVE
 varman	3	NOUN,OTHER	varmak
 üstbilgi	3	NOUN,OTHER
@@ -423109,7 +422828,6 @@ koyunabdal	3	PROPER_NOUN
 bakırbaş	3	PROPER_NOUN
 barlak	3	PROPER_NOUN
 kızderbent	3	PROPER_NOUN
-balaca	3	PROPER_NOUN
 katlamanın	3	NOUN,OTHER	katlamak
 erentürk	3	PROPER_NOUN
 muvakkit	3	NOUN,OTHER
@@ -446891,7 +446609,6 @@ yarmalarınızın	3	ADJECTIVE	yarmak
 çatılınızın	3	ADJECTIVE	çatılı
 çatılılarınızın	3	ADJECTIVE	çatılı
 atfettiler	2	VERB	atfetmek
-celme	2	PROPER_NOUN
 eğerler	2	VERB	eğmek
 nötrleştirme	2	NOUN,OTHER
 mırıltı	2	NOUN,OTHER
@@ -446905,8 +446622,6 @@ iğci	2	NOUN,OTHER
 bayırbağ	2	PROPER_NOUN
 veznedarlık	2	NOUN,OTHER
 kişinden	2	NOUN,OTHER	kişi
-yentür	2	PROPER_NOUN
-ersü	2	PROPER_NOUN
 değişinim	2	NOUN,OTHER
 pervaneden	2	NOUN,OTHER	pervane
 acımış	2	VERB,PROPER_NOUN	acımak
@@ -447070,7 +446785,6 @@ abartılması	2	NOUN,OTHER	abartılma
 gril	2	NOUN,OTHER
 kapacak	2	VERB	kapmak
 açtırmak	2	VERB
-toruk	2	PROPER_NOUN
 konuşturur	2	VERB	konuşturmak
 gözükmeden	2	NOUN,OTHER	gözükmek
 sabetaycılık	2	PROPER_NOUN
@@ -447143,7 +446857,6 @@ yararlanılmak	2	VERB
 kıstırılmış	2	VERB
 hacımaşlı	2	PROPER_NOUN
 payandalı	2	ADJECTIVE
-bolsun	2	PROPER_NOUN
 bağlıyorlar	2	VERB	bağlamak
 rodaj	2	NOUN,OTHER
 pisuar	2	NOUN,OTHER
@@ -447395,7 +447108,6 @@ yalakköy	2	PROPER_NOUN
 kucaklayacak	2	VERB	kucaklamak
 ayartmak	2	VERB
 astronotluk	2	NOUN,OTHER
-kapağan	2	PROPER_NOUN
 provizyon	2	NOUN,OTHER
 paleograf	2	NOUN,OTHER
 telekız	2	NOUN,OTHER
@@ -447507,7 +447219,6 @@ meşrik	2	NOUN,OTHER
 sütanne	2	NOUN,OTHER
 cünha	2	NOUN,OTHER
 kütlü	2	NOUN,OTHER
-ışıkören	2	PROPER_NOUN
 kötülemiş	2	VERB	kötülemek
 sünnetçiler	2	NOUN,PROPER_NOUN	sünnetçi
 cezalandırıyor	2	VERB	cezalandırmak
@@ -447572,7 +447283,6 @@ sucular	2	NOUN,PROPER_NOUN	sucu
 çarşak	2	NOUN,OTHER
 mukavemetsiz	2	ADJECTIVE
 bimarhane	2	NOUN,OTHER
-yablak	2	PROPER_NOUN
 kopça	2	NOUN,OTHER
 kıstırmak	2	VERB
 depoladı	2	VERB	depolamak
@@ -447665,7 +447375,6 @@ plütoid	2	NOUN,OTHER
 şeytanca	2	ADJECTIVE
 bezelyenin	2	NOUN,OTHER	bezelye
 kopyalamaları	2	NOUN,OTHER
-udar	2	PROPER_NOUN
 halkacı	2	NOUN,OTHER
 maşatlık	2	NOUN,OTHER
 kirigami	2	NOUN,OTHER
@@ -447716,7 +447425,6 @@ dışlanmak	2	VERB
 akocak	2	PROPER_NOUN
 yönelimsiz	2	ADJECTIVE
 adlaşma	2	NOUN,OTHER
-aruk	2	PROPER_NOUN
 tokuşturma	2	NOUN,OTHER
 beriki	2	ADJECTIVE
 basıldılar	2	VERB	basılmak
@@ -447753,7 +447461,6 @@ yayımlamasından	2	NOUN,OTHER	yayımlamak
 erkli	2	ADJECTIVE
 kalınağıl	2	PROPER_NOUN
 pastan	2	NOUN,OTHER	pas
-cavlı	2	PROPER_NOUN
 bulgudan	2	NOUN,OTHER	bulgu
 söğütpınar	2	PROPER_NOUN
 cellatlık	2	NOUN,OTHER
@@ -447807,7 +447514,6 @@ börkenek	2	NOUN,OTHER
 koçpınar	2	PROPER_NOUN
 sarıkoç	2	PROPER_NOUN
 örence	2	PROPER_NOUN
-akaba	2	PROPER_NOUN
 aşağıyapıcı	2	PROPER_NOUN
 düvertepe	2	PROPER_NOUN
 boydaş	2	NOUN,ADJECTIVE
@@ -447955,7 +447661,6 @@ tavlaköy	2	PROPER_NOUN
 iğsi	2	ADJECTIVE
 gucarat	2	PROPER_NOUN
 kürar	2	NOUN,OTHER
-atığ	2	PROPER_NOUN
 albaş	2	PROPER_NOUN
 mürettip	2	ADJECTIVE
 türkuaz	2	ADJECTIVE
@@ -448047,7 +447752,6 @@ takograf	2	NOUN,OTHER
 tebeşirli	2	ADJECTIVE
 erbayık	2	PROPER_NOUN
 yassıçal	2	PROPER_NOUN
-tuğsavul	2	PROPER_NOUN
 aşındı	2	VERB	aşınmak
 çağbaşı	2	PROPER_NOUN
 kaplanköy	2	PROPER_NOUN
@@ -448068,7 +447772,6 @@ yeniöz	2	PROPER_NOUN
 samanbeyli	2	PROPER_NOUN
 sarayhan	2	PROPER_NOUN
 savcılıbüyükoba	2	PROPER_NOUN
-balgay	2	PROPER_NOUN
 aslanalp	2	PROPER_NOUN
 denizyaran	2	PROPER_NOUN
 edilmemişler	2	VERB	edilmek
@@ -448143,7 +447846,6 @@ dubar	2	NOUN,OTHER
 besteleyecek	2	VERB	bestelemek
 glasiyoloji	2	NOUN,OTHER
 hafiyelik	2	NOUN,OTHER
-urul	2	PROPER_NOUN
 muralist	2	NOUN,OTHER
 colbay	2	PROPER_NOUN
 çizimci	2	NOUN,OTHER
@@ -448151,7 +447853,6 @@ ayaroğlu	2	PROPER_NOUN
 kırdaroğlu	2	PROPER_NOUN
 barındırmasını	2	NOUN,OTHER	barındırmak
 düellocu	2	NOUN,OTHER
-arzık	2	PROPER_NOUN
 odyakmaz	2	PROPER_NOUN
 başacıkoğlu	2	PROPER_NOUN
 şeyhömer	2	PROPER_NOUN
@@ -448201,7 +447902,6 @@ yayılımcı	2	NOUN,OTHER
 esadiye	2	PROPER_NOUN
 saptamalara	2	NOUN,OTHER	saptama
 uzanmasından	2	NOUN,OTHER	uzanmak
-ısırganlı	2	PROPER_NOUN
 bezirganlar	2	PROPER_NOUN
 taciser	2	NOUN,OTHER
 yedeklik	2	NOUN,OTHER
@@ -448399,7 +448099,6 @@ senevi	2	ADJECTIVE
 sarıyurt	2	PROPER_NOUN
 cisimleşme	2	NOUN,OTHER
 gülhüyük	2	PROPER_NOUN
-tüzüm	2	PROPER_NOUN
 ortakışla	2	PROPER_NOUN
 şama	2	NOUN,OTHER
 algılamalara	2	NOUN,OTHER	algılama
@@ -448459,7 +448158,6 @@ urfi	2	PROPER_NOUN
 markalamanın	2	NOUN,OTHER	markalamak
 kaçarlı	2	PROPER_NOUN
 boynuyoğunlu	2	PROPER_NOUN
-töremen	2	PROPER_NOUN
 çaylaklık	2	NOUN,OTHER
 mayalamak	2	VERB
 riyazi	2	ADJECTIVE
@@ -448510,7 +448208,6 @@ imtiyazsız	2	ADJECTIVE
 salkımsı	2	ADJECTIVE
 meyvesiz	2	ADJECTIVE
 vukuf	2	NOUN,OTHER
-tulay	2	PROPER_NOUN
 gedikören	2	PROPER_NOUN
 ağlaşan	2	PROPER_NOUN
 ikizoluk	2	PROPER_NOUN
@@ -448538,7 +448235,6 @@ nazariye	2	NOUN,OTHER
 boyanırlar	2	VERB	boyanmak
 çevirtti	2	VERB	çevirtmek
 bavlı	2	NOUN,OTHER
-ındı	2	PROPER_NOUN
 poslu	2	PROPER_NOUN
 gözakı	2	NOUN,OTHER
 kafaiçi	2	NOUN,OTHER
@@ -448550,7 +448246,6 @@ medeniyetsiz	2	NOUN,OTHER
 okşamak	2	VERB
 bireşim	2	NOUN,OTHER
 kardiyolojik	2	ADJECTIVE
-yasavul	2	PROPER_NOUN
 didişme	2	NOUN,OTHER
 nitratlı	2	ADJECTIVE
 çukurhan	2	PROPER_NOUN
@@ -448725,14 +448420,12 @@ mubah	2	NOUN,ADJECTIVE
 grafoloji	2	NOUN,OTHER
 kesmemiş	2	VERB	kesmek
 sökün	2	NOUN,OTHER
-gedek	2	PROPER_NOUN
 kavakdibi	2	PROPER_NOUN
 mermerimsi	2	ADJECTIVE
 alçalttı	2	VERB	alçaltmak
 vadetmek	2	VERB
 büfeci	2	NOUN,OTHER
 ispatlıyor	2	VERB	ispatlamak
-yoleri	2	PROPER_NOUN
 jikle	2	NOUN,OTHER
 kuşaklama	2	ADJECTIVE
 modüllü	2	ADJECTIVE
@@ -448753,7 +448446,6 @@ ayıklık	2	NOUN,OTHER
 mandıracı	2	NOUN,OTHER
 aklanmak	2	VERB
 inandırdılar	2	VERB	inandırmak
-badruk	2	PROPER_NOUN
 cünüp	2	ADJECTIVE
 falçata	2	NOUN,OTHER
 kapora	2	NOUN,OTHER
@@ -448853,7 +448545,6 @@ sıkıntısız	2	ADJECTIVE
 kaynaklanmıyor	2	VERB
 fadiş	2	PROPER_NOUN
 hacıuşağı	2	PROPER_NOUN
-aykın	2	PROPER_NOUN
 hakaretamiz	2	ADJECTIVE
 karlanma	2	NOUN,OTHER
 kırıldılar	2	VERB	kırılmak
@@ -448900,7 +448591,6 @@ belirttik	2	VERB	belirtmek
 boşaltmasından	2	NOUN,OTHER	boşaltmak
 abhaya	2	PROPER_NOUN
 entelektüalizm	2	NOUN,OTHER
-böge	2	PROPER_NOUN
 katışık	2	ADJECTIVE
 müşahade	2	NOUN,OTHER
 gevreklik	2	NOUN,OTHER
@@ -448927,7 +448617,6 @@ riyaziyat	2	NOUN,OTHER
 makineci	2	NOUN,OTHER
 büyükçakır	2	PROPER_NOUN
 işitti	2	VERB	işitmek
-konçak	2	PROPER_NOUN
 söndürmeden	2	NOUN,OTHER	söndürmek
 kargadan	2	NOUN,OTHER	karga
 koyulaştırma	2	NOUN,VERB
@@ -449126,7 +448815,6 @@ kemerağzı	2	PROPER_NOUN
 yukarıkocayatak	2	PROPER_NOUN
 bölükören	2	PROPER_NOUN
 belencik	2	PROPER_NOUN
-ıbrıcak	2	PROPER_NOUN
 hacımahmutlu	2	PROPER_NOUN
 kızılcalı	2	PROPER_NOUN
 bahşaşlı	2	PROPER_NOUN
@@ -449212,7 +448900,6 @@ koyunören	2	PROPER_NOUN
 beşkaya	2	PROPER_NOUN
 uzunharman	2	PROPER_NOUN
 güngöründü	2	PROPER_NOUN
-ılıkaynak	2	PROPER_NOUN
 süngübayır	2	PROPER_NOUN
 gülçimen	2	PROPER_NOUN
 göllet	2	PROPER_NOUN
@@ -449460,14 +449147,12 @@ yeniyıldız	2	PROPER_NOUN
 gezinmenin	2	NOUN,OTHER	gezinmek
 juro	2	NOUN,OTHER
 kutsuyor	2	VERB	kutsamak
-ayuk	2	PROPER_NOUN
 balıksu	2	PROPER_NOUN
 doğutepe	2	PROPER_NOUN
 sağırtaş	2	PROPER_NOUN
 yukarıöz	2	PROPER_NOUN
 agrinio	2	PROPER_NOUN
 ilerletecek	2	VERB	ilerletmek
-ılıcaoba	2	PROPER_NOUN
 arşıncı	2	PROPER_NOUN
 yukarıkaşıkara	2	PROPER_NOUN
 sarıaydın	2	PROPER_NOUN
@@ -449479,7 +449164,6 @@ aşağıkurtoğlu	2	PROPER_NOUN
 gedikhasanlı	2	PROPER_NOUN
 sancaklıiğdecik	2	PROPER_NOUN
 keşişkıran	2	PROPER_NOUN
-bayna	2	PROPER_NOUN
 yuvarlanmak	2	VERB
 bodurluk	2	NOUN,OTHER
 bağıvar	2	PROPER_NOUN
@@ -449496,7 +449180,6 @@ yumrubaş	2	NOUN,OTHER
 niyetçilik	2	NOUN,OTHER
 fethedilmedi	2	VERB
 gizleniyorlar	2	VERB	gizlenmek
-dulak	2	PROPER_NOUN
 altınkent	2	PROPER_NOUN
 erişilemezlik	2	NOUN,OTHER
 seyreltmek	2	VERB
@@ -449526,7 +449209,6 @@ molan	2	NOUN,OTHER	mola
 alpsoy	2	PROPER_NOUN
 kubalas	2	PROPER_NOUN
 yidce	2	PROPER_NOUN
-talakan	2	PROPER_NOUN
 banotu	2	NOUN,OTHER
 façetalı	2	ADJECTIVE
 adaman	2	NOUN,PROPER_NOUN	adama
@@ -449566,7 +449248,6 @@ sonuçlanmak	2	VERB
 monohibrit	2	NOUN,OTHER
 çakıllık	2	NOUN,OTHER
 hidrokarbonat	2	NOUN,OTHER
-kiten	2	PROPER_NOUN
 kurutmada	2	NOUN,OTHER	kurutmak
 ağzıaçık	2	PROPER_NOUN
 yükseltilmek	2	VERB
@@ -449589,7 +449270,6 @@ sovan	2	NOUN,OTHER
 mandolinci	2	NOUN,OTHER
 dizilmesini	2	NOUN,OTHER	dizilmek
 çeşitkenar	2	ADJECTIVE
-beldek	2	PROPER_NOUN
 bağlanmışlar	2	VERB	bağlanmak
 danacıobası	2	PROPER_NOUN
 dublajcı	2	NOUN,OTHER
@@ -449607,7 +449287,6 @@ sahlep	2	NOUN,OTHER
 sağlıksal	2	ADJECTIVE
 pervasızlık	2	NOUN,OTHER
 leksikograf	2	NOUN,OTHER
-yuluğ	2	PROPER_NOUN
 cevizdalı	2	PROPER_NOUN
 saldırıcı	2	ADJECTIVE
 kestaneci	2	NOUN,OTHER
@@ -449693,7 +449372,6 @@ aytemur	2	PROPER_NOUN
 gümrah	2	ADJECTIVE
 dönüşüyorlar	2	VERB	dönüşmek
 dinmek	2	VERB
-tavgaç	2	PROPER_NOUN
 sekendiz	2	PROPER_NOUN
 metrolojik	2	ADJECTIVE
 liet	2	NOUN,OTHER
@@ -449707,7 +449385,6 @@ kuzluk	2	PROPER_NOUN
 nizamlar	2	NOUN,PROPER_NOUN	nizam
 kılınacak	2	VERB	kılınmak
 avdal	2	PROPER_NOUN
-ıklıkçı	2	PROPER_NOUN
 belirtiyorum	2	VERB	belirtmek
 mümeyyizlik	2	NOUN,OTHER
 olağanüstülük	2	NOUN,OTHER
@@ -449861,7 +449538,6 @@ dışarından	2	NOUN,OTHER	dışarı
 lanetlenme	2	NOUN,OTHER	lanetlenmek
 evlenmelerinde	2	NOUN,OTHER	evlenme
 hüsne	2	PROPER_NOUN
-yıldızcı	2	PROPER_NOUN
 yayımlamaları	2	NOUN,OTHER
 göstermeyecek	2	VERB	göstermek
 etmeyecekler	2	VERB	etmek
@@ -450078,7 +449754,6 @@ hanözü	2	PROPER_NOUN
 dengelemesini	2	NOUN,OTHER	dengeleme
 puantaj	2	NOUN,OTHER
 karışmadılar	2	VERB	karışmak
-yatuk	2	PROPER_NOUN
 koyungözü	2	NOUN,OTHER
 kaşır	2	VERB	kaşımak
 zağar	2	NOUN,OTHER
@@ -450352,8 +450027,6 @@ indirmez	2	VERB	indirmek
 kepirler	2	NOUN,PROPER_NOUN	kepir
 poyra	2	NOUN,OTHER
 tasfiyeci	2	NOUN,OTHER
-kanturalı	2	PROPER_NOUN
-dölen	2	PROPER_NOUN
 bağışladın	2	VERB	bağışlamak
 kardı	2	VERB	karmak
 steyşın	2	NOUN,OTHER
@@ -450377,7 +450050,6 @@ cıbıl	2	ADJECTIVE
 cesaretlendirdiler	2	VERB	cesaretlendirmek
 fısk	2	NOUN,OTHER
 mümtehine	2	NOUN,OTHER
-kunan	2	PROPER_NOUN
 bozarım	2	VERB	bozmak
 öğrenilme	2	NOUN,OTHER	öğrenilmek
 emecek	2	VERB	emmek
@@ -450444,14 +450116,12 @@ yılgınlık	2	NOUN,OTHER
 büyükcamili	2	PROPER_NOUN
 küçükcamili	2	PROPER_NOUN
 komita	2	NOUN,OTHER
-ebiri	2	PROPER_NOUN
 ensiz	2	ADJECTIVE
 baritin	2	NOUN,OTHER
 yetiştirmelerine	2	NOUN,OTHER	yetiştirme
 kemersiz	2	ADJECTIVE
 sağrılı	2	PROPER_NOUN
 modelaj	2	NOUN,OTHER
-çotur	2	PROPER_NOUN
 affedilmek	2	VERB
 boğulmaları	2	NOUN,OTHER
 kepirce	2	PROPER_NOUN
@@ -450485,7 +450155,6 @@ savatlı	2	ADJECTIVE
 hasangazi	2	PROPER_NOUN
 tekbencilik	2	NOUN,OTHER
 emişbeleni	2	PROPER_NOUN
-alpamış	2	PROPER_NOUN
 nükteci	2	ADJECTIVE
 çıkartı	2	NOUN,OTHER
 orya	2	NOUN,OTHER
@@ -450581,7 +450250,6 @@ dilendi	2	VERB	dilenmek
 çaşıt	2	NOUN,OTHER
 müzelik	2	ADJECTIVE
 çalkara	2	PROPER_NOUN
-çubu	2	PROPER_NOUN
 jenaratör	2	NOUN,OTHER
 tetebbu	2	NOUN,OTHER
 urva	2	PROPER_NOUN
@@ -450691,7 +450359,6 @@ bazalı	2	NOUN,ADJECTIVE	bazal
 yolcupınarı	2	PROPER_NOUN
 yunakdere	2	PROPER_NOUN
 dedecik	2	PROPER_NOUN
-çoga	2	PROPER_NOUN
 sevindir	2	PROPER_NOUN
 gülşan	2	PROPER_NOUN
 toytepe	2	PROPER_NOUN
@@ -450850,7 +450517,6 @@ gürgencik	2	PROPER_NOUN
 çeyizlik	2	NOUN,OTHER
 yamaçüstü	2	PROPER_NOUN
 yamaçdere	2	PROPER_NOUN
-ıhlamurlu	2	PROPER_NOUN
 açıkalan	2	PROPER_NOUN
 kırantaş	2	PROPER_NOUN
 çamlıdüz	2	PROPER_NOUN
@@ -450959,7 +450625,6 @@ hamdilli	2	PROPER_NOUN
 gençleşir	2	VERB	gençleşmek
 eskimoca	2	PROPER_NOUN
 adımlama	2	NOUN,OTHER
-sangun	2	PROPER_NOUN
 feret	2	NOUN,OTHER
 aznif	2	NOUN,OTHER
 akkız	2	NOUN,OTHER
@@ -451011,7 +450676,6 @@ atçılar	2	NOUN,PROPER_NOUN	atçı
 sekmenin	2	NOUN,OTHER	sekmek
 tüpçü	2	NOUN,OTHER
 sarıdoğan	2	PROPER_NOUN
-korday	2	PROPER_NOUN
 düşünmüyorlar	2	VERB	düşünmek
 göreneksel	2	ADJECTIVE
 güzçimeni	2	PROPER_NOUN
@@ -451056,7 +450720,6 @@ düzenlememiş	2	VERB	düzenlemek
 tozlanmaya	2	NOUN,OTHER
 kapuçino	2	NOUN,OTHER
 korkutuldu	2	VERB
-ınal	2	PROPER_NOUN
 mabeynci	2	NOUN,OTHER
 abdan	2	NOUN,OTHER	ab
 hizalamasından	2	NOUN,OTHER	hizalama
@@ -451149,25 +450812,21 @@ büyükbeşkavak	2	PROPER_NOUN
 meken	2	NOUN,OTHER	meke
 siraç	2	PROPER_NOUN
 jora	2	PROPER_NOUN
-dizlek	2	PROPER_NOUN
 kaydediyorlar	2	VERB	kaydetmek
 beyhanı	2	PROPER_NOUN
 muylu	2	NOUN,OTHER
 arietta	2	NOUN,OTHER
 paçasız	2	ADJECTIVE
 tarlatan	2	NOUN,OTHER
-kozar	2	PROPER_NOUN
 koladan	2	NOUN,OTHER
 pileki	2	NOUN,OTHER
 türkilizce	2	PROPER_NOUN
 yağmalamasının	2	NOUN,OTHER	yağmalamak
 haraççılık	2	NOUN,OTHER
 öykünmesini	2	NOUN,OTHER	öykünmek
-alpagu	2	PROPER_NOUN
 sündüs	2	NOUN,OTHER
 adanmayı	2	NOUN,OTHER	adanmak
 ovolit	2	NOUN,OTHER
-akpamuk	2	PROPER_NOUN
 kıtık	2	NOUN,OTHER
 hiddetlenmiş	2	VERB	hiddetlenmek
 mahkemesiz	2	ADJECTIVE
@@ -451230,10 +450889,8 @@ getirttiler	2	VERB	getirtmek
 görmeç	2	PROPER_NOUN
 ivedilik	2	NOUN,OTHER
 terorist	2	NOUN,OTHER
-çuluk	2	PROPER_NOUN
 kükürtleme	2	NOUN,OTHER
 hizalamasının	2	NOUN,OTHER	hizalama
-çiray	2	PROPER_NOUN
 derekuşçulu	2	PROPER_NOUN
 otomobilsiz	2	ADJECTIVE
 hışım	2	NOUN,OTHER
@@ -451512,7 +451169,6 @@ dalız	2	NOUN,OTHER
 süngercilik	2	NOUN,OTHER
 spiritualizm	2	NOUN,OTHER
 badire	2	NOUN,OTHER
-abakay	2	PROPER_NOUN
 bağışlayıcılık	2	NOUN,OTHER
 sonrasız	2	ADJECTIVE
 donatacağım	2	VERB	donatmak
@@ -451602,7 +451258,6 @@ sızmalar	2	NOUN,OTHER	sızma
 emosyonel	2	ADJECTIVE
 sormalarını	2	NOUN,OTHER	sormaları
 füru	2	NOUN,OTHER
-ternek	2	PROPER_NOUN
 nesnelcilik	2	NOUN,OTHER
 eleştirmişler	2	VERB	eleştirmek
 kebeli	2	PROPER_NOUN
@@ -451664,7 +451319,6 @@ kodas	2	PROPER_NOUN
 dizimin	2	NOUN,OTHER	diz
 reosta	2	NOUN,OTHER
 kamplaşma	2	NOUN,OTHER
-yasun	2	PROPER_NOUN
 maddiyatçı	2	NOUN,OTHER
 kozoğlu	2	PROPER_NOUN
 belgelik	2	NOUN,OTHER
@@ -451959,7 +451613,6 @@ hallederler	2	VERB	halletmek
 yakaza	2	NOUN,OTHER
 tafsil	2	NOUN,OTHER
 ciltlemek	2	VERB
-sartak	2	PROPER_NOUN
 sıkılma	2	NOUN,OTHER	sıkılmak
 tıklamanın	2	NOUN,OTHER	tıklamak
 lahananın	2	NOUN,OTHER	lahana
@@ -452051,7 +451704,6 @@ kaptıkaçtı	2	NOUN,OTHER
 muhaliflik	2	NOUN,OTHER
 geliştiriyorlar	2	VERB	geliştirmek
 süslenmek	2	VERB
-kilter	2	PROPER_NOUN
 kınlı	2	ADJECTIVE
 kinli	2	ADJECTIVE
 eşhas	2	NOUN,OTHER
@@ -452253,7 +451905,6 @@ boşanmada	2	NOUN,OTHER	boşanmak
 fırladılar	2	VERB	fırlamak
 şapkasız	2	ADJECTIVE
 kuyudere	2	PROPER_NOUN
-tapkı	2	PROPER_NOUN
 özerkleştirme	2	NOUN,OTHER
 divitin	2	NOUN,OTHER
 manolyagiller	2	NOUN,OTHER
@@ -452288,7 +451939,6 @@ espriden	2	NOUN,OTHER	espri
 önlüklü	2	ADJECTIVE
 kuşsarayı	2	PROPER_NOUN
 yığınsal	2	NOUN,OTHER
-tenik	2	PROPER_NOUN
 belirdiler	2	VERB	belirmek
 gabardin	2	NOUN,ADJECTIVE
 aboneden	2	NOUN,OTHER	abone
@@ -452298,7 +451948,6 @@ aralamış	2	VERB	aralamak
 mavilik	2	NOUN,OTHER
 ovayurt	2	PROPER_NOUN
 konaç	2	PROPER_NOUN
-bargu	2	PROPER_NOUN
 kovuyor	2	VERB	kovmak
 kapatılmaz	2	VERB	kapatılmak
 yetiştirmelerini	2	NOUN,OTHER	yetiştirme
@@ -452411,7 +452060,6 @@ tepelice	2	PROPER_NOUN
 kurutmalı	2	ADJECTIVE
 aşağıhüyük	2	PROPER_NOUN
 otlanma	2	NOUN,OTHER
-turuk	2	PROPER_NOUN
 ayazpınar	2	PROPER_NOUN
 gelinpınar	2	PROPER_NOUN
 ayvatlı	2	PROPER_NOUN
@@ -452491,7 +452139,6 @@ gülbayır	2	PROPER_NOUN
 cinali	2	PROPER_NOUN
 kasımağa	2	PROPER_NOUN
 kurşunkaya	2	PROPER_NOUN
-taşgın	2	PROPER_NOUN
 belencumafakılı	2	PROPER_NOUN
 karalık	2	NOUN,OTHER
 üzümlük	2	PROPER_NOUN
@@ -452722,7 +452369,6 @@ yaylaaltı	2	PROPER_NOUN
 döndürmez	2	VERB	döndürmek
 susamsız	2	ADJECTIVE
 güreşiyor	2	VERB	güreşmek
-biyan	2	PROPER_NOUN
 kaçırtır	2	VERB	kaçırtmak
 körk	2	PROPER_NOUN
 müddeiumumi	2	NOUN,OTHER
@@ -452795,7 +452441,6 @@ paralelizm	2	NOUN,OTHER
 tavukçukuru	2	PROPER_NOUN
 antrikot	2	NOUN,OTHER
 boğazlama	2	NOUN,OTHER
-erdeni	2	PROPER_NOUN
 kovuldum	2	VERB	kovulmak
 eğlendirecek	2	VERB	eğlendirmek
 keşfediliyor	2	VERB	keşfedilmek
@@ -452817,7 +452462,6 @@ ikraz	2	NOUN,OTHER
 azel	2	NOUN,OTHER
 evcilleşme	2	NOUN,OTHER
 yanlışsız	2	ADJECTIVE
-erenuluğ	2	PROPER_NOUN
 tabakalama	2	NOUN,OTHER
 kaynadı	2	VERB	kaynamak
 geçek	2	NOUN,OTHER
@@ -452845,7 +452489,6 @@ akos	2	NOUN,OTHER
 sahit	2	NOUN,OTHER
 perukacı	2	NOUN,OTHER
 tumur	2	PROPER_NOUN
-cetiz	2	PROPER_NOUN
 akçaburgaz	2	PROPER_NOUN
 doğuyorum	2	VERB	doğmak
 güreşmedi	2	VERB	güreşmek
@@ -452879,10 +452522,8 @@ kılıkçıer	2	PROPER_NOUN
 satıl	2	NOUN,OTHER
 remz	2	NOUN,OTHER
 parçalamasının	2	NOUN,OTHER	parçalamak
-tokur	2	PROPER_NOUN
 otomobilcilik	2	NOUN,OTHER
 eşitlemesi	2	NOUN,OTHER	eşitlemek
-yabuz	2	PROPER_NOUN
 hanzi	2	PROPER_NOUN
 karakolluk	2	ADJECTIVE
 ölçmen	2	NOUN,OTHER	ölçmek
@@ -452891,7 +452532,6 @@ küpenin	2	NOUN,OTHER	küpe
 dişsizlik	2	NOUN,OTHER
 yaralanmak	2	VERB
 buluşturmuş	2	VERB	buluşturmak
-yayak	2	PROPER_NOUN
 boğulmalar	2	NOUN,OTHER
 atarlı	2	ADJECTIVE
 dolaylama	2	NOUN,OTHER
@@ -452910,7 +452550,6 @@ balıkkartalı	2	NOUN,OTHER
 kutlanmadı	2	VERB	kutlanmak
 arkalıksız	2	ADJECTIVE
 kutlamadı	2	VERB	kutlamak
-bilun	2	PROPER_NOUN
 yasalaştırma	2	NOUN,OTHER
 pedofobi	2	NOUN,OTHER
 yenibağarası	2	PROPER_NOUN
@@ -452977,7 +452616,6 @@ başmüdürlük	2	NOUN,OTHER
 gürbüzerol	2	PROPER_NOUN
 samatyalı	2	PROPER_NOUN
 rendelemek	2	VERB
-konçuy	2	PROPER_NOUN
 katlamalar	2	NOUN,OTHER
 yeniş	2	VERB	yenmek
 endişelendiler	2	VERB	endişelenmek
@@ -452989,7 +452627,6 @@ kararttı	2	VERB	karartmak
 ışınlamak	2	VERB
 sözlenme	2	NOUN,OTHER
 söyleyecekler	2	VERB	söylemek
-altu	2	PROPER_NOUN
 gürakar	2	PROPER_NOUN
 sarıvadi	2	PROPER_NOUN
 taştekne	2	PROPER_NOUN
@@ -453025,7 +452662,6 @@ filgözü	2	NOUN,OTHER
 yukarıkaravaiz	2	PROPER_NOUN
 çitliyol	2	PROPER_NOUN
 beliye	2	NOUN,OTHER
-birçe	2	PROPER_NOUN
 nevzer	2	PROPER_NOUN
 selyaran	2	NOUN,OTHER
 bingi	2	NOUN,OTHER
@@ -453058,10 +452694,8 @@ kilitlemenin	2	NOUN,OTHER	kilitlemek
 rojhat	2	PROPER_NOUN
 sanrının	2	NOUN,OTHER	sanrı
 eğmeyeceğiz	2	VERB	eğmek
-ınançu	2	PROPER_NOUN
 kutuplaşmadan	2	NOUN,OTHER	kutuplaşma
 kayaarası	2	PROPER_NOUN
-tirig	2	PROPER_NOUN
 kavakyolu	2	PROPER_NOUN
 fitin	2	NOUN,OTHER
 islik	2	PROPER_NOUN
@@ -479912,8 +479546,6 @@ eyerli	1	ADJECTIVE
 bayramaliler	1	PROPER_NOUN
 çayhisar	1	PROPER_NOUN
 orkestracı	1	NOUN,OTHER
-bulgak	1	PROPER_NOUN
-gegez	1	PROPER_NOUN
 cevherli	1	ADJECTIVE
 ansiklopedici	1	NOUN,OTHER
 mayotteli	1	NOUN,ADJECTIVE
@@ -479968,7 +479600,6 @@ civli	1	PROPER_NOUN
 yenileştirmek	1	VERB
 temcit	1	NOUN,OTHER
 tabakçılık	1	NOUN,OTHER
-ılıcaksu	1	PROPER_NOUN
 çakaloz	1	NOUN,OTHER
 ikisaray	1	PROPER_NOUN
 hasanefendi	1	PROPER_NOUN
@@ -479984,7 +479615,6 @@ emniyetsizlik	1	NOUN,OTHER
 çökelekli	1	ADJECTIVE
 dereobası	1	PROPER_NOUN
 fakıllı	1	PROPER_NOUN
-ulas	1	PROPER_NOUN
 yaralamanın	1	NOUN,OTHER	yaralamak
 itibarsızlık	1	NOUN,OTHER
 hırpaladı	1	VERB	hırpalamak
@@ -480069,7 +479699,6 @@ bakılmak	1	VERB
 arınacak	1	VERB	arınmak
 göstermem	1	VERB	göstermek
 alçalırlar	1	VERB	alçalmak
-caman	1	PROPER_NOUN
 çokçuluk	1	NOUN,OTHER
 demokratlık	1	NOUN,OTHER
 anjanbuman	1	NOUN,OTHER
@@ -480261,8 +479890,6 @@ sağaltmak	1	VERB
 lahuri	1	NOUN,OTHER
 dalgan	1	NOUN,OTHER	dalga
 istiva	1	NOUN,OTHER
-esirgenç	1	PROPER_NOUN
-kenez	1	PROPER_NOUN
 değirmi	1	NOUN,ADJECTIVE
 uzlet	1	NOUN,OTHER
 kaydettirir	1	VERB	kaydettirmek
@@ -480465,7 +480092,6 @@ tertiplemek	1	VERB
 durdurdum	1	VERB	durdurmak
 lehimlemek	1	VERB
 musaşeyh	1	PROPER_NOUN
-kulbak	1	PROPER_NOUN
 bilinçlendirdi	1	VERB	bilinçlendirmek
 kanamalarını	1	NOUN,OTHER	kanamalar
 yatmanın	1	NOUN,OTHER	yatmak
@@ -480643,7 +480269,6 @@ gezköy	1	PROPER_NOUN
 yukarıcanören	1	PROPER_NOUN
 üçköşe	1	PROPER_NOUN
 çimenözü	1	PROPER_NOUN
-ılıgöze	1	PROPER_NOUN
 küçükgeriş	1	PROPER_NOUN
 erköy	1	PROPER_NOUN
 karaishak	1	PROPER_NOUN
@@ -480779,7 +480404,6 @@ irsaliye	1	NOUN,OTHER
 gerim	1	NOUN,OTHER	geri
 dövmelerinden	1	NOUN,OTHER	dövme
 mutman	1	PROPER_NOUN
-ertim	1	PROPER_NOUN
 alkışlıyor	1	VERB	alkışlamak
 tapulama	1	NOUN,OTHER
 kebere	1	NOUN,OTHER
@@ -481026,7 +480650,6 @@ addedilmiş	1	VERB	addedilmek
 guguksular	1	NOUN,OTHER
 ballaman	1	NOUN,OTHER
 akçeltik	1	PROPER_NOUN
-yargan	1	PROPER_NOUN
 çarpıtmasını	1	NOUN,OTHER	çarpıtmak
 yaralanmada	1	NOUN,OTHER	yaralanmak
 işitmez	1	VERB	işitmek
@@ -481116,7 +480739,6 @@ dönümlü	1	PROPER_NOUN
 boyamaların	1	NOUN,OTHER
 karıştırmayacak	1	VERB	karıştırmak
 yanarca	1	NOUN,OTHER
-burunduk	1	PROPER_NOUN
 küsmek	1	VERB
 kapanıklık	1	NOUN,OTHER
 beyazlaşmaya	1	NOUN,OTHER	beyazlaşmak
@@ -481133,7 +480755,6 @@ bahşedecek	1	VERB	bahşetmek
 çarpıttı	1	VERB	çarpıtmak
 koyulduk	1	VERB	koyulmak
 bağışlanıyor	1	VERB	bağışlanmak
-kerik	1	PROPER_NOUN
 kurcalamak	1	VERB
 viskon	1	NOUN,OTHER
 adisyon	1	NOUN,OTHER
@@ -481227,7 +480848,6 @@ armonyum	1	NOUN,OTHER
 keklikoluk	1	PROPER_NOUN
 ördekdede	1	PROPER_NOUN
 jile	1	NOUN,OTHER
-aldur	1	PROPER_NOUN
 kaymaklar	1	NOUN,PROPER_NOUN	kaymak
 kalehisar	1	PROPER_NOUN
 kışladeresi	1	PROPER_NOUN
@@ -481319,14 +480939,12 @@ akçagün	1	PROPER_NOUN
 menteşbey	1	PROPER_NOUN
 cendeve	1	PROPER_NOUN
 zeytinada	1	PROPER_NOUN
-bağşı	1	PROPER_NOUN
 selçikli	1	PROPER_NOUN
 yeşilbarak	1	PROPER_NOUN
 yukarıkaraman	1	PROPER_NOUN
 inceboğaz	1	PROPER_NOUN
 değirmenyanı	1	PROPER_NOUN
 bürüm	1	NOUN,OTHER
-arguş	1	PROPER_NOUN
 avdullu	1	PROPER_NOUN
 kızılcaelma	1	PROPER_NOUN
 incirpınar	1	PROPER_NOUN
@@ -481558,7 +481176,6 @@ karadivan	1	PROPER_NOUN
 emiryakup	1	PROPER_NOUN
 kocagür	1	PROPER_NOUN
 yenioba	1	PROPER_NOUN
-ılgardere	1	PROPER_NOUN
 bekten	1	PROPER_NOUN
 çakıroba	1	PROPER_NOUN
 dağkadı	1	PROPER_NOUN
@@ -481634,7 +481251,6 @@ faydalanmadı	1	VERB	faydalanmak
 çökeltiden	1	NOUN,OTHER	çökelti
 poplin	1	NOUN,OTHER
 bastıbacak	1	ADJECTIVE
-çekli	1	PROPER_NOUN
 affedilecek	1	VERB	affedilmek
 ayıt	1	NOUN,OTHER
 zloti	1	NOUN,OTHER
@@ -481643,7 +481259,6 @@ durdurulmadı	1	VERB	durdurulmak
 evcin	1	PROPER_NOUN
 heccav	1	NOUN,OTHER
 kıvraklık	1	NOUN,OTHER
-turga	1	PROPER_NOUN
 kapatılış	1	NOUN,OTHER
 uskur	1	NOUN,OTHER
 fıçıcılık	1	NOUN,OTHER
@@ -481737,9 +481352,7 @@ görüntülerler	1	NOUN,VERB	görüntülemek
 eğlendirirler	1	VERB	eğlendirmek
 oynatmasını	1	NOUN,OTHER	oynatma
 bulhasan	1	PROPER_NOUN
-üğdül	1	PROPER_NOUN
 afakan	1	NOUN,OTHER
-beğdeş	1	PROPER_NOUN
 baklavalı	1	ADJECTIVE
 gökkuzgunlar	1	NOUN,OTHER	gökkuzgun
 filayağı	1	NOUN,OTHER
@@ -481886,13 +481499,11 @@ gözetlenir	1	VERB
 akıllanmış	1	VERB
 kaybettirecek	1	VERB
 içerlek	1	ADJECTIVE
-penge	1	PROPER_NOUN
 pendname	1	NOUN,OTHER
 görüntülemiş	1	VERB	görüntülemek
 silmelerini	1	NOUN,OTHER	silme
 librettodan	1	NOUN,OTHER	libretto
 çalıburnu	1	PROPER_NOUN
-bolgan	1	PROPER_NOUN
 müskir	1	NOUN,OTHER
 heyecanlanırlar	1	VERB	heyecanlanmak
 eklemenize	1	NOUN,OTHER	eklemek
@@ -481958,7 +481569,6 @@ imkanlı	1	NOUN,OTHER
 belirtik	1	ADJECTIVE
 sevilmeyi	1	NOUN,OTHER	sevilmek
 kurutması	1	NOUN,OTHER	kurutmak
-aytak	1	PROPER_NOUN
 terdit	1	NOUN,OTHER
 ayvalıdere	1	PROPER_NOUN
 edebük	1	PROPER_NOUN
@@ -482009,8 +481619,6 @@ devirmede	1	NOUN,OTHER	devirmek
 arzulama	1	NOUN,OTHER	arzulamak
 bölütlü	1	ADJECTIVE
 antlı	1	ADJECTIVE
-çoraman	1	PROPER_NOUN
-töştük	1	PROPER_NOUN
 türkmencamili	1	PROPER_NOUN
 kabulgan	1	NOUN,OTHER
 bloklaması	1	NOUN,OTHER	bloklamak
@@ -482131,7 +481739,6 @@ yarışçıdan	1	NOUN,OTHER	yarışçı
 boncukçu	1	NOUN,OTHER
 yenisüksün	1	PROPER_NOUN
 yanlışlamanın	1	NOUN,OTHER
-ağul	1	PROPER_NOUN
 alpaşar	1	PROPER_NOUN
 hesaplıyoruz	1	VERB	hesaplamak
 şehirci	1	NOUN,OTHER
@@ -482145,7 +481752,6 @@ kütükçüoğlu	1	PROPER_NOUN
 dinlemelerin	1	NOUN,OTHER
 tahşiye	1	NOUN,OTHER
 ulugüney	1	PROPER_NOUN
-yolay	1	PROPER_NOUN
 kurguculuk	1	NOUN,OTHER
 dağıntı	1	NOUN,OTHER
 kurtlusoğuksu	1	PROPER_NOUN
@@ -482169,12 +481775,10 @@ kanmış	1	VERB
 mükeyyifat	1	NOUN,OTHER
 selimşahlar	1	PROPER_NOUN
 kargodan	1	NOUN,OTHER	kargo
-yadel	1	PROPER_NOUN
 kenetlenecek	1	VERB	kenetlenmek
 sormanın	1	NOUN,OTHER	sormak
 argostoli	1	PROPER_NOUN
 ellialtı	1	PROPER_NOUN
-taraka	1	PROPER_NOUN
 deber	1	NOUN,OTHER
 değirmencieli	1	PROPER_NOUN
 bilgilendirildiler	1	VERB
@@ -482220,8 +481824,6 @@ ferizler	1	PROPER_NOUN
 robdöşambr	1	NOUN,OTHER
 alçalıyor	1	VERB	alçalmak
 kiralamalarına	1	NOUN,OTHER	kiralama
-çibek	1	PROPER_NOUN
-balandı	1	PROPER_NOUN
 horozdere	1	PROPER_NOUN
 gagamsı	1	ADJECTIVE
 yüzsüzce	1	ADJECTIVE
@@ -482259,7 +481861,6 @@ zümra	1	PROPER_NOUN
 dayatmış	1	VERB	dayatmak
 mülahaza	1	NOUN,OTHER
 bilimadamı	1	NOUN,OTHER
-çoku	1	PROPER_NOUN
 kırnav	1	NOUN,OTHER
 muahedename	1	NOUN,OTHER
 neolokal	1	NOUN,OTHER
@@ -482417,7 +482018,6 @@ süngerci	1	NOUN,OTHER
 kupes	1	NOUN,OTHER
 debdebe	1	NOUN,OTHER
 özseverlik	1	NOUN,OTHER
-debret	1	PROPER_NOUN
 kıpkızıl	1	ADJECTIVE
 kumandandan	1	NOUN,OTHER	kumanda
 ivmelenmeden	1	NOUN,OTHER	ivmelenme
@@ -482700,7 +482300,6 @@ heyecanlanmış	1	VERB	heyecanlanmak
 hasancıklar	1	PROPER_NOUN
 gençleştirdi	1	VERB	gençleştirmek
 dövülgen	1	ADJECTIVE
-süğlün	1	PROPER_NOUN
 hamiyetli	1	ADJECTIVE
 durdurulmaz	1	VERB	durdurulmak
 defneyaprağı	1	NOUN,OTHER
@@ -482764,7 +482363,6 @@ araştırmamız	1	NOUN,OTHER	araştırmak
 sıralanış	1	NOUN,OTHER
 gümü	1	NOUN,PROPER_NOUN	güm
 himayecilik	1	NOUN,OTHER
-çuçu	1	PROPER_NOUN
 hezel	1	NOUN,OTHER
 güreşirler	1	VERB	güreşmek
 işaretlemesine	1	NOUN,OTHER	işaretleme
@@ -482848,7 +482446,6 @@ veliden	1	NOUN,OTHER	veli
 ikizbağlar	1	PROPER_NOUN
 hazırlanmaz	1	VERB	hazırlanmak
 ergitmek	1	VERB
-bolmuş	1	PROPER_NOUN
 ıslatıldı	1	VERB	ıslatılmak
 manikürlü	1	ADJECTIVE
 darbukacı	1	NOUN,OTHER
@@ -482884,7 +482481,6 @@ rukum	1	NOUN,OTHER
 mütekabil	1	ADJECTIVE
 açtırma	1	NOUN,VERB	açtırmak
 taşlıhöyük	1	PROPER_NOUN
-beltir	1	PROPER_NOUN
 evlenmelerde	1	NOUN,OTHER	evlenme
 kaşınmak	1	VERB
 mişmiş	1	NOUN,OTHER
@@ -483204,7 +482800,6 @@ koşmalara	1	NOUN,OTHER	koşma
 güzem	1	NOUN,OTHER
 tecvit	1	NOUN,OTHER
 kategorilendirmek	1	VERB
-karabölük	1	PROPER_NOUN
 neşretmek	1	VERB
 büyükgöl	1	PROPER_NOUN
 kabalaklı	1	PROPER_NOUN
@@ -483292,7 +482887,6 @@ donarlar	1	VERB	donmak
 ilgilenirim	1	VERB	ilgilenmek
 havlunun	1	NOUN,OTHER	havlu
 oysu	1	PROPER_NOUN
-bürlük	1	PROPER_NOUN
 özelleştirmesinde	1	NOUN,OTHER	özelleştirme
 akçeli	1	ADJECTIVE
 formüler	1	NOUN,OTHER
@@ -483348,7 +482942,6 @@ kıvrıldı	1	VERB	kıvrılmak
 passız	1	ADJECTIVE
 istop	1	NOUN,OTHER
 emeklemek	1	VERB
-culum	1	PROPER_NOUN
 haşlamak	1	VERB
 çiftbozan	1	NOUN,OTHER
 çavuşluk	1	NOUN,OTHER
@@ -483397,7 +482990,6 @@ teşyi	1	NOUN,OTHER
 nasuhbeyoğlu	1	PROPER_NOUN
 güveniliyor	1	VERB
 esinlenmek	1	VERB
-kutkan	1	PROPER_NOUN
 dumanoluğu	1	PROPER_NOUN
 deliduman	1	ADJECTIVE
 prenseslik	1	NOUN,OTHER
@@ -483413,7 +483005,6 @@ ebeköy	1	PROPER_NOUN
 dırazali	1	PROPER_NOUN
 eskikaracakaya	1	PROPER_NOUN
 yığıntı	1	NOUN,OTHER
-tuyuk	1	PROPER_NOUN
 yuntdağıköseler	1	PROPER_NOUN
 inmezler	1	VERB	inmek
 dideban	1	NOUN,OTHER
@@ -483478,7 +483069,6 @@ uzunbeyli	1	PROPER_NOUN
 mafsallar	1	NOUN,OTHER
 patriarkal	1	ADJECTIVE
 acıkmış	1	ADJECTIVE
-tegrek	1	PROPER_NOUN
 kaydırılmak	1	VERB
 ameliye	1	NOUN,OTHER
 intizamsız	1	ADJECTIVE
@@ -483535,7 +483125,6 @@ düdek	1	NOUN,OTHER
 çepi	1	PROPER_NOUN
 resimci	1	NOUN,OTHER
 hursunlu	1	PROPER_NOUN
-kobuz	1	PROPER_NOUN
 yaklaşmasında	1	NOUN,OTHER	yaklaşmak
 tekfin	1	NOUN,OTHER
 lağvetmek	1	VERB
@@ -483574,7 +483163,6 @@ karıştırıyorlar	1	VERB	karıştırmak
 köprücülük	1	NOUN,OTHER
 gagalamak	1	VERB
 araştırılmak	1	VERB
-eldek	1	PROPER_NOUN
 gecikecek	1	VERB	gecikmek
 ahmetçayırı	1	PROPER_NOUN
 aşağıhacıbekir	1	PROPER_NOUN
@@ -483661,7 +483249,6 @@ muslukçu	1	NOUN,OTHER
 anacadde	1	NOUN,OTHER
 kabayar	1	PROPER_NOUN
 istenmeyenler	1	NOUN,OTHER	istenmek
-avcıl	1	PROPER_NOUN
 sirkeden	1	NOUN,OTHER	sirke
 ilemin	1	PROPER_NOUN
 ambalajcı	1	NOUN,OTHER
@@ -483763,9 +483350,7 @@ daltonizm	1	NOUN,OTHER
 bağdaştırmacı	1	NOUN,OTHER
 boyno	1	PROPER_NOUN
 özensizlik	1	NOUN,OTHER
-bekem	1	PROPER_NOUN
 otomatiklik	1	NOUN,OTHER
-kutulmuş	1	PROPER_NOUN
 inanacaklar	1	VERB	inanmak
 böbürlenme	1	NOUN,OTHER
 zaç	1	NOUN,OTHER
@@ -483804,7 +483389,6 @@ dizelge	1	NOUN,OTHER
 hovardalık	1	NOUN,OTHER
 yerey	1	NOUN,OTHER
 feminizim	1	NOUN,OTHER
-budraç	1	PROPER_NOUN
 düzeltilmek	1	VERB
 azmetmiş	1	VERB	azmetmek
 kapatılmanın	1	NOUN,OTHER	kapatılmak
@@ -483818,7 +483402,6 @@ biriktirmeden	1	NOUN,OTHER	biriktirmek
 çivilediler	1	VERB	çivilemek
 ilboğa	1	PROPER_NOUN
 nezleli	1	ADJECTIVE
-alkabölük	1	PROPER_NOUN
 düger	1	PROPER_NOUN
 tutaç	1	NOUN,OTHER
 antrenmanlı	1	ADJECTIVE
@@ -483936,7 +483519,6 @@ partizanca	1	ADJECTIVE
 programlanma	1	NOUN,OTHER	programlanmak
 namazlı	1	ADJECTIVE
 çaltucak	1	PROPER_NOUN
-türüng	1	PROPER_NOUN
 esmahanım	1	PROPER_NOUN
 bölüngü	1	NOUN,OTHER
 yukarıçinik	1	PROPER_NOUN
@@ -484383,7 +483965,6 @@ kargıncık	1	PROPER_NOUN
 boğaköy	1	PROPER_NOUN
 ipekköy	1	PROPER_NOUN
 çatakören	1	PROPER_NOUN
-ılıcakınık	1	PROPER_NOUN
 akçakeçili	1	PROPER_NOUN
 karabezirgan	1	PROPER_NOUN
 mahramlı	1	PROPER_NOUN
@@ -484512,7 +484093,6 @@ kuruağıl	1	PROPER_NOUN
 yağmurlubüyükoba	1	PROPER_NOUN
 eskisaray	1	PROPER_NOUN
 kayaağıl	1	PROPER_NOUN
-doğanarslan	1	PROPER_NOUN
 ilyasdere	1	PROPER_NOUN
 şahnalı	1	PROPER_NOUN
 gülağzı	1	PROPER_NOUN
@@ -484521,7 +484101,6 @@ onarmaları	1	NOUN,OTHER	onarma
 akpınarlı	1	PROPER_NOUN
 gerçekleştirmemiz	1	NOUN,OTHER	gerçekleştirmek
 kovulmuşlar	1	VERB	kovulmak
-etiz	1	PROPER_NOUN
 sipahilik	1	NOUN,OTHER
 zorlamasız	1	ADJECTIVE
 kurutulacak	1	VERB	kurutulmak
@@ -484646,7 +484225,6 @@ kambura	1	NOUN,OTHER	kambur
 engellemelerden	1	NOUN,OTHER	engelleme
 adillik	1	NOUN,OTHER
 imzalattılar	1	VERB
-tüng	1	PROPER_NOUN
 askının	1	NOUN,OTHER	askı
 kırpıyor	1	VERB	kırpmak
 davranmışlar	1	VERB	davranmak
@@ -484702,7 +484280,6 @@ nazile	1	PROPER_NOUN
 alıca	1	PROPER_NOUN
 yığ	1	VERB,PROPER_NOUN	yığmak
 kanıtlamam	1	VERB	kanıtlamak
-erçe	1	PROPER_NOUN
 varsayımlı	1	ADJECTIVE
 çürümek	1	VERB
 kibirlenme	1	NOUN,OTHER
@@ -484741,7 +484318,6 @@ pityalin	1	NOUN,OTHER
 diferensiyel	1	ADJECTIVE
 ışıtma	1	NOUN,OTHER
 eklemenizi	1	NOUN,OTHER	eklemek
-çuban	1	PROPER_NOUN
 dindirmesi	1	NOUN,OTHER	dindirme
 doyurması	1	NOUN,OTHER	doyurmak
 kandırıldılar	1	VERB	kandırılmak
@@ -484788,7 +484364,6 @@ kudurur	1	VERB	kudurmak
 sobeleme	1	NOUN,OTHER
 devredilmeye	1	NOUN,OTHER	devredilmek
 öztürkler	1	PROPER_NOUN
-algış	1	PROPER_NOUN
 yeşilbelde	1	PROPER_NOUN
 susmayacaklar	1	VERB	susmak
 yürücekler	1	PROPER_NOUN
@@ -484881,7 +484456,6 @@ havasızlık	1	NOUN,OTHER
 büyüker	1	PROPER_NOUN
 meşakkat	1	NOUN,OTHER
 ceton	1	NOUN,OTHER
-basut	1	PROPER_NOUN
 magnitüt	1	NOUN,OTHER
 batırmasını	1	NOUN,OTHER	batırmak
 köylüköyü	1	PROPER_NOUN
@@ -484976,7 +484550,6 @@ parçalanış	1	NOUN,OTHER
 anlamasından	1	NOUN,OTHER	anlamak
 kesebilmek	1	VERB	kesmek
 batırıldılar	1	VERB	batırılmak
-üzüt	1	PROPER_NOUN
 göndermenize	1	NOUN,OTHER	göndermek
 tapmasına	1	NOUN,OTHER	tapmak
 voleybolcunun	1	NOUN,OTHER	voleybolcu
@@ -485092,7 +484665,6 @@ mühren	1	NOUN,OTHER
 kavakçalı	1	PROPER_NOUN
 hanoba	1	PROPER_NOUN
 kızıldı	1	VERB	kızılmak
-ışkınlı	1	PROPER_NOUN
 pişt	1	NOUN,OTHER
 aşağıelmalı	1	PROPER_NOUN
 alibardak	1	PROPER_NOUN
@@ -485100,7 +484672,6 @@ yenievler	1	PROPER_NOUN
 alatlar	1	NOUN,PROPER_NOUN	alat
 dorucak	1	PROPER_NOUN
 gürkuyu	1	PROPER_NOUN
-ülkülü	1	PROPER_NOUN
 aslanbaba	1	PROPER_NOUN
 hacıbozlar	1	PROPER_NOUN
 sarıfakılar	1	PROPER_NOUN
@@ -485119,7 +484690,6 @@ saçıkara	1	PROPER_NOUN
 hasanoba	1	PROPER_NOUN
 akörenkışla	1	PROPER_NOUN
 burunağıl	1	PROPER_NOUN
-çavunt	1	PROPER_NOUN
 göveçlik	1	PROPER_NOUN
 arslanbeyçiftliği	1	PROPER_NOUN
 sarımehmetler	1	PROPER_NOUN
@@ -485163,7 +484733,6 @@ küçükakçakese	1	PROPER_NOUN
 yeniakçaalan	1	PROPER_NOUN
 yeniergen	1	PROPER_NOUN
 çitliksarıca	1	PROPER_NOUN
-ılışar	1	PROPER_NOUN
 uzunmahmut	1	PROPER_NOUN
 belekçehan	1	PROPER_NOUN
 çağanoz	1	NOUN,OTHER
@@ -485204,7 +484773,6 @@ yağmalamalara	1	NOUN,OTHER	yağmalama
 kızılcahavlu	1	PROPER_NOUN
 katmıyor	1	VERB	katmak
 ağlarız	1	VERB	ağlamak
-arıç	1	PROPER_NOUN
 tuhafiyecilik	1	NOUN,OTHER
 ıslattı	1	VERB	ıslatmak
 bağırmadan	1	NOUN,OTHER	bağırmak
@@ -485236,7 +484804,6 @@ eğimsiz	1	ADJECTIVE
 havalanacak	1	VERB	havalanmak
 defilenin	1	NOUN,OTHER	defile
 biyoakustik	1	NOUN,OTHER
-tulgay	1	PROPER_NOUN
 küpkök	1	NOUN,OTHER
 devimsel	1	ADJECTIVE
 maksum	1	NOUN,OTHER
@@ -485261,14 +484828,13 @@ kurtçukuru	1	PROPER_NOUN
 etiketlemeden	1	NOUN,OTHER	etiketlemek
 kapılıyorum	1	VERB	kapılmak
 büyütülüyor	1	VERB	büyütülmek
-tutgun	1	PROPER_NOUN
 manti	1	NOUN,OTHER
 kuzpınar	1	PROPER_NOUN
 kargon	1	NOUN,OTHER	kargo
 kiklotron	1	NOUN,OTHER
 korkutmadı	1	VERB	korkutmak
 kiralamalardan	1	NOUN,OTHER	kiralama
-tavar	1	PROPER_NOUN
+tavar	1	NOUN,PROPER_NOUN,OTHER
 sadet	1	NOUN,OTHER
 gecikiyor	1	VERB	gecikmek
 aydınkaya	1	PROPER_NOUN
@@ -485281,7 +484847,6 @@ kaçındık	1	VERB	kaçınmak
 biriktirmeleri	1	NOUN,OTHER
 öztümer	1	PROPER_NOUN
 arziyat	1	NOUN,OTHER
-tumay	1	PROPER_NOUN
 körs	1	PROPER_NOUN
 kızdırırlar	1	VERB	kızdırmak
 günlükçü	1	NOUN,OTHER
@@ -485324,9 +484889,7 @@ iniyorlar	1	VERB	inmek
 değerlemek	1	VERB
 barakfakı	1	PROPER_NOUN
 çöğürcü	1	NOUN,OTHER
-akbacı	1	PROPER_NOUN
 gücücek	1	PROPER_NOUN
-yurga	1	PROPER_NOUN
 yağmalanma	1	NOUN,OTHER
 duysak	1	PROPER_NOUN
 görüşeceğim	1	VERB	görüşmek
@@ -485369,7 +484932,6 @@ nasrettinhoca	1	PROPER_NOUN
 pürist	1	ADJECTIVE
 bulaşıkhane	1	NOUN,OTHER
 kaziye	1	NOUN,OTHER
-buday	1	PROPER_NOUN
 erteliyor	1	VERB	ertelemek
 izovolümetrik	1	NOUN,OTHER
 değerlendirmediler	1	VERB	değerlendirmek
@@ -485527,7 +485089,6 @@ yığılmak	1	VERB
 biokütle	1	NOUN,OTHER
 kararmasının	1	NOUN,OTHER	kararmak
 gülcülük	1	NOUN,OTHER
-yüzak	1	PROPER_NOUN
 görüşmedim	1	VERB	görüşmek
 kapitalistleşme	1	NOUN,OTHER
 ilişiksiz	1	ADJECTIVE
@@ -485539,7 +485100,6 @@ hafifletirler	1	VERB	hafifletmek
 adeninden	1	NOUN,OTHER	adenin
 kadınana	1	NOUN,OTHER
 babahızır	1	PROPER_NOUN
-ılısılık	1	PROPER_NOUN
 büyükgülücek	1	PROPER_NOUN
 sazsız	1	ADJECTIVE
 görüntülenmiyor	1	VERB	görüntülenmek
@@ -485564,10 +485124,8 @@ karansıllı	1	PROPER_NOUN
 selikler	1	PROPER_NOUN
 çokrağan	1	NOUN,OTHER
 beylerhanı	1	PROPER_NOUN
-aybeğ	1	PROPER_NOUN
 ledün	1	NOUN,OTHER
 artırılma	1	NOUN,OTHER	artırılmak
-ığdırlı	1	PROPER_NOUN
 pürçükören	1	PROPER_NOUN
 tamışlar	1	PROPER_NOUN
 yenitaşköprü	1	PROPER_NOUN
@@ -485682,9 +485240,7 @@ mumlama	1	NOUN,OTHER
 formülleştirmek	1	VERB
 toplaşma	1	NOUN,OTHER
 büzülürler	1	VERB
-erklig	1	PROPER_NOUN
 tilkikuyruğu	1	NOUN,OTHER
-yanbaş	1	PROPER_NOUN
 fasıklık	1	NOUN,OTHER
 agrandisör	1	NOUN,OTHER
 tropika	1	NOUN,OTHER
@@ -485732,7 +485288,6 @@ didona	1	NOUN,OTHER
 arvana	1	NOUN,OTHER
 dinlersiniz	1	VERB	dinlemek
 eşelemek	1	VERB
-yulun	1	PROPER_NOUN
 hazırlattırdı	1	VERB
 şekerlik	1	NOUN,OTHER
 abdurrahmanoğlu	1	PROPER_NOUN
@@ -485750,7 +485305,6 @@ oğlakören	1	PROPER_NOUN
 suvatlı	1	PROPER_NOUN
 yukarıokçular	1	PROPER_NOUN
 zülüflühan	1	PROPER_NOUN
-ılıncak	1	PROPER_NOUN
 ikircimli	1	ADJECTIVE
 imlek	1	NOUN,OTHER
 motmotgiller	1	NOUN,OTHER
@@ -485838,11 +485392,9 @@ odunboğazı	1	PROPER_NOUN
 yusufkuyusu	1	PROPER_NOUN
 sündürme	1	NOUN,OTHER
 soncul	1	ADJECTIVE
-yönten	1	PROPER_NOUN
 fazlalaşır	1	VERB	fazlalaşmak
 gussa	1	NOUN,OTHER
 sonlanmaya	1	NOUN,VERB	sonlanmak
-başbağ	1	PROPER_NOUN
 abartılmasına	1	NOUN,OTHER	abartılma
 turgutbey	1	PROPER_NOUN
 alegoriden	1	NOUN,OTHER	alegori
@@ -485990,7 +485542,6 @@ yasasız	1	ADJECTIVE
 ispençiyari	1	NOUN,OTHER
 fangri	1	NOUN,OTHER
 aldanır	1	VERB	aldanmak
-kalpas	1	PROPER_NOUN
 kasmak	1	VERB
 köksü	1	NOUN,OTHER
 acıağaç	1	PROPER_NOUN
@@ -486097,7 +485648,6 @@ buyrulur	1	VERB
 vücub	1	NOUN,OTHER
 allotropi	1	NOUN,OTHER
 ayıltır	1	VERB	ayıltmak
-çuğa	1	PROPER_NOUN
 kılıfsız	1	ADJECTIVE
 kılman	1	NOUN,OTHER	kılmak
 mantarsı	1	NOUN,OTHER
@@ -486114,7 +485664,6 @@ ağaçköprü	1	PROPER_NOUN
 ortalamalarından	1	NOUN,OTHER	ortalama
 andırmaya	1	NOUN,OTHER	andırmak
 sarıcaeli	1	PROPER_NOUN
-tagı	1	PROPER_NOUN
 sevdili	1	PROPER_NOUN
 şerait	1	NOUN,OTHER
 özdekçi	1	ADJECTIVE
@@ -486283,7 +485832,6 @@ saptırması	1	NOUN,OTHER	saptırma
 fingirdek	1	ADJECTIVE
 eskiçeltek	1	PROPER_NOUN
 ümiteli	1	PROPER_NOUN
-ılıcaboğazı	1	PROPER_NOUN
 gerecek	1	VERB	germek
 kakışma	1	NOUN,OTHER
 baltalıyor	1	VERB	baltalamak
@@ -486711,9 +486259,7 @@ gümürdülü	1	PROPER_NOUN
 bütüncüllük	1	NOUN,OTHER
 çalkar	1	NOUN,OTHER
 balçar	1	PROPER_NOUN
-toldı	1	PROPER_NOUN
 ferişte	1	NOUN,OTHER
-ayur	1	PROPER_NOUN
 eskatologya	1	NOUN,OTHER
 seyyie	1	NOUN,OTHER
 mineçiçeği	1	NOUN,OTHER
@@ -486732,7 +486278,6 @@ dökülgen	1	NOUN,OTHER
 tapınmalarda	1	NOUN,OTHER	tapınma
 oluşmayı	1	NOUN,OTHER	oluşma
 cihangirane	1	ADJECTIVE
-erincik	1	PROPER_NOUN
 kapılıyorsunuz	1	VERB	kapılmak
 panikatak	1	NOUN,OTHER
 pınararası	1	PROPER_NOUN
@@ -486742,7 +486287,6 @@ müslüme	1	PROPER_NOUN
 mahyacılık	1	NOUN,OTHER
 kabacaoğlu	1	PROPER_NOUN
 alevlendiriyor	1	VERB	alevlendirmek
-angay	1	PROPER_NOUN
 beğendirmek	1	VERB
 altabev	1	PROPER_NOUN
 sondajcı	1	NOUN,OTHER
@@ -486761,7 +486305,6 @@ aşağıbarak	1	PROPER_NOUN
 koçular	1	NOUN,PROPER_NOUN	koçu
 parçan	1	NOUN,OTHER	parça
 perlon	1	NOUN,OTHER
-togu	1	PROPER_NOUN
 konumlandırmadan	1	NOUN,OTHER	konumlandırmak
 mukni	1	ADJECTIVE
 boşamış	1	VERB	boşamak
@@ -486899,8 +486442,6 @@ yırak	1	NOUN,OTHER
 boyatmak	1	VERB
 yılmam	1	NOUN,OTHER	yılmak
 dolambaç	1	NOUN,OTHER
-kunçuy	1	PROPER_NOUN
-bekeç	1	PROPER_NOUN
 mutallaka	1	NOUN,OTHER
 geğirmek	1	VERB
 lepiska	1	NOUN,ADJECTIVE
@@ -486933,7 +486474,6 @@ kaputluk	1	NOUN,OTHER
 fodla	1	NOUN,OTHER
 apartıman	1	NOUN,OTHER
 samimilik	1	NOUN,OTHER
-ıravul	1	PROPER_NOUN
 baharoğlu	1	PROPER_NOUN
 giydiriliyor	1	VERB	giydirilmek
 evcim	1	NOUN,OTHER	evci
@@ -486945,8 +486485,7 @@ salçadan	1	NOUN,OTHER	salça
 kılıçdere	1	PROPER_NOUN
 emenler	1	NOUN,PROPER_NOUN	emen
 arzularız	1	VERB	arzulamak
-çortan	1	PROPER_NOUN
-berendey	1	PROPER_NOUN
+çortan	1	NOUN,PROPER_NOUN,OTHER
 kafalılık	1	NOUN,OTHER
 sukut	1	NOUN,OTHER
 basılırlar	1	VERB	basılmak
@@ -487033,7 +486572,6 @@ harcanma	1	NOUN,OTHER	harcanmak
 avantajsız	1	ADJECTIVE
 öykülemeyi	1	NOUN,OTHER	öyküleme
 eskirim	1	NOUN,VERB	eskimek
-süyünbike	1	PROPER_NOUN
 tensib	1	NOUN,OTHER
 oynamanıza	1	NOUN,OTHER	oynamak
 barışmasında	1	NOUN,OTHER	barışma
@@ -487098,7 +486636,6 @@ emmeç	1	NOUN,OTHER
 fırçalamanın	1	NOUN,OTHER	fırçalamak
 yaparlu	1	PROPER_NOUN
 bayındur	1	PROPER_NOUN
-turumtay	1	PROPER_NOUN
 yutkunmak	1	VERB
 avşarağzı	1	PROPER_NOUN
 avşarören	1	PROPER_NOUN
@@ -487156,7 +486693,6 @@ söndürmesini	1	NOUN,OTHER	söndürmek
 arakiye	1	NOUN,OTHER
 döndürmesinden	1	NOUN,OTHER	döndürmek
 palanın	1	NOUN,OTHER	pala
-bordu	1	PROPER_NOUN
 aftos	1	NOUN,OTHER
 kabzımal	1	NOUN,OTHER
 kabiliyetsiz	1	ADJECTIVE
@@ -487229,7 +486765,6 @@ mayıncı	1	NOUN,OTHER
 haykırmış	1	VERB	haykırmak
 kesiciden	1	NOUN,OTHER	kesici
 yetişmelerinde	1	NOUN,OTHER	yetişme
-subar	1	PROPER_NOUN
 bakaç	1	NOUN,OTHER
 arpitan	1	PROPER_NOUN
 komedyadan	1	NOUN,OTHER	komedya
@@ -487588,7 +487123,6 @@ alaplıömerli	1	PROPER_NOUN
 alaplıortacı	1	PROPER_NOUN
 alaplıkocaali	1	PROPER_NOUN
 hacılıçay	1	PROPER_NOUN
-ırmaksırtı	1	PROPER_NOUN
 karamustafalı	1	PROPER_NOUN
 yenişıhlar	1	PROPER_NOUN
 durhanlı	1	PROPER_NOUN
@@ -487865,7 +487399,6 @@ hacıahmetpınarı	1	PROPER_NOUN
 odalıdam	1	PROPER_NOUN
 danaveli	1	PROPER_NOUN
 çukurtarla	1	PROPER_NOUN
-ılıcakpınar	1	PROPER_NOUN
 kışladere	1	PROPER_NOUN
 küçükılıca	1	PROPER_NOUN
 bozaniç	1	PROPER_NOUN
@@ -487923,7 +487456,6 @@ pazarsu	1	PROPER_NOUN
 pulpınar	1	PROPER_NOUN
 başıboşluk	1	NOUN,OTHER
 fethettin	1	VERB	fethetmek
-eçine	1	PROPER_NOUN
 çadıryeri	1	PROPER_NOUN
 ağcalı	1	PROPER_NOUN
 kösehacılı	1	PROPER_NOUN
@@ -488103,7 +487635,6 @@ uzungedik	1	PROPER_NOUN
 elaçmaz	1	PROPER_NOUN
 topçudeğirmeni	1	PROPER_NOUN
 topyıldız	1	PROPER_NOUN
-ışıkpınar	1	PROPER_NOUN
 bükeç	1	PROPER_NOUN
 doluçıkın	1	PROPER_NOUN
 üçdoğan	1	PROPER_NOUN
@@ -488123,8 +487654,6 @@ gürkavak	1	PROPER_NOUN
 ışınladı	1	VERB	ışınlamak
 mağaraköy	1	PROPER_NOUN
 narenc	1	NOUN,OTHER
-tuyan	1	PROPER_NOUN
-kitir	1	PROPER_NOUN
 akdizgin	1	PROPER_NOUN
 sağkol	1	PROPER_NOUN
 modanlı	1	PROPER_NOUN
@@ -488267,7 +487796,6 @@ hissettirmiyor	1	VERB	hissettirmek
 gövelek	1	PROPER_NOUN
 yeniköşk	1	PROPER_NOUN
 günaçtı	1	PROPER_NOUN
-ışıkyolu	1	PROPER_NOUN
 kalkantepe	1	PROPER_NOUN
 karasaz	1	PROPER_NOUN
 koçharmanı	1	PROPER_NOUN
@@ -488479,12 +488007,10 @@ erikdibi	1	PROPER_NOUN
 kavlatan	1	PROPER_NOUN
 yukarıkırzı	1	PROPER_NOUN
 güvercindere	1	PROPER_NOUN
-ışıkova	1	PROPER_NOUN
 yelpınar	1	PROPER_NOUN
 yukarıpınarlı	1	PROPER_NOUN
 çifteköy	1	PROPER_NOUN
 viks	1	NOUN,OTHER
-ırmakyeniköy	1	PROPER_NOUN
 bahattinpaşa	1	PROPER_NOUN
 kirazdağı	1	PROPER_NOUN
 sandıktaş	1	PROPER_NOUN
@@ -488635,14 +488161,12 @@ palyaçodan	1	NOUN,OTHER	palyaço
 postan	1	NOUN,OTHER	pos
 bloklamada	1	NOUN,OTHER	bloklamak
 gütaperka	1	NOUN,OTHER
-aybalta	1	PROPER_NOUN
 hardallık	1	NOUN,OTHER
 tekelleştirme	1	NOUN,OTHER
 olgusallık	1	NOUN,OTHER
 devrilirler	1	VERB	devrilmek
 beyoluk	1	PROPER_NOUN
 ihtimaliyet	1	NOUN,OTHER
-kutku	1	PROPER_NOUN
 fakıuşağı	1	PROPER_NOUN
 mastı	1	NOUN,OTHER
 yatırmalarını	1	NOUN,OTHER
@@ -488691,7 +488215,6 @@ duyurmadık	1	VERB	duyurmak
 siyasetçilik	1	NOUN,OTHER
 balıbıdık	1	PROPER_NOUN
 büyükakseki	1	PROPER_NOUN
-akata	1	PROPER_NOUN
 halkaoğlu	1	PROPER_NOUN
 çörekçiler	1	NOUN,PROPER_NOUN	çörekçi
 kabakdere	1	PROPER_NOUN
@@ -488722,7 +488245,6 @@ bahname	1	NOUN,OTHER
 yukarıtütek	1	PROPER_NOUN
 tumşuk	1	NOUN,OTHER
 dondururlar	1	VERB	dondurmak
-çuğlan	1	PROPER_NOUN
 dindirmeyi	1	NOUN,OTHER	dindirme
 suluçam	1	PROPER_NOUN
 subeşiği	1	PROPER_NOUN
@@ -488766,7 +488288,6 @@ itikatlı	1	ADJECTIVE
 güdüşlü	1	PROPER_NOUN
 baklaköy	1	PROPER_NOUN
 gökkiriş	1	PROPER_NOUN
-ılıdağ	1	PROPER_NOUN
 ketenyeri	1	PROPER_NOUN
 belenova	1	PROPER_NOUN
 yukarıyakacık	1	PROPER_NOUN
@@ -488894,7 +488415,6 @@ koşturmayı	1	NOUN,OTHER	koşturma
 talaz	1	NOUN,OTHER
 yakarca	1	NOUN,OTHER
 yoruç	1	NOUN,OTHER
-caynak	1	PROPER_NOUN
 durukaynak	1	PROPER_NOUN
 battalhüyük	1	PROPER_NOUN
 çençen	1	PROPER_NOUN
@@ -488949,9 +488469,7 @@ gizlendiler	1	VERB	gizlenmek
 limonatadan	1	NOUN,OTHER	limonata
 yezit	1	NOUN,OTHER
 pazılı	1	ADJECTIVE
-yanuç	1	PROPER_NOUN
 karbonlaşma	1	NOUN,OTHER
-azgan	1	PROPER_NOUN
 tahın	1	NOUN,OTHER
 iktisatlı	1	ADJECTIVE
 kılınma	1	NOUN,OTHER	kılınmak
@@ -489010,7 +488528,6 @@ bedayi	1	NOUN,OTHER
 adanmasından	1	NOUN,OTHER	adanmak
 turşunun	1	NOUN,OTHER	turşu
 ferfecir	1	NOUN,OTHER
-kurç	1	PROPER_NOUN
 yukarıçiftlikköy	1	PROPER_NOUN
 piramitli	1	ADJECTIVE
 seslenmesine	1	NOUN,OTHER	seslenmek
@@ -489080,7 +488597,6 @@ uzakdoğulu	1	PROPER_NOUN
 dikmede	1	NOUN,OTHER	dikme
 nasıp	1	NOUN,OTHER
 ispati	1	NOUN,OTHER
-çigil	1	PROPER_NOUN
 ağaçgeçit	1	PROPER_NOUN
 buluştum	1	VERB	buluşmak
 bargir	1	NOUN,OTHER
@@ -489109,7 +488625,6 @@ mırıldama	1	NOUN,OTHER
 silmelerinde	1	NOUN,OTHER	silme
 başlatıyorlar	1	VERB	başlatmak
 iliştirme	1	NOUN,OTHER
-ankas	1	PROPER_NOUN
 bulaştılar	1	VERB	bulaşmak
 anemin	1	NOUN,OTHER	anemi
 bırakılmışlar	1	VERB	bırakılmak
@@ -489118,11 +488633,8 @@ ultramodern	1	ADJECTIVE
 üvertür	1	NOUN,OTHER
 bıraktıracak	1	VERB	bıraktırmak
 kartela	1	NOUN,OTHER
-bulçu	1	PROPER_NOUN
-tarban	1	PROPER_NOUN
 korkutulmuş	1	VERB
 bulantıdan	1	NOUN,OTHER	bulantı
-kızılboğa	1	PROPER_NOUN
 kirsinler	1	PROPER_NOUN
 küçültecek	1	VERB	küçültmek
 gürlüyor	1	VERB
@@ -489154,7 +488666,6 @@ kızılkapı	1	PROPER_NOUN
 kılmıyor	1	VERB	kılmak
 kablocu	1	NOUN,OTHER
 bastırdım	1	VERB	bastırmak
-yolduz	1	PROPER_NOUN
 duahan	1	NOUN,OTHER
 acımasını	1	NOUN,OTHER	acımak
 mütemadi	1	ADJECTIVE
@@ -489189,7 +488700,6 @@ birleştiriyoruz	1	VERB	birleştirmek
 estirme	1	NOUN,OTHER
 çevri	1	NOUN,OTHER
 perno	1	NOUN,OTHER
-alçin	1	PROPER_NOUN
 ıvaz	1	NOUN,OTHER
 karagözcü	1	PROPER_NOUN
 çarpıştırmak	1	VERB
@@ -489310,7 +488820,6 @@ emriye	1	PROPER_NOUN
 urbanizm	1	NOUN,OTHER
 kükrüyor	1	VERB
 kulube	1	NOUN,OTHER
-eksük	1	PROPER_NOUN
 tadat	1	NOUN,OTHER
 hoşur	1	ADJECTIVE
 ayartılmış	1	VERB
@@ -489390,7 +488899,6 @@ kandırıyorlar	1	VERB	kandırmak
 yalnızcabağ	1	PROPER_NOUN
 yapıntı	1	NOUN,OTHER
 yukarıköselerli	1	PROPER_NOUN
-barsuk	1	PROPER_NOUN
 yivleme	1	NOUN,OTHER
 dövüyorlar	1	VERB	dövmek
 şevrotin	1	NOUN,OTHER
@@ -489476,7 +488984,6 @@ ayrılmalara	1	NOUN,OTHER
 begonyagiller	1	NOUN,OTHER
 insu	1	PROPER_NOUN
 kıvançlı	1	ADJECTIVE
-yiğenek	1	PROPER_NOUN
 vebal	1	NOUN,OTHER
 korumazlar	1	VERB	korumak
 gömülmüşler	1	VERB	gömülmek
@@ -489695,7 +489202,6 @@ camuzkışlası	1	PROPER_NOUN
 çamseki	1	PROPER_NOUN
 çiloğlanhüyüğü	1	PROPER_NOUN
 danaahmetli	1	PROPER_NOUN
-ılıkpınar	1	PROPER_NOUN
 kamberlikaya	1	PROPER_NOUN
 karadurmuşlu	1	PROPER_NOUN
 karaelmaslı	1	PROPER_NOUN
@@ -489853,7 +489359,6 @@ itikaf	1	NOUN,OTHER
 darama	1	NOUN,OTHER
 karşıladım	1	VERB	karşılamak
 tımarcı	1	NOUN,OTHER
-cupar	1	PROPER_NOUN
 mevzilenmek	1	VERB
 arakesit	1	NOUN,OTHER
 güvenilmedi	1	VERB
@@ -489866,13 +489371,11 @@ madrag	1	NOUN,OTHER
 göltepesi	1	PROPER_NOUN
 kaidesiz	1	ADJECTIVE
 tekleme	1	NOUN,OTHER
-bağdu	1	PROPER_NOUN
 kuluşağı	1	PROPER_NOUN
 dupduru	1	ADJECTIVE
 yarılama	1	NOUN,OTHER
 kırıyorsun	1	VERB	kırmak
 ufalanma	1	NOUN,OTHER
-arlat	1	PROPER_NOUN
 avlamasının	1	NOUN,OTHER	avlamak
 portmanto	1	NOUN,OTHER
 tabudan	1	NOUN,OTHER	tabu
@@ -489896,14 +489399,12 @@ arbay	1	PROPER_NOUN
 heybeci	1	NOUN,OTHER
 ağsan	1	NOUN,OTHER
 yazak	1	PROPER_NOUN
-etingü	1	PROPER_NOUN
 deneysiz	1	ADJECTIVE
 marjlı	1	ADJECTIVE
 kuşçimeni	1	PROPER_NOUN
 çökertirler	1	VERB	çökertmek
 kaçırmışlar	1	VERB	kaçırmak
 haketmek	1	VERB
-toksaba	1	PROPER_NOUN
 işgüzarlık	1	NOUN,OTHER
 kuşçumustafa	1	PROPER_NOUN
 inanmalarından	1	NOUN,OTHER	inanma
@@ -489916,7 +489417,6 @@ dağıttım	1	VERB	dağıtmak
 bağırıyorlar	1	VERB	bağırmak
 aşmasından	1	NOUN,OTHER	aşmak
 sahihlik	1	NOUN,OTHER
-yoloğlu	1	PROPER_NOUN
 bekletilirler	1	VERB	bekletilmek
 bildirmeler	1	NOUN,OTHER	bildirme
 mesail	1	NOUN,OTHER
@@ -489924,14 +489424,12 @@ kolyeden	1	NOUN,OTHER	kolye
 doldurmalarına	1	NOUN,OTHER	doldurma
 akanca	1	NOUN,OTHER
 öpmeme	1	NOUN,OTHER	öpmek
-kubuz	1	PROPER_NOUN
 hatırlamasından	1	NOUN,OTHER	hatırlamak
 gönle	1	NOUN,OTHER	gönül
 kuşgözü	1	NOUN,ADJECTIVE
 keşlitürkmenli	1	PROPER_NOUN
 öztürkmenli	1	PROPER_NOUN
 horda	1	NOUN,OTHER
-yetgin	1	PROPER_NOUN
 büyükbürüngüz	1	PROPER_NOUN
 büyükörtülü	1	PROPER_NOUN
 büyüksöbeçimen	1	PROPER_NOUN
@@ -489974,7 +489472,6 @@ kişioğlu	1	NOUN,OTHER
 mubayaa	1	NOUN,OTHER
 erkem	1	NOUN,PROPER_NOUN	erke
 kazandırılıyor	1	VERB
-yantır	1	PROPER_NOUN
 pirometre	1	NOUN,OTHER
 kolorimetre	1	NOUN,OTHER
 ettireceğiz	1	VERB	ettirmek
@@ -490013,7 +489510,6 @@ külecik	1	PROPER_NOUN
 dervişiye	1	PROPER_NOUN
 kayboluyorum	1	VERB	kaybolmak
 ibareden	1	NOUN,OTHER	ibare
-ebin	1	PROPER_NOUN
 öğütmenin	1	NOUN,OTHER	öğütmek
 santilitre	1	NOUN,OTHER
 döpiyes	1	NOUN,OTHER
@@ -490022,7 +489518,6 @@ hidrobiyolojik	1	ADJECTIVE
 cahiliyet	1	NOUN,OTHER
 içmelerinin	1	NOUN,OTHER	içme
 onarmanın	1	NOUN,OTHER	onarmak
-buçan	1	PROPER_NOUN
 bizar	1	ADJECTIVE
 raslantı	1	NOUN,OTHER
 denizlik	1	NOUN,OTHER
@@ -490058,7 +489553,6 @@ kareograf	1	NOUN,OTHER
 paluli	1	PROPER_NOUN
 ağaçlandırmalar	1	NOUN,OTHER	ağaçlandırma
 incirgediği	1	PROPER_NOUN
-tataş	1	PROPER_NOUN
 teklifli	1	ADJECTIVE
 sürtünmek	1	VERB
 cevapladılar	1	VERB	cevaplamak
@@ -490088,17 +489582,14 @@ yapıştırmasını	1	NOUN,OTHER	yapıştırmak
 gazlıgölakören	1	PROPER_NOUN
 duhter	1	NOUN,OTHER
 konukcu	1	PROPER_NOUN
-ekelik	1	PROPER_NOUN
 güdücü	1	NOUN,OTHER
 ortakentyahşi	1	PROPER_NOUN
 eyyüpnebi	1	PROPER_NOUN
 çekimleme	1	NOUN,OTHER
 özelleşmesini	1	NOUN,OTHER	özelleşme
 imzalamama	1	NOUN,OTHER	imzalama
-çıgay	1	PROPER_NOUN
 tereci	1	NOUN,OTHER
 aşarız	1	VERB	aşmak
-basır	1	PROPER_NOUN
 çıldırtma	1	NOUN,OTHER
 yuvalamak	1	VERB
 okutmalarını	1	NOUN,OTHER	okutma
@@ -490106,7 +489597,6 @@ dorukkent	1	PROPER_NOUN
 yenitaşkent	1	PROPER_NOUN
 işledik	1	VERB	işlemek
 yükçü	1	NOUN,OTHER
-yançuk	1	PROPER_NOUN
 tecimen	1	NOUN,OTHER
 minderli	1	ADJECTIVE
 keşfediyorum	1	VERB	keşfetmek
@@ -490226,7 +489716,6 @@ hastalanmaz	1	VERB	hastalanmak
 pedolojik	1	ADJECTIVE
 kınıyorlar	1	VERB	kınamak
 askın	1	NOUN,OTHER	askı
-bülek	1	PROPER_NOUN
 partikülarizm	1	NOUN,OTHER
 akıncıdan	1	NOUN,OTHER	akıncı
 kiralamalarda	1	NOUN,OTHER	kiralama
@@ -490250,9 +489739,7 @@ sefarethane	1	NOUN,OTHER
 kurtulmuşoğlu	1	PROPER_NOUN
 detaylandırmanın	1	NOUN,OTHER	detaylandırmak
 senen	1	NOUN,OTHER	sene
-elgay	1	PROPER_NOUN
 hökelek	1	NOUN,OTHER
-ımga	1	PROPER_NOUN
 seçilmeme	1	NOUN,OTHER	seçilmek
 termokromizm	1	NOUN,OTHER
 benlikçilik	1	NOUN,OTHER
@@ -490373,7 +489860,6 @@ murathanlar	1	PROPER_NOUN
 pusatlar	1	NOUN,PROPER_NOUN	pusat
 domur	1	PROPER_NOUN
 opanözü	1	PROPER_NOUN
-targun	1	PROPER_NOUN
 taşçının	1	NOUN,OTHER	taşçı
 protokronizm	1	NOUN,OTHER
 çöpleme	1	NOUN,OTHER
@@ -490386,7 +489872,6 @@ umursama	1	NOUN,OTHER	umursamak
 operasyonizm	1	NOUN,OTHER
 karaladım	1	VERB	karalamak
 epididimal	1	NOUN,OTHER
-yıldırgan	1	PROPER_NOUN
 tubluk	1	PROPER_NOUN
 jelada	1	NOUN,OTHER
 belirlendiler	1	VERB	belirlenmek
@@ -490550,7 +490035,6 @@ alışmanın	1	NOUN,OTHER	alışmak
 paradi	1	NOUN,OTHER
 eşitçi	1	ADJECTIVE
 binit	1	NOUN,OTHER
-beçkan	1	PROPER_NOUN
 naziklik	1	NOUN,OTHER
 sargoz	1	NOUN,OTHER
 aktaracağız	1	VERB	aktarmak
@@ -490715,7 +490199,6 @@ merdut	1	NOUN,OTHER
 aşıladılar	1	VERB	aşılamak
 şairanelik	1	NOUN,OTHER
 göndeririz	1	VERB	göndermek
-yarlıg	1	PROPER_NOUN
 hoşlanmanın	1	NOUN,OTHER	hoşlanmak
 açıkdere	1	PROPER_NOUN
 söylemeyeceksin	1	VERB	söylemek
@@ -490734,7 +490217,6 @@ müsadif	1	NOUN,OTHER
 durdurmuşlar	1	VERB	durdurmak
 kıpırdar	1	VERB
 koşukçu	1	PROPER_NOUN
-döğerli	1	PROPER_NOUN
 esirgemek	1	VERB
 çevirge	1	NOUN,OTHER
 cevaplamada	1	NOUN,OTHER	cevaplamak
@@ -490758,7 +490240,6 @@ baver	1	PROPER_NOUN
 kılınış	1	NOUN,OTHER
 perşembenin	1	NOUN,OTHER	perşembe
 bafon	1	NOUN,OTHER
-begine	1	PROPER_NOUN
 otolit	1	NOUN,OTHER
 zikretme	1	NOUN,OTHER
 sakıngan	1	ADJECTIVE
@@ -490822,7 +490303,6 @@ romanımsı	1	ADJECTIVE
 tozlanmadan	1	NOUN,OTHER
 ruhbaniyet	1	NOUN,OTHER
 mayalanmak	1	VERB
-kalkaman	1	PROPER_NOUN
 saçmanın	1	NOUN,OTHER	saçmak
 didinmek	1	VERB
 dikmelik	1	NOUN,OTHER
@@ -490830,7 +490310,6 @@ merkezleşme	1	NOUN,OTHER
 büzüştü	1	VERB
 dövülürler	1	VERB	dövülmek
 sararmak	1	VERB
-üstek	1	PROPER_NOUN
 geçişim	1	NOUN,OTHER
 kırdınız	1	VERB	kırmak
 müzeyyel	1	ADJECTIVE
@@ -490903,7 +490382,6 @@ engellemenizi	1	NOUN,OTHER	engelleme
 idadinin	1	NOUN,OTHER	idadi
 epope	1	NOUN,OTHER
 badireden	1	NOUN,OTHER	badire
-ebren	1	PROPER_NOUN
 kurtuluyorum	1	VERB	kurtulmak
 arşivlemiş	1	VERB	arşivlemek
 acılaşma	1	NOUN,OTHER
@@ -490915,7 +490393,7 @@ harabelik	1	NOUN,OTHER
 hirfet	1	NOUN,OTHER
 nanemolla	1	ADJECTIVE
 ıslatmaz	1	VERB	ıslatmak
-kasırku	1	PROPER_NOUN
+kasırku	1	NOUN,PROPER_NOUN,OTHER
 irileşmek	1	VERB
 encik	1	NOUN,OTHER
 yamalamak	1	VERB
@@ -490930,7 +490408,6 @@ trakunya	1	NOUN,OTHER
 inlerler	1	VERB	inlemek
 faydalanmasının	1	NOUN,OTHER	faydalanmak
 ıskarmoz	1	NOUN,OTHER
-çolman	1	PROPER_NOUN
 kurumada	1	NOUN,OTHER	kurumak
 ballıbabalar	1	NOUN,OTHER
 ulussuz	1	ADJECTIVE
@@ -490941,7 +490418,6 @@ polarıcı	1	NOUN,OTHER
 kontras	1	NOUN,OTHER
 üstenci	1	NOUN,OTHER
 ırakgörür	1	NOUN,OTHER
-tamır	1	PROPER_NOUN
 sedyeden	1	NOUN,OTHER	sedye
 şahitsiz	1	ADJECTIVE
 yanaşmasından	1	NOUN,OTHER	yanaşmak
@@ -491043,7 +490519,6 @@ aşağıyakacık	1	PROPER_NOUN
 yukarıörencik	1	PROPER_NOUN
 milliyetperverlik	1	NOUN,OTHER
 bivefa	1	ADJECTIVE
-yarp	1	PROPER_NOUN
 olgunlaşmalarına	1	NOUN,OTHER	olgunlaşma
 onarmasının	1	NOUN,OTHER	onarmak
 ekmekağacı	1	NOUN,OTHER
@@ -491300,7 +490775,6 @@ dinlemelerinin	1	NOUN,OTHER	dinlemeleri
 curacı	1	NOUN,OTHER
 ikilemelerin	1	NOUN,OTHER	ikileme
 tuvaletçi	1	NOUN,OTHER
-colay	1	PROPER_NOUN
 korseci	1	NOUN,OTHER
 fütühat	1	NOUN,OTHER
 mahrut	1	NOUN,OTHER
@@ -491314,7 +490788,6 @@ basmışlar	1	VERB	basmak
 celalilik	1	PROPER_NOUN
 hayıf	1	NOUN,OTHER
 sebzeci	1	NOUN,OTHER
-baldu	1	PROPER_NOUN
 çapmak	1	VERB
 kaparo	1	NOUN,OTHER
 çağrılış	1	NOUN,OTHER
@@ -491363,7 +490836,6 @@ sivilcenin	1	NOUN,OTHER	sivilce
 kaybetmeniz	1	NOUN,OTHER	kaybetmek
 bloklamak	1	VERB
 işlevcilik	1	NOUN,OTHER
-yavri	1	PROPER_NOUN
 türümcülük	1	NOUN,OTHER
 ivedili	1	ADJECTIVE
 kapatmazlar	1	VERB	kapatmak
@@ -491395,7 +490867,6 @@ kaydedilirler	1	VERB	kaydedilmek
 abseyi	1	PROPER_NOUN
 kaybolmalardan	1	NOUN,OTHER	kaybolma
 bastınız	1	VERB	basmak
-ilbaşı	1	PROPER_NOUN
 kırbaçlatır	1	VERB	kırbaçlatmak
 çalıştırmasından	1	NOUN,OTHER	çalıştırmak
 saniyen	1	NOUN,OTHER	saniye
@@ -491527,7 +490998,6 @@ kötüleştiriyor	1	VERB	kötüleştirmek
 menetme	1	NOUN,OTHER
 kevkebe	1	NOUN,OTHER
 muannit	1	NOUN,OTHER
-celayır	1	PROPER_NOUN
 mutarraf	1	NOUN,OTHER
 ısmarlayacak	1	VERB	ısmarlamak
 davranılıyor	1	VERB	davranılmak
@@ -491572,7 +491042,6 @@ mebzul	1	NOUN,OTHER
 istiflenmek	1	VERB
 keçua	1	PROPER_NOUN
 kınarız	1	VERB	kınamak
-barımtay	1	PROPER_NOUN
 gerçekleştireceksin	1	VERB	gerçekleştirmek
 islemek	1	VERB
 salkonak	1	PROPER_NOUN
@@ -491581,12 +491050,10 @@ dalavera	1	NOUN,OTHER
 opioit	1	NOUN,OTHER
 absorban	1	ADJECTIVE
 ilgilenmesinde	1	NOUN,OTHER	ilgilenmek
-bazman	1	PROPER_NOUN
 ayıltmak	1	VERB
 kibirlenir	1	VERB
 yemlemek	1	VERB
 yasalı	1	ADJECTIVE
-ağıcı	1	PROPER_NOUN
 ayırman	1	NOUN,OTHER	ayırmak
 topallamak	1	VERB
 aykutlu	1	PROPER_NOUN
@@ -491662,7 +491129,6 @@ makarnacı	1	ADJECTIVE
 paçadan	1	NOUN,OTHER	paça
 mevzulu	1	ADJECTIVE
 silmesinde	1	NOUN,OTHER	silmek
-gargılı	1	PROPER_NOUN
 kırptı	1	VERB	kırpmak
 üstüpü	1	NOUN,OTHER
 kiloamper	1	NOUN,OTHER
@@ -491671,7 +491137,6 @@ kondurmam	1	VERB	kondurmak
 nöroşirürjiyen	1	NOUN,OTHER
 odacılık	1	NOUN,OTHER
 evirme	1	NOUN,OTHER
-gayır	1	PROPER_NOUN
 barındırılırlar	1	VERB	barındırılmak
 pederşahi	1	ADJECTIVE
 kozalaksı	1	ADJECTIVE
@@ -491797,8 +491262,6 @@ pusarık	1	ADJECTIVE
 yetmişer	1	ADJECTIVE
 sıfırlamadan	1	NOUN,OTHER	sıfırlamak
 beyazlaşmasını	1	NOUN,OTHER	beyazlaşmak
-isiyi	1	PROPER_NOUN
-makaraç	1	PROPER_NOUN
 ağlayıcı	1	NOUN,OTHER
 kıtan	1	NOUN,OTHER	kıta
 eklettiler	1	VERB	ekletmek
@@ -491824,14 +491287,12 @@ donatıyor	1	VERB	donatmak
 yıpranmak	1	VERB
 kelimecik	1	NOUN,OTHER
 kömürcünün	1	NOUN,OTHER	kömürcü
-ağduk	1	PROPER_NOUN
 batarsınız	1	VERB	batmak
 ayıracağız	1	VERB	ayırmak
 katılmayacağız	1	VERB	katılmak
 batardo	1	NOUN,OTHER
 bastırılmışlar	1	VERB	bastırılmak
 aydınlanacak	1	VERB	aydınlanmak
-yosmut	1	PROPER_NOUN
 yapılanmak	1	VERB
 serpmeye	1	NOUN,VERB	serpmek
 bozulmalarında	1	NOUN,OTHER	bozulma
@@ -491855,7 +491316,6 @@ kezik	1	PROPER_NOUN
 derleniyor	1	VERB	derlenmek
 soban	1	NOUN,OTHER	soba
 subiya	1	NOUN,OTHER
-çutur	1	PROPER_NOUN
 ziyanlı	1	PROPER_NOUN
 ununkuadyum	1	NOUN,OTHER
 koleralı	1	ADJECTIVE
@@ -492143,7 +491603,6 @@ concon	1	NOUN,OTHER
 çevirtmek	1	VERB
 kişizade	1	ADJECTIVE
 seçilmelerinden	1	NOUN,OTHER	seçilmeleri
-başveren	1	PROPER_NOUN
 makarnacılık	1	NOUN,OTHER
 böğürtü	1	NOUN,OTHER
 zırdeli	1	ADJECTIVE
@@ -492584,7 +492043,6 @@ eskigedik	1	PROPER_NOUN
 doludibek	1	PROPER_NOUN
 buzlutepe	1	PROPER_NOUN
 aşağıtorunoba	1	PROPER_NOUN
-ışıkvuran	1	PROPER_NOUN
 hanuşağı	1	PROPER_NOUN
 halitpınar	1	PROPER_NOUN
 güneykonak	1	PROPER_NOUN
@@ -492602,7 +492060,6 @@ alihocalı	1	PROPER_NOUN
 şahinağa	1	PROPER_NOUN
 kepeztepe	1	PROPER_NOUN
 kargakekeç	1	PROPER_NOUN
-ırmakbaşı	1	PROPER_NOUN
 hocallı	1	PROPER_NOUN
 yukarıçiçekli	1	PROPER_NOUN
 kaledağı	1	PROPER_NOUN
@@ -492643,7 +492100,6 @@ hacımirzalı	1	PROPER_NOUN
 yukarıkeçili	1	PROPER_NOUN
 yanalerik	1	PROPER_NOUN
 velicanlı	1	PROPER_NOUN
-ışıkkaya	1	PROPER_NOUN
 yetimli	1	PROPER_NOUN
 kıcak	1	PROPER_NOUN
 gerdibi	1	PROPER_NOUN
@@ -493042,7 +492498,6 @@ süvegenler	1	PROPER_NOUN
 kevenağıl	1	PROPER_NOUN
 büyükcanlı	1	PROPER_NOUN
 çukurağaç	1	PROPER_NOUN
-kelgin	1	PROPER_NOUN
 getirilmişler	1	VERB	getirilmek
 küçükcanlı	1	PROPER_NOUN
 denizovası	1	PROPER_NOUN
@@ -493369,7 +492824,6 @@ elkondu	1	PROPER_NOUN
 gebelikatran	1	PROPER_NOUN
 gürükbekir	1	PROPER_NOUN
 hatunçayırı	1	PROPER_NOUN
-ırmaç	1	PROPER_NOUN
 iğdelidere	1	PROPER_NOUN
 kabakçevliği	1	PROPER_NOUN
 karagücük	1	PROPER_NOUN
@@ -493538,7 +492992,6 @@ maksutköy	1	PROPER_NOUN
 mehmetçelebi	1	PROPER_NOUN
 tasköy	1	PROPER_NOUN
 yumacık	1	PROPER_NOUN
-ışığan	1	PROPER_NOUN
 kestanesökü	1	PROPER_NOUN
 kirazsökü	1	PROPER_NOUN
 ağaçbükü	1	PROPER_NOUN
@@ -494046,7 +493499,6 @@ boyaklı	1	PROPER_NOUN
 bozbayır	1	PROPER_NOUN
 düğürk	1	PROPER_NOUN
 aşağıocak	1	PROPER_NOUN
-ışıkyaka	1	PROPER_NOUN
 tanrıyolu	1	PROPER_NOUN
 yukarıkonak	1	PROPER_NOUN
 yukarıocak	1	PROPER_NOUN
@@ -494056,7 +493508,6 @@ tekkuyu	1	PROPER_NOUN
 ünsallı	1	PROPER_NOUN
 çatalyurt	1	PROPER_NOUN
 güzelağaç	1	PROPER_NOUN
-ışıkdere	1	PROPER_NOUN
 sulakdere	1	PROPER_NOUN
 tokdere	1	PROPER_NOUN
 kayagöze	1	PROPER_NOUN
@@ -494066,7 +493517,6 @@ yaylayanı	1	PROPER_NOUN
 şahadetname	1	NOUN,OTHER
 durasıl	1	PROPER_NOUN
 hacıibrahimler	1	PROPER_NOUN
-ışıkköy	1	PROPER_NOUN
 kadıdağı	1	PROPER_NOUN
 kayganlı	1	PROPER_NOUN
 kızlaralanı	1	PROPER_NOUN
@@ -494229,7 +493679,6 @@ muratgeldi	1	PROPER_NOUN
 aktuluk	1	PROPER_NOUN
 cılğa	1	PROPER_NOUN
 çemçeli	1	PROPER_NOUN
-bornak	1	PROPER_NOUN
 eğriyamaç	1	PROPER_NOUN
 gömemiş	1	PROPER_NOUN
 körtan	1	PROPER_NOUN
@@ -494513,7 +493962,6 @@ esendik	1	PROPER_NOUN
 davuteli	1	PROPER_NOUN
 teteköy	1	PROPER_NOUN
 kavakçeşme	1	PROPER_NOUN
-ızgar	1	PROPER_NOUN
 vakıfiğdemir	1	PROPER_NOUN
 cambazdere	1	PROPER_NOUN
 muzruplu	1	PROPER_NOUN
@@ -494624,7 +494072,6 @@ delicegüney	1	PROPER_NOUN
 gülözü	1	PROPER_NOUN
 bıyıklıalanı	1	PROPER_NOUN
 harmanalanı	1	PROPER_NOUN
-ıssızören	1	PROPER_NOUN
 kozbudaklar	1	PROPER_NOUN
 badırga	1	PROPER_NOUN
 büyükbalıklı	1	PROPER_NOUN
@@ -494775,7 +494222,6 @@ aşağıgüçlü	1	PROPER_NOUN
 poyrazalan	1	PROPER_NOUN
 yağcımusa	1	PROPER_NOUN
 gürardıç	1	PROPER_NOUN
-ıtak	1	PROPER_NOUN
 yukarıgüçlü	1	PROPER_NOUN
 kunduzağılı	1	PROPER_NOUN
 ahmetdanişmend	1	PROPER_NOUN
@@ -495180,7 +494626,6 @@ aşağıöz	1	PROPER_NOUN
 belibedir	1	PROPER_NOUN
 gürmeç	1	PROPER_NOUN
 karacaözü	1	PROPER_NOUN
-kaymas	1	PROPER_NOUN
 kıvcak	1	PROPER_NOUN
 kirliakça	1	PROPER_NOUN
 yakadere	1	PROPER_NOUN
@@ -495227,7 +494672,6 @@ dadaşlık	1	NOUN,OTHER
 korkmayacak	1	VERB	korkmak
 cildiyeci	1	NOUN,OTHER
 sayrı	1	ADJECTIVE
-bukak	1	PROPER_NOUN
 aparmak	1	VERB
 anlamsallık	1	NOUN,OTHER
 teokrat	1	NOUN,OTHER
@@ -495496,12 +494940,10 @@ aşağıyongalı	1	PROPER_NOUN
 robotbilim	1	NOUN,OTHER
 imrenmek	1	VERB
 pirometri	1	NOUN,OTHER
-çinkay	1	PROPER_NOUN
 çalışıldılar	1	VERB	çalışılmak
 başkalaşıyor	1	VERB
 bohçalama	1	NOUN,OTHER
 değnekçi	1	NOUN,OTHER
-çeven	1	PROPER_NOUN
 durugöze	1	PROPER_NOUN
 inardı	1	PROPER_NOUN
 karlıdere	1	PROPER_NOUN
@@ -495645,7 +495087,6 @@ palaş	1	PROPER_NOUN
 kızılcahöyük	1	PROPER_NOUN
 yenigüven	1	PROPER_NOUN
 ziyaretpayamlı	1	PROPER_NOUN
-tuskan	1	PROPER_NOUN
 budunbilimsel	1	NOUN,OTHER
 anıyorlar	1	VERB	anmak
 abolisyonizm	1	NOUN,OTHER
@@ -495677,7 +495118,6 @@ güzelleşme	1	NOUN,OTHER	güzelleşmek
 öndürücü	1	PROPER_NOUN
 sıvatpınar	1	PROPER_NOUN
 kaydedilmezler	1	VERB	kaydedilmek
-beket	1	PROPER_NOUN
 büzmek	1	VERB
 burmak	1	VERB
 beklettin	1	VERB	bekletmek
@@ -495774,7 +495214,6 @@ oynağan	1	PROPER_NOUN
 oğulsuz	1	ADJECTIVE
 harlısu	1	PROPER_NOUN
 kırbaçlatıldı	1	VERB
-türlük	1	PROPER_NOUN
 normalüstü	1	ADJECTIVE
 içkimden	1	NOUN,OTHER	içki
 taçam	1	PROPER_NOUN
@@ -495798,17 +495237,13 @@ işlemce	1	NOUN,OTHER
 şoma	1	PROPER_NOUN
 çatış	1	NOUN,OTHER	çatmak
 karımak	1	VERB
-tayangu	1	PROPER_NOUN
 dokuyacak	1	VERB	dokumak
 yağdığın	1	PROPER_NOUN
 mutagen	1	NOUN,OTHER
-ertin	1	PROPER_NOUN
 araştırmamızı	1	NOUN,OTHER	araştırmak
-şağılar	1	PROPER_NOUN
 velin	1	NOUN,OTHER	veli
 ısınmalarında	1	NOUN,OTHER	ısınma
 dövüştün	1	VERB	dövüşmek
-kunanbay	1	PROPER_NOUN
 kıvranış	1	NOUN,OTHER
 merhametsizlik	1	NOUN,OTHER
 akkoz	1	PROPER_NOUN
@@ -495899,7 +495334,6 @@ getirilmiyor	1	VERB	getirilmek
 oynatmaları	1	NOUN,OTHER
 ihtiyatsızlık	1	NOUN,OTHER
 canlandırıyoruz	1	VERB	canlandırmak
-çıngır	1	PROPER_NOUN
 çözücülük	1	NOUN,OTHER
 bibliyotek	1	NOUN,OTHER
 çimerlik	1	NOUN,OTHER
@@ -495935,7 +495369,6 @@ eriştin	1	VERB	erişmek
 değişmişler	1	VERB	değişmek
 yukarıgökçe	1	PROPER_NOUN
 çizdirmek	1	VERB
-argüden	1	PROPER_NOUN
 gülümsedim	1	VERB	gülümsemek
 eşkaynar	1	NOUN,OTHER
 higroskopi	1	NOUN,OTHER
@@ -495958,7 +495391,6 @@ ortalamam	1	NOUN,OTHER	ortalama
 sucunun	1	NOUN,OTHER	sucu
 eviri	1	NOUN,OTHER
 anlaşıyorlar	1	VERB	anlaşmak
-egit	1	PROPER_NOUN
 engellemelerinin	1	NOUN,OTHER	engelleme
 çizdin	1	VERB	çizmek
 şartlaşma	1	NOUN,OTHER
@@ -495974,7 +495406,6 @@ tekerlemelerine	1	NOUN,OTHER	tekerleme
 korkutulurlar	1	VERB
 elenmedi	1	VERB	elenmek
 buyrultu	1	NOUN,OTHER
-eçe	1	PROPER_NOUN
 metreslik	1	NOUN,OTHER
 çekişirler	1	VERB	çekişmek
 kültürcü	1	NOUN,OTHER
@@ -496002,7 +495433,6 @@ sevişmelerini	1	NOUN,OTHER	sevişme
 idmanlı	1	ADJECTIVE
 doktorsuz	1	NOUN,OTHER
 yukarısöğütönü	1	PROPER_NOUN
-taplak	1	PROPER_NOUN
 atfedecek	1	VERB	atfetmek
 köpürtme	1	NOUN,OTHER
 kurmuyor	1	VERB	kurmak
@@ -496146,7 +495576,6 @@ ilerlemediler	1	VERB	ilerlemek
 kaçıracağım	1	VERB	kaçırmak
 sızmalarına	1	NOUN,OTHER	sızma
 amaçlayacak	1	VERB	amaçlamak
-kezlik	1	PROPER_NOUN
 çimeliyeniköy	1	PROPER_NOUN
 müşabih	1	ADJECTIVE
 kestirmesinden	1	NOUN,OTHER	kestirmek
@@ -496199,7 +495628,6 @@ kışkırtmayacak	1	VERB	kışkırtmak
 çarpıtmalarını	1	NOUN,OTHER	çarpıtma
 tepmelere	1	NOUN,OTHER	tepme
 koruyorum	1	VERB	korumak
-keyken	1	PROPER_NOUN
 kabulleniyor	1	VERB	kabullenmek
 yalpalanma	1	NOUN,OTHER
 ziyaretköy	1	PROPER_NOUN
@@ -496308,7 +495736,6 @@ koyuvermek	1	VERB
 kaşıyacak	1	VERB	kaşımak
 besledik	1	VERB	beslemek
 kanıyorum	1	VERB
-algur	1	PROPER_NOUN
 fışkırmada	1	NOUN,OTHER	fışkırmak
 fışkırmanın	1	NOUN,OTHER	fışkırmak
 keçisedefi	1	NOUN,OTHER
@@ -496372,7 +495799,6 @@ varmalarının	1	NOUN,OTHER	varma
 zebun	1	ADJECTIVE
 hesaplamaz	1	VERB	hesaplamak
 trotuvar	1	NOUN,OTHER
-salu	1	PROPER_NOUN
 güvenmiyoruz	1	VERB	güvenmek
 tekçınar	1	PROPER_NOUN
 ellenmemiş	1	VERB
@@ -496467,7 +495893,6 @@ eşir	1	NOUN,OTHER
 röveşatadan	1	NOUN,OTHER	röveşata
 tıklamalarına	1	NOUN,OTHER	tıklamaları
 afsuncu	1	NOUN,OTHER
-imen	1	PROPER_NOUN
 ettirmediler	1	VERB	ettirmek
 boşandırdı	1	VERB
 buruşturdu	1	VERB	buruşturmak
@@ -496493,7 +495918,6 @@ ahvad	1	NOUN,OTHER
 tellallık	1	NOUN,OTHER
 tüvana	1	ADJECTIVE
 oylanma	1	NOUN,OTHER
-gensu	1	PROPER_NOUN
 dövülecek	1	VERB	dövülmek
 eklenmiyor	1	VERB	eklenmek
 dövüştüm	1	VERB	dövüşmek
@@ -496533,7 +495957,6 @@ konumlanmalar	1	NOUN,OTHER
 onkogenez	1	NOUN,OTHER
 müstağni	1	ADJECTIVE
 katlamasında	1	NOUN,OTHER	katlamak
-yüzakı	1	PROPER_NOUN
 kanımdan	1	NOUN,OTHER	kan
 bakındılar	1	VERB	bakınmak
 pavyoncu	1	NOUN,OTHER
@@ -496618,12 +496041,10 @@ sulandırmaya	1	NOUN,OTHER	sulandırmak
 acıtıcı	1	NOUN,OTHER
 triportör	1	NOUN,OTHER
 istiap	1	NOUN,OTHER
-bayça	1	PROPER_NOUN
 doyacak	1	VERB	doymak
 değiştirecekler	1	VERB	değiştirmek
 arabozuculuk	1	NOUN,OTHER
 küney	1	NOUN,OTHER
-yolçu	1	PROPER_NOUN
 yelpin	1	NOUN,OTHER
 ilenmek	1	VERB
 durgan	1	NOUN,OTHER
@@ -496631,11 +496052,9 @@ otamak	1	VERB
 utmak	1	VERB
 gözüküyoruz	1	VERB	gözükmek
 kurumsak	1	NOUN,OTHER
-kazuk	1	PROPER_NOUN
 güncellenmeden	1	NOUN,OTHER	güncellenmek
 zakkumgiller	1	NOUN,OTHER
 kesebilme	1	NOUN,OTHER	kesmek
-ötük	1	PROPER_NOUN
 yaranması	1	NOUN,OTHER	yaranmak
 arzularım	1	VERB	arzulamak
 asmagiller	1	NOUN,OTHER
@@ -496975,7 +496394,6 @@ uzaklaşılma	1	NOUN,OTHER
 sınmak	1	VERB
 behik	1	PROPER_NOUN
 dustan	1	NOUN,OTHER
-tulki	1	PROPER_NOUN
 helecan	1	NOUN,OTHER
 savunmanızı	1	NOUN,OTHER	savunma
 aşağıbayındır	1	PROPER_NOUN
@@ -496994,7 +496412,6 @@ yukarısallıpınar	1	PROPER_NOUN
 gösteriliyorlar	1	VERB	gösterilmek
 çıbanbaşı	1	NOUN,OTHER
 kuvvetlenmek	1	VERB
-tugana	1	PROPER_NOUN
 bayıltması	1	NOUN,OTHER	bayıltmak
 başkınık	1	PROPER_NOUN
 görüştürülür	1	VERB	görüştürülmek
@@ -497130,7 +496547,6 @@ mehedinli	1	PROPER_NOUN
 mezretli	1	PROPER_NOUN
 yalnızdut	1	PROPER_NOUN
 yusufizzettin	1	PROPER_NOUN
-ıssızca	1	PROPER_NOUN
 sakarcalık	1	PROPER_NOUN
 sarpınağzı	1	PROPER_NOUN
 tehçi	1	PROPER_NOUN
@@ -497247,9 +496663,7 @@ ganiefendiçiftliği	1	PROPER_NOUN
 gümüştarla	1	PROPER_NOUN
 hacıalipalangası	1	PROPER_NOUN
 hancıçiftliği	1	PROPER_NOUN
-ılıdere	1	PROPER_NOUN
 gölkaynak	1	PROPER_NOUN
-ılgarlı	1	PROPER_NOUN
 kırıkdere	1	PROPER_NOUN
 koruyolu	1	PROPER_NOUN
 muratboynu	1	PROPER_NOUN
@@ -497326,7 +496740,6 @@ alibir	1	PROPER_NOUN
 bilekkaya	1	PROPER_NOUN
 çalıkağıl	1	PROPER_NOUN
 rasizm	1	NOUN,OTHER
-takak	1	PROPER_NOUN
 sütre	1	NOUN,OTHER
 çerezci	1	NOUN,OTHER
 muskacı	1	NOUN,OTHER
@@ -497342,7 +496755,6 @@ melce	1	NOUN,OTHER
 mukarrerat	1	NOUN,OTHER
 soruşturucu	1	NOUN,ADJECTIVE
 bilit	1	NOUN,OTHER
-alpaya	1	PROPER_NOUN
 nokra	1	NOUN,OTHER
 mahremlik	1	NOUN,OTHER
 kutsadım	1	VERB	kutsamak
@@ -497365,7 +496777,6 @@ götürmezler	1	VERB	götürmek
 böbreğimsi	1	NOUN,OTHER
 yelloz	1	NOUN,OTHER
 ceht	1	NOUN,OTHER
-begil	1	PROPER_NOUN
 kepengi	1	NOUN,OTHER
 meymenetsiz	1	ADJECTIVE
 kaplık	1	ADJECTIVE
@@ -497479,7 +496890,6 @@ boylanmış	1	VERB	boylanmak
 çimentolanma	1	NOUN,OTHER
 hazırlayacaklar	1	VERB	hazırlamak
 paspal	1	NOUN,OTHER
-kurçer	1	PROPER_NOUN
 düzenlenmeyecek	1	VERB	düzenlenmek
 kaçınmayacak	1	VERB	kaçınmak
 tenkis	1	NOUN,OTHER
@@ -497503,12 +496913,10 @@ bezdim	1	VERB
 kaynatması	1	NOUN,OTHER	kaynatmak
 beyazmasa	1	NOUN,OTHER
 bakaya	1	NOUN,OTHER
-karagüne	1	PROPER_NOUN
 genelleştirmediler	1	VERB	genelleştirmek
 batırmanın	1	NOUN,OTHER	batırmak
 cühela	1	NOUN,OTHER
 ayırmanız	1	NOUN,OTHER	ayırmak
-yelis	1	PROPER_NOUN
 kırman	1	NOUN,OTHER	kırmak
 paslanmasından	1	NOUN,OTHER	paslanma
 şahvelet	1	NOUN,OTHER
@@ -497521,7 +496929,6 @@ hipokalemik	1	NOUN,OTHER
 eklenmezler	1	VERB	eklenmek
 bağımsızlaştırmak	1	VERB
 petrifikasyon	1	NOUN,OTHER
-burul	1	PROPER_NOUN
 sömikok	1	NOUN,OTHER
 yozluk	1	NOUN,OTHER
 erkemden	1	NOUN,OTHER	erke
@@ -497529,7 +496936,6 @@ beklenilecek	1	VERB	beklenilmek
 anlamlandırırlar	1	VERB	anlamlandırmak
 bağlılaşım	1	NOUN,OTHER
 tosyalıoğlu	1	PROPER_NOUN
-toluk	1	PROPER_NOUN
 kilitlemelerini	1	NOUN,OTHER	kilitleme
 ardıçpınarı	1	PROPER_NOUN
 dilatometre	1	NOUN,OTHER
@@ -497653,11 +497059,9 @@ anlatılma	1	NOUN,OTHER	anlatılmak
 enduh	1	NOUN,OTHER
 beşikörtüsü	1	NOUN,OTHER
 örtmeme	1	NOUN,OTHER	örtmek
-tedik	1	PROPER_NOUN
 kulüpçü	1	NOUN,OTHER
 zarafetli	1	ADJECTIVE
 ayaklanıyor	1	VERB	ayaklanmak
-begni	1	PROPER_NOUN
 erlim	1	PROPER_NOUN
 endişeleniyorum	1	VERB	endişelenmek
 tüfekçilik	1	NOUN,OTHER
@@ -497668,7 +497072,6 @@ solidarite	1	NOUN,OTHER
 cebeler	1	PROPER_NOUN
 kandırmışlar	1	VERB	kandırmak
 fırınlık	1	NOUN,OTHER
-bargan	1	PROPER_NOUN
 muvaffakıyet	1	NOUN,OTHER
 azarlandılar	1	VERB	azarlanmak
 elledi	1	VERB
@@ -497752,10 +497155,8 @@ kumarhaneci	1	NOUN,OTHER
 mesthüyük	1	PROPER_NOUN
 laborantlık	1	NOUN,OTHER
 düzenleriz	1	VERB	düzenlemek
-yabalak	1	PROPER_NOUN
 menhus	1	ADJECTIVE
 kırıyoruz	1	VERB	kırmak
-akçın	1	PROPER_NOUN
 paşan	1	NOUN,OTHER	paşa
 karşılaştırmışlar	1	VERB	karşılaştırmak
 semek	1	NOUN,OTHER
@@ -497775,7 +497176,6 @@ kupro	1	NOUN,OTHER
 ışınlayacak	1	VERB	ışınlamak
 inanmazsınız	1	VERB	inanmak
 biçkin	1	NOUN,OTHER	biçki
-eyin	1	PROPER_NOUN
 dokuyucu	1	NOUN,OTHER
 sınırlanmak	1	VERB
 kalleşçe	1	ADJECTIVE
@@ -497820,7 +497220,6 @@ vaskülarizasyon	1	NOUN,OTHER
 buruşmuşuz	1	VERB
 oynatmalarına	1	NOUN,OTHER	oynatma
 kazıttırır	1	VERB
-kaytmaz	1	PROPER_NOUN
 baştaban	1	NOUN,OTHER
 kabartacak	1	VERB	kabartmak
 hazırcevaplık	1	NOUN,OTHER
@@ -497842,11 +497241,9 @@ gönderilmiyor	1	VERB	gönderilmek
 nazileştirme	1	PROPER_NOUN
 kederlendi	1	VERB	kederlenmek
 addedilecek	1	VERB	addedilmek
-turuşkan	1	PROPER_NOUN
 işaretlemesinin	1	NOUN,OTHER	işaretleme
 tıpalı	1	ADJECTIVE
 drapeçona	1	PROPER_NOUN
-artagan	1	PROPER_NOUN
 çağırmama	1	NOUN,OTHER	çağırmak
 renkveren	1	NOUN,OTHER
 görüntülemiyor	1	VERB	görüntülemek
@@ -497856,7 +497253,6 @@ sönümlenmesine	1	NOUN,OTHER	sönümlenme
 öğütülmek	1	VERB
 kaynamada	1	NOUN,OTHER	kaynamak
 gömüklük	1	NOUN,OTHER
-elçik	1	PROPER_NOUN
 mikropipet	1	NOUN,OTHER
 kompas	1	NOUN,OTHER
 saptırmasına	1	NOUN,OTHER	saptırma
@@ -497900,7 +497296,6 @@ kolancı	1	NOUN,OTHER
 güdek	1	NOUN,OTHER
 bakmışsınız	1	VERB	bakmak
 kazançsız	1	ADJECTIVE
-biriçim	1	PROPER_NOUN
 bitlenme	1	NOUN,OTHER
 öğrence	1	NOUN,OTHER
 ahlamak	1	VERB
@@ -498017,7 +497412,6 @@ sevdalık	1	NOUN,OTHER
 pankardit	1	ADJECTIVE
 tozağacı	1	NOUN,OTHER
 çis	1	NOUN,OTHER
-doğuç	1	PROPER_NOUN
 kancalama	1	NOUN,OTHER
 çiftleşmelere	1	NOUN,OTHER	çiftleşme
 temlikname	1	NOUN,OTHER
@@ -498033,7 +497427,6 @@ odaklamalarını	1	NOUN,OTHER	odaklama
 maskelemeden	1	NOUN,OTHER	maskelemek
 aşağıkarıncalı	1	PROPER_NOUN
 ünlüleşme	1	NOUN,OTHER
-turçak	1	PROPER_NOUN
 yazıla	1	NOUN,OTHER	yazılmak
 boğulduk	1	VERB	boğulmak
 paketlenmek	1	VERB
@@ -498244,7 +497637,6 @@ fetene	1	NOUN,OTHER
 daldırmış	1	VERB	daldırmak
 doğuracaksın	1	VERB	doğurmak
 kesildim	1	VERB	kesilmek
-ışıkkara	1	PROPER_NOUN
 kirazlıyaylası	1	PROPER_NOUN
 kireççiftliği	1	PROPER_NOUN
 kumluyurt	1	PROPER_NOUN
@@ -498337,7 +497729,6 @@ mevut	1	ADJECTIVE
 yaratmama	1	NOUN,OTHER	yaratmak
 hecelemek	1	VERB
 sınırlanma	1	NOUN,OTHER	sınırlanmak
-bugur	1	PROPER_NOUN
 organikçi	1	NOUN,OTHER
 antrepocu	1	NOUN,OTHER
 marazlık	1	NOUN,OTHER
@@ -498366,14 +497757,12 @@ büyüksayar	1	PROPER_NOUN
 adanmalar	1	NOUN,OTHER
 fitotomi	1	NOUN,OTHER
 düzenlemiyor	1	VERB	düzenlemek
-batuga	1	PROPER_NOUN
 kutlayacaklar	1	VERB	kutlamak
 avlamalarında	1	NOUN,OTHER	avlama
 falani	1	NOUN,OTHER
 tortusuz	1	ADJECTIVE
 botanikçinin	1	NOUN,OTHER	botanikçi
 kaplanboğan	1	NOUN,OTHER
-ılısuluk	1	PROPER_NOUN
 kısıtlanmak	1	VERB
 iranistik	1	PROPER_NOUN
 damgalayacak	1	VERB	damgalamak
@@ -498409,9 +497798,7 @@ mutasyonizm	1	NOUN,OTHER
 ontolojizm	1	NOUN,OTHER
 sabunlanma	1	NOUN,OTHER
 tesviyeruhu	1	NOUN,OTHER
-tabay	1	PROPER_NOUN
 eksiltmez	1	VERB	eksiltmek
-kenik	1	PROPER_NOUN
 genişlemedi	1	VERB	genişlemek
 heyecanlandılar	1	VERB	heyecanlanmak
 bitmişler	1	VERB	bitmek
@@ -498474,7 +497861,6 @@ inanmamıza	1	NOUN,OTHER	inanmak
 tekbenci	1	NOUN,OTHER
 kafen	1	NOUN,OTHER	kafe
 üslub	1	NOUN,OTHER
-ayruk	1	PROPER_NOUN
 mağra	1	NOUN,OTHER
 artıklama	1	NOUN,OTHER
 kıldırmasına	1	NOUN,OTHER	kıldırmak
@@ -498494,7 +497880,6 @@ utum	1	NOUN,OTHER	ut
 çözmüşler	1	VERB	çözmek
 yapışmama	1	NOUN,OTHER	yapışmak
 antet	1	NOUN,OTHER
-tamiz	1	PROPER_NOUN
 uzin	1	NOUN,OTHER	uzi
 konuşmamda	1	NOUN,OTHER	konuşmak
 galvanoplasti	1	NOUN,OTHER
@@ -498505,7 +497890,6 @@ boyanmak	1	VERB
 yelim	1	NOUN,PROPER_NOUN	yel
 peçetenin	1	NOUN,OTHER	peçete
 buruşturmak	1	VERB
-yangır	1	PROPER_NOUN
 caymanlı	1	NOUN,ADJECTIVE
 oynatmamıza	1	NOUN,OTHER	oynatma
 azoik	1	NOUN,OTHER
@@ -498556,7 +497940,6 @@ sönümlemesine	1	NOUN,OTHER	sönümleme
 temüçin	1	PROPER_NOUN
 bozuşmuş	1	VERB	bozuşmak
 edilmedim	1	VERB	edilmek
-dadal	1	PROPER_NOUN
 kılmalarından	1	NOUN,OTHER	kılma
 darbele	1	NOUN,OTHER
 inandırmaları	1	NOUN,OTHER
@@ -498741,7 +498124,6 @@ gezdiriyorum	1	VERB	gezdirmek
 tehçizat	1	NOUN,OTHER
 astırma	1	NOUN,OTHER
 ılıştırmak	1	VERB
-erkindik	1	PROPER_NOUN
 tartımın	1	NOUN,OTHER	tartı
 kaybolmamışlar	1	VERB	kaybolmak
 özgürleşmede	1	NOUN,OTHER	özgürleşmek
@@ -498761,7 +498143,6 @@ bilinçlendirmiş	1	VERB	bilinçlendirmek
 dokundurmuş	1	VERB	dokundurmak
 sapmalarından	1	NOUN,OTHER	sapma
 alplık	1	NOUN,OTHER
-tadu	1	PROPER_NOUN
 zırhlanma	1	NOUN,OTHER
 permanant	1	NOUN,OTHER
 çenebazlık	1	NOUN,OTHER
@@ -498817,7 +498198,6 @@ koklarım	1	NOUN,VERB	kok
 ağaçlandırmalarda	1	NOUN,OTHER	ağaçlandırma
 malafat	1	NOUN,OTHER
 similya	1	NOUN,OTHER
-mongul	1	PROPER_NOUN
 anarşistlik	1	NOUN,OTHER
 oturmada	1	NOUN,OTHER	oturmak
 kurumalarına	1	NOUN,OTHER	kuruma
@@ -498913,7 +498293,6 @@ temevvüç	1	NOUN,OTHER
 gümbürtülü	1	ADJECTIVE
 yoğunlaç	1	NOUN,OTHER
 sürtülme	1	NOUN,OTHER
-yüre	1	PROPER_NOUN
 kopuntu	1	NOUN,OTHER
 kızarmadı	1	VERB	kızarmak
 bulaştırdım	1	VERB	bulaştırmak
@@ -499241,10 +498620,8 @@ heveslenmiş	1	VERB
 maderşahilik	1	ADJECTIVE
 matriarkal	1	ADJECTIVE
 partiyarka	1	NOUN,OTHER
-bulganç	1	PROPER_NOUN
 sevişmelerinin	1	NOUN,OTHER	sevişme
 ibka	1	NOUN,OTHER
-banlak	1	PROPER_NOUN
 yerbetim	1	NOUN,OTHER
 çevirirsiniz	1	NOUN,VERB	çevirmek
 gülümsemezler	1	VERB	gülümsemek
@@ -499283,7 +498660,6 @@ halvethane	1	NOUN,OTHER
 koşturuyorsun	1	VERB	koşturmak
 seksolojik	1	ADJECTIVE
 higroskop	1	NOUN,OTHER
-yazal	1	PROPER_NOUN
 küçülmezler	1	VERB	küçülmek
 diavata	1	PROPER_NOUN
 açıkyürekli	1	ADJECTIVE
@@ -499342,9 +498718,7 @@ inceleyecekler	1	VERB	incelemek
 söylemeyeceğiz	1	VERB	söylemek
 köklenmeye	1	NOUN,OTHER	köklenme
 çöktürmüş	1	VERB	çöktürmek
-kadırkan	1	PROPER_NOUN
 kumçeltiği	1	PROPER_NOUN
-yindek	1	PROPER_NOUN
 mahallileşme	1	NOUN,OTHER
 okutmasının	1	NOUN,OTHER	okutmak
 lakaz	1	NOUN,OTHER
@@ -499367,7 +498741,6 @@ işittin	1	VERB	işitmek
 edibane	1	ADJECTIVE
 katmasında	1	NOUN,OTHER	katmak
 kurumlaşmak	1	VERB
-orduk	1	PROPER_NOUN
 istenirler	1	VERB	istenmek
 arpalama	1	NOUN,OTHER
 bozdurdun	1	VERB	bozdurmak
@@ -499428,7 +498801,6 @@ basacaksın	1	VERB	basmak
 urumcuk	1	PROPER_NOUN
 umraniye	1	PROPER_NOUN
 isimlendirilmişler	1	VERB
-tuğma	1	PROPER_NOUN
 uçkurlu	1	ADJECTIVE
 tertiplilik	1	NOUN,OTHER
 özüveren	1	PROPER_NOUN
@@ -499509,7 +498881,6 @@ dönüştürürüz	1	VERB	dönüştürmek
 ölmezlik	1	NOUN,OTHER
 izlemeyeceğiz	1	VERB	izlemek
 götürmüyoruz	1	VERB	götürmek
-laotze	1	PROPER_NOUN
 imzalatma	1	NOUN,OTHER
 natıka	1	NOUN,OTHER
 çarpıldılar	1	VERB	çarpılmak
@@ -499580,7 +498951,6 @@ gazeliyat	1	NOUN,OTHER
 salpak	1	ADJECTIVE
 ağırlanmak	1	VERB
 ilerliyorsun	1	VERB	ilerlemek
-esirgen	1	PROPER_NOUN
 verniye	1	NOUN,OTHER
 sabataycı	1	ADJECTIVE
 ahenkleştirmek	1	VERB
@@ -499669,7 +499039,6 @@ açmışım	1	VERB	açmak
 cakacı	1	NOUN,OTHER
 elyevm	1	NOUN,OTHER
 dialkol	1	NOUN,OTHER
-ısığ	1	PROPER_NOUN
 başlatmalarda	1	NOUN,OTHER	başlatma
 sakim	1	ADJECTIVE
 külhanbey	1	PROPER_NOUN
@@ -499695,7 +499064,6 @@ kımıldamak	1	VERB
 döşüyor	1	VERB	döşemek
 vezirparmağı	1	NOUN,OTHER
 bayırturpu	1	NOUN,OTHER
-yağısıyan	1	PROPER_NOUN
 müzikçilik	1	NOUN,OTHER
 işleyecekler	1	VERB	işlemek
 müşevveş	1	ADJECTIVE
@@ -499780,7 +499148,6 @@ faydalanmışlar	1	VERB	faydalanmak
 ayrıksılık	1	NOUN,OTHER
 toslamak	1	VERB
 saplanmak	1	VERB
-yadu	1	PROPER_NOUN
 küçültüyor	1	VERB	küçültmek
 süyek	1	NOUN,OTHER
 koymuşuz	1	VERB	koymak
@@ -499849,11 +499216,9 @@ dokundurur	1	VERB	dokundurmak
 rötisör	1	NOUN,OTHER
 ayrılırsınız	1	VERB	ayrılmak
 eleştirilmiyor	1	VERB	eleştirilmek
-taşgaru	1	PROPER_NOUN
 böldük	1	VERB	bölmek
 içkicilik	1	NOUN,OTHER
 aşmanı	1	NOUN,OTHER	aşmak
-aygay	1	PROPER_NOUN
 bileylemek	1	VERB
 beyazlanması	1	NOUN,OTHER
 amaçlarsınız	1	VERB	amaçlamak
@@ -499890,8 +499255,6 @@ pırıldamak	1	VERB
 dolumdan	1	NOUN,OTHER	dolu
 eşitçilik	1	NOUN,OTHER
 filoz	1	NOUN,OTHER
-tirik	1	PROPER_NOUN
-tutgak	1	PROPER_NOUN
 kaydıhayat	1	NOUN,OTHER
 kıllık	1	PROPER_NOUN
 everme	1	NOUN,OTHER
@@ -499932,15 +499295,12 @@ zemberekçi	1	NOUN,OTHER
 kekelemedim	1	VERB	kekelemek
 kazanmamıza	1	NOUN,OTHER	kazanmak
 konuşuldular	1	VERB	konuşulmak
-yayuçı	1	PROPER_NOUN
 çiftleştirir	1	VERB	çiftleştirmek
 nefeslik	1	NOUN,OTHER
 delmeyecek	1	VERB	delmek
 millilik	1	NOUN,OTHER
 doyurmamız	1	NOUN,OTHER	doyurmak
 yanaşmanın	1	NOUN,OTHER	yanaşmak
-payandur	1	PROPER_NOUN
-bönek	1	PROPER_NOUN
 yeniliş	1	NOUN,OTHER
 anımsanma	1	NOUN,OTHER
 araştırmamızın	1	NOUN,OTHER	araştırmak
@@ -499953,7 +499313,6 @@ recmetme	1	NOUN,OTHER
 multipar	1	ADJECTIVE
 makinemin	1	NOUN,OTHER	makine
 kükre	1	ADJECTIVE
-tamuk	1	PROPER_NOUN
 büyüleyim	1	NOUN,OTHER
 ekletmiş	1	VERB	ekletmek
 karıştırmışlar	1	VERB	karıştırmak
@@ -499975,7 +499334,6 @@ düşürtme	1	NOUN,OTHER
 mevcudat	1	NOUN,OTHER
 keşmekeşlik	1	NOUN,OTHER
 çıkarılmışım	1	VERB	çıkarılmak
-eygü	1	PROPER_NOUN
 lusiferizm	1	PROPER_NOUN
 yüceltmelerini	1	NOUN,OTHER	yüceltme
 yalanması	1	NOUN,OTHER	yalanmak
@@ -500085,7 +499443,6 @@ kaplayacaksın	1	VERB	kaplamak
 azdırdı	1	VERB	azdırmak
 çimek	1	VERB
 ısıcak	1	NOUN,OTHER
-ülgüt	1	PROPER_NOUN
 espressivo	1	NOUN,OTHER
 çiğnetir	1	VERB	çiğnetmek
 katlamalarda	1	NOUN,OTHER	katlama
@@ -500124,10 +499481,8 @@ eğiyorum	1	VERB	eğmek
 doğmuşsunuz	1	VERB	doğmak
 inanmanız	1	NOUN,OTHER	inanmak
 aptallaştıracaklar	1	VERB
-tağma	1	PROPER_NOUN
 düzleşmemiş	1	VERB	düzleşmek
 algılamalarından	1	NOUN,OTHER	algılama
-çuran	1	PROPER_NOUN
 bollaşma	1	NOUN,OTHER
 ültrason	1	NOUN,OTHER
 küpeçiçeği	1	NOUN,OTHER
@@ -500259,8 +499614,6 @@ keçisakalı	1	NOUN,OTHER
 nukut	1	NOUN,OTHER
 kükredim	1	VERB
 doğradım	1	VERB	doğramak
-bergü	1	PROPER_NOUN
-kumandur	1	PROPER_NOUN
 aynalıyor	1	VERB
 havalandırmazlar	1	VERB	havalandırmak
 adalenin	1	NOUN,OTHER	adale
@@ -500325,7 +499678,6 @@ katmalarına	1	NOUN,OTHER	katma
 gazadan	1	NOUN,OTHER	gaza
 avuntudan	1	NOUN,OTHER	avuntu
 seslenmelerin	1	NOUN,OTHER
-başgu	1	PROPER_NOUN
 suntıraç	1	ADJECTIVE
 çekiniklik	1	NOUN,OTHER
 bulunman	1	NOUN,OTHER	bulunmak
@@ -500369,7 +499721,6 @@ kalınlaştıracak	1	VERB	kalınlaştırmak
 boşaltıyorlar	1	VERB	boşaltmak
 hükmediyorlar	1	VERB	hükmetmek
 gonozom	1	NOUN,OTHER
-kürkan	1	PROPER_NOUN
 fırçalamayı	1	NOUN,OTHER	fırçalama
 süzeni	1	NOUN,OTHER	süzmek
 tüyer	1	NOUN,VERB
@@ -500529,7 +499880,6 @@ kotarma	1	NOUN,OTHER
 mütteffik	1	NOUN,OTHER
 döndürecekler	1	VERB	döndürmek
 yalnızcı	1	NOUN,OTHER
-çavudur	1	PROPER_NOUN
 morartı	1	NOUN,OTHER
 koşturdular	1	VERB	koşturmak
 öykünüm	1	NOUN,OTHER
@@ -500644,7 +499994,6 @@ fecaat	1	NOUN,OTHER
 afalladılar	1	VERB
 çırptılar	1	VERB	çırpmak
 küflenmesi	1	NOUN,OTHER
-çığay	1	PROPER_NOUN
 küflenir	1	VERB
 keskinleşme	1	NOUN,OTHER
 kalavra	1	NOUN,OTHER
@@ -500773,7 +500122,6 @@ gökçebaşı	1	PROPER_NOUN
 güzelvatan	1	PROPER_NOUN
 konakören	1	PROPER_NOUN
 avlamalarından	1	NOUN,OTHER	avlama
-başalmış	1	PROPER_NOUN
 sayrılarevi	1	NOUN,OTHER
 kayserililik	1	PROPER_NOUN
 karşılaşmayacağız	1	VERB	karşılaşmak
@@ -500902,7 +500250,6 @@ geyicek	1	PROPER_NOUN
 enser	1	NOUN,OTHER
 arbet	1	NOUN,OTHER
 inciniyorlar	1	VERB	incinmek
-budaka	1	PROPER_NOUN
 seyehatname	1	NOUN,OTHER
 yeniçimşit	1	PROPER_NOUN
 yenikayı	1	PROPER_NOUN
@@ -500933,7 +500280,6 @@ basbayağı	1	ADJECTIVE
 topraklandırmak	1	VERB
 cinliyurt	1	PROPER_NOUN
 büyültürüm	1	VERB	büyültmek
-türçe	1	PROPER_NOUN
 faydalanmıyor	1	VERB	faydalanmak
 milidere	1	PROPER_NOUN
 çavuşağa	1	PROPER_NOUN
@@ -500942,7 +500288,6 @@ düzgünlü	1	ADJECTIVE
 çatmasöğüt	1	PROPER_NOUN
 sorguntatlısı	1	PROPER_NOUN
 bahtlılık	1	NOUN,OTHER
-biçik	1	PROPER_NOUN
 malamat	1	NOUN,OTHER
 kırışmak	1	VERB
 cilvelenmek	1	VERB
@@ -500980,7 +500325,6 @@ söğütce	1	PROPER_NOUN
 yeniköymezrası	1	PROPER_NOUN
 düzbahçe	1	PROPER_NOUN
 ardıçyayla	1	PROPER_NOUN
-ığırbığır	1	PROPER_NOUN
 torum	1	NOUN,OTHER	tomak
 davarlı	1	PROPER_NOUN
 karikan	1	PROPER_NOUN
@@ -501260,7 +500604,6 @@ bakışır	1	VERB	bakışmak
 koşturmada	1	NOUN,OTHER	koşturmak
 şaşımsı	1	NOUN,OTHER
 hornblent	1	NOUN,OTHER
-yaktu	1	PROPER_NOUN
 katlanacaksınız	1	VERB	katlanmak
 ilgimden	1	NOUN,OTHER	ilgi
 bulaştırılırlar	1	VERB	bulaştırılmak
@@ -501350,7 +500693,6 @@ andırmış	1	VERB	andırmak
 evrenpulu	1	NOUN,OTHER
 koyulaşmak	1	VERB
 kaçırılmışlar	1	VERB	kaçırılmak
-turut	1	PROPER_NOUN
 ayakyolu	1	NOUN,OTHER
 durmuşuz	1	VERB	durmak
 araştırmalarım	1	NOUN,OTHER	araştırma
@@ -501383,7 +500725,6 @@ iglunun	1	NOUN,OTHER	iglu
 düşünülmezler	1	VERB	düşünülmek
 görüşmüyor	1	VERB	görüşmek
 tenvirat	1	NOUN,OTHER
-cingü	1	PROPER_NOUN
 belgeledim	1	VERB	belgelemek
 duyurdum	1	VERB	duyurmak
 topaltı	1	NOUN,OTHER
@@ -501474,7 +500815,6 @@ bahsettireceğiz	1	VERB
 gazeten	1	NOUN,OTHER	gazete
 karışmıyorlar	1	VERB	karışmak
 damgalanıyorsunuz	1	VERB
-ılıksoy	1	PROPER_NOUN
 kayılır	1	VERB
 fakirane	1	ADJECTIVE
 eşitlemede	1	NOUN,OTHER	eşitlemek
@@ -501484,7 +500824,6 @@ parçalanmalarda	1	NOUN,OTHER	parçalanma
 aggregat	1	NOUN,OTHER
 fırlattık	1	VERB	fırlatmak
 koçmak	1	VERB
-üçoğul	1	PROPER_NOUN
 duygulandırmak	1	VERB
 barışmam	1	NOUN,OTHER	barışma
 sebebiyyet	1	NOUN,OTHER
@@ -501497,7 +500836,6 @@ addetmesinden	1	NOUN,OTHER	addetmek
 iğnedenlik	1	NOUN,OTHER
 bağam	1	NOUN,OTHER
 uzuneşek	1	NOUN,OTHER
-bağırlak	1	PROPER_NOUN
 yengenin	1	NOUN,OTHER	yenge
 ayırmalarından	1	NOUN,OTHER	ayırmaları
 devredilmeleri	1	NOUN,OTHER
@@ -501690,7 +501028,6 @@ sepek	1	NOUN,OTHER
 kalkıyorlar	1	VERB	kalkmak
 şeym	1	ADJECTIVE
 çabalamışlar	1	VERB	çabalamak
-altaçu	1	PROPER_NOUN
 işaretlemelerinde	1	NOUN,OTHER	işaretleme
 dilendirmek	1	VERB
 bozördek	1	NOUN,OTHER
@@ -501744,7 +501081,6 @@ urseolat	1	NOUN,OTHER
 başlahana	1	NOUN,OTHER
 borcam	1	NOUN,OTHER
 frijider	1	NOUN,OTHER
-tapır	1	PROPER_NOUN
 perigin	1	NOUN,OTHER
 kötüleştirirsiniz	1	VERB	kötüleştirmek
 maddemin	1	NOUN,OTHER	madde
@@ -501780,7 +501116,6 @@ miyokart	1	NOUN,OTHER
 çivilemek	1	VERB
 kekeleyecek	1	VERB	kekelemek
 koşuşturmalarını	1	NOUN,OTHER	koşuşturma
-tarang	1	PROPER_NOUN
 korunmayacak	1	VERB	korunmak
 tazallüm	1	NOUN,OTHER
 esvab	1	NOUN,OTHER
@@ -501821,7 +501156,6 @@ diskçi	1	NOUN,OTHER
 yapıştırmadan	1	NOUN,OTHER	yapıştırmak
 tarifeden	1	NOUN,OTHER	tarife
 antiyenin	1	NOUN,OTHER	antiye
-çosun	1	PROPER_NOUN
 radm	1	NOUN,OTHER
 baktırırlar	1	VERB	baktırmak
 bağlanırsın	1	VERB	bağlanmak
@@ -501867,7 +501201,6 @@ ilgilenilmedi	1	VERB
 ağızlaşma	1	NOUN,OTHER
 müktesep	1	ADJECTIVE
 küfretmedi	1	VERB	küfretmek
-danişman	1	PROPER_NOUN
 oksitlenmek	1	VERB
 haccetmek	1	VERB
 güvenilme	1	NOUN,OTHER
@@ -501875,7 +501208,6 @@ refref	1	NOUN,OTHER
 dessas	1	ADJECTIVE
 ediniriz	1	VERB	edinmek
 bozmacı	1	NOUN,OTHER
-araboğa	1	PROPER_NOUN
 sumermeri	1	NOUN,OTHER
 işetirler	1	VERB
 elektriksizlik	1	NOUN,OTHER
@@ -501917,7 +501249,6 @@ dizemli	1	ADJECTIVE
 çekap	1	NOUN,OTHER
 düzek	1	NOUN,OTHER
 azmanlaşma	1	NOUN,OTHER
-böğürmüş	1	PROPER_NOUN
 kıyın	1	NOUN,OTHER	kıyı
 bağırmışlar	1	VERB	bağırmak
 karalandım	1	VERB	karalanmak
@@ -501930,7 +501261,6 @@ devasız	1	ADJECTIVE
 aslangiller	1	NOUN,OTHER
 tülpar	1	PROPER_NOUN
 baştarde	1	NOUN,OTHER
-uygul	1	PROPER_NOUN
 inersin	1	VERB	inmek
 itecekler	1	VERB	itmek
 açıkgözlülük	1	NOUN,OTHER
@@ -502022,7 +501352,6 @@ tişort	1	NOUN,OTHER
 erişeceğiz	1	VERB	erişmek
 kampet	1	NOUN,OTHER
 irinti	1	NOUN,OTHER
-yilun	1	PROPER_NOUN
 markalanmak	1	VERB
 bıktırır	1	VERB	bıktırmak
 şemsiyemin	1	NOUN,OTHER	şemsiye
@@ -502201,7 +501530,6 @@ iblağ	1	NOUN,OTHER
 dolandırıyor	1	VERB	dolandırmak
 kaybetmeyeceksin	1	VERB	kaybetmek
 geçirmemizde	1	NOUN,OTHER	geçirmek
-bolgu	1	PROPER_NOUN
 ilgilenmelerinden	1	NOUN,OTHER	ilgilenme
 dövüşürsün	1	VERB	dövüşmek
 koşarsın	1	VERB	koşmak
@@ -502231,7 +501559,6 @@ kaybolmuyorsunuz	1	VERB	kaybolmak
 tedhişçilik	1	NOUN,OTHER
 bağladınız	1	VERB	bağlamak
 adapdasyon	1	NOUN,OTHER
-ığrak	1	PROPER_NOUN
 karacamdan	1	NOUN,OTHER	karaca
 filizlenmez	1	VERB	filizlenmek
 genelgeçerlik	1	NOUN,OTHER
@@ -502258,7 +501585,6 @@ dondurursunuz	1	VERB	dondurmak
 benzeyecekler	1	VERB	benzemek
 koruncak	1	NOUN,OTHER
 tavşankulağı	1	NOUN,OTHER
-koçungar	1	PROPER_NOUN
 düşürmem	1	VERB	düşürmek
 kıpırdanmaz	1	VERB
 tuzruhu	1	NOUN,OTHER
@@ -502269,7 +501595,6 @@ kazdık	1	VERB	kazmak
 itmesinde	1	NOUN,OTHER	itme
 birleştirmişsin	1	VERB	birleştirmek
 elenmişler	1	VERB	elenmek
-beğrek	1	PROPER_NOUN
 devirdim	1	VERB	devirmek
 kapitilasyon	1	NOUN,OTHER
 birleştirirsiniz	1	VERB	birleştirmek
@@ -502344,11 +501669,9 @@ kaybettirmez	1	VERB
 koşarız	1	VERB	koşmak
 iğrenmemiş	1	VERB	iğrenmek
 fışkırtmasından	1	NOUN,OTHER	fışkırtmak
-azuk	1	PROPER_NOUN
 tonlulaşma	1	NOUN,OTHER
 geçmedin	1	VERB	geçmek
 koymadın	1	VERB	koymak
-bagrı	1	PROPER_NOUN
 getirtme	1	NOUN,OTHER	getirtmek
 telgrafçiçeği	1	NOUN,OTHER
 kınadan	1	NOUN,OTHER
@@ -502654,7 +501977,6 @@ eleştirecekler	1	VERB	eleştirmek
 çöğüncek	1	NOUN,OTHER
 düzeltildiler	1	VERB	düzeltilmek
 eriyiş	1	NOUN,OTHER
-tutşu	1	PROPER_NOUN
 gerilek	1	ADJECTIVE
 arnavutlaşma	1	PROPER_NOUN
 çaktılar	1	VERB	çakmak
@@ -502681,7 +502003,6 @@ dildaş	1	NOUN,OTHER
 gözetlerler	1	VERB	gözetlemek
 cıvardan	1	NOUN,OTHER
 ağladınız	1	VERB	ağlamak
-çogay	1	PROPER_NOUN
 besalet	1	NOUN,OTHER
 temeyyüz	1	NOUN,OTHER
 kıpırdatmayacak	1	VERB
@@ -502717,7 +502038,6 @@ kıstırmışlar	1	VERB	kıstırmak
 gammazlık	1	NOUN,OTHER
 binmişler	1	VERB	binmek
 kuvvetlendireceksiniz	1	VERB	kuvvetlendirmek
-turçik	1	PROPER_NOUN
 bağlamaların	1	NOUN,OTHER	bağlamak
 kanlanıyor	1	VERB
 gizilgüç	1	NOUN,OTHER
@@ -502738,7 +502058,6 @@ varmanız	1	NOUN,OTHER	varmak
 tavhane	1	NOUN,OTHER
 irkiliyor	1	VERB
 geriçağırım	1	NOUN,OTHER
-çoğaş	1	PROPER_NOUN
 nefha	1	NOUN,OTHER
 muhrik	1	ADJECTIVE
 serser	1	NOUN,OTHER
@@ -502919,7 +502238,6 @@ alınacağım	1	VERB	alınmak
 nofrost	1	NOUN,OTHER
 iltisaki	1	NOUN,OTHER
 doğurturlar	1	VERB
-birebin	1	PROPER_NOUN
 saptamalarından	1	NOUN,OTHER	saptama
 başimamlık	1	NOUN,OTHER
 fışkırttı	1	VERB	fışkırtmak
@@ -502990,7 +502308,6 @@ niteliksizlik	1	NOUN,OTHER
 yayımlamamıza	1	NOUN,OTHER	yayımlamak
 kocadede	1	NOUN,OTHER
 acve	1	NOUN,OTHER
-sabutu	1	PROPER_NOUN
 envaiçeşit	1	ADJECTIVE
 eğilmelerine	1	NOUN,OTHER	eğilme
 ezilmeleri	1	NOUN,OTHER	ezilme
@@ -503107,7 +502424,6 @@ taşmalara	1	NOUN,OTHER
 eleştirmelerinin	1	NOUN,OTHER	eleştirme
 gıdaklama	1	NOUN,OTHER
 şamih	1	PROPER_NOUN
-karakızıl	1	PROPER_NOUN
 ikiletmez	1	VERB
 okunmanın	1	NOUN,OTHER	okunmak
 müntehap	1	ADJECTIVE
@@ -503159,7 +502475,6 @@ hesaplaşıyor	1	VERB	hesaplaşmak
 altrüist	1	NOUN,OTHER
 kayıyorlar	1	VERB	kaymak
 gezdiriyorlar	1	VERB	gezdirmek
-kabanbay	1	PROPER_NOUN
 çölköy	1	PROPER_NOUN
 turşudan	1	NOUN,OTHER	turşu
 ayıltma	1	NOUN,OTHER
@@ -503175,7 +502490,6 @@ keşfetmedik	1	VERB	keşfetmek
 bellisiz	1	ADJECTIVE
 arınırlar	1	VERB	arınmak
 güvenilirler	1	VERB
-ağalbay	1	PROPER_NOUN
 kocamak	1	VERB
 ihtiyarlamak	1	VERB
 aybın	1	NOUN,OTHER	ayıp
@@ -503194,7 +502508,6 @@ cezalandırıyoruz	1	VERB	cezalandırmak
 yelme	1	NOUN,OTHER	yelmek
 azdırır	1	VERB	azdırmak
 burağan	1	NOUN,OTHER
-çıngay	1	PROPER_NOUN
 çaşıtlamak	1	VERB
 insaniyetli	1	ADJECTIVE
 yuğlamak	1	VERB
@@ -503208,13 +502521,10 @@ katlamasının	1	NOUN,OTHER	katlamak
 kamaşmak	1	VERB
 kamanmak	1	VERB
 bunalmak	1	VERB
-karatoyun	1	PROPER_NOUN
-camanbay	1	PROPER_NOUN
 coşmak	1	VERB
 otomatikleşme	1	NOUN,OTHER
 çıkartıyorsunuz	1	VERB	çıkartmak
 doydun	1	VERB	doymak
-yaluy	1	PROPER_NOUN
 ırlamak	1	VERB
 yırlamak	1	VERB
 çağıldamak	1	VERB
@@ -503250,7 +502560,6 @@ gölleşme	1	NOUN,OTHER
 kızmamış	1	VERB	kızmak
 kutluyorsunuz	1	VERB	kutlamak
 bolaç	1	PROPER_NOUN
-tapuk	1	PROPER_NOUN
 biriman	1	PROPER_NOUN
 mirzeoba	1	PROPER_NOUN
 hamail	1	NOUN,OTHER
@@ -503262,8 +502571,6 @@ ilaçlanmak	1	VERB
 mazlumluk	1	NOUN,OTHER
 hakşinas	1	ADJECTIVE
 göçürme	1	NOUN,OTHER
-kürgen	1	PROPER_NOUN
-başıl	1	PROPER_NOUN
 isticvap	1	NOUN,OTHER
 yetmen	1	NOUN,OTHER	yetmek
 başmüşavir	1	NOUN,OTHER
@@ -503595,7 +502902,6 @@ gizliyoruz	1	VERB	gizlemek
 yalanlamasından	1	NOUN,OTHER	yalanlamak
 viranelik	1	NOUN,OTHER
 çeteciden	1	NOUN,OTHER	çeteci
-kurçu	1	PROPER_NOUN
 varmasında	1	NOUN,OTHER	varmak
 uslusoy	1	PROPER_NOUN
 mukannen	1	ADJECTIVE
@@ -503653,7 +502959,6 @@ hırpalarlar	1	VERB	hırpalamak
 leksikolojik	1	ADJECTIVE
 konsonant	1	NOUN,OTHER
 ilancılık	1	NOUN,OTHER
-ağıç	1	PROPER_NOUN
 bozuldun	1	VERB	bozulmak
 kızardın	1	VERB	kızmak
 eşeksırtı	1	NOUN,OTHER
@@ -503694,7 +502999,6 @@ aramışsın	1	VERB	aramak
 ekzoz	1	NOUN,OTHER
 kesenek	1	NOUN,OTHER
 odaklamasının	1	NOUN,OTHER	odaklama
-muyan	1	PROPER_NOUN
 akıllanır	1	VERB
 deflektör	1	NOUN,OTHER
 işçibaşı	1	NOUN,OTHER
@@ -503777,8 +503081,6 @@ işitilmeyecek	1	VERB
 eridik	1	VERB	erimek
 gelişmediler	1	VERB	gelişmek
 kapriçyo	1	NOUN,OTHER
-çabar	1	PROPER_NOUN
-kırgu	1	PROPER_NOUN
 paklık	1	NOUN,OTHER
 hafakan	1	NOUN,OTHER
 evlendirdiler	1	VERB	evlendirmek
@@ -503814,7 +503116,6 @@ deldirmek	1	VERB
 gösterildim	1	VERB	gösterilmek
 istizah	1	NOUN,OTHER
 budunbilimci	1	NOUN,OTHER
-erkarslan	1	PROPER_NOUN
 oyunbazlık	1	NOUN,OTHER
 sondajcılık	1	NOUN,OTHER
 menfaattar	1	NOUN,OTHER
@@ -503849,7 +503150,6 @@ paralelleştirmek	1	VERB
 işgaliye	1	NOUN,OTHER
 içmeyiz	1	VERB	içmek
 koydurma	1	NOUN,OTHER
-tögi	1	PROPER_NOUN
 aşıladık	1	VERB	aşılamak
 kıstım	1	VERB	kısmak
 kazandırdık	1	VERB	kazandırmak
@@ -503860,7 +503160,6 @@ tenteneli	1	ADJECTIVE
 ölühane	1	NOUN,OTHER
 değinmiyorlar	1	VERB	değinmek
 kaçmadım	1	VERB	kaçmak
-tüş	1	PROPER_NOUN
 hatırlatmalarınız	1	NOUN,OTHER	hatırlatma
 sırtlama	1	NOUN,OTHER
 pişkinlik	1	NOUN,OTHER
@@ -503894,7 +503193,6 @@ kazmaç	1	NOUN,OTHER
 dubaracı	1	ADJECTIVE
 atılımcılık	1	NOUN,OTHER
 karalayacak	1	VERB	karalamak
-takığ	1	PROPER_NOUN
 imzalamadım	1	VERB	imzalamak
 fışkırmadan	1	NOUN,OTHER	fışkırmak
 içirdim	1	VERB	içirmek
@@ -503912,7 +503210,6 @@ okuldaş	1	NOUN,OTHER
 canlanıyorum	1	VERB	canlanmak
 düşgücü	1	NOUN,OTHER
 huzursuzlaşır	1	VERB
-alpyörük	1	PROPER_NOUN
 aldırtma	1	NOUN,OTHER
 düzeltmeyecek	1	VERB	düzeltmek
 kabartılı	1	ADJECTIVE
@@ -503948,7 +503245,6 @@ köhnelik	1	NOUN,OTHER
 hırdavatçılık	1	NOUN,OTHER
 çorbam	1	NOUN,OTHER	çorba
 bitirtti	1	VERB
-ertegi	1	PROPER_NOUN
 yollamaları	1	NOUN,OTHER
 potuoğlu	1	PROPER_NOUN
 ispatlayacaklar	1	VERB	ispatlamak
@@ -503998,7 +503294,6 @@ inle	1	NOUN,OTHER	in
 uğurlanma	1	NOUN,OTHER	uğurlanmak
 levhacık	1	NOUN,OTHER
 kapışıyor	1	VERB	kapışmak
-bucuga	1	PROPER_NOUN
 kırılmama	1	NOUN,OTHER	kırılma
 döşekli	1	NOUN,ADJECTIVE
 güçlendireceğiz	1	VERB	güçlendirmek
@@ -504010,13 +503305,10 @@ rasatçı	1	NOUN,OTHER
 onarmadan	1	NOUN,OTHER	onarmak
 çobangülü	1	NOUN,OTHER
 satasıya	1	NOUN,OTHER
-tölegen	1	PROPER_NOUN
 binerim	1	VERB	binmek
 giyinmişler	1	VERB	giyinmek
 genelleştiriyor	1	VERB	genelleştirmek
-beglen	1	PROPER_NOUN
 mongolist	1	PROPER_NOUN
-buyandı	1	PROPER_NOUN
 bediiyat	1	NOUN,OTHER
 öksürtücü	1	ADJECTIVE
 evrendoğumsal	1	NOUN,OTHER
@@ -504052,11 +503344,8 @@ küçültmez	1	VERB	küçültmek
 gevşetmez	1	VERB	gevşetmek
 karışmayacağız	1	VERB	karışmak
 mabude	1	NOUN,OTHER
-çalayır	1	PROPER_NOUN
-bünül	1	PROPER_NOUN
 bevliye	1	NOUN,OTHER
 selcik	1	NOUN,OTHER
-çotak	1	PROPER_NOUN
 abonoz	1	NOUN,OTHER
 sızdırmasında	1	NOUN,OTHER	sızdırmak
 gardenparti	1	NOUN,OTHER
@@ -504151,7 +503440,6 @@ bozdururlar	1	VERB	bozdurmak
 yaratmalara	1	NOUN,OTHER	yaratma
 eskimezler	1	VERB	eskimek
 tohumlanmak	1	VERB
-yarşı	1	PROPER_NOUN
 dönüştürüm	1	NOUN,OTHER
 göndermeni	1	NOUN,OTHER	göndermek
 afişleme	1	NOUN,OTHER
@@ -504160,7 +503448,6 @@ ahben	1	NOUN,OTHER
 ıkınmaya	1	NOUN,OTHER	ıkınma
 gönülsüzlük	1	NOUN,OTHER
 konuşmamıza	1	NOUN,OTHER	konuşmak
-çoldu	1	PROPER_NOUN
 mütahhit	1	NOUN,OTHER
 düşkünlerevi	1	NOUN,OTHER
 kalıpsızoğlu	1	PROPER_NOUN
@@ -504182,7 +503469,6 @@ puanlandırmak	1	VERB
 kutlanmamış	1	VERB	kutlanmak
 büküş	1	NOUN,OTHER
 eklenecekler	1	VERB	eklenmek
-tığrak	1	PROPER_NOUN
 muvasala	1	NOUN,OTHER
 kıyılmak	1	VERB
 yeryuvarlağı	1	NOUN,OTHER
@@ -504334,7 +503620,6 @@ kadrat	1	NOUN,OTHER
 düşürmelerinin	1	NOUN,OTHER	düşürme
 bilaistisna	1	ADJECTIVE
 başıbütün	1	NOUN,OTHER
-alpdirek	1	PROPER_NOUN
 hatırlatmamıza	1	NOUN,OTHER	hatırlatmak
 katmamız	1	NOUN,OTHER	katmak
 kınamıyorum	1	VERB	kınamak
@@ -504352,7 +503637,6 @@ bekletildiler	1	VERB	bekletilmek
 hakşinaslık	1	NOUN,OTHER
 kötülüyor	1	VERB	kötülemek
 kastar	1	NOUN,OTHER
-yiğin	1	PROPER_NOUN
 üsluplaştırma	1	NOUN,OTHER
 cırıldama	1	NOUN,OTHER
 hırıldama	1	NOUN,OTHER
@@ -504366,7 +503650,6 @@ tünekleme	1	NOUN,OTHER
 bağlanmışsın	1	VERB	bağlanmak
 üzengisiz	1	ADJECTIVE
 beyazlanmalar	1	NOUN,OTHER
-tülgü	1	PROPER_NOUN
 gururlandım	1	VERB
 inanmanı	1	NOUN,OTHER	inanmak
 akıllanıyor	1	VERB
@@ -504391,7 +503674,6 @@ urağan	1	NOUN,OTHER
 konuşturulmaz	1	VERB
 affediliyor	1	VERB	affedilmek
 müsademeli	1	NOUN,OTHER
-tatır	1	PROPER_NOUN
 terslenme	1	NOUN,OTHER
 yayılımcılık	1	NOUN,OTHER
 iyileştiririz	1	VERB	iyileştirmek
@@ -504432,7 +503714,6 @@ edinirsiniz	1	VERB	edinmek
 eklemeni	1	NOUN,OTHER	eklemek
 çekiniriz	1	VERB	çekinmek
 bahşettin	1	VERB	bahşetmek
-yandu	1	PROPER_NOUN
 gençleşiyor	1	VERB	gençleşmek
 duyulacaksın	1	VERB	duyulmak
 eğlendirmişler	1	VERB	eğlendirmek
@@ -504517,7 +503798,6 @@ aşağılanırlar	1	VERB	aşağılanmak
 damgalayacağız	1	VERB	damgalamak
 darlaşmak	1	VERB
 döktürmenin	1	NOUN,OTHER	döktürmek
-bökli	1	PROPER_NOUN
 boylarım	1	VERB
 ıraklaşma	1	NOUN,OTHER
 kuyuculuk	1	NOUN,OTHER
@@ -504634,7 +503914,6 @@ koştunuz	1	VERB	koşmak
 gülmüyorsunuz	1	VERB	gülmek
 övülmesinden	1	NOUN,OTHER	övülmek
 iftariyelik	1	NOUN,OTHER
-karlıgaç	1	PROPER_NOUN
 kalıplanmak	1	VERB
 elemez	1	VERB	elemek
 tuberküloz	1	NOUN,OTHER
@@ -504660,9 +503939,7 @@ başlamamızda	1	NOUN,OTHER	başlamak
 arabeyin	1	NOUN,OTHER
 kaldırmışsınız	1	VERB	kaldırmak
 havailik	1	NOUN,OTHER
-tegir	1	PROPER_NOUN
 kırıştı	1	VERB	kırışmak
-yelgek	1	PROPER_NOUN
 vahyolunma	1	NOUN,OTHER
 batöz	1	NOUN,OTHER
 pandeminden	1	NOUN,OTHER	pandemi
@@ -504670,9 +503947,7 @@ biyolojici	1	NOUN,OTHER
 eğlendirilecek	1	VERB
 deliyorlar	1	VERB	delmek
 kahvedanlık	1	NOUN,OTHER
-mençik	1	PROPER_NOUN
 kaydoluyor	1	VERB	kaydolmak
-yoruk	1	PROPER_NOUN
 tutumsuzluk	1	NOUN,OTHER
 zifin	1	NOUN,OTHER
 çözdürecek	1	VERB
@@ -504703,13 +503978,11 @@ damgadan	1	NOUN,OTHER	damga
 ödemeni	1	NOUN,OTHER	ödeme
 yalpalamak	1	VERB
 geçenek	1	NOUN,OTHER
-ağrak	1	PROPER_NOUN
 lambalık	1	ADJECTIVE
 hayvanımsı	1	ADJECTIVE
 inletiyorlar	1	VERB
 paketleniş	1	ADJECTIVE
 cicik	1	NOUN,OTHER
-boyluğ	1	PROPER_NOUN
 müsellesat	1	NOUN,OTHER
 möbleli	1	NOUN,OTHER
 hazırlamazlar	1	VERB	hazırlamak
@@ -504717,7 +503990,6 @@ dolaştırmanın	1	NOUN,OTHER	dolaştırmak
 avlamalarının	1	NOUN,OTHER	avlama
 keşen	1	NOUN,OTHER
 kıpık	1	ADJECTIVE
-bekik	1	PROPER_NOUN
 sigortasızlık	1	NOUN,OTHER
 elektrikleme	1	NOUN,OTHER
 yaygınlaşmak	1	VERB
@@ -504743,7 +504015,6 @@ umursamak	1	VERB
 ezdirir	1	VERB
 karabörü	1	PROPER_NOUN
 perdecilik	1	NOUN,OTHER
-çöklü	1	PROPER_NOUN
 adıyorsunuz	1	VERB	adamak
 kalıtçı	1	NOUN,OTHER
 çevirtir	1	VERB	çevirtmek
@@ -504811,7 +504082,6 @@ kaydetmeyecek	1	VERB	kaydetmek
 gübrelemiş	1	VERB	gübrelemek
 serinlenmenin	1	NOUN,OTHER	serinlenmek
 kababurun	1	NOUN,OTHER
-çıdık	1	PROPER_NOUN
 dönüştürüyoruz	1	VERB	dönüştürmek
 akardeon	1	NOUN,OTHER
 kasidehan	1	NOUN,OTHER
@@ -504827,7 +504097,6 @@ eslaf	1	NOUN,OTHER
 bulunmuşuz	1	VERB	bulunmak
 sergilemelerinden	1	NOUN,OTHER	sergileme
 mandalsız	1	ADJECTIVE
-burulday	1	PROPER_NOUN
 metrepol	1	NOUN,OTHER
 durulmayacak	1	VERB	durulmak
 ölger	1	NOUN,OTHER
@@ -504895,7 +504164,6 @@ arşivleyecek	1	VERB	arşivlemek
 kılağı	1	NOUN,OTHER
 dolaştırılma	1	NOUN,OTHER
 başyazman	1	NOUN,OTHER
-asrak	1	PROPER_NOUN
 seslendirmelerinden	1	NOUN,OTHER	seslendirme
 odaklanmanı	1	NOUN,OTHER	odaklanmak
 restleşme	1	NOUN,OTHER
@@ -504977,10 +504245,8 @@ ezilmenin	1	NOUN,OTHER	ezilmek
 davranmada	1	NOUN,OTHER	davranmak
 alafranganın	1	NOUN,OTHER
 kızdık	1	VERB	kızmak
-umunç	1	PROPER_NOUN
 müseccel	1	NOUN,OTHER
 sütana	1	NOUN,OTHER
-ayıtgu	1	PROPER_NOUN
 incelemiyorsunuz	1	VERB	incelemek
 verşen	1	PROPER_NOUN
 kullanımsız	1	ADJECTIVE
@@ -505082,15 +504348,11 @@ ambalajlamak	1	VERB
 azmettirdi	1	VERB	azmettirmek
 belirletti	1	VERB
 amerikalılaşma	1	PROPER_NOUN
-akkun	1	PROPER_NOUN
 gülümseyecek	1	VERB	gülümsemek
 edinmezler	1	VERB	edinmek
-tübek	1	PROPER_NOUN
 ürem	1	NOUN,OTHER	üre
-begen	1	PROPER_NOUN
 ayacık	1	PROPER_NOUN
 kargıdan	1	NOUN,OTHER	kargı
-buyankara	1	PROPER_NOUN
 hatırlatmalarını	1	NOUN,OTHER	hatırlatma
 ağdamdan	1	NOUN,OTHER	ağda
 defnediyor	1	VERB	defnetmek
@@ -505142,7 +504404,6 @@ karadirlik	1	PROPER_NOUN
 fahişen	1	NOUN,OTHER	fahişe
 geçirtecek	1	VERB	geçirtmek
 düğümlemek	1	VERB
-tütük	1	PROPER_NOUN
 yürükkırka	1	PROPER_NOUN
 yukarıkalabak	1	PROPER_NOUN
 kaldırımköy	1	PROPER_NOUN
@@ -505268,7 +504529,6 @@ abaksiyal	1	NOUN,OTHER
 hidrofor	1	NOUN,OTHER
 ayrılmalardan	1	NOUN,OTHER
 kavait	1	NOUN,OTHER
-ikrek	1	PROPER_NOUN
 barışmalar	1	NOUN,OTHER	barışma
 yapımcın	1	NOUN,OTHER	yapımcı
 gövdebilimci	1	NOUN,OTHER
@@ -505288,7 +504548,6 @@ tandans	1	NOUN,OTHER
 seyreltilme	1	NOUN,OTHER
 çerçevelerler	1	VERB	çerçevelemek
 çerkezlik	1	NOUN,OTHER
-balakatay	1	PROPER_NOUN
 gulgule	1	NOUN,OTHER
 hendesi	1	ADJECTIVE
 mermerlik	1	NOUN,OTHER
@@ -505300,7 +504559,6 @@ gözcüden	1	NOUN,OTHER	gözcü
 hissettirdin	1	VERB	hissettirmek
 belirteceksin	1	VERB	belirtmek
 belleyeceğim	1	VERB	bellemek
-tormış	1	PROPER_NOUN
 gösterilecekler	1	VERB	gösterilmek
 çalacağız	1	VERB	çalmak
 nevale	1	NOUN,OTHER
@@ -505367,7 +504625,6 @@ dengecilik	1	NOUN,OTHER
 kraliçen	1	NOUN,OTHER	kraliçe
 çavşır	1	NOUN,OTHER
 pantomima	1	NOUN,OTHER
-batut	1	PROPER_NOUN
 görüştürmek	1	VERB
 aptallaştırır	1	VERB
 vezneci	1	NOUN,OTHER
@@ -505390,7 +504647,6 @@ güzelleşti	1	VERB	güzelleşmek
 yollamam	1	NOUN,VERB	yollamak
 gezmezler	1	VERB	gezmek
 ezilmelerinden	1	NOUN,OTHER	ezilme
-tuğur	1	PROPER_NOUN
 cedre	1	NOUN,OTHER
 örtenek	1	NOUN,OTHER
 uydurukça	1	NOUN,OTHER
@@ -505478,7 +504734,6 @@ uçmaların	1	NOUN,OTHER
 yaklaşmalarda	1	NOUN,OTHER	yaklaşma
 cedelleşme	1	NOUN,OTHER
 alçılarsınız	1	VERB
-ergelmiş	1	PROPER_NOUN
 küfretmesinden	1	NOUN,OTHER	küfretmek
 tohumoğlu	1	PROPER_NOUN
 değiniyorlar	1	VERB	değinmek
@@ -505651,7 +504906,6 @@ elidolu	1	PROPER_NOUN
 kesikağaç	1	PROPER_NOUN
 yukarınasırlar	1	PROPER_NOUN
 tungut	1	PROPER_NOUN
-kuluç	1	PROPER_NOUN
 aşağıtahirhoca	1	PROPER_NOUN
 alibezirgan	1	PROPER_NOUN
 belitleme	1	NOUN,OTHER
@@ -505709,7 +504963,6 @@ susturmasının	1	NOUN,OTHER	susturmak
 ustalaşmanız	1	NOUN,OTHER	ustalaşmak
 haşlamanın	1	NOUN,OTHER	haşlama
 çeşnileme	1	NOUN,OTHER
-tirim	1	PROPER_NOUN
 boşladılar	1	VERB
 anlattırma	1	NOUN,OTHER
 alkışlanma	1	NOUN,OTHER
@@ -505773,7 +505026,6 @@ teşehhüt	1	NOUN,OTHER
 kurumalarını	1	NOUN,OTHER	kuruma
 molalı	1	ADJECTIVE
 kalkabilmek	1	VERB	kalkmak
-yelçi	1	PROPER_NOUN
 nomografi	1	NOUN,OTHER
 kalınlaştırır	1	VERB	kalınlaştırmak
 dızman	1	ADJECTIVE
@@ -505786,7 +505038,6 @@ geliştirecekler	1	VERB	geliştirmek
 oldurmaya	1	NOUN,OTHER	oldurmak
 dinletecek	1	VERB	dinletmek
 hatırlamadılar	1	VERB	hatırlamak
-çansı	1	PROPER_NOUN
 kaybolmuşsunuz	1	VERB	kaybolmak
 güçleneceksin	1	VERB	güçlenmek
 saptırmaların	1	NOUN,OTHER	saptırma
@@ -505835,7 +505086,6 @@ röportajcılık	1	NOUN,OTHER
 anılacağım	1	VERB	anılmak
 aralarlar	1	VERB	aralamak
 imzalayacağım	1	VERB	imzalamak
-kısak	1	PROPER_NOUN
 asfaltlamak	1	VERB
 kırcın	1	NOUN,OTHER
 belgit	1	NOUN,OTHER
@@ -505897,7 +505147,6 @@ mefruşatçı	1	NOUN,OTHER
 koklaşmak	1	VERB
 hecelediler	1	VERB	hecelemek
 kucakladım	1	VERB	kucaklamak
-bulugan	1	PROPER_NOUN
 hempa	1	NOUN,OTHER
 kapatmışsın	1	VERB	kapatmak
 gülabdan	1	NOUN,OTHER
@@ -505932,7 +505181,6 @@ rafia	1	NOUN,OTHER
 kızdırıyorsun	1	VERB	kızdırmak
 eğlenmedik	1	VERB	eğlenmek
 çabalamasının	1	NOUN,OTHER	çabalamak
-yaşru	1	PROPER_NOUN
 sebzevat	1	NOUN,OTHER
 floryan	1	NOUN,OTHER	florya
 hesaplılık	1	NOUN,OTHER
@@ -506130,7 +505378,6 @@ ontogenesis	1	NOUN,OTHER
 iguanagiller	1	NOUN,OTHER
 ahlama	1	NOUN,OTHER
 alışmışlar	1	VERB	alışmak
-dağer	1	PROPER_NOUN
 büyütüyoruz	1	VERB	büyütmek
 hastalanırsın	1	VERB	hastalanmak
 aşağılandılar	1	VERB	aşağılanmak
@@ -506260,7 +505507,6 @@ kavuruyoruz	1	VERB	kavurmak
 geliştirilmişler	1	VERB	geliştirilmek
 kurcalanma	1	NOUN,OTHER
 bağışlamışız	1	VERB	bağışlamak
-beğer	1	PROPER_NOUN
 bıkma	1	NOUN,OTHER	bıkmak
 telaşlanmak	1	NOUN,OTHER
 hoşlanmasının	1	NOUN,OTHER	hoşlanmak
@@ -506315,7 +505561,6 @@ basacaksınız	1	VERB	basmak
 çiçeklenmek	1	VERB
 baltalıyorlar	1	VERB	baltalamak
 kılarım	1	VERB	kılmak
-yalma	1	PROPER_NOUN
 sağırkaraca	1	PROPER_NOUN
 kullanılıyorsun	1	VERB	kullanılmak
 parkenden	1	NOUN,OTHER	parke
@@ -506398,7 +505643,6 @@ alevlendirme	1	NOUN,VERB	alevlendirmek
 koşmuyoruz	1	VERB	koşmak
 bulmuşum	1	VERB	bulmak
 ilgilenecekler	1	VERB	ilgilenmek
-çaşut	1	PROPER_NOUN
 yazdırtma	1	NOUN,OTHER
 yılmasın	1	VERB
 kestiriyorlar	1	VERB	kestirmek
@@ -506465,12 +505709,9 @@ bahsettin	1	VERB	bahsetmek
 bromlamak	1	VERB
 yevmiyeci	1	NOUN,OTHER
 güdülemek	1	VERB
-talşık	1	PROPER_NOUN
 korkorlu	1	PROPER_NOUN
-ağabay	1	PROPER_NOUN
 yaratmamız	1	NOUN,OTHER	yaratmak
 amberbaris	1	NOUN,OTHER
-yeles	1	PROPER_NOUN
 kilitlemesinden	1	NOUN,OTHER	kilitlemek
 dizilmeyi	1	NOUN,OTHER	dizilme
 benzeteceğim	1	VERB	benzetmek
@@ -506523,7 +505764,6 @@ mübelliğ	1	NOUN,OTHER
 ıltar	1	NOUN,OTHER
 mahbup	1	NOUN,OTHER
 sulamalarına	1	NOUN,OTHER	sulama
-anagay	1	PROPER_NOUN
 turşak	1	PROPER_NOUN
 uzdil	1	NOUN,OTHER
 okuducu	1	PROPER_NOUN
@@ -506531,7 +505771,6 @@ hatırlamadın	1	VERB	hatırlamak
 ağaçkesen	1	NOUN,OTHER
 benzedin	1	VERB	benzemek
 mafyacılık	1	NOUN,OTHER
-bayuk	1	PROPER_NOUN
 kahrolma	1	NOUN,OTHER	kahrolmak
 sokunun	1	NOUN,OTHER	soku
 bayıltmasının	1	NOUN,OTHER	bayıltmak
@@ -506567,7 +505806,7 @@ karakaşçiftliğiköyü	1	PROPER_NOUN
 yabul	1	PROPER_NOUN
 göndermeniz	1	NOUN,OTHER	göndermek
 kaldırılmadılar	1	VERB	kaldırılmak
-çözeli	1	PROPER_NOUN
+çözeli	1	NOUN,PROPER_NOUN,OTHER
 devşirim	1	NOUN,OTHER
 kraniyoloji	1	NOUN,OTHER
 acarbulut	1	PROPER_NOUN
@@ -506669,7 +505908,6 @@ dizilmelerine	1	NOUN,OTHER	dizilme
 sevişmesinde	1	NOUN,OTHER	sevişme
 hafızan	1	NOUN,OTHER	hafıza
 golfçülük	1	NOUN,OTHER
-ertik	1	PROPER_NOUN
 üniformasız	1	ADJECTIVE
 ıslıklama	1	NOUN,OTHER
 gurmuk	1	PROPER_NOUN
@@ -506692,7 +505930,6 @@ görünmüyorsunuz	1	VERB	görünmek
 kapımın	1	NOUN,OTHER	kapı
 kilitlemeden	1	NOUN,OTHER	kilitlemek
 tevellüt	1	NOUN,OTHER
-kökbudak	1	PROPER_NOUN
 hükmediyorsun	1	VERB	hükmetmek
 kirdeci	1	NOUN,OTHER
 dızdız	1	NOUN,OTHER
@@ -506734,7 +505971,6 @@ doldurmam	1	NOUN,VERB	doldurmak
 köhneme	1	NOUN,OTHER
 istifan	1	NOUN,OTHER	istifa
 baktırdı	1	VERB	baktırmak
-yulak	1	PROPER_NOUN
 ashap	1	NOUN,OTHER
 kokainci	1	NOUN,OTHER
 mezaristan	1	NOUN,OTHER
@@ -506872,7 +506108,6 @@ volenin	1	NOUN,OTHER	vole
 geçmelerin	1	NOUN,OTHER
 ayıkladılar	1	VERB	ayıklamak
 işaretlemelerini	1	NOUN,OTHER	işaretleme
-abşar	1	PROPER_NOUN
 genişletmediler	1	VERB	genişletmek
 horlanma	1	NOUN,OTHER
 nefeslenme	1	NOUN,OTHER
@@ -506886,7 +506121,6 @@ gelinmek	1	VERB
 bektemür	1	PROPER_NOUN
 nüfüs	1	NOUN,OTHER
 kibirlenmiş	1	VERB
-yalav	1	PROPER_NOUN
 abartılmasının	1	NOUN,OTHER	abartılma
 bağışladık	1	VERB	bağışlamak
 arındırılıyor	1	VERB
@@ -506899,13 +506133,11 @@ sürmemi	1	NOUN,OTHER	sürmek
 porselenci	1	NOUN,OTHER
 zarp	1	NOUN,OTHER
 yaklaşmaların	1	NOUN,OTHER
-arbuz	1	PROPER_NOUN
 hoplamak	1	VERB
 siktirmek	1	VERB
 diziyorlar	1	VERB	dizmek
 debağ	1	NOUN,OTHER
 indirmem	1	NOUN,VERB	indirmek
-katku	1	PROPER_NOUN
 imci	1	NOUN,OTHER
 aşınıyor	1	VERB	aşınmak
 eydemir	1	PROPER_NOUN
@@ -507043,7 +506275,7 @@ satkınlık	1	NOUN,OTHER
 nalınlı	1	ADJECTIVE
 korluk	1	NOUN,OTHER
 bindiriliyor	1	VERB	bindirilmek
-domurcuk	1	PROPER_NOUN
+domurcuk	1	NOUN,PROPER_NOUN,OTHER
 gizlemiyoruz	1	VERB	gizlemek
 engelleyeceğim	1	VERB	engellemek
 fedadan	1	NOUN,OTHER	feda
@@ -507191,12 +506423,10 @@ tasdiksiz	1	NOUN,OTHER
 oynamamız	1	NOUN,OTHER	oynamak
 istemeyeceğim	1	VERB	istemek
 gönderilirsin	1	VERB	gönderilmek
-kuncuk	1	PROPER_NOUN
 kayboluyorlar	1	VERB	kaybolmak
 bayıltılırlar	1	VERB
 portmone	1	NOUN,OTHER
 yağmalamalardan	1	NOUN,OTHER	yağmalama
-yunlu	1	PROPER_NOUN
 yortudan	1	NOUN,OTHER	yortu
 uyarlanış	1	NOUN,OTHER
 derlerler	1	VERB	derlemek
@@ -507208,7 +506438,6 @@ dümdar	1	NOUN,OTHER
 alelusul	1	ADJECTIVE
 ispatlarız	1	VERB	ispatlamak
 gaybubet	1	NOUN,OTHER
-akbala	1	PROPER_NOUN
 partileşmek	1	VERB
 kümültü	1	NOUN,OTHER
 kakmış	1	VERB	kakmak
@@ -507282,7 +506511,6 @@ karmak	1	VERB
 izalasyon	1	NOUN,OTHER
 şakırtılı	1	ADJECTIVE
 kazıtmak	1	VERB
-tutug	1	PROPER_NOUN
 kılınmamış	1	VERB	kılınmak
 kanatacak	1	VERB	kanatmak
 hissettirmelerini	1	NOUN,OTHER
@@ -507304,7 +506532,6 @@ sonlandırmanı	1	NOUN,OTHER	sonlandırmak
 duymayacaksın	1	VERB	duymak
 kurtarmayacaksın	1	VERB	kurtarmak
 dolacaksın	1	VERB	dolmak
-albatu	1	PROPER_NOUN
 cezalandırılırsın	1	VERB	cezalandırılmak
 vurgulamalarının	1	NOUN,OTHER	vurgulama
 döndürmesinin	1	NOUN,OTHER	döndürmek
@@ -507317,7 +506544,6 @@ tokmaklama	1	NOUN,OTHER
 baysallık	1	NOUN,OTHER
 duraksatacak	1	VERB
 becerin	1	NOUN,OTHER	beceri
-yuluk	1	PROPER_NOUN
 savti	1	ADJECTIVE
 venezüella	1	NOUN,OTHER
 dekalitre	1	NOUN,OTHER
@@ -507452,7 +506678,6 @@ astrosfer	1	NOUN,OTHER
 eşitlemesinin	1	NOUN,OTHER	eşitlemek
 anlamlandırmış	1	VERB	anlamlandırmak
 çangallı	1	PROPER_NOUN
-adraman	1	PROPER_NOUN
 ışıklanma	1	NOUN,OTHER
 havı	1	NOUN,OTHER
 addetmiş	1	VERB	addetmek

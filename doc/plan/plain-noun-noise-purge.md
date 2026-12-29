@@ -3,9 +3,11 @@
 **Status: OFFEN — Phase 1 (D-610) IMPLEMENTED 2026-12-01 (§617): Sweep gefahren (116.389 Zeilen:
 93.308 belegt, 20.637 Retag, 1.364 Tag-Fixes, 112 Renames, 968 Drops + 59 Waisen-Links;
 183.195 Zeilen, Pack 63, Q18 gebucht de 44), Gates PASS, Golden Set Vorher = Nachher, Suite grün
-(4.226). Geräteabnahme (§7 Phase 1) offen; Phase 2 (D-611) bleibt ans Phasen-Gate (§4.1) gebunden
-— der Artefakt-Zensus wird auf dem neuen dict.tsv gemessen. Eine Wörterbuch-Runde nach der
-anderen, Review-Liste vor jedem Sweep.**
+(4.226). Geräteabnahme (§7 Phase 1) vom Nutzer am 2026-12-29 vorsichtig bestätigt. Artefakt-Zensus vom
+2026-12-29: rund 7 %; zweite Bereinigung am selben Tag umgesetzt (Pack 80), danach rund 1,4 %, in den Bändern ab 50 aber noch 2 bis 3 % (§4.1). Die anderen Sprachen sind am
+selben Tag gemessen, Griechisch, Türkisch und Serbisch bereinigt (Q18 im Ledger überall erledigt, siehe
+`AdaptKey-Dictionary.md`). OFFEN: Geräteabnahme von Pack 80, der Rest der Namen in den Bändern ab 50 und Phase 2 (D-611, der
+Kurven-Split), die noch nicht begonnen ist. Eine Wörterbuch-Runde nach der anderen, Review-Liste vor jedem Sweep.**
 
 Origin: Nutzer-Anfrage (2026-11-30) — Anschluss an die O→P-Runde (D-609,
 `first-key-neighbour-confidence.md`, Abschnitt 6): der Wunsch, die Nomen-Strafe der
@@ -255,6 +257,20 @@ bestehenden oder neuen Nadel festzunageln:
    „Pfeffer"-Klasse müssen sich reproduzierbar trennen lassen).
 2. **Golden Set, Gates, Suite** aus Phase 1 stehen unverändert grün.
 3. **Geräte-Runde zu Phase 1** (§7) ohne offenen Irritanz.
+
+**Ergebnis des Artefakt-Zensus (2026-12-29, Pack 79): nicht erfüllt.** Je Band von 12 bis 299 sind rund 7 % der
+plain-NOUN-Zeilen Namen, Fremdwörter oder Vorderteile von Komposita. Ursache: Das Kompositum-Schild der ersten Runde ließ
+zufällige Zerlegungen gelten („Petrograd" = petro + grad, „Michelle" = mich + elle). Der neue Zensus nutzt stattdessen die
+Namens-Kennzeichnung im Wiktionary-Auszug und im `german-pos-dict`. Vorschlag für die zweite Bereinigung:
+`scratchpad/d611_review_list.md`; nach Stichproben blieben danach 1 bis 2 % übrig. Vom Nutzer am 2026-12-29 freigegeben.
+
+Vom Nutzer entschieden (2026-12-29): Auch die seltenen Namen, die kein Lexikon kennt, werden gelöscht, bekannte bleiben. Dass
+ein gelöschter Name beim Tippen erst einmal korrigiert wird, ist unbedenklich, weil AdaptKey häufig getippte Namen lernt.
+
+**Umgesetzt als Pack 80:** 3.610 Zeilen zu PROPER_NOUN, 11.778 gelöscht (davon 11.758 seltene Namen samt „Hubbard" und „Hubbards",
+20 erfundene Mehrzahlformen), „Vorhinein" zu OTHER. 223.405 → 211.627 Zeilen. Nachmessung mit 400 zufälligen Nomen je Band, nach Augenmaß:
+12–49 etwa 1 %, 50–99 etwa 2,4 %, 100–299 etwa 2,8 %, gewichtet rund 1,4 %. Das Gate ist damit im Mittel erfüllt, in den beiden
+oberen Bändern noch nicht. Übrig sind Wörter wie „Lloyd", „Osiris", „Modena" und „Traffic", die Wiktionary auch als Nomen führt.
 
 ### 4.2 Design
 
