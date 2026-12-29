@@ -36839,3 +36839,5 @@ tippst, erfährt es nie."; Button "Mit Fetchling laden"; der Browser wird nirgen
 Zeilen mit Buttons geben; inzwischen haben auch aktuelle Pakete keinen auffälligen Button mehr.
 
 **Dabei aufgefallen:** "Modell entfernen" löschte die 378 MB ohne Rückfrage. Jetzt fragt es nach, wie bei den Sprachpaketen.
+
+**Gerätebestätigung (2026-12-29):** Der Nutzer: "Funktioniert und ist perfekt so."
