@@ -837,4 +837,6 @@ Conventions:
 
 | D-701 | Download Card and Button Roles | with a download bridge, a card on the pages for language packs and the mini-LLM tells that AdaptKey stays offline and the bridge only fetches the file; the look of each button tells what it does, removing is small, red and set apart, and removing the model asks first | ← User request 2026-12-29 |
 
-**Next free number: D-702.** (Highest assigned: D-701.)
+| D-702 | Apostrophe Seed and Growing Sticky Zone | the apostrophe key gets a narrow touch-zone seed without a sideways shift, so that it no longer takes taps on `l`; the sticky zone of Backspace is off after the first tap and grows with a fast series up to its maximum, with a small zone for Enter from the start; redirected taps are not learned, and a mistap corrected at once is unlearned | ← User report and proposal 2026-12-29, plan `apostrophe-and-sticky-backspace.md` |
+
+**Next free number: D-703.** (Highest assigned: D-702.)
