@@ -1,6 +1,7 @@
 # AdaptKey — Plan: Enger Apostroph-Seed und wachsende Backspace-Klebezone
 
-**Status: OFFEN. Umgesetzt am 2026-12-29 (1.6.34), Abnahme am Gerät (Abschnitt 5) steht aus.**
+**Status: OFFEN. Umgesetzt am 2026-12-29 (1.6.34), erster Eindruck am Gerät gut; die endgültige
+Abnahme (Abschnitt 5) folgt nach längerem Gebrauch.**
 
 Thema: D-702 (Apostrophe Seed and Growing Sticky Zone). Baut auf D-361 (Sticky-Shift Window), D-649 (Touch Zone
 Learning Rethink) und D-656 (Touch-Zone Seed Gaps) auf.

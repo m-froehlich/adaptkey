@@ -791,7 +791,7 @@ its note lives under Older Rounds). Never read this section in full - locate per
   `LanguagePacksActivity` and `Tier3ModelActivity` their look. "Get" is now "Get with <app>", an update "Update". Removing the model asks first.
   `d679_note` and `c06_model_remove` are gone, 3 new strings x 32 locales. Tests: `BridgeRoboTest`, `Tier3ModelStatusRoboTest`. Spec §30.
 
-- **D-702 [Apostrophe Seed and Growing Sticky Zone] - IMPLEMENTED (1.6.34), NOT yet device-confirmed:** `PatternSeed` gives `c:'` a
+- **D-702 [Apostrophe Seed and Growing Sticky Zone] - IMPLEMENTED (1.6.34), first device impression good 2026-12-29, final confirmation after longer use:** `PatternSeed` gives `c:'` a
   narrow seed without a shift, which also caps an already learned zone. `StickyBackspaceZone` holds the growing zone of Backspace,
   `resolveKey` in `AdaptKeyboardView` asks it after the touch model. `MistapCorrectionTracker` finds a mistap that is corrected at once,
   `OffsetModel.unrecord` takes it back. Setting text changed in 32 locales, no new settings. Tests: `StickyBackspaceZoneTest`,

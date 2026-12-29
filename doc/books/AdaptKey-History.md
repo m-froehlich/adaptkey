@@ -36858,4 +36858,5 @@ aus sein und erst mit einer schnellen Folge bis zum Maximum wachsen, denn nur da
 **Verworfen:** eine allgemeine Regel im Touch-Modell, die Taps klar innerhalb einer Taste schützt. Sie kommt erst wieder auf den Tisch,
 wenn im Log ein weiteres Tastenpaar auffällt.
 
-**Gerätebestätigung:** steht noch aus.
+**Gerätebestätigung (2026-12-29, vorläufig):** Der Nutzer: "das Tippverhalten scheint viel besser zu sein. Das muss sich natürlich über die
+Zeit noch bewähren. Aber es sieht erstmal gut aus."
