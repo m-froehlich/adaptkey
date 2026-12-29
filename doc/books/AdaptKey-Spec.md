@@ -282,14 +282,21 @@ whether the extra width favours the backspace side or the Shift side by default,
 is expected to reach that corner.
 
 D-361 ("Sticky Backspace", default **on**, toggle in the Key Behaviour settings category): fast Backspace
-activity - a tap or an active accelerating hold (D-07/D-31) - temporarily biases key resolution toward
-Backspace itself for whichever key currently sits next to it, so a mistimed re-tap right after Backspace does
-not land on a neighbour (Enter being the reported case) instead. A tap in the portion of that neighbour
-nearest Backspace, within the sticky window, resolves to Backspace; the neighbour's own far portion stays
-normally reachable. The neighbour itself is never a fixed, per-language list - it is derived from the actually
+activity temporarily biases key resolution toward Backspace itself for whichever key currently sits next to it, so a
+mistimed re-tap in a fast series does not land on a neighbour (Enter being the reported case) instead. A tap in the
+portion of that neighbour nearest Backspace, within the sticky window, resolves to Backspace; the neighbour's own far
+portion stays normally reachable. The neighbour itself is never a fixed, per-language list - it is derived from the actually
 rendered key layout each time, so this holds unchanged on every surface (letters, symbols, calculator, ...) and
 every language's own geometry. The sticky window reuses the double-tap delay setting's own current value
 rather than a separately tuned duration of its own.
+
+**D-702 (the zone grows with the series).** The portion is not fixed: after one Backspace the zone is off, and every
+further one within the window enlarges it, to 5, 15, 30 and at most 45 % of the neighbour key. A pause or any other key
+sets it back to off. A **redirected** tap, one that would have gone to another key without the zone, deletes and keeps the
+window open but makes the zone one step smaller, so typing on after a fast series gets through after a few taps instead of
+deleting on and on. Enter is guarded with at least 15 % from the first Backspace on, since a mistap there can send a
+message, but not right after a redirected tap. Holding Backspace lets nothing grow; after it only Enter is guarded. The
+diagnostic log names the step (`stickyLevel`) and the key a redirected tap was taken from (`redirectedFrom`).
 
 ### L-05 - Secondary Symbols via Long-Press (AltGr-Style)
 
@@ -673,6 +680,11 @@ algebraic inverse (`unrecord()`) of a single weighted update, used narrowly by A
 specific raw-coordinate correction. The model makes no assumption about handedness or finger beyond its
 T-04 seed and continues to adapt from every confirmed word - unless the user has switched learning off
 (D-474, §48), in which case nothing new is recorded and the zones stay exactly where they are.
+
+**D-702:** The apostrophe key right of `l`/`m` is seeded narrow (0.35 of a key's half-width) and without a sideways shift in
+every typing style, because it is aimed at deliberately; seeded like a letter it took taps inside `l`. A tap redirected to
+Backspace (L-04) is not learned. A mistap that is corrected at once - a character, exactly one Backspace, then a key directly
+next to the first one, all within 3 s - is taken out of the model again; deleting alone unlearns nothing.
 
 ### T-05 - Space/Letter Confusion in the Bottom Row
 The boundary between the space bar and the bottom letter row (`c v b n m`) is treated as a high-risk zone for swapped space/letter input - a risk aggravated by the narrower space bar (L-02). Two ambiguous bands are defined:

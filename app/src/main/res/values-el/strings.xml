@@ -117,7 +117,7 @@
     <string name="c01_backspace_title">Πρόσθετο πλάτος backspace</string>
     <string name="c01_backspace_summary">Ποσοστιαία προσαύξηση, από τα γειτονικά πλήκτρα (L-04).</string>
     <string name="d361_backspace_sticky_title">Κολλώδες Backspace</string>
-    <string name="d361_backspace_sticky_summary">Ένα γρήγορο δεύτερο πάτημα αμέσως μετά το Backspace παραμένει Backspace, ακόμη κι αν προσγειωθεί σε γειτονικό πλήκτρο (π.χ. Enter). Χρησιμοποιεί την παραπάνω καθυστέρηση διπλού πατήματος ως χρονικό παράθυρο.</string>
+    <string name="d361_backspace_sticky_summary">Όταν διαγράφετε γρήγορα πολλούς χαρακτήρες, το Backspace δέχεται όλο και περισσότερο και πατήματα που γλιστρούν σε γειτονικό πλήκτρο. Το Enter προστατεύεται ήδη από το πρώτο Backspace. Χρησιμοποιεί την παραπάνω καθυστέρηση διπλού πατήματος ως χρονικό παράθυρο.</string>
     <string name="d401_cursor_control_title">Χειρονομία ελέγχου δρομέα</string>
     <string name="d401_cursor_control_summary">Παρατεταμένο πάτημα στο πλήκτρο διαστήματος μετακινεί τον δρομέα με σύρσιμο· ακινησία για λίγο μεταβαίνει σε επιλογή κειμένου.</string>
     <string name="d19_surface_swipe_title">Σάρωση για αλλαγή σελίδας πληκτρολογίου</string>

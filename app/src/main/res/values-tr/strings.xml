@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Ek Geri Sil genişliği</string>
     <string name="c01_backspace_summary">Komşu tuşlardan alınan yüzde artışı (L-04).</string>
     <string name="d361_backspace_sticky_title">Yapışkan Geri Sil</string>
-    <string name="d361_backspace_sticky_summary">Geri Sil\'den hemen sonraki hızlı yeni bir dokunuş, komşu bir tuşa (ör. Enter) denk gelse bile Geri Sil olarak kalır. Pencere olarak yukarıdaki çift dokunma gecikmesini kullanır.</string>
+    <string name="d361_backspace_sticky_summary">Birkaç karakteri hızla sildiğinizde Geri Sil, komşu tuşa kayan dokunuşları da giderek daha fazla üstlenir. Enter ilk Geri Sil dokunuşundan itibaren korunur. Pencere olarak yukarıdaki çift dokunma gecikmesini kullanır.</string>
     <string name="d401_cursor_control_title">İmleç kontrol hareketi</string>
     <string name="d401_cursor_control_summary">İmleci sürükleyerek taşımak için boşluk çubuğuna uzun bas; metin seçimine geçmek için sabit dur.</string>
     <string name="d19_surface_swipe_title">Klavye sayfasını kaydırarak değiştir</string>

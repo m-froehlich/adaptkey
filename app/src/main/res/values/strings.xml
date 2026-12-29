@@ -131,7 +131,7 @@
     <string name="c01_backspace_title">Extra backspace width</string>
     <string name="c01_backspace_summary">Percentage surcharge, taken from the neighbouring keys (L-04).</string>
     <string name="d361_backspace_sticky_title">Sticky Backspace</string>
-    <string name="d361_backspace_sticky_summary">A quick re-tap right after Backspace stays Backspace, even if it lands on a neighbouring key (e.g. Enter). Uses the double-tap delay above as the window.</string>
+    <string name="d361_backspace_sticky_summary">When you delete several characters quickly, Backspace increasingly also takes taps that slip onto a neighbouring key. Enter is guarded from the first Backspace on. Uses the double-tap delay above as the window.</string>
     <string name="d401_cursor_control_title">Cursor control gesture</string>
     <string name="d401_cursor_control_summary">Long-press the space bar to move the cursor by dragging; hold still to switch to text selection.</string>
     <string name="d19_surface_swipe_title">Swipe to switch keyboard pages</string>

@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Backspace-in əlavə eni</string>
     <string name="c01_backspace_summary">Qonşu düymələrdən götürülən faiz əlavəsi (L-04).</string>
     <string name="d361_backspace_sticky_title">Yapışqan Backspace</string>
-    <string name="d361_backspace_sticky_summary">Backspace-dən dərhal sonrakı sürətli təkrar toxunuş, qonşu düyməyə (məs. Enter) düşsə belə, Backspace olaraq qalır. Pəncərə olaraq yuxarıdakı ikiqat toxunuş gecikməsi istifadə olunur.</string>
+    <string name="d361_backspace_sticky_summary">Bir neçə simvolu sürətlə sildikdə Backspace qonşu düymələrə sürüşən toxunuşları da getdikcə daha çox qəbul edir. Enter ilk Backspace-dən etibarən qorunur. Pəncərə olaraq yuxarıdakı ikiqat toxunuş gecikməsi istifadə olunur.</string>
     <string name="d401_cursor_control_title">Kursor idarəetmə jesti</string>
     <string name="d401_cursor_control_summary">Kursoru sürükləməklə hərəkət etdirmək üçün boşluq düyməsini uzun basın; mətn seçiminə keçmək üçün hərəkətsiz durun.</string>
     <string name="d19_surface_swipe_title">Klaviatura səhifələrini sürüşdürərək dəyiş</string>

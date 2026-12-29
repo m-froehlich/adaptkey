@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Tagasilükkeklahvi lisalaius</string>
     <string name="c01_backspace_summary">Protsentuaalne juurdemakse, võetud naaberklahvidelt (L-04).</string>
     <string name="d361_backspace_sticky_title">Kleepuv Tagasilüke</string>
-    <string name="d361_backspace_sticky_summary">Kiire uus puudutus vahetult pärast Tagasilüket jääb Tagasilükkeks, isegi kui see satub naaberklahvile (nt Enter). Kasutab aknana ülalolevat topeltpuudutuse viivitust.</string>
+    <string name="d361_backspace_sticky_summary">Kui kustutad kiiresti mitu märki, võtab Tagasilüke üha enam vastu ka puudutusi, mis libisevad naaberklahvile. Enter on kaitstud alates esimesest Tagasilükkest. Kasutab aknana ülalolevat topeltpuudutuse viivitust.</string>
     <string name="d401_cursor_control_title">Kursori juhtimise žest</string>
     <string name="d401_cursor_control_summary">Vajuta pikalt tühikuklahvi, et liigutada kursorit lohistades; püsi paigal, et lülituda teksti valimisele.</string>
     <string name="d19_surface_swipe_title">Klaviatuuri lehtede vahetamine pühkides</string>

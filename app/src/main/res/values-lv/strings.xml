@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Atpakaļdzēses papildu platums</string>
     <string name="c01_backspace_summary">Procentuāla piemaksa, ņemta no kaimiņtaustiņiem (L-04).</string>
     <string name="d361_backspace_sticky_title">Lipīgā Atpakaļdzēse</string>
-    <string name="d361_backspace_sticky_summary">Ātrs atkārtots pieskāriens uzreiz pēc Atpakaļdzēses paliek Atpakaļdzēse, pat ja tas trāpa kaimiņtaustiņam (piem., Enter). Kā logu izmanto iepriekšējo dubultpieskāriena aizkavi.</string>
+    <string name="d361_backspace_sticky_summary">Ātri dzēšot vairākas rakstzīmes, Atpakaļdzēse arvien vairāk uztver arī pieskārienus, kas noslīd uz kaimiņtaustiņa. Enter ir aizsargāts jau no pirmās Atpakaļdzēses. Kā logu izmanto iepriekšējo dubultpieskāriena aizkavi.</string>
     <string name="d401_cursor_control_title">Kursora vadības žests</string>
     <string name="d401_cursor_control_summary">Ilgi turiet atstarpes taustiņu, lai pārvietotu kursoru, velkot; stāviet mierīgi, lai pārslēgtos uz teksta atlasi.</string>
     <string name="d19_surface_swipe_title">Tastatūras lapu pārslēgšana ar vilkšanu</string>

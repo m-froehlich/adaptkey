@@ -770,4 +770,29 @@ class OffsetModelTest {
         assertEquals("DELETE", seeded.resolve(listOf(m, delete), x = 85f, y = 0f)?.id)
         assertEquals("DELETE", seeded.resolve(listOf(m, delete), x = 90f, y = 0f)?.id)
     }
+
+    @Test
+    fun `D-702 a tap in the corner of l is not taken by the apostrophe key, however the two are learned`() {
+        // Geometry and tap of the reported log: the tap lies on `l`, 150 px left of the centre of the apostrophe key.
+        val l = OffsetModel.Candidate("c:l", 913.40625f, 373.5625f, 46.78125f, 64.3125f, maxRightwardOffsetFactor = 0.3, maxLeftwardOffsetFactor = 0.3)
+        val apostrophe = OffsetModel.Candidate("c:'", 1020.09375f, 373.5625f, 46.78125f, 64.3125f, maxLeftwardOffsetFactor = 0.3)
+        val a = OffsetModel.Candidate("c:a", 59.90625f, 373.5625f, 46.78125f, 64.3125f)
+        val keys = listOf(a, l, apostrophe)
+
+        for (pattern in TypingPattern.entries.filter { it != TypingPattern.UNKNOWN }) {
+            val model = OffsetModel()
+            model.restore(
+                mapOf(
+                    // As narrow as a key can get, struck left of its centre as in the reported log.
+                    "c:l" to OffsetModel.Stat(count = 500L, meanDx = -30.0),
+                    // Far wider and further to the left than the caps allow.
+                    "c:'" to OffsetModel.Stat(count = 100L, meanDx = -100.0, m2Dx = 100.0 * 100.0 * 99, m2Dy = 60.0 * 60.0 * 99)
+                )
+            )
+            model.installSeeds(pattern, keys)
+
+            assertEquals("c:l", model.resolve(keys, x = 870.4004f, y = 424.5996f)?.id, pattern.name)
+            assertEquals("c:'", model.resolve(keys, x = 1020f, y = 373f)?.id, pattern.name)
+        }
+    }
 }

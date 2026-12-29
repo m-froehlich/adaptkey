@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Ekstra bredde for Tilbake</string>
     <string name="c01_backspace_summary">Prosenttillegg, tatt fra nabotastene (L-04).</string>
     <string name="d361_backspace_sticky_title">Klissete Tilbake</string>
-    <string name="d361_backspace_sticky_summary">Et raskt nytt trykk rett etter Tilbake forblir Tilbake, selv om det treffer en nabotast (f.eks. Enter). Bruker dobbelttrykkforsinkelsen over som tidsvindu.</string>
+    <string name="d361_backspace_sticky_summary">Når du raskt sletter flere tegn, tar Tilbake i økende grad også trykk som glir over på en nabotast. Enter er beskyttet fra det første trykket på Tilbake. Bruker dobbelttrykkforsinkelsen over som tidsvindu.</string>
     <string name="d401_cursor_control_title">Bevegelse for markørstyring</string>
     <string name="d401_cursor_control_summary">Trykk lenge på mellomromstasten for å flytte markøren ved å dra; hold deg i ro for å bytte til tekstmarkering.</string>
     <string name="d19_surface_swipe_title">Sveip for å bytte tastaturside</string>

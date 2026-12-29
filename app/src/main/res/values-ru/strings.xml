@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Дополнительная ширина Backspace</string>
     <string name="c01_backspace_summary">Прибавка в процентах, отнимается у соседних клавиш (L-04).</string>
     <string name="d361_backspace_sticky_title">Липкий Backspace</string>
-    <string name="d361_backspace_sticky_summary">Быстрое повторное нажатие сразу после Backspace остаётся Backspace, даже если попадает на соседнюю клавишу (например, Enter). В качестве окна используется задержка двойного нажатия выше.</string>
+    <string name="d361_backspace_sticky_summary">При быстром удалении нескольких символов Backspace всё больше перехватывает и нажатия, соскользнувшие на соседнюю клавишу. Enter защищён уже с первого Backspace. В качестве окна используется задержка двойного нажатия выше.</string>
     <string name="d401_cursor_control_title">Жест управления курсором</string>
     <string name="d401_cursor_control_summary">Удерживайте пробел, чтобы перемещать курсор перетаскиванием; замрите, чтобы перейти к выделению текста.</string>
     <string name="d19_surface_swipe_title">Смена страниц клавиатуры свайпом</string>

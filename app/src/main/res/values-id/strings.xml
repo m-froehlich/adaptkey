@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Lebar ekstra Backspace</string>
     <string name="c01_backspace_summary">Tambahan persentase, diambil dari tombol tetangga (L-04).</string>
     <string name="d361_backspace_sticky_title">Backspace lengket</string>
-    <string name="d361_backspace_sticky_summary">Ketukan cepat lagi tepat setelah Backspace tetap Backspace, meskipun jatuh pada tombol tetangga (mis. Enter). Memakai jeda ketuk ganda di atas sebagai jendelanya.</string>
+    <string name="d361_backspace_sticky_summary">Saat Anda menghapus beberapa karakter dengan cepat, Backspace makin banyak menangkap juga ketukan yang meleset ke tombol tetangga. Enter terlindungi sejak Backspace pertama. Memakai jeda ketuk ganda di atas sebagai jendelanya.</string>
     <string name="d401_cursor_control_title">Gestur kontrol kursor</string>
     <string name="d401_cursor_control_summary">Tekan lama bilah spasi untuk memindahkan kursor dengan menyeret; diam sejenak untuk beralih ke pemilihan teks.</string>
     <string name="d19_surface_swipe_title">Geser untuk berganti halaman keyboard</string>

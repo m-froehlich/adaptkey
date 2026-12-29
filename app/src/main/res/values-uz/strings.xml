@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Backspace qo‘shimcha kengligi</string>
     <string name="c01_backspace_summary">Qo‘shni tugmalardan olinadigan foiz qo‘shimchasi (L-04).</string>
     <string name="d361_backspace_sticky_title">Yopishqoq Backspace</string>
-    <string name="d361_backspace_sticky_summary">Backspace’dan so‘ng darhol tez takroriy bosish, qo‘shni tugmaga (masalan, Enter) tushsa ham, Backspace bo‘lib qoladi. Oyna sifatida yuqoridagi ikkilangan bosish kechikishi ishlatiladi.</string>
+    <string name="d361_backspace_sticky_summary">Bir nechta belgini tez o‘chirganda, Backspace qo‘shni tugmaga sirg‘alib tushgan bosishlarni ham borgan sari ko‘proq qabul qiladi. Enter birinchi Backspace’dan boshlab himoyalangan. Oyna sifatida yuqoridagi ikkilangan bosish kechikishi ishlatiladi.</string>
     <string name="d401_cursor_control_title">Kursorni boshqarish ishorasi</string>
     <string name="d401_cursor_control_summary">Kursorni sudrab siljitish uchun probel tugmasini uzoq bosing; matn tanlashga o‘tish uchun qimirlamay turing.</string>
     <string name="d19_surface_swipe_title">Klaviatura sahifalarini surib almashtirish</string>

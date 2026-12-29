@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Largura extra do Backspace</string>
     <string name="c01_backspace_summary">Acréscimo percentual, tirado das teclas vizinhas (L-04).</string>
     <string name="d361_backspace_sticky_title">Backspace aderente</string>
-    <string name="d361_backspace_sticky_summary">Um novo toque rápido logo após o Backspace continua sendo Backspace, mesmo que caia numa tecla vizinha (p. ex. Enter). Usa o atraso de toque duplo acima como janela.</string>
+    <string name="d361_backspace_sticky_summary">Ao apagar vários caracteres rapidamente, o Backspace captura cada vez mais também os toques que escorregam para uma tecla vizinha. O Enter fica protegido desde o primeiro Backspace. Usa o atraso de toque duplo acima como janela.</string>
     <string name="d401_cursor_control_title">Gesto de controle do cursor</string>
     <string name="d401_cursor_control_summary">Mantenha pressionada a barra de espaço para mover o cursor arrastando; fique parado para passar à seleção de texto.</string>
     <string name="d19_surface_swipe_title">Deslizar para mudar de página do teclado</string>

@@ -50,6 +50,7 @@ import de.froehlichmedia.adaptkey.theme.SkinResolver
 import de.froehlichmedia.adaptkey.touch.AmbiguityBands
 import de.froehlichmedia.adaptkey.touch.AmbiguityResult
 import de.froehlichmedia.adaptkey.touch.KeyBox
+import de.froehlichmedia.adaptkey.touch.MistapCorrectionTracker
 import de.froehlichmedia.adaptkey.touch.OffsetModel
 import de.froehlichmedia.adaptkey.touch.TapAmbiguity
 import de.froehlichmedia.adaptkey.touch.TypingPattern
@@ -440,6 +441,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
     var offsetModel: OffsetModel? = null
         set(value) {
             field = value
+            // D-702: a tap recorded into the previous model must not be taken out of the new one.
+            mistapTracker.reset()
             installSeedAnchors()
         }
 
@@ -1046,11 +1049,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
     // only, so a stale true can never leak into another key's tap.
     private var backspaceHoldFired = false
     
-    // D-361: when a Backspace tap/repeat tick last actually happened - resolveKey() consults this to
-    // decide whether the sticky zone below is currently active. 0 (never happened this session) is
-    // deliberately far enough in the past that SystemClock.uptimeMillis() - 0 always exceeds any realistic
-    // backspaceStickyDelayMs.
-    private var lastBackspaceActivationAtMs = 0L
+    // D-361 / D-702: how far Backspace currently reaches into its neighbour keys - resolveKey() consults this.
+    private val stickyBackspaceZone = StickyBackspaceZone()
     
     private var downX = 0f
     private var downY = 0f
@@ -1080,6 +1080,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
     
     private var parkedPress: ParkedPress? = null
     private var pressDownAtMs = 0L
+    
+    // D-702: recognises a mistap that is corrected at once.
+    private val mistapTracker = MistapCorrectionTracker()
     
     /**
      * D-539: whether this field session has demonstrably lost touch UPs (any recovery fired). While
@@ -2411,6 +2414,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
                         val tapY = downY
                         val ambiguity = pendingAmbiguity
                         val weight = pendingRecordWeight
+                        forgetCorrectedMistap(key)
                         longPressHandler.post { onKeyListener?.onKey(key, tapX, tapY, ambiguity, weight) }
                     } else if (key != null) {
                         logTouch(
@@ -2542,6 +2546,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
                         val tapY = downY
                         val ambiguity = pendingAmbiguity
                         val weight = pendingRecordWeight
+                        forgetCorrectedMistap(key)
                         longPressHandler.post { onKeyListener?.onKey(key, tapX, tapY, ambiguity, weight) }
                     } else {
                         // D-07 restored (D-631): a release whose press repeated acts on nothing beyond the
@@ -2575,6 +2580,35 @@ class AdaptKeyboardView @JvmOverloads constructor(
             }
         }
         return super.onTouchEvent(event)
+    }
+    
+    /**
+     * D-702: feeds the tap that is just being committed to [mistapTracker] and takes an earlier tap out of the touch
+     * model when this one corrects it. Must run before the next press overwrites the pending tap data.
+     *
+     * @param key the key being committed
+     */
+    private fun forgetCorrectedMistap(key: Key) {
+        if (key.code == KeyCode.DELETE) {
+            mistapTracker.onBackspaceTap()
+            return
+        }
+        val rect = keyRects.firstOrNull { it.first.id == key.id }?.second
+        if (key.code != KeyCode.CHAR || rect == null) {
+            return
+        }
+        val tap = MistapCorrectionTracker.Tap(key.id, rect.centerX(), rect.centerY(), downX, downY, pendingRecordWeight, pendingRecordSize)
+        val mistap = mistapTracker.onCharTap(tap, pressDownAtMs, ::areNeighbours) ?: return
+        offsetModel?.unrecord(mistap.id, mistap.centerX, mistap.centerY, mistap.x, mistap.y, mistap.weight, mistap.size)
+        logTouch("mistapForgotten: key=${mistap.id} correctedTo=${key.id} weight=${mistap.weight}")
+    }
+    
+    /** Whether the keys with the ids [first] and [second] touch each other, diagonally included. */
+    private fun areNeighbours(first: String, second: String): Boolean {
+        val a = keyRects.firstOrNull { it.first.id == first }?.second ?: return false
+        val b = keyRects.firstOrNull { it.first.id == second }?.second ?: return false
+        val tolerance = gapPx * 2f
+        return a.left - tolerance <= b.right && b.left <= a.right + tolerance && a.top - tolerance <= b.bottom && b.top <= a.bottom + tolerance
     }
     
     /**
@@ -2622,6 +2656,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
             val tapY = downY
             val ambiguity = pendingAmbiguity
             val weight = pendingRecordWeight
+            forgetCorrectedMistap(key)
             longPressHandler.post { onKeyListener?.onKey(key, tapX, tapY, ambiguity, weight) }
         }
     }
@@ -2680,8 +2715,16 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // resolved below) can never leave the previous stream's identity behind.
         touchTracker.onDown(pointerId)
         pressDownAtMs = SystemClock.uptimeMillis()
+        val nowMs = pressDownAtMs
+        val stickyLevel = if (stickyBackspaceZone.isOpen(nowMs, backspaceStickyDelayMs)) stickyBackspaceZone.level else null
         val resolved = resolveKey(x, y) ?: return
         val (key, rect) = resolved
+        mistapTracker.onPress()
+        when {
+            resolved.redirectedFrom != null -> stickyBackspaceZone.onRedirectedTap(nowMs)
+            key.code == KeyCode.DELETE -> stickyBackspaceZone.onBackspaceTap(nowMs, backspaceStickyDelayMs)
+            else -> stickyBackspaceZone.onOtherKey()
+        }
         // D-184: this exact key is still showing its previous tap's flash - force one off-frame
         // so the new press reads as a distinct second blink instead of a continuation of the first.
         if (flashKey === key) {
@@ -2722,8 +2765,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // drift from repeated space mistaps.
         // D-474: nor while the user has switched touch-zone learning off.
         // D-669: nor while the focused field is incognito-effective (the per-field freeze).
+        // D-702: nor for a tap the sticky zone took from a neighbour key.
         pendingRecordSize = contactSize
-        pendingRecordWeight = if (touchLearningEnabled && touchLearningFieldAllowed && pendingAmbiguity.kind == TapAmbiguity.NONE) {
+        pendingRecordWeight = if (touchLearningEnabled && touchLearningFieldAllowed && pendingAmbiguity.kind == TapAmbiguity.NONE && resolved.redirectedFrom == null) {
             offsetModel?.record(
                 key.id,
                 rect.centerX(),
@@ -2744,7 +2788,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
             "rawTap: key=${key.id} x=$x y=$y centerX=${rect.centerX()} " +
                 "centerY=${rect.centerY()} halfWidth=${rect.width() / 2f} halfHeight=${rect.height() / 2f} " +
                 "ambiguity=${pendingAmbiguity.kind}" +
-                (pendingAmbiguity.inferredChar?.let { " inferredChar=$it" } ?: "")
+                (pendingAmbiguity.inferredChar?.let { " inferredChar=$it" } ?: "") +
+                (stickyLevel?.let { " stickyLevel=$it" } ?: "") +
+                (resolved.redirectedFrom?.let { " redirectedFrom=$it" } ?: "")
         )
         scheduleLongPress(key)
         // D-516/G-09: a stroke starting on a letter key of the letters surface is a
@@ -2765,8 +2811,6 @@ class AdaptKeyboardView @JvmOverloads constructor(
         }
         // D-07: holding the backspace key starts an accelerating repeat delete.
         if (key.code == KeyCode.DELETE) {
-            // D-361: (re-)arms the sticky zone for whatever comes next.
-            lastBackspaceActivationAtMs = SystemClock.uptimeMillis()
             scheduleBackspaceRepeat()
         }
     }
@@ -3682,9 +3726,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 // D-631: the release-suppression flag - unlike backspaceRepeated above, this one must
                 // survive cancelBackspaceRepeat()'s reset (see its own KDoc).
                 backspaceHoldFired = true
-                // D-361: a still-active hold keeps the sticky zone freshly armed too, so releasing right at
-                // the end of a fast hold and immediately re-tapping still benefits from it.
-                lastBackspaceActivationAtMs = SystemClock.uptimeMillis()
+                // D-361 / D-702: a still-active hold keeps the time window open, but the zone starts small again.
+                stickyBackspaceZone.onHoldTick(SystemClock.uptimeMillis())
                 // D-31: the service deletes and returns the delay before the next repeat (char/word phase).
                 val next = onBackspaceRepeatListener?.onBackspaceRepeat(backspaceStep) ?: return
                 backspaceStep++
@@ -3959,6 +4002,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * @param reason why the stroke is being ended (logged verbatim; the park path passes its own)
      */
     fun resetGlideStroke(reason: String = "field_reset") {
+        mistapTracker.reset()
         if (glideController.hasStroke) {
             val summary = glideController.strokeSummary()
             val claimed = glideController.claimed
@@ -4316,7 +4360,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * gap all the way to Backspace's own edge - and test that directly, so a tap landing anywhere in the gap
      * is already unambiguously claimed before the offset model ever gets a chance to pull it elsewhere.
      */
-    private fun isWithinBackspaceStickyZone(backspace: RectF, neighbor: RectF, x: Float, y: Float): Boolean {
+    private fun isWithinBackspaceStickyZone(backspace: RectF, neighbor: RectF, fraction: Float, x: Float, y: Float): Boolean {
         val tolerance = gapPx * 1.5f + dp(extraSpaceAboveSpaceRowDp.toFloat()) + dp(extraSpaceBelowNumberRowDp.toFloat())
         val overlapsHorizontally = neighbor.right > backspace.left && neighbor.left < backspace.right
         val overlapsVertically = neighbor.bottom > backspace.top && neighbor.top < backspace.bottom
@@ -4324,26 +4368,34 @@ class AdaptKeyboardView @JvmOverloads constructor(
             overlapsHorizontally && abs(neighbor.bottom - backspace.top) <= tolerance -> {
                 // Neighbour sits above Backspace: its own near (bottom) portion, plus the whole gap down to
                 // Backspace's own top edge.
-                val zoneTop = neighbor.bottom - neighbor.height() * BACKSPACE_STICKY_ZONE_FRACTION
+                val zoneTop = neighbor.bottom - neighbor.height() * fraction
                 x in neighbor.left..neighbor.right && y in zoneTop..backspace.top
             }
             overlapsHorizontally && abs(neighbor.top - backspace.bottom) <= tolerance -> {
-                val zoneBottom = neighbor.top + neighbor.height() * BACKSPACE_STICKY_ZONE_FRACTION
+                val zoneBottom = neighbor.top + neighbor.height() * fraction
                 x in neighbor.left..neighbor.right && y in backspace.bottom..zoneBottom
             }
             overlapsVertically && abs(neighbor.right - backspace.left) <= tolerance -> {
-                val zoneLeft = neighbor.right - neighbor.width() * BACKSPACE_STICKY_ZONE_FRACTION
+                val zoneLeft = neighbor.right - neighbor.width() * fraction
                 y in neighbor.top..neighbor.bottom && x in zoneLeft..backspace.left
             }
             overlapsVertically && abs(neighbor.left - backspace.right) <= tolerance -> {
-                val zoneRight = neighbor.left + neighbor.width() * BACKSPACE_STICKY_ZONE_FRACTION
+                val zoneRight = neighbor.left + neighbor.width() * fraction
                 y in neighbor.top..neighbor.bottom && x in backspace.right..zoneRight
             }
             else -> false
         }
     }
     
-    private fun resolveKey(x: Float, y: Float): Pair<Key, RectF>? {
+    /**
+     * The key a tap was given to.
+     *
+     * @property redirectedFrom D-702: the id of the key the tap would have gone to without the sticky zone of Backspace,
+     *           or null when the zone did not change the outcome
+     */
+    private data class ResolvedKey(val key: Key, val rect: RectF, val redirectedFrom: String? = null)
+    
+    private fun resolveKey(x: Float, y: Float): ResolvedKey? {
         if (keyRects.isEmpty()) {
             return null
         }
@@ -4353,22 +4405,30 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // also matches the space key's own extended zone (isWithinSpaceHitZone), not just its drawn rect.
         val spaceHit = keyRects.firstOrNull { it.first.code == KeyCode.SPACE && isWithinSpaceHitZone(it.second, x, y) }
         if (spaceHit != null) {
-            return spaceHit
+            return ResolvedKey(spaceHit.first, spaceHit.second)
         }
+        val regular = resolveRegularKey(x, y)
         // D-361: right after fast Backspace activity, a tap landing in the near portion of whichever key
-        // currently sits next to Backspace resolves to Backspace itself instead - checked before the offset
-        // model so it is not diluted by a neighbour's own learned drift.
-        if (backspaceStickyEnabled) {
+        // currently sits next to Backspace resolves to Backspace itself instead, whatever the offset model says.
+        // D-702: that portion grows with the series, see StickyBackspaceZone.
+        if (backspaceStickyEnabled && regular?.first?.code != KeyCode.DELETE) {
             val backspaceEntry = keyRects.firstOrNull { it.first.code == KeyCode.DELETE }
-            if (backspaceEntry != null && SystemClock.uptimeMillis() - lastBackspaceActivationAtMs <= backspaceStickyDelayMs) {
-                val stickyHit = keyRects.any { (key, rect) ->
-                    key.code != KeyCode.DELETE && isWithinBackspaceStickyZone(backspaceEntry.second, rect, x, y)
+            if (backspaceEntry != null) {
+                val nowMs = SystemClock.uptimeMillis()
+                val stickyHit = keyRects.firstOrNull { (key, rect) ->
+                    val fraction = stickyBackspaceZone.fractionFor(key.code == KeyCode.ENTER, nowMs, backspaceStickyDelayMs)
+                    key.code != KeyCode.DELETE && fraction > 0f && isWithinBackspaceStickyZone(backspaceEntry.second, rect, fraction, x, y)
                 }
-                if (stickyHit) {
-                    return backspaceEntry
+                if (stickyHit != null) {
+                    return ResolvedKey(backspaceEntry.first, backspaceEntry.second, redirectedFrom = (regular ?: stickyHit).first.id)
                 }
             }
         }
+        return regular?.let { ResolvedKey(it.first, it.second) }
+    }
+    
+    /** The key a tap goes to without the special treatment of the space bar and of Backspace. */
+    private fun resolveRegularKey(x: Float, y: Float): Pair<Key, RectF>? {
         val model = offsetModel
         if (model != null) {
             val candidates = keyRects.map { (key, rect) -> resolveCandidateFor(key, rect) }
@@ -4497,12 +4557,6 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // all along (CHAR keys), but their D-235-tight seeds lost their outward edges to these
         // neighbours' bare wide-default Gaussians.
         private val SEEDED_FUNCTION_KEYS = listOf(KeyCode.SHIFT, KeyCode.DELETE, KeyCode.SYMBOL, KeyCode.EMOJI, KeyCode.ENTER)
-
-        // D-361: how far isWithinBackspaceStickyZone() reaches into an adjacent key's own near side while
-        // the sticky window is active. D-361-followup (v5): widened from 0.35 - real device feedback ("klebt
-        // mir noch nicht weit genug") once the (separate, more serious) vertical-tolerance bug right above
-        // was fixed too - still a considered value, not device-re-tuned beyond that one report.
-        private const val BACKSPACE_STICKY_ZONE_FRACTION = 0.45f
         
         // D-260: the maximum share of a row's own height the space key's touch zone may extend downward
         // into the reclaimable part of the bottom gesture inset (setSpaceTouchExtension()'s own cap,

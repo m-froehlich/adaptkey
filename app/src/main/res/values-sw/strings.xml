@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Upana wa ziada wa Backspace</string>
     <string name="c01_backspace_summary">Nyongeza ya asilimia, iliyochukuliwa kutoka vitufe jirani (L-04).</string>
     <string name="d361_backspace_sticky_title">Backspace inayogandana</string>
-    <string name="d361_backspace_sticky_summary">Mguso wa haraka mwingine mara tu baada ya Backspace hubaki Backspace, hata ukiangukia kitufe jirani (mf. Enter). Hutumia ucheleweshaji wa mguso maradufu hapo juu kama dirisha.</string>
+    <string name="d361_backspace_sticky_summary">Unapofuta herufi kadhaa kwa haraka, Backspace huzidi kupokea pia miguso inayoteleza kwenye kitufe jirani. Enter inalindwa tangu Backspace ya kwanza. Hutumia ucheleweshaji wa mguso maradufu hapo juu kama dirisha.</string>
     <string name="d401_cursor_control_title">Ishara ya kudhibiti kielekezi</string>
     <string name="d401_cursor_control_summary">Bonyeza kwa muda mrefu upau wa nafasi ili kusogeza kielekezi kwa kuburuta; tulia ili kubadilisha kwenda uteuzi wa maandishi.</string>
     <string name="d19_surface_swipe_title">Telezesha ili kubadilisha kurasa za kibodi</string>

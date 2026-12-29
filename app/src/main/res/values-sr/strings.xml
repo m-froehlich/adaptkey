@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Додатна ширина тастера Backspace</string>
     <string name="c01_backspace_summary">Постотни додатак, узет од суседних тастера (L-04).</string>
     <string name="d361_backspace_sticky_title">Лепљиви Backspace</string>
-    <string name="d361_backspace_sticky_summary">Брзи нови додир одмах након Backspace-а остаје Backspace, чак и ако падне на суседни тастер (нпр. Enter). Као временски прозор користи горње кашњење двоструког додира.</string>
+    <string name="d361_backspace_sticky_summary">Када брзо бришете више знакова, Backspace све више преузима и додире који склизну на суседни тастер. Enter је заштићен већ од првог Backspace-а. Као временски прозор користи горње кашњење двоструког додира.</string>
     <string name="d401_cursor_control_title">Гест управљања показивачем</string>
     <string name="d401_cursor_control_summary">Дуго притисните размакницу да бисте померали показивач повлачењем; останите мирни да бисте прешли на одабир текста.</string>
     <string name="d19_surface_swipe_title">Превлачење за промену страница тастатуре</string>

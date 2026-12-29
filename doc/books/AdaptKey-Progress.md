@@ -786,7 +786,7 @@ its note lives under Older Rounds). Never read this section in full - locate per
   chips, also in real e-mail fields. No new strings or settings. Tests: `EmailAddressRoboTest`, `EmailTokenPolicyTest`, `AddressLeadTest`.
   Plan `inline-email-addresses.md`, Spec E-02.
 
-- **D-611 [Noun Curve Split] - IMPLEMENTED (§720), not yet device-confirmed:** `CorrectionConfidence.Nominal` tells nouns from names; a
+- **D-611 [Noun Curve Split] - IMPLEMENTED (§721, 1.6.35), not yet device-confirmed:** `CorrectionConfidence.Nominal` tells nouns from names; a
   noun has the reference 100 for a single slip, names keep 2000, so do two edits and splits. German pack 81. To check on the device: rare
   nouns correct silently at Medium ("pfedfer" to "Pfeffer"), "Virhin" never becomes "Virgin", first names are not a nuisance. Then 25.
   Plan `plain-noun-noise-purge.md`.
@@ -795,6 +795,12 @@ its note lives under Older Rounds). Never read this section in full - locate per
   with an installed bridge, `BridgeUi.updateCards` chooses between it and `view_bridge_hint.xml`. `ButtonRole` gives the buttons of
   `LanguagePacksActivity` and `Tier3ModelActivity` their look. "Get" is now "Get with <app>", an update "Update". Removing the model asks first.
   `d679_note` and `c06_model_remove` are gone, 3 new strings x 32 locales. Tests: `BridgeRoboTest`, `Tier3ModelStatusRoboTest`. Spec §30.
+
+- **D-702 [Apostrophe Seed and Growing Sticky Zone] - RESOLVED (1.6.34), device impression good 2026-12-29, start values to be tuned if longer use asks for it:** `PatternSeed` gives `c:'` a
+  narrow seed without a shift, which also caps an already learned zone. `StickyBackspaceZone` holds the growing zone of Backspace,
+  `resolveKey` in `AdaptKeyboardView` asks it after the touch model. `MistapCorrectionTracker` finds a mistap that is corrected at once,
+  `OffsetModel.unrecord` takes it back. Setting text changed in 32 locales, no new settings. Tests: `StickyBackspaceZoneTest`,
+  `StickyBackspaceRoboTest`, `MistapCorrectionTrackerTest`. Plan `apostrophe-and-sticky-backspace.md`, Spec L-04 and T-03.
 
 - **D-684 [Multilingual Typing (DE+EN)] - RESOLVED (1.6.32), device-confirmed 2026-12-28:** the setting "Fremdsprachige Wörter" with the levels
   Korrigieren, Akzeptieren (default, as before) and Vorschlagen, and one chip from a chosen second language in third place (spec §59).

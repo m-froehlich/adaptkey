@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Dodatna širina tipke Backspace</string>
     <string name="c01_backspace_summary">Postotni dodatak, uzet od susjednih tipki (L-04).</string>
     <string name="d361_backspace_sticky_title">Ljepljivi Backspace</string>
-    <string name="d361_backspace_sticky_summary">Brzi novi dodir odmah nakon Backspacea ostaje Backspace, čak i ako padne na susjednu tipku (npr. Enter). Kao vremenski prozor koristi gornje kašnjenje dvostrukog dodira.</string>
+    <string name="d361_backspace_sticky_summary">Kada brzo brišete više znakova, Backspace sve više preuzima i dodire koji skliznu na susjednu tipku. Enter je zaštićen već od prvog Backspacea. Kao vremenski prozor koristi gornje kašnjenje dvostrukog dodira.</string>
     <string name="d401_cursor_control_title">Gesta upravljanja pokazivačem</string>
     <string name="d401_cursor_control_summary">Dugo pritisnite razmaknicu da biste pomicali pokazivač povlačenjem; ostanite mirni da biste prešli na odabir teksta.</string>
     <string name="d19_surface_swipe_title">Prevlačenje za promjenu stranica tipkovnice</string>

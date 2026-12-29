@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Lățime suplimentară pentru Backspace</string>
     <string name="c01_backspace_summary">Adaos procentual, luat de la tastele vecine (L-04).</string>
     <string name="d361_backspace_sticky_title">Backspace lipicios</string>
-    <string name="d361_backspace_sticky_summary">O nouă atingere rapidă imediat după Backspace rămâne Backspace, chiar dacă nimerește o tastă vecină (de ex. Enter). Folosește ca fereastră întârzierea dublei atingeri de mai sus.</string>
+    <string name="d361_backspace_sticky_summary">Când ștergi rapid mai multe caractere, Backspace preia tot mai mult și atingerile care alunecă pe o tastă vecină. Enter este protejat încă de la primul Backspace. Folosește ca fereastră întârzierea dublei atingeri de mai sus.</string>
     <string name="d401_cursor_control_title">Gest de control al cursorului</string>
     <string name="d401_cursor_control_summary">Apasă lung bara de spațiu ca să muți cursorul prin tragere; stai nemișcat ca să treci la selectarea textului.</string>
     <string name="d19_surface_swipe_title">Glisare pentru schimbarea paginii tastaturii</string>

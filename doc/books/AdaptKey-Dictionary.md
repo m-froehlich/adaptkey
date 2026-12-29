@@ -236,4 +236,4 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
 - **Changed,** as pack version 81: 179 names and English words such as "Duke", "Osiris" and "Traffic" became PROPER_NOUN. Nothing was deleted.
 - **How:** read all nouns from frequency 50 on that only one lexicon knows, whose meaning in Wiktionary describes a name, or that are English words
   too. The choice is in `scratchpad/d611_third.py`.
-- **Result:** about 1 % left in a sample of 500 per band. With that the noun penalty of autocorrect could be lowered, see History §720.
+- **Result:** about 1 % left in a sample of 500 per band. With that the noun penalty of autocorrect could be lowered, see History §721.
