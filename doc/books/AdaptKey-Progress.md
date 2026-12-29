@@ -788,7 +788,7 @@ its note lives under Older Rounds). Never read this section in full - locate per
 
 - **D-611 [Noun Curve Split] - IMPLEMENTED (§720), not yet device-confirmed:** `CorrectionConfidence.Nominal` tells nouns from names; a
   noun has the reference 100 for a single slip, names keep 2000, so do two edits and splits. German pack 81. To check on the device: rare
-  nouns correct silently at Medium ("pfefver" to "Pfeffer"), "Virhin" stays a chip, first names are not a nuisance. Then 25.
+  nouns correct silently at Medium ("pfedfer" to "Pfeffer"), "Virhin" never becomes "Virgin", first names are not a nuisance. Then 25.
   Plan `plain-noun-noise-purge.md`.
 
 - **D-701 [Download Card and Button Roles] - RESOLVED (1.6.33), device-confirmed 2026-12-29:** `view_bridge_info.xml` is the card shown
