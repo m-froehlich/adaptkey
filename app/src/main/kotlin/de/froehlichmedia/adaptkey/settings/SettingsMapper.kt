@@ -38,6 +38,7 @@ data class RawSettings(
     val highlightEnabled: Boolean = SuggestionConfig().highlightEnabled,
     val highlightColor: Int = SuggestionConfig.DEFAULT_HIGHLIGHT_COLOR,
     val showVerbatimChip: Boolean = SuggestionConfig().showVerbatimChip,
+    val showEmojiChips: Boolean = SuggestionConfig().showEmojiChips,
     val llmEnabled: Boolean = true,
     val proofreadShowsOriginal: Boolean = true,
     val showNumberRow: Boolean = true,
@@ -255,7 +256,8 @@ object SettingsMapper {
             reSortDelayMs = raw.reSortDelayMs.coerceIn(MIN_RESORT_DELAY_MS, MAX_RESORT_DELAY_MS),
             highlightEnabled = raw.highlightEnabled,
             highlightColor = raw.highlightColor,
-            showVerbatimChip = raw.showVerbatimChip
+            showVerbatimChip = raw.showVerbatimChip,
+            showEmojiChips = raw.showEmojiChips
         )
     }
     

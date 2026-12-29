@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Dlhé stlačenie Shiftu pre Caps Lock</string>
     <string name="d89_f33_desc">Podržte Shift o chvíľu dlhšie ako pri klepnutí a zamknete ho, namiesto toho, aby ste ho držali celú vetu alebo klepali pred každým písmenom.</string>
     <string name="d89_f35_title">Takmer 4 000 prehľadávateľných emoji</string>
-    <string name="d89_f35_desc">Kompletný oficiálny súbor emoji (3 963 emoji) v deviatich kategóriách - vyhľadávanie po nemecky a anglicky, stačí do panelu napísať slovo. Obľúbené sa budujú z používania: často používané emoji sa posúvajú dopredu, zriedka používané dozadu, vaša šestka najlepších nikdy nevyprší a dlhé stlačenie po potvrdení zmaže položku. Na karte 👋 prepínač ofarbí celú mriežku vaším zvoleným odtieňom pleti - a voľba zostane zapamätaná.</string>
+    <string name="d89_f35_desc">Kompletný oficiálny súbor emoji (3 963 emoji) v deviatich kategóriách - vyhľadávanie po anglicky a vo všetkých nainštalovaných jazykoch, stačí do panelu napísať slovo. Obľúbené sa budujú z používania: často používané emoji sa posúvajú dopredu, zriedka používané dozadu, vaša šestka najlepších nikdy nevyprší a dlhé stlačenie po potvrdení zmaže položku. Na karte 👋 prepínač ofarbí celú mriežku vaším zvoleným odtieňom pleti - a voľba zostane zapamätaná.</string>
     <string name="d89_f36_title">Presné ovládanie kurzora a výberu</string>
     <string name="d89_f36_desc">Dlho stlačte medzerník a presuňte kurzor presne tam, kam chcete; podržte o chvíľu dlhšie a začnete vyberať text — všetko bez opustenia klávesnice.</string>
     <string name="d89_f37_title">Nastaviteľná sila automatických opráv</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Ako horlivo sa oprava použije. Vypnuté: nič sa nikdy nemení potichu, len sa ponúkne ako klepnutie. Opatrné použije menej opráv automaticky, Agresívne viac.</string>
     <string name="d618_verbatim_chip_title">Čip „ako napísané“</string>
     <string name="d618_verbatim_chip_summary">Zobrazí čip „ako napísané“ ako prvý, keď má byť slovo poticho opravené - klepnutie zachová váš zápis (medzera sa pridá) a naučí klávesnicu slovo.</string>
+    <string name="d682_emoji_chips_title">Návrhy emoji</string>
+    <string name="d682_emoji_chips_summary">Ponúkne v lište návrhov vhodné emoji. Pred medzerou nahradí slovo, za medzerou sa vloží zaň.</string>
     <string name="d353_autocorrect_aggressiveness_off">Vypnuté</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Opatrné</string>
     <string name="d353_autocorrect_aggressiveness_medium">Stredné</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Tipy sa znovu zobrazia pri ďalšom spustení danej funkcie.</string>
     <string name="d619_tip_clipboard_chip">✨ Niečo skopírované? Váš text čaká na lište ako chip - klepnutím vložíte.</string>
     <string name="d620_tip_emoji_search_chip">✨ Hľadanie emoji: napíšte názov v paneli a objavia sa zodpovedajúce emoji.</string>
+    <string name="d682_tip_emoji_chip">✨ K vášmu slovu existuje emoji. Ťuknutím nahradí slovo; po medzere sa vloží zaň.</string>
     <string name="d621_tip_nextword_chip">✨ Lišta navrhuje vaše ďalšie slovo - stačí klepnúť.</string>
     <string name="d622_tip_language_chip">✨ Od teraz %1$s - AdaptKey nasledoval vašu zmenu jazyka. Prejdite po medzerníku na ručnú zmenu.</string>
     <string name="d623_tip_glide_chip">✨ To bol glide: váš ťah sa stal „%1$s“.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Vzhľad klávesnice sa stáva nastavením: klasický štýl AdaptKey alebo pohľad v duchu Gboard s mäkšími farbami, okrúhlejšími klávesami a akcentným Enterom — uplatnený na klávesy, rad návrhov, extra rad a panel emoji; pohľad Gboard sleduje tmavý režim systému.</string>
     <string name="d89_f44_title">Klávesa emoji v dolnom rade</string>
     <string name="d89_f44_desc">Hneď vedľa klávesy !?# nesie dolný rad stránky písmen vlastné tlačidlo emoji — predvolené zapnuté, prepnuteľné v nastaveniach.</string>
+    <string name="d89_f53_title">Vhodné emoji pri písaní</string>
+    <string name="d89_f53_desc">Napíšte „ďakujem“ a v lište návrhov sa objaví 🙏. Ťuknutím nahradí slovo; ak ste už napísali medzeru, vloží sa namiesto toho za slovo. Backspace nahradené slovo vráti. Dá sa vypnúť v nastaveniach.</string>
     <string name="d89_f45_title">Okamžité symboly na bodke a čiarke</string>
     <string name="d89_f45_desc">Rýchle prejdenie po klávese bodky či čiarky hneď otvorí jeho dlhé podržanie — dosuňte na symbol a zdvihnite prst, nech sa napíše, bez toho, aby sa do toho pletlo prehodenie stránok.</string>
     <string name="d89_f46_title">Polia hesiel sa nič neučia</string>

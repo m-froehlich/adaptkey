@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Dugi pritisak na Shift za Caps Lock</string>
     <string name="d89_f33_desc">Držite Shift trenutak dulje od dodira da biste ga zaključali, umjesto da ga držite tijekom cijele rečenice ili dodirujete prije svakog slova.</string>
     <string name="d89_f35_title">Skoro 4.000 pretraživih emojija</string>
-    <string name="d89_f35_desc">Kompletan službeni skup emojija (3.963 emojija) u devet kategorija - pretražuje se na njemačkom i engleskom tako da jednostavno ukucaš riječ u panel. Favoriti se grade od korištenja: često korišteni emojiji idu naprijed, rijetko korišteni natrag, tvojih prvih šest nikad ne istječe, a dugi pritisak briše unos nakon potvrde. U 👋 kartici prekidač boja cijelu mrežu u tvoj odabrani ton kože - i izbor ostaje zapamćen.</string>
+    <string name="d89_f35_desc">Kompletan službeni skup emojija (3.963 emojija) u devet kategorija - pretražuje se na engleskom i svim instaliranim jezicima tako da jednostavno ukucaš riječ u panel. Favoriti se grade od korištenja: često korišteni emojiji idu naprijed, rijetko korišteni natrag, tvojih prvih šest nikad ne istječe, a dugi pritisak briše unos nakon potvrde. U 👋 kartici prekidač boja cijelu mrežu u tvoj odabrani ton kože - i izbor ostaje zapamćen.</string>
     <string name="d89_f36_title">Precizno upravljanje pokazivačem i odabirom</string>
     <string name="d89_f36_desc">Dugo pritisnite razmaknicu da biste povukli pokazivač točno gdje želite; držite trenutak dulje da biste počeli birati tekst — sve bez napuštanja tipkovnice.</string>
     <string name="d89_f37_title">Podesiva jačina automatskog ispravka</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Koliko se revno ispravak primjenjuje. Isključeno: ništa se nikad ne mijenja tiho, samo se nudi kao dodir. Oprezno automatski primjenjuje manje ispravaka, Agresivno više.</string>
     <string name="d618_verbatim_chip_title">Čip „kao otkucano“</string>
     <string name="d618_verbatim_chip_summary">Prikazuje čip „kao otkucano“ kao prvi kad bi riječ bila tiho ispravljena - dodir zadržava vaš unos (dodaje se razmak) i uči tipkovnicu riječi.</string>
+    <string name="d682_emoji_chips_title">Prijedlozi emojija</string>
+    <string name="d682_emoji_chips_summary">Nudi odgovarajući emoji u traci s prijedlozima. Prije razmaka zamjenjuje riječ, a nakon razmaka dodaje se iza nje.</string>
     <string name="d353_autocorrect_aggressiveness_off">Isključeno</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Oprezno</string>
     <string name="d353_autocorrect_aggressiveness_medium">Srednje</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Savjeti će se ponovno prikazati pri sljedećem aktiviranju svake funkcije.</string>
     <string name="d619_tip_clipboard_chip">✨ Nešto kopirano? Vaš tekst čeka na traci prijedloga kao chip - dodirnite za lijepljenje.</string>
     <string name="d620_tip_emoji_search_chip">✨ Pretraga emojija: upišite naziv u panel i pojavit će se odgovarajući emojiji.</string>
+    <string name="d682_tip_emoji_chip">✨ Za vašu riječ postoji emoji. Dodir zamjenjuje riječ; nakon razmaka emoji se dodaje iza nje.</string>
     <string name="d621_tip_nextword_chip">✨ Traka prijedloga predlaže vašu sljedeću riječ - dovoljan je dodir.</string>
     <string name="d622_tip_language_chip">✨ Od sada %1$s - AdaptKey slijedio je vašu promjenu jezika. Prevucite po razmaku za ručnu promjenu.</string>
     <string name="d623_tip_glide_chip">✨ To je bio glide: vaš potez postao je „%1$s”.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Izgled tipkovnice postaje postavka: klasični AdaptKey stil ili izgled u duhu Gboard-a s mekšim bojama, zaobljenijim tipkama i akcentnim Enterom — primijenjen na tipke, redak prijedloga, dodatni redak i ploču s emotikonima; Gboard izgled prati tamnu temu sustava.</string>
     <string name="d89_f44_title">Tipka emotikona u donjem retku</string>
     <string name="d89_f44_desc">Odmah uz tipku !?# donji redak stranice slova nosi posebno dugme emotikona — zadano uključeno, promjenjivo u postavkama.</string>
+    <string name="d89_f53_title">Odgovarajući emoji dok pišete</string>
+    <string name="d89_f53_desc">Upišite „hvala“ i 🙏 se pojavi u traci s prijedlozima. Dodir zamjenjuje riječ; ako ste već upisali razmak, emoji se dodaje iza riječi. Backspace vraća zamijenjenu riječ. Može se isključiti u postavkama.</string>
     <string name="d89_f45_title">Trenutačni simboli na točki i zarezu</string>
     <string name="d89_f45_desc">Brz potez po tipci točke ili zareza odmah otvara njezin izbornik dugog pritiska — dovedite do simbola i pustite da se utipka, bez miješanja poteza stranica.</string>
     <string name="d89_f46_title">Polja lozinki ništa ne uče</string>

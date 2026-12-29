@@ -193,7 +193,11 @@ class SuggestionController(private val config: SuggestionConfig) {
         
         /** D-684: a word of the second language, see [SecondLanguageChip]. Inserted by the service, never ranked; a tap commits it as
          * shown and learns nothing. */
-        SECOND_LANGUAGE
+        SECOND_LANGUAGE,
+        
+        /** D-682: the emoji of the word at the caret, see [EmojiChipPlacement]. Inserted by the service, never ranked; a tap replaces an
+         * unfinished word and puts the emoji behind a finished one. */
+        EMOJI_CHIP
     }
     
     /**

@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Tekan lama Shift untuk Caps Lock</string>
     <string name="d89_f33_desc">Tahan Shift sedikit lebih lama daripada ketikan untuk menguncinya, dan bukannya menahannya sepanjang ayat atau mengetiknya sebelum setiap huruf.</string>
     <string name="d89_f35_title">Hampir 4,000 emoji yang boleh dicari</string>
-    <string name="d89_f35_desc">Set emoji rasmi yang lengkap (3,963 emoji) dalam sembilan kategori - boleh dicari dalam bahasa Jerman dan Inggeris hanya dengan menaip satu kata dalam panel. Kegemaran terbentuk daripada penggunaan: emoji yang kerap digunakan naik ke hadapan, yang jarang jatuh ke belakang, enam teratas anda tidak pernah luput, dan tekanan lama membuang entri selepas pengesahan. Dalam tab 👋 satu suis mewarnai keseluruhan grid dengan warna kulit pilihan anda - dan pilihan itu diingati.</string>
+    <string name="d89_f35_desc">Set emoji rasmi yang lengkap (3,963 emoji) dalam sembilan kategori - boleh dicari dalam bahasa Inggeris dan semua bahasa yang dipasang hanya dengan menaip satu kata dalam panel. Kegemaran terbentuk daripada penggunaan: emoji yang kerap digunakan naik ke hadapan, yang jarang jatuh ke belakang, enam teratas anda tidak pernah luput, dan tekanan lama membuang entri selepas pengesahan. Dalam tab 👋 satu suis mewarnai keseluruhan grid dengan warna kulit pilihan anda - dan pilihan itu diingati.</string>
     <string name="d89_f36_title">Kawalan kursor dan pilihan yang tepat</string>
     <string name="d89_f36_desc">Tekan lama bar ruang untuk menyeret kursor tepat ke tempat yang anda mahu; tahan sedikit lebih lama untuk mula memilih teks — semuanya tanpa meninggalkan papan kekunci.</string>
     <string name="d89_f37_title">Kekuatan pembetulan automatik yang boleh dilaraskan</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Betapa bersemangat pembetulan dikenakan. Mati: tiada apa yang pernah diubah secara senyap, hanya ditawarkan sebagai ketikan. Berhati-hati mengenakan lebih sedikit pembetulan secara automatik, Agresif lebih banyak.</string>
     <string name="d618_verbatim_chip_title">Cip „seperti ditaip“</string>
     <string name="d618_verbatim_chip_summary">Menunjukkan cip „seperti ditaip“ dahulu apabila perkataan akan dibetulkan secara senyap - mengetuknya mengekalkan input anda (ruang ditambah) dan mengajar perkataan itu kepada papan kekunci.</string>
+    <string name="d682_emoji_chips_title">Cadangan emoji</string>
+    <string name="d682_emoji_chips_summary">Menawarkan emoji yang sepadan dalam bar cadangan. Sebelum ruang, ia menggantikan perkataan; selepas ruang, ia ditambah di belakangnya.</string>
     <string name="d353_autocorrect_aggressiveness_off">Mati</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Berhati-hati</string>
     <string name="d353_autocorrect_aggressiveness_medium">Sederhana</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Tip akan dipaparkan lagi apabila setiap ciri dicetuskan pada kali berikutnya.</string>
     <string name="d619_tip_clipboard_chip">✨ Ada yang disalin? Teks anda menunggu di bar cadangan sebagai chip - sentuh untuk menampal.</string>
     <string name="d620_tip_emoji_search_chip">✨ Carian emoji: taip satu nama dalam panel dan emoji yang sepadan akan muncul.</string>
+    <string name="d682_tip_emoji_chip">✨ Ada emoji untuk perkataan anda. Ketikan menggantikan perkataan; selepas ruang, emoji ditambah di belakangnya.</string>
     <string name="d621_tip_nextword_chip">✨ Bar mencadangkan perkataan seterusnya anda - sentuh sahaja.</string>
     <string name="d622_tip_language_chip">✨ Mulai sekarang %1$s - AdaptKey mengikut pertukaran bahasa anda. Leret pada bar ruang untuk menukar secara manual.</string>
     <string name="d623_tip_glide_chip">✨ Itu ialah glide: leretan anda menjadi “%1$s”.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Rupa papan kekunci menjadi tetapan: gaya klasik AdaptKey atau rupa gaya Gboard dengan warna lebih lembut, kekunci lebih bulat dan Enter berwarna aksen — digunakan pada kekunci, bar cadangan, baris tambahan dan panel emoji; rupa Gboard mengikut mod gelap sistem anda.</string>
     <string name="d89_f44_title">Kekunci emoji di baris paling bawah</string>
     <string name="d89_f44_desc">Tepat di sebelah kekunci !?# baris paling bawah halaman huruf membawa butang emoji khusus — hidup secara lalai, boleh ditukar dalam tetapan.</string>
+    <string name="d89_f53_title">Emoji yang sepadan semasa menaip</string>
+    <string name="d89_f53_desc">Taip “tahniah” dan 🎉 muncul dalam bar cadangan. Ketikan menggantikan perkataan; jika ruang sudah ditaip, emoji ditambah di belakang perkataan. Backspace mengembalikan perkataan yang diganti. Boleh dimatikan dalam tetapan.</string>
     <string name="d89_f45_title">Simbol segera pada titik dan koma</string>
     <string name="d89_f45_desc">Leretan pantas pada kekunci titik atau koma membuka popup tekan-lamanya serta-merta — leret ke satu simbol dan angkat jari untuk menaipnya, tanpa leretan halaman ikut campur.</string>
     <string name="d89_f46_title">Medan kata laluan tidak mempelajari apa-apa</string>

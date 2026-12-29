@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Caps Lock için Shift\'e uzun basma</string>
     <string name="d89_f33_desc">Kilitlemek için Shift\'i bir dokunuştan biraz daha uzun tut; bütün bir cümle boyunca basılı tutmak ya da her harften önce dokunmak yerine.</string>
     <string name="d89_f35_title">Yaklaşık 4.000 aranabilir emoji</string>
-    <string name="d89_f35_desc">Resmi emoji setinin tamamı (3.963 emoji) dokuz kategoride - panele bir kelime yazarak Almanca ve İngilizce olarak aranır. Favoriler kullanımdan kendini kurar: sık kullanılan emojiler öne çıkar, az kullanılanlar geride kalır, ilk altınız asla sona ermez ve uzun bir basma onaydan sonra bir girişi siler. 👋 sekmesinde bir anahtar tüm ızgarayı seçtiğiniz ten rengine boyar - ve seçim hatırlanır.</string>
+    <string name="d89_f35_desc">Resmi emoji setinin tamamı (3.963 emoji) dokuz kategoride - panele bir kelime yazarak İngilizce ve yüklü tüm dillerde aranır. Favoriler kullanımdan kendini kurar: sık kullanılan emojiler öne çıkar, az kullanılanlar geride kalır, ilk altınız asla sona ermez ve uzun bir basma onaydan sonra bir girişi siler. 👋 sekmesinde bir anahtar tüm ızgarayı seçtiğiniz ten rengine boyar - ve seçim hatırlanır.</string>
     <string name="d89_f36_title">Hassas imleç ve seçim kontrolü</string>
     <string name="d89_f36_desc">İmleci tam istediğin yere sürüklemek için boşluk çubuğuna uzun bas; metin seçmeye başlamak için biraz daha basılı tut — hepsi klavyeden ayrılmadan.</string>
     <string name="d89_f37_title">Ayarlanabilir otomatik düzeltme gücü</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Bir düzeltmenin ne kadar hevesle uygulanacağı. Kapalı: hiçbir şey sessizce değiştirilmez, yalnızca dokunuşla sunulur. İhtiyatlı daha az düzeltmeyi otomatik uygular, Agresif daha fazlasını.</string>
     <string name="d618_verbatim_chip_title">„Yazıldığı gibi“ çipi</string>
     <string name="d618_verbatim_chip_summary">Kelime sessizce düzeltilecekse „yazıldığı gibi“ çipini önce gösterir - dokunmak yazdığınızı korur (boşluk eklenir) ve kelimeyi klavyeye öğretir.</string>
+    <string name="d682_emoji_chips_title">Emoji önerileri</string>
+    <string name="d682_emoji_chips_summary">Öneri çubuğunda uygun bir emoji sunar. Boşluktan önce kelimenin yerine geçer, boşluktan sonra arkasına eklenir.</string>
     <string name="d353_autocorrect_aggressiveness_off">Kapalı</string>
     <string name="d353_autocorrect_aggressiveness_cautious">İhtiyatlı</string>
     <string name="d353_autocorrect_aggressiveness_medium">Orta</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">İpuçları, her özellik bir sonraki kez devreye girdiğinde yeniden gösterilecek.</string>
     <string name="d619_tip_clipboard_chip">✨ Bir şey mi kopyaladınız? Metniniz çubukta çip olarak bekliyor - yapıştırmak için dokunun.</string>
     <string name="d620_tip_emoji_search_chip">✨ Emoji arama: panelde bir ad yazın, eşleşen emojiler görünür.</string>
+    <string name="d682_tip_emoji_chip">✨ Kelimeniz için bir emoji var. Dokununca kelimenin yerine geçer; boşluktan sonra arkasına eklenir.</string>
     <string name="d621_tip_nextword_chip">✨ Çubuk bir sonraki kelimenizi öneriyor - dokunmanız yeterli.</string>
     <string name="d622_tip_language_chip">✨ Artık %1$s - AdaptKey dil değişiminizi izledi. Elle değiştirmek için boşluk tuşuna kaydırın.</string>
     <string name="d623_tip_glide_chip">✨ Bu glide\'ydi: kaydırmanız “%1$s” oldu.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Klavyenin görünümü bir ayar olur: klasik AdaptKey stili veya daha yumuşak renkler, daha yuvarlak tuşlar ve vurgu renkli Enter ile Gboard tarzı bir görünüm — tuşlara, öneri çubuğuna, ekstra satıra ve emoji paneline uygulanır; Gboard görünümü sisteminizin koyu modunu izler.</string>
     <string name="d89_f44_title">Alt satırda bir emoji tuşu</string>
     <string name="d89_f44_desc">Tam !?# tuşunun yanında harfler sayfasının alt satırı adanmış bir emoji düğmesi taşır — varsayılan olarak açık, ayarlardan kapatılabilir.</string>
+    <string name="d89_f53_title">Yazarken uygun emoji</string>
+    <string name="d89_f53_desc">“Teşekkürler” yazın, öneri çubuğunda 🙏 görünür. Dokununca kelimenin yerine geçer; boşluğu zaten yazdıysanız emoji kelimenin arkasına eklenir. Backspace, değiştirilen kelimeyi geri getirir. Ayarlardan kapatılabilir.</string>
     <string name="d89_f45_title">Nokta ve virgülde anında semboller</string>
     <string name="d89_f45_desc">Nokta ya da virgül tuşunda hızlı bir kaydırma, onun uzun basış penceresini anında açar — sembol üzerine kaydırın ve yazması için parmağınızı kaldırın; sayfa kaydırması araya girmesin.</string>
     <string name="d89_f46_title">Parola alanları hiçbir şey öğrenmez</string>

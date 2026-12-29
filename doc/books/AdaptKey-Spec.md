@@ -1748,6 +1748,22 @@ the ordinary candidate search could find on its own. Unlike S-08's "Uhr", not ga
   Trigger-1 chip) - the glued remainder `"h"` is offered, with no leading space inserted (the `/` is already
   there), completing to `"km/h"`.
 
+### S-13 - Emoji of the Typed Word (D-682)
+When the word at the caret is a chip word of the active language, the bar offers its one emoji in third place, or at the end of a shorter
+bar; in a full bar the last word gives way (C-03). The space decides what a tap does:
+
+- Before the space, the emoji replaces the typed or glided word. The word is not learned. Backspace brings it back like a rejected
+  correction: at once, or with two fast taps if set so (D-348); then the first tap only deletes the emoji.
+- Directly behind a single space, the emoji is appended. The word in the text counts, also after a correction or a tap in the bar.
+
+No space follows the emoji, except before a following word. The use counts for the favorites, except in an incognito field.
+
+- The chip words are short curated lists in `emoji.tsv` (lines with `C`), one emoji per word; English is built in, every other language
+  brings them in its pack. Only the active language counts. Case does not matter, accents do. Serbian works in both scripts.
+- The emoji has the skin tone chosen in the panel.
+- No chip beside a pending correction, during a glide stroke, in the middle of a word, and in password, login, URL, e-mail address and
+  no-suggestions fields. Off with C-33.
+
 ### S-09 - Early Typo Recovery via Neighbour-Prefix Escalation (D-328)
 A single keyboard-neighbour typo early in a long word ("vetmut…" for "vermut…") is invisible to both the
 literal prefix scan (no shared prefix) and the full-token edit-distance search (still far out of budget while
@@ -3413,6 +3429,7 @@ Unconditionally excludes any content typed into a password field, regardless of 
 | C-30 | Record diagnostics in incognito fields (X-01, D-675) | On / Off | Off |
 | C-31 | Foreign words (§59, D-684) | Correct / Accept / Suggest | Accept |
 | C-32 | Second language (§59, D-684), shown at "Suggest" only | One of the installed languages | English, or the first other one if English is active |
+| C-33 | Emoji suggestions (S-13, D-682) | On / Off | On |
 
 Individual feature sections above also document domain-specific, non-configurable defaults (e.g. the
 calculator layout's fixed key weights) that intentionally are not exposed here.

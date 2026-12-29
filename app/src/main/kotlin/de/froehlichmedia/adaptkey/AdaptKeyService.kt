@@ -102,6 +102,7 @@ import de.froehlichmedia.adaptkey.dictionary.PendingLearnStore
 import de.froehlichmedia.adaptkey.dictionary.SplitResult
 import de.froehlichmedia.adaptkey.dictionary.SqliteDictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.TokenRepair
+import de.froehlichmedia.adaptkey.emoji.EmojiChipWords
 import de.froehlichmedia.adaptkey.emoji.EmojiDataset
 import de.froehlichmedia.adaptkey.emoji.EmojiDatasetLoader
 import de.froehlichmedia.adaptkey.emoji.EmojiKeywordLoader
@@ -216,6 +217,8 @@ import de.froehlichmedia.adaptkey.suggestion.SecondLanguageChip
 import de.froehlichmedia.adaptkey.suggestion.Suggestion
 import de.froehlichmedia.adaptkey.suggestion.SuggestionController
 import de.froehlichmedia.adaptkey.suggestion.SuggestionProvider
+import de.froehlichmedia.adaptkey.suggestion.EmojiChipPlacement
+import de.froehlichmedia.adaptkey.suggestion.EmojiReplacement
 import de.froehlichmedia.adaptkey.suggestion.SpeedUnitCompletion
 import de.froehlichmedia.adaptkey.suggestion.TimeCompletion
 import de.froehlichmedia.adaptkey.suggestion.TimePattern
@@ -695,6 +698,8 @@ class AdaptKeyService : InputMethodService() {
     )
     private val emojiTones by lazy { EmojiTones(emojiDataset.byCategory.values.flatten()) }
     private var emojiSearchResults: List<String> = emptyList()
+    // D-682: the chip words of the languages typed so far; a language is in here with null while it loads or if it has none.
+    private val emojiChipWords = HashMap<Language, EmojiChipWords?>()
     // D-317: whether the keyboard is currently capturing keystrokes into emojiSearchQuery instead of the
     // real InputConnection - see enterEmojiSearch()/exitEmojiSearch() for the listener-swap mechanism.
     private var emojiSearchActive = false
@@ -1023,6 +1028,8 @@ class AdaptKeyService : InputMethodService() {
     
     // A-07 post-commit autocorrect undo state, armed only for the keystroke directly after a commit.
     private var undoTyped: String? = null
+    // D-682: the word the last emoji chip replaced, for Backspace. Ends together with the other undo state.
+    private var emojiReplacement: EmojiReplacement? = null
     private var undoCommitted = ""
     private var undoDelimiter = ""
     // D-13: set when the armed undo would revert an A-05 split; undoing it then learns the rejoined word,
@@ -1810,6 +1817,7 @@ class AdaptKeyService : InputMethodService() {
         stores = newStores
         // D-703: a language pack may have changed.
         emojiSearcher.release()
+        emojiChipWords.clear()
         casusEngines.clear()
         // The next word prepares the new engine; a loaded model stays loaded.
         llmWarm = false
@@ -4993,6 +5001,15 @@ class AdaptKeyService : InputMethodService() {
             // sentence-ending mark IS the armed tail's own trailing character already (D-358 already made
             // the general undo-window logic below tolerate a punctuation delimiter directly, no space
             // required), so the ordinary A-07 handling right below already does the right thing on its own.
+            emojiReplacement?.let { replacement ->
+                if (key.code == KeyCode.DELETE) {
+                    if (undoEmojiReplacement(ic, replacement)) {
+                        return
+                    }
+                } else if (key.code != KeyCode.SPACE && key.code != KeyCode.ENTER) {
+                    emojiReplacement = null
+                }
+            }
             // A-07: a plain backspace tap immediately after an autocorrect commit restores the typed word.
             if (undoTyped != null) {
                 when (key.code) {
@@ -5782,7 +5799,8 @@ class AdaptKeyService : InputMethodService() {
                 llmDiffStart = if (candidate.word == choice && replaced != null) Tier3OriginMarking.diffStart(replaced, candidate.word) else -1
             )
         }
-        setSuggestionBarItems(chips)
+        // D-682: only for the finished stroke, as the word still changes during it.
+        setSuggestionBarItems(if (glideSessionActive) chips else withEmojiChip(chips))
         suggestionBar?.visibility = View.VISIBLE
     }
     
@@ -6415,6 +6433,10 @@ class AdaptKeyService : InputMethodService() {
         }
         keyboardView?.pendingSpaceIndicator = false
         ic.commitText(emoji, 1)
+        recordEmojiUse(emoji)
+    }
+    
+    private fun recordEmojiUse(emoji: String) {
         // D-666: the use feeds the favorites V2 counter (a first use enters invisible at count 1,
         // the second makes the entry visible) - the one list the panel keeps; the MRU recents and
         // their store are gone with this round.
@@ -10498,6 +10520,93 @@ class AdaptKeyService : InputMethodService() {
         return shown
     }
     
+    /** D-682: reads the chip words of [language] in the background. Until then its words have no chip. */
+    private fun loadEmojiChipWords(language: Language) {
+        if (language in emojiChipWords || emojiSearchExecutor.isShutdown) {
+            return
+        }
+        emojiChipWords[language] = null
+        val installed = stores
+        emojiSearchExecutor.execute {
+            val words = EmojiKeywordLoader.loadChipWords(this, language)
+            // Built here, as it takes a moment.
+            emojiTones
+            handler.post {
+                // A language pack that changed meanwhile has cleared the words; they are read anew with the next word.
+                if (stores === installed) {
+                    emojiChipWords[language] = words
+                    diag("AdaptKeySuggest") { "emojiChips: language=$language words=${words?.size}" }
+                }
+            }
+        }
+    }
+    
+    /**
+     * D-682: the emoji for the word at the caret, in the skin tone chosen in the panel: the word being typed or glided, or a finished one
+     * with a single space behind it. Not beside a pending correction, as the typed word is not the one that will stand there.
+     */
+    private fun emojiAtCaret(): String? {
+        val words = emojiChipWords[activeLanguage] ?: return null
+        val typed = glidePendingCommit?.word ?: composing.toString()
+        val base = if (typed.isEmpty()) {
+            if (!selectionCollapsed) {
+                return null
+            }
+            currentInputConnection?.getTextBeforeCursor(EMOJI_WORD_LOOKBACK, 0)?.let(words::emojiBehind)
+        } else if (composingCursor != composing.length || controller.pendingAutocorrect?.equals(typed, ignoreCase = true) == false) {
+            null
+        } else {
+            words.emojiFor(typed)
+        }
+        return base?.let { emojiTones.inTone(it, emojiTone) }
+    }
+    
+    /**
+     * D-682: a Backspace after an emoji chip has replaced a word.
+     *
+     * @param ic the current input connection
+     * @param replacement the replaced word
+     *
+     * @return whether the Backspace is done; otherwise it goes its ordinary way
+     */
+    private fun undoEmojiReplacement(ic: InputConnection, replacement: EmojiReplacement): Boolean {
+        val now = SystemClock.uptimeMillis()
+        val isSecondTap = now - lastBackspaceTime <= settings.doubleTapDelayMs
+        lastBackspaceTime = now
+        val text = ic.getTextBeforeCursor(replacement.lookback, 0)?.toString().orEmpty()
+        val emojiLength = if (replacement.isEmojiDeleted) 0 else replacement.emoji.length
+        when (replacement.step(text, settings.doubleTapBackspaceUndo, isSecondTap)) {
+            EmojiReplacement.Step.RESTORE -> {
+                emojiReplacement = null
+                ic.deleteSurroundingText(emojiLength, 0)
+                ic.commitText(replacement.word, 1)
+                clearSuggestions()
+            }
+            EmojiReplacement.Step.DELETE_EMOJI -> {
+                emojiReplacement = replacement.copy(isEmojiDeleted = true)
+                ic.deleteSurroundingText(emojiLength, 0)
+            }
+            EmojiReplacement.Step.ORDINARY -> return false
+            EmojiReplacement.Step.OVER -> {
+                emojiReplacement = null
+                return false
+            }
+        }
+        return true
+    }
+    
+    /** D-682: puts the emoji for the word at the caret into [items]. */
+    private fun withEmojiChip(items: List<SuggestionController.DisplayItem>): List<SuggestionController.DisplayItem> {
+        if (!config.showEmojiChips || isPasswordField || loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || addressActive) {
+            return items
+        }
+        loadEmojiChipWords(activeLanguage)
+        val emoji = emojiAtCaret() ?: return items
+        maybeArmEmojiChipTip()
+        val chip = SuggestionController.DisplayItem(text = emoji, kind = SuggestionController.Kind.EMOJI_CHIP, word = emoji)
+        return EmojiChipPlacement.insert(items, chip, config.maxSuggestions)
+    }
+    
     /** D-684: the language the bar may offer one word of; null if the word already goes to that language's dictionary. */
     private fun secondLanguageFor(choice: DictChoice): Language? {
         if (settings.foreignWordLevel != ForeignWordLevel.SUGGEST) {
@@ -10840,6 +10949,11 @@ class AdaptKeyService : InputMethodService() {
     /** D-684: the tip for the second language, armed when its first chip is shown; it appears with the next refresh. */
     private fun maybeArmSecondLanguageTip(language: Language) {
         maybeArmFeatureTip(FeatureTipId.SECOND_LANGUAGE, getString(R.string.d684_tip_second_language_chip, languageLabel(language)))
+    }
+    
+    /** D-682: the tip for the emoji chips, armed when the first one is shown; it appears with the next refresh. */
+    private fun maybeArmEmojiChipTip() {
+        maybeArmFeatureTip(FeatureTipId.EMOJI_CHIP, getString(R.string.d682_tip_emoji_chip))
     }
     
     /** D-624 / D-694: the mini-LLM tip, armed when it changes a word in the bar for the first time. It explains the amber letters. */
@@ -11190,7 +11304,7 @@ class AdaptKeyService : InputMethodService() {
         // real results (or an empty bar) once the deferred search completes (expensiveSuggestionPending is
         // cleared before the deferred refreshSuggestions re-enters, so this never shows alongside real
         // results, nor lingers after the search is done).
-        val withForeign = withSecondLanguage(withCompound)
+        val withForeign = withEmojiChip(withSecondLanguage(withCompound))
         val withLoading = if (withForeign.isEmpty() && expensiveSuggestionPending) {
             listOf(SuggestionController.DisplayItem(text = "…", kind = SuggestionController.Kind.LOADING, word = ""))
         } else {
@@ -11482,12 +11596,13 @@ class AdaptKeyService : InputMethodService() {
                 kind = SuggestionController.Kind.LEARNED,
                 word = words.justPromoted
             )
-            setSuggestionBarItems(listOf(chip) + controller.displayed())
+            setSuggestionBarItems(withEmojiChip(listOf(chip) + controller.displayed()))
             suggestionBar?.visibility = View.VISIBLE
             return
         }
         if (predictions.isEmpty()) {
             clearSuggestions()
+            setSuggestionBarItems(withEmojiChip(emptyList()))
             return
         }
         showSuggestions()
@@ -12631,6 +12746,36 @@ class AdaptKeyService : InputMethodService() {
                 armShiftForNextWord(ic)
             }
             
+            // D-682: the emoji takes the place of an unfinished word, which is not learned, and stands behind a finished one.
+            SuggestionController.Kind.EMOJI_CHIP -> {
+                if (emojiAtCaret() != item.word) {
+                    // The text has changed since the bar was filled.
+                    showSuggestions()
+                    return
+                }
+                if (composing.isEmpty()) {
+                    val glues = ic.getTextAfterCursor(1, 0)?.firstOrNull()?.isLetterOrDigit() == true
+                    ic.commitText(if (glues) "${item.word} " else item.word, 1)
+                } else {
+                    val word = glidePendingCommit?.word ?: composing.toString()
+                    glidePendingCommit = null
+                    glideFinalPass = null
+                    ic.commitText(item.word, 1)
+                    clearComposing()
+                    val before = ic.getTextBeforeCursor(EmojiReplacement.LOOKBACK + item.word.length, 0)?.toString().orEmpty()
+                    if (before.endsWith(item.word)) {
+                        emojiReplacement = EmojiReplacement(word, item.word, before.removeSuffix(item.word))
+                    }
+                }
+                pendingSuggestionSpace = false
+                notifySuggestionAccepted(item.word)
+                if (!incognitoEffective) {
+                    recordEmojiUse(item.word)
+                }
+                suppressNextReclaimSpaceReset = true
+                clearSuggestions()
+            }
+            
             // §38 (reverted from D-36 / D-60's commitText()): fires the editor's own native paste action
             // instead of committing the clipboard text directly, so an app whose paste handling does
             // something beyond plain text insertion (e.g. a notes app splitting pasted lines into separate
@@ -13566,6 +13711,7 @@ class AdaptKeyService : InputMethodService() {
     }
     
     private fun clearUndo() {
+        emojiReplacement = null
         undoTyped = null
         undoCommitted = ""
         undoDelimiter = ""
@@ -13727,7 +13873,8 @@ class AdaptKeyService : InputMethodService() {
             SuggestionController.Kind.VERBATIM,
             SuggestionController.Kind.COMPOUND,
             SuggestionController.Kind.AMBIGUOUS_CASE,
-            SuggestionController.Kind.SECOND_LANGUAGE
+            SuggestionController.Kind.SECOND_LANGUAGE,
+            SuggestionController.Kind.EMOJI_CHIP
         )
         
         // D-401-followup: the text-window size lineBoundsFor()/adjacentLineStart() request
@@ -13895,6 +14042,9 @@ class AdaptKeyService : InputMethodService() {
          * behaviour-identical for them.
          */
         private const val NEXT_WORD_LOOKBACK = 256
+        
+        // D-682: no word with an emoji is longer.
+        private const val EMOJI_WORD_LOOKBACK = 40
         
         // D-142: how far back to read for a login field's own value - generous enough for a realistic
         // email address or username, short enough to stay a cheap read.

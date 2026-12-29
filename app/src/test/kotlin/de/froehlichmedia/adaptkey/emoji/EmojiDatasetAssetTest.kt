@@ -145,13 +145,31 @@ class EmojiDatasetAssetTest {
         assertEquals("🇩🇰", first(Language.DANISH, "danmark"))
         assertEquals("☕", first(Language.SERBIAN, "кафа"))
         assertEquals("☕", first(Language.SERBIAN, "kafa"))
-        assertEquals("🤗", first(Language.GERMAN, "grusse"))
+        assertEquals("👋", first(Language.GERMAN, "grusse"))
         for (query in listOf("guten morgen", "ostern", "urlaub", "viel gluck", "scheisse")) {
             assertTrue(first(Language.GERMAN, query) != null, query)
         }
         for (query in listOf("nerd", "salute", "melting", "monocle", "collision", "good luck", "thank you")) {
             assertTrue(EmojiSearch.search(query, mapOf(english)).isNotEmpty(), query)
         }
+    }
+    
+    @Test
+    fun `every language has chip words, without those that mostly mean something else`() {
+        fun words(language: Language) = EmojiChipWords.parse(termFiles.getValue(language).lineSequence(), language)
+        
+        for ((language, text) in termFiles) {
+            assertTrue(text.lineSequence().count { it.startsWith("C\t") } >= 150, language.code)
+        }
+        val traps = mapOf(
+            Language.GERMAN to "die war hat was der ich du", Language.ENGLISH to "die war hat not up man", Language.SERBIAN to "тако када tako kada",
+            Language.GREEK to "πάντα", Language.DANISH to "får and tog", Language.FINNISH to "voi tuli", Language.ESTONIAN to "või tee"
+        )
+        for ((language, list) in traps) {
+            list.split(' ').forEach { assertEquals(null, words(language).emojiFor(it), "${language.code}: $it") }
+        }
+        assertEquals("👋", words(Language.GERMAN).emojiFor("Grüße"))
+        assertEquals("🙏", words(Language.FRENCH).emojiFor("Merci"))
     }
     
     @Test

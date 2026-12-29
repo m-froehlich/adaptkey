@@ -1,185 +1,105 @@
 # AdaptKey — Plan: Emoji Chips in the Suggestion Bar (D-682)
 
-**Status: OPEN — plan created 2026-12-23 (D-682) out of the planning chat of 2026-12-21/23. The
-design is complete; every behaviour call was delegated to the agent ("Ich verlasse mich deshalb
-komplett auf deine Empfehlungen") and is recorded in §2. No code yet — implementation starts on the
-user's Go, per the working rhythm of rounds with device confirmation.**
+**Status: OPEN — created 2026-12-23, revised 2026-12-29 after a check against the bundled data and the code. On the
+user's Go of the same day the lists of all languages, the app code and the tests were written, and the user confirmed the chips on the device,
+including the rule of decision 4, and approved the German and the English list. Open: the packs together with `multilingual-emoji-search.md`, version bump and History entry.**
 
-Origin: the Tier-2 gap-analysis row "Emoji chips in the suggestion bar" in
-`doc/analysis/feature-gap-vs-mainstream-keyboards.md` (Gboard/SwiftKey parity, effort S–M).
-What already exists: D-317's keyword index (`EmojiKeywordIndex` over `assets/emoji_keywords.tsv` —
-measured 721 KB, 3,963 lines, one `<emoji>\t<term1>|<term2>|...` pair per line, DE + EN terms merged
-into one flat lowercase list per emoji, tone variants as their own lines), the emoji panel's D-666
-reorg (favorites V2 with `recordUse`, the skin-tone switcher, search), and the suggestion bar's chip
-infrastructure (`SuggestionController`'s `Kind` model, pinned specials, V-01–V-04, D-657). What is
-missing: the INVERTED lookup (word → emoji) and the word-final trigger. This plan adds both.
+Origin: the Tier-2 row "Emoji chips in the suggestion bar" in `doc/analysis/feature-gap-vs-mainstream-keyboards.md`
+("useful", not "everyone expects it"). It rests on parity with Gboard and SwiftKey; there is no user request for it.
 
 ## 1. Motivation
 
-The panel delivers an emoji only after a mode switch (open panel, find, tap, return); Gboard and
-SwiftKey surface the fitting emoji as a chip in the suggestion bar at the moment the word is
-written — the cheapest possible path from "Grüße" to 😊. All data is already bundled (the promise
-stays untouched: no network, no new permission, CLDR keywords already attributed via `CREDITS.md`
-since D-664); only the lookup direction and the trigger are new.
+An emoji needs a mode switch today: open the panel, find it, tap, return. A chip offers the fitting emoji at the moment the
+word is written: "danke" → 🙏. It stays offline and needs no new permission.
 
-## 2. Decisions (user-delegated, adopted 2026-12-23)
+## 2. What the check of 2026-12-29 found
 
-1. **Trigger = exact whole-token keyword match on the composing word.** The currently composed
-   token, lowercased, must EQUAL a keyword in its entirety — case-insensitive in both directions,
-   never a prefix, never a substring, no Umlaut unfolding (typing "gruesse" never chips; the ü has
-   its own key). "Never mid-word" holds by construction: the chip appears with the last letter of
-   the matched word, never earlier. Tokens without any letter (digits, punctuation) never chip.
-   Glide-resolved words chip identically (the resolved token is the token; no special case).
-2. **DE + EN simultaneously, no language gating.** The D-317 index already merges both languages;
-   S-08's language gate exists because "Uhr" is a German word — emoji are language-neutral, so an
-   English hit during German typing ("cat" → 🐱) is wanted, not a cross-language leak.
-3. **Autocorrect targets never chip.** While an autocorrect replacement is pending (the S-06
-   verbatim state), no emoji chips at all. Exact matching makes this nearly free: the lookup runs
-   against what the user actually typed, never against the proposed replacement.
-4. **Max 2 chips, dataset order, no favorites boost in v1.** When a word maps to several emoji, at
-   most two are offered, in the dataset's own order (the same deterministic order D-317's search
-   returns matches in). The favorites ranking does not reorder them (v1 simplicity; revisit only if
-   device use shows real ambiguity pain).
-5. **Slot economy: lowest bar priority, appended after every word chip, never displacing.** Emoji
-   chips occupy only the C-03 restplatz: count = min(2, matches, free slots under C-03); at a full
-   bar they are suppressed entirely for that refresh. Never slot 1, never a reserved slot, never a
-   scroll-overflow zone (the D-173 question — secondary content stealing word slots — is answered
-   "no" for this feature without prejudging its own case). S-08/S-12/D-657 compete inside the word
-   slots themselves (no separate conflict); S-10 shows only on an empty bar (no conflict); V-03/V-04's
-   right-edge square is untouched.
-6. **Suppression cascade — the chips vanish whenever any of these holds:** a clipboard chip
-   (V-01/V-02 win outright; sensitive content + emoji = noise), the credential list (§12/P-06), a
-   bar takeover (D-488 blacklist / D-606 learned-caps confirmation), emoji-search mode (D-317's bar
-   shows search results only, and the capture buffer has no composing token anyway), a pending
-   autocorrect replacement (decision 3), a password field or a no-suggestions field (the D-650
-   field concept), and the setting being off (§3.5). Incognito-flagged fields (D-669) deliberately
-   KEEP the chips — the D-669 stance already keeps bundled-data suggestions and the V-01 chip — but
-   the tap skips the favorites write there (§3.4: no personal write from a flagged field).
-   Informational non-takeover pins (D-247 "Gelernt: X", D-346 LOADING) coexist harmlessly; the
-   chips append after them like after word chips.
-7. **Tap = an emoji-panel tap, relocated.** The chip commits through the emoji commit path: one
-   `commitText` replaces the active composing span natively (no `deleteSurroundingText` — unlike
-   D-657, whose digit run was already a committed standalone token; here the word is still
-   composing). NO trailing space is armed (emoji need no word-separation guarantee; D-618's
-   `suggestionTrailingSpace` is not applied), no A-07 undo window opens (the same stance as panel
-   taps; post-tap deletion behaves exactly like deleting a panel-committed emoji today), nothing is
-   ever learned (no `learnWord`, no bigram, no pending store), and the emoji feeds the D-666
-   favorites V2 `recordUse` — chips and panel grow ONE personal list. No amber, no per-kind tint
-   (D-648 amber stays LLM-reserved): the glyph is the affordance.
-8. **Tone: the chip shows the family's variant for the panel's remembered tone.** The index returns
-   the base variant (first-wins over dataset order puts the tone-0 line first); before push, a
-   non-default remembered tone (the D-666 store's `"tone"` key) swaps in the matching FE0F-stripped
-   family variant — the same family key the tone switcher's dedup already uses.
-9. **Setting: one C-toggle, default ON** (key `d682_emoji_chips`; next free C-number at round time —
-   C-30 is the newest as of planning), on the settings screen beside the D-618 verbatim-chip switch
-   (the `verbatim-chip-setting.md` shape). Default on is the point of the feature, and offline needs
-   no privacy argument.
-10. **Tip: D-619's exact pattern.** A once-per-feature tip (new `FeatureTipId`) armed at the FIRST
-    push of a chip set, with the D-619 discipline that the tip's display lands on a later refresh,
-    never over the chip moment itself; a rejected arm (another tip active) self-heals at the next
-    opportunity (the D-642 precedent). No feature-catalog entry in v1 (the D-661/D-670 editorial
-    bar; the tip teaches it — a catalog line can join the next refresh if wanted).
-11. **Performance: the inversion is eager inside the existing warm-up.** `EmojiKeywordIndex` gains
-    the inverted first-wins map built in its constructor, so the D-317 warm-up
-    (`AdaptKeyService.kt:629` lazy val, warmed on a background `Thread` at `AdaptKeyService.kt:1332`)
-    covers it: zero main-thread cost, zero lazy complexity. Measured asset: 721 KB / 3,963 lines /
-    ~100k keyword strings with heavy duplication across tone lines → an inverted map of roughly
-    15–25k distinct single-word terms; one linear pass, single-digit milliseconds.
+The first version looked up the typed word in all search terms of `app/src/main/assets/emoji_keywords.tsv`. Search terms are
+made for finding an emoji, not for proposing one:
 
-## 3. Design
+- About 15 % of the running words of German text (weighted with the counts of `dictionaries/de/dict.tsv`) have a hit; 95 of the
+  500 most frequent words. Many are nonsense: die 🎲, war 🥷, hat 🤠, was 🤌, morgen 💖. One cause is that German and English
+  terms are merged into one list.
+- "Grüße", the old lead example, has no hit; "Gruß" gives 🖖; "Katze" gives 😺 😸 before 🐱.
+- The bar holds up to 8 words (C-03) and scrolls. A chip behind all words is often outside the visible part.
+- The panel's tap (`commitEmoji`) finalizes the word and appends the emoji; the first version described the same tap as
+  replacing the word.
+- The first version stored one emoji per word but wanted to offer two.
 
-### 3.1 Inverted index (`emoji/EmojiKeywordIndex.kt`)
+## 3. Decisions (2026-12-29)
 
-`emojiByTerm: Map<String, String>`, built eagerly from `termsByEmoji` in constructor order:
-iterate the dataset lines in file order, for each emoji's terms `putIfAbsent(lowercase term,
-emoji)`; terms containing whitespace are skipped (a multi-word phrase can never equal a committed
-token); tone-variant lines therefore lose every shared term to the base line that precedes them —
-exactly the collapse decision 8 wants. `search()` and `EMPTY` untouched.
+1. **A curated word list instead of the search terms.** About 480 words in German, 420 in English and 180–300 in the others, each with exactly one emoji that is an
+   obvious match. Function words and ambiguous words stay out. Inflected and common forms are listed explicitly
+   ("Grüße", "Glückwunsch", "Glückwünsche"). The search terms may serve as raw material, never as the list.
+2. **All pack languages at once, but only the active one at a time** (user's decision 2026-12-29). Every language gets its list
+   with the first release. A word of another language never gives a chip. A pack without chip words, such as one that has not been
+   updated yet, shows none.
+3. **One chip at a fixed, visible place:** the third place, or directly behind the last word if there are fewer than two words.
+   It counts towards C-03, so at a full bar the last word gives way. It never takes the first or second place.
+4. **The space decides what the tap does** (user's proposal after the first device test, 2026-12-29):
+   - Before the space the emoji replaces the word: "danke" → "🙏". The word is not learned. Backspace brings it back, at once or with
+     two fast taps, as set for corrections (D-348); with two taps the first one only deletes the emoji.
+   - Directly behind the space the chip is there as well, and the tap appends the emoji: "Danke " → "Danke 🙏". What counts is the word in
+     the text, so a corrected word or one taken from the bar has its chip too. The next letter ends it.
+   - A glided word counts as unfinished until the space. No space is added behind the emoji, except before a following word.
+5. **Trigger:** the whole typed word equals a list entry, ignoring case. No prefix, no part of a word, no unfolded umlauts.
+   Glided words count like typed ones.
+6. **No chip** while an autocorrect replacement is pending; beside clipboard chips, saved credentials or a confirmation that takes
+   over the bar; during emoji search, cursor control and proofreading; in password fields and fields without suggestions; with the
+   setting off. Incognito fields keep the chip, but the tap is not counted for the favorites there.
+7. **Skin tone:** the list holds the base form; the chip shows the tone remembered by the panel.
+8. **Setting:** one switch, default on, beside the switch for the verbatim chip (key `d682_emoji_chips`, next free C-number, C-33 as
+   of 2026-12-29). Default on holds only because the list is curated.
+9. **Tip:** one feature tip after the first chip, following the pattern of D-619.
 
-### 3.2 Pure trigger (`suggestion/EmojiChipTrigger.kt`, the `TimeCompletion`/`SpeedUnitCompletion` sibling)
+10. **The list lives in the language pack** (user's decision 2026-12-29), in the same new file as the emoji search terms but marked
+    apart from them: many terms for the search, few unambiguous words for the chips. English stays compiled in, like the English
+    dictionary. The file format is defined in `multilingual-emoji-search.md`, section 3. The trigger only gets a map from word
+    to emoji.
 
-`matchesFor(token: String, freeSlots: Int): List<String>` — lowercase exact lookup, letter guard,
-dataset order, cap 2, free-slot cap (0 free slots → empty). No Android dependency, exhaustively
-JVM-tested. All suppression guards (decision 6) live at the ONE service call site as a listed guard
-chain, so the bar-assembly tests cover them end to end.
+## 4. Design
 
-### 3.3 Bar integration (`suggestion/SuggestionController.kt`, `AdaptKeyService.kt`)
+- `emoji/EmojiChipWords.kt` (new, pure): turns the chip words of the pack's emoji file into a map with lowercase keys. Unlike in the
+  search, accents count. A word that occurs twice is an error in the data test.
+- `suggestion/EmojiChipPlacement.kt` (new, pure): inserts the chip at its place and keeps C-03.
+- `suggestion/EmojiReplacement.kt` (new, pure): what Backspace does after a replaced word.
+- `suggestion/SuggestionController.kt`: `Kind.EMOJI_CHIP`.
+- `AdaptKeyService.kt`: the lookup and the conditions of decision 6 in `showSuggestions()` and for the glide chips
+  (`showGlideChips()` builds its own list); the tap; the reload when the active language changes. The tone lookup of
+  `emoji/EmojiPanelView.kt` moves to a shared pure function.
+- The list is loaded in the background; until then there is no chip.
+- Settings, tip and an entry in the feature overview behind the emoji panel (user's request), in every UI language.
 
-New `Kind.EMOJI_CHIP`, built outside `SuggestionController` and appended after the controller's
-items at the service's per-keystroke bar assembly (`setSuggestionBarItems`) — the same
-"built outside SuggestionController" shape CLIPBOARD/CREDENTIAL already use. Appended-last is
-consistent with S-03 (new items join at the right; word chips never move). `DisplayItem.text` and
-`.word` both carry the emoji string; the tap is never routed through the word-commit/learning path.
+## 5. Out of scope
 
-### 3.4 Tap path
+No emoji for words further back than the last one, no prediction from the sentence, no learning of personal word–emoji pairs, no change
+to the emoji search itself.
 
-Service-side handler: `commitText(emoji)` (replaces the composing span), no trailing space, no
-A-07, no learning, `recordUse` on the favorites V2 store — EXCEPT in a D-669-flagged-effective
-field, where `recordUse` is skipped (no personal write from a flagged field; the commit itself
-still happens: the emoji goes to where the caret is, unconditionally).
+## 6. Tests
 
-### 3.5 Setting, strings, tip
+1. List: every emoji exists in `app/src/main/assets/emoji_dataset.tsv`, no duplicate word, lowercase, one word per entry.
+2. Noise: known traps such as "die", "war", Serbian "тако" or Greek "πάντα" are in no list.
+3. Trigger: whole word only, any case, unknown word, language without a list.
+4. Placement: 0, 1, 2 and 8 words; C-03 at 3 and at 8.
+5. Bar and tap: every condition of decision 6; the tap before and behind the space; Backspace in both settings; favorites counted, but not
+   in an incognito field.
+6. Setting default, tip shown once, `UiLocaleConsistencyTest`, the full test run.
 
-`SettingsStore`/`SettingsMapper`/`SuggestionConfig` gain the boolean (default `true`), switch
-beside D-618's; ~3 new strings (title, summary, tip chip text) × 32 locale files
-(`UiLocaleConsistencyTest` enforces); `onboarding/FeatureTips.kt` gains the id, armed per decision 10.
+## 7. Order of work
 
-## 4. Deliberately unchanged / out of scope (v1)
+1. Done: the lists of all languages as `dictionaries/<code>/emoji_chips.tsv`, `<word>\t<emoji>` per line. German and English are written
+   by hand and approved by the user (2026-12-29). The other 30 consist of about 30 everyday words each and of CLDR emoji names that are a single word,
+   stand in the language's dictionary and are not among its 200 most frequent words. Every list was read through, and words with
+   another common meaning were struck out (Serbian "тако", Danish "får", Finnish "voi"). No native speaker has checked them.
+2. The multilingual emoji search with its pack file (`multilingual-emoji-search.md`). The lists of step 1 must be ready before its
+   packs are built, otherwise users download every pack twice.
+3. Done: implementation with tests.
+4. Books (spec, progress, history), version bump, plan moved to done.
 
-- No prefix, substring or Umlaut-unfolded matching — "gruesse" stays chipless (documented limit).
-- No favorites boost in chip ordering.
-- No stopword curation: the feared "die" class is already impossible (multi-word phrases never
-  match a single token), and whole-word hits on real words ("Katze", "ok") ARE the feature. A small
-  chip-stopword list stays the documented valve, tuned iteratively like V-02's code parser, only if
-  real noise surfaces on device.
-- No mid-text emoji prediction, no post-commit next-word emoji, no chips inside the emoji panel.
-- URL/email fields keep the chips (user-initiated tap, harmless; no special case).
-- No feature-catalog entry, no backup-format change (favorites stay device-local as today), no
-  manifest change, no new permission.
+## 8. Device checklist
 
-## 5. Tests
-
-1. `EmojiKeywordIndexTest` additions: inverted map first-wins, multi-word terms skipped, lowercase
-   keys, tone-base preference, `EMPTY` safe.
-2. `EmojiChipTriggerTest` (pure): exact-only ("grüß" never chips), case-insensitivity both ways,
-   digit/punctuation guard, cap 2 in dataset order, freeSlots 0/1/2, empty token.
-3. Bar/service Robolectric: chips appended after word chips; suppression in every cascade case
-   (clipboard chip present, credential list, takeover pending, search mode, autocorrect pending,
-   password field, no-suggestions field, setting off); tap replaces composing with the emoji, no
-   trailing space, nothing learned, `recordUse` fires — and is skipped in a flagged field.
-4. `SettingsMapperTest` +1 default pin (the D-675 precedent); FeatureTips arm-once test.
-5. `gradlew test` green; locale consistency green after the strings pass.
-
-## 6. Implementation checklist (files)
-
-1. `emoji/EmojiKeywordIndex.kt` — the inverted map (§3.1).
-2. `suggestion/EmojiChipTrigger.kt` (new, pure, §3.2).
-3. `suggestion/SuggestionController.kt` — `Kind.EMOJI_CHIP`.
-4. `AdaptKeyService.kt` — trigger call at the bar assembly + guard chain + tone swap + tap handler
-   + tips arm hook.
-5. `settings/SettingsStore.kt`, `settings/SettingsMapper.kt`, `suggestion/SuggestionConfig.kt` —
-   the toggle; settings XML switch beside D-618's.
-6. `onboarding/FeatureTips.kt` — new tip id.
-7. Strings × 32 locale files.
-8. Docs at round time: spec addendum (new S-section beside S-08/S-12; next free S-number verified
-   then — S-13 as of planning), Progress stub, next History section (verify the newest `## §` at
-   round time), plan moved to done via `git mv`; the Topics row already landed with this plan's
-   commit.
-9. Version bump at round end, re-reading `app/build.gradle.kts` for the next free numbers (never
-   assume); commits per the one-commit-per-step rule; push rides the user's explicit instruction.
-
-## 7. Device checklist (user)
-
-1. Type "Grüße": 😊 appears after the word chips; tap → the word becomes 😊, no extra space; the
-   next-word bar after it shows no learned residue.
-2. "Katze" → 🐱; "winken" → exactly one 👋, in the panel's remembered tone (switch the tone first,
-   then chip again).
-3. A multi-match word offers at most two chips; a full bar (C-03 reached) offers none.
-4. No chips mid-word ("Grüß"), none while an autocorrect replacement is pending, none while a
-   clipboard chip shows, none in a password field.
-5. C-toggle off → never any chip; default for a fresh install is on.
-6. The tip shows once near the first chips, then never again.
-7. No perceptible latency at the first chip (warm-up thread); typing feels unchanged.
-
-Effort: one round (S) + the 32-locale strings pass + device confirmation — the gap analysis's S–M
-confirmed at S for this v1 scope.
+1. "Danke" → 🙏 visible without scrolling; the tap gives "🙏", and Backspace brings the word back as set. With a space first: "Danke 🙏".
+2. Ordinary text of a few sentences: chips are rare and fit. "die", "war", "hat", "was" show none.
+3. No chip in the middle of a word, with a pending autocorrect, beside a clipboard chip, or in a password field.
+4. English words show no chip while German is active, and the other way round.
+5. The skin tone follows the panel; the switch turns the chips off; typing feels unchanged.

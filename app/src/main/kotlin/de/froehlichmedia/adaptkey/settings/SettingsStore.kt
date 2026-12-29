@@ -126,6 +126,8 @@ object SettingsStore {
     // D-618: whether the S-06 verbatim "keep as typed" chip is surfaced when an autocorrect is pending
     // (default on - the switch's own label documents the feature; off keeps the replacement preview).
     const val KEY_SHOW_VERBATIM_CHIP = "d618_verbatim_chip"
+    /** D-682: whether the emoji of the word being typed is offered. */
+    const val KEY_SHOW_EMOJI_CHIPS = "d682_emoji_chips"
     const val KEY_LEARNED_WORD_EXPIRY_WINDOW = "d389_learned_word_expiry_window"
     const val KEY_CURSOR_CONTROL_ENABLED = "d401_cursor_control"
     const val KEY_SURFACE_SWIPE_ENABLED = "d19_surface_swipe"
@@ -278,6 +280,9 @@ object SettingsStore {
     /** Default stored boolean for the D-618 verbatim-chip toggle (on - S-06 stays the default affordance). */
     const val DEF_SHOW_VERBATIM_CHIP = true
     
+    /** Default of the emoji chips (on); must match the XML default in settings_correction.xml. */
+    const val DEF_SHOW_EMOJI_CHIPS = true
+    
     /** Default of the mini-LLM switch (on); must match the XML default in settings_correction.xml. */
     const val DEF_LLM_ENABLED = true
     const val DEF_PROOFREAD_SHOWS_ORIGINAL = true
@@ -368,6 +373,7 @@ object SettingsStore {
                 KEY_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH, DEF_LAYOUT_FOLLOWS_EXPLICIT_LANGUAGE_SWITCH
             ),
             showVerbatimChip = p.getBoolean(KEY_SHOW_VERBATIM_CHIP, DEF_SHOW_VERBATIM_CHIP),
+            showEmojiChips = p.getBoolean(KEY_SHOW_EMOJI_CHIPS, DEF_SHOW_EMOJI_CHIPS),
             llmEnabled = loadLlmEnabled(p),
             proofreadShowsOriginal = p.getBoolean(KEY_PROOFREAD_SHOWS_ORIGINAL, DEF_PROOFREAD_SHOWS_ORIGINAL),
             learnedWordExpiryWindowKey = p.getString(KEY_LEARNED_WORD_EXPIRY_WINDOW, null),
@@ -701,6 +707,7 @@ object SettingsStore {
         KEY_RESORT_DELAY,
         KEY_MAX_SUGGESTIONS,
         KEY_SHOW_VERBATIM_CHIP,
+        KEY_SHOW_EMOJI_CHIPS,
         KEY_AUTO_CAPITALISATION,
         KEY_COMMA_LINE_NOT_SENTENCE_START,
         KEY_SHIFT_GRACE,

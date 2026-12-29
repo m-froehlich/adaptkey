@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Bonyeza Shift kwa muda mrefu kwa Caps Lock</string>
     <string name="d89_f33_desc">Shikilia Shift kwa muda mrefu zaidi kidogo kuliko mguso ili kuifunga, badala ya kuishikilia kwa sentensi nzima au kuigusa kabla ya kila herufi.</string>
     <string name="d89_f35_title">Takriban emoji 4,000 zinazotafutika</string>
-    <string name="d89_f35_desc">Seti kamili rasmi ya emoji (emoji 3,963) katika makundi tisa - inatafutwa kwa Kijerumani na Kiingereza kwa kuandika neno moja tu kwenye paneli. Vipendwa hujengwa kutoka kwa matumizi: emoji zinazotumika mara kwa mara huenda mbele, zinazotumika mara chache huarudi, sita zako bora hazitaisha kamwe, na kubofya kwa muda mrefu kunaondoa kipengee baada ya uthibitisho. Katika kichupo 👋 kibadilishaji kinapa rangi gridu nzima kwa rangi ya ngozi uliyochagua - na chaguo linakumbukwa.</string>
+    <string name="d89_f35_desc">Seti kamili rasmi ya emoji (emoji 3,963) katika makundi tisa - inatafutwa kwa Kiingereza na lugha zote zilizosakinishwa kwa kuandika neno moja tu kwenye paneli. Vipendwa hujengwa kutoka kwa matumizi: emoji zinazotumika mara kwa mara huenda mbele, zinazotumika mara chache huarudi, sita zako bora hazitaisha kamwe, na kubofya kwa muda mrefu kunaondoa kipengee baada ya uthibitisho. Katika kichupo 👋 kibadilishaji kinapa rangi gridu nzima kwa rangi ya ngozi uliyochagua - na chaguo linakumbukwa.</string>
     <string name="d89_f36_title">Udhibiti sahihi wa kielekezi na uteuzi</string>
     <string name="d89_f36_desc">Bonyeza kwa muda mrefu upau wa nafasi ili kuburuta kielekezi hasa unapotaka; shikilia muda mrefu zaidi kidogo ili kuanza kuteua maandishi — yote bila kuacha kibodi.</string>
     <string name="d89_f37_title">Nguvu ya usahihishaji otomatiki inayoweza kurekebishwa</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Jinsi usahihishaji unavyotumika kwa hamu. Imezimwa: hakuna kinachobadilishwa kimya kimya, hutolewa tu kama mguso. Tahadhari hutumia usahihishaji mchache kiotomatiki, Ukali zaidi.</string>
     <string name="d618_verbatim_chip_title">Kipande cha „kama ulivyochapisha“</string>
     <string name="d618_verbatim_chip_summary">Huonyesha kipande cha „kama ulivyochapisha“ kwanza wakati neno lingesahihishwa kimya - kuigusa kunahifadhi ulichochapisha (nafasi huongezwa) na kufundisha kibodi neno hilo.</string>
+    <string name="d682_emoji_chips_title">Mapendekezo ya emoji</string>
+    <string name="d682_emoji_chips_summary">Huonyesha emoji inayofaa kwenye upau wa mapendekezo. Kabla ya nafasi hubadilisha neno, baada ya nafasi huongezwa nyuma yake.</string>
     <string name="d353_autocorrect_aggressiveness_off">Imezimwa</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Tahadhari</string>
     <string name="d353_autocorrect_aggressiveness_medium">Wastani</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Vidokezo vitaonyeshwa tena kila kipengele kikifanya kazi mara inayofuata.</string>
     <string name="d619_tip_clipboard_chip">✨ Umecopy kitu? Maandishi yako yanaksubiri kwenye ukanda kama chip - gusa kubandika.</string>
     <string name="d620_tip_emoji_search_chip">✨ Utafutaji wa emoji: andika jina kwenye paneli na emoji zinazofanaka zitaonekana.</string>
+    <string name="d682_tip_emoji_chip">✨ Kuna emoji ya neno lako. Mguso hubadilisha neno; baada ya nafasi, emoji huongezwa nyuma yake.</string>
     <string name="d621_tip_nextword_chip">✨ Ukanda unapendekeza neno lako lijalo - kugusa kunatosha.</string>
     <string name="d622_tip_language_chip">✨ Kuanzia sasa %1$s - AdaptKey imefuata mabadiliko yako ya lugha. Sogeza kwenye kitufe cha nafasi kubadilisha kwa mkono.</string>
     <string name="d623_tip_glide_chip">✨ Hiku kilikuwa glide: kusogeza kwako kimewa “%1$s”.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Muonekano wa kibodi unakuwa mpangilio: mtindo wa klasiki wa AdaptKey au mwonekano wa mtindo wa Gboard wenye rangi laini zaidi, vitufe vya mviringo zaidi na Enter ya rangi ya kipekee — uliowekwa kwenye vitufe, upau wa mapendekezo, safu ya ziada na paneli ya emoji; mwonekano wa Gboard unafuata hali ya giza ya mfumo wako.</string>
     <string name="d89_f44_title">Kitufe cha emoji kwenye safu ya chini</string>
     <string name="d89_f44_desc">Karibu na kitufe cha !?# safu ya chini ya ukurasa wa herufi inabeba kitufe maalum cha emoji — kimewashwa kwa chaguo-msingi, kinabadilishwa katika mipangilio.</string>
+    <string name="d89_f53_title">Emoji inayofaa unapoandika</string>
+    <string name="d89_f53_desc">Andika “asante” na 🙏 itaonekana kwenye upau wa mapendekezo. Mguso hubadilisha neno; ikiwa tayari umeandika nafasi, emoji huongezwa nyuma ya neno. Backspace hurudisha neno lililobadilishwa. Inaweza kuzimwa kwenye mipangilio.</string>
     <string name="d89_f45_title">Alama za papara kwenye nukta na koma</string>
     <string name="d89_f45_desc">Kusogeza haraka kwenye kitufe cha nukta au koma kinafungua mara moja menyu yake ya kubonyeza kwa muda — sogeza hadi alama na kuinua kidole ili iandikwe, bila kusogeza kwa ukurasa kujishughulisha.</string>
     <string name="d89_f46_title">Sehemu za nywila hazijifunzi chochote</string>

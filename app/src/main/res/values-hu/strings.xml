@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Hosszú Shift-nyomás Caps Lockhoz</string>
     <string name="d89_f33_desc">Tartsd a Shiftet kicsit tovább egy érintésnél, hogy rögzítsd, ahelyett hogy egy egész mondaton át nyomva tartanád, vagy minden betű előtt megérintenéd.</string>
     <string name="d89_f35_title">Körülbelül 4 000 kereshető emodzsi</string>
-    <string name="d89_f35_desc">A teljes hivatalos emodzsi-készlet (3 963 emodzsi) kilenc kategóriában - németül és angolul kereshető, elég egy szót beírni a panelbe. A kedvencek a használatból épülnek: a gyakran használtak előre kerülnek, a ritkán használtak hátrébb sorolódnak, az első hatoduk soha nem jár le, a hosszú nyomás pedig megerősítés után töröl egy bejegyzést. A 👋 fülön egy váltó a választott bőrszínre színezi az egész rácsot - és a választás megmarad.</string>
+    <string name="d89_f35_desc">A teljes hivatalos emodzsi-készlet (3 963 emodzsi) kilenc kategóriában - angolul és minden telepített nyelven kereshető, elég egy szót beírni a panelbe. A kedvencek a használatból épülnek: a gyakran használtak előre kerülnek, a ritkán használtak hátrébb sorolódnak, az első hatoduk soha nem jár le, a hosszú nyomás pedig megerősítés után töröl egy bejegyzést. A 👋 fülön egy váltó a választott bőrszínre színezi az egész rácsot - és a választás megmarad.</string>
     <string name="d89_f36_title">Pontos kurzor- és kijelölésvezérlés</string>
     <string name="d89_f36_desc">Nyomd hosszan a szóközt, hogy pontosan oda húzd a kurzort, ahová akarod; tartsd kicsit tovább, hogy elkezdd kijelölni a szöveget — mindezt a billentyűzet elhagyása nélkül.</string>
     <string name="d89_f37_title">Állítható automatikus javítási erő</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Milyen buzgón alkalmazza a javítást. Ki: semmi sem módosul csendben, csak érintésként kínálja fel. Óvatos kevesebb javítást alkalmaz automatikusan, Agresszív többet.</string>
     <string name="d618_verbatim_chip_title">„Úgy, ahogy begépelte“ címke</string>
     <string name="d618_verbatim_chip_summary">A „úgy, ahogy begépelte“ címkét mutatja elsőként, amikor a szót csendben kijavítaná - az érintés megtartja a beírtakat (szóköz kerül hozzá) és megtanítja a szót a billentyűzetnek.</string>
+    <string name="d682_emoji_chips_title">Emoji-javaslatok</string>
+    <string name="d682_emoji_chips_summary">Megfelelő emojit kínál a javaslatsávban. Szóköz előtt lecseréli a szót, szóköz után mögé kerül.</string>
     <string name="d353_autocorrect_aggressiveness_off">Ki</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Óvatos</string>
     <string name="d353_autocorrect_aggressiveness_medium">Közepes</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">A tippek a funkció következő aktiválásakor újra megjelennek.</string>
     <string name="d619_tip_clipboard_chip">✨ Valamit másolt? A szöveged chipként vár a javasoltsávban - koppintással illeszthető be.</string>
     <string name="d620_tip_emoji_search_chip">✨ Emoji-keresés: írd be a nevét a panelen, és megjelennek a megfelelő emojik.</string>
+    <string name="d682_tip_emoji_chip">✨ Van emoji a szavadhoz. Koppintásra lecseréli a szót; szóköz után mögé kerül.</string>
     <string name="d621_tip_nextword_chip">✨ A sáv javasolja a következő szavadat - egy koppintás elég.</string>
     <string name="d622_tip_language_chip">✨ Mostantól %1$s - az AdaptKey követte a nyelvváltást. Húzd végig a szóközt a kézi váltáshoz.</string>
     <string name="d623_tip_glide_chip">✨ Ez volt a glide: a húzásodból „%1$s” lett.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">A billentyűzet külseje beállítássá válik: a klasszikus AdaptKey stílus vagy egy Gboard-stílusú kinézet puhább színekkel, kerekebb gombokkal és kiemelt színű Enterrel — alkalmazva a gombokra, a javaslati sávra, az extra sorra és az emojipanelre; a Gboard kinézet követi a rendszer sötét módját.</string>
     <string name="d89_f44_title">Emoji-gomb az alsó sorban</string>
     <string name="d89_f44_desc">Közvetlenül a !?# gomb mellett az alsó sor egy dedikált emoji-gombot visel — alapból bekapcsolva, a beállításokban kapcsolható.</string>
+    <string name="d89_f53_title">A megfelelő emoji gépelés közben</string>
+    <string name="d89_f53_desc">Írd be, hogy „köszönöm”, és a 🙏 megjelenik a javaslatsávban. Koppintásra lecseréli a szót; ha a szóközt már beírtad, az emoji a szó mögé kerül. A Backspace visszahozza a lecserélt szót. A beállításokban kikapcsolható.</string>
     <string name="d89_f45_title">Azonnali szimbólumok a pontra és vesszőre</string>
     <string name="d89_f45_desc">Egy gyors söprés a pont vagy vessző gombján azonnal megnyitja annak hosszú nyomásos menüjét — csússzon egy szimbólumig, és emelje fel az ujját, hogy beíródjon, anélkül, hogy az oldalváltó söprés közbejárna.</string>
     <string name="d89_f46_title">A jelszómezők semmit sem tanulnak</string>

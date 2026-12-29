@@ -35,6 +35,7 @@
         <!-- Korrektur & Vorschläge -->
         <item>d353_autocorrect_aggressiveness|Autokorrektur, Rechtschreibung, Tippfehler, korrigieren, Korrektur, Stärke</item>
         <item>d618_verbatim_chip|wörtlich, Original, wie getippt, behalten, Korrektur rückgängig</item>
+        <item>d682_emoji_chips|Emoji, Smiley, Emoticon, Vorschlag, Chip</item>
         <item>d352_auto_split_mode|Leerzeichen, fehlendes Leerzeichen, trennen, getrennte Wörter</item>
         <item>d391_auto_merge_aggressiveness|zusammenfügen, verbinden, zusammenführen, Leerzeichen, Wörter</item>
         <item>d348_double_tap_backspace_undo|rückgängig, zurücknehmen, löschen, Rücktaste, Korrektur</item>

@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Ilga Shift nospiešana Caps Lock ieslēgšanai</string>
     <string name="d89_f33_desc">Turiet Shift mazliet ilgāk par pieskārienu, lai to bloķētu, tā vietā lai turētu visu teikumu vai pieskartos pirms katra burta.</string>
     <string name="d89_f35_title">Gandrīz 4 000 meklējamo emocijzīmju</string>
-    <string name="d89_f35_desc">Pilns oficiālais emocijzīmju komplekts (3 963 emocijzīmes) deviņās kategorijās - meklējams vāciski un angliski, vienkārši ierakstot panelī vārdu. Favorīti veidojas no lietošanas: bieži lietotās emocijzīmes virzās uz priekšu, retās atpakaļ, sešas jūsu vadošās nekad neizbeidzas, un garš piespiešana pēc apstiprinājuma dzēš ierakstu. 👋 cilnē pārslēgšanas slēdzis nokrāso visu režģi jūsu izvēlētajā ādas tonī - un izvēle paliek atmiņā.</string>
+    <string name="d89_f35_desc">Pilns oficiālais emocijzīmju komplekts (3 963 emocijzīmes) deviņās kategorijās - meklējams angliski un visās instalētajās valodās, vienkārši ierakstot panelī vārdu. Favorīti veidojas no lietošanas: bieži lietotās emocijzīmes virzās uz priekšu, retās atpakaļ, sešas jūsu vadošās nekad neizbeidzas, un garš piespiešana pēc apstiprinājuma dzēš ierakstu. 👋 cilnē pārslēgšanas slēdzis nokrāso visu režģi jūsu izvēlētajā ādas tonī - un izvēle paliek atmiņā.</string>
     <string name="d89_f36_title">Precīza kursora un atlases vadība</string>
     <string name="d89_f36_desc">Ilgi turiet atstarpes taustiņu, lai novilktu kursoru tieši, kur vēlaties; turiet mazliet ilgāk, lai sāktu atlasīt tekstu — viss, neatstājot tastatūru.</string>
     <string name="d89_f37_title">Regulējams automātiskās labošanas stiprums</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Cik dedzīgi labojums tiek lietots. Izslēgts: nekas nekad netiek mainīts klusi, tikai piedāvāts kā pieskāriens. Piesardzīgi automātiski lieto mazāk labojumu, Agresīvi vairāk.</string>
     <string name="d618_verbatim_chip_title">„Kā ierakstīts“ chips</string>
     <string name="d618_verbatim_chip_summary">Rāda chipu „kā ierakstīts“ pirmajā vietā, kad vārds tiktu klusi labots - pieskāriens saglabā jūsu ievadi (tiek pievienota atstarpe) un iemāca tastatūrai šo vārdu.</string>
+    <string name="d682_emoji_chips_title">Emocijzīmju ieteikumi</string>
+    <string name="d682_emoji_chips_summary">Ieteikumu joslā piedāvā atbilstošu emocijzīmi. Pirms atstarpes tā aizstāj vārdu, pēc atstarpes tiek pievienota aiz tā.</string>
     <string name="d353_autocorrect_aggressiveness_off">Izslēgts</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Piesardzīgi</string>
     <string name="d353_autocorrect_aggressiveness_medium">Vidēji</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Padomi tiks rādīti atkārtoti, kad katra funkcija tiks aktivēta nākamreiz.</string>
     <string name="d619_tip_clipboard_chip">✨ Kaut kas nokopēts? Jūsu teksts gaida ieteikumu joslā kā chip - pieskarieties, lai ielīmētu.</string>
     <string name="d620_tip_emoji_search_chip">✨ Emocijzīmju meklēšana: ierakstiet nosaukumu panelī, un parādīsies atbilstošās emocijzīmes.</string>
+    <string name="d682_tip_emoji_chip">✨ Jūsu vārdam ir emocijzīme. Pieskaroties tā aizstāj vārdu; pēc atstarpes tiek pievienota aiz tā.</string>
     <string name="d621_tip_nextword_chip">✨ Josla ieteic jūsu nākamo vārdu - pietiek ar pieskārienu.</string>
     <string name="d622_tip_language_chip">✨ No šī brīža %1$s - AdaptKey sekoja jūsu valodas maiņai. Manuālai maiņai velciet pa atstarpes taustiņu.</string>
     <string name="d623_tip_glide_chip">✨ Tas bija glide: jūsu vilkums kļuva par “%1$s”.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Tastatūras izskats kļūst par iestatījumu: klasiskais AdaptKey stils vai Gboard stilā līdzīgs izskats ar maigākām krāsām, apaļākiem taustiņiem un akcenta krāsas Enter — pielietots taustiņiem, ieteikumu rindai, papildu rindai un emocijzīmju panelim; Gboard izskats seko sistēmas tumšajam režīmam.</string>
     <string name="d89_f44_title">Emocijzīmju taustiņš apakšējā rindā</string>
     <string name="d89_f44_desc">Tieši blakus !?# taustiņam apakšējā burtu lapas rinda nes atsevišķu emocijzīmju pogu — pēc noklusējuma ieslēgta, pārslēdzama iestatījumos.</string>
+    <string name="d89_f53_title">Atbilstošā emocijzīme rakstot</string>
+    <string name="d89_f53_desc">Uzrakstiet “paldies”, un ieteikumu joslā parādās 🙏. Pieskaroties tā aizstāj vārdu; ja atstarpe jau ievadīta, emocijzīme tiek pievienota aiz vārda. Backspace atgriež aizstāto vārdu. Var izslēgt iestatījumos.</string>
     <string name="d89_f45_title">Tūlītēji simboli uz punkta un komata</string>
     <string name="d89_f45_desc">Ātra vilkšana pa punkta vai komata taustiņu uzreiz atver tā ilgspiešanas izvēlni — virzieties līdz simbolam un paceliet pirkstu, lai tas uzrakstās, bez lappušu vilkšanas iejaukšanās.</string>
     <string name="d89_f46_title">Paroles lauki neko nemācās</string>

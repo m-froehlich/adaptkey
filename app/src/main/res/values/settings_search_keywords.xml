@@ -37,6 +37,7 @@
         <!-- Correction & suggestions -->
         <item>d353_autocorrect_aggressiveness|autocorrection, auto correct, spelling, typo, fix, correction, strength</item>
         <item>d618_verbatim_chip|verbatim, original, literal, keep, undo correction</item>
+        <item>d682_emoji_chips|emoji, smiley, emoticon, suggestion, chip</item>
         <item>d352_auto_split_mode|space, missing space, split, separate words</item>
         <item>d391_auto_merge_aggressiveness|join, combine, merge, space, words</item>
         <item>d348_double_tap_backspace_undo|undo, revert, delete, backspace, correction</item>

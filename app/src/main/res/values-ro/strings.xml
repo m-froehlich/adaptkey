@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Apăsare lungă pe Shift pentru Caps Lock</string>
     <string name="d89_f33_desc">Ține Shift puțin mai mult decât o atingere ca să-l blochezi, în loc să-l ții apăsat toată o propoziție sau să-l atingi înaintea fiecărei litere.</string>
     <string name="d89_f35_title">Aproape 4.000 de emoji cu căutare</string>
-    <string name="d89_f35_desc">Setul oficial complet de emoji (3.963 de emoji) în nouă categorii - căutare în germană și engleză, este suficient să introduci un cuvânt în panou. Favoritele se construiesc din utilizare: emoji-urile folosite des avansează, cele rare rămân în urmă, primele șase nu expiră niciodată, iar o apăsare lungă șterge o intrare după confirmare. În fila 👋 un comutator colorează întreaga grilă în nuanța de piele aleasă - și alegerea rămâne reținută.</string>
+    <string name="d89_f35_desc">Setul oficial complet de emoji (3.963 de emoji) în nouă categorii - căutare în engleză și în toate limbile instalate, este suficient să introduci un cuvânt în panou. Favoritele se construiesc din utilizare: emoji-urile folosite des avansează, cele rare rămân în urmă, primele șase nu expiră niciodată, iar o apăsare lungă șterge o intrare după confirmare. În fila 👋 un comutator colorează întreaga grilă în nuanța de piele aleasă - și alegerea rămâne reținută.</string>
     <string name="d89_f36_title">Control precis al cursorului și al selecției</string>
     <string name="d89_f36_desc">Apasă lung bara de spațiu ca să tragi cursorul exact unde vrei; ține puțin mai mult ca să începi să selectezi text — totul fără să părăsești tastatura.</string>
     <string name="d89_f37_title">Putere reglabilă a autocorectării</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Cât de zelos este aplicată o corectare. Dezactivat: nimic nu este schimbat niciodată în tăcere, doar oferit ca o atingere. Prudent aplică automat mai puține corectări, Agresiv mai multe.</string>
     <string name="d618_verbatim_chip_title">Chipul „cum a fost scris“</string>
     <string name="d618_verbatim_chip_summary">Afișează chipul „cum a fost scris” primul atunci când cuvântul ar fi corectat în tăcere - atingerea păstrează ce ați scris (se adaugă un spațiu) și învață tastatura cuvântul.</string>
+    <string name="d682_emoji_chips_title">Sugestii de emoji</string>
+    <string name="d682_emoji_chips_summary">Oferă un emoji potrivit în bara de sugestii. Înainte de spațiu înlocuiește cuvântul, după spațiu este adăugat după el.</string>
     <string name="d353_autocorrect_aggressiveness_off">Dezactivat</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Prudent</string>
     <string name="d353_autocorrect_aggressiveness_medium">Mediu</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Sfaturile vor apărea din nou la următoarea activare a fiecărei funcții.</string>
     <string name="d619_tip_clipboard_chip">✨ Ceva copiat? Textul tău așteaptă în bară ca chip - atinge-l pentru a-l lipi.</string>
     <string name="d620_tip_emoji_search_chip">✨ Căutare de emoji: scrie un nume în panou și apar emoji-urile potrivite.</string>
+    <string name="d682_tip_emoji_chip">✨ Există un emoji pentru cuvântul tău. O atingere înlocuiește cuvântul; după un spațiu, emoji-ul este adăugat după el.</string>
     <string name="d621_tip_nextword_chip">✨ Bara îți sugerează următorul cuvânt - o simplă atingere este suficientă.</string>
     <string name="d622_tip_language_chip">✨ De acum %1$s - AdaptKey a urmat schimbarea ta de limbă. Glisează pe bara de spațiu pentru a schimba manual.</string>
     <string name="d623_tip_glide_chip">✨ Asta a fost glide: glisarea ta a devenit „%1$s”.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Aspectul tastaturii devine o setare: stilul clasic AdaptKey sau un aspect în stil Gboard, cu culori mai blânde, taste mai rotunde și un Enter de culoare accent — aplicat tastelor, barei de sugestii, rândului suplimentar și panoului de emoji; aspectul Gboard urmărește modul întunecat al sistemului.</string>
     <string name="d89_f44_title">O tastă emoji pe rândul de jos</string>
     <string name="d89_f44_desc">Chiar lângă tasta !?# rândul de jos al paginii de litere poartă un buton emoji dedicat — activ în mod implicit, comutabil în setări.</string>
+    <string name="d89_f53_title">Emoji-ul potrivit în timp ce scrii</string>
+    <string name="d89_f53_desc">Scrie „mulțumesc” și 🙏 apare în bara de sugestii. O atingere înlocuiește cuvântul; dacă ai scris deja spațiul, emoji-ul este adăugat după cuvânt. Backspace readuce cuvântul înlocuit. Se poate dezactiva din setări.</string>
     <string name="d89_f45_title">Simboluri instant pe punct și virgulă</string>
     <string name="d89_f45_desc">O glisare rapidă pe tasta punctului sau a virgulei îi deschide imediat meniul de apăsare lungă — alunecă până la un simbol și ridică degetul ca să-l scrie, fără ca glisarea de pagină să se amestece.</string>
     <string name="d89_f46_title">Câmpurile de parolă nu învață nimic</string>

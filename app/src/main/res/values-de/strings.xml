@@ -98,7 +98,7 @@
     <string name="d89_f33_title">Umschalt gedrückt halten für Feststelltaste</string>
     <string name="d89_f33_desc">Umschalt etwas länger als ein Antippen gedrückt halten aktiviert die Feststelltaste, statt sie durch einen ganzen Satz gedrückt zu halten oder vor jedem Buchstaben anzutippen.</string>
     <string name="d89_f35_title">Fast 4.000 durchsuchbare Emojis</string>
-    <string name="d89_f35_desc">Das komplette offizielle Emoji-Set (3.963 Emojis) in neun Kategorien - durchsuchbar auf Deutsch und Englisch, indem du im Panel einfach ein Wort eintippst. Favoriten bauen sich aus der Benutzung: oft genutzte Emojis rücken nach vorne, selten genutzte fallen zurück, deine Top 6 verfallen nie - und ein langer Tippdruck entfernt einen Eintrag nach Bestätigung. Im 👋-Tab färbt ein Umschalter das gesamte Raster in deinen gewählten Hautton - und der wird gemerkt.</string>
+    <string name="d89_f35_desc">Das komplette offizielle Emoji-Set (3.963 Emojis) in neun Kategorien - durchsuchbar auf Englisch und in allen installierten Sprachen, indem du im Panel einfach ein Wort eintippst. Favoriten bauen sich aus der Benutzung: oft genutzte Emojis rücken nach vorne, selten genutzte fallen zurück, deine Top 6 verfallen nie - und ein langer Tippdruck entfernt einen Eintrag nach Bestätigung. Im 👋-Tab färbt ein Umschalter das gesamte Raster in deinen gewählten Hautton - und der wird gemerkt.</string>
     <string name="d89_f36_title">Präzise Cursor- und Auswahl-Steuerung</string>
     <string name="d89_f36_desc">Die Leertaste lang drücken, um den Cursor gezielt an die gewünschte Stelle zu ziehen; noch etwas länger halten startet die Textauswahl - alles ohne die Tastatur zu verlassen.</string>
     <string name="d89_f37_title">Einstellbare Autokorrektur-Stärke</string>
@@ -153,6 +153,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Wie bereitwillig eine Korrektur angewendet wird. Aus: nichts wird still verändert, nur als Vorschlag angeboten. Vorsichtig wendet weniger automatisch an, Aggressiv mehr.</string>
     <string name="d618_verbatim_chip_title">„wie getippt“-Vorschlag</string>
     <string name="d618_verbatim_chip_summary">Zeigt den „wie getippt“-Vorschlag als erstes, wenn das Wort still korrigiert werden soll - Antippen behält deine Eingabe (ein Leerzeichen wird angefügt) und lernt das Wort.</string>
+    <string name="d682_emoji_chips_title">Emoji-Vorschläge</string>
+    <string name="d682_emoji_chips_summary">Bietet ein passendes Emoji in der Vorschlagsleiste an. Vor dem Leerzeichen ersetzt es das Wort, nach dem Leerzeichen kommt es dahinter.</string>
     <string name="d353_autocorrect_aggressiveness_off">Aus</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Vorsichtig</string>
     <string name="d353_autocorrect_aggressiveness_medium">Mittel</string>
@@ -509,6 +511,7 @@
     <string name="d559_reset_done">Die Hinweise erscheinen wieder, sobald das jeweilige Feature das nächste Mal zuschlägt.</string>
     <string name="d619_tip_clipboard_chip">✨ Etwas kopiert? Dein Text sitzt als Chip in der Leiste - tippen fügt ihn ein.</string>
     <string name="d620_tip_emoji_search_chip">✨ Emoji-Suche: im Panel einen Namen tippen, passende Emojis erscheinen.</string>
+    <string name="d682_tip_emoji_chip">✨ Zu deinem Wort gibt es ein Emoji. Antippen ersetzt das Wort; nach einem Leerzeichen kommt das Emoji dahinter.</string>
     <string name="d621_tip_nextword_chip">✨ Die Leiste schlägt dein nächstes Wort vor - tippen genügt.</string>
     <string name="d622_tip_language_chip">✨ Ab jetzt %1$s - AdaptKey ist dem Sprachwechsel gefolgt. Auf der Leertaste wischen wechselt manuell.</string>
     <string name="d623_tip_glide_chip">✨ Das war Glide: aus deinem Wisch wurde „%1$s“.</string>
@@ -574,6 +577,8 @@
     <string name="d89_f40_desc">Der Look der Tastatur wird zur Einstellung: der klassische AdaptKey-Stil oder ein Gboard-artiger Look mit weicheren Farben, runderen Tasten und akzentfarbiger Enter-Taste - auf Tasten, Leiste, Extra-Reihe und Emoji-Panel angewandt; der Gboard-Look folgt dem Dunkelmodus deines Systems.</string>
     <string name="d89_f44_title">Eine Emoji-Taste in der untersten Reihe</string>
     <string name="d89_f44_desc">Direkt neben der !?#-Taste trägt die unterste Reihe der Buchstabenseite einen eigenen Emoji-Knopf - standardmäßig an, in den Einstellungen schaltbar.</string>
+    <string name="d89_f53_title">Beim Tippen das passende Emoji</string>
+    <string name="d89_f53_desc">Tippe „danke“, und 🙏 erscheint in der Vorschlagsleiste. Antippen ersetzt das Wort; hast du das Leerzeichen schon getippt, kommt das Emoji stattdessen dahinter. Backspace holt ein ersetztes Wort zurück. In den Einstellungen abschaltbar.</string>
     <string name="d89_f45_title">Sofort-Symbole auf Punkt und Komma</string>
     <string name="d89_f45_desc">Ein kurzer Wisch auf der Punkt- oder Komma-Taste öffnet sofort ihr Long-Press-Popup - auf ein Symbol ziehen und loslassen schreibt es, ohne dass der Seiten-Wisch dazwischenkommt.</string>
     <string name="d89_f46_title">Passwortfelder lernen nichts</string>

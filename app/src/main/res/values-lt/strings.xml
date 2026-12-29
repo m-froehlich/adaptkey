@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Ilgas Shift paspaudimas Caps Lock įjungimui</string>
     <string name="d89_f33_desc">Palaikykite Shift kiek ilgiau nei palietimą, kad jį užrakintumėte, užuot laikę jį per visą sakinį ar liesdami prieš kiekvieną raidę.</string>
     <string name="d89_f35_title">Beveik 4 000 ieškomų emoji</string>
-    <string name="d89_f35_desc">Visas oficialus emoji rinkinys (3 963 emoji) devyniose kategorijose - ieškoma vokiškai ir angliškai, tereikia į panelį įrašyti žodį. Mėgstamiausi formuojasi iš naudojimo: dažnai naudojami emoji keliauja į priekį, retai naudojami atgal, šeši jūsų geriausieji niekada nesibaigia, o ilgas paspaudimas po patvirtinimo pašalina įrašą. 👋 skirtuke perjungėjas nudažo visą tinklelį jūsų pasirinktu odos atspalviu - ir pasirinkimas išlieka.</string>
+    <string name="d89_f35_desc">Visas oficialus emoji rinkinys (3 963 emoji) devyniose kategorijose - ieškoma angliškai ir visomis įdiegtomis kalbomis, tereikia į panelį įrašyti žodį. Mėgstamiausi formuojasi iš naudojimo: dažnai naudojami emoji keliauja į priekį, retai naudojami atgal, šeši jūsų geriausieji niekada nesibaigia, o ilgas paspaudimas po patvirtinimo pašalina įrašą. 👋 skirtuke perjungėjas nudažo visą tinklelį jūsų pasirinktu odos atspalviu - ir pasirinkimas išlieka.</string>
     <string name="d89_f36_title">Tikslus žymeklio ir pasirinkimo valdymas</string>
     <string name="d89_f36_desc">Ilgai paspauskite tarpo klavišą, kad nutemptumėte žymeklį tiksliai ten, kur norite; palaikykite kiek ilgiau, kad pradėtumėte žymėti tekstą — viskas nepaliekant klaviatūros.</string>
     <string name="d89_f37_title">Reguliuojamas automatinio taisymo stiprumas</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Kaip uoliai taikomas taisymas. Išjungta: niekas niekada nekeičiama tyliai, tik siūloma kaip palietimas. Atsargus taiko mažiau taisymų automatiškai, Agresyvus daugiau.</string>
     <string name="d618_verbatim_chip_title">„Kaip parašyta“ žetonas</string>
     <string name="d618_verbatim_chip_summary">Rodys „kaip parašyta“ žetoną pirmiausia, kai žodis būtų tyliai pataisytas - palietimas išlaiko jūsų įvestį (pridedamas tarpas) ir išmoko klaviatūrą šio žodžio.</string>
+    <string name="d682_emoji_chips_title">Emoji pasiūlymai</string>
+    <string name="d682_emoji_chips_summary">Pasiūlymų juostoje siūlo tinkamą emoji. Prieš tarpą jis pakeičia žodį, po tarpo įterpiamas už jo.</string>
     <string name="d353_autocorrect_aggressiveness_off">Išjungta</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Atsargus</string>
     <string name="d353_autocorrect_aggressiveness_medium">Vidutinis</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Patarimai vėl pasirodys, kitą kartą įjungus atitinkamą funkciją.</string>
     <string name="d619_tip_clipboard_chip">✨ Ką nors nukopijuota? Jūsų tekstas laukia siūlymų juostoje kaip chip - įklijuoti palieskite.</string>
     <string name="d620_tip_emoji_search_chip">✨ Emojių paieška: įrašykite pavadinimą į skydą ir pasirodys atitinkamos emoji.</string>
+    <string name="d682_tip_emoji_chip">✨ Jūsų žodžiui yra emoji. Palietus jis pakeičia žodį; po tarpo įterpiamas už jo.</string>
     <string name="d621_tip_nextword_chip">✨ Juosta siūlo jūsų kitą žodį - užtenka paliesti.</string>
     <string name="d622_tip_language_chip">✨ Nuo šiol %1$s - AdaptKey sekė jūsų kalbos pakeitimą. Rankiniu būdu pakeisti - perbraukite tarpo klavišą.</string>
     <string name="d623_tip_glide_chip">✨ Tai buvo glide: jūsų brūkšnys tapo „%1$s“.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Klaviatūros išvaizda tampa nustatymu: klasikinis AdaptKey stilius arba Gboard stiliaus išvaizda švelnesnėmis spalvomis, apvalesniais klavišais ir akcento spalvos Enter — taikomas klavišams, pasiūlymų eilutei, papildomai eilei ir jaustukų skydeliui; Gboard išvaizda seka sistemos tamsųjį režimą.</string>
     <string name="d89_f44_title">Jaustukų klavišas apatinėje eilėje</string>
     <string name="d89_f44_desc">Iškart šalia !?# klavišo apatinė raidžių puslapio eilė neša atskirą jaustukų mygtuką — pagal nutylėjimą įjungtas, perjungiamas nustatymuose.</string>
+    <string name="d89_f53_title">Tinkamas emoji rašant</string>
+    <string name="d89_f53_desc">Parašykite „ačiū“ ir pasiūlymų juostoje pasirodys 🙏. Palietus jis pakeičia žodį; jei tarpą jau įvedėte, emoji įterpiamas už žodžio. Backspace grąžina pakeistą žodį. Galima išjungti nustatymuose.</string>
     <string name="d89_f45_title">Akimirkiniai simboliai ant taško ir kablelio</string>
     <string name="d89_f45_desc">Greitas brūkšnas per taško ar kablelio klavišą iškart atveria jo ilgo paspaudimo meniu — pribrukite iki simbolio ir pakelkite pirštą, kad jis įrašytų, be puslapių brūkšnų kišimosi.</string>
     <string name="d89_f46_title">Slaptažodžių laukai nieko nesimoko</string>

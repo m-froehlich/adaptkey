@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Caps Lock üçün Shift-i uzun bas</string>
     <string name="d89_f33_desc">Shift-i bütün cümlə boyu saxlamaq və ya hər hərfdən əvvəl toxunmaq əvəzinə, onu kilidləmək üçün toxunuşdan bir az uzun saxlayın.</string>
     <string name="d89_f35_title">Təxminən 4.000 axtarılabilən emoji</string>
-    <string name="d89_f35_desc">Rəsmi emoji dəstinin tamamı (3.963 emoji) doqquz kateqoriyada - panelə sadəcə bir söz yazaraq alman və ingilis dillərində axtarılır. Sevimlilər istifadədən yaranır: tez-tez işlədilən emojilər öndə, nadir işlədilənlər geridə qalır, ilk altınız heç vaxt gözdən düşmür, uzun basma isə təsdiqdən sonra bir yazını silir. 👋 bölməsində bir keçid bütün şəbəkəni seçdiyin dəri tonuna uyğun boyayır - seçim yaddaşda qalır.</string>
+    <string name="d89_f35_desc">Rəsmi emoji dəstinin tamamı (3.963 emoji) doqquz kateqoriyada - panelə sadəcə bir söz yazaraq ingilis dilində və bütün quraşdırılmış dillərdə axtarılır. Sevimlilər istifadədən yaranır: tez-tez işlədilən emojilər öndə, nadir işlədilənlər geridə qalır, ilk altınız heç vaxt gözdən düşmür, uzun basma isə təsdiqdən sonra bir yazını silir. 👋 bölməsində bir keçid bütün şəbəkəni seçdiyin dəri tonuna uyğun boyayır - seçim yaddaşda qalır.</string>
     <string name="d89_f36_title">Dəqiq kursor və seçim idarəsi</string>
     <string name="d89_f36_desc">Kursoru tam istədiyiniz yerə sürükləmək üçün boşluq düyməsini uzun basın; mətn seçməyə başlamaq üçün bir az daha uzun saxlayın — hamısı klaviaturanı tərk etmədən.</string>
     <string name="d89_f37_title">Tənzimlənən avtomatik düzəliş gücü</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Düzəlişlərin nə qədər həvəslə tətbiq olunduğu. Söndürülüb: heç nə səssizcə dəyişdirilmir, yalnız toxunuş kimi təklif olunur. Ehtiyatlı avtomatik olaraq daha az düzəliş tətbiq edir, Aqressiv daha çox.</string>
     <string name="d618_verbatim_chip_title">„Yazıldığı kimi“ çipi</string>
     <string name="d618_verbatim_chip_summary">Söz sessizcə düzəldiləcəkdisə „yazıldığı kimi“ çipini birinci göstərir - toxunmaq yazdığınızı saxlayır (boşluq əlavə olunur) və sözü klaviaturaya öyrədir.</string>
+    <string name="d682_emoji_chips_title">Emoji təklifləri</string>
+    <string name="d682_emoji_chips_summary">Təklif panelində uyğun emoji göstərir. Boşluqdan əvvəl sözü əvəz edir, boşluqdan sonra isə sözün arxasına əlavə olunur.</string>
     <string name="d353_autocorrect_aggressiveness_off">Söndürülüb</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Ehtiyatlı</string>
     <string name="d353_autocorrect_aggressiveness_medium">Orta</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Məsləhətlər hər funksiya növbəti dəfə işə düşəndə yenidən göstəriləcək.</string>
     <string name="d619_tip_clipboard_chip">✨ Bir şey kopyalanıb? Mətniniz təklif panelində çip kimi gözləyir - yapışdırmaq üçün toxunun.</string>
     <string name="d620_tip_emoji_search_chip">✨ Emoji axtarışı: paneldə bir ad yazın, uyğun emojilər görünür.</string>
+    <string name="d682_tip_emoji_chip">✨ Sözünüz üçün emoji var. Toxunduqda sözü əvəz edir; boşluqdan sonra isə sözün arxasına əlavə olunur.</string>
     <string name="d621_tip_nextword_chip">✨ Panel növbəti sözünüzü təklif edir - toxunmaq kifayətdir.</string>
     <string name="d622_tip_language_chip">✨ Bundan sonra %1$s - AdaptKey dil dəyişmənizi izlədi. Əl ilə dəyişmək üçün boşluq düyməsində sürüşdürün.</string>
     <string name="d623_tip_glide_chip">✨ Bu glide idi: sürüşdürməniz «%1$s» oldu.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Klaviaturanın görünüşü tənzimləməyə çevrilir: klassik AdaptKey üslubu və ya daha yumşaq rənglər, dairəvi düymələr və vurğu rəngli Enter ilə Gboard üslubunda görünüş — düymələrə, təkliflər sırasına, əlavə cərgəyə və emoji panelinə tətbiq olunur; Gboard görünüşü sisteminizin qaranlıq rejimini izləyir.</string>
     <string name="d89_f44_title">Altda sıradakı emoji düyməsi</string>
     <string name="d89_f44_desc">Tam !?# düyməsinin yanında hərflər səhifəsinin alt sırası xüsusi emoji düyməsi daşıyır — standart olaraq açıq, tənzimləmələrdə dəyişdirilə bilər.</string>
+    <string name="d89_f53_title">Yazarkən uyğun emoji</string>
+    <string name="d89_f53_desc">“Salam” yazın və təklif panelində 👋 görünəcək. Toxunduqda sözü əvəz edir; boşluğu artıq yazmısınızsa, emoji sözün arxasına əlavə olunur. Backspace əvəz edilmiş sözü geri qaytarır. Tənzimləmələrdə söndürülə bilər.</string>
     <string name="d89_f45_title">Nöqtə və vergüldə dərhal simvollar</string>
     <string name="d89_f45_desc">Nöqtə və ya vergül düyməsində sürətli sürüşdürmə onun uzun basma pəncərəsini dərhal açır — simvola doğru sürüşdürün və yazması üçün barmağınızı qaldırın; səhifə sürüşdürməsi araya girməsin.</string>
     <string name="d89_f46_title">Şifrə sahələri heç nə öyrənmir</string>

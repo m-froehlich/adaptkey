@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Długie naciśnięcie Shift dla Caps Lock</string>
     <string name="d89_f33_desc">Przytrzymaj Shift chwilę dłużej niż dotknięcie, aby go zablokować, zamiast trzymać go przez całe zdanie albo dotykać przed każdą literą.</string>
     <string name="d89_f35_title">Prawie 4 000 przeszukiwalnych emoji</string>
-    <string name="d89_f35_desc">Kompletny oficjalny zestaw emoji (3 963 emoji) w dziewięciu kategoriach - wyszukiwanie po niemiecku i angielsku, wystarczy wpisać słowo w panelu. Ulubione budują się z użytkowania: często używane emoji wysuwają się na przód, rzadko używane cofają się, twoja czołowa szóstka nigdy nie wygasa, a długie przytrzymanie usuwa wpis po potwierdzeniu. W karcie 👋 przełącznik barwi całą siatkę na twój wybrany odcień skóry - i wybór zostaje zapamiętany.</string>
+    <string name="d89_f35_desc">Kompletny oficjalny zestaw emoji (3 963 emoji) w dziewięciu kategoriach - wyszukiwanie po angielsku i we wszystkich zainstalowanych językach, wystarczy wpisać słowo w panelu. Ulubione budują się z użytkowania: często używane emoji wysuwają się na przód, rzadko używane cofają się, twoja czołowa szóstka nigdy nie wygasa, a długie przytrzymanie usuwa wpis po potwierdzeniu. W karcie 👋 przełącznik barwi całą siatkę na twój wybrany odcień skóry - i wybór zostaje zapamiętany.</string>
     <string name="d89_f36_title">Precyzyjne sterowanie kursorem i zaznaczaniem</string>
     <string name="d89_f36_desc">Przytrzymaj spację, aby przeciągnąć kursor dokładnie tam, gdzie chcesz; przytrzymaj chwilę dłużej, aby zacząć zaznaczać tekst — wszystko bez opuszczania klawiatury.</string>
     <string name="d89_f37_title">Regulowana siła autokorekty</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Jak chętnie stosowana jest korekta. Wyłączona: nic nie jest zmieniane po cichu, tylko proponowane jako dotknięcie. Ostrożna stosuje automatycznie mniej korekt, Agresywna więcej.</string>
     <string name="d618_verbatim_chip_title">Kafelek „dokładnie jak wpisano“</string>
     <string name="d618_verbatim_chip_summary">Pokazuje kafelek „dokładnie jak wpisano“ jako pierwszy, gdy słowo miałoby być poprawione po cichu - dotknięcie zachowuje wpisany tekst (dodawana jest spacja) i uczy klawiaturę słowa.</string>
+    <string name="d682_emoji_chips_title">Podpowiedzi emoji</string>
+    <string name="d682_emoji_chips_summary">Pokazuje pasujące emoji na pasku podpowiedzi. Przed spacją zastępuje słowo, po spacji jest dodawane za nim.</string>
     <string name="d353_autocorrect_aggressiveness_off">Wyłączona</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Ostrożna</string>
     <string name="d353_autocorrect_aggressiveness_medium">Średnia</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Wskazówki pojawią się ponownie przy następnym uruchomieniu danej funkcji.</string>
     <string name="d619_tip_clipboard_chip">✨ Coś skopiowano? Twój tekst czeka na pasku jako chip - dotknij, aby wkleić.</string>
     <string name="d620_tip_emoji_search_chip">✨ Wyszukiwanie emoji: wpisz nazwę w panelu, a pojawią się pasujące emoji.</string>
+    <string name="d682_tip_emoji_chip">✨ Do Twojego słowa pasuje emoji. Dotknięcie zastępuje słowo; po spacji emoji jest dodawane za nim.</string>
     <string name="d621_tip_nextword_chip">✨ Pasek podpowiada Twoje następne słowo - wystarczy dotknąć.</string>
     <string name="d622_tip_language_chip">✨ Od teraz %1$s - AdaptKey poszedł za Twoją zmianą języka. Przesuń po spacji, aby zmienić ręcznie.</string>
     <string name="d623_tip_glide_chip">✨ To był glide: Twoje przesunięcie stało się „%1$s”.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Wygląd klawiatury staje się ustawieniem: klasyczny styl AdaptKey albo wygląd w duchu Gboard z łagodniejszymi kolorami, bardziej okrągłymi klawiszami i akcentowym Enterem — stosowany do klawiszy, paska sugestii, dodatkowego rzędu i panelu emoji; wygląd Gboard podąża za ciemnym motywem systemu.</string>
     <string name="d89_f44_title">Klawisz emoji w dolnym rzędzie</string>
     <string name="d89_f44_desc">Tuż obok klawisza !?# dolny rząd ekranu liter niesie osobny przycisk emoji — domyślnie włączony, przełączany w ustawieniach.</string>
+    <string name="d89_f53_title">Pasujące emoji podczas pisania</string>
+    <string name="d89_f53_desc">Napisz „dziękuję”, a na pasku podpowiedzi pojawi się 🙏. Dotknięcie zastępuje słowo; jeśli spacja jest już wpisana, emoji zostanie dodane za słowem. Backspace przywraca zastąpione słowo. Można wyłączyć w ustawieniach.</string>
     <string name="d89_f45_title">Natychmiastowe symbole na kropce i przecinku</string>
     <string name="d89_f45_desc">Szybkie przesunięcie po klawiszu kropki lub przecinka od razu otwiera jego menu długiego przytrzymania — dosuń do symbolu i puść, aby go wpisać, bez wtrącania się przesuwania stron.</string>
     <string name="d89_f46_title">Pola haseł niczego się nie uczą</string>

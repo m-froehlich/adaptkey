@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Caps Lock uchun Shift’ni uzoq bosish</string>
     <string name="d89_f33_desc">Shift’ni butun gap davomida ushlab turish yoki har bir harfdan oldin bosish o‘rniga, uni qulflash uchun oddiy bosishdan sal uzoqroq ushlab turing.</string>
     <string name="d89_f35_title">Taxminan 4.000 qidiriladigan emoji</string>
-    <string name="d89_f35_desc">Rasmiy emoji to‘plami (3.963 emoji) to‘qqiz kategoriyada - panelga bitta so‘z yozish orqali nemcha va inglizcha qidiriladi. Sevimlilar foydalanishdan shakllanadi: ko‘p ishlatiladiganlar oldinga suriladi, kam ishlatiladiganlar orqaga qaytadi, yetakchi oltaligingiz hech qachon tugamaydi va uzun bosish tasdiqdan keyin yozuvni o‘chiradi. 👋 bo‘limida almashtirgich butun to‘rni tanlangan teri rangiga bo‘yaydi - va tanlov eslab qolinadi.</string>
+    <string name="d89_f35_desc">Rasmiy emoji to‘plami (3.963 emoji) to‘qqiz kategoriyada - panelga bitta so‘z yozish orqali ingliz tilida va barcha o‘rnatilgan tillarda qidiriladi. Sevimlilar foydalanishdan shakllanadi: ko‘p ishlatiladiganlar oldinga suriladi, kam ishlatiladiganlar orqaga qaytadi, yetakchi oltaligingiz hech qachon tugamaydi va uzun bosish tasdiqdan keyin yozuvni o‘chiradi. 👋 bo‘limida almashtirgich butun to‘rni tanlangan teri rangiga bo‘yaydi - va tanlov eslab qolinadi.</string>
     <string name="d89_f36_title">Aniq kursor va tanlash boshqaruvi</string>
     <string name="d89_f36_desc">Kursorni aynan kerakli joyga sudrash uchun probel tugmasini uzoq bosing; matn tanlashni boshlash uchun sal uzoqroq ushlab turing — hammasi klaviaturani tark etmasdan.</string>
     <string name="d89_f37_title">Sozlanadigan avtotuzatish kuchi</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Tuzatishlar qanchalik ishtiyoq bilan qo‘llanishi. O‘chiq: hech narsa jimgina o‘zgartirilmaydi, faqat bosish sifatida taklif qilinadi. Ehtiyotkor avtomatik ravishda kamroq tuzatish qo‘llaydi, Tajovuzkor ko‘proq.</string>
     <string name="d618_verbatim_chip_title">„Yozilganidek“ belgisi</string>
     <string name="d618_verbatim_chip_summary">So‘z jim tuzatilsa, „yozilganidek“ belgisini birinchi ko‘rsatadi - bosish yozganingizni saqlaydi (probel qo‘shiladi) va so‘zni klaviaturaga o‘rgatadi.</string>
+    <string name="d682_emoji_chips_title">Emoji takliflari</string>
+    <string name="d682_emoji_chips_summary">Takliflar panelida mos emojini ko‘rsatadi. Bo‘sh joydan oldin so‘zni almashtiradi, bo‘sh joydan keyin uning ortiga qo‘shiladi.</string>
     <string name="d353_autocorrect_aggressiveness_off">O‘chiq</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Ehtiyotkor</string>
     <string name="d353_autocorrect_aggressiveness_medium">O‘rtacha</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Maslahatlar har bir funksiya yana ishga tushganda qaytadan ko‘rsatiladi.</string>
     <string name="d619_tip_clipboard_chip">✨ Biror narsa nusxalandimi? Matningiz taklif panelida chip sifatida kutmoqda - qo‘yish uchun bosing.</string>
     <string name="d620_tip_emoji_search_chip">✨ Emoji qidiruv: panelda bir nom yozing va mos emojilar paydo bo‘ladi.</string>
+    <string name="d682_tip_emoji_chip">✨ So‘zingiz uchun emoji bor. Bosilsa, so‘zni almashtiradi; bo‘sh joydan keyin uning ortiga qo‘shiladi.</string>
     <string name="d621_tip_nextword_chip">✨ Panel keyingi so‘zingizni taklif qiladi - bosish kifaya.</string>
     <string name="d622_tip_language_chip">✨ Endilikda %1$s - AdaptKey til almashganuvingizni kuzatdi. Qo‘lda almashtirish uchun probeldan suring.</string>
     <string name="d623_tip_glide_chip">✨ Bu glide edi: suringiz “%1$s” bo‘ldi.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Klaviaturaning ko‘rinishi sozlamaga aylanadi: klassik AdaptKey uslubi yoki yumshoqroq ranglar, yumaloqroq tugmalar va urg‘u rangli Enter bilan Gboard uslubidagi ko‘rinish — tugmalarga, takliflar satriga, qo‘shimcha qatorga va emoji paneliga qo‘llanadi; Gboard ko‘rinishi tizimingiz qora rejimini ergashtiradi.</string>
     <string name="d89_f44_title">Pastki qatordagi emoji tugmasi</string>
     <string name="d89_f44_desc">Aynan !?# tugmasi yonida harflar sahifasining pastki qatori alohida emoji tugmasini olib yuradi — standart bo‘yicha yoqilgan, sozlamalardan almashtiriladi.</string>
+    <string name="d89_f53_title">Yozish paytida mos emoji</string>
+    <string name="d89_f53_desc">“Rahmat” deb yozing, takliflar panelida 🙏 paydo bo‘ladi. Bosilsa, so‘zni almashtiradi; bo‘sh joy allaqachon yozilgan bo‘lsa, emoji so‘z ortiga qo‘shiladi. Backspace almashtirilgan so‘zni qaytaradi. Sozlamalarda o‘chirish mumkin.</string>
     <string name="d89_f45_title">Nuqta va vergulda zudlik bilan belgilar</string>
     <string name="d89_f45_desc">Nuqta yoki vergul tugmasida tez surish uning uzoq bosish oynasini zud bilan ochadi — belgigacha suring va yozishi uchun barmog‘ingizni ko‘taring; sahifa surishi aralashmasin.</string>
     <string name="d89_f46_title">Parol maydonlari hech narsani o‘rganmaydi</string>

@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Pulsación larga en Mayús para bloquear mayúsculas</string>
     <string name="d89_f33_desc">Mantén Mayús un momento más que un toque para bloquearlo, en lugar de sujetarlo durante toda una frase o tocarlo antes de cada letra.</string>
     <string name="d89_f35_title">Casi 4.000 emoji con búsqueda</string>
-    <string name="d89_f35_desc">El conjunto oficial completo de emoji (3.963 emoji) en nueve categorías - con búsqueda en alemán e inglés con solo escribir una palabra en el panel. Los favoritos se construyen con el uso: los emoji usados a menudo suben al frente, los poco usados retroceden, tus seis principales nunca caducan y una pulsación larga elimina una entrada tras una confirmación. En la pestaña 👋 un conmutador colorea toda la cuadrícula con tu tono de piel elegido - y ese ajuste se recuerda.</string>
+    <string name="d89_f35_desc">El conjunto oficial completo de emoji (3.963 emoji) en nueve categorías - con búsqueda en inglés y en todos los idiomas instalados con solo escribir una palabra en el panel. Los favoritos se construyen con el uso: los emoji usados a menudo suben al frente, los poco usados retroceden, tus seis principales nunca caducan y una pulsación larga elimina una entrada tras una confirmación. En la pestaña 👋 un conmutador colorea toda la cuadrícula con tu tono de piel elegido - y ese ajuste se recuerda.</string>
     <string name="d89_f36_title">Control preciso del cursor y de la selección</string>
     <string name="d89_f36_desc">Mantén pulsada la barra espaciadora para arrastrar el cursor exactamente adonde quieras; mantén un momento más para empezar a seleccionar texto — todo sin salir del teclado.</string>
     <string name="d89_f37_title">Intensidad de autocorrección ajustable</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Con qué ímpetu se aplica una corrección. Desactivado: nada se cambia nunca en silencio, solo se ofrece con un toque. Prudente aplica menos correcciones automáticamente, Agresivo más.</string>
     <string name="d618_verbatim_chip_title">Chip «tal como se escribió»</string>
     <string name="d618_verbatim_chip_summary">Muestra el chip «tal como se escribió» en primer lugar cuando la palabra se corregiría en silencio - tocarlo conserva lo escrito (se añade un espacio) y enseña la palabra al teclado.</string>
+    <string name="d682_emoji_chips_title">Sugerencias de emojis</string>
+    <string name="d682_emoji_chips_summary">Ofrece un emoji adecuado en la barra de sugerencias. Antes del espacio sustituye la palabra; después del espacio se añade detrás.</string>
     <string name="d353_autocorrect_aggressiveness_off">Desactivado</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Prudente</string>
     <string name="d353_autocorrect_aggressiveness_medium">Medio</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Los consejos volverán a aparecer la próxima vez que se active cada función.</string>
     <string name="d619_tip_clipboard_chip">✨ ¿Algo copiado? Tu texto espera en la barra como chip - tócalo para pegarlo.</string>
     <string name="d620_tip_emoji_search_chip">✨ Búsqueda de emojis: escribe un nombre en el panel y aparecen los emojis coincidentes.</string>
+    <string name="d682_tip_emoji_chip">✨ Hay un emoji para tu palabra. Al tocarlo, la sustituye; después de un espacio, se añade detrás.</string>
     <string name="d621_tip_nextword_chip">✨ La barra sugiere tu siguiente palabra - basta con tocarla.</string>
     <string name="d622_tip_language_chip">✨ De ahora en adelante %1$s - AdaptKey siguió tu cambio de idioma. Desliza la barra espaciadora para cambiar manualmente.</string>
     <string name="d623_tip_glide_chip">✨ Eso fue glide: tu deslizamiento se convirtió en «%1$s».</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">El aspecto del teclado se vuelve un ajuste: el estilo clásico de AdaptKey o un look estilo Gboard con colores más suaves, teclas más redondeadas y un Enter de color acento — aplicado a las teclas, la barra de sugerencias, la fila extra y el panel de emojis; el look Gboard sigue el modo oscuro de tu sistema.</string>
     <string name="d89_f44_title">Una tecla de emojis en la fila inferior</string>
     <string name="d89_f44_desc">Justo al lado de la tecla !?# la fila inferior de la página de letras lleva un botón de emojis dedicado — activado por defecto, conmutable en los ajustes.</string>
+    <string name="d89_f53_title">El emoji adecuado mientras escribes</string>
+    <string name="d89_f53_desc">Escribe «gracias» y aparece 🙏 en la barra de sugerencias. Al tocarlo, sustituye la palabra; si ya has escrito el espacio, se añade detrás. Backspace recupera una palabra sustituida. Se puede desactivar en los ajustes.</string>
     <string name="d89_f45_title">Símbolos instantáneos en punto y coma</string>
     <string name="d89_f45_desc">Un deslizamiento rápido sobre la tecla del punto o la coma abre su emergente de pulsación larga al instante — desliza hasta un símbolo y levanta el dedo para escribirlo, sin que el deslizamiento de página se interponga.</string>
     <string name="d89_f46_title">Los campos de contraseña no aprenden nada</string>

@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Shifti pikk vajutus Caps Lockiks</string>
     <string name="d89_f33_desc">Hoia Shifti veidi kauem kui puudutus, et see lukustada, selle asemel et hoida seda terve lause vältel või puudutada enne iga tähte.</string>
     <string name="d89_f35_title">Ligikaudu 4 000 otsitavat emoji</string>
-    <string name="d89_f35_desc">Kogu ametlik emoji-kogu (3 963 emoji) üheksas kategoorias - otsitav saksa ja inglise keeles, kui kirjutad paneelile lihtsalt sõna. Lemmikud kasvavad kasutamisest: sagedasti kasutatud emojid tõusevad esiritta, harva kasutatud jäävad maha, sinu kuus parimat ei aegu kunagi ja pikk vajutus eemaldab kinnituse järel kirje. 👋-kaardil värvi ühe lülitiga kogu ruudustik sinu valitud nahatooniga - ja valik jääb meelde.</string>
+    <string name="d89_f35_desc">Kogu ametlik emoji-kogu (3 963 emoji) üheksas kategoorias - otsitav inglise keeles ja kõigis paigaldatud keeltes, kui kirjutad paneelile lihtsalt sõna. Lemmikud kasvavad kasutamisest: sagedasti kasutatud emojid tõusevad esiritta, harva kasutatud jäävad maha, sinu kuus parimat ei aegu kunagi ja pikk vajutus eemaldab kinnituse järel kirje. 👋-kaardil värvi ühe lülitiga kogu ruudustik sinu valitud nahatooniga - ja valik jääb meelde.</string>
     <string name="d89_f36_title">Täpne kursori ja valiku juhtimine</string>
     <string name="d89_f36_desc">Vajuta pikalt tühikuklahvi, et lohistada kursor täpselt sinna, kuhu tahad; hoia veidi kauem, et hakata teksti valima — kõik klaviatuurilt lahkumata.</string>
     <string name="d89_f37_title">Reguleeritav automaatparanduse tugevus</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Kui innukalt parandust rakendatakse. Väljas: midagi ei muudeta kunagi vaikselt, ainult pakutakse puudutusena. Ettevaatlik rakendab automaatselt vähem parandusi, Agressiivne rohkem.</string>
     <string name="d618_verbatim_chip_title">„Nagu kirjutati“ märgend</string>
     <string name="d618_verbatim_chip_summary">Kuvab märgendi „nagu kirjutati“ esimesena, kui sõna parandataks vaikselt - puudutus jätab sisestatu muutmata (lisatakse tühik) ja õpetab sõna klaviatuurile.</string>
+    <string name="d682_emoji_chips_title">Emoji-soovitused</string>
+    <string name="d682_emoji_chips_summary">Pakub soovitusteribal sobivat emojit. Enne tühikut asendab see sõna, pärast tühikut lisatakse selle järele.</string>
     <string name="d353_autocorrect_aggressiveness_off">Väljas</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Ettevaatlik</string>
     <string name="d353_autocorrect_aggressiveness_medium">Keskmine</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Vihjed kuvatakse uuesti, kui iga funktsioon järgmisel korral käivitub.</string>
     <string name="d619_tip_clipboard_chip">✨ Midagi kopeeritud? Sinu tekst ootab soovitusribal killuna - kleebimiseks puuduta.</string>
     <string name="d620_tip_emoji_search_chip">✨ Emoji-otsing: kirjuta paneelile nimi ja ilmuvad sobivad emojid.</string>
+    <string name="d682_tip_emoji_chip">✨ Sinu sõnale on olemas emoji. Puudutus asendab sõna; pärast tühikut lisatakse emoji selle järele.</string>
     <string name="d621_tip_nextword_chip">✨ Riba soovitab sinu järgmist sõna - piisab puudutusest.</string>
     <string name="d622_tip_language_chip">✨ Alates nüüdsest %1$s - AdaptKey järgis sinu keele vahetust. Käsitsi vahetamiseks pühkige tühikuklahvil.</string>
     <string name="d623_tip_glide_chip">✨ See oli glide: sinu pühkimisest sai „%1$s“.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Klaviatuuri välimus muutub seadeks: klassikaline AdaptKey stiil või Gboardi laadne ilme pehmete värvidega, ümaramate klahvidega ja aktsentvärise Enteriga — rakendatud klahvidele, soovituste reale, lisareale ja emojipaneelile; Gboardi ilme järgib süsteemi tumedat režiimi.</string>
     <string name="d89_f44_title">Emoji-klahv alumisel real</string>
     <string name="d89_f44_desc">Otse !?#-klahvi kõrval kannab tähtede lehe alumine rida eraldiseisvat emoji-nuppu — vaikimisi sisse, lülitatav seadetes.</string>
+    <string name="d89_f53_title">Sobiv emoji kirjutamise ajal</string>
+    <string name="d89_f53_desc">Kirjuta „aitäh“ ja soovitusteribale ilmub 🙏. Puudutus asendab sõna; kui tühik on juba kirjutatud, lisatakse emoji hoopis sõna järele. Backspace toob asendatud sõna tagasi. Seadetes väljalülitatav.</string>
     <string name="d89_f45_title">Kohesed sümbolid punktil ja komal</string>
     <string name="d89_f45_desc">Kiire pühkimine punkti- või komaklahvil avab koheselt selle pikkvajutuse menüü — libista sümbolini ja tõsta sõrm, et see kirjutataks, ilma et lehepuhkimine segaks.</string>
     <string name="d89_f46_title">Salasõnaväljad ei õpi midagi</string>

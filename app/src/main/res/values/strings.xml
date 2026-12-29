@@ -112,7 +112,7 @@
     <string name="d89_f33_title">Long-press Shift for Caps Lock</string>
     <string name="d89_f33_desc">Hold Shift a moment longer than a tap to lock it on, instead of holding it through a whole sentence or tapping it before every letter.</string>
     <string name="d89_f35_title">Nearly 4,000 searchable emoji</string>
-    <string name="d89_f35_desc">The complete official emoji set (3,963 emoji) in nine categories - searchable in German and English by simply typing a word into the panel. Favorites build themselves from use: often-used emoji rise to the front, rarely used ones fall behind, your top six never expire, and a long-press removes an entry after a confirmation. In the 👋 tab, a switcher colours the whole grid in your chosen skin tone - and that choice is remembered.</string>
+    <string name="d89_f35_desc">The complete official emoji set (3,963 emoji) in nine categories - searchable in English and every installed language by simply typing a word into the panel. Favorites build themselves from use: often-used emoji rise to the front, rarely used ones fall behind, your top six never expire, and a long-press removes an entry after a confirmation. In the 👋 tab, a switcher colours the whole grid in your chosen skin tone - and that choice is remembered.</string>
     <string name="d89_f36_title">Precise cursor and selection control</string>
     <string name="d89_f36_desc">Long-press the space bar to drag the cursor exactly where you want it; hold a moment longer to start selecting text — all without leaving the keyboard.</string>
     <string name="d89_f37_title">Adjustable autocorrect strength</string>
@@ -169,6 +169,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">How eagerly a correction is applied. Off: nothing is ever changed silently, only offered as a tap. Cautious applies fewer corrections automatically, Aggressive more.</string>
     <string name="d618_verbatim_chip_title">\"As typed\" chip</string>
     <string name="d618_verbatim_chip_summary">Shows an \"as typed\" chip first whenever the word would be silently corrected - tapping it keeps your input (a space is added) and teaches the keyboard the word.</string>
+    <string name="d682_emoji_chips_title">Emoji suggestions</string>
+    <string name="d682_emoji_chips_summary">Offers a matching emoji in the suggestion bar. Before the space it replaces the word, after the space it is added behind it.</string>
     <!-- D-559/D-565/D-566: the feature tips - the once-per-feature first-use announcements in the
          suggestion bar, plus the reset link on the feature overview page. The chip text deliberately
          shows the real before/after pair (Nutzer-Call 2026-11-18); keep every locale's chip format
@@ -184,6 +186,7 @@
          Keep every locale's chip format short; the bar is one narrow line. -->
     <string name="d619_tip_clipboard_chip">✨ Something copied? Your text sits in the bar as a chip - tap to paste it.</string>
     <string name="d620_tip_emoji_search_chip">✨ Emoji search: type a name in the panel and matching emojis appear.</string>
+    <string name="d682_tip_emoji_chip">✨ There is an emoji for your word. A tap replaces the word; after a space, the emoji is added behind it.</string>
     <string name="d621_tip_nextword_chip">✨ The bar suggests your next word - tapping is enough.</string>
     <string name="d622_tip_language_chip">✨ From now on %1$s - AdaptKey followed your language switch. Swipe the space bar to switch manually.</string>
     <string name="d623_tip_glide_chip">✨ That was glide: your swipe became \"%1$s\".</string>
@@ -576,6 +579,8 @@
     <string name="d89_f40_desc">The keyboard\'s look is a setting: the classic AdaptKey style or a Gboard-style look with softer colours, rounder keys and an accent-coloured Enter key — applied across the keys, suggestion bar, extra row and emoji panel, the Gboard look following your system\'s dark mode.</string>
     <string name="d89_f44_title">An emoji key on the bottom row</string>
     <string name="d89_f44_desc">Right beside the !?# key, the letters page\'s bottom row carries a dedicated emoji button — on by default, switchable in settings.</string>
+    <string name="d89_f53_title">The matching emoji as you type</string>
+    <string name="d89_f53_desc">Type “thanks” and 🙏 appears in the suggestion bar. A tap replaces the word; if you have already typed the space, the emoji goes behind the word instead. Backspace brings a replaced word back. Can be switched off in the settings.</string>
     <string name="d89_f45_title">Instant symbols on period and comma</string>
     <string name="d89_f45_desc">A quick swipe on the period or comma key opens its long-press popup at once — slide onto a symbol and lift to type it, without the page-swipe getting in the way.</string>
     <string name="d89_f46_title">Password fields learn nothing</string>

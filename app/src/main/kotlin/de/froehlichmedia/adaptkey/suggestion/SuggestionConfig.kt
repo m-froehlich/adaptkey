@@ -15,13 +15,15 @@ package de.froehlichmedia.adaptkey.suggestion
  *   stays pinned and tappable, so the bar still shows what the next delimiter would silently
  *   apply - the switch removes the "keep as typed" escape hatch (and with it the chip's own
  *   learn-on-tap channel), never the preview of the pending change.
+ * @property showEmojiChips whether the emoji of the word being typed is offered (D-682, default on)
  */
 data class SuggestionConfig(
     val maxSuggestions: Int = 8,
     val reSortDelayMs: Long = 0L,
     val highlightEnabled: Boolean = true,
     val highlightColor: Int = DEFAULT_HIGHLIGHT_COLOR,
-    val showVerbatimChip: Boolean = true
+    val showVerbatimChip: Boolean = true,
+    val showEmojiChips: Boolean = true
 ) {
     
     init {

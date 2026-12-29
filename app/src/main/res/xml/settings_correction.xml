@@ -22,6 +22,13 @@
             android:summary="@string/d618_verbatim_chip_summary"
             android:defaultValue="true" />
 
+        <!-- D-682: the emoji of the word being typed, as a chip in third place of the bar. -->
+        <SwitchPreferenceCompat
+            android:key="d682_emoji_chips"
+            android:title="@string/d682_emoji_chips_title"
+            android:summary="@string/d682_emoji_chips_summary"
+            android:defaultValue="true" />
+
         <de.froehlichmedia.adaptkey.settings.LabeledSeekBarPreference
             android:key="d352_auto_split_mode"
             android:title="@string/d352_auto_split_mode_title"

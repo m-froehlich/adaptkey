@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Langt tryk på Skift for Caps Lock</string>
     <string name="d89_f33_desc">Hold Skift lidt længere end et tryk for at låse det, i stedet for at holde det nede gennem en hel sætning eller trykke på det før hvert bogstav.</string>
     <string name="d89_f35_title">Næsten 4.000 søgbare emoji</string>
-    <string name="d89_f35_desc">Det komplette officielle emoji-sæt (3.963 emoji) i ni kategorier - søgbart på tysk og engelsk ved blot at skrive et ord i panelet. Favoritlisten bygger sig selv ud fra brugen: ofte brugte emoji rykker frem, sjældent brugte falder tilbage, din top seks udløber aldrig, og et langt tryk fjerner efter bekræftelse et punkt. I 👋-fanebladet farver en skifter hele gitteret i din valgte hudtone - og den huskes.</string>
+    <string name="d89_f35_desc">Det komplette officielle emoji-sæt (3.963 emoji) i ni kategorier - søgbart på engelsk og alle installerede sprog ved blot at skrive et ord i panelet. Favoritlisten bygger sig selv ud fra brugen: ofte brugte emoji rykker frem, sjældent brugte falder tilbage, din top seks udløber aldrig, og et langt tryk fjerner efter bekræftelse et punkt. I 👋-fanebladet farver en skifter hele gitteret i din valgte hudtone - og den huskes.</string>
     <string name="d89_f36_title">Præcis styring af markør og markering</string>
     <string name="d89_f36_desc">Tryk længe på mellemrumstasten for at trække markøren præcis derhen, hvor du vil; hold lidt længere for at begynde at markere tekst — alt sammen uden at forlade tastaturet.</string>
     <string name="d89_f37_title">Justerbar autokorrektionsstyrke</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Hvor ivrigt en korrektion anvendes. Fra: intet ændres nogensinde stille, det tilbydes kun som et tryk. Forsigtig anvender færre korrektioner automatisk, Aggressiv flere.</string>
     <string name="d618_verbatim_chip_title">„Som skrevet“-chip</string>
     <string name="d618_verbatim_chip_summary">Viser chippet „som skrevet“ først, når ordet ville blive rettet lydløst - et tryk beholder din indtastning (der tilføjes et mellemrum) og lærer tastaturet ordet.</string>
+    <string name="d682_emoji_chips_title">Emoji-forslag</string>
+    <string name="d682_emoji_chips_summary">Viser en passende emoji i forslagslinjen. Før mellemrummet erstatter den ordet, efter mellemrummet indsættes den bag ordet.</string>
     <string name="d353_autocorrect_aggressiveness_off">Fra</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Forsigtig</string>
     <string name="d353_autocorrect_aggressiveness_medium">Mellem</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Tipsene vises igen, næste gang hver funktion aktiveres.</string>
     <string name="d619_tip_clipboard_chip">✨ Noget kopieret? Din tekst venter i forslagslinjen som chip - tryk for at indsætte.</string>
     <string name="d620_tip_emoji_search_chip">✨ Emoji-søgning: skriv et navn i panelet, og de matchende emojis vises.</string>
+    <string name="d682_tip_emoji_chip">✨ Der findes en emoji til dit ord. Et tryk erstatter ordet; efter et mellemrum indsættes den bag ordet.</string>
     <string name="d621_tip_nextword_chip">✨ Linjen foreslår dit næste ord - ét tryk er nok.</string>
     <string name="d622_tip_language_chip">✨ Fra nu af %1$s - AdaptKey fulgte dit sprogskifte. Stryg på mellemrumstasten for at skifte manuelt.</string>
     <string name="d623_tip_glide_chip">✨ Det var glide: dit strøg blev »%1$s«.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Tastaturets udseende bliver en indstilling: den klassiske AdaptKey-stil eller et Gboard-agtigt look med blødere farver, rundere taster og en accentfarvet Enter — anvendt på taster, forslagslinjen, ekstra-rækken og emojipanelet; Gboard-looket følger systemets mørke tilstand.</string>
     <string name="d89_f44_title">En emojitast i nederste række</string>
     <string name="d89_f44_desc">Lige ved siden af !?#-tasten bærer nederste række af bogstavsiden en dedikeret emojiknap — slået til som standard, kan slås fra i indstillingerne.</string>
+    <string name="d89_f53_title">Den passende emoji, mens du skriver</string>
+    <string name="d89_f53_desc">Skriv “tak”, og 🙏 vises i forslagslinjen. Et tryk erstatter ordet; har du allerede skrevet mellemrummet, indsættes emojien bag ordet i stedet. Backspace henter et erstattet ord tilbage. Kan slås fra i indstillingerne.</string>
     <string name="d89_f45_title">Øjeblikkelige symboler på punkt og komma</string>
     <string name="d89_f45_desc">Et hurtigt stryg på punkt- eller kommatasten åbner straks dets lange-tryk-popup — stryg hen på et symbol og løft fingeren for at skrive det, uden at sidestryget blander sig.</string>
     <string name="d89_f46_title">Adgangskodefelter lærer ingenting</string>

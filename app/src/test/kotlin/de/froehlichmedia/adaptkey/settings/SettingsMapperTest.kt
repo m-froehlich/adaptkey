@@ -151,6 +151,12 @@ class SettingsMapperTest {
     }
     
     @Test
+    fun `D-682 showEmojiChips passes through unchanged and defaults to on`() {
+        assertTrue(SettingsMapper.toSuggestionConfig(RawSettings()).showEmojiChips)
+        assertFalse(SettingsMapper.toSuggestionConfig(RawSettings(showEmojiChips = false)).showEmojiChips)
+    }
+    
+    @Test
     fun `D-55 extra row spacing is clamped into the 0-25 range`() {
         val low = SettingsMapper.toAdaptSettings(RawSettings(extraSpaceBelowNumberRowDp = -5, extraSpaceAboveSpaceRowDp = -1))
         assertEquals(SettingsMapper.MIN_EXTRA_SPACING_DP, low.extraSpaceBelowNumberRowDp)

@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Tekan lama Shift untuk Caps Lock</string>
     <string name="d89_f33_desc">Tahan Shift sedikit lebih lama dari ketukan untuk menguncinya, alih-alih menahannya sepanjang kalimat atau mengetuknya sebelum setiap huruf.</string>
     <string name="d89_f35_title">Hampir 4.000 emoji yang dapat dicari</string>
-    <string name="d89_f35_desc">Set emoji resmi lengkap (3.963 emoji) dalam sembilan kategori - dapat dicari dalam bahasa Jerman dan Inggris hanya dengan mengetik satu kata di panel. Favorit terbentuk dari penggunaan: emoji yang sering dipakai naik ke depan, yang jarang turun ke belakang, enam teratas Anda tidak pernah kedaluwarsa, dan tekanan lama menghapus entri setelah konfirmasi. Di tab 👋 sebuah pengalih mewarnai seluruh kisi dengan warna kulit pilihan Anda - dan pilihan itu diingat.</string>
+    <string name="d89_f35_desc">Set emoji resmi lengkap (3.963 emoji) dalam sembilan kategori - dapat dicari dalam bahasa Inggris dan semua bahasa yang terpasang hanya dengan mengetik satu kata di panel. Favorit terbentuk dari penggunaan: emoji yang sering dipakai naik ke depan, yang jarang turun ke belakang, enam teratas Anda tidak pernah kedaluwarsa, dan tekanan lama menghapus entri setelah konfirmasi. Di tab 👋 sebuah pengalih mewarnai seluruh kisi dengan warna kulit pilihan Anda - dan pilihan itu diingat.</string>
     <string name="d89_f36_title">Kontrol kursor dan pilihan yang presisi</string>
     <string name="d89_f36_desc">Tekan lama bilah spasi untuk menyeret kursor persis ke tempat yang Anda inginkan; tahan sedikit lebih lama untuk mulai memilih teks — semuanya tanpa meninggalkan papan ketik.</string>
     <string name="d89_f37_title">Kekuatan koreksi otomatis yang dapat diatur</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Seberapa bersemangat koreksi diterapkan. Mati: tidak ada yang pernah diubah diam-diam, hanya ditawarkan sebagai ketukan. Hati-hati menerapkan lebih sedikit koreksi secara otomatis, Agresif lebih banyak.</string>
     <string name="d618_verbatim_chip_title">Chip „seperti yang diketik“</string>
     <string name="d618_verbatim_chip_summary">Menampilkan chip „seperti yang diketik“ di awal saat kata akan dikoreksi senyap - mengetuknya mempertahankan masukan Anda (spasi ditambahkan) dan mengajarkan kata ke papan ketik.</string>
+    <string name="d682_emoji_chips_title">Saran emoji</string>
+    <string name="d682_emoji_chips_summary">Menawarkan emoji yang cocok di bilah saran. Sebelum spasi, emoji mengganti kata; setelah spasi, emoji ditambahkan di belakangnya.</string>
     <string name="d353_autocorrect_aggressiveness_off">Mati</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Hati-hati</string>
     <string name="d353_autocorrect_aggressiveness_medium">Sedang</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Tips akan muncul lagi saat masing-masing fitur aktif berikutnya.</string>
     <string name="d619_tip_clipboard_chip">✨ Ada yang disalin? Teks Anda menunggu di bilah sebagai chip - ketuk untuk menempel.</string>
     <string name="d620_tip_emoji_search_chip">✨ Pencarian emoji: ketik sebuah nama di panel dan emoji yang cocok muncul.</string>
+    <string name="d682_tip_emoji_chip">✨ Ada emoji untuk kata Anda. Ketukan mengganti kata; setelah spasi, emoji ditambahkan di belakangnya.</string>
     <string name="d621_tip_nextword_chip">✨ Bilah menyarankan kata berikutnya Anda - cukup ketuk.</string>
     <string name="d622_tip_language_chip">✨ Mulai sekarang %1$s - AdaptKey mengikuti pergantian bahasa Anda. Geser pada bilah spasi untuk beralih manual.</string>
     <string name="d623_tip_glide_chip">✨ Itu adalah glide: usapan Anda menjadi “%1$s”.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">Tampilan papan ketik menjadi pengaturan: gaya klasik AdaptKey atau tampilan gaya Gboard dengan warna lebih lembut, tombol lebih bulat, dan Enter berwarna aksen — diterapkan ke tombol, bilah saran, baris ekstra, dan panel emoji; tampilan Gboard mengikuti mode gelap sistem Anda.</string>
     <string name="d89_f44_title">Tombol emoji di baris paling bawah</string>
     <string name="d89_f44_desc">Tepat di samping tombol !?# baris paling bawah halaman huruf memuat tombol emoji khusus — aktif secara bawaan, dapat diubah di pengaturan.</string>
+    <string name="d89_f53_title">Emoji yang cocok saat mengetik</string>
+    <string name="d89_f53_desc">Ketik “makasih” dan 🙏 muncul di bilah saran. Ketukan mengganti kata; jika spasi sudah diketik, emoji ditambahkan di belakang kata. Backspace mengembalikan kata yang diganti. Dapat dimatikan di pengaturan.</string>
     <string name="d89_f45_title">Simbol instan pada titik dan koma</string>
     <string name="d89_f45_desc">Geseran cepat pada tombol titik atau koma langsung membuka popup tekan-lamanya — geser ke simbol dan angkat jari untuk mengetiknya, tanpa geseran halaman ikut campur.</string>
     <string name="d89_f46_title">Kolom kata sandi tidak mempelajari apa pun</string>

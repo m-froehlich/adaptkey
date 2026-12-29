@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Appui long sur Maj pour le verrouillage majuscules</string>
     <string name="d89_f33_desc">Maintenez Maj un instant de plus qu\'un simple appui pour le verrouiller, au lieu de le tenir pendant toute une phrase ou de le toucher avant chaque lettre.</string>
     <string name="d89_f35_title">Près de 4 000 emoji avec recherche</string>
-    <string name="d89_f35_desc">Le jeu officiel complet (3 963 emoji) en neuf catégories - recherche en allemand et en anglais, il suffit de taper un mot dans le panneau. Les favoris se construisent par l\'utilisation : les emoji souvent utilisés montent devant, les rares reculent, tes six premiers n\'expirent jamais, et un appui long supprime une entrée après confirmation. Dans l\'onglet 👋 un commutateur colore toute la grille dans ton teint choisi - et ce choix est mémorisé.</string>
+    <string name="d89_f35_desc">Le jeu officiel complet (3 963 emoji) en neuf catégories - recherche en anglais et dans toutes les langues installées, il suffit de taper un mot dans le panneau. Les favoris se construisent par l\'utilisation : les emoji souvent utilisés montent devant, les rares reculent, tes six premiers n\'expirent jamais, et un appui long supprime une entrée après confirmation. Dans l\'onglet 👋 un commutateur colore toute la grille dans ton teint choisi - et ce choix est mémorisé.</string>
     <string name="d89_f36_title">Contrôle précis du curseur et de la sélection</string>
     <string name="d89_f36_desc">Un appui long sur la barre d\'espace permet de faire glisser le curseur exactement où vous le voulez ; maintenez un instant de plus pour commencer à sélectionner du texte — le tout sans quitter le clavier.</string>
     <string name="d89_f37_title">Force de la correction automatique réglable</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Avec quelle ardeur une correction est appliquée. Désactivé : rien n\'est jamais modifié en silence, seulement proposé d\'un toucher. Prudent applique moins de corrections automatiquement, Agressif davantage.</string>
     <string name="d618_verbatim_chip_title">Puce « tel que tapé »</string>
     <string name="d618_verbatim_chip_summary">Affiche la puce « tel que tapé » en premier lorsque le mot serait corrigé en silence - la toucher conserve votre saisie (un espace est ajouté) et apprend le mot au clavier.</string>
+    <string name="d682_emoji_chips_title">Suggestions d\'emojis</string>
+    <string name="d682_emoji_chips_summary">Propose un emoji correspondant dans la barre de suggestions. Avant l\'espace, il remplace le mot ; après l\'espace, il s\'ajoute derrière.</string>
     <string name="d353_autocorrect_aggressiveness_off">Désactivé</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Prudent</string>
     <string name="d353_autocorrect_aggressiveness_medium">Moyen</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">Les astuces réapparaîtront au prochain déclenchement de chaque fonction.</string>
     <string name="d619_tip_clipboard_chip">✨ Quelque chose de copié ? Votre texte attend dans la barre sous forme de pastille - appuyez pour le coller.</string>
     <string name="d620_tip_emoji_search_chip">✨ Recherche d\'emojis : tapez un nom dans le panneau et les emojis correspondants apparaissent.</string>
+    <string name="d682_tip_emoji_chip">✨ Il existe un emoji pour votre mot. Un appui remplace le mot ; après un espace, l\'emoji s\'ajoute derrière.</string>
     <string name="d621_tip_nextword_chip">✨ La barre propose votre prochain mot - un appui suffit.</string>
     <string name="d622_tip_language_chip">✨ Désormais %1$s - AdaptKey a suivi votre changement de langue. Balayez la barre d\'espace pour changer manuellement.</string>
     <string name="d623_tip_glide_chip">✨ C\'était le glide : votre balayage est devenu « %1$s ».</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">L\'apparence du clavier devient un réglage : le style AdaptKey classique ou un look façon Gboard aux couleurs plus douces, touches plus rondes et touche Entrée colorée — appliqué aux touches, à la barre de suggestions, à la rangée extra et au panneau d\'émojis, le look Gboard suivant le mode sombre de votre système.</string>
     <string name="d89_f44_title">Une touche émoji sur la rangée du bas</string>
     <string name="d89_f44_desc">Juste à côté de la touche !?# la rangée du bas de la page lettres porte un bouton émoji dédié — activé par défaut, modifiable dans les paramètres.</string>
+    <string name="d89_f53_title">L\'emoji adapté pendant la saisie</string>
+    <string name="d89_f53_desc">Tapez « merci » et 🙏 apparaît dans la barre de suggestions. Un appui remplace le mot ; si vous avez déjà tapé l\'espace, l\'emoji s\'ajoute derrière. Backspace fait revenir un mot remplacé. Désactivable dans les paramètres.</string>
     <string name="d89_f45_title">Symboles instantanés sur point et virgule</string>
     <string name="d89_f45_desc">Un balayage rapide sur la touche point ou virgule ouvre aussitôt son pop-up d\'appui long — glissez sur un symbole et levez le doigt pour le taper, sans que le balayage de page ne s\'en mêle.</string>
     <string name="d89_f46_title">Les champs de mot de passe n\'apprennent rien</string>

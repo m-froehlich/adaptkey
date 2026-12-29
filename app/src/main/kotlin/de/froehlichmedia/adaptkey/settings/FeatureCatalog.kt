@@ -116,6 +116,8 @@ object FeatureCatalog {
             Entry(R.string.d89_f14_title, R.string.d89_f14_desc),
             Entry(R.string.d89_f32_title, R.string.d89_f32_desc),
             Entry(R.string.d89_f35_title, R.string.d89_f35_desc),
+            // D-682: directly behind the emoji panel. 45 entries became 46.
+            Entry(R.string.d89_f53_title, R.string.d89_f53_desc),
             Entry(R.string.d89_f44_title, R.string.d89_f44_desc),
             Entry(R.string.d89_f45_title, R.string.d89_f45_desc),
             Entry(R.string.d89_f47_title, R.string.d89_f47_desc),

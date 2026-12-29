@@ -91,7 +91,7 @@
     <string name="d89_f33_title">Lang op Shift drukken voor Caps Lock</string>
     <string name="d89_f33_desc">Houd Shift iets langer vast dan een tik om hem vast te zetten, in plaats van hem een hele zin ingedrukt te houden of voor elke letter aan te tikken.</string>
     <string name="d89_f35_title">Bijna 4.000 doorzoekbare emoji</string>
-    <string name="d89_f35_desc">De complete officiële emoji-set (3.963 emoji) in negen categorieën - doorzoekbaar in het Duits en Engels door simpelweg een woord in het paneel te typen. Favorieten bouwen zichzelf op vanuit gebruik: vaak gebruikte emoji schuiven naar voren, zelden gebruikte naar achteren, jouw top zes verloopt nooit en een lange druk verwijdert een invoer na bevestiging. In het 👋-tabblad kleurt een schakelaar het hele raster in jouw gekozen huidskleur - en die keuze wordt onthouden.</string>
+    <string name="d89_f35_desc">De complete officiële emoji-set (3.963 emoji) in negen categorieën - doorzoekbaar in het Engels en alle geïnstalleerde talen door simpelweg een woord in het paneel te typen. Favorieten bouwen zichzelf op vanuit gebruik: vaak gebruikte emoji schuiven naar voren, zelden gebruikte naar achteren, jouw top zes verloopt nooit en een lange druk verwijdert een invoer na bevestiging. In het 👋-tabblad kleurt een schakelaar het hele raster in jouw gekozen huidskleur - en die keuze wordt onthouden.</string>
     <string name="d89_f36_title">Nauwkeurige besturing van cursor en selectie</string>
     <string name="d89_f36_desc">Druk lang op de spatiebalk om de cursor precies te slepen waar je wilt; houd iets langer vast om tekst te gaan selecteren — allemaal zonder het toetsenbord te verlaten.</string>
     <string name="d89_f37_title">Instelbare autocorrectiesterkte</string>
@@ -144,6 +144,8 @@
     <string name="d353_autocorrect_aggressiveness_summary">Hoe gretig een correctie wordt toegepast. Uit: er wordt nooit iets stilletjes gewijzigd, alleen als tik aangeboden. Voorzichtig past minder correcties automatisch toe, Agressief meer.</string>
     <string name="d618_verbatim_chip_title">Chip „zoals getypt“</string>
     <string name="d618_verbatim_chip_summary">Toont de chip „zoals getypt“ eerst wanneer het woord stilletjes gecorrigeerd zou worden - tikken behoudt uw invoer (er wordt een spatie toegevoegd) en leert het woord aan het toetsenbord.</string>
+    <string name="d682_emoji_chips_title">Emoji-suggesties</string>
+    <string name="d682_emoji_chips_summary">Toont een passende emoji in de suggestiebalk. Vóór de spatie vervangt hij het woord, na de spatie komt hij erachter.</string>
     <string name="d353_autocorrect_aggressiveness_off">Uit</string>
     <string name="d353_autocorrect_aggressiveness_cautious">Voorzichtig</string>
     <string name="d353_autocorrect_aggressiveness_medium">Gemiddeld</string>
@@ -447,6 +449,7 @@
     <string name="d559_reset_done">De tips verschijnen opnieuw zodra elke functie de volgende keer actief wordt.</string>
     <string name="d619_tip_clipboard_chip">✨ Iets gekopieerd? Je tekst staat als chip in de balk - tik om te plakken.</string>
     <string name="d620_tip_emoji_search_chip">✨ Emoji-zoeken: typ een naam in het paneel en de bijpassende emoji\'s verschijnen.</string>
+    <string name="d682_tip_emoji_chip">✨ Er is een emoji voor je woord. Een tik vervangt het woord; na een spatie komt de emoji erachter.</string>
     <string name="d621_tip_nextword_chip">✨ De balk suggereert je volgende woord - tikken is genoeg.</string>
     <string name="d622_tip_language_chip">✨ Vanaf nu %1$s - AdaptKey volgde je taalwissel. Veeg over de spatiebalk om handmatig te wisselen.</string>
     <string name="d623_tip_glide_chip">✨ Dat was glide: je veeg werd “%1$s”.</string>
@@ -512,6 +515,8 @@
     <string name="d89_f40_desc">De uitstraling van het toetsenbord wordt een instelling: de klassieke AdaptKey-stijl of een Gboard-achtige look met zachtere kleuren, rondere toetsen en een Enter in accentkleur — toegepast op toetsen, suggestiebalk, extra rij en emojipaneel; de Gboard-look volgt de donkere modus van je systeem.</string>
     <string name="d89_f44_title">Een emoji-toets op de onderste rij</string>
     <string name="d89_f44_desc">Direct naast de !?#-toets draagt de onderste rij van de letterspagina een eigen emoji-knop — standaard aan, omschakelbaar in de instellingen.</string>
+    <string name="d89_f53_title">De passende emoji tijdens het typen</string>
+    <string name="d89_f53_desc">Typ ‘bedankt’ en 🙏 verschijnt in de suggestiebalk. Een tik vervangt het woord; heb je de spatie al getypt, dan komt de emoji erachter. Backspace haalt een vervangen woord terug. Uit te schakelen in de instellingen.</string>
     <string name="d89_f45_title">Directe symbolen op punt en komma</string>
     <string name="d89_f45_desc">Een korte veeg op de punt- of komma-toets opent meteen zijn langdruk-popup — veeg naar een symbool en til je vinger op om het te typen, zonder dat de paginaveeg ervoor staat.</string>
     <string name="d89_f46_title">Wachtwoordvelden leren niets</string>
