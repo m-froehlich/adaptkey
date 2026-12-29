@@ -1,6 +1,9 @@
 # AdaptKey — Plan: Multilingual Emoji Search (D-703)
 
-**Status: OPEN — created 2026-12-29, all design questions decided by the user on the same day (§1). No code, no pack build yet.**
+**Status: OPEN — created 2026-12-29, all design questions decided by the user on the same day (§1).
+App code, builder, tests and the word drafts of all languages are done on the branch `d703-emoji-search`. Open: the user's review of the
+German and English words, the chip words of all languages (D-682), then packs, catalog, version bump and device test (§11, steps 5 to 7).
+The branch must not be merged before the packs are ready, as the German terms would be missing until then.**
 
 Origin: the user's wish. The emoji search (L-03, D-317) knows only German and English. This plan comes before
 `emoji-chips-suggestion-bar.md` (D-682), because it brings the pack file both need.

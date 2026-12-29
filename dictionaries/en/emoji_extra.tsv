@@ -1,0 +1,159 @@
+# D-703: everyday search words CLDR lacks. word<TAB>emoji[ emoji ...]; a leading - removes a wrong term.
+# == Greetings
+greetings	👋 🤗
+good morning	🌅 ☀️ ☕
+good afternoon	👋 🌞
+good evening	🌆 🌙
+good night	🌙 😴 🛌
+sleep well	😴 🌙
+sweet dreams	😴 💭 🌙
+see you	👋
+welcome	🤗 👋
+# == Thanks and please
+thank you	🙏 💐
+thankful	🙏 🥹
+grateful	🙏 🥹
+you're welcome	😊 🤗
+i'm sorry	😔 🙏
+apologies	😔 🙏
+excuse me	🙋 🙏
+# == Wishes and feasts
+good luck	🍀 🤞
+fingers crossed	🤞
+all the best	🍀 💐
+have fun	🎉 😄
+safe travels	✈️ 🧳 🚗
+get well	🤒 💐 🍀
+get well soon	🤒 💐 🍀
+happy birthday	🎂 🎉 🎁
+merry christmas	🎄 🎅 🎁
+new year	🎆 🥂 🎉
+happy new year	🎆 🥂 🎉
+easter	🐣 🐰 🥚
+happy easter	🐣 🐰 🥚
+thanksgiving	🦃 🍂 🥧
+mother's day	💐 👩
+father's day	👨 👔
+valentine's day	💘 🌹
+anniversary	💍 🥂
+bachelorette	👰 🥂
+baby shower	👶 🍼
+graduation	🎓
+# == Food and drink
+bon appetit	🍽️ 😋
+enjoy your meal	🍽️ 😋
+thirsty	🥤 💧
+thirst	🥤 💧
+hungry	😋 🍽️
+starving	😋 🍽️
+champagne	🍾 🥂
+booze	🍸 🥃 🍺
+hangover	🤢 🤕
+bbq	🍖 🔥 🥩
+barbecue	🍖 🔥 🥩
+takeout	🥡
+junk food	🍔 🍟 🍕
+soda	🥤
+# == Feelings
+in love	😍 🥰
+love you	❤️ 😘 🥰
+i love you	❤️ 😘 🥰
+miss you	🥺 💔 ❤️
+cuddle	🤗 🫂
+snuggle	🤗 🫂
+lonely	😔 🥺
+jealous	😒
+stressed	😫 🤯
+overwhelmed	🤯 😵‍💫
+frustrated	😤 😫
+annoying	🙄 😤
+awkward	😬 😳
+cringe	😬 🫣
+disappointed	😞 😔
+proud	🥹 😌 💪
+excited	🤩 🥳
+hopeful	🤞 🙏
+sarcasm	🙃 😏
+irony	🙃 😏
+mind blown	🤯
+# == Yes and no
+wrong	❌ 👎
+correct	✅ 👍
+exactly	💯 👍
+agreed	👍 🤝
+deal	🤝
+sounds good	👍 👌
+well done	👏 👍
+good job	👏 👍
+awesome	🤩 🔥
+amazing	🤩 😍
+no idea	🤷 🤔
+i don't know	🤷 🤔
+don't care	🤷 😐
+no way	🙅 😮
+facepalm	🤦
+# == Work, school, daily life
+vacation	🏖️ ✈️ 🌴
+weekend	🎉 😎 🛋️
+day off	😎 🛋️
+work from home	🏠 🧑‍💻
+meeting	👥 📅
+appointment	📅 🗓️
+deadline	⏰ 📅
+exam	📝 🎓
+homework	📝 📚
+study	📚 🤓
+moving	📦 🏠 🚚
+housework	🧹 🧽
+vacuum	🧹
+groceries	🛒
+parcel	📦
+bills	🧾 💵
+taxes	🧾 💵
+gas station	⛽
+construction site	🚧 🏗️
+garbage	🗑️
+walk the dog	🐕 🦮
+haircut	💇 💈
+pregnant	🤰
+vaccine	💉
+flu	🤧 🤒
+cough	😷 🤧
+nausea	🤢
+stomach ache	🤢
+# == Traffic and weather
+traffic jam	🚗 🚙 🚦
+running late	🏃 ⏰
+hurry	🏃 ⏰
+on my way	🏃 🚗
+road trip	🚗 🛣️
+storm	⛈️ 🌩️ 🌪️
+heatwave	🥵 ☀️
+freezing	🥶
+spring	🌷 🌱
+summer	☀️ 🏖️
+autumn	🍂 🍁
+fall	🍂 🍁
+winter	❄️ ⛄
+# == People
+mum	👩
+mom	👩 🤱
+parents	👪 👫
+friends	👫 👭 👬
+best friends	👭 👬
+boyfriend	👦 💑
+girlfriend	👧 💑
+brother	👦
+sister	👧
+boss	🧑‍💼
+coworkers	👥
+neighbor	🏘️ 👋
+gossip	🗣️ 🤫
+secret	🤫 🔒
+fight	😠 🥊
+# == Crude
+shit	💩 😤
+crap	💩 😤
+puke	🤮
+butt	🍑
+fart	💨

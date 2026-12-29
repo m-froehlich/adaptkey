@@ -1,0 +1,52 @@
+# D-703: everyday search words CLDR lacks, not reviewed by native speakers. word<TAB>emoji[ emoji ...]; a leading - removes a wrong term.
+günaydın	🌅 ☀️ ☕
+iyi akşamlar	🌆 🌙
+iyi geceler	🌙 😴
+merhaba	👋
+selam	👋
+hoşça kal	👋
+güle güle	👋
+hoş geldin	🤗 👋
+teşekkürler	🙏 💐
+teşekkür ederim	🙏 💐
+lütfen	🙏
+özür dilerim	😔 🙏
+pardon	😔 🙏
+tebrikler	🎉 👏 💐
+doğum günün kutlu olsun	🎂 🎉 🎁
+iyi şanslar	🍀 🤞
+bol şans	🍀 🤞
+geçmiş olsun	🤒 💐
+şerefe	🍻 🥂
+afiyet olsun	🍽️ 😋
+mutlu noeller	🎄 🎅 🎁
+mutlu yıllar	🎆 🥂
+yeni yıl	🎆 🥂
+paskalya	🐣 🐰 🥚
+seni seviyorum	❤️ 😘 🥰
+seni özledim	🥺 💔
+evet	✅ 👍
+hayır	❌ 👎
+doğru	✅ 👍
+yanlış	❌ 👎
+harika	👍 🤩
+süper	👍 🤩
+bilmiyorum	🤷 🤔
+tatil	🏖️ ✈️
+hafta sonu	🎉 😎
+iş	💼 👷
+sınav	📝 🎓
+alışveriş	🛒 🛍️
+kahvaltı	🍳 🥐
+aç	😋 🍽️
+susadım	🥤 💧
+yorgun	😴 🥱
+hasta	🤒 🤧
+fırtına	⛈️ 🌩️
+arkadaşlar	👫 👭 👬
+taşınma	📦 🏠
+sarılma	🤗 🫂
+bok	💩
+bayram	🌙 🕌 🍬
+iyi bayramlar	🌙 🕌 🍬
+ramazan	🌙 🕌

@@ -74,6 +74,12 @@ object LanguagePackStorage {
     fun formsFile(context: Context, language: Language): File = File(languageDir(context, language), "forms.tsv")
     
     /**
+     * D-703: the installed emoji search terms for [language], whether or not the file exists yet - optional: without it the
+     * emoji search has no terms in this language.
+     */
+    fun emojiFile(context: Context, language: Language): File = File(languageDir(context, language), "emoji.tsv")
+    
+    /**
      * @param context any valid context
      * @param language the language to check
      * @return true when a language pack is installed for [language] (its unigram file is present - a
@@ -141,6 +147,7 @@ object LanguagePackStorage {
         abbreviationsFile(context, language).delete()
         diacriticsFile(context, language).delete()
         formsFile(context, language).delete()
+        emojiFile(context, language).delete()
         // Best-effort: File.delete() on a directory only succeeds when it is already empty, exactly the
         // state the deletes above just left it in (barring a stray unrelated file, harmless either way).
         languageDir(context, language).delete()

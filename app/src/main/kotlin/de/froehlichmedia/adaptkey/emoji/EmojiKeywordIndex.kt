@@ -4,31 +4,17 @@
 package de.froehlichmedia.adaptkey.emoji
 
 /**
- * Search index over the bundled CLDR-derived emoji keywords (L-03, D-317). German and English terms
- * are merged into one flat, lowercase list per emoji - search does not distinguish which language a
- * term came from, so an English colloquialism (e.g. "poop") and a German short name (e.g. "kothaufen")
- * both find the same emoji.
+ * The emoji search terms of one language (L-03, D-317, D-703).
  *
- * @property termsByEmoji every bundled emoji's own search terms, in the dataset's own order
+ * @property entries one entry per emoji, in dataset order
+ * @property chipWords the word list of the emoji chips (D-682): a folded word and its one emoji
  */
-data class EmojiKeywordIndex(private val termsByEmoji: Map<String, List<String>>) {
+data class EmojiKeywordIndex(val entries: List<Entry>, val chipWords: Map<String, String> = emptyMap()) {
     
     /**
-     * @param query the user's search text; matched case-insensitively as a substring against every
-     *        bundled term
-     * @return every matching emoji, in bundled dataset order; empty when [query] is blank
+     * @property emoji the emoji without a skin tone
+     * @property terms its terms as [EmojiSearchText.fold] returns them, never empty; the first [nameCount] are its name
+     * @property nameCount how many of the terms are spellings of the name: 1, or 2 for a language with two scripts
      */
-    fun search(query: String): List<String> {
-        val needle = query.trim().lowercase()
-        if (needle.isEmpty()) {
-            return emptyList()
-        }
-        return termsByEmoji.filterValues { terms -> terms.any { it.contains(needle) } }.keys.toList()
-    }
-    
-    companion object {
-        
-        /** An empty index, used when the bundled asset is missing or unparseable. */
-        val EMPTY = EmojiKeywordIndex(emptyMap())
-    }
+    data class Entry(val emoji: String, val terms: List<String>, val nameCount: Int = 1)
 }

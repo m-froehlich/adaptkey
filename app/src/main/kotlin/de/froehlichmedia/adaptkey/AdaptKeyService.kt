@@ -104,9 +104,10 @@ import de.froehlichmedia.adaptkey.dictionary.SqliteDictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.TokenRepair
 import de.froehlichmedia.adaptkey.emoji.EmojiDataset
 import de.froehlichmedia.adaptkey.emoji.EmojiDatasetLoader
-import de.froehlichmedia.adaptkey.emoji.EmojiKeywordIndex
 import de.froehlichmedia.adaptkey.emoji.EmojiKeywordLoader
 import de.froehlichmedia.adaptkey.emoji.EmojiPanelView
+import de.froehlichmedia.adaptkey.emoji.EmojiSearcher
+import de.froehlichmedia.adaptkey.emoji.EmojiTones
 import de.froehlichmedia.adaptkey.emoji.FavoriteEmojiStore
 import de.froehlichmedia.adaptkey.emoji.FavoriteEmojis
 import de.froehlichmedia.adaptkey.emoji.FavoriteEntry
@@ -684,9 +685,16 @@ class AdaptKeyService : InputMethodService() {
     // favorites-grid long-press, resolved by the chip's tap, discarded untouched by every panel
     // tab switch, the panel closing, and every field change. One entry, never a list.
     private var pendingFavoriteDelete: String? = null
-    // D-317: L-03's emoji search (CLDR-derived, DE+EN merged). Loaded once, alongside emojiDataset.
-    // Loaded lazily (prewarmed off the main thread in onCreate) - only emoji search needs it.
-    private val emojiKeywordIndex: EmojiKeywordIndex by lazy { EmojiKeywordLoader.load(this) }
+    // D-317/D-703: L-03's emoji search over the installed languages. Its terms are in memory only while the panel or the search shows.
+    private val emojiSearchExecutor = Executors.newSingleThreadExecutor()
+    private val emojiSearcher = EmojiSearcher(
+        { task -> if (!emojiSearchExecutor.isShutdown) emojiSearchExecutor.execute(task) },
+        { task -> handler.post(task) },
+        { language -> EmojiKeywordLoader.load(this, language) },
+        { language, word -> runCatching { stores[language]?.readingsOf(word)?.usualLexemes()?.map { it.lemma } }.getOrNull().orEmpty() }
+    )
+    private val emojiTones by lazy { EmojiTones(emojiDataset.byCategory.values.flatten()) }
+    private var emojiSearchResults: List<String> = emptyList()
     // D-317: whether the keyboard is currently capturing keystrokes into emojiSearchQuery instead of the
     // real InputConnection - see enterEmojiSearch()/exitEmojiSearch() for the listener-swap mechanism.
     private var emojiSearchActive = false
@@ -1397,7 +1405,6 @@ class AdaptKeyService : InputMethodService() {
         installStores(DictionaryLoader.activeLanguages(this).associateWith { InMemoryDictionaryStore() })
         loadDictionariesAsync()
         emojiDataset = EmojiDatasetLoader.load(this)
-        Thread { emojiKeywordIndex }.start()
         favoriteEntries = FavoriteEmojiStore.load(this)
         emojiTone = FavoriteEmojiStore.loadTone(this)
         // The qwen3-model-transfer plan (M5): the ONNX runtime is gone - any Alt-ONNX still sitting in
@@ -1801,6 +1808,8 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun installStores(newStores: Map<Language, DictionaryStore>) {
         stores = newStores
+        // D-703: a language pack may have changed.
+        emojiSearcher.release()
         casusEngines.clear()
         // The next word prepares the new engine; a loaded model stays loaded.
         llmWarm = false
@@ -4908,6 +4917,7 @@ class AdaptKeyService : InputMethodService() {
         contactNamesSource.release()
         contactsExecutor.shutdownNow()
         clipboardExecutor.shutdownNow()
+        emojiSearchExecutor.shutdownNow()
         super.onDestroy()
     }
     
@@ -6516,6 +6526,7 @@ class AdaptKeyService : InputMethodService() {
     private fun enterEmojiSearch() {
         emojiSearchActive = true
         emojiSearchQuery = ""
+        emojiSearchResults = emptyList()
         setSurface(InputSurface.LETTERS)
         captureKeys(::handleEmojiSearchKey)
         cancelEmojiSearchButtonView?.visibility = View.VISIBLE
@@ -6580,6 +6591,8 @@ class AdaptKeyService : InputMethodService() {
         }
         emojiSearchActive = false
         emojiSearchQuery = ""
+        emojiSearchResults = emptyList()
+        emojiSearcher.release()
         releaseKeys()
         cancelEmojiSearchButtonView?.visibility = View.GONE
         clearSuggestions()
@@ -6607,12 +6620,24 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * D-317: re-filters [emojiKeywordIndex] against [emojiSearchQuery] and pushes the matches directly to
+     * D-317: searches for [emojiSearchQuery] and pushes the matches directly to
      * the suggestion bar, bypassing [controller] entirely - the same "built outside SuggestionController"
      * shape [Kind.CREDENTIAL]/[Kind.CLIPBOARD] already use, since there is no composing token to rank
-     * these against.
+     * these against. D-703: the search runs in the background; until it answers, the previous matches stay.
      */
     private fun updateEmojiSearchResults() {
+        showEmojiSearchResults()
+        emojiSearcher.search(emojiSearchQuery, emojiSearchLanguages()) { emoji ->
+            emojiSearchResults = emoji
+            showEmojiSearchResults()
+        }
+    }
+    
+    /** D-703: every installed language, the active one first and English last. */
+    private fun emojiSearchLanguages(): List<Language> =
+        (listOf(activeLanguage) + stores.keys - Language.ENGLISH).distinct() + Language.ENGLISH
+    
+    private fun showEmojiSearchResults() {
         // D-318: pinned first, always shown (even for an as-yet-empty query, right when search mode is
         // entered) - reported as "typing into nothing" otherwise, since the capture buffer has no on-screen
         // representation of its own. word is unused (onSuggestionClicked's EMOJI_SEARCH_QUERY branch is a
@@ -6622,7 +6647,8 @@ class AdaptKeyService : InputMethodService() {
             SuggestionController.Kind.EMOJI_SEARCH_QUERY,
             emojiSearchQuery
         )
-        val results = emojiKeywordIndex.search(emojiSearchQuery).map { emoji ->
+        val results = emojiSearchResults.map { base ->
+            val emoji = emojiTones.inTone(base, emojiTone)
             SuggestionController.DisplayItem(emoji, SuggestionController.Kind.EMOJI_SEARCH_RESULT, emoji)
         }
         setSuggestionBarItems(listOf(queryChip) + results)
@@ -6657,6 +6683,11 @@ class AdaptKeyService : InputMethodService() {
             keyboardView?.switchPage(next, page, forward)
             // D-666: the panel closing takes an armed favorites-delete confirmation with it.
             discardFavoriteDelete()
+            if (!emojiSearchActive) {
+                emojiSearcher.release()
+            }
+        } else {
+            emojiSearcher.prepare(emojiSearchLanguages())
         }
         keyboardView?.visibility = if (next == InputSurface.EMOJI) View.GONE else View.VISIBLE
         emojiPanel?.visibility = if (next == InputSurface.EMOJI) View.VISIBLE else View.GONE

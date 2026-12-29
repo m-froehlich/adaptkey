@@ -56,6 +56,7 @@ object LanguagePackInstaller {
     private const val DIACRITICS_ENTRY_NAME = "diacritics.tsv"
     private const val VERSION_ENTRY_NAME = "version.txt"
     private const val FORMS_ENTRY_NAME = "forms.tsv"
+    private const val EMOJI_ENTRY_NAME = "emoji.tsv"
     
     /**
      * An archive fully extracted into its target language's own subfolder as `.part` files - staged on
@@ -84,6 +85,7 @@ object LanguagePackInstaller {
      *           either already carries a real version or is fresh enough that version 1 is simply correct -
      *           so this fallback is a pragmatic default, not a placeholder for a case expected to matter.
      * @property forms D-688: the staged optional word forms, or null when the archive had none
+     * @property emoji D-703: the staged optional emoji search terms, or null when the archive had none
      */
     class ParsedPack(
         val language: Language,
@@ -93,7 +95,8 @@ object LanguagePackInstaller {
         val abbreviations: File?,
         val diacritics: File?,
         val version: Int,
-        val forms: File?
+        val forms: File?,
+        val emoji: File?
     )
     
     /**
@@ -268,6 +271,7 @@ object LanguagePackInstaller {
         var abbreviations: File? = null
         var diacritics: File? = null
         var forms: File? = null
+        var emoji: File? = null
         try {
             // Copy loop: sequential streaming with per-entry CRC verification (ZipInputStream checks each
             // entry's CRC as it is drained - a corrupt payload fails here, never silently imports).
@@ -281,6 +285,7 @@ object LanguagePackInstaller {
                         ABBREVIATIONS_ENTRY_NAME -> File(languageDir, ABBREVIATIONS_ENTRY_NAME + TEMP_SUFFIX).also { abbreviations = it }
                         DIACRITICS_ENTRY_NAME -> File(languageDir, DIACRITICS_ENTRY_NAME + TEMP_SUFFIX).also { diacritics = it }
                         FORMS_ENTRY_NAME -> File(languageDir, FORMS_ENTRY_NAME + TEMP_SUFFIX).also { forms = it }
+                        EMOJI_ENTRY_NAME -> File(languageDir, EMOJI_ENTRY_NAME + TEMP_SUFFIX).also { emoji = it }
                         else -> null
                     }
                     if (staged != null) {
@@ -299,11 +304,11 @@ object LanguagePackInstaller {
             // Best-effort directory cleanup: a fresh first-import failure leaves the just-created
             // subfolder empty at this point, so it goes away with the .part files (an update's
             // subfolder still holds the previously installed files and correctly survives).
-            listOfNotNull(words, bigrams, hints, abbreviations, diacritics, forms).forEach { it.delete() }
+            listOfNotNull(words, bigrams, hints, abbreviations, diacritics, forms, emoji).forEach { it.delete() }
             languageDir.delete()
             throw t
         }
-        return ParsedPack(language, requireNotNull(words), bigrams, hints, abbreviations, diacritics, version, forms)
+        return ParsedPack(language, requireNotNull(words), bigrams, hints, abbreviations, diacritics, version, forms, emoji)
     }
     
     /**
@@ -333,6 +338,7 @@ object LanguagePackInstaller {
         moveOrDelete(File(languageDir, ABBREVIATIONS_ENTRY_NAME), pack.abbreviations)
         moveOrDelete(File(languageDir, DIACRITICS_ENTRY_NAME), pack.diacritics)
         moveOrDelete(File(languageDir, FORMS_ENTRY_NAME), pack.forms)
+        moveOrDelete(File(languageDir, EMOJI_ENTRY_NAME), pack.emoji)
     }
     
     private fun moveOrDelete(target: File, staged: File?) {
@@ -357,6 +363,8 @@ object LanguagePackInstaller {
         File(languageDir, DIACRITICS_ENTRY_NAME + TEMP_SUFFIX).delete()
         File(languageDir, FORMS_ENTRY_NAME + TEMP_SUFFIX).delete()
         File(languageDir, FORMS_ENTRY_NAME).delete()
+        File(languageDir, EMOJI_ENTRY_NAME + TEMP_SUFFIX).delete()
+        File(languageDir, EMOJI_ENTRY_NAME).delete()
         File(languageDir, BIGRAMS_ENTRY_NAME).delete()
         File(languageDir, HINTS_ENTRY_NAME).delete()
         File(languageDir, ABBREVIATIONS_ENTRY_NAME).delete()
@@ -383,9 +391,13 @@ object LanguagePackInstaller {
             throw LanguageMismatchException(declaredCode, language.code)
         }
         val declaredLevel = versionLines.getOrNull(2)?.toIntOrNull() ?: LanguagePackDataLevel.BASIC
-        // An archive that promises word forms without containing them must not count as complete.
-        val dataLevel = if (zip.getEntry(FORMS_ENTRY_NAME) == null) LanguagePackDataLevel.BASIC else declaredLevel
-        return Header(version, dataLevel.coerceIn(LanguagePackDataLevel.BASIC, LanguagePackDataLevel.SUPPORTED))
+        // An archive that promises a kind of data without containing it must not count as complete.
+        val containedLevel = when {
+            zip.getEntry(FORMS_ENTRY_NAME) == null -> LanguagePackDataLevel.BASIC
+            zip.getEntry(EMOJI_ENTRY_NAME) == null -> LanguagePackDataLevel.WORD_FORMS
+            else -> LanguagePackDataLevel.SUPPORTED
+        }
+        return Header(version, declaredLevel.coerceIn(LanguagePackDataLevel.BASIC, containedLevel))
     }
     
     /** D-505: the per-file atomic apply - rename the staged `.part` over its final location, or nothing. */

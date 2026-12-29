@@ -1,0 +1,55 @@
+# D-703: everyday search words CLDR lacks, not reviewed by native speakers. word<TAB>emoji[ emoji ...]; a leading - removes a wrong term.
+goedemorgen	🌅 ☀️ ☕
+goedenavond	🌆 🌙
+welterusten	🌙 😴
+goedenacht	🌙 😴
+hallo	👋
+hoi	👋
+doei	👋
+tot ziens	👋
+welkom	🤗 👋
+dank je wel	🙏 💐
+dankjewel	🙏 💐
+alsjeblieft	🙏
+het spijt me	😔 🙏
+gefeliciteerd	🎉 👏 💐
+fijne verjaardag	🎂 🎉 🎁
+veel geluk	🍀 🤞
+succes	🍀 🤞
+beterschap	🤒 💐
+proost	🍻 🥂
+eet smakelijk	🍽️ 😋
+vrolijk kerstfeest	🎄 🎅 🎁
+fijne kerst	🎄 🎅 🎁
+gelukkig nieuwjaar	🎆 🥂
+nieuwjaar	🎆 🥂
+pasen	🐣 🐰 🥚
+vrolijk pasen	🐣 🐰 🥚
+ik hou van je	❤️ 😘 🥰
+ik mis je	🥺 💔
+ja	✅ 👍
+nee	❌ 👎
+juist	✅ 👍
+klopt	✅ 👍
+fout	❌ 👎
+geweldig	👍 🤩
+prachtig	👍 🤩
+weet ik niet	🤷 🤔
+geen idee	🤷 🤔
+vakantie	🏖️ ✈️
+weekend	🎉 😎
+werk	💼 👷
+examen	📝 🎓
+tentamen	📝 🎓
+boodschappen	🛒 🛍️
+ontbijt	🍳 🥐
+honger	😋 🍽️
+dorst	🥤 💧
+moe	😴 🥱
+ziek	🤒 🤧
+onweer	⛈️ 🌩️
+vrienden	👫 👭 👬
+verhuizing	📦 🏠
+verhuizen	📦 🏠
+knuffel	🤗 🫂
+stront	💩

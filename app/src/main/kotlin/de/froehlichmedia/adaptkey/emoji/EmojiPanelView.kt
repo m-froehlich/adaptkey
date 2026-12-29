@@ -117,7 +117,7 @@ class EmojiPanelView @JvmOverloads constructor(
             field = value
             dropCategoryGrids()
             peopleBases = null
-            toneIndex = null
+            tones = null
             selectTab(selectedCategory)
         }
     
@@ -200,7 +200,7 @@ class EmojiPanelView @JvmOverloads constructor(
     // exactly-five tone entries; keys with any other tone count (the two-hand ZWJ families) have
     // no unique per-tone variant and never re-tone.
     private var peopleBases: List<String>? = null
-    private var toneIndex: Map<String, List<String>>? = null
+    private var tones: EmojiTones? = null
     
     // Detached cells kept for reuse when a grid shrinks (the favorites tab), so refills create no new views.
     private val spareCells = ArrayList<TextView>()
@@ -392,7 +392,8 @@ class EmojiPanelView @JvmOverloads constructor(
         if (category == EmojiCategory.PEOPLE_BODY) {
             val bases = peopleBaseList()
             if (tone in 1..MAX_TONE) {
-                return bases.map { tonedVariant(it, tone) ?: it }
+                val tones = tones ?: EmojiTones(dataset.byCategory[EmojiCategory.PEOPLE_BODY].orEmpty()).also { tones = it }
+                return bases.map { tones.inTone(it, tone) }
             }
             return bases
         }
@@ -413,33 +414,9 @@ class EmojiPanelView @JvmOverloads constructor(
      */
     private fun peopleBaseList(): List<String> {
         peopleBases?.let { return it }
-        val bases = (dataset.byCategory[EmojiCategory.PEOPLE_BODY] ?: emptyList()).distinctBy(::toneKey)
+        val bases = (dataset.byCategory[EmojiCategory.PEOPLE_BODY] ?: emptyList()).distinctBy(EmojiTones::familyOf)
         peopleBases = bases
         return bases
-    }
-    
-    /**
-     * D-666: the tone-variant index over PEOPLE_BODY - key = the emoji stripped of its tone
-     * modifiers AND FE0F, value = the key's exactly-five tone entries (null for keys with any
-     * other tone count: the two-hand ZWJ families - handshakes, people-holding-hands, couples -
-     * have 20/25 tone combinations and no unique per-tone form, so their cells never re-tone).
-     */
-    private fun toneVariantIndex(): Map<String, List<String>> {
-        toneIndex?.let { return it }
-        val groups = LinkedHashMap<String, MutableList<String>>()
-        for (emoji in dataset.byCategory[EmojiCategory.PEOPLE_BODY] ?: emptyList()) {
-            groups.getOrPut(toneKey(emoji)) { ArrayList() }.add(emoji)
-        }
-        val index = groups
-            .mapValues { (_, group) -> group.filter(::hasToneModifier) }
-            .filterValues { it.size == MAX_TONE }
-        toneIndex = index
-        return index
-    }
-    
-    /** The toned variant of [base] for 1..5, or null when the base has no unique variant for it. */
-    private fun tonedVariant(base: String, tone: Int): String? {
-        return toneVariantIndex()[toneKey(base)]?.getOrNull(tone - 1)
     }
     
     private fun refreshChipSelection() {
@@ -703,7 +680,7 @@ class EmojiPanelView @JvmOverloads constructor(
         private const val TONE_CHIP_TAG_PREFIX = "tone:"
         
         private const val MIN_TONE = 0
-        private const val MAX_TONE = 5
+        private const val MAX_TONE = EmojiTones.TONE_COUNT
         
         /**
          * D-666: the tone switcher's six glyphs - the plain hand (tone 0, the base forms) plus the
@@ -712,15 +689,5 @@ class EmojiPanelView @JvmOverloads constructor(
          * chips render even over an empty dataset.
          */
         private val TONE_CHIP_GLYPHS = listOf("✋", "🖐🏻", "🖐🏼", "🖐🏽", "🖐🏾", "🖐🏿")
-        
-        // U+1F3FB..U+1F3FF (the five tone modifiers) as a string - each is a surrogate pair, so no
-        // character literal can carry one; membership checks run per char (both halves match).
-        private const val TONE_MODIFIERS = "🏻🏼🏽🏾🏿"
-        
-        private fun hasToneModifier(emoji: String): Boolean = emoji.any { it in TONE_MODIFIERS }
-        
-        /** [emoji] stripped of its skin-tone modifiers AND FE0F - the one key both the base-grid
-         * dedup and the tone-variant index use. */
-        private fun toneKey(emoji: String): String = emoji.filterNot { it in TONE_MODIFIERS || it == '\uFE0F' }
     }
 }

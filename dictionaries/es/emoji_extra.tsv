@@ -1,0 +1,52 @@
+# D-703: everyday search words CLDR lacks, not reviewed by native speakers. word<TAB>emoji[ emoji ...]; a leading - removes a wrong term.
+buenos días	🌅 ☀️ ☕
+buenas tardes	🌆 🌙
+buenas noches	🌙 😴
+hola	👋
+adiós	👋
+bienvenido	🤗 👋
+muchas gracias	🙏 💐
+por favor	🙏
+lo siento	😔 🙏
+perdón	😔 🙏
+felicidades	🎉 👏 💐
+enhorabuena	🎉 👏 💐
+feliz cumpleaños	🎂 🎉 🎁
+buena suerte	🍀 🤞
+que te mejores	🤒 💐
+salud	🍻 🥂
+chinchín	🍻 🥂
+buen provecho	🍽️ 😋
+que aproveche	🍽️ 😋
+feliz navidad	🎄 🎅 🎁
+feliz año nuevo	🎆 🥂
+año nuevo	🎆 🥂
+pascua	🐣 🐰 🥚
+felices pascuas	🐣 🐰 🥚
+te quiero	❤️ 😘 🥰
+te amo	❤️ 😘 🥰
+te echo de menos	🥺 💔
+te extraño	🥺 💔
+sí	✅ 👍
+no	❌ 👎
+correcto	✅ 👍
+incorrecto	❌ 👎
+mal	❌ 👎
+genial	👍 🤩
+estupendo	👍 🤩
+no sé	🤷 🤔
+vacaciones	🏖️ ✈️
+fin de semana	🎉 😎
+trabajo	💼 👷
+examen	📝 🎓
+compras	🛒 🛍️
+desayuno	🍳 🥐
+hambre	😋 🍽️
+sed	🥤 💧
+cansado	😴 🥱
+enfermo	🤒 🤧
+tormenta	⛈️ 🌩️
+amigos	👫 👭 👬
+mudanza	📦 🏠
+abrazo	🤗 🫂
+mierda	💩

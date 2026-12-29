@@ -3,39 +3,56 @@
 
 package de.froehlichmedia.adaptkey.emoji
 
+import de.froehlichmedia.adaptkey.language.Language
+
 /**
- * Pure parser for the bundled emoji-keyword search asset (L-03, D-317): one
- * `<emoji>\t<term1>|<term2>|...` line per emoji. Blank lines and a line with no separator are
- * skipped, so a malformed line never crashes the panel - it just has no search terms.
+ * Pure parser for `emoji.tsv` (L-03, D-317, D-703), the emoji search terms of one language:
+ *
+ * - `S<TAB>emoji<TAB>name|term|...`: a search line
+ * - `C<TAB>word<TAB>emoji`: a chip word (D-682)
+ *
+ * Every other line is skipped, so a malformed file never breaks the search and the format can grow.
  */
 object EmojiKeywordParser {
     
-    private const val FIELD_SEPARATOR = '\t'
-    private const val TERM_SEPARATOR = '|'
+    private const val SEARCH_LINE = "S"
+    private const val CHIP_LINE = "C"
     
     /**
-     * @param raw the asset file content, one `<emoji>\t<term1>|<term2>|...` pair per line
-     * @return a search index over every parsed emoji, in file order
+     * @param lines the lines of the file
+     * @param language the language of the terms; Serbian ones are additionally indexed in Latin letters
+     *
+     * @return the index, empty if no line is usable
      */
-    fun parse(raw: String): EmojiKeywordIndex {
-        val termsByEmoji = LinkedHashMap<String, List<String>>()
-        raw.lineSequence().forEach { line -> parseLine(line, termsByEmoji) }
-        return EmojiKeywordIndex(termsByEmoji)
+    fun parse(lines: Sequence<String>, language: Language): EmojiKeywordIndex {
+        val entries = ArrayList<EmojiKeywordIndex.Entry>()
+        val chipWords = HashMap<String, String>()
+        for (line in lines) {
+            val fields = line.trimEnd('\r').split('\t')
+            if (fields.size != 3 || fields[1].isBlank() || fields[2].isBlank()) {
+                continue
+            }
+            when (fields[0]) {
+                SEARCH_LINE -> entry(fields[1], fields[2], language)?.let(entries::add)
+                CHIP_LINE -> spellings(fields[1], language).forEach { chipWords[it] = fields[2] }
+            }
+        }
+        return EmojiKeywordIndex(entries, chipWords)
     }
     
-    private fun parseLine(line: String, termsByEmoji: MutableMap<String, List<String>>) {
-        val trimmed = line.trim()
-        if (trimmed.isEmpty()) {
-            return
+    private fun entry(emoji: String, field: String, language: Language): EmojiKeywordIndex.Entry? {
+        val terms = field.split('|').filter { it.isNotBlank() }.map { spellings(it, language) }
+        if (terms.isEmpty()) {
+            return null
         }
-        val separatorIndex = trimmed.indexOf(FIELD_SEPARATOR)
-        if (separatorIndex <= 0 || separatorIndex == trimmed.length - 1) {
-            return
+        return EmojiKeywordIndex.Entry(emoji, terms.flatten().distinct(), terms.first().size)
+    }
+    
+    private fun spellings(term: String, language: Language): List<String> {
+        val folded = EmojiSearchText.fold(term)
+        if (language != Language.SERBIAN) {
+            return listOf(folded)
         }
-        val emoji = trimmed.substring(0, separatorIndex)
-        val terms = trimmed.substring(separatorIndex + 1).split(TERM_SEPARATOR).map { it.trim() }.filter { it.isNotEmpty() }
-        if (terms.isNotEmpty()) {
-            termsByEmoji[emoji] = terms
-        }
+        return listOf(folded, EmojiSearchText.fold(EmojiSearchText.serbianLatin(term.lowercase()))).distinct()
     }
 }

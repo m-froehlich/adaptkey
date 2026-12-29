@@ -253,7 +253,7 @@ panel shows, so D-472's return button stays reachable for exactly as long as the
 
 **Emoji search (D-317):** a dedicated magnifying-glass tab in the emoji panel's own tab bar (alongside
 the favorites tab and the category tabs) starts a live text search over every bundled emoji's own search
-terms - both German and English, derived from Unicode CLDR - so a colloquial term (e.g. English "poop") and
+terms in all installed languages plus English (D-703 below), so a colloquial term (e.g. English "poop") and
 a formal one (e.g. German "Kothaufen") both find the same entry. Tapping it leaves the emoji panel's own
 grid and switches back to the ordinary letter keyboard for typing, with the live matches shown where the
 suggestion bar's ordinary word suggestions normally appear (S-01's own "the bar's slot can show alternate
@@ -270,6 +270,15 @@ selected category". D-318's other half is untouched: the query typed so far is
 always shown as its own pinned, italicised, non-tappable
 chip at the left of the result list (even while still empty, right when search mode is entered), so search
 never runs with no visible feedback of what has been typed.
+
+**D-703 (multilingual emoji search).** The terms of a language come with its language pack (`emoji.tsv`, data level 3); only English is
+built in. A pack without the file adds nothing. The best match decides the order: a chip word (D-682) equals the query, a term equals it, a
+word inside a term equals it, a term or word starts with it, and from three letters on it occurs inside a word. Within a step an emoji
+whose name contains the word comes first, then the active language, the others and English, then the order of the dataset. Case,
+accents and umlauts do not matter; with German installed "ae", "oe" and "ue" count for the umlauts too, and Serbian is found in both
+scripts. Of several words each has to match. If nothing but a match inside a word is found, the base form from the dictionary is searched
+("Glückwünsche" → "Glückwunsch"). Each emoji appears once, in the remembered skin tone; emoji with two different tones are not found.
+At most 100 results are shown. The terms are loaded when the panel opens and released when panel and search are closed.
 
 **Returning to the keyboard (D-472):** the panel's own tab bar no longer carries a back button - see R-01's
 own D-472 addendum for where it moved.

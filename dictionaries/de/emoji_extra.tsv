@@ -1,0 +1,251 @@
+# D-703: everyday search words CLDR lacks. word<TAB>emoji[ emoji ...]; a leading - removes a wrong term.
+# == Begrüßung und Abschied
+grüße	👋 🤗 💐
+gruß	👋
+grüß gott	👋
+moin	👋
+servus	👋 🍻
+guten morgen	🌅 ☀️ ☕
+guten tag	👋 🌞
+guten abend	🌆 🌙
+gute nacht	🌙 😴 🛌
+schlaf gut	😴 🌙
+träum süß	😴 💭 🌙
+tschüss	👋
+tschau	👋
+ciao	👋
+bis bald	👋
+bis morgen	👋
+willkommen	🤗 👋
+# == Dank und Bitte
+dankeschön	🙏 💐
+vielen dank	🙏 💐
+bitte	🙏
+bitteschön	😊 🤗
+gern geschehen	😊 🤗
+entschuldigung	🙏 😔
+verzeihung	🙏 😔
+tut mir leid	😔 🙏
+sorry	😔 🙏
+# == Wünsche und Feste
+glückwunsch	🎉 👏 💐
+glückwünsche	🎉 👏 💐
+herzlichen glückwunsch	🎉 🎂 💐
+gratulation	🎉 👏
+gratuliere	🎉 👏
+alles gute	🍀 💐 🎂
+alles gute zum geburtstag	🎂 🎉 🎁
+viel glück	🍀 🤞
+viel erfolg	🍀 💪
+viel spaß	🎉 😄
+daumen drücken	🤞 ✊
+gute besserung	🤒 💐 🍀
+gute reise	✈️ 🧳 🚗
+gute fahrt	🚗
+guten rutsch	🎆 🥂
+frohes neues	🎆 🥂 🍀
+neujahr	🎆 🥂
+silvester	🎆 🥂 🍾
+frohe weihnachten	🎄 🎅 🎁
+heiligabend	🎄 🎁
+advent	🕯️ 🎄
+nikolaus	🎅
+ostern	🐣 🐰 🥚
+frohe ostern	🐣 🐰 🥚
+pfingsten	🕊️
+karneval	🎭 🥳 🤡
+fasching	🎭 🥳 🤡
+fastnacht	🎭 🥳 🤡
+muttertag	💐 👩
+vatertag	👨 🍺
+valentinstag	💘 🌹
+hochzeitstag	💍 🥂
+taufe	👶 ⛪
+jubiläum	🎉 🥂
+einschulung	🎒 🏫
+abitur	🎓
+# == Essen und Trinken
+mahlzeit	🍽️ 😋
+guten appetit	🍽️ 😋
+prost	🍻 🥂
+zum wohl	🥂
+durst	🥤 💧 🍺
+durstig	🥤 💧
+hunger	🍽️ 😋
+lecker	😋
+grillen	🍖 🔥 🥩
+grillfest	🍖 🔥
+mittagessen	🍽️ 🍝
+abendessen	🍽️ 🍲
+abendbrot	🍞 🧀
+brotzeit	🥨 🧀 🍺
+brötchen	🥖 🍞
+döner	🥙
+currywurst	🌭
+wurst	🌭 🥓
+schnitzel	🥩
+spätzle	🍝
+knödel	🥟
+limo	🥤
+schorle	🥤
+sprudel	🥤 💧
+schnaps	🥃
+schoki	🍫
+süßigkeiten	🍬 🍭 🍫
+naschen	🍫 🍬
+# == Gefühle
+glück	🍀 😊
+glücklich	😊 😄
+freude	😊 🥳
+freu mich	😊 🥰
+sehnsucht	🥺 💔
+vermisse dich	🥺 💔 ❤️
+hab dich lieb	🥰 ❤️ 🤗
+ich liebe dich	❤️ 😘 🥰
+schatz	🥰 💎
+liebling	🥰 😘
+knuddeln	🤗 🫂
+kuscheln	🤗 🫂
+drück dich	🤗 🫂
+bussi	😘 💋
+küsschen	😘 💋
+eifersüchtig	😒
+enttäuscht	😞 😔
+einsam	😔 🥺
+heulen	😭 😢
+genervt	🙄 😤 😒
+nervig	🙄 😤
+sauer	😠 😡 🍋
+stress	😫 🤯
+gestresst	😫 🤯
+langweilig	🥱 😐
+langeweile	🥱 😐
+peinlich	😳 🫣 🤦
+fremdschämen	🫣 🤦
+hoffen	🤞 🙏
+hoffnung	🤞 🙏
+hoffentlich	🤞 🙏
+stolz	😌 🥹 💪
+dankbar	🙏 🥹
+ironie	🙃 😏
+sarkasmus	🙃 😏
+schadenfreude	😏 😈
+# == Zustimmung und Ablehnung
+stimmt	👍 ✅ 💯
+genau	👍 ✅ 💯
+richtig	✅ 👍
+falsch	❌ 👎
+geht klar	👍 👌
+passt	👌 👍
+einverstanden	👍 🤝
+abgemacht	🤝
+prima	👍 👌
+toll	👍 🤩
+spitze	👍 🤩
+klasse	👍 👌
+geil	🤩 🔥
+krass	🤯 😮
+wahnsinn	🤯 😮
+keine ahnung	🤷 🤔
+egal	🤷 😐
+schulterzucken	🤷
+weiß nicht	🤷 🤔
+bravo	👏
+super gemacht	👏 👍
+weiter so	👏 💪
+schlecht	👎
+doof	😒 👎
+blöd	😒 👎
+# == Arbeit, Schule, Alltag
+feierabend	🍻 😎 🏠
+wochenende	🎉 😎 🛋️
+montag	😫 ☕
+urlaub	🏖️ ✈️ 🌴
+ferien	🏖️ 🌴 🎒
+freizeit	😎 🛋️
+arbeit	💼 👷
+arbeiten	💼 🧑‍💻
+homeoffice	🏠 🧑‍💻
+besprechung	👥 📅
+termin	📅 🗓️
+prüfung	📝 🎓
+klausur	📝 🏫
+hausaufgaben	📝 📚
+lernen	📚 🤓
+lesen	📖 📚
+umzug	📦 🏠 🚚
+putzen	🧹 🧽 🧼
+aufräumen	🧹
+staubsaugen	🧹
+wäsche	🧺 👕
+bügeln	👕
+einkaufen	🛒 🛍️
+bezahlen	💶 💳
+sparen	🐷 💰
+steuer	💶 🧾
+paket	📦
+baustelle	🚧 🏗️
+werkstatt	🔧 🚗
+müll	🗑️
+garten	🌻 🏡
+gassi gehen	🐕 🦮
+kinderwagen	👶
+schwanger	🤰
+frisör	💇 💈
+zahnarzt	🦷 🧑‍⚕️
+impfung	💉
+erkältung	🤧 🤒
+grippe	🤧 🤒
+schnupfen	🤧
+husten	😷 🤧
+bauchweh	🤢
+übel	🤢 🤮
+kater	🤢 🐈
+# == Verkehr und Wetter
+stau	🚗 🚙 🚦
+tanken	⛽
+parken	🅿️
+bahnhof	🚉 🚂
+verspätung	⏰ 🚂
+spät	⏰ 🕛
+eilig	🏃 ⏰
+beeil dich	🏃 ⏰
+bin unterwegs	🏃 🚗
+gewitter	⛈️ 🌩️
+sturm	🌪️ 💨
+hitze	🥵 ☀️
+frieren	🥶
+glatteis	🧊 ⛸️
+frühling	🌷 🌱
+sommer	☀️ 🏖️
+herbst	🍂 🍁
+winter	❄️ ⛄
+# == Menschen
+mama	👩 🤱
+mutti	👩
+papa	👨 👨‍🍼
+eltern	👪 👫
+freunde	👫 👭 👬
+freund	👦 🧑‍🤝‍🧑
+freundin	👧 👭
+bruder	👦
+schwester	👧
+enkel	👶 👦
+kollegen	👥
+chef	🧑‍💼
+nachbar	🏘️ 👋
+quatschen	💬 🗣️
+reden	💬 🗣️
+geheim	🤫 🔒
+geheimnis	🤫 🔒
+streit	😠 💥
+frieden	☮️ 🕊️
+# == Derbes
+scheiße	💩 😤
+scheisse	💩 😤
+kacke	💩
+mist	💩 😤
+kotzen	🤮
+arsch	🍑
+pups	💨
+furz	💨

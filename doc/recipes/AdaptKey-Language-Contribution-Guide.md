@@ -143,6 +143,11 @@ its own location, not by its filenames:
   would help nothing for a language that does not have German's diacritics) - so this file is a genuine,
   standalone improvement, not a "tailored vs. generic default" choice the way `hints.tsv`/`abbreviations.tsv`
   are. §8 below covers where this base-letter list most naturally comes from alongside `hints.tsv`'s own.
+- **`emoji.tsv`** (optional, D-703): the words the emoji search finds an emoji by in your language, and later the words that offer an emoji
+  chip while typing (D-682). Do not write it by hand: `python dictionaries/build_emoji.py <code>` builds it from Unicode CLDR. What CLDR lacks,
+  mostly greetings, wishes and everyday words, goes into `dictionaries/<code>/emoji_extra.tsv` (`word<TAB>emoji[ emoji ...]`; a leading `-`
+  removes a wrong term). For every language except German and English that list is a draft no native speaker has reviewed, so corrections
+  are welcome. A pack with `forms.tsv` and `emoji.tsv` states data level 3 in the third line of its `version.txt`.
 - **`version.txt`** (optional but strongly recommended, D-308): its first line is a single plain integer,
   e.g. `1` - this pack's own version, bumped by *you* every time you publish a revised
   `dict.tsv`/`bigram.tsv`/`hints.tsv`/`abbreviations.tsv`/`diacritics.tsv` under the same hosted URL. `LanguagePacksActivity`'s Download/Import

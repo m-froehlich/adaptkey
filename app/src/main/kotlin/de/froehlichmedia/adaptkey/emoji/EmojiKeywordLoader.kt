@@ -4,23 +4,30 @@
 package de.froehlichmedia.adaptkey.emoji
 
 import android.content.Context
+import de.froehlichmedia.adaptkey.dictionary.LanguagePackStorage
+import de.froehlichmedia.adaptkey.language.Language
 
 /**
- * Loads the bundled emoji-keyword search asset (L-03, D-317) and hands it to the pure
- * [EmojiKeywordParser]. Android-only glue; left to instrumented tests.
+ * Reads the emoji search terms of a language (L-03, D-317, D-703): English is built in, every other language brings them in its
+ * language pack.
  */
 object EmojiKeywordLoader {
     
-    private const val ASSET_NAME = "emoji_keywords.tsv"
+    private const val ENGLISH_ASSET = "en/emoji.tsv"
     
     /**
-     * @param context any valid context (the input method service)
-     * @return the parsed search index, or [EmojiKeywordIndex.EMPTY] when the asset is missing or unreadable
+     * @param context any valid context
+     * @param language the language
+     * @return its index, or null if its pack has no emoji terms, as in packs from before D-703
      */
-    fun load(context: Context): EmojiKeywordIndex {
+    fun load(context: Context, language: Language): EmojiKeywordIndex? {
         return runCatching {
-            val raw = context.assets.open(ASSET_NAME).bufferedReader(Charsets.UTF_8).use { it.readText() }
-            EmojiKeywordParser.parse(raw)
-        }.getOrDefault(EmojiKeywordIndex.EMPTY)
+            val input = if (language == Language.ENGLISH) {
+                context.assets.open(ENGLISH_ASSET)
+            } else {
+                LanguagePackStorage.emojiFile(context, language).inputStream()
+            }
+            input.bufferedReader(Charsets.UTF_8).useLines { EmojiKeywordParser.parse(it, language) }
+        }.getOrNull()
     }
 }

@@ -124,21 +124,19 @@ subgroup labels as a third column. The grouping is AdaptKey's own work.
 - Builder: `scratchpad/build_emoji_dataset.py` (kept in-repo; the raw emoji-test.txt is not
   committed - script + derived output are, reproducible from the repository)
 
-## Emoji search keywords (`app/src/main/assets/emoji_keywords.tsv`)
+## Emoji search terms (`app/src/main/assets/en/emoji.tsv`; `emoji.tsv` in `dictionaries/<code>/` and in the language packs)
 
-The per-emoji search terms used by the emoji-search feature (L-03, D-317, D-664) - both the German
-and English short names and full keyword-synonym lists - were extracted from the **Unicode CLDR**
-annotation data: the hand-curated `common/annotations/{de,en}.xml` **plus**
-`common/annotationsDerived/{de,en}.xml`, which since D-664's full-RGI dataset carries the bulk of
-the sequence annotations (hand-curated entries take precedence per emoji; the VS16-stripped join
-reconciles emoji-test.txt's fully-qualified sequences with CLDR's normalised `cp` values). The
-derived file covers every bundled emoji (3,963/3,963, no CLDR hole as of this build).
+The search terms of the emoji search (L-03, D-317, D-703) for English and every language pack come from the **Unicode CLDR**, release
+49.1: `common/annotations` and `common/annotationsDerived` of each language, and for the Danish flags the territory names of
+`common/main/da.xml`.
 
 - Source: Unicode CLDR — https://github.com/unicode-org/cldr
-- Licence: **Unicode License v3** — https://www.unicode.org/license.txt
-- The extraction is performed by the builder script kept with the project notes
-  (`scratchpad/build_emoji_keywords.py`; raw CLDR XML cached under `scratchpad/cldr/`, not
-  committed); only the emoji already bundled in `emoji_dataset.tsv` are covered.
+- Copyright © 1991-2026 Unicode, Inc.
+- Licence: **Unicode License v3** — https://www.unicode.org/license.txt. This also applies to the `emoji.tsv` inside each language pack,
+  unlike the CC BY-SA 4.0 dictionary files beside it; the file itself carries the notice.
+- Changed: skin tones are collapsed, Latin letters inside Cyrillic words are replaced, a few missing entries are filled in, and AdaptKey's
+  own everyday words are added (`dictionaries/<code>/emoji_extra.tsv`).
+- Builder: `dictionaries/build_emoji.py`; the downloaded files are cached in `scratchpad/cldr/` and not committed.
 
 ## Tier-3 mini-LLM runtime and model (`app/src/main/cpp/llama.cpp/`; the user-provided `model.gguf`)
 

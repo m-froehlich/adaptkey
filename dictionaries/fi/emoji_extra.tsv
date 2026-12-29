@@ -1,0 +1,56 @@
+# D-703: everyday search words CLDR lacks, not reviewed by native speakers. word<TAB>emoji[ emoji ...]; a leading - removes a wrong term.
+hyvää huomenta	🌅 ☀️ ☕
+huomenta	🌅 ☀️ ☕
+hyvää iltaa	🌆 🌙
+hyvää yötä	🌙 😴
+hei	👋
+moi	👋
+hei hei	👋
+näkemiin	👋
+tervetuloa	🤗 👋
+kiitos paljon	🙏 💐
+ole hyvä	🙏
+anteeksi	😔 🙏
+onnea	🎉 👏 💐
+onnittelut	🎉 👏 💐
+hyvää syntymäpäivää	🎂 🎉 🎁
+onnea matkaan	🍀 🤞
+tsemppiä	🍀 🤞
+parane pian	🤒 💐
+kippis	🍻 🥂
+hyvää ruokahalua	🍽️ 😋
+hyvää joulua	🎄 🎅 🎁
+hyvää uutta vuotta	🎆 🥂
+uusivuosi	🎆 🥂
+pääsiäinen	🐣 🐰 🥚
+hyvää pääsiäistä	🐣 🐰 🥚
+rakastan sinua	❤️ 😘 🥰
+kaipaan sinua	🥺 💔
+ikävä	🥺 💔
+kyllä	✅ 👍
+joo	✅ 👍
+ei	❌ 👎
+oikein	✅ 👍
+väärin	❌ 👎
+mahtava	👍 🤩
+loistava	👍 🤩
+en tiedä	🤷 🤔
+loma	🏖️ ✈️
+viikonloppu	🎉 😎
+työ	💼 👷
+tentti	📝 🎓
+koe	📝 🎓
+ostokset	🛒 🛍️
+aamiainen	🍳 🥐
+aamupala	🍳 🥐
+nälkä	😋 🍽️
+jano	🥤 💧
+väsynyt	😴 🥱
+sairas	🤒 🤧
+ukkonen	⛈️ 🌩️
+myrsky	⛈️ 🌩️
+ystävät	👫 👭 👬
+kaverit	👫 👭 👬
+muutto	📦 🏠
+halaus	🤗 🫂
+paska	💩

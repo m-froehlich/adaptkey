@@ -21,6 +21,9 @@ object LanguagePackDataLevel {
     /** Additionally `forms.tsv`: word families with their grammatical features. */
     const val WORD_FORMS = 2
     
+    /** D-703: additionally `emoji.tsv`: the search terms of the emoji. */
+    const val EMOJI = 3
+    
     /** The highest level this app version can read. */
-    const val SUPPORTED = WORD_FORMS
+    const val SUPPORTED = EMOJI
 }

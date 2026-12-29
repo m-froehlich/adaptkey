@@ -1,0 +1,50 @@
+# D-703: everyday search words CLDR lacks, not reviewed by native speakers. word<TAB>emoji[ emoji ...]; a leading - removes a wrong term.
+god morgon	🌅 ☀️ ☕
+god kväll	🌆 🌙
+god natt	🌙 😴
+hej	👋
+hejdå	👋
+välkommen	🤗 👋
+tack så mycket	🙏 💐
+snälla	🙏
+förlåt	😔 🙏
+ursäkta	😔 🙏
+grattis	🎉 👏 💐
+grattis på födelsedagen	🎂 🎉 🎁
+lycka till	🍀 🤞
+krya på dig	🤒 💐
+skål	🍻 🥂
+smaklig måltid	🍽️ 😋
+god jul	🎄 🎅 🎁
+gott nytt år	🎆 🥂
+nyår	🎆 🥂
+glad påsk	🐣 🐰 🥚
+påsk	🐣 🐰 🥚
+jag älskar dig	❤️ 😘 🥰
+saknar dig	🥺 💔
+ja	✅ 👍
+nej	❌ 👎
+rätt	✅ 👍
+fel	❌ 👎
+toppen	👍 🤩
+jättebra	👍 🤩
+vet inte	🤷 🤔
+semester	🏖️ ✈️
+helg	🎉 😎
+jobb	💼 👷
+arbete	💼 👷
+prov	📝 🎓
+tenta	📝 🎓
+handla	🛒 🛍️
+frukost	🍳 🥐
+hungrig	😋 🍽️
+törstig	🥤 💧
+trött	😴 🥱
+sjuk	🤒 🤧
+åska	⛈️ 🌩️
+oväder	⛈️ 🌩️
+vänner	👫 👭 👬
+flytt	📦 🏠
+flytta	📦 🏠
+kram	🤗 🫂
+skit	💩

@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.emoji
 
+import de.froehlichmedia.adaptkey.language.Language
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -10,7 +11,7 @@ import org.junit.jupiter.api.Test
 import java.io.File
 
 /**
- * D-664: verifies the actual bundled asset files (dataset + keywords) - not just the pure parsing
+ * D-664: verifies the actual bundled asset files (dataset + the emoji terms of every language) - not just the pure parsing
  * they are read through - so a silent half-rebuild (a category losing its entries, a duplicate
  * emoji, a broken subgroup-block order, a keyword hole that silences search for an emoji) is
  * caught here rather than only rediscovered on a real device. The per-category counts are the
@@ -29,9 +30,18 @@ class EmojiDatasetAssetTest {
         EmojiDatasetParser.parse(read("src/main/assets/emoji_dataset.tsv", "app/src/main/assets/emoji_dataset.tsv"))
     }
     
-    private val keywordIndex: EmojiKeywordIndex by lazy {
-        EmojiKeywordParser.parse(read("src/main/assets/emoji_keywords.tsv", "app/src/main/assets/emoji_keywords.tsv"))
+    /** The English asset and the working file of every language pack. */
+    private val termFiles: Map<Language, String> by lazy {
+        Language.entries.filter { it != Language.UNKNOWN }.associateWith { language ->
+            if (language == Language.ENGLISH) {
+                read("src/main/assets/en/emoji.tsv", "app/src/main/assets/en/emoji.tsv")
+            } else {
+                read("../dictionaries/${language.code}/emoji.tsv", "dictionaries/${language.code}/emoji.tsv")
+            }
+        }
     }
+    
+    private fun index(language: Language) = EmojiKeywordParser.parse(termFiles.getValue(language).lineSequence(), language)
     
     @Test
     fun `the bundled asset is the full RGI set the builder printed`() {
@@ -85,24 +95,79 @@ class EmojiDatasetAssetTest {
     }
     
     @Test
-    fun `the keyword asset covers exactly the dataset emoji, one entry each`() {
-        // Exact order equality against the dataset's emoji column: the parser stores only lines
-        // with at least one term, so any emoji without a keyword (or out of dataset order) breaks
-        // this equality - the full-coverage guarantee, no separate hole list needed.
-        val keywords = read("src/main/assets/emoji_keywords.tsv", "app/src/main/assets/emoji_keywords.tsv")
-            .lineSequence().filter { it.isNotBlank() }.map { it.substringBefore('\t') }.toList()
-        val datasetEmoji = dataset.byCategory.values.flatten()
-        assertEquals(datasetEmoji, keywords)
+    fun `the terms of every language cover each emoji exactly once in dataset order`() {
+        // Emoji that exist only with two skin tones have no base form and stay out (D-703).
+        val bases = dataset.byCategory.values.flatten().filterNot(EmojiTones::hasTone)
+        termFiles.forEach { (language, text) ->
+            val emoji = text.lineSequence().filter { it.startsWith("S\t") }.map { it.split('\t')[1] }.toList()
+            assertEquals(bases, emoji, language.code)
+        }
     }
     
     @Test
-    fun `the issue's named emoji are present and searchable`() {
+    fun `terms and chip words are clean in every language`() {
+        val known = dataset.byCategory.values.flatten().toSet()
+        termFiles.forEach { (language, text) ->
+            val chipWords = mutableListOf<String>()
+            text.lineSequence().filter { it.isNotBlank() && !it.startsWith("#") }.forEach { line ->
+                val fields = line.split('\t')
+                assertEquals(3, fields.size, "${language.code}: $line")
+                val terms = if (fields[0] == "S") fields[2].split('|') else listOf(fields[1])
+                assertEquals(terms.distinct(), terms, "${language.code}: $line")
+                for (term in terms) {
+                    assertTrue(term.isNotBlank() && term == term.trim(), "${language.code}: $line")
+                    assertFalse(term.split(Regex("[^\\p{L}]+")).any(::mixesScripts), "${language.code}: '$term' mixes scripts")
+                }
+                if (fields[0] == "C") {
+                    chipWords += fields[1]
+                    assertTrue(fields[2] in known, "${language.code}: $line")
+                }
+            }
+            assertEquals(chipWords.distinct(), chipWords, language.code)
+        }
+    }
+    
+    private fun mixesScripts(word: String): Boolean {
+        val scripts = word.codePoints().mapToObj(Character.UnicodeScript::of).toList().toSet()
+        return Character.UnicodeScript.LATIN in scripts && Character.UnicodeScript.CYRILLIC in scripts
+    }
+    
+    @Test
+    fun `everyday words find a fitting emoji first`() {
+        val english = Language.ENGLISH to index(Language.ENGLISH)
+        fun first(language: Language, query: String): String? =
+            EmojiSearch.search(query, linkedMapOf(language to index(language), english)).firstOrNull()
+        
+        assertEquals("🥅", first(Language.GERMAN, "tor"))
+        assertEquals("🥚", first(Language.GERMAN, "ei"))
+        assertEquals("☕", first(Language.GERMAN, "kaffee"))
+        assertEquals("🇩🇪", first(Language.GERMAN, "deutschland"))
+        assertEquals("🇩🇰", first(Language.DANISH, "danmark"))
+        assertEquals("☕", first(Language.SERBIAN, "кафа"))
+        assertEquals("☕", first(Language.SERBIAN, "kafa"))
+        assertEquals("🤗", first(Language.GERMAN, "grusse"))
+        for (query in listOf("guten morgen", "ostern", "urlaub", "viel gluck", "scheisse")) {
+            assertTrue(first(Language.GERMAN, query) != null, query)
+        }
+        for (query in listOf("nerd", "salute", "melting", "monocle", "collision", "good luck", "thank you")) {
+            assertTrue(EmojiSearch.search(query, mapOf(english)).isNotEmpty(), query)
+        }
+    }
+    
+    @Test
+    fun `the issue's named emoji are present`() {
         val all = dataset.byCategory.values.flatten()
         for (emoji in listOf("🫡", "🫠", "🤓", "🧐", "💥", "1️⃣", "🔟", "👍🏽", "🇩🇪")) {
             assertTrue(emoji in all, "expected RGI emoji missing from the dataset: $emoji")
         }
-        for (term in listOf("nerd", "salute", "melting", "monocle", "collision")) {
-            assertTrue(keywordIndex.search(term).isNotEmpty(), "no keyword hit for '$term'")
+    }
+    
+    @Test
+    fun `every person with five variants takes on the remembered tone`() {
+        val people = dataset.byCategory.getValue(EmojiCategory.PEOPLE_BODY)
+        val tones = EmojiTones(people)
+        for (emoji in listOf("👍", "🎅", "🏃", "🏄", "🖐️")) {
+            assertTrue(EmojiTones.hasTone(tones.inTone(emoji, 3)), emoji)
         }
     }
 }

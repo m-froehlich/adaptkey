@@ -1,0 +1,55 @@
+# D-703: everyday search words CLDR lacks, not reviewed by native speakers. word<TAB>emoji[ emoji ...]; a leading - removes a wrong term.
+dobré ráno	🌅 ☀️ ☕
+dobrý večer	🌆 🌙
+dobrou noc	🌙 😴
+ahoj	👋
+čau	👋
+nashledanou	👋
+na shledanou	👋
+vítej	🤗 👋
+vítejte	🤗 👋
+děkuju	🙏 💐
+díky	🙏 💐
+prosím	🙏
+promiň	😔 🙏
+omlouvám se	😔 🙏
+gratuluji	🎉 👏 💐
+blahopřeji	🎉 👏 💐
+všechno nejlepší	🎂 🎉 🎁
+hodně štěstí	🍀 🤞
+brzy se uzdrav	🤒 💐
+na zdraví	🍻 🥂
+dobrou chuť	🍽️ 😋
+veselé vánoce	🎄 🎅 🎁
+šťastný nový rok	🎆 🥂
+nový rok	🎆 🥂
+velikonoce	🐣 🐰 🥚
+veselé velikonoce	🐣 🐰 🥚
+miluji tě	❤️ 😘 🥰
+miluju tě	❤️ 😘 🥰
+chybíš mi	🥺 💔
+ano	✅ 👍
+ne	❌ 👎
+správně	✅ 👍
+špatně	❌ 👎
+skvělé	👍 🤩
+super	👍 🤩
+nevím	🤷 🤔
+dovolená	🏖️ ✈️
+prázdniny	🏖️ ✈️
+víkend	🎉 😎
+práce	💼 👷
+zkouška	📝 🎓
+nákup	🛒 🛍️
+nákupy	🛒 🛍️
+snídaně	🍳 🥐
+hlad	😋 🍽️
+žízeň	🥤 💧
+unavený	😴 🥱
+nemocný	🤒 🤧
+bouřka	⛈️ 🌩️
+přátelé	👫 👭 👬
+kamarádi	👫 👭 👬
+stěhování	📦 🏠
+objetí	🤗 🫂
+hovno	💩
