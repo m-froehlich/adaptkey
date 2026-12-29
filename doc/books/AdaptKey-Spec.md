@@ -3847,8 +3847,9 @@ token:
   noun in the bundled Wikipedia-derived corpus is disproportionately a proper-noun artefact (D-227's own
   finding), while a common, correctly-recognised noun ("Jahren", A-08's own compound-rest correction) is not
   penalised once its own frequency clears that higher bar - a flat noun penalty would have punished both
-  alike. D-611: since the dictionaries tell names from nouns, only a name has that higher bar (2000). A noun has 100 for a single
-  slip, so it applies silently at Medium from frequency 32 on; with two edits, and in a split, it keeps the bar of the names.
+  alike. D-611: since the dictionaries tell names from nouns, only a name has that higher bar (2000). For a single slip a noun has
+  the bar of any other word and applies silently at Medium from frequency 12 on; with two edits, and in a split, it keeps the bar
+  of the names.
 - **Known token** (A-01's own override case): confidence is the edit cost times a log-scaled function of how
   many times more frequent the candidate is than the typed word itself, replacing D-244's flat 100× cutoff -
   calibrated so the confirmed-bad "Ohren"/"Ihren" case (70×) sits below the score every C-22 level requires,

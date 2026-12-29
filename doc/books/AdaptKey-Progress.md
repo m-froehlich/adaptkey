@@ -786,9 +786,9 @@ its note lives under Older Rounds). Never read this section in full - locate per
   chips, also in real e-mail fields. No new strings or settings. Tests: `EmailAddressRoboTest`, `EmailTokenPolicyTest`, `AddressLeadTest`.
   Plan `inline-email-addresses.md`, Spec E-02.
 
-- **D-611 [Noun Curve Split] - IMPLEMENTED (§721, 1.6.35), device-confirmed 2026-12-29:** `CorrectionConfidence.Nominal` tells nouns from names; a
-  noun has the reference 100 for a single slip, names keep 2000, so do two edits and splits. German pack 81. Open: the
-  step to 25, after some days of everyday typing without a nuisance, above all with first names.
+- **D-611 [Noun Curve Split] - IMPLEMENTED (§721, §722, 1.6.36), step to 25 not yet device-confirmed:** `CorrectionConfidence.Nominal` tells nouns from names; a
+  noun has the reference 25 of any other word for a single slip, names keep 2000, so do two edits and splits. German pack 81. The stage before
+  (100, 1.6.35) was device-confirmed 2026-12-29. Watch for first names and slang being corrected.
   Plan `plain-noun-noise-purge.md`.
 
 - **D-701 [Download Card and Button Roles] - RESOLVED (1.6.33), device-confirmed 2026-12-29:** `view_bridge_info.xml` is the card shown

@@ -277,8 +277,9 @@ object CorrectionConfidence {
     
     private fun frequencyFactor(frequency: Long, nominal: Nominal): Double {
         val reference = when (nominal) {
-            Nominal.NONE -> REFERENCE_FREQUENCY
-            Nominal.NOUN -> NOUN_REFERENCE_FREQUENCY
+            // D-611: a noun shared the bar of the names until the dictionaries told the two apart. Since then a rare noun is a
+            // real word like any other, and "Pfeffer" (157) need not pay for "Virgin" (62).
+            Nominal.NONE, Nominal.NOUN -> REFERENCE_FREQUENCY
             Nominal.NAME -> NAME_REFERENCE_FREQUENCY
         }
         return (ln(frequency.coerceAtLeast(1).toDouble()) / ln(reference)).coerceIn(0.0, 1.0)
@@ -348,14 +349,6 @@ object CorrectionConfidence {
      * latter just as much as the former; see [AutocorrectAggressiveness]'s own KDoc for the worked numbers.
      */
     private const val NAME_REFERENCE_FREQUENCY = 2000.0
-    
-    /**
-     * D-611: the same for a noun that is no name. It shared the bar of the names until the dictionaries told the two apart; since
-     * then a rare noun is a real word, and "Pfeffer" (157) need not pay for "Virgin". It counts for a single slip only, see
-     * [forUnknownToken]. 100 lets a noun from about 32 on apply silently at [AutocorrectAggressiveness.MEDIUM]. The goal is
-     * [REFERENCE_FREQUENCY], once this has proven itself on a device.
-     */
-    private const val NOUN_REFERENCE_FREQUENCY = 100.0
     
     /**
      * D-353: replaces D-244's flat 100x bar with a log-scaled curve reaching 1.0 at this ratio - calibrated

@@ -52,9 +52,11 @@ class CorrectionConfidenceTest {
         val medium = AutocorrectAggressiveness.MEDIUM.autoApplyThreshold
         assertTrue(CorrectionConfidence.forUnknownToken(1, 69L, Nominal.NOUN, false, false) >= medium)
         assertTrue(CorrectionConfidence.forUnknownToken(1, 69L, Nominal.NAME, false, false) < medium)
-        // "Kerbe" (33) just clears the bar, a noun with 20 does not.
-        assertTrue(CorrectionConfidence.forUnknownToken(1, 33L, Nominal.NOUN, false, false) >= medium)
-        assertTrue(CorrectionConfidence.forUnknownToken(1, 20L, Nominal.NOUN, false, false) < medium)
+        // A noun has the bar of any other word: 12 clears it, 11 does not.
+        for (nominal in listOf(Nominal.NOUN, Nominal.NONE)) {
+            assertTrue(CorrectionConfidence.forUnknownToken(1, 12L, nominal, false, false) >= medium)
+            assertTrue(CorrectionConfidence.forUnknownToken(1, 11L, nominal, false, false) < medium)
+        }
     }
     
     @Test
@@ -121,13 +123,13 @@ class CorrectionConfidenceTest {
     
     @Test
     fun `forUnknownToken D-609 a first-key neighbour substitution lifts a rare noun over MEDIUM`() {
-        // D-611: "Pfeffer" (157), the reported case, needs no bonus any more, so this uses a noun with 25.
+        // D-611: "Pfeffer" (157), the reported case, needs no bonus any more, so this uses a noun with 9.
         // "ofeffer" -> "Pfeffer" (cost 1, frequency 157, tagged NOUN, real bundled data): the typed token's
         // only difference is its very first character (o/p are QWERTZ neighbours - the user's reported
         // left-index-finger class, mirror-cased q/w for the other hand). The plain noun curve alone scored
         // ~0.665, below even AGGRESSIVE's 0.70; the D-609 bonus lifts exactly this shape over
         // MEDIUM/AGGRESSIVE while CAUTIOUS keeps it chip-only, and every level's chip floor still clears.
-        val score = CorrectionConfidence.forUnknownToken(1, 25L, Nominal.NOUN, false, false, firstKeyNeighbour = true)
+        val score = CorrectionConfidence.forUnknownToken(1, 9L, Nominal.NOUN, false, false, firstKeyNeighbour = true)
         assertTrue(score >= AutocorrectAggressiveness.MEDIUM.autoApplyThreshold, "expected >= 0.75, was $score")
         assertTrue(score >= AutocorrectAggressiveness.AGGRESSIVE.autoApplyThreshold, "expected >= 0.70, was $score")
         assertTrue(score < AutocorrectAggressiveness.CAUTIOUS.autoApplyThreshold, "expected < 0.90, was $score")

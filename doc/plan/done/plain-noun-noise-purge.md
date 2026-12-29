@@ -1,6 +1,6 @@
 # AdaptKey — Plan: Plain-Noun Noise Purge (de) + Nomen-Kurven-Split
 
-**Status: OFFEN — Phase 1 (D-610) IMPLEMENTED 2026-12-01 (§617): Sweep gefahren (116.389 Zeilen:
+**Status: FERTIG (2026-12-29) — Phase 1 (D-610) IMPLEMENTED 2026-12-01 (§617): Sweep gefahren (116.389 Zeilen:
 93.308 belegt, 20.637 Retag, 1.364 Tag-Fixes, 112 Renames, 968 Drops + 59 Waisen-Links;
 183.195 Zeilen, Pack 63, Q18 gebucht de 44), Gates PASS, Golden Set Vorher = Nachher, Suite grün
 (4.226). Geräteabnahme (§7 Phase 1) vom Nutzer am 2026-12-29 vorsichtig bestätigt. Artefakt-Zensus vom
@@ -8,7 +8,8 @@
 selben Tag gemessen, Griechisch, Türkisch und Serbisch bereinigt (Q18 im Ledger überall erledigt, siehe
 `AdaptKey-Dictionary.md`). Pack 81 brachte die Bänder ab 50 auf rund 1 %. Phase 2
 (D-611) IMPLEMENTED 2026-12-29 (§721) mit Referenz 100. Vom Nutzer am
-2026-12-29 am Gerät bestätigt (1.6.35, Pack 81). OFFEN: der Schritt auf 25, nach einigen Tagen im Alltag.**
+2026-12-29 am Gerät bestätigt (1.6.35, Pack 81). Der
+letzte Schritt, Referenz 25, ist am selben Tag auf Wunsch des Nutzers mit 1.6.36 umgesetzt.**
 
 Origin: Nutzer-Anfrage (2026-11-30) — Anschluss an die O→P-Runde (D-609,
 `first-key-neighbour-confidence.md`, Abschnitt 6): der Wunsch, die Nomen-Strafe der
@@ -310,6 +311,9 @@ Nomen.
 **D-609-Interplay:** der Ersttasten-Bonus (+0,10, Kosten-1 am ersten Zeichen) bleibt unverändert —
 er hilft nach dem Split weiterhin genau der Randband-Klasse (z. B. „ofeffer" → „Pfeffer" am
 unteren Rand der neuen Kurve); eine Rekallibrierung nur falls das Golden Set Anlass gibt.
+
+**Endstand (1.6.36):** Ein Nomen hat bei einem einzelnen Vertipper dieselbe Referenz wie jedes andere Wort, 25. Die Fälle des Golden
+Set fielen genauso aus wie bei 100.
 
 ### 4.3 Kalibrierleiter (Arbeitszahlen, Mittel = 0,75 / Aggressiv = 0,70 / Vorsichtig = 0,90)
 

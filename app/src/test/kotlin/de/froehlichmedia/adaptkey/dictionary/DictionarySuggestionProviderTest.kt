@@ -599,8 +599,8 @@ class DictionarySuggestionProviderTest {
         // "pfefver" -> "Pfeffer" (f/v QWERTZ neighbours, cost 1 at position 4): since D-611 a noun no longer pays for the names.
         store.putWord(WordEntry("Pfeffer", 157L, partsOfSpeech = setOf(PartOfSpeech.NOUN)))
         assertEquals("Pfeffer", provider.autocorrectFor("pfefver", null))
-        // The position needle: at 25 only the slip on the first key gets the bonus that clears MEDIUM.
-        store.putWord(WordEntry("Pinsel", 25L, partsOfSpeech = setOf(PartOfSpeech.NOUN)))
+        // The position needle: at 9 only the slip on the first key gets the bonus that clears MEDIUM.
+        store.putWord(WordEntry("Pinsel", 9L, partsOfSpeech = setOf(PartOfSpeech.NOUN)))
         assertEquals("Pinsel", provider.autocorrectFor("oinsel", null))
         assertNull(provider.autocorrectFor("pindel", null))
     }
@@ -608,10 +608,10 @@ class DictionarySuggestionProviderTest {
     @Test
     fun `D-609 at CAUTIOUS the first-key neighbour correction stays chip-only`() {
         // The aggressiveness gradation survives the bonus: CAUTIOUS's 0.90 auto threshold is deliberately
-        // out of reach for a noun with 25 (0.70 + bonus ~ 0.80), so the most conservative level still only
+        // out of reach for a noun with 9 (0.68 + bonus ~ 0.78), so the most conservative level still only
         // offers it - never silently applies.
         val cautiousStore = InMemoryDictionaryStore()
-        cautiousStore.putWord(WordEntry("Pfeffer", 25L, partsOfSpeech = setOf(PartOfSpeech.NOUN)))
+        cautiousStore.putWord(WordEntry("Pfeffer", 9L, partsOfSpeech = setOf(PartOfSpeech.NOUN)))
         val cautious = DictionarySuggestionProvider(cautiousStore, diacriticFolding = Umlaut, aggressiveness = AutocorrectAggressiveness.CAUTIOUS)
         
         assertNull(cautious.autocorrectFor("ofeffer", null))

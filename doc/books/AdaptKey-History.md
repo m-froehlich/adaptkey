@@ -36882,3 +36882,16 @@ das bei Namen für unbedenklich, weil AdaptKey sie lernt.
 für die erste Taste wird an einem Nomen mit Frequenz 25 geprüft.
 
 **Gerätebestätigung (2026-12-29, 1.6.35, Pack 81):** Der Nutzer: "Ja, jetzt passt es auch für Pfedfer."
+
+## §722 - D-611: Referenz 25 für Nomen, Abschluss (1.6.36)
+
+**Anlass:** Der Nutzer wollte den letzten offenen Schritt des Plans `plain-noun-noise-purge.md` abschließen.
+
+**Umsetzung:** Ein Nomen hat bei einem einzelnen Vertipper jetzt die Referenz jedes anderen Wortes (25 statt 100). Auf Mittel wird es ab Frequenz 12 still
+korrigiert, vorher ab 32. Die Konstante für Nomen ist entfallen. Namen behalten 2000, ebenso Nomen bei zwei Änderungen und beim Auftrennen.
+
+**Messung:** Das Golden Set fällt Fall für Fall aus wie bei 100. In der Simulation (`scratchpad/d611_curve.py`) steigt der Anteil still behobener Vertipper in
+Nomen von 61 auf 80 %, falsche Wörter von 1,0 auf 1,1 %, veränderte unbekannte Wörter von 1.574 auf 1.860 je Million.
+
+**Falls es stört:** Zuerst auf unbekannte Vornamen und Umgangssprache achten. Der Weg zurück ist eine eigene Referenz für `Nominal.NOUN` in
+`CorrectionConfidence.frequencyFactor`.
