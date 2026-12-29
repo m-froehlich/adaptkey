@@ -2,7 +2,8 @@
 
 **Status: OPEN — created 2026-12-29, all design questions decided by the user on the same day (§1).
 App code, builder, tests and the word drafts of all languages are done; the user approved the German
-and English search words on 2026-12-29. Open: the chip words of all languages (D-682), then packs, catalog, version bump and device test (§11, steps 5 to 7).
+and English search words on 2026-12-29. The user confirmed the device test (§12) on the same day,
+with a release build and test packs for German and Spanish. Open: the chip words of all languages (D-682), then packs, catalog and version bump (§11, steps 6 and 7).
 No release before the packs are ready, as the German terms would be missing until then.**
 
 Origin: the user's wish. The emoji search (L-03, D-317) knows only German and English. This plan comes before
