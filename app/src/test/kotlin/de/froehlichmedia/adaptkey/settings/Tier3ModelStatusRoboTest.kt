@@ -139,7 +139,7 @@ class Tier3ModelStatusRoboTest {
     fun theWordAmberIsAmberInEveryLanguage() {
         val app = RuntimeEnvironment.getApplication()
         val tags = File("src/main/res").listFiles()!!.filter { File(it, "strings.xml").exists() }.map { it.name.removePrefix("values").removePrefix("-").ifEmpty { "en" } }
-        assertEquals(32, tags.size)
+        assertEquals(33, tags.size)
         for (tag in tags) {
             val context = app.createConfigurationContext(Configuration(app.resources.configuration).apply { setLocale(Locale.forLanguageTag(tag)) })
             val text = Tier3ModelActivity.details(context) as Spanned

@@ -715,6 +715,9 @@ the nouns no source knows are not known as names to other languages either. On 2
 Serbian, since D-688 had already sorted names with the same sources. Up to three stray words per language were left alone.
 A new language books `x` only after an own round.
 
+**Slovenian (D-704)** was built after these procedures existed, from a reference lexicon with grammatical features. Q06, Q13, Q18 and Q21 are `n` there:
+no chains or cycles, hints without stale symbols, no names among the nouns, and no generated forms.
+
 #### Q19 to Q25 — word families, frequencies, spelling and vocabulary (D-688)
 Seven classes that are worked through in one go, because they share their sources and tools. Reference: German, plan
 `dictionary-word-forms.md`, which also has all numbers. **`language_round.py <code>` runs all steps in the right order**, always from
@@ -866,6 +869,10 @@ Wikipedia dump, and once with step 3/4's own Wiktionary source silently the wron
 deliberate scope cut - both were an implicit "this is probably close enough" that turned out not to be, caught
 only because a human asked a pointed question afterwards. Run every step, verify each against the checks it
 names, and only then move to the next.
+
+**First look for a reference lexicon.** Many languages have a morphological lexicon with corpus counts under a free licence, often at a CLARIN centre
+(https://www.clarin.eu/). It replaces steps 0, 3 and 4 with better data. Slovenian (D-704, `dictionaries/sl/`) is the example: Sloleks gives words, forms and
+frequencies, Wikipedia only the pairs. Its scripts also show a safer way to split text into words than the older `extract_wiki_dump.py` files.
 
 **Two real, previously-shipped mistakes, so a future run does not repeat either of them:**
 

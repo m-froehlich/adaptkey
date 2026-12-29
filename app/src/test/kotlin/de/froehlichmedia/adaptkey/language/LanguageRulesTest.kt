@@ -660,6 +660,13 @@ class LanguageRulesTest {
     }
     
     @Test
+    fun `Slovenian has its own rules with a decimal comma`() {
+        assertSame(SlovenianRules, LanguageRulesRegistry.rulesFor(Language.SLOVENIAN))
+        assertTrue(SlovenianRules.decimalCommaGluesDigits())
+        assertNull(SlovenianRules.timeSuggestionWord())
+    }
+    
+    @Test
     fun `Croatian resolves to CroatianRules`() {
         assertSame(CroatianRules, LanguageRulesRegistry.rulesFor(Language.CROATIAN))
     }
@@ -1082,7 +1089,7 @@ class LanguageRulesTest {
     @Test
     fun `a few languages have probe words for the case, all but German keep the other forms`() {
         val probes = Language.entries.associateWith { LanguageRulesRegistry.rulesFor(it).caseProbe() }.filterValues { it != null }
-        val others = setOf(Language.POLISH, Language.CZECH, Language.SLOVAK, Language.CROATIAN, Language.SERBIAN)
+        val others = setOf(Language.POLISH, Language.CZECH, Language.SLOVAK, Language.CROATIAN, Language.SERBIAN, Language.SLOVENIAN)
         assertEquals(others + Language.GERMAN, probes.keys)
         assertEquals(others, probes.filterValues { it!!.keepsOtherForms }.keys)
         assertEquals("neu", LanguageRulesRegistry.rulesFor(Language.GERMAN).caseProbe()?.adjective)
@@ -1111,11 +1118,11 @@ class LanguageRulesTest {
     @Test
     fun `the mini-LLM brakes autocorrect only where it has been measured to help`() {
         fun with(lead: Float?): Set<Language> = Language.entries.filter { LanguageRulesRegistry.rulesFor(it).llmBrakeLead() == lead }.toSet()
-        assertEquals(setOf(Language.DANISH, Language.SLOVAK, Language.SERBIAN, Language.LATVIAN, Language.LITHUANIAN), with(2f))
+        assertEquals(setOf(Language.DANISH, Language.SLOVAK, Language.SERBIAN, Language.LATVIAN, Language.LITHUANIAN, Language.SLOVENIAN), with(2f))
         assertEquals(
             setOf(Language.ESTONIAN, Language.UZBEK, Language.TAGALOG, Language.SWAHILI, Language.MALAY, Language.BOSNIAN, Language.UNKNOWN),
             with(null)
         )
-        assertEquals(Language.entries.size - 12, with(4f).size)
+        assertEquals(Language.entries.size - 13, with(4f).size)
     }
 }

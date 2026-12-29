@@ -392,7 +392,7 @@ class CasusEngine private constructor(
         private const val MAX_FOLLOWERS = 100
         
         /** Two functions exclude each other if they differ within one of these groups. */
-        private val GROUPS = listOf(GENDERS, CASES, setOf("SG", "PL"), setOf("WEAK", "MIX", "STR"))
+        private val GROUPS = listOf(GENDERS, CASES, setOf("SG", "PL", "DU"), setOf("WEAK", "MIX", "STR"))
         
         /** The words directly before the next one, without punctuation in between. */
         private val LAST_WORDS = Regex("[\\p{L}\\p{M}'’ -]*$")

@@ -3965,6 +3965,13 @@ object LanguagePackCatalog {
             version = 76,
             quality = 20,
             dataLevel = LanguagePackDataLevel.EMOJI
+        ),
+        Entry(
+            Language.SLOVENIAN,
+            // D-704: words, forms and frequencies from the reference lexicon Sloleks 3.1, pairs from Wikipedia, see `dictionaries/sl/`.
+            version = 1,
+            quality = 27,
+            dataLevel = LanguagePackDataLevel.EMOJI
         )
     )
     

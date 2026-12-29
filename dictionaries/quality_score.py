@@ -42,7 +42,7 @@ LEDGER_PATH = Path(__file__).resolve().parent / "quality_ledger.tsv"
 KNOWN_LANGUAGES = [
     "az", "bs", "cs", "da", "de", "el", "en", "es", "et", "fi", "fr", "hr", "hu", "id", "it",
     "lt", "lv", "ms", "nb", "nl", "pl", "pt", "ro", "ru", "sk", "sr", "sv", "sw", "tl", "tr",
-    "uk", "uz",
+    "uk", "uz", "sl",
 ]
 
 

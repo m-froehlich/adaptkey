@@ -33,29 +33,29 @@
 # then the LanguagePackCatalog entry (version AND quality in the same commit), then push the
 # hosted pack (D-580 lesson). The M12 audit (plan `dictionary-quality-next-level.md`) re-checks
 # that every blueprint round actually did this.
-id	weight	core	title	source	doc	az	bs	cs	da	de	el	en	es	et	fi	fr	hr	hu	id	it	lt	lv	ms	nb	nl	pl	pt	ro	ru	sk	sr	sv	sw	tl	tr	uk	uz
-Q01	3	y	wikipedia/extraction noise sweep (post-build cleanup)	D-306 D-402 D-504 (de) / D-425 D-426 (el) / D-568 D-569 D-570 D-576 (en)	Q01	-	-	-	-	x	x	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q02	3	y	POS/homograph retagging campaign	D-368 r1-r8 + s306-s315 + D-461 (de) / D-574 D-576 (en)	Q02	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q03	4	-	lemma linking + real POS foundation	s320-s321 (de) / D-424 (el) / D-441+D-444 (fr) / D-443+D-444 (es) / D-445 (pt) / D-446 (it) / D-447 (nl) / D-448 (pl) / D-449 (tr) / D-450 + D-450-followup (all remaining)	Q03	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
-Q04	5	-	paradigm completion (Wortfamilien)	s322 + adjective round + D-462 (de) / D-424 (el) / D-444 (fr/es) / D-446 D-447 D-448 D-449 / D-450 + D-450-followup (all remaining); pt verbs-only scope books Q16 instead	Q04	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x
-Q05	2	-	bare-noun capitalisation safety fix (retrofit rounds only)	D-444 (el, en); pipeline packs have the check structurally from initial build (Guide step 4) - nothing to book	Q05	-	-	-	-	-	x	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q06	2	-	lemma-column repair (cycles + chain flattening)	D-467 (de) / D-468 (all other packs)	Q06	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
-Q07	1	y	individual data fixes (missing words, frequency calibration)	D-327 D-329 D-330 D-402 D-466 D-469 D-473 D-476 D-480 D-545 (de)	Q07	-	-	-	-	x	-	n	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q08	3	y	contraction round (apostrophe floors)	D-571 (en) / D-583 (de)	Q08	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q09	3	y	markup-artifact sweep + typeability + gate denylist	D-581 (de, en) / blueprint rollout rest = D-592	Q09	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q10	3	y	confusables audit (zero silent pairs outside the blacklist)	D-573 (en) / D-586 (de)	Q10	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q11	3	y	bigram hygiene/revision (post-build repair; initial real-corpus bigrams do not book)	D-584 (de, en)	Q11	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q12	5	y	colloquial register floors round	D-583 (de) / D-591 (en)	Q12	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q13	1	-	hints refinement (D-497 multi-variant + D-513 union-merge delta)	D-513 (+ D-497 follow-ups); az built reform-conform after the fact (nothing to apply); el/sr/ru/uk have no hints.tsv; en booked retrospectively by the D-592 audit (D-513 phase E applied the delta to the bundled asset itself)	Q13	-	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	-	x	x	x	x	-	x
-Q14	1	y	veto-blocker data fix	D-567 (de, en)	Q14	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q15	2	-	pt plural generator (rule-based, curated skips)	D-445-followup (pt)	Q15	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-
-Q16	4	-	pt verb paradigm completion (source-limited scope; nouns/adjectives stay open)	D-445 (pt)	Q16	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-
-Q17	3	y	verb-tail purge (unattested minted freq-1 verb forms removed; real rare forms inherit via the lemma family, M10)	D-589 (de) / blueprint rest = D-592	Q17	-	-	-	-	x	-	n	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q18	4	y	plain-NOUN proper-name/brand purge (the D-504 residue class; every unshielded plain NOUN row is proven or leaves the class)	D-610 D-611 (de) / D-616 (en) / D-611 (el, tr, sr; all others measured clean, booked as n)	Q18	n	n	n	n	x	x	x	n	n	n	n	n	n	n	n	n	n	n	n	n	n	n	n	n	n	x	n	n	n	x	n	n
-Q19	3	-	lemma-link repair against a source with grammatical features	D-688	Q19	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
-Q20	5	-	form layer: word families with case, number, gender, person and tense	D-688	Q20	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
-Q21	3	-	invented forms removed (generated forms no source and no text knows)	D-688	Q21	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-
-Q22	2	-	hidden readings: missing noun, name and base-form readings behind a row	D-688	Q22	-	x	x	x	x	x	-	x	x	x	x	x	x	-	x	x	x	-	x	x	x	x	x	x	x	x	x	-	-	x	x	-
-Q23	3	-	vocabulary growth by frequency from a second corpus	D-688 / D-696 (de, en: uninflected words and lower limit; 23 other packs: gaps found with gap_check.py)	Q23	-	x	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	-
-Q24	3	-	spelling and categories of words with several readings, decided from sources and example sentences	D-688	Q24	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q25	5	-	frequencies calibrated with an independent corpus; missing everyday words found with it	D-688	Q25	-	x	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	-
+id	weight	core	title	source	doc	az	bs	cs	da	de	el	en	es	et	fi	fr	hr	hu	id	it	lt	lv	ms	nb	nl	pl	pt	ro	ru	sk	sr	sv	sw	tl	tr	uk	uz	sl
+Q01	3	y	wikipedia/extraction noise sweep (post-build cleanup)	D-306 D-402 D-504 (de) / D-425 D-426 (el) / D-568 D-569 D-570 D-576 (en)	Q01	-	-	-	-	x	x	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q02	3	y	POS/homograph retagging campaign	D-368 r1-r8 + s306-s315 + D-461 (de) / D-574 D-576 (en)	Q02	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q03	4	-	lemma linking + real POS foundation	s320-s321 (de) / D-424 (el) / D-441+D-444 (fr) / D-443+D-444 (es) / D-445 (pt) / D-446 (it) / D-447 (nl) / D-448 (pl) / D-449 (tr) / D-450 + D-450-followup (all remaining)	Q03	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
+Q04	5	-	paradigm completion (Wortfamilien)	s322 + adjective round + D-462 (de) / D-424 (el) / D-444 (fr/es) / D-446 D-447 D-448 D-449 / D-450 + D-450-followup (all remaining); pt verbs-only scope books Q16 instead	Q04	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x
+Q05	2	-	bare-noun capitalisation safety fix (retrofit rounds only)	D-444 (el, en); pipeline packs have the check structurally from initial build (Guide step 4) - nothing to book	Q05	-	-	-	-	-	x	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q06	2	-	lemma-column repair (cycles + chain flattening)	D-467 (de) / D-468 (all other packs)	Q06	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	n
+Q07	1	y	individual data fixes (missing words, frequency calibration)	D-327 D-329 D-330 D-402 D-466 D-469 D-473 D-476 D-480 D-545 (de)	Q07	-	-	-	-	x	-	n	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q08	3	y	contraction round (apostrophe floors)	D-571 (en) / D-583 (de)	Q08	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q09	3	y	markup-artifact sweep + typeability + gate denylist	D-581 (de, en) / blueprint rollout rest = D-592	Q09	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q10	3	y	confusables audit (zero silent pairs outside the blacklist)	D-573 (en) / D-586 (de)	Q10	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q11	3	y	bigram hygiene/revision (post-build repair; initial real-corpus bigrams do not book)	D-584 (de, en)	Q11	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q12	5	y	colloquial register floors round	D-583 (de) / D-591 (en)	Q12	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q13	1	-	hints refinement (D-497 multi-variant + D-513 union-merge delta)	D-513 (+ D-497 follow-ups); az built reform-conform after the fact (nothing to apply); el/sr/ru/uk have no hints.tsv; en booked retrospectively by the D-592 audit (D-513 phase E applied the delta to the bundled asset itself)	Q13	-	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	-	x	x	x	x	-	x	n
+Q14	1	y	veto-blocker data fix	D-567 (de, en)	Q14	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q15	2	-	pt plural generator (rule-based, curated skips)	D-445-followup (pt)	Q15	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-
+Q16	4	-	pt verb paradigm completion (source-limited scope; nouns/adjectives stay open)	D-445 (pt)	Q16	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-
+Q17	3	y	verb-tail purge (unattested minted freq-1 verb forms removed; real rare forms inherit via the lemma family, M10)	D-589 (de) / blueprint rest = D-592	Q17	-	-	-	-	x	-	n	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q18	4	y	plain-NOUN proper-name/brand purge (the D-504 residue class; every unshielded plain NOUN row is proven or leaves the class)	D-610 D-611 (de) / D-616 (en) / D-611 (el, tr, sr; all others measured clean, booked as n)	Q18	n	n	n	n	x	x	x	n	n	n	n	n	n	n	n	n	n	n	n	n	n	n	n	n	n	x	n	n	n	x	n	n	n
+Q19	3	-	lemma-link repair against a source with grammatical features	D-688	Q19	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
+Q20	5	-	form layer: word families with case, number, gender, person and tense	D-688	Q20	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
+Q21	3	-	invented forms removed (generated forms no source and no text knows)	D-688	Q21	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	n
+Q22	2	-	hidden readings: missing noun, name and base-form readings behind a row	D-688	Q22	-	x	x	x	x	x	-	x	x	x	x	x	x	-	x	x	x	-	x	x	x	x	x	x	x	x	x	-	-	x	x	-	x
+Q23	3	-	vocabulary growth by frequency from a second corpus	D-688 / D-696 (de, en: uninflected words and lower limit; 23 other packs: gaps found with gap_check.py)	Q23	-	x	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	-	x
+Q24	3	-	spelling and categories of words with several readings, decided from sources and example sentences	D-688	Q24	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q25	5	-	frequencies calibrated with an independent corpus; missing everyday words found with it	D-688	Q25	-	x	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	-	x

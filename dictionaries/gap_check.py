@@ -81,6 +81,17 @@ def lexicon_words(code, dumps):
                 yield lemma, "head", kind
                 for form in forms:
                     yield form.split("=")[0], "form", kind
+    if (folder / "sloleks.tsv.gz").exists():
+        kinds = {"N": "noun", "V": "verb", "ADJ": "adj", "PROPN": "name", "PRO": "pron", "NUM": "num", "ADV": "adv", "CONJ": "conj", "INTJ": "intj",
+                 "PART": "particle", "PREP": "prep"}
+        with gzip.open(folder / "sloleks.tsv.gz", "rt", encoding="utf-8") as lines:
+            for line in lines:
+                lemma, pos, _, _, *forms = line.rstrip("\n").split("\t")
+                if pos in kinds:
+                    for surface, _, count in (form.split("=") for form in forms if form):
+                        # A form its corpus never has only follows from the paradigm.
+                        if count != "0":
+                            yield surface, "head" if surface == lemma or kinds[pos] in UNINFLECTED else "form", kinds[pos]
     if (folder / "malindo_dic_2024.tsv").exists():
         for line in (folder / "malindo_dic_2024.tsv").read_text(encoding="utf-8").splitlines():
             fields = line.split("\t")

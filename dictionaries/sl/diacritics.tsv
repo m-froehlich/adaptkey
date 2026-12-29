@@ -1,0 +1,6 @@
+# Slovenian diacritic-fold table (D-704) - base letter -> every accented variant, so a token typed without its
+# diacritic still reaches the correctly spelled word. "ć" and "đ" are no Slovenian letters, but common in names.
+c	č,ć
+d	đ
+s	š
+z	ž

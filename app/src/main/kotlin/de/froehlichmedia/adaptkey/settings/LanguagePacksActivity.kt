@@ -750,7 +750,8 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             Language.RUSSIAN to "🇷🇺",
             Language.UKRAINIAN to "🇺🇦",
             Language.AZERBAIJANI to "🇦🇿",
-            Language.UZBEK to "🇺🇿"
+            Language.UZBEK to "🇺🇿",
+            Language.SLOVENIAN to "🇸🇮"
         )
     }
 }

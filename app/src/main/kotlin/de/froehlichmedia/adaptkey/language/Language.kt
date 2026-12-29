@@ -49,6 +49,7 @@ enum class Language(val code: String, val endonym: String) {
     UKRAINIAN("uk", "Українська"),
     AZERBAIJANI("az", "Azərbaycanca"),
     UZBEK("uz", "Oʻzbekcha"),
+    SLOVENIAN("sl", "Slovenščina"),
     UNKNOWN("??", "?");
     
     companion object {

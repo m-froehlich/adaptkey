@@ -36938,3 +36938,26 @@ die Zahl der Wörter (`emojiChips: language=… words=…`).
 **Gerätebestätigung (2026-12-29):** Der Nutzer: "Das neue Chip-Verhalten klappt." Getestet wurde mit dem deutschen Testpaket 82.
 
 **Bekannte Grenze:** Nur die gelisteten Wortformen zählen. In Sprachen mit vielen Endungen wie Finnisch oder Türkisch kommt der Chip daher seltener.
+
+## §725 - D-704: Slowenisches Sprachpaket (1.6.38)
+
+**Anlass:** Issue 21. Der Anfragende hatte Hilfe angeboten, aber seit dem 2026-11-10 nicht mehr geantwortet, und es gab weder Fork noch PR.
+
+**Entscheidung des Nutzers:** Kein halbes Paket. Ohne Wortfamilien ist es seit der LLM-Integration nur halb so viel wert. Deshalb kam das Paket erst in den
+Katalog, nachdem es vorab festgelegte Schwellen erreicht hatte. Layout ist QWERTZ.
+
+**Umsetzung:** Das slowenische Wiktionary ist zu klein. Stattdessen liefert das Referenzlexikon Sloleks 3.1 (CC BY-SA 4.0) Wörter, Formen und Häufigkeiten.
+Alle Schwellen für die Formen sind deutlich übertroffen, der Dual stimmt in 53 von 53 Fällen. Werte und Abweichungen stehen im Plan
+`slovenian-language-pack.md`, §7.
+
+**Mini-LLM:** Die Bremse der Autokorrektur (Vorsprung 2) und die Fall-Frage sind an, Glide und die Wahl zwischen gleich nahen Korrekturen aus. Die Fall-Frage
+lag in der zweiten Stichprobe unter 4:1; eine dritte, größere mit vorher festgelegter Regel entschied mit 74 zu 17.
+
+**Fehler unterwegs:** `CasusEngine` kannte den Dual nicht als eigenen Numerus. Und häufigen Substantiven fehlte nach dem Zusammenführen zweier Quellen das
+Genus, wodurch die Fall-Frage wirkungslos blieb. Aufgefallen ist das nur, weil eine unabhängige Rechnung ein anderes Ergebnis hatte als die App.
+
+**Oberfläche:** Die 571 Texte der App gibt es auf Slowenisch als Entwurf; der Info-Text zum Mini-LLM nennt in allen Sprachen jetzt auch Slowenisch.
+
+**Nebenbei gefunden:** Den Paketen für Kroatisch und Bosnisch fehlen fast alle Wörter mit "c" (siehe `AdaptKey-Dictionary.md`).
+
+**Offen:** Gerätetest, Push und Antwort im Issue durch den Nutzer. Kein Muttersprachler hat das Paket geprüft.

@@ -10,6 +10,7 @@ import de.froehlichmedia.adaptkey.dictionary.WordEntry
 import de.froehlichmedia.adaptkey.language.CaseProbe
 import de.froehlichmedia.adaptkey.language.CzechRules
 import de.froehlichmedia.adaptkey.language.GermanRules
+import de.froehlichmedia.adaptkey.language.SlovenianRules
 import de.froehlichmedia.adaptkey.suggestion.Suggestion
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -265,7 +266,19 @@ class CasusEngineTest {
         assertFalse(answer.needsAdjectives("nová"))
     }
     
+    @Test
+    fun `the dual is a number of its own`() {
+        val engine = checkNotNull(CasusEngine.create(SlovenianRules.caseProbe(), SLOVENIAN))
+        // "knjigama" is only a dual: neither the singular "hišo" nor the plural "hišami" may profit from its score.
+        val answer = engine.questionFor("med").withNouns(engine.nounForms.map { if (it == "knjigama" || it == "prijateljema") 0f else -9f })
+        assertEquals(listOf("hišama", "hiša", "hišo", "hišami"), answer.words("hi", "hiša", "hišo", "hišami"))
+    }
+    
     companion object {
+        
+        val SLOVENIAN: DictionaryStore = InMemoryDictionaryStore().apply {
+            importForms(listOf("../dictionaries/sl/forms.tsv", "dictionaries/sl/forms.tsv").map(::File).first { it.isFile }.reader())
+        }
         
         val CZECH: DictionaryStore = InMemoryDictionaryStore().apply {
             importForms(listOf("../dictionaries/cs/forms.tsv", "dictionaries/cs/forms.tsv").map(::File).first { it.isFile }.reader())

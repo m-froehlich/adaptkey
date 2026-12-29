@@ -237,3 +237,16 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
 - **How:** read all nouns from frequency 50 on that only one lexicon knows, whose meaning in Wiktionary describes a name, or that are English words
   too. The choice is in `scratchpad/d611_third.py`.
 - **Result:** about 1 % left in a sample of 500 per band. With that the noun penalty of autocorrect could be lowered, see History §721.
+
+### 2026-12-29 — Slovenian, version 1 (D-704)
+- **Added:** the pack for Slovenian, 316,075 words, 1.68 million pairs, 76,000 word families with the dual. Values and decisions: `slovenian-language-pack.md`, §7.
+- **Sources:** Sloleks 3.1 for words, forms and frequencies, Wikipedia for the pairs, wordfreq for the calibration, the English Wiktionary as a cross-check.
+- **Tools:** `sl/sloleks_forms.py`, `sl/extract_wiki_dump.py`, `sl/start_dict.py`, then `language_round.py sl` and `build_pack.py sl <version>`.
+- **Rules that came out of mistakes:**
+  - A reference lexicon with corpus counts is a better start than Wikipedia plus Wiktionary. Look for one before starting a new language.
+  - Check the gender of common nouns after joining two sources. The treebank check does not see that it is missing.
+  - An alphabet in a script has to be complete. Reading any run of letters first and rejecting foreign ones afterwards avoids invented fragments.
+  - An English word is one only if it is never inflected: "moment" and "glad" (hunger) are Slovenian words.
+- **Found, not repaired:** the Wikipedia scripts of **Croatian and Bosnian** lack the letter "c". Both packs have hardly any words with it (1.3 instead of about 20 %), no pair
+  with it, and fragments such as "rkva" for "crkva".
+- **Not checked by a speaker.**

@@ -29,7 +29,7 @@ TAG = "release-49-1"
 CLDR = "https://raw.githubusercontent.com/unicode-org/cldr/" + TAG + "/common/{folder}/{name}.xml"
 CACHE = ROOT / "scratchpad/cldr" / TAG
 CLDR_NAMES = {"nb": "no", "tl": "fil"}
-CODES = ("en de el fr es pt it nl pl tr sv nb da fi cs sk hu ro hr bs sr et lv lt id ms sw tl ru uk az uz").split()
+CODES = ("en de el fr es pt it nl pl tr sv nb da fi cs sk hu ro hr bs sl sr et lv lt id ms sw tl ru uk az uz").split()
 HEADER = ("#emoji\t1\n# Unicode CLDR 49.1, © 1991-2026 Unicode, Inc., Unicode License v3 (https://www.unicode.org/license.txt); "
           "changed and extended by AdaptKey\n")
 

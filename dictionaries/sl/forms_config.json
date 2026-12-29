@@ -1,0 +1,21 @@
+{
+    "common": true,
+    "dump": "sl-extract.jsonl.gz",
+    "source": "https://kaikki.org/dictionary/Slovene/kaikki.org-dictionary-Slovene.jsonl",
+    "lang_code": "sl",
+    "script": "^[A-Za-zčšžćđČŠŽĆĐ-]+$",
+    "strip_accents": [
+        ["̀́̏̑̄̂̆̇̈̃̌̍̀́̇̑̏̆̀́̂̄̃̌̈̇̌̀́̂", "aeiour"],
+        ["̣̱̮̯̥̀́̂̄̏̑", "aeiourlvnm"]
+    ],
+    "drop_tags": ["vocative", "converb", "noun-from-verb", "reflexive", "demonym", "lowercase", "uppercase", "usually", "by-personal-gender", "childish", "standard", "personal", "pronoun", "imperfect"],
+    "combine_tags": [
+        [["l-participle"], "PTCP;PST;ACT"]
+    ],
+    "calibrate": {
+        "wordfreq": "sl",
+        "layout": "qwertz",
+        "safe_from": 15
+    },
+    "add_vocabulary": false
+}

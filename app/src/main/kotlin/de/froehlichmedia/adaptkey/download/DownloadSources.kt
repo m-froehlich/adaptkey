@@ -69,7 +69,8 @@ object DownloadSources {
         Language.RUSSIAN to pack("ru", "30b0be741b9366a02e73fad0669c39f87e561d81c1fe2727ca9e23fd0163fec1"),
         Language.UKRAINIAN to pack("uk", "ec61ee91815b7736287bc90d612ed14f2aea05bb4509241a3d9707de6cb8017c"),
         Language.AZERBAIJANI to pack("az", "555fd492dda8b8225ac5d90b27f092b2c9e43712b9cc3b1541ee2911fd5adbbc"),
-        Language.UZBEK to pack("uz", "ffbcc206cba0236b2b0e2648fef9c1a77ad37eace757378d2063f3a893cd2b1e")
+        Language.UZBEK to pack("uz", "ffbcc206cba0236b2b0e2648fef9c1a77ad37eace757378d2063f3a893cd2b1e"),
+        Language.SLOVENIAN to pack("sl", "cceef81cf92be7708867e38f5cb7fe064a00f32ae269314650dd4a5814778486")
     )
     
     /** The mini-LLM: Qwen3-0.6B-Base as Q4_K_M GGUF (Apache-2.0) in the conversion by mradermacher, 396,704,960 bytes. */

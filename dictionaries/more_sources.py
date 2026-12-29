@@ -9,6 +9,7 @@
 # Runs after extract_forms.py. Which sources a language has is in SOURCES below:
 #   wikidata    lexemes of Wikidata, CC0, split by wikidata_lexemes.py
 #   lexicon     hrLex 1.3 and srLex 1.3 (Ljubesic, CLARIN.SI), CC BY-SA 4.0
+#   sloleks     Sloleks 3.1 (Čibej et al., CLARIN.SI), CC BY-SA 4.0, prepared by sl/sloleks_forms.py
 #   tezaurs     Tezaurs.lv 2026 (AiLab IMCS UL), CC BY-SA 4.0, prepared by lv/tezaurs_forms.py
 #   malindo     MALINDO Morph 2024 (Nomoto et al.), CC BY 4.0
 #   treebank    base forms and forms of the training part of Universal Dependencies treebanks under CC BY-SA 4.0 (Slovak SNK, Lithuanian ALKSNIS)
@@ -211,6 +212,32 @@ def lexicon(code, wanted):
             if serbian:
                 cells = {s: b for s, b in cells.items() if not any(s[:m.start()] + "е" + s[m.end():] in cells for m in re.finditer("и?је|је", s))}
             yield lemma, pos, set(inherent), cells
+
+
+# -------------------------------------------------------------------------------------------------------------------- Slovenian
+
+def sloleks(code, wanted):
+    """
+    The reference lexicon of Slovenian, one entry per word. Words its corpus does not have at all stay out; entries with the same base form
+    and gender ("biti" as a full and as an auxiliary verb) become one, since the app asks for a form of the word, not for its use.
+    """
+    found = defaultdict(lambda: defaultdict(set))
+    totals = Counter()
+    for line in lines(DUMPS / code / "sloleks.tsv.gz"):
+        lemma, pos, gender, _, *forms = line.rstrip("\n").split("\t")
+        if pos not in ("N", "PROPN", "ADJ", "V", "PRO", "NUM"):
+            continue
+        cells = [form.split("=") for form in forms if form]
+        # Not only the base form: "rojsten" is hardly ever written, "rojstni" (birth-) every day.
+        if not any(word_forms.lower(surface) in wanted for surface, _, _ in cells):
+            continue
+        key = lemma, pos, gender
+        for surface, features, count in cells:
+            found[key][surface].add(features)
+            totals[key] += int(count)
+    for (lemma, pos, gender), cells in found.items():
+        if totals[lemma, pos, gender]:
+            yield lemma, pos, {gender} if gender else set(), cells
 
 
 # ---------------------------------------------------------------------------------------------------------------------- Latvian
@@ -632,7 +659,7 @@ TREEBANK_POS = {"NOUN": "N", "ADJ": "ADJ", "VERB": "V"}
 TREEBANK_VALUES = {
     "Case": {"Nom": "NOM", "Gen": "GEN", "Dat": "DAT", "Acc": "ACC", "Voc": "VOC", "Ins": "INS", "Loc": "LOC", "Par": "PRT", "Ine": "INE",
              "Ela": "ELA", "Ill": "ILL", "Add": "ILL", "Ade": "ADE", "All": "ALL", "Abl": "ABL", "Ess": "ESS", "Tra": "TRL", "Abe": "ABE", "Com": "COMI", "Ter": "TER"},
-    "Number": {"Sing": "SG", "Plur": "PL"},
+    "Number": {"Sing": "SG", "Plur": "PL", "Dual": "DU"},
     "Person": {"1": "1", "2": "2", "3": "3"},
     "Tense": {"Pres": "PRS", "Past": "PST", "Fut": "FUT"},
     "Mood": {"Ind": "IND", "Imp": "IMP", "Cnd": "COND"},
@@ -1036,7 +1063,7 @@ GROWTH = {"cs": grow_czech, "nl": grow_dutch, **{code: grow_romance(code) for co
 # ---------------------------------------------------------------------------------------------------------------------- joining
 
 SOURCES = {
-    "hr": [lexicon], "bs": [lexicon], "sr": [lexicon, wikidata], "lv": [tezaurs], "et": [wikidata, estonian_actions], "sk": [slovak_tables, wikidata, treebank],
+    "hr": [lexicon], "bs": [lexicon], "sr": [lexicon, wikidata], "lv": [tezaurs], "sl": [sloleks], "et": [wikidata, estonian_actions], "sk": [slovak_tables, wikidata, treebank],
     "lt": [lithuanian_tables, treebank, lithuanian_nouns], "tl": [tagalog_tables, rule_tables.tagalog_verbs, rule_tables.tagalog_words],
     "ms": [wikidata, malindo, rule_tables.plain_words("noun", "adj")], "id": [wikidata, malindo, rule_tables.plain_words("noun", "adj")],
     "sw": [rule_tables.swahili_verbs, rule_tables.swahili_nouns, rule_tables.plain_words("adj")],
@@ -1049,10 +1076,10 @@ SOURCES = {
 # Where these name a form for a function, it replaces the one known so far; from the others it stands beside it.
 PREFERRED = {"tezaurs", "slovak_tables", "lithuanian_tables", "azerbaijani_verbs"} | {("et", "wikidata")}
 # These only give verbs with several forms that really occur; the base form itself (a bare stem in Swahili) may be rare.
-ATTESTED = {"swahili_verbs", "tagalog_verbs"}
+ATTESTED = {"swahili_verbs", "tagalog_verbs", "sloleks"}
 # These give the whole verb: of what the table says besides, only functions they do not know stay, if the form is in real use. The Azerbaijani table has wrong vowels ("oxumayacağımuz"),
 # and calls different things by one name, which would then look like variants.
-COMPLETE = {"azerbaijani_verbs", "turkish_verbs"}
+COMPLETE = {"azerbaijani_verbs", "turkish_verbs", "sloleks"}
 # Bundles the generic reader got wrong and the second look replaces.
 REPLACED = {
     "sk": {"IND;PST;UNSPEC", "PTCP;PL"},
@@ -1172,14 +1199,14 @@ class Joined:
         if at in self.native:
             self.pairs.append((lemma, pos, {s: set(b) for s, b in paradigm[3].items()}, {s: set(b) for s, b in cells.items()}))
         self.compare(lemma, paradigm[3], cells)
+        if not gender_of(paradigm[2]):
+            paradigm[2] |= gender_of(features)
         if self.complete:
             named = functions_of(cells)
             rest = {s: {b for b in known if b != "UNSPEC" and b.split(";*")[0] not in named} for s, known in paradigm[3].items() if s not in cells and word_forms.lower(s) in self.wanted}
             paradigm[3] = {**{s: b for s, b in rest.items() if b}, **{s: set(b) for s, b in cells.items()}}
             return
         self.settle(paradigm[3], cells, preferred)
-        if not gender_of(paradigm[2]):
-            paradigm[2] |= gender_of(features)
         for surface, bundles in cells.items():
             known = paradigm[3].setdefault(surface, set())
             known.discard("UNSPEC")

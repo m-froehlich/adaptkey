@@ -21,6 +21,8 @@
 #
 # `forms_config.json` may contain "calibrate": {"wordfreq": <list name>, "layout": <confusables_scan layout>, "lower": "linked",
 # "max_raise": 10, "accepted_confusables": [words]}.
+# "safe_from": 30 is the milder form of "accepted_confusables" for a dictionary whose words all come from a lexicon: it only lifts words of at
+# least three letters that are no names and have this frequency themselves.
 # "linked" lowers only words with a lemma link: in German and English, earlier rounds set the frequency of everyday words by hand.
 
 import math
@@ -155,6 +157,9 @@ def main(code, target):
         row[1] = str(after[row[0].lower()])
     if "accepted_confusables" in options:
         lifted += keep_all_safe(rows, options.get("layout", "qwerty"), set(options["accepted_confusables"]))
+    if "safe_from" in options:
+        lifted += keep_all_safe(rows, options.get("layout", "qwerty"),
+                                {row[0].casefold() for row in rows if int(row[1]) < options["safe_from"] or len(row[0]) < 3 or "PROPER_NOUN" in row[2]})
     word_forms.save(target, "\n".join("\t".join(row) for row in rows) + "\n")
     print(f"scale {factor:.4f}, {sum(1 for r, _ in changes if r < 1)} lowered, {sum(1 for r, _ in changes if r > 1)} raised, "
           f"{lifted} kept safe from a neighbour")

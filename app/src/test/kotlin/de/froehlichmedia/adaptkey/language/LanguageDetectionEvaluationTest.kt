@@ -51,7 +51,7 @@ class LanguageDetectionEvaluationTest {
          * genuine regression; landing on another member of the same group is the known, accepted limit.
          */
         val CONFUSABLE_GROUPS: List<Set<Language>> = listOf(
-            setOf(Language.BOSNIAN, Language.CROATIAN),
+            setOf(Language.BOSNIAN, Language.CROATIAN, Language.SLOVENIAN),
             setOf(Language.CZECH, Language.SLOVAK),
             setOf(Language.SWEDISH, Language.DANISH, Language.NORWEGIAN),
             setOf(Language.INDONESIAN, Language.MALAY),

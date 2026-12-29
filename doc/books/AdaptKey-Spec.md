@@ -4771,9 +4771,9 @@ The mini-LLM never writes a word. It is asked which form of a few probe words fi
 "Männer", ... and "neu", "neue", ...); from the best form follows the grammatical function of the next word, and the
 dictionary's word families (D-688) supply the form of any other word for it. The probe words are language data
 (`LanguageRules.caseProbe`); a language without them, or a dictionary without word families, works as if there were no mini-LLM.
-That is every language but German and the five of D-698 below; in ten others the bar got worse with it as in German (D-697).
+That is every language but German and the six with many cases below; in ten others the bar got worse with it as in German (D-697).
 
-- **Polish, Czech, Slovak, Croatian, Serbian** (D-698, `CaseProbe.keepsOtherForms`): with many cases the model errs too often to offer one form
+- **Polish, Czech, Slovak, Croatian, Serbian** (D-698, `CaseProbe.keepsOtherForms`) **and Slovenian** (D-704): with many cases the model errs too often to offer one form
   only. While a noun is typed, the form that fits is placed before the offered one, which stays behind it, and only if it is clearly
   better. Predictions, adjectives and learned contexts are left out. The question is longer than the German one. A phone that is too
   slow for it stops asking it after five late answers in a row; the other tasks go on.

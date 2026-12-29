@@ -1,6 +1,7 @@
 # AdaptKey — Plan: Slovenian Language Pack (D-704)
 
-**Status: OPEN — created and fully discussed 2026-12-29. Nothing is implemented yet.**
+**Status: OPEN — created, discussed and implemented 2026-12-29 (version 1.6.38), all values in §7. Left: the test on the phone, the push and the
+answer in the issue, all by the user.**
 
 Origin: https://github.com/m-froehlich/adaptkey/issues/21. The requester offered help in November 2026, but there is no fork, no pull
 request and no answer since 2026-11-10. So the pack is built here.
@@ -77,7 +78,8 @@ Contribution guide (`doc/recipes/AdaptKey-Language-Contribution-Guide.md`), sect
   three form a group in `LanguageDetectionEvaluationTest`, but only after the measurement.
 - New column `sl` in `dictionaries/quality_ledger.tsv` and in `quality_score.py`. Only classes really worked through are booked.
 - Tests that list the languages: `LanguageLetterHintsDataTest`, `LanguageRulesTest`.
-- Not included: translating the app's own screens. The requester offered that; it needs no dictionary.
+- The app's own screens in Slovenian as a draft: `UiLocaleConsistencyTest` demands them for every language with a pack. (The first version of this plan
+  had left them out.)
 
 ### M4 — the LLM
 Measured on the desktop with the app's own rules, as in `llm-autocorrect-glide.md`, sections 5 to 7, on SSJ sentences. Each switch stands on its own:
@@ -131,3 +133,51 @@ A missed value is reported with its cause. The user decides about exceptions, th
 - **Size:** 365,000 entries are far more than a keyboard needs. As in the other languages, only families of words in `dict.tsv` go into the pack. The Croatian
   pack has 5.3 MB as orientation.
 - **Informal language** ("jst", "kva", "tko") is hardly in the sources. If the corpora show such words often, they are added like other everyday words.
+
+## 7. Results (2026-12-29)
+
+**The gate of §5 is passed except for one point of bookkeeping** (last row).
+
+| | required | sl |
+|---|---|---|
+| Nouns: base form known; form / right function | 94 %; 99.5 / 99 % | **98.3 %; 99.9 / 99.8 %** |
+| Verbs | 92 %; 99 / 98.5 % | **99.7 %; 99.9 / 99.9 %** |
+| Adjectives | 78 %; 99 / 98 % | **97.4 %; 100 / 99.8 %** |
+| Nouns, verbs, adjectives with a word family | 95 % | **100 %** (all but 30 of 303,621) |
+| Dual, 53 forms written down beforehand (`dictionaries/sl/dual_testset.txt`) | 96 % | **53 of 53** |
+| Right words autocorrect would change, 899 sentences | at most Croatian: 115 | **25 and 29** in two samples |
+| Missing among the 3,000 most frequent words | none without a reason | single letters, English words and English names |
+| Quality ledger | 30 points | **27** |
+
+- **Ledger:** the missing 3 points are Q06 and Q13. They book repairs of older data; here there was nothing to repair, so they are `n`, not `-`.
+- **Croatian is a weak yardstick** for the changed words: its dictionary lacks nearly all words with "c" because of a mistake in its Wikipedia script.
+- **Independence:** 99.0 % of 69,085 functions agree with the English Wiktionary. 11,083 of 11,099 nouns of the treebank have the right gender.
+
+**Different from the plan:**
+- Words and frequencies come from Sloleks, whose counts are those of Gigafida 2.0 (1.1 billion words), instead of Wikipedia. Wikipedia gives the word pairs.
+- Forms without an occurrence stay in, since they follow from a regular paradigm: many dual forms are never written. Words without any occurrence are left out.
+- 10,000 forms of well-known names are in. Without them autocorrect turned "Viljem" into "ciljem".
+- Common words are protected from being replaced silently by a more frequent neighbour (`safe_from` in `calibrate.py`).
+
+**The mini-LLM**, two samples of 899 sentences each, the model file and the rules of the app:
+
+| Switch | first sample | second sample | decision |
+|---|---|---|---|
+| Brake, lead 2: good corrections lost, of 400 | 15 (3.8 %) | 11 (2.8 %) | **on, lead 2** |
+| Brake, lead 2: right words kept | 13 of 20 | 14 of 26 | |
+| Glide, lead 4 / 6: better/worse | 19/45, 16/21 | 22/56, 18/28 | off |
+| Equally close corrections, lead 4: better/worse, of 112 | 5/3 | 3/4 | off |
+| Case, two probe words: nouns with fewer/more letters, of 360 | 35/5 | 33/11 | see below |
+
+The case question missed 4:1 in the second sample. So a third one with 720 new nouns was to decide, the rule fixed beforehand: **74/17 (4.4:1), on.**
+A neuter probe word added little and costs time. The time on the phone is not measured.
+
+**Two mistakes found on the way:**
+- Common nouns had lost their gender when Sloleks was joined with Wiktionary, and the case question had no effect. The treebank check does not look at genders.
+- `CasusEngine` did not know the dual as a number, so a dual form counted for singular and plural too.
+
+**Language detection:** Slovenian sentences are all recognised. 3 of 21 Bosnian and 1 of 21 Croatian ones are taken for Slovenian, so the three form a group in
+`LanguageDetectionEvaluationTest`. This matters only to users who have installed both.
+
+**Not done:** proofreading (needs example texts and its own gate) and a check by a native speaker. The 571 texts of the app's screens, the emoji words, abbreviations
+and colloquial words ("zdej", "jst") were written by the session.

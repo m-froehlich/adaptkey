@@ -68,6 +68,10 @@ Additional sources of the **other** dictionaries (D-688):
     kaikki.org, dumps of 2026-10-30. Licence: CC BY-SA 4.0.
   - Croatian and Bosnian: **Inflectional lexicon hrLex 1.3**, Serbian: **Inflectional lexicon srLex 1.3** (put into Cyrillic), by Nikola Ljubešić,
     CLARIN.SI, http://hdl.handle.net/11356/1232 and http://hdl.handle.net/11356/1233. Licence: CC BY-SA 4.0.
+  - Slovenian: **Morphological lexicon of Slovene Sloleks 3.1**, by Jaka Čibej, Kaja Gantar, Kaja Dobrovoljc, Simon Krek, Peter Holozan, Tomaž Erjavec,
+    Miro Romih, Špela Arhar Holdt, Luka Krsnik and Marko Robnik-Šikonja, CLARIN.SI, http://hdl.handle.net/11356/2080. Licence: CC BY-SA 4.0. Also the
+    source of the words in `dict.tsv` and of their frequencies, which are counts of the corpus Gigafida 2.0. The English Wiktionary's Slovenian part, via
+    kaikki.org, adds a few words; the word pairs come from the Slovenian Wikipedia, dump of 2026-12-01, CC BY-SA 4.0.
   - Latvian: **Tēzaurs.lv 2026 (Summer Edition)**, © Artificial Intelligence Laboratory, IMCS, University of Latvia, 2009–2026,
     http://hdl.handle.net/20.500.12574/160. Licence: CC BY-SA 4.0.
   - Estonian, Slovak, Serbian, Indonesian and Malay: **Wikidata lexemes**, https://www.wikidata.org/wiki/Wikidata:Lexicographical_data,

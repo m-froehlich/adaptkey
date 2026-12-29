@@ -115,7 +115,7 @@ class LanguageLetterHintsDataTest {
         // its own data.
         listOf(
             "bs", "cs", "da", "es", "et", "fi", "fr", "hr", "hu", "id", "it", "lt",
-            "ms", "nb", "nl", "pl", "pt", "ro", "sk", "sv", "sw", "tl", "tr", "uz"
+            "ms", "nb", "nl", "pl", "pt", "ro", "sk", "sl", "sv", "sw", "tl", "tr", "uz"
         ).forEach { code ->
             assertEquals("*", merged(code)['f'], "$code still carries a stale f entry")
         }
@@ -171,6 +171,7 @@ class LanguageLetterHintsDataTest {
             "sk" to mapOf('a' to "á,ä", 'o' to "ó,ô", 'l' to "ľ,ĺ"),
             "hr" to mapOf('c' to "č,ć"),
             "bs" to mapOf('c' to "č,ć"),
+            "sl" to mapOf('c' to "č,ć"),
             "pl" to mapOf('z' to "ż,ź"),
             "et" to mapOf('o' to "õ,ö"),
             "hu" to mapOf('o' to "ó,ö,ő", 'u' to "ú,ü,ű"),

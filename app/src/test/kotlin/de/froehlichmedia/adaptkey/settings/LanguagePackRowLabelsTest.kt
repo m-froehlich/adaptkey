@@ -14,9 +14,9 @@ import java.util.Locale
 
 /**
  * D-598: unit tests for [LanguagePackRowLabels] - the language-pack rows' pure text formats.
- * The snapshot test renders every SCREEN language (the 31 catalog packs + bundled English;
+ * The snapshot test renders every SCREEN language (the 32 catalog packs + bundled English;
  * [Language.UNKNOWN] is a classifier sentinel that never gets a row) against every maintained UI
- * locale (the 32 `values-*` locales + the English default) and pins exactly which pairs suppress
+ * locale (the 33 `values-*` locales + the English default) and pins exactly which pairs suppress
  * the localized parenthetical name - that list is the user-call review artifact ("so similar it
  * stops informing"): `English (Englisch)` must be suppressed, `Ελληνικά (Griechisch)` must not.
  * A diff in that list means the JVM/CLDR wording moved or the similarity rule moved - re-review
@@ -26,7 +26,7 @@ class LanguagePackRowLabelsTest {
     
     private val uiLocaleCodes = listOf(
         "", "az", "bs", "cs", "da", "de", "el", "es", "et", "fi", "fil", "fr", "hr", "hu", "id",
-        "it", "lt", "lv", "ms", "nb", "nl", "pl", "pt", "ro", "ru", "sk", "sr", "sv", "sw", "tr",
+        "it", "lt", "lv", "ms", "nb", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sr", "sv", "sw", "tr",
         "uk", "uz"
     )
     
@@ -82,6 +82,11 @@ class LanguagePackRowLabelsTest {
         "sr->sr", "sv->da", "sv->it", "sv->nb", "sv->nl", "sv->pl", "sv->pt", "sv->sv",
         "sv->sw", "sv->tl", "sw->it", "sw->sw", "sw->tl", "tr->tl", "tr->tr", "uk->uk",
         "uz->it", "uz->nb", "uz->nl", "uz->pt", "uz->tl", "uz->uz",
+        // D-704: Slovenian, as a pack and as a language of the app's screens. Reviewed 2026-12-29: "Slovenščina" and the names shown for it look alike.
+        "az->sl", "bs->sl", "cs->sl", "da->sl", "en->sl", "et->sl", "fi->sl", "fil->sl",
+        "fr->sl", "hr->sl", "id->sl", "it->sl", "lt->sl", "lv->sl", "ms->sl", "nb->sl",
+        "nl->sl", "ro->sl", "sk->sl", "sl->bs", "sl->cs", "sl->fr", "sl->it", "sl->lv",
+        "sl->pt", "sl->sk", "sl->sl", "sl->tl", "sv->sl", "tr->sl", "uz->sl",
     )
     
     @Test
