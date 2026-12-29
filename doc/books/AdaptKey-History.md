@@ -36961,3 +36961,13 @@ Genus, wodurch die Fall-Frage wirkungslos blieb. Aufgefallen ist das nur, weil e
 **Nebenbei gefunden:** Den Paketen für Kroatisch und Bosnisch fehlen fast alle Wörter mit "c" (siehe `AdaptKey-Dictionary.md`).
 
 **Offen:** Gerätetest, Push und Antwort im Issue durch den Nutzer. Kein Muttersprachler hat das Paket geprüft.
+
+## §726 - D-705: Kroatisch und Bosnisch mit "c" (1.6.39)
+
+**Anlass:** Beim Bau des slowenischen Pakets fiel auf, dass den veröffentlichten Paketen für Kroatisch und Bosnisch fast alle Wörter mit "c" fehlten.
+
+**Ursache:** Das Auszählskript der Wikipedia suchte nach Folgen bekannter Buchstaben, und in der Liste fehlte das "c". Statt "crkva" zählte es "rkva". Kein Test
+und keine Prüfung schlug an, weil jedes Bruchstück wie ein Wort aussah.
+
+**Umsetzung:** Beide Wörterbücher sind nach dem Verfahren des slowenischen neu gebaut. Dadurch kommen auch viele andere fehlende Wörter hinzu; die Autokorrektur
+verändert nur noch ein Viertel bis gut ein Drittel so viele richtige Wörter wie vorher. Zahlen stehen in `AdaptKey-Dictionary.md`.

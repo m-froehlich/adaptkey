@@ -189,14 +189,21 @@ def lexicon(code, wanted):
     found = defaultdict(lambda: defaultdict(set))
     totals = Counter()
     write = cyrillic if serbian else lambda word: word
-    for line in lines(DUMPS / ("sr/srLex_v1.3.gz" if serbian else "hr/hrLex_v1.3.gz")):
+    path = DUMPS / ("sr/srLex_v1.3.gz" if serbian else "hr/hrLex_v1.3.gz")
+    # Not only the base form: that of "poljoprivredni" may be too rare for the dictionary.
+    usual = set()
+    for line in lines(path):
+        surface, lemma, tag, _ = line.split("\t", 3)
+        if word_forms.lower(write(surface)) in wanted:
+            usual.add((lemma, tag[0]))
+    for line in lines(path):
         surface, lemma, tag, _, _, _, count, _ = line.split("\t")
         if tag[0] not in "NAVRM" or "â" in surface or not is_word(surface) or not is_word(lemma):
             continue
         if serbian and (ENGLISH.search(word_forms.lower(surface)) or ENGLISH.search(word_forms.lower(lemma))):
             continue
         low = write(lemma)
-        if word_forms.lower(low) not in wanted:
+        if (lemma, tag[0]) not in usual:
             continue
         read = multext(tag, surface)
         if not read or count == "0" and (tag[0] == "V" and tag[2] in "ae" or tag == "Rr"):
@@ -1076,7 +1083,7 @@ SOURCES = {
 # Where these name a form for a function, it replaces the one known so far; from the others it stands beside it.
 PREFERRED = {"tezaurs", "slovak_tables", "lithuanian_tables", "azerbaijani_verbs"} | {("et", "wikidata")}
 # These only give verbs with several forms that really occur; the base form itself (a bare stem in Swahili) may be rare.
-ATTESTED = {"swahili_verbs", "tagalog_verbs", "sloleks"}
+ATTESTED = {"swahili_verbs", "tagalog_verbs", "sloleks", "lexicon"}
 # These give the whole verb: of what the table says besides, only functions they do not know stay, if the form is in real use. The Azerbaijani table has wrong vowels ("oxumayacağımuz"),
 # and calls different things by one name, which would then look like variants.
 COMPLETE = {"azerbaijani_verbs", "turkish_verbs", "sloleks"}

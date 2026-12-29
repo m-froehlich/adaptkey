@@ -67,7 +67,8 @@ Additional sources of the **other** dictionaries (D-688):
   - Czech, Dutch, French, Greek, Italian, Polish, Russian, Spanish and Turkish: additionally the **English Wiktionary**'s entries for these languages, via
     kaikki.org, dumps of 2026-10-30. Licence: CC BY-SA 4.0.
   - Croatian and Bosnian: **Inflectional lexicon hrLex 1.3**, Serbian: **Inflectional lexicon srLex 1.3** (put into Cyrillic), by Nikola Ljubešić,
-    CLARIN.SI, http://hdl.handle.net/11356/1232 and http://hdl.handle.net/11356/1233. Licence: CC BY-SA 4.0.
+    CLARIN.SI, http://hdl.handle.net/11356/1232 and http://hdl.handle.net/11356/1233. Licence: CC BY-SA 4.0. For Croatian and Bosnian both lexicons also
+    give words of `dict.tsv` and their frequencies, which are counts of the web corpora hrWaC and srWaC.
   - Slovenian: **Morphological lexicon of Slovene Sloleks 3.1**, by Jaka Čibej, Kaja Gantar, Kaja Dobrovoljc, Simon Krek, Peter Holozan, Tomaž Erjavec,
     Miro Romih, Špela Arhar Holdt, Luka Krsnik and Marko Robnik-Šikonja, CLARIN.SI, http://hdl.handle.net/11356/2080. Licence: CC BY-SA 4.0. Also the
     source of the words in `dict.tsv` and of their frequencies, which are counts of the corpus Gigafida 2.0. The English Wiktionary's Slovenian part, via

@@ -2658,7 +2658,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 75,
+            // D-705: rebuilt, since nearly all words with "c" were missing, see `AdaptKey-Dictionary.md`.
+            version = 76,
             quality = 30,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
@@ -2750,7 +2751,8 @@ object LanguagePackCatalog {
             // D-605 (Alt assignment follow-up): the stale German-derived base copy f=ƒ dropped from the delta - f now releases the base's * with the ƒ as its code-side left corner. version.txt 4 -> 5, pack rebuilt and verified by reading hints.tsv/version.txt back out of the archive, LanguagePackCatalog version 4 -> 5.
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
-            version = 75,
+            // D-705: rebuilt, since nearly all words with "c" were missing, see `AdaptKey-Dictionary.md`.
+            version = 76,
             quality = 30,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),

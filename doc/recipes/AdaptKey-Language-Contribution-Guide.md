@@ -871,8 +871,12 @@ only because a human asked a pointed question afterwards. Run every step, verify
 names, and only then move to the next.
 
 **First look for a reference lexicon.** Many languages have a morphological lexicon with corpus counts under a free licence, often at a CLARIN centre
-(https://www.clarin.eu/). It replaces steps 0, 3 and 4 with better data. Slovenian (D-704, `dictionaries/sl/`) is the example: Sloleks gives words, forms and
-frequencies, Wikipedia only the pairs. Its scripts also show a safer way to split text into words than the older `extract_wiki_dump.py` files.
+(https://www.clarin.eu/). It replaces steps 0, 3 and 4 with better data. Slovenian (D-704), Croatian and Bosnian (D-705) are the examples: the lexicon
+gives words, forms and frequencies, Wikipedia only the pairs. The tools are `wiki_counts.py <code>` and `start_dict.py <code>`, then `language_round.py <code>`.
+
+**Never search a text for runs of known letters.** If the list lacks a letter, words are cut there and nothing fails: Croatian "crkva" became "rkva" for months.
+Read any run of letters and reject those with a foreign letter afterwards, as `wiki_counts.py` does. Then check that every letter of the alphabet occurs in the
+dictionary about as often as in a related language.
 
 **Two real, previously-shipped mistakes, so a future run does not repeat either of them:**
 

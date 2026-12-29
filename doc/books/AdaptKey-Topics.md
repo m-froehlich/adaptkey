@@ -843,4 +843,6 @@ Conventions:
 
 | D-704 | Slovenian Language Pack | a complete pack for Slovenian with word forms (including the dual) from the lexicon Sloleks, emoji words and measured mini-LLM switches; it enters the catalogue only if it keeps up with Croatian and Slovak | ← Issue 21 on GitHub, user decision 2026-12-29, plan `slovenian-language-pack.md` |
 
-**Next free number: D-705.** (Highest assigned: D-704.)
+| D-705 | Croatian and Bosnian Words with C | the script that counted the words of the Croatian and Bosnian Wikipedia skipped the letter "c", so both packs lacked nearly all words with it and had fragments such as "rkva"; both dictionaries are rebuilt from a lexicon with corpus counts, as for Slovenian | ← Found while building the Slovenian pack, 2026-12-29 |
+
+**Next free number: D-706.** (Highest assigned: D-705.)
