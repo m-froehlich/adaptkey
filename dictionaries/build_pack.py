@@ -7,6 +7,7 @@
 #   python build_pack.py --add-emoji <code> <version> [<target.zip>]     same target
 #
 # --add-emoji takes the hosted archive as it is and only adds or replaces emoji.tsv, so that no dictionary can change by accident.
+# Either way the pack is only built with the words of the emoji search and of the emoji chips (D-682).
 # A test pack may keep the hosted version: its higher data level makes it an update, and the final pack is still newer.
 #
 # The word pairs are cleaned on the way (the checks of quality_gate.py: a word that is not in the dictionary, no letters, foreign
@@ -18,8 +19,9 @@ import zipfile
 
 import word_forms
 
-OPTIONAL = ["hints.tsv", "abbreviations.tsv", "diacritics.tsv", "forms.tsv", "emoji.tsv"]
+OPTIONAL = ["hints.tsv", "abbreviations.tsv", "diacritics.tsv", "forms.tsv"]
 DATA_LEVEL = 3
+MIN_CHIP_WORDS = 150  # as in EmojiDatasetAssetTest
 HOSTED = word_forms.BASE.parent / "language-packs"
 
 
@@ -35,8 +37,20 @@ def clean_pairs(path, words):
     return kept, seen
 
 
+def emoji_file(code):
+    """The emoji words of a language, which every pack needs."""
+    path = word_forms.BASE / code / "emoji.tsv"
+    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+    chips = sum(line.startswith("C\t") for line in lines)
+    if not any(line.startswith("S\t") for line in lines) or chips < MIN_CHIP_WORDS:
+        sys.exit(f"{code}: {path} needs search words and at least {MIN_CHIP_WORDS} chip words, it has {chips}. Write "
+                 f"dictionaries/{code}/emoji_chips.tsv, then run build_emoji.py {code}. See the Language Contribution Guide, section 3.")
+    return path
+
+
 def main(code, version, target):
     folder = word_forms.BASE / code
+    emoji = emoji_file(code)
     dictionary = (folder / "dict.tsv").read_text(encoding="utf-8")
     words = {line.split("\t", 1)[0].lower() for line in dictionary.split("\n") if line}
     pairs, seen = clean_pairs(folder / "bigram.tsv", words)
@@ -51,11 +65,13 @@ def main(code, version, target):
         for name in OPTIONAL:
             if (folder / name).exists():
                 pack.write(folder / name, name)
+        pack.write(emoji, "emoji.tsv")
         pack.writestr("version.txt", f"{version}\n{code}\n{DATA_LEVEL}\n")
     print(f"{target}: version {version}, {len(words)} words, {len(pairs)} of {seen} word pairs, {target.stat().st_size / 1e6:.1f} MB")
 
 
 def add_emoji(code, version, target):
+    emoji = emoji_file(code)
     staged = target.with_name(target.name + ".part")
     kept = {}
     with zipfile.ZipFile(HOSTED / f"adaptkey-lang-{code}.zip") as hosted, \
@@ -69,7 +85,7 @@ def add_emoji(code, version, target):
                 kept[entry.filename] = entry.CRC
                 with hosted.open(entry) as source, pack.open(entry.filename, "w", force_zip64=True) as copy:
                     shutil.copyfileobj(source, copy, 1 << 20)
-        pack.write(word_forms.BASE / code / "emoji.tsv", "emoji.tsv")
+        pack.write(emoji, "emoji.tsv")
         pack.writestr("version.txt", f"{version}\n{code}\n{DATA_LEVEL}\n")
     with zipfile.ZipFile(staged) as pack:
         written = {entry.filename: entry.CRC for entry in pack.infolist()}

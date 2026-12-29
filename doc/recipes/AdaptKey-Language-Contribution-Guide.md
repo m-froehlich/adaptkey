@@ -59,7 +59,7 @@ If yours is already there:
    all** for the layout itself. Skip to §3.
 3. Check `app/src/main/assets/language_profiles.tsv` - as of D-280 it already has character-trigram profile
    data for every one of the eight languages above (see §6). You likely need no change there either.
-4. Build the dictionary and your own hint file (§3), host it, and add it to `LanguagePackCatalog` and `DownloadSources`
+4. Build the dictionary, your own hint file and the emoji words, which are required (§3), host it, and add it to `LanguagePackCatalog` and `DownloadSources`
    (§4). Done.
 
 ## 2. Checklist: your language is not in the enum yet
@@ -70,14 +70,15 @@ If yours is already there:
    follow the errors; each one is a real, deliberate checklist entry (see `AdaptKeyService.languageLabel`'s
    own KDoc for why this is deliberate, not an oversight to route around with a wildcard `else`).
 2. Latin-script or not - see §0 and either skip to §3 or continue to §5 first.
-3. Optionally add profile data (§6) - not required to type, but improves automatic language detection
+3. Write the emoji words (§3, `emoji.tsv`). They are required: without them neither `build_pack.py` nor the tests pass.
+4. Optionally add profile data (§6) - not required to type, but improves automatic language detection
    (A-03) while a different alphabet is active.
 
 ---
 
 ## 3. Building the dictionary (and your own AltGr hint set)
 
-Up to six plain text files, UTF-8, one language - D-310: every file here uses a fixed, un-suffixed name
+Several plain text files, UTF-8, one language - D-310: every file here uses a fixed, un-suffixed name
 (`dict.tsv`, not `dict_<code>.tsv`), since each archive/folder is already scoped to exactly one language by
 its own location, not by its filenames:
 
@@ -143,11 +144,24 @@ its own location, not by its filenames:
   would help nothing for a language that does not have German's diacritics) - so this file is a genuine,
   standalone improvement, not a "tailored vs. generic default" choice the way `hints.tsv`/`abbreviations.tsv`
   are. §8 below covers where this base-letter list most naturally comes from alongside `hints.tsv`'s own.
-- **`emoji.tsv`** (optional, D-703): the words the emoji search finds an emoji by in your language, and later the words that offer an emoji
-  chip while typing (D-682). Do not write it by hand: `python dictionaries/build_emoji.py <code>` builds it from Unicode CLDR. What CLDR lacks,
+- **`emoji.tsv`** (required, D-703, D-682): the words the emoji search finds an emoji by in your language, and the words that offer an emoji
+  chip while typing. Do not write it by hand: `python dictionaries/build_emoji.py <code>` builds it from Unicode CLDR. What CLDR lacks,
   mostly greetings, wishes and everyday words, goes into `dictionaries/<code>/emoji_extra.tsv` (`word<TAB>emoji[ emoji ...]`; a leading `-`
   removes a wrong term). For every language except German and English that list is a draft no native speaker has reviewed, so corrections
-  are welcome. A pack with `forms.tsv` and `emoji.tsv` states data level 3 in the third line of its `version.txt`.
+  are welcome.
+
+  The chip words are a list of their own, `dictionaries/<code>/emoji_chips.tsv` (`word<TAB>emoji`), at least 150 words; the existing languages
+  have 176 to 484. A chip appears by itself while someone types, so the list has to be strict, unlike the search words:
+  - One word, one emoji, and everybody would think of that emoji: "thanks" 🙏, "pizza" 🍕, "birthday" 🎂. Greetings, feelings, food, animals and
+    holidays give the best words. If in doubt, leave the word out; a wrong chip disturbs more than a missing one.
+  - No word with another common meaning, and none that looks like an everyday word. Serbian "тако" is a taco, but mostly "so"; Danish "får" is
+    a sheep, but mostly "gets"; Finnish "voi" is butter, but mostly "can". Check the 200 most frequent words of `dict.tsv` one by one.
+  - No emoji names copied from CLDR without reading them: its keywords are made for searching.
+  - Only listed forms count, so add common plurals and spellings ("Gruß", "Grüße"). Capitals do not matter, accents do.
+  - Put `not reviewed by native speakers` into the first line unless a native speaker has read the list. Whoever reviews one is welcome to
+    remove that note. `python dictionaries/emoji_review.py <target.html> <code>` makes a page for reading both lists.
+
+  A pack with `forms.tsv` and `emoji.tsv` states data level 3 in the third line of its `version.txt`.
 - **`version.txt`** (optional but strongly recommended, D-308): its first line is a single plain integer,
   e.g. `1` - this pack's own version, bumped by *you* every time you publish a revised
   `dict.tsv`/`bigram.tsv`/`hints.tsv`/`abbreviations.tsv`/`diacritics.tsv` under the same hosted URL. `LanguagePacksActivity`'s Download/Import
@@ -217,8 +231,9 @@ current packs: `scratchpad/d504-crosslang-report.txt`.
 ## 4. Packaging and hosting the language pack
 
 `de.froehlichmedia.adaptkey.dictionary.LanguagePackInstaller` expects a plain zip archive with your files at
-its root - not inside a folder - named exactly `dict.tsv`, and optionally `bigram.tsv`/`hints.tsv`/
-`abbreviations.tsv`/`diacritics.tsv`/`version.txt`. Build one like the existing
+its root - not inside a folder - named exactly `dict.tsv` and `emoji.tsv`, and optionally `bigram.tsv`/`hints.tsv`/
+`abbreviations.tsv`/`diacritics.tsv`/`forms.tsv`/`version.txt`. The app also imports a pack without `emoji.tsv`, but every pack listed in its
+catalog has to have it (§3). Build one like the existing
 `language-packs/adaptkey-lang-de.zip`/`adaptkey-lang-el.zip` (a
 one-line `zipfile.ZipFile(...).write(...)` per file in Python, or any ordinary zip tool - just make sure
 there is no directory prefix inside the archive itself; `LanguagePackInstaller.write()` is what creates the
