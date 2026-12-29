@@ -7,7 +7,8 @@
 2026-12-29: rund 7 %; zweite Bereinigung am selben Tag umgesetzt (Pack 80), danach rund 1,4 %, in den Bändern ab 50 aber noch 2 bis 3 % (§4.1). Die anderen Sprachen sind am
 selben Tag gemessen, Griechisch, Türkisch und Serbisch bereinigt (Q18 im Ledger überall erledigt, siehe
 `AdaptKey-Dictionary.md`). Pack 81 brachte die Bänder ab 50 auf rund 1 %. Phase 2
-(D-611) IMPLEMENTED 2026-12-29 (§721) mit Referenz 100. OFFEN: Geräteabnahme beider Phasen (Pack 81), danach der Schritt auf 25.**
+(D-611) IMPLEMENTED 2026-12-29 (§721) mit Referenz 100. Vom Nutzer am
+2026-12-29 am Gerät bestätigt (1.6.35, Pack 81). OFFEN: der Schritt auf 25, nach einigen Tagen im Alltag.**
 
 Origin: Nutzer-Anfrage (2026-11-30) — Anschluss an die O→P-Runde (D-609,
 `first-key-neighbour-confidence.md`, Abschnitt 6): der Wunsch, die Nomen-Strafe der

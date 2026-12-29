@@ -36880,3 +36880,5 @@ das bei Namen für unbedenklich, weil AdaptKey sie lernt.
 
 **Geänderte Tests:** Die Fälle zu D-114 und D-609 schrieben die alte Strafe fest. "Virgin" ist dort jetzt als Name getaggt wie im Wörterbuch, der Bonus
 für die erste Taste wird an einem Nomen mit Frequenz 25 geprüft.
+
+**Gerätebestätigung (2026-12-29, 1.6.35, Pack 81):** Der Nutzer: "Ja, jetzt passt es auch für Pfedfer."
