@@ -3,9 +3,13 @@
 
 package de.froehlichmedia.adaptkey.settings
 
+import android.app.AlertDialog
+import android.content.DialogInterface
 import android.content.res.Configuration
+import android.os.Looper
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
+import android.view.View
 import android.widget.TextView
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.prediction.LlmStatistics
@@ -13,13 +17,16 @@ import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowDialog
 import java.io.File
 import java.util.Locale
 
@@ -86,6 +93,21 @@ class Tier3ModelStatusRoboTest {
             RuntimeEnvironment.getApplication().getString(R.string.c06_model_present),
             statusOf()
         )
+    }
+    
+    /** D-701. */
+    @Test
+    fun removingTheModelIsConfirmedFirst() {
+        installFakeModel()
+        val app = RuntimeEnvironment.getApplication()
+        val activity = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()
+        val remove = activity.findViewById<View>(R.id.tier3_remove)
+        remove.performClick()
+        assertTrue(Tier3ModelStorage.isModelInstalled(app))
+        (ShadowDialog.getLatestDialog() as AlertDialog).getButton(DialogInterface.BUTTON_POSITIVE).performClick()
+        shadowOf(Looper.getMainLooper()).idle()
+        assertFalse(Tier3ModelStorage.isModelInstalled(app))
+        assertEquals(View.GONE, remove.visibility)
     }
     
     @Test

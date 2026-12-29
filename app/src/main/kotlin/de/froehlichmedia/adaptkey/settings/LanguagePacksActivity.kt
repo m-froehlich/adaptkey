@@ -11,8 +11,8 @@ import android.os.Bundle
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
+import android.view.Gravity
 import android.view.View
-import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -23,6 +23,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.chip.ChipGroup
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.backup.BackupExporter
 import de.froehlichmedia.adaptkey.backup.BackupJsonCodec
@@ -74,7 +77,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
     private lateinit var container: LinearLayout
     private var pendingImportEntry: LanguagePackCatalog.Entry? = null
     private var busy = false
-    private var bridgeNote: String? = null
+    private var bridgeName: String? = null
     private val bridgeObserver = { onBridgeChanged() }
     
     /** The state of the bridge the rows were built for, and the view in them that shows the progress. */
@@ -198,11 +201,9 @@ class LanguagePacksActivity : SettingsScreenActivity() {
      * also the same right-aligned availability view as every pack row: the bundled English
      * dictionary's own content version
      * (`de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION`) and its
-     * ledger quality ([LanguagePackCatalog.BUNDLED_ENGLISH_QUALITY]). The permanently disabled
-     * button deliberately STAYS alongside the "built-in" status line (user call: it carries the
-     * row's visual structure - without it the English entry drowns between the button-bearing pack
-     * rows - and the doubled information is accepted); the version is NOT an update offer - English
-     * ships inside the APK and its content version moves with app releases only.
+     * ledger quality ([LanguagePackCatalog.BUNDLED_ENGLISH_QUALITY]). The version is NOT an update
+     * offer - English ships inside the APK and its content version moves with app releases only.
+     * D-701: the former disabled "built-in" button is gone; it only repeated the status line.
      */
     private fun buildBuiltInRow(language: Language): View {
         val row = LinearLayout(this).apply {
@@ -227,10 +228,6 @@ class LanguagePacksActivity : SettingsScreenActivity() {
                 getString(R.string.d602_pack_base_label)
             } else null
         ))
-        row.addView(Button(this).apply {
-            setText(R.string.d280_builtin)
-            isEnabled = false
-        })
         return row
     }
     
@@ -302,6 +299,14 @@ class LanguagePacksActivity : SettingsScreenActivity() {
      */
     private fun flagFor(language: Language): String = LANGUAGE_FLAGS[language].orEmpty()
     
+    private fun button(label: String, role: ButtonRole, enabled: Boolean, onClick: () -> Unit) =
+        MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
+            text = label
+            isEnabled = enabled
+            role.applyTo(this)
+            setOnClickListener { onClick() }
+        }
+    
     /**
      * D-307/D-308: a language pack row shows three status texts - not installed, installed and current, or
      * installed with a newer [LanguagePackCatalog.Entry.version] than what
@@ -334,9 +339,18 @@ class LanguagePacksActivity : SettingsScreenActivity() {
                 highlightedRow = this
             }
         }
-        row.addView(TextView(this).apply {
+        val job = BridgeDownload.job?.takeIf { it.language == entry.language }
+        val heading = TextView(this).apply {
             text = "${flagFor(entry.language)} ${LanguagePackRowLabels.headingText(entry.language, displayLocale())}"
             setTypeface(typeface, Typeface.BOLD)
+        }
+        // D-701: away from the other buttons, so that nobody hits it by accident.
+        row.addView(LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(heading, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            if (installed) {
+                addView(button(getString(R.string.d280_remove), ButtonRole.REMOVE, !busy && job == null) { confirmRemove(entry.language) })
+            }
         })
         // D-598: the status line is two-part now - the install state (with the version in it, and the
         // update info per the user call) on the left, the catalog's available version + quality right-aligned.
@@ -347,7 +361,6 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             updateAvailable = updateAvailable,
             catalogVersion = entry.version
         )
-        val job = BridgeDownload.job?.takeIf { it.language == entry.language }
         row.addView(
             buildStatusRow(
                 getString(status.resId, *status.args.toTypedArray()),
@@ -359,43 +372,28 @@ class LanguagePacksActivity : SettingsScreenActivity() {
                 } else null
             )
         )
-        if (installed) {
-            row.addView(Button(this).apply {
-                setText(R.string.d280_remove)
-                isEnabled = !busy && job == null
-                setOnClickListener { confirmRemove(entry.language) }
-            })
-        }
         // D-679: nothing gets through a bridge without a checksum, so such a pack keeps the way through the browser.
-        val bridge = bridgeNote != null && entry.download.sha256 != null
+        val bridge = bridgeName != null && entry.download.sha256 != null
+        // D-701: only a row with something to do has a filled button.
+        val needed = !installed || isBehind(entry)
+        val buttons = ChipGroup(this)
         if (job != null) {
             row.addView(TextView(this).apply {
                 text = BridgeUi.progress(this@LanguagePacksActivity, job)
                 progressView = this
             })
-            row.addView(Button(this).apply {
-                setText(android.R.string.cancel)
-                isEnabled = job.phase != BridgeDownload.Phase.INSTALLING
-                setOnClickListener { BridgeDownload.cancel() }
-            })
+            buttons.addView(button(getString(android.R.string.cancel), ButtonRole.CANCEL, job.phase != BridgeDownload.Phase.INSTALLING) { BridgeDownload.cancel() })
         } else if (!bridge) {
-            row.addView(Button(this).apply {
-                setText(R.string.d280_download)
-                isEnabled = !busy
-                setOnClickListener { openDownloadPage(entry.download.url) }
-            })
-        } else if (!installed || isBehind(entry)) {
-            row.addView(Button(this).apply {
-                setText(R.string.d679_get)
-                isEnabled = !busy
-                setOnClickListener { get(entry) }
-            })
+            val role = if (needed) ButtonRole.PRIMARY else ButtonRole.QUIET
+            buttons.addView(button(getString(R.string.d280_download), role, !busy) { openDownloadPage(entry.download.url) })
+        } else if (needed) {
+            val label = if (installed) getString(R.string.d701_update) else getString(R.string.d679_get, bridgeName)
+            buttons.addView(button(label, ButtonRole.PRIMARY, !busy) { get(entry) })
         }
-        row.addView(Button(this).apply {
-            setText(if (bridge) R.string.d679_import_file else R.string.d280_import)
-            isEnabled = !busy && job == null
-            setOnClickListener { startImport(entry) }
-        })
+        val importLabel = getString(if (bridge) R.string.d679_import_file else R.string.d280_import)
+        val importRole = if (needed && !bridge) ButtonRole.SECONDARY else ButtonRole.QUIET
+        buttons.addView(button(importLabel, importRole, !busy && job == null) { startImport(entry) })
+        row.addView(buttons)
         return row
     }
     
@@ -431,13 +429,14 @@ class LanguagePacksActivity : SettingsScreenActivity() {
     override fun onResume() {
         super.onResume()
         // The bridge may have been installed or removed meanwhile.
-        val note = BridgeUi.note(this)
-        if (note != bridgeNote) {
-            bridgeNote = note
-            findViewById<TextView>(R.id.language_packs_intro).text = note ?: getString(R.string.d280_intro)
+        val name = BridgeUi.installedName(this)
+        if (name != bridgeName) {
+            bridgeName = name
+            // It explains the way through the browser; with a bridge the card at the top tells what applies.
+            findViewById<View>(R.id.language_packs_intro).isVisible = name == null
             rebuild()
         }
-        BridgeUi.updateHint(this, note != null)
+        BridgeUi.updateCards(this, name)
         BridgeDownload.deleteOldParts(this)
         BridgeDownload.observer = bridgeObserver
         onBridgeChanged()

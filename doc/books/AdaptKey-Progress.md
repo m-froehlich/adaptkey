@@ -786,6 +786,11 @@ its note lives under Older Rounds). Never read this section in full - locate per
   chips, also in real e-mail fields. No new strings or settings. Tests: `EmailAddressRoboTest`, `EmailTokenPolicyTest`, `AddressLeadTest`.
   Plan `inline-email-addresses.md`, Spec E-02.
 
+- **D-701 [Download Card and Button Roles] - implemented 2026-12-29 (1.6.33), device test open:** `view_bridge_info.xml` is the card shown
+  with an installed bridge, `BridgeUi.updateCards` chooses between it and `view_bridge_hint.xml`. `ButtonRole` gives the buttons of
+  `LanguagePacksActivity` and `Tier3ModelActivity` their look. "Get" is now "Get with <app>", an update "Update". Removing the model asks first.
+  `d679_note` and `c06_model_remove` are gone, 3 new strings x 32 locales. Tests: `BridgeRoboTest`, `Tier3ModelStatusRoboTest`. Spec §30.
+
 - **D-684 [Multilingual Typing (DE+EN)] - RESOLVED (1.6.32), device-confirmed 2026-12-28:** the setting "Fremdsprachige Wörter" with the levels
   Korrigieren, Akzeptieren (default, as before) and Vorschlagen, and one chip from a chosen second language in third place (spec §59).
   Learning from the chip and next-word predictions in the second language are left for later. Plan `multilingual-typing.md`.

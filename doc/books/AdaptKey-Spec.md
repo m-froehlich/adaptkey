@@ -3643,7 +3643,7 @@ outdated or manipulated, and can import it anyway: packs built by the user and o
 other checks (language, version, GGUF signature) come first and cannot be overridden. A pack without a checksum is imported as before.
 
 **D-679 (download bridge).** If an app is installed that implements the Download Bridge Contract, such as Fetchling, the pages for
-language packs and for the mini-LLM offer one "Get" button instead of the browser download; importing a file stays possible. Without
+language packs and for the mini-LLM offer one button "Get with <name of the app>" instead of the browser download; importing a file stays possible. Without
 such an app everything is as described above.
 - **Finding it:** `BridgeClient.findBridges` asks Android's PackageManager for services with the contract's action; the manifest
   names this action under `queries`. There is no broadcast, and the app still has no internet permission. With several bridges, the user chooses.
@@ -3653,13 +3653,25 @@ such an app everything is as described above.
   bridge asks the user itself; the page only opens its question.
 - **Resuming:** what has arrived is kept in `noBackupFilesDir/downloads` under the checksum as its name, and the next attempt continues
   there. Parts of other versions and parts older than a week are deleted. The finished model is moved into place, not copied.
-- **Failure:** every failure is explained and offers another attempt or the browser. Cancelling, here or in the bridge, is no failure. An up-to-date pack and a working model have no "Get".
+- **Failure:** every failure is explained and offers another attempt or the browser. Cancelling, here or in the bridge, is no failure. An up-to-date pack and a working model have no such button.
 - **Pointing to it:** without a bridge, a card at the top of both pages names Fetchling as an optional app. "View" opens its F-Droid page
   (`DownloadSources.FETCHLING_PAGE`), "No, thanks" hides the card on both pages for good. A line at the end of the settings' info page
   always leads there, too. A bridge installed later is found regardless. There is deliberately no step in the setup wizard and no
   tip in the suggestion bar: it must never look as if AdaptKey needed two apps.
+- **Telling who downloads (D-701):** with a bridge, another card takes that place: "AdaptKey stays offline. Fetchling only fetches the
+  requested file and passes it on. It never learns what you type." It has no buttons, stays for good and does not depend on "No, thanks".
+  The texts that describe the way through the browser are hidden meanwhile.
 - **What may be opened:** only addresses from `DownloadSources`: the downloads, the form for sharing words (D-693) and the page of
   Fetchling. Typed words are never part of a link.
+
+**D-701 (what the buttons look like).** On both pages, `ButtonRole` tells by the look of a button what it does:
+- **Filled in the blue of the space bar's update marker:** the step to take now, "Get with ...", "Update" or the browser download. A row
+  without anything to do has no filled button.
+- **Blue outline:** the import as the second necessary step after a browser download.
+- **Blue text only:** what is possible but not needed, such as the import with a bridge, or both steps for an up-to-date pack.
+- **Neutral outline:** cancelling a download.
+- **Small red text:** removing, at the end of the line with the language or the model's state, away from the other buttons. Both ask first.
+The built-in English has no button; its status line says "Built-in".
 
 **D-663 (the import survives the picker's process death).** The language a pack row's Import button was
 tapped for (`LanguagePacksActivity.pendingImportEntry`) rides the saved instance state and is restored in

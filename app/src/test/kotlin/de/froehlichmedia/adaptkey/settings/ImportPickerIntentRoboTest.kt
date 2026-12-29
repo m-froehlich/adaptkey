@@ -5,14 +5,13 @@ package de.froehlichmedia.adaptkey.settings
 
 import android.content.Intent
 import android.provider.DocumentsContract
+import android.view.View
 import android.widget.Button
-import android.widget.LinearLayout
 import de.froehlichmedia.adaptkey.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -66,20 +65,10 @@ class ImportPickerIntentRoboTest {
     }
 
     /**
-     * The first pack row's Import button ([LanguagePacksActivity.buildRow] always adds it as the row's
-     * last child; the built-in English row has none and is skipped by the text match).
+     * The first pack row's Import button (the row's last button; the built-in English row has none and is skipped by the text match).
      */
     private fun firstImportButton(activity: LanguagePacksActivity): Button {
-        val container = activity.findViewById<LinearLayout>(R.id.language_packs_container)
         val importText = activity.getString(R.string.d280_import)
-        for (i in 0 until container.childCount) {
-            val row = container.getChildAt(i) as LinearLayout
-            val last = row.getChildAt(row.childCount - 1)
-            if (last is Button && last.text.toString() == importText && last.isEnabled) {
-                return last
-            }
-        }
-        fail("no pack row with an enabled Import button found")
-        throw IllegalStateException("unreachable")
+        return activity.findViewById<View>(R.id.language_packs_container).buttons().first { it.text.toString() == importText && it.isEnabled }
     }
 }

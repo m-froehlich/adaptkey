@@ -246,7 +246,6 @@
     <string name="c06_model_absent">Δεν έχει εγκατασταθεί μοντέλο. Η βαθμίδα 3 είναι ανενεργή· το πληκτρολόγιο λειτουργεί κανονικά.</string>
     <string name="c06_model_download">1. Λήψη του μοντέλου (στον περιηγητή)</string>
     <string name="c06_model_import">2. Εισαγωγή του αρχείου που κατέβηκε</string>
-    <string name="c06_model_remove">Αφαίρεση μοντέλου</string>
     <string name="c06_model_importing">Εισαγωγή μοντέλου …</string>
     <string name="c06_model_imported">Το μοντέλο εισήχθη.</string>
     <string name="c06_model_import_failed">Η εισαγωγή απέτυχε.</string>
@@ -620,7 +619,7 @@
     <string name="d673_show_original_summary">Πριν από τη διορθωμένη λέξη εμφανίζεται η αρχική διαγραμμένη.</string>
     <string name="d680_checksum_mismatch">Το άθροισμα ελέγχου δεν ταιριάζει: αυτό δεν είναι το αρχείο που περιμένει το AdaptKey. Μπορεί να είναι κατεστραμμένο, παλιό ή παραποιημένο.</string>
     <string name="d680_import_anyway">Εισαγωγή ούτως ή άλλως</string>
-    <string name="d679_get">Λήψη</string>
+    <string name="d679_get">Λήψη μέσω %1$s</string>
     <string name="d679_import_file">Εισαγωγή αρχείου</string>
     <string name="d679_waiting">Αναμονή για την εφαρμογή λήψης …</string>
     <string name="d679_installing">Εγκατάσταση …</string>
@@ -632,10 +631,12 @@
     <string name="d679_retry">Νέα προσπάθεια</string>
     <string name="d679_browser">Χρήση του προγράμματος περιήγησης</string>
     <string name="d679_choose">Ποια εφαρμογή να κάνει τη λήψη;</string>
-    <string name="d679_note">Κάθε αρχείο λαμβάνεται μία φορά και μετά λειτουργεί εντελώς εκτός σύνδεσης. Εφαρμογή λήψης: %1$s. Το ίδιο το AdaptKey εξακολουθεί να μην έχει άδεια για το διαδίκτυο.</string>
     <string name="d679_hint_title">Λήψη με ένα πάτημα</string>
     <string name="d679_hint">Η προαιρετική εφαρμογή Fetchling κατεβάζει γλωσσικά πακέτα και το μίνι-LLM για το AdaptKey. Το ίδιο το AdaptKey εξακολουθεί να μην έχει πρόσβαση στο διαδίκτυο.</string>
     <string name="d679_hint_view">Προβολή</string>
     <string name="d679_hint_decline">Όχι, ευχαριστώ</string>
+    <string name="d701_update">Ενημέρωση</string>
+    <string name="d701_info_title">Το AdaptKey μένει εκτός σύνδεσης</string>
+    <string name="d701_info">Το %1$s κατεβάζει μόνο το ζητούμενο αρχείο και το παραδίδει. Δεν μαθαίνει ποτέ τι πληκτρολογείς.</string>
 </resources>
 

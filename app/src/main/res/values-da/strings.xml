@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Ingen model installeret. Niveau 3 er inaktivt; tastaturet fungerer som normalt.</string>
     <string name="c06_model_download">1. Hent modellen (i browseren)</string>
     <string name="c06_model_import">2. Importér den hentede fil</string>
-    <string name="c06_model_remove">Fjern model</string>
     <string name="c06_model_importing">Importerer modellen …</string>
     <string name="c06_model_imported">Model importeret.</string>
     <string name="c06_model_import_failed">Importen mislykkedes.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Foran et rettet ord står originalen gennemstreget.</string>
     <string name="d680_checksum_mismatch">Kontrolsummen passer ikke: Denne fil er ikke den, AdaptKey forventer. Den kan være beskadiget, forældet eller manipuleret.</string>
     <string name="d680_import_anyway">Importér alligevel</string>
-    <string name="d679_get">Hent</string>
+    <string name="d679_get">Hent med %1$s</string>
     <string name="d679_import_file">Importér en fil</string>
     <string name="d679_waiting">Venter på download-appen …</string>
     <string name="d679_installing">Installerer …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Prøv igen</string>
     <string name="d679_browser">Brug browseren</string>
     <string name="d679_choose">Hvilken app skal downloade?</string>
-    <string name="d679_note">Hver fil hentes én gang og virker derefter helt offline. Download-app: %1$s. AdaptKey selv har stadig ingen internettilladelse.</string>
     <string name="d679_hint_title">Hent med ét tryk</string>
     <string name="d679_hint">Den valgfrie app Fetchling henter sprogpakker og mini-LLM\'en til AdaptKey. AdaptKey selv har stadig ingen internetadgang.</string>
     <string name="d679_hint_view">Vis</string>
     <string name="d679_hint_decline">Nej tak</string>
+    <string name="d701_update">Opdater</string>
+    <string name="d701_info_title">AdaptKey forbliver offline</string>
+    <string name="d701_info">%1$s henter kun den ønskede fil og giver den videre. Den får aldrig at vide, hvad du skriver.</string>
 </resources>
 

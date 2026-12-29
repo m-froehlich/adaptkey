@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Nenhum modelo instalado. O nível 3 está inativo; o teclado funciona normalmente.</string>
     <string name="c06_model_download">1. Baixar o modelo (no navegador)</string>
     <string name="c06_model_import">2. Importar o arquivo baixado</string>
-    <string name="c06_model_remove">Remover modelo</string>
     <string name="c06_model_importing">Importando o modelo …</string>
     <string name="c06_model_imported">Modelo importado.</string>
     <string name="c06_model_import_failed">Falha na importação.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Antes de uma palavra corrigida aparece o original riscado.</string>
     <string name="d680_checksum_mismatch">A soma de verificação não coincide: este não é o ficheiro que o AdaptKey espera. Pode estar danificado, desatualizado ou manipulado.</string>
     <string name="d680_import_anyway">Importar mesmo assim</string>
-    <string name="d679_get">Obter</string>
+    <string name="d679_get">Baixar com %1$s</string>
     <string name="d679_import_file">Importar um ficheiro</string>
     <string name="d679_waiting">À espera da aplicação de transferências …</string>
     <string name="d679_installing">A instalar …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Tentar novamente</string>
     <string name="d679_browser">Usar o navegador</string>
     <string name="d679_choose">Que aplicação deve transferir?</string>
-    <string name="d679_note">Cada ficheiro é transferido uma vez e depois funciona totalmente offline. Aplicação de transferências: %1$s. O próprio AdaptKey continua sem permissão de internet.</string>
     <string name="d679_hint_title">Transferências com um toque</string>
     <string name="d679_hint">A aplicação opcional Fetchling transfere pacotes de idioma e o mini-LLM para o AdaptKey. O próprio AdaptKey continua sem acesso à internet.</string>
     <string name="d679_hint_view">Ver</string>
     <string name="d679_hint_decline">Não, obrigado</string>
+    <string name="d701_update">Atualizar</string>
+    <string name="d701_info_title">O AdaptKey continua off-line</string>
+    <string name="d701_info">%1$s apenas busca o arquivo solicitado e o entrega. Nunca fica sabendo o que você digita.</string>
 </resources>
 

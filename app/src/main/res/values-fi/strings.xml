@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Mallia ei ole asennettu. Taso 3 on ei-aktiivinen; näppäimistö toimii kuten aina.</string>
     <string name="c06_model_download">1. Lataa malli (selaimessa)</string>
     <string name="c06_model_import">2. Tuo ladattu tiedosto</string>
-    <string name="c06_model_remove">Poista malli</string>
     <string name="c06_model_importing">Tuodaan mallia …</string>
     <string name="c06_model_imported">Malli tuotu.</string>
     <string name="c06_model_import_failed">Tuonti epäonnistui.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Korjatun sanan edessä näkyy alkuperäinen yliviivattuna.</string>
     <string name="d680_checksum_mismatch">Tarkistussumma ei täsmää: tämä ei ole AdaptKeyn odottama tiedosto. Se voi olla vioittunut, vanhentunut tai peukaloitu.</string>
     <string name="d680_import_anyway">Tuo silti</string>
-    <string name="d679_get">Hae</string>
+    <string name="d679_get">Lataa sovelluksella %1$s</string>
     <string name="d679_import_file">Tuo tiedosto</string>
     <string name="d679_waiting">Odotetaan lataussovellusta …</string>
     <string name="d679_installing">Asennetaan …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Yritä uudelleen</string>
     <string name="d679_browser">Käytä selainta</string>
     <string name="d679_choose">Minkä sovelluksen pitäisi ladata?</string>
-    <string name="d679_note">Jokainen tiedosto ladataan kerran ja toimii sen jälkeen täysin ilman verkkoyhteyttä. Lataussovellus: %1$s. AdaptKeylla itsellään ei edelleenkään ole internet-lupaa.</string>
     <string name="d679_hint_title">Lataus yhdellä napautuksella</string>
     <string name="d679_hint">Valinnainen Fetchling-sovellus lataa kielipaketit ja mini-LLM:n AdaptKeylle. AdaptKeylla itsellään ei edelleenkään ole pääsyä internetiin.</string>
     <string name="d679_hint_view">Näytä</string>
     <string name="d679_hint_decline">Ei kiitos</string>
+    <string name="d701_update">Päivitä</string>
+    <string name="d701_info_title">AdaptKey pysyy offline-tilassa</string>
+    <string name="d701_info">%1$s hakee vain pyydetyn tiedoston ja välittää sen eteenpäin. Se ei koskaan saa tietää, mitä kirjoitat.</string>
 </resources>
 

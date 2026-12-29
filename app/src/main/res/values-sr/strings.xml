@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Нема инсталираног модела. Ниво 3 је неактиван; тастатура ради као и обично.</string>
     <string name="c06_model_download">1. Преузми модел (у прегледачу)</string>
     <string name="c06_model_import">2. Увези преузету датотеку</string>
-    <string name="c06_model_remove">Уклони модел</string>
     <string name="c06_model_importing">Увоз модела …</string>
     <string name="c06_model_imported">Модел увезен.</string>
     <string name="c06_model_import_failed">Увоз није успео.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Испред исправљене речи стоји прецртани оригинал.</string>
     <string name="d680_checksum_mismatch">Контролни збир се не подудара: ово није датотека коју AdaptKey очекује. Може бити оштећена, застарела или измењена.</string>
     <string name="d680_import_anyway">Ипак увези</string>
-    <string name="d679_get">Преузми</string>
+    <string name="d679_get">Преузми преко %1$s</string>
     <string name="d679_import_file">Увези датотеку</string>
     <string name="d679_waiting">Чека се апликација за преузимање …</string>
     <string name="d679_installing">Инсталирање …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Покушај поново</string>
     <string name="d679_browser">Користи прегледач</string>
     <string name="d679_choose">Која апликација треба да преузме?</string>
-    <string name="d679_note">Свака датотека се преузима једном и затим ради потпуно без интернета. Апликација за преузимање: %1$s. Сам AdaptKey и даље нема дозволу за интернет.</string>
     <string name="d679_hint_title">Преузимање једним додиром</string>
     <string name="d679_hint">Необавезна апликација Fetchling преузима језичке пакете и мини-LLM за AdaptKey. Сам AdaptKey и даље нема приступ интернету.</string>
     <string name="d679_hint_view">Погледај</string>
     <string name="d679_hint_decline">Не, хвала</string>
+    <string name="d701_update">Ажурирај</string>
+    <string name="d701_info_title">AdaptKey остаје ван мреже</string>
+    <string name="d701_info">%1$s само преузима тражену датотеку и прослеђује је. Никада не сазнаје шта куцаш.</string>
 </resources>
 

@@ -9,8 +9,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.os.Looper
-import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import de.froehlichmedia.adaptkey.R
@@ -84,11 +82,7 @@ class LanguageRemovalRoboTest {
     }
     
     private fun askToRemove(activity: LanguagePacksActivity): AlertDialog {
-        val container = activity.findViewById<LinearLayout>(R.id.language_packs_container)
-        val row = (0 until container.childCount).map { container.getChildAt(it) as LinearLayout }
-            .first { (it.getChildAt(0) as? TextView)?.text?.contains(Language.GERMAN.endonym) == true }
-        (0 until row.childCount).map { row.getChildAt(it) }.filterIsInstance<Button>()
-            .first { it.text.toString() == context.getString(R.string.d280_remove) }.performClick()
+        packRow(activity, Language.GERMAN).buttons().first { it.text.toString() == context.getString(R.string.d280_remove) }.performClick()
         return awaitDialog()
     }
     

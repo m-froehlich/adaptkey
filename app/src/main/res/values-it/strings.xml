@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Nessun modello installato. Il livello 3 è inattivo; la tastiera funziona come al solito.</string>
     <string name="c06_model_download">1. Scarica il modello (nel browser)</string>
     <string name="c06_model_import">2. Importa il file scaricato</string>
-    <string name="c06_model_remove">Rimuovi il modello</string>
     <string name="c06_model_importing">Importazione del modello …</string>
     <string name="c06_model_imported">Modello importato.</string>
     <string name="c06_model_import_failed">Importazione non riuscita.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Davanti a una parola corretta compare l\'originale barrato.</string>
     <string name="d680_checksum_mismatch">Il checksum non corrisponde: questo non è il file che AdaptKey si aspetta. Potrebbe essere danneggiato, obsoleto o manipolato.</string>
     <string name="d680_import_anyway">Importa comunque</string>
-    <string name="d679_get">Ottieni</string>
+    <string name="d679_get">Scarica con %1$s</string>
     <string name="d679_import_file">Importa un file</string>
     <string name="d679_waiting">In attesa dell\'app di download …</string>
     <string name="d679_installing">Installazione …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Riprova</string>
     <string name="d679_browser">Usa il browser</string>
     <string name="d679_choose">Quale app deve scaricare?</string>
-    <string name="d679_note">Ogni file viene scaricato una volta e poi funziona completamente offline. App di download: %1$s. AdaptKey stesso continua a non avere l\'autorizzazione a internet.</string>
     <string name="d679_hint_title">Download con un tocco</string>
     <string name="d679_hint">L\'app facoltativa Fetchling scarica i pacchetti linguistici e il mini-LLM per AdaptKey. AdaptKey stesso continua a non avere accesso a internet.</string>
     <string name="d679_hint_view">Vedi</string>
     <string name="d679_hint_decline">No, grazie</string>
+    <string name="d701_update">Aggiorna</string>
+    <string name="d701_info_title">AdaptKey resta offline</string>
+    <string name="d701_info">%1$s recupera solo il file richiesto e lo consegna. Non viene mai a sapere cosa scrivi.</string>
 </resources>
 

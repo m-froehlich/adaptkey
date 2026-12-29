@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Aucun modèle installé. Le niveau 3 est inactif ; le clavier fonctionne comme d\'habitude.</string>
     <string name="c06_model_download">1. Télécharger le modèle (dans le navigateur)</string>
     <string name="c06_model_import">2. Importer le fichier téléchargé</string>
-    <string name="c06_model_remove">Supprimer le modèle</string>
     <string name="c06_model_importing">Importation du modèle …</string>
     <string name="c06_model_imported">Modèle importé.</string>
     <string name="c06_model_import_failed">Échec de l\'importation.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">L\'original barré est affiché devant le mot corrigé.</string>
     <string name="d680_checksum_mismatch">La somme de contrôle ne correspond pas : ce fichier n\'est pas celui qu\'AdaptKey attend. Il est peut-être endommagé, obsolète ou manipulé.</string>
     <string name="d680_import_anyway">Importer quand même</string>
-    <string name="d679_get">Obtenir</string>
+    <string name="d679_get">Télécharger avec %1$s</string>
     <string name="d679_import_file">Importer un fichier</string>
     <string name="d679_waiting">En attente de l\'application de téléchargement …</string>
     <string name="d679_installing">Installation …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Réessayer</string>
     <string name="d679_browser">Utiliser le navigateur</string>
     <string name="d679_choose">Quelle application doit télécharger ?</string>
-    <string name="d679_note">Chaque fichier est téléchargé une seule fois et fonctionne ensuite entièrement hors ligne. Application de téléchargement : %1$s. AdaptKey lui-même n\'a toujours pas d\'autorisation internet.</string>
     <string name="d679_hint_title">Téléchargement en un geste</string>
     <string name="d679_hint">L\'application facultative Fetchling télécharge les packs de langue et le mini-LLM pour AdaptKey. AdaptKey lui-même n\'a toujours pas accès à internet.</string>
     <string name="d679_hint_view">Voir</string>
     <string name="d679_hint_decline">Non, merci</string>
+    <string name="d701_update">Mettre à jour</string>
+    <string name="d701_info_title">AdaptKey reste hors ligne</string>
+    <string name="d701_info">%1$s récupère uniquement le fichier demandé et le transmet. Ce que vous tapez ne lui parvient jamais.</string>
 </resources>
 

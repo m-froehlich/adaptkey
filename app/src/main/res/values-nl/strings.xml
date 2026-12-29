@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Geen model geïnstalleerd. Niveau 3 is inactief; het toetsenbord werkt zoals gewoonlijk.</string>
     <string name="c06_model_download">1. Het model downloaden (in de browser)</string>
     <string name="c06_model_import">2. Het gedownloade bestand importeren</string>
-    <string name="c06_model_remove">Model verwijderen</string>
     <string name="c06_model_importing">Model importeren …</string>
     <string name="c06_model_imported">Model geïmporteerd.</string>
     <string name="c06_model_import_failed">Importeren mislukt.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Voor een gecorrigeerd woord staat het origineel doorgestreept.</string>
     <string name="d680_checksum_mismatch">De controlesom klopt niet: dit is niet het bestand dat AdaptKey verwacht. Het kan beschadigd, verouderd of gemanipuleerd zijn.</string>
     <string name="d680_import_anyway">Toch importeren</string>
-    <string name="d679_get">Ophalen</string>
+    <string name="d679_get">Downloaden met %1$s</string>
     <string name="d679_import_file">Bestand importeren</string>
     <string name="d679_waiting">Wachten op de download-app …</string>
     <string name="d679_installing">Installeren …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Opnieuw proberen</string>
     <string name="d679_browser">Browser gebruiken</string>
     <string name="d679_choose">Welke app moet downloaden?</string>
-    <string name="d679_note">Elk bestand wordt één keer gedownload en werkt daarna volledig offline. Download-app: %1$s. AdaptKey zelf heeft nog steeds geen internettoestemming.</string>
     <string name="d679_hint_title">Downloaden met één tik</string>
     <string name="d679_hint">De optionele app Fetchling downloadt taalpakketten en het mini-LLM voor AdaptKey. AdaptKey zelf heeft nog steeds geen internettoegang.</string>
     <string name="d679_hint_view">Bekijken</string>
     <string name="d679_hint_decline">Nee, bedankt</string>
+    <string name="d701_update">Bijwerken</string>
+    <string name="d701_info_title">AdaptKey blijft offline</string>
+    <string name="d701_info">%1$s haalt alleen het gevraagde bestand op en geeft het door. Wat je typt, komt het nooit te weten.</string>
 </resources>
 

@@ -10,8 +10,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Looper
 import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
@@ -117,10 +115,7 @@ class ChecksumWarningRoboTest {
     }
     
     private fun romanianImportButton(activity: Activity): Button {
-        val container = activity.findViewById<LinearLayout>(R.id.language_packs_container)
-        val row = (0 until container.childCount).map { container.getChildAt(it) as LinearLayout }
-            .first { (it.getChildAt(0) as TextView).text.contains(Language.ROMANIAN.endonym) }
-        return row.getChildAt(row.childCount - 1) as Button
+        return packRow(activity, Language.ROMANIAN).buttons().last()
     }
     
     private fun waitForDialog(): Dialog {

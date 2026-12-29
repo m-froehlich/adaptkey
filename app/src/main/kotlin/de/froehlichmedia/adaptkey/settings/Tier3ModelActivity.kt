@@ -18,7 +18,6 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.view.View
-import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -26,6 +25,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import com.google.android.material.button.MaterialButton
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.download.DownloadFileSupport
 import de.froehlichmedia.adaptkey.download.DownloadSources
@@ -67,11 +67,11 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     
     private lateinit var statusView: TextView
     private lateinit var statisticsView: TextView
-    private lateinit var downloadButton: Button
-    private lateinit var importButton: Button
-    private lateinit var removeButton: Button
+    private lateinit var downloadButton: MaterialButton
+    private lateinit var importButton: MaterialButton
+    private lateinit var removeButton: MaterialButton
     private var busy = false
-    private var bridgeNote: String? = null
+    private var bridgeName: String? = null
     private val bridgeObserver = { onBridgeChanged() }
     private var unexpectedModelDialog: AlertDialog? = null
     
@@ -113,7 +113,8 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         
         downloadButton.setOnClickListener { download() }
         importButton.setOnClickListener { startImport() }
-        removeButton.setOnClickListener { removeModel() }
+        removeButton.setOnClickListener { confirmRemove() }
+        ButtonRole.REMOVE.applyTo(removeButton)
         
         refresh()
     }
@@ -122,7 +123,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     private fun download() {
         when {
             modelJob() != null -> BridgeDownload.cancel()
-            bridgeNote != null -> BridgeUi.get(this, null) { openDownloadPage(DownloadSources.MODEL.url) }
+            bridgeName != null -> BridgeUi.get(this, null) { openDownloadPage(DownloadSources.MODEL.url) }
             else -> openDownloadPage(DownloadSources.MODEL.url)
         }
     }
@@ -293,6 +294,15 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         return String.format(Locale.getDefault(), "%.0f MB", bytes / (1024.0 * 1024.0))
     }
     
+    /** D-701: the download is large, so a stray tap must not delete it. */
+    private fun confirmRemove() {
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.d280_remove_confirm_title, getString(R.string.c06_model_title)))
+            .setPositiveButton(R.string.d280_remove) { _, _ -> removeModel() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+    
     private fun removeModel() {
         Tier3ModelInstaller.clear(Tier3ModelStorage.modelDir(this))
         Toast.makeText(this, R.string.c06_model_removed, Toast.LENGTH_SHORT).show()
@@ -310,8 +320,8 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         super.onResume()
         showStatistics()
         // The bridge may have been installed or removed meanwhile.
-        bridgeNote = BridgeUi.note(this)
-        BridgeUi.updateHint(this, bridgeNote != null)
+        bridgeName = BridgeUi.installedName(this)
+        BridgeUi.updateCards(this, bridgeName)
         BridgeDownload.deleteOldParts(this)
         BridgeDownload.observer = bridgeObserver
         onBridgeChanged()
@@ -382,15 +392,24 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             statusView.text = BridgeUi.progress(this, job)
         }
         val installed = Tier3ModelStorage.isModelInstalled(this)
-        val bridge = bridgeNote != null
-        downloadButton.setText(if (job != null) android.R.string.cancel else if (bridge) R.string.d679_get else R.string.c06_model_download)
+        val bridge = bridgeName != null
+        val needed = !installed || Tier3RuntimeState.failure(this) != null
+        downloadButton.text = when {
+            job != null -> getString(android.R.string.cancel)
+            bridge -> getString(R.string.d679_get, bridgeName)
+            else -> getString(R.string.c06_model_download)
+        }
+        (if (job != null) ButtonRole.CANCEL else if (needed) ButtonRole.PRIMARY else ButtonRole.QUIET).applyTo(downloadButton)
         downloadButton.isEnabled = !busy && job?.phase != BridgeDownload.Phase.INSTALLING
         // The bridge would only bring the same file again, unless the installed one does not work.
-        downloadButton.isVisible = job != null || !bridge || !installed || Tier3RuntimeState.failure(this) != null
+        downloadButton.isVisible = job != null || !bridge || needed
         importButton.setText(if (bridge) R.string.d679_import_file else R.string.c06_model_import)
+        (if (needed && !bridge) ButtonRole.SECONDARY else ButtonRole.QUIET).applyTo(importButton)
         importButton.isEnabled = !busy && job == null
-        removeButton.isEnabled = installed && !busy && job == null
-        findViewById<TextView>(R.id.tier3_privacy).text = bridgeNote ?: getString(R.string.c06_model_privacy)
+        removeButton.isVisible = installed
+        removeButton.isEnabled = !busy && job == null
+        // It speaks of the browser; with a bridge the card at the top tells what applies.
+        findViewById<View>(R.id.tier3_privacy).isVisible = !bridge
     }
     
     companion object {

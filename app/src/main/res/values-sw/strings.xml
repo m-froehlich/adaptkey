@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Hakuna modeli iliyosakinishwa. Kiwango cha 3 hakitumiki; kibodi hufanya kazi kama kawaida.</string>
     <string name="c06_model_download">1. Pakua modeli (kwenye kivinjari)</string>
     <string name="c06_model_import">2. Ingiza faili iliyopakuliwa</string>
-    <string name="c06_model_remove">Ondoa modeli</string>
     <string name="c06_model_importing">Inaingiza modeli …</string>
     <string name="c06_model_imported">Modeli imeingizwa.</string>
     <string name="c06_model_import_failed">Kuingiza kumeshindwa.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Neno la awali lililokatwa kwa mstari huonyeshwa kabla ya neno lililosahihishwa.</string>
     <string name="d680_checksum_mismatch">Checksum hailingani: hii si faili ambayo AdaptKey inatarajia. Huenda imeharibika, imepitwa na wakati au imebadilishwa kwa hila.</string>
     <string name="d680_import_anyway">Ingiza hata hivyo</string>
-    <string name="d679_get">Pata</string>
+    <string name="d679_get">Pakua kwa %1$s</string>
     <string name="d679_import_file">Ingiza faili</string>
     <string name="d679_waiting">Inasubiri programu ya kupakua …</string>
     <string name="d679_installing">Inasakinisha …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Jaribu tena</string>
     <string name="d679_browser">Tumia kivinjari</string>
     <string name="d679_choose">Programu gani ipakue?</string>
-    <string name="d679_note">Kila faili hupakuliwa mara moja kisha hufanya kazi nje ya mtandao kabisa. Programu ya kupakua: %1$s. AdaptKey yenyewe bado haina ruhusa ya intaneti.</string>
     <string name="d679_hint_title">Pakua kwa mguso mmoja</string>
     <string name="d679_hint">Programu ya hiari ya Fetchling hupakua vifurushi vya lugha na mini-LLM kwa ajili ya AdaptKey. AdaptKey yenyewe bado haina ufikiaji wa intaneti.</string>
     <string name="d679_hint_view">Tazama</string>
     <string name="d679_hint_decline">Hapana, asante</string>
+    <string name="d701_update">Sasisha</string>
+    <string name="d701_info_title">AdaptKey hubaki nje ya mtandao</string>
+    <string name="d701_info">%1$s huleta tu faili iliyoombwa na kuikabidhi. Haijui kamwe unachoandika.</string>
 </resources>
 

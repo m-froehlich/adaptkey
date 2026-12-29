@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Brak zainstalowanego modelu. Poziom 3 jest nieaktywny; klawiatura działa jak zwykle.</string>
     <string name="c06_model_download">1. Pobierz model (w przeglądarce)</string>
     <string name="c06_model_import">2. Zaimportuj pobrany plik</string>
-    <string name="c06_model_remove">Usuń model</string>
     <string name="c06_model_importing">Importowanie modelu …</string>
     <string name="c06_model_imported">Model zaimportowany.</string>
     <string name="c06_model_import_failed">Import nie powiódł się.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Przed poprawionym słowem widać przekreślony oryginał.</string>
     <string name="d680_checksum_mismatch">Suma kontrolna się nie zgadza: to nie jest plik, którego oczekuje AdaptKey. Może być uszkodzony, nieaktualny lub zmanipulowany.</string>
     <string name="d680_import_anyway">Importuj mimo to</string>
-    <string name="d679_get">Pobierz</string>
+    <string name="d679_get">Pobierz przez %1$s</string>
     <string name="d679_import_file">Importuj plik</string>
     <string name="d679_waiting">Oczekiwanie na aplikację do pobierania …</string>
     <string name="d679_installing">Instalowanie …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Spróbuj ponownie</string>
     <string name="d679_browser">Użyj przeglądarki</string>
     <string name="d679_choose">Która aplikacja ma pobierać?</string>
-    <string name="d679_note">Każdy plik jest pobierany raz, a potem działa całkowicie offline. Aplikacja do pobierania: %1$s. Sam AdaptKey nadal nie ma uprawnienia do internetu.</string>
     <string name="d679_hint_title">Pobieranie jednym dotknięciem</string>
     <string name="d679_hint">Opcjonalna aplikacja Fetchling pobiera pakiety językowe i mini-LLM dla AdaptKey. Sam AdaptKey nadal nie ma dostępu do internetu.</string>
     <string name="d679_hint_view">Zobacz</string>
     <string name="d679_hint_decline">Nie, dziękuję</string>
+    <string name="d701_update">Aktualizuj</string>
+    <string name="d701_info_title">AdaptKey pozostaje offline</string>
+    <string name="d701_info">%1$s pobiera tylko żądany plik i przekazuje go dalej. Nigdy nie dowiaduje się, co piszesz.</string>
 </resources>
 

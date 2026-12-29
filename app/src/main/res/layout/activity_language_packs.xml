@@ -12,6 +12,8 @@
 
         <include layout="@layout/view_bridge_hint" />
 
+        <include layout="@layout/view_bridge_info" />
+
         <TextView
             android:id="@+id/language_packs_intro"
             android:layout_width="match_parent"

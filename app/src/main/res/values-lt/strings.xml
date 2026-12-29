@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Modelis neįdiegtas. 3 lygis neaktyvus; klaviatūra veikia kaip įprasta.</string>
     <string name="c06_model_download">1. Atsisiųsti modelį (naršyklėje)</string>
     <string name="c06_model_import">2. Importuoti atsisiųstą failą</string>
-    <string name="c06_model_remove">Pašalinti modelį</string>
     <string name="c06_model_importing">Importuojamas modelis …</string>
     <string name="c06_model_imported">Modelis importuotas.</string>
     <string name="c06_model_import_failed">Importuoti nepavyko.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Prieš pataisytą žodį rodomas perbrauktas originalas.</string>
     <string name="d680_checksum_mismatch">Kontrolinė suma nesutampa: tai ne tas failas, kurio tikisi „AdaptKey“. Jis gali būti sugadintas, pasenęs arba pakeistas.</string>
     <string name="d680_import_anyway">Vis tiek importuoti</string>
-    <string name="d679_get">Gauti</string>
+    <string name="d679_get">Atsisiųsti su %1$s</string>
     <string name="d679_import_file">Importuoti failą</string>
     <string name="d679_waiting">Laukiama atsisiuntimo programėlės …</string>
     <string name="d679_installing">Diegiama …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Bandyti dar kartą</string>
     <string name="d679_browser">Naudoti naršyklę</string>
     <string name="d679_choose">Kuri programėlė turėtų atsisiųsti?</string>
-    <string name="d679_note">Kiekvienas failas atsisiunčiamas vieną kartą ir po to veikia visiškai neprisijungus. Atsisiuntimo programėlė: %1$s. Pati „AdaptKey“ ir toliau neturi interneto leidimo.</string>
     <string name="d679_hint_title">Atsisiuntimas vienu bakstelėjimu</string>
     <string name="d679_hint">Neprivaloma programėlė „Fetchling“ atsiunčia kalbų paketus ir mini-LLM, skirtus „AdaptKey“. Pati „AdaptKey“ ir toliau neturi interneto prieigos.</string>
     <string name="d679_hint_view">Peržiūrėti</string>
     <string name="d679_hint_decline">Ne, ačiū</string>
+    <string name="d701_update">Atnaujinti</string>
+    <string name="d701_info_title">„AdaptKey“ lieka neprisijungusi</string>
+    <string name="d701_info">„%1$s“ tik atsiunčia prašomą failą ir jį perduoda. Ką rašote, ji niekada nesužino.</string>
 </resources>
 

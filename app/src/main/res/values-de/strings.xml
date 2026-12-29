@@ -246,7 +246,6 @@
     <string name="c06_model_absent">Kein Modell installiert. Tier 3 ist inaktiv, die Tastatur arbeitet wie gewohnt.</string>
     <string name="c06_model_download">1. Modell herunterladen (im Browser)</string>
     <string name="c06_model_import">2. Heruntergeladene Datei importieren</string>
-    <string name="c06_model_remove">Modell entfernen</string>
     <string name="c06_model_importing">Modell wird importiert …</string>
     <string name="c06_model_imported">Modell importiert.</string>
     <string name="c06_model_import_failed">Import fehlgeschlagen.</string>
@@ -623,7 +622,7 @@
     <string name="d673_show_original_summary">Vor einem korrigierten Wort steht das Original durchgestrichen.</string>
     <string name="d680_checksum_mismatch">Die Prüfsumme stimmt nicht: Das ist nicht die Datei, die AdaptKey erwartet. Sie kann beschädigt, veraltet oder manipuliert sein.</string>
     <string name="d680_import_anyway">Trotzdem importieren</string>
-    <string name="d679_get">Beziehen</string>
+    <string name="d679_get">Mit %1$s laden</string>
     <string name="d679_import_file">Datei importieren</string>
     <string name="d679_waiting">Warten auf die Download-App …</string>
     <string name="d679_installing">Wird installiert …</string>
@@ -635,10 +634,12 @@
     <string name="d679_retry">Erneut versuchen</string>
     <string name="d679_browser">Browser verwenden</string>
     <string name="d679_choose">Welche App soll herunterladen?</string>
-    <string name="d679_note">Jede Datei wird einmal heruntergeladen und funktioniert danach vollständig offline. Download-App: %1$s. AdaptKey selbst hat weiterhin keine Internet-Berechtigung.</string>
     <string name="d679_hint_title">Laden mit einem Tipp</string>
     <string name="d679_hint">Die optionale App Fetchling holt Sprachpakete und das Mini-LLM für AdaptKey. AdaptKey selbst bleibt ohne Internetzugriff.</string>
     <string name="d679_hint_view">Ansehen</string>
     <string name="d679_hint_decline">Nein, danke</string>
+    <string name="d701_update">Aktualisieren</string>
+    <string name="d701_info_title">AdaptKey bleibt offline</string>
+    <string name="d701_info">%1$s holt nur die gewünschte Datei und reicht sie weiter. Was du tippst, erfährt es nie.</string>
 </resources>
 

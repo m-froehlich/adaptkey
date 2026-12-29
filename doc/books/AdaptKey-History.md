@@ -36824,3 +36824,18 @@ der Chip bei 22 von 859 Tastendrücken (2,6 %). Von 48 häufigen englischen Wör
 **Grenze:** Mit drei Buchstaben wäre die Leiste nach einer groben Vorabrechnung deutlich unruhiger geworden; genau gemessen wurde das nicht.
 
 **Gerätebestätigung (2026-12-28):** Der Nutzer: "Das hat funktioniert."
+
+
+## §719 - D-701: Karte "AdaptKey bleibt offline" und Rollen der Buttons (1.6.33)
+
+**Anlass (Nutzer, 2026-12-29):** Mit Fetchling verschwand die Karte, und "Beziehen" sah aus, als lade AdaptKey selbst aus dem Internet. Der Satz
+zur fehlenden Internet-Berechtigung stand nur im Fließtext. Außerdem waren die Buttons kaum zu unterscheiden, und "Entfernen" war leicht
+versehentlich zu treffen.
+
+**Entscheidungen des Nutzers:** Kartentext "AdaptKey bleibt offline. Fetchling holt nur die gewünschte Datei und reicht sie weiter. Was du
+tippst, erfährt es nie."; Button "Mit Fetchling laden"; der Browser wird nirgends als unsicherer dargestellt.
+
+**Ersetzt den Entscheid vom 2026-11-28:** Der ausgegraute Button "Integriert" bei Englisch entfällt. Er sollte der Zeile Halt zwischen den
+Zeilen mit Buttons geben; inzwischen haben auch aktuelle Pakete keinen auffälligen Button mehr.
+
+**Dabei aufgefallen:** "Modell entfernen" löschte die 378 MB ohne Rückfrage. Jetzt fragt es nach, wie bei den Sprachpaketen.

@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Niciun model instalat. Nivelul 3 este inactiv; tastatura funcționează ca de obicei.</string>
     <string name="c06_model_download">1. Descarcă modelul (în browser)</string>
     <string name="c06_model_import">2. Importă fișierul descărcat</string>
-    <string name="c06_model_remove">Elimină modelul</string>
     <string name="c06_model_importing">Se importă modelul …</string>
     <string name="c06_model_imported">Model importat.</string>
     <string name="c06_model_import_failed">Importul a eșuat.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">În fața unui cuvânt corectat apare originalul tăiat.</string>
     <string name="d680_checksum_mismatch">Suma de control nu se potrivește: acesta nu este fișierul pe care îl așteaptă AdaptKey. Poate fi deteriorat, învechit sau manipulat.</string>
     <string name="d680_import_anyway">Importă oricum</string>
-    <string name="d679_get">Obține</string>
+    <string name="d679_get">Descarcă cu %1$s</string>
     <string name="d679_import_file">Importă un fișier</string>
     <string name="d679_waiting">Se așteaptă aplicația de descărcare …</string>
     <string name="d679_installing">Se instalează …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Încearcă din nou</string>
     <string name="d679_browser">Folosește browserul</string>
     <string name="d679_choose">Ce aplicație să descarce?</string>
-    <string name="d679_note">Fiecare fișier se descarcă o singură dată și apoi funcționează complet offline. Aplicație de descărcare: %1$s. AdaptKey însuși nu are în continuare permisiune pentru internet.</string>
     <string name="d679_hint_title">Descărcare cu o singură atingere</string>
     <string name="d679_hint">Aplicația opțională Fetchling descarcă pachete lingvistice și mini-LLM-ul pentru AdaptKey. AdaptKey însuși nu are în continuare acces la internet.</string>
     <string name="d679_hint_view">Vezi</string>
     <string name="d679_hint_decline">Nu, mulțumesc</string>
+    <string name="d701_update">Actualizează</string>
+    <string name="d701_info_title">AdaptKey rămâne offline</string>
+    <string name="d701_info">%1$s doar descarcă fișierul cerut și îl predă. Nu află niciodată ce scrii.</string>
 </resources>
 

@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Tidak ada model terpasang. Tingkat 3 tidak aktif; papan ketik berfungsi seperti biasa.</string>
     <string name="c06_model_download">1. Unduh model (di peramban)</string>
     <string name="c06_model_import">2. Impor berkas yang diunduh</string>
-    <string name="c06_model_remove">Hapus model</string>
     <string name="c06_model_importing">Mengimpor model …</string>
     <string name="c06_model_imported">Model diimpor.</string>
     <string name="c06_model_import_failed">Impor gagal.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Kata asli yang dicoret muncul di depan kata yang dikoreksi.</string>
     <string name="d680_checksum_mismatch">Checksum tidak cocok: ini bukan file yang diharapkan AdaptKey. File ini mungkin rusak, usang, atau dimanipulasi.</string>
     <string name="d680_import_anyway">Tetap impor</string>
-    <string name="d679_get">Dapatkan</string>
+    <string name="d679_get">Unduh dengan %1$s</string>
     <string name="d679_import_file">Impor file</string>
     <string name="d679_waiting">Menunggu aplikasi pengunduh …</string>
     <string name="d679_installing">Memasang …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Coba lagi</string>
     <string name="d679_browser">Gunakan browser</string>
     <string name="d679_choose">Aplikasi mana yang harus mengunduh?</string>
-    <string name="d679_note">Setiap file diunduh satu kali dan setelah itu berfungsi sepenuhnya offline. Aplikasi pengunduh: %1$s. AdaptKey sendiri tetap tidak memiliki izin internet.</string>
     <string name="d679_hint_title">Unduh dengan satu ketukan</string>
     <string name="d679_hint">Aplikasi opsional Fetchling mengunduh paket bahasa dan mini-LLM untuk AdaptKey. AdaptKey sendiri tetap tidak memiliki akses internet.</string>
     <string name="d679_hint_view">Lihat</string>
     <string name="d679_hint_decline">Tidak, terima kasih</string>
+    <string name="d701_update">Perbarui</string>
+    <string name="d701_info_title">AdaptKey tetap luring</string>
+    <string name="d701_info">%1$s hanya mengambil file yang diminta dan meneruskannya. Aplikasi itu tidak pernah tahu apa yang Anda ketik.</string>
 </resources>
 

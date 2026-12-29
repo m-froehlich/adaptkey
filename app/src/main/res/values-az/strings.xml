@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Model quraşdırılmayıb. Səviyyə 3 qeyri-aktivdir; klaviatura həmişəki kimi işləyir.</string>
     <string name="c06_model_download">1. Modeli yüklə (brauzerdə)</string>
     <string name="c06_model_import">2. Yüklənmiş faylı idxal et</string>
-    <string name="c06_model_remove">Modeli sil</string>
     <string name="c06_model_importing">Model idxal olunur …</string>
     <string name="c06_model_imported">Model idxal olundu.</string>
     <string name="c06_model_import_failed">İdxal alınmadı.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Düzəldilmiş sözün önündə orijinal üstündən xətt çəkilmiş görünür.</string>
     <string name="d680_checksum_mismatch">Yoxlama cəmi uyğun gəlmir: bu, AdaptKey-in gözlədiyi fayl deyil. Fayl zədələnmiş, köhnəlmiş və ya dəyişdirilmiş ola bilər.</string>
     <string name="d680_import_anyway">Yenə də idxal et</string>
-    <string name="d679_get">Əldə et</string>
+    <string name="d679_get">%1$s ilə yüklə</string>
     <string name="d679_import_file">Fayl idxal et</string>
     <string name="d679_waiting">Yükləmə tətbiqi gözlənilir …</string>
     <string name="d679_installing">Quraşdırılır …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Yenidən cəhd et</string>
     <string name="d679_browser">Brauzerdən istifadə et</string>
     <string name="d679_choose">Hansı tətbiq yükləsin?</string>
-    <string name="d679_note">Hər fayl bir dəfə yüklənir və sonra tamamilə oflayn işləyir. Yükləmə tətbiqi: %1$s. AdaptKey-in özünün yenə də internet icazəsi yoxdur.</string>
     <string name="d679_hint_title">Bir toxunuşla yükləmə</string>
     <string name="d679_hint">İstəyə bağlı Fetchling tətbiqi AdaptKey üçün dil paketlərini və mini-LLM-i yükləyir. AdaptKey-in özünün yenə də internetə çıxışı yoxdur.</string>
     <string name="d679_hint_view">Bax</string>
     <string name="d679_hint_decline">Xeyr, sağ olun</string>
+    <string name="d701_update">Yenilə</string>
+    <string name="d701_info_title">AdaptKey oflayn qalır</string>
+    <string name="d701_info">%1$s yalnız istənilən faylı gətirir və ötürür. Nə yazdığınızı heç vaxt bilmir.</string>
 </resources>
 

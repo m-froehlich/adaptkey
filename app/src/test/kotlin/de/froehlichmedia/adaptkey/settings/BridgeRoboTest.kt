@@ -14,7 +14,6 @@ import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.view.View
 import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
@@ -221,14 +220,14 @@ class BridgeRoboTest {
     fun theModelPageAsksForTheModel() {
         val activity = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()
         val button = activity.findViewById<Button>(R.id.tier3_download)
-        assertEquals(app.getString(R.string.d679_get), button.text)
+        assertEquals(label(R.string.d679_get), button.text)
         button.performClick()
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals(listOf(DownloadSources.MODEL.url to 0L), bridge.requests)
         assertEquals(app.getString(android.R.string.cancel), button.text)
         assertFalse(activity.findViewById<Button>(R.id.tier3_import).isEnabled)
         button.performClick()
-        assertEquals(app.getString(R.string.d679_get), button.text)
+        assertEquals(label(R.string.d679_get), button.text)
     }
     
     @Test
@@ -238,6 +237,7 @@ class BridgeRoboTest {
         assertNotNull(button(activity, R.string.d280_download))
         assertNotNull(button(activity, R.string.d280_import))
         assertNull(button(activity, R.string.d679_get))
+        assertEquals(View.GONE, info(activity).visibility)
         val model = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()
         assertEquals(app.getString(R.string.c06_model_download), model.findViewById<Button>(R.id.tier3_download).text)
         assertEquals(View.VISIBLE, model.findViewById<Button>(R.id.tier3_download).visibility)
@@ -269,9 +269,25 @@ class BridgeRoboTest {
     }
     
     @Test
-    fun withABridgeThereIsNoCard() {
-        assertEquals(View.GONE, hint(open()).visibility)
-        assertEquals(View.GONE, hint(Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()).visibility)
+    fun withABridgeAnotherCardTellsWhoDownloads() {
+        for (activity in listOf(open(), openModelPage())) {
+            assertEquals(View.GONE, hint(activity).visibility)
+            assertEquals(View.VISIBLE, info(activity).visibility)
+            val text = activity.findViewById<TextView>(R.id.bridge_info_text).text.toString()
+            assertEquals(app.getString(R.string.d701_info, component.packageName), text)
+        }
+        // These speak of the browser.
+        assertEquals(View.GONE, open().findViewById<View>(R.id.language_packs_intro).visibility)
+        assertEquals(View.GONE, openModelPage().findViewById<View>(R.id.tier3_privacy).visibility)
+    }
+    
+    @Test
+    fun anOutdatedPackIsUpdatedThroughTheBridge() {
+        InstalledLanguagesStore.add(app, Language.SWAHILI, 0)
+        val activity = open()
+        assertNull(button(activity, R.string.d679_get))
+        tap(activity, R.string.d701_update)
+        assertEquals(listOf(swahili.url to 0L), bridge.requests)
     }
     
     @Test
@@ -283,6 +299,7 @@ class BridgeRoboTest {
         installBridge()
         page.restart().start().resume()
         assertEquals(View.GONE, hint(page.get()).visibility)
+        assertEquals(View.VISIBLE, info(page.get()).visibility)
     }
     
     @Test
@@ -296,6 +313,13 @@ class BridgeRoboTest {
     
     private fun hint(activity: Activity): View = activity.findViewById(R.id.bridge_hint)
     
+    private fun info(activity: Activity): View = activity.findViewById(R.id.bridge_info)
+    
+    private fun openModelPage(): Tier3ModelActivity = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()
+    
+    /** The text of a button; the fake bridge has no label, so its package name stands for it. */
+    private fun label(text: Int): String = if (text == R.string.d679_get) app.getString(text, component.packageName) else app.getString(text)
+    
     private fun open(): LanguagePacksActivity = Robolectric.buildActivity(LanguagePacksActivity::class.java).setup().get()
     
     private fun temporary(bytes: ByteArray): File = File.createTempFile("bridge", null, app.cacheDir).apply { writeBytes(bytes) }
@@ -308,10 +332,7 @@ class BridgeRoboTest {
     
     /** The button with this text in the row for Swahili. */
     private fun button(activity: Activity, text: Int): Button? {
-        val container = activity.findViewById<LinearLayout>(R.id.language_packs_container)
-        val row = (0 until container.childCount).map { container.getChildAt(it) as LinearLayout }
-            .first { (it.getChildAt(0) as TextView).text.contains(Language.SWAHILI.endonym) }
-        return (0 until row.childCount).map { row.getChildAt(it) }.filterIsInstance<Button>().find { it.text == activity.getString(text) }
+        return packRow(activity, Language.SWAHILI).buttons().find { it.text.toString() == label(text) }
     }
     
     private fun tap(activity: Activity, text: Int) {

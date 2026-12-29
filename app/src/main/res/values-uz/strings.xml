@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Model o‘rnatilmagan. 3-daraja nofaol; klaviatura odatdagidek ishlaydi.</string>
     <string name="c06_model_download">1. Modelni yuklab olish (brauzerda)</string>
     <string name="c06_model_import">2. Yuklab olingan faylni import qilish</string>
-    <string name="c06_model_remove">Modelni o‘chirish</string>
     <string name="c06_model_importing">Model import qilinmoqda …</string>
     <string name="c06_model_imported">Model import qilindi.</string>
     <string name="c06_model_import_failed">Import amalga oshmadi.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Tuzatilgan so‘z oldida asl so‘z ustidan chizilgan holda turadi.</string>
     <string name="d680_checksum_mismatch">Nazorat summasi mos kelmadi: bu AdaptKey kutgan fayl emas. U shikastlangan, eskirgan yoki oʻzgartirilgan boʻlishi mumkin.</string>
     <string name="d680_import_anyway">Baribir import qilish</string>
-    <string name="d679_get">Olish</string>
+    <string name="d679_get">%1$s bilan yuklab olish</string>
     <string name="d679_import_file">Faylni import qilish</string>
     <string name="d679_waiting">Yuklab olish ilovasi kutilmoqda …</string>
     <string name="d679_installing">Oʻrnatilmoqda …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Qayta urinish</string>
     <string name="d679_browser">Brauzerdan foydalanish</string>
     <string name="d679_choose">Qaysi ilova yuklab olsin?</string>
-    <string name="d679_note">Har bir fayl bir marta yuklab olinadi va keyin toʻliq oflayn ishlaydi. Yuklab olish ilovasi: %1$s. AdaptKeyning oʻzida hamon internet ruxsati yoʻq.</string>
     <string name="d679_hint_title">Bir teginish bilan yuklab olish</string>
     <string name="d679_hint">Ixtiyoriy Fetchling ilovasi AdaptKey uchun til paketlari va mini-LLMni yuklab oladi. AdaptKeyning oʻzida hamon internetga kirish imkoni yoʻq.</string>
     <string name="d679_hint_view">Koʻrish</string>
     <string name="d679_hint_decline">Yoʻq, rahmat</string>
+    <string name="d701_update">Yangilash</string>
+    <string name="d701_info_title">AdaptKey oflayn qoladi</string>
+    <string name="d701_info">%1$s faqat soʻralgan faylni olib keladi va uzatadi. Nima yozayotganingizni hech qachon bilmaydi.</string>
 </resources>
 

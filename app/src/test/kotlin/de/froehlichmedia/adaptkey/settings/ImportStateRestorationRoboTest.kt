@@ -7,14 +7,12 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.TextView
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.language.Language
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
-import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -100,41 +98,19 @@ class ImportStateRestorationRoboTest {
     }
 
     /**
-     * The Romanian pack row's Import button ([LanguagePacksActivity.buildRow] always adds it as the
-     * row's last child), located by the heading's endonym so the pinned language code is exact.
+     * The Romanian pack row's Import button (the row's last button), located by the heading's endonym so the pinned language code is exact.
      */
     private fun importButtonForRomanian(activity: LanguagePacksActivity): Button {
-        val container = activity.findViewById<LinearLayout>(R.id.language_packs_container)
-        for (i in 0 until container.childCount) {
-            val row = container.getChildAt(i) as LinearLayout
-            val heading = row.getChildAt(0) as TextView
-            if (heading.text.contains(Language.ROMANIAN.endonym)) {
-                val last = row.getChildAt(row.childCount - 1)
-                if (last is Button && last.text.toString() == activity.getString(R.string.d280_import)) {
-                    return last
-                }
-            }
-        }
-        fail("no Romanian pack row with an Import button found")
-        throw IllegalStateException("unreachable")
+        val importText = activity.getString(R.string.d280_import)
+        return packRow(activity, Language.ROMANIAN).buttons().last { it.text.toString() == importText }
     }
 
     /**
-     * The first pack row's Import button ([LanguagePacksActivity.buildRow] always adds it as the row's
-     * last child; the built-in English row has none and is skipped by the text match) - used where the
+     * The first pack row's Import button (the row's last button; the built-in English row has none and is skipped by the text match) - used where the
      * pinned language itself is irrelevant.
      */
     private fun firstImportButton(activity: LanguagePacksActivity): Button {
-        val container = activity.findViewById<LinearLayout>(R.id.language_packs_container)
         val importText = activity.getString(R.string.d280_import)
-        for (i in 0 until container.childCount) {
-            val row = container.getChildAt(i) as LinearLayout
-            val last = row.getChildAt(row.childCount - 1)
-            if (last is Button && last.text.toString() == importText && last.isEnabled) {
-                return last
-            }
-        }
-        fail("no pack row with an enabled Import button found")
-        throw IllegalStateException("unreachable")
+        return activity.findViewById<View>(R.id.language_packs_container).buttons().first { it.text.toString() == importText && it.isEnabled }
     }
 }

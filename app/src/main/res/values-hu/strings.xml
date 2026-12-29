@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Nincs telepített modell. A 3. szint inaktív; a billentyűzet a megszokott módon működik.</string>
     <string name="c06_model_download">1. A modell letöltése (a böngészőben)</string>
     <string name="c06_model_import">2. A letöltött fájl importálása</string>
-    <string name="c06_model_remove">Modell eltávolítása</string>
     <string name="c06_model_importing">Modell importálása …</string>
     <string name="c06_model_imported">Modell importálva.</string>
     <string name="c06_model_import_failed">Az importálás sikertelen.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">A javított szó előtt áthúzva áll az eredeti.</string>
     <string name="d680_checksum_mismatch">Az ellenőrző összeg nem egyezik: ez nem az a fájl, amelyet az AdaptKey vár. Lehet sérült, elavult vagy manipulált.</string>
     <string name="d680_import_anyway">Importálás mégis</string>
-    <string name="d679_get">Letöltés</string>
+    <string name="d679_get">Letöltés ezzel: %1$s</string>
     <string name="d679_import_file">Fájl importálása</string>
     <string name="d679_waiting">Várakozás a letöltőalkalmazásra …</string>
     <string name="d679_installing">Telepítés …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Újra</string>
     <string name="d679_browser">Böngésző használata</string>
     <string name="d679_choose">Melyik alkalmazás töltse le?</string>
-    <string name="d679_note">Minden fájl egyszer töltődik le, utána teljesen offline működik. Letöltőalkalmazás: %1$s. Magának az AdaptKeynek továbbra sincs internetengedélye.</string>
     <string name="d679_hint_title">Letöltés egy koppintással</string>
     <string name="d679_hint">A nem kötelező Fetchling alkalmazás letölti a nyelvcsomagokat és a mini-LLM-et az AdaptKey számára. Magának az AdaptKeynek továbbra sincs internet-hozzáférése.</string>
     <string name="d679_hint_view">Megtekintés</string>
     <string name="d679_hint_decline">Nem, köszönöm</string>
+    <string name="d701_update">Frissítés</string>
+    <string name="d701_info_title">Az AdaptKey offline marad</string>
+    <string name="d701_info">A(z) %1$s csak a kért fájlt tölti le, és továbbadja. Soha nem tudja meg, mit gépelsz.</string>
 </resources>
 

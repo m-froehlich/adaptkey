@@ -10,6 +10,7 @@ import android.content.Intent
 import android.net.Uri
 import android.text.format.Formatter
 import android.view.View
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -42,14 +43,19 @@ internal object BridgeUi {
     }
     
     /**
-     * Shows the card that points to Fetchling, unless there is a bridge or the user has declined it on either page.
+     * Shows the card that fits: with a bridge the one that tells who downloads (D-701), otherwise the one that points to Fetchling,
+     * unless the user has declined that on either page.
      *
-     * @param activity the visible page, whose layout includes `view_bridge_hint`
-     * @param hasBridge whether a bridge is installed
+     * @param activity the visible page, whose layout includes `view_bridge_hint` and `view_bridge_info`
+     * @param bridgeName the result of [installedName]
      */
-    fun updateHint(activity: AppCompatActivity, hasBridge: Boolean) {
+    fun updateCards(activity: AppCompatActivity, bridgeName: String?) {
+        activity.findViewById<View>(R.id.bridge_info).isVisible = bridgeName != null
+        if (bridgeName != null) {
+            activity.findViewById<TextView>(R.id.bridge_info_text).text = activity.getString(R.string.d701_info, bridgeName)
+        }
         val hint = activity.findViewById<View>(R.id.bridge_hint)
-        hint.isVisible = !hasBridge && !prefs(activity).getBoolean(KEY_HINT_DECLINED, false)
+        hint.isVisible = bridgeName == null && !prefs(activity).getBoolean(KEY_HINT_DECLINED, false)
         activity.findViewById<View>(R.id.bridge_hint_view).setOnClickListener { openFetchlingPage(activity) }
         activity.findViewById<View>(R.id.bridge_hint_decline).setOnClickListener {
             prefs(activity).edit().putBoolean(KEY_HINT_DECLINED, true).apply()
@@ -59,11 +65,11 @@ internal object BridgeUi {
     
     /**
      * @param activity the visible page
-     * @return the line that tells through which app the downloads run, or null without a bridge
+     * @return the name of the app the downloads run through, several names if there is a choice, or null without a bridge
      */
-    fun note(activity: AppCompatActivity): String? {
+    fun installedName(activity: AppCompatActivity): String? {
         val bridges = BridgeClient.findBridges(activity)
-        return if (bridges.isEmpty()) null else activity.getString(R.string.d679_note, bridges.joinToString(", ") { name(activity, it) })
+        return if (bridges.isEmpty()) null else bridges.joinToString(" / ") { name(activity, it) }
     }
     
     private fun name(activity: AppCompatActivity, bridge: ComponentName): CharSequence = runCatching {

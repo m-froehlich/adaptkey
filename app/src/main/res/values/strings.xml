@@ -300,7 +300,6 @@
     <string name="c06_model_absent">No model installed. Tier 3 is inactive; the keyboard works as usual.</string>
     <string name="c06_model_download">1. Download the model (in the browser)</string>
     <string name="c06_model_import">2. Import the downloaded file</string>
-    <string name="c06_model_remove">Remove model</string>
     <string name="c06_model_importing">Importing model …</string>
     <string name="c06_model_imported">Model imported.</string>
     <string name="c06_model_import_failed">Import failed.</string>
@@ -679,7 +678,7 @@
     <string name="d673_show_original_summary">A corrected word has the original struck through in front of it.</string>
     <string name="d680_checksum_mismatch">The checksum does not match: this file is not the one AdaptKey expects. It may be damaged, outdated or manipulated.</string>
     <string name="d680_import_anyway">Import anyway</string>
-    <string name="d679_get">Get</string>
+    <string name="d679_get">Get with %1$s</string>
     <string name="d679_import_file">Import a file</string>
     <string name="d679_waiting">Waiting for the download app …</string>
     <string name="d679_installing">Installing …</string>
@@ -691,10 +690,12 @@
     <string name="d679_retry">Try again</string>
     <string name="d679_browser">Use the browser</string>
     <string name="d679_choose">Which app should download?</string>
-    <string name="d679_note">Each file is downloaded once and then works fully offline. Download app: %1$s. AdaptKey itself still has no internet permission.</string>
     <string name="d679_hint_title">Downloads with one tap</string>
     <string name="d679_hint">The optional app Fetchling downloads language packs and the mini-LLM for AdaptKey. AdaptKey itself still has no internet access.</string>
     <string name="d679_hint_view">View</string>
     <string name="d679_hint_decline">No, thanks</string>
+    <string name="d701_update">Update</string>
+    <string name="d701_info_title">AdaptKey stays offline</string>
+    <string name="d701_info">%1$s only fetches the requested file and passes it on. It never learns what you type.</string>
 </resources>
 

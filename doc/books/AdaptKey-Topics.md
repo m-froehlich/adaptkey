@@ -835,4 +835,6 @@ Conventions:
 
 | D-700 | Email Addresses in Ordinary Fields | an `@` typed directly behind a word starts address handling for that token in every text field: no autocorrect, learning, automatic capital or automatic space; damage done before the `@` is repaired at the start of a single-line field, and saved addresses are offered | ← User proposal 2026-12-28, plan `inline-email-addresses.md` |
 
-**Next free number: D-701.** (Highest assigned: D-700.)
+| D-701 | Download Card and Button Roles | with a download bridge, a card on the pages for language packs and the mini-LLM tells that AdaptKey stays offline and the bridge only fetches the file; the look of each button tells what it does, removing is small, red and set apart, and removing the model asks first | ← User request 2026-12-29 |
+
+**Next free number: D-702.** (Highest assigned: D-701.)

@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Není nainstalován žádný model. Úroveň 3 je neaktivní; klávesnice funguje jako obvykle.</string>
     <string name="c06_model_download">1. Stáhnout model (v prohlížeči)</string>
     <string name="c06_model_import">2. Importovat stažený soubor</string>
-    <string name="c06_model_remove">Odebrat model</string>
     <string name="c06_model_importing">Importuje se model …</string>
     <string name="c06_model_imported">Model importován.</string>
     <string name="c06_model_import_failed">Import se nezdařil.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Před opraveným slovem stojí přeškrtnutý originál.</string>
     <string name="d680_checksum_mismatch">Kontrolní součet nesouhlasí: tento soubor není ten, který AdaptKey očekává. Může být poškozený, zastaralý nebo zmanipulovaný.</string>
     <string name="d680_import_anyway">Přesto importovat</string>
-    <string name="d679_get">Získat</string>
+    <string name="d679_get">Stáhnout přes %1$s</string>
     <string name="d679_import_file">Importovat soubor</string>
     <string name="d679_waiting">Čeká se na aplikaci pro stahování …</string>
     <string name="d679_installing">Instaluje se …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Zkusit znovu</string>
     <string name="d679_browser">Použít prohlížeč</string>
     <string name="d679_choose">Která aplikace má stahovat?</string>
-    <string name="d679_note">Každý soubor se stáhne jednou a pak funguje zcela offline. Aplikace pro stahování: %1$s. Samotný AdaptKey stále nemá oprávnění k internetu.</string>
     <string name="d679_hint_title">Stahování jedním klepnutím</string>
     <string name="d679_hint">Volitelná aplikace Fetchling stahuje jazykové balíčky a mini-LLM pro AdaptKey. Samotný AdaptKey stále nemá přístup k internetu.</string>
     <string name="d679_hint_view">Zobrazit</string>
     <string name="d679_hint_decline">Ne, děkuji</string>
+    <string name="d701_update">Aktualizovat</string>
+    <string name="d701_info_title">AdaptKey zůstává offline</string>
+    <string name="d701_info">%1$s jen stáhne požadovaný soubor a předá ho dál. Co píšeš, se nikdy nedozví.</string>
 </resources>
 

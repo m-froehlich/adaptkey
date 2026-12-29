@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Tiada model dipasang. Peringkat 3 tidak aktif; papan kekunci berfungsi seperti biasa.</string>
     <string name="c06_model_download">1. Muat turun model (dalam pelayar)</string>
     <string name="c06_model_import">2. Import fail yang dimuat turun</string>
-    <string name="c06_model_remove">Alih keluar model</string>
     <string name="c06_model_importing">Mengimport model …</string>
     <string name="c06_model_imported">Model diimport.</string>
     <string name="c06_model_import_failed">Import gagal.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Perkataan asal yang dipotong dipaparkan di hadapan perkataan yang dibetulkan.</string>
     <string name="d680_checksum_mismatch">Checksum tidak sepadan: ini bukan fail yang dijangka oleh AdaptKey. Fail ini mungkin rosak, lapuk atau dimanipulasi.</string>
     <string name="d680_import_anyway">Import juga</string>
-    <string name="d679_get">Dapatkan</string>
+    <string name="d679_get">Muat turun dengan %1$s</string>
     <string name="d679_import_file">Import fail</string>
     <string name="d679_waiting">Menunggu aplikasi muat turun …</string>
     <string name="d679_installing">Memasang …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Cuba lagi</string>
     <string name="d679_browser">Guna pelayar</string>
     <string name="d679_choose">Aplikasi mana yang patut memuat turun?</string>
-    <string name="d679_note">Setiap fail dimuat turun sekali dan selepas itu berfungsi sepenuhnya di luar talian. Aplikasi muat turun: %1$s. AdaptKey sendiri masih tiada kebenaran internet.</string>
     <string name="d679_hint_title">Muat turun dengan satu ketikan</string>
     <string name="d679_hint">Aplikasi pilihan Fetchling memuat turun pakej bahasa dan mini-LLM untuk AdaptKey. AdaptKey sendiri masih tiada akses internet.</string>
     <string name="d679_hint_view">Lihat</string>
     <string name="d679_hint_decline">Tidak, terima kasih</string>
+    <string name="d701_update">Kemas kini</string>
+    <string name="d701_info_title">AdaptKey kekal luar talian</string>
+    <string name="d701_info">%1$s hanya mengambil fail yang diminta dan menyerahkannya. Aplikasi itu tidak pernah tahu apa yang anda taip.</string>
 </resources>
 

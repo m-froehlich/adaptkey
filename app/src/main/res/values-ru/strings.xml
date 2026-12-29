@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Модель не установлена. Уровень 3 неактивен; клавиатура работает как обычно.</string>
     <string name="c06_model_download">1. Скачать модель (в браузере)</string>
     <string name="c06_model_import">2. Импортировать скачанный файл</string>
-    <string name="c06_model_remove">Удалить модель</string>
     <string name="c06_model_importing">Импорт модели …</string>
     <string name="c06_model_imported">Модель импортирована.</string>
     <string name="c06_model_import_failed">Не удалось импортировать.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Перед исправленным словом стоит зачёркнутый оригинал.</string>
     <string name="d680_checksum_mismatch">Контрольная сумма не совпадает: это не тот файл, который ожидает AdaptKey. Он может быть повреждён, устаревшим или подменённым.</string>
     <string name="d680_import_anyway">Всё равно импортировать</string>
-    <string name="d679_get">Получить</string>
+    <string name="d679_get">Скачать через %1$s</string>
     <string name="d679_import_file">Импортировать файл</string>
     <string name="d679_waiting">Ожидание приложения для загрузки …</string>
     <string name="d679_installing">Установка …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Повторить</string>
     <string name="d679_browser">Использовать браузер</string>
     <string name="d679_choose">Какое приложение должно загружать?</string>
-    <string name="d679_note">Каждый файл загружается один раз и затем работает полностью офлайн. Приложение для загрузки: %1$s. У самого AdaptKey по-прежнему нет разрешения на доступ в интернет.</string>
     <string name="d679_hint_title">Загрузка одним касанием</string>
     <string name="d679_hint">Необязательное приложение Fetchling загружает языковые пакеты и мини-LLM для AdaptKey. У самого AdaptKey по-прежнему нет доступа в интернет.</string>
     <string name="d679_hint_view">Посмотреть</string>
     <string name="d679_hint_decline">Нет, спасибо</string>
+    <string name="d701_update">Обновить</string>
+    <string name="d701_info_title">AdaptKey остаётся офлайн</string>
+    <string name="d701_info">%1$s только загружает нужный файл и передаёт его. Что вы печатаете, оно никогда не узнаёт.</string>
 </resources>
 

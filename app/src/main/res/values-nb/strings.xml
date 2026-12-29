@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Ingen modell installert. Nivå 3 er inaktivt; tastaturet fungerer som vanlig.</string>
     <string name="c06_model_download">1. Last ned modellen (i nettleseren)</string>
     <string name="c06_model_import">2. Importer den nedlastede filen</string>
-    <string name="c06_model_remove">Fjern modell</string>
     <string name="c06_model_importing">Importerer modellen …</string>
     <string name="c06_model_imported">Modell importert.</string>
     <string name="c06_model_import_failed">Importen mislyktes.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Foran et rettet ord står originalen gjennomstreket.</string>
     <string name="d680_checksum_mismatch">Kontrollsummen stemmer ikke: Dette er ikke filen AdaptKey forventer. Den kan være skadet, utdatert eller manipulert.</string>
     <string name="d680_import_anyway">Importer likevel</string>
-    <string name="d679_get">Hent</string>
+    <string name="d679_get">Last ned med %1$s</string>
     <string name="d679_import_file">Importer en fil</string>
     <string name="d679_waiting">Venter på nedlastingsappen …</string>
     <string name="d679_installing">Installerer …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Prøv igjen</string>
     <string name="d679_browser">Bruk nettleseren</string>
     <string name="d679_choose">Hvilken app skal laste ned?</string>
-    <string name="d679_note">Hver fil lastes ned én gang og fungerer deretter helt uten nett. Nedlastingsapp: %1$s. AdaptKey selv har fortsatt ingen internettillatelse.</string>
     <string name="d679_hint_title">Last ned med ett trykk</string>
     <string name="d679_hint">Den valgfrie appen Fetchling laster ned språkpakker og mini-LLM-en for AdaptKey. AdaptKey selv har fortsatt ingen internettilgang.</string>
     <string name="d679_hint_view">Vis</string>
     <string name="d679_hint_decline">Nei takk</string>
+    <string name="d701_update">Oppdater</string>
+    <string name="d701_info_title">AdaptKey forblir frakoblet</string>
+    <string name="d701_info">%1$s henter bare den ønskede filen og gir den videre. Den får aldri vite hva du skriver.</string>
 </resources>
 

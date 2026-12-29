@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Nema instaliranog modela. Razina 3 je neaktivna; tipkovnica radi kao i obično.</string>
     <string name="c06_model_download">1. Preuzmi model (u pregledniku)</string>
     <string name="c06_model_import">2. Uvezi preuzetu datoteku</string>
-    <string name="c06_model_remove">Ukloni model</string>
     <string name="c06_model_importing">Uvoz modela …</string>
     <string name="c06_model_imported">Model uvezen.</string>
     <string name="c06_model_import_failed">Uvoz nije uspio.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Ispred ispravljene riječi stoji precrtani izvornik.</string>
     <string name="d680_checksum_mismatch">Kontrolni zbroj se ne podudara: ovo nije datoteka koju AdaptKey očekuje. Može biti oštećena, zastarjela ili izmijenjena.</string>
     <string name="d680_import_anyway">Ipak uvezi</string>
-    <string name="d679_get">Dohvati</string>
+    <string name="d679_get">Preuzmi putem %1$s</string>
     <string name="d679_import_file">Uvezi datoteku</string>
     <string name="d679_waiting">Čeka se aplikacija za preuzimanje …</string>
     <string name="d679_installing">Instaliranje …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Pokušaj ponovno</string>
     <string name="d679_browser">Koristi preglednik</string>
     <string name="d679_choose">Koja aplikacija treba preuzeti?</string>
-    <string name="d679_note">Svaka se datoteka preuzima jednom i zatim radi potpuno izvanmrežno. Aplikacija za preuzimanje: %1$s. Sam AdaptKey i dalje nema dopuštenje za internet.</string>
     <string name="d679_hint_title">Preuzimanje jednim dodirom</string>
     <string name="d679_hint">Neobavezna aplikacija Fetchling preuzima jezične pakete i mini-LLM za AdaptKey. Sam AdaptKey i dalje nema pristup internetu.</string>
     <string name="d679_hint_view">Prikaži</string>
     <string name="d679_hint_decline">Ne, hvala</string>
+    <string name="d701_update">Ažuriraj</string>
+    <string name="d701_info_title">AdaptKey ostaje izvan mreže</string>
+    <string name="d701_info">%1$s samo preuzima traženu datoteku i prosljeđuje je. Nikada ne saznaje što tipkaš.</string>
 </resources>
 

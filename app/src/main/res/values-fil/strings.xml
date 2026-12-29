@@ -222,7 +222,6 @@
     <string name="c06_model_absent">Walang naka-install na model. Hindi aktibo ang tier 3; gumagana ang keyboard gaya ng dati.</string>
     <string name="c06_model_download">1. I-download ang model (sa browser)</string>
     <string name="c06_model_import">2. I-import ang na-download na file</string>
-    <string name="c06_model_remove">Alisin ang model</string>
     <string name="c06_model_importing">Ini-import ang model …</string>
     <string name="c06_model_imported">Na-import ang model.</string>
     <string name="c06_model_import_failed">Nabigo ang pag-import.</string>
@@ -561,7 +560,7 @@
     <string name="d673_show_original_summary">Nakasulat nang may guhit ang orihinal bago ang naiwastong salita.</string>
     <string name="d680_checksum_mismatch">Hindi tugma ang checksum: hindi ito ang file na inaasahan ng AdaptKey. Maaaring sira, luma o minanipula ito.</string>
     <string name="d680_import_anyway">I-import pa rin</string>
-    <string name="d679_get">Kunin</string>
+    <string name="d679_get">I-download gamit ang %1$s</string>
     <string name="d679_import_file">Mag-import ng file</string>
     <string name="d679_waiting">Hinihintay ang download app …</string>
     <string name="d679_installing">Ini-install …</string>
@@ -573,10 +572,12 @@
     <string name="d679_retry">Subukan muli</string>
     <string name="d679_browser">Gamitin ang browser</string>
     <string name="d679_choose">Aling app ang dapat mag-download?</string>
-    <string name="d679_note">Isang beses lang dina-download ang bawat file at pagkatapos ay ganap nang gumagana offline. Download app: %1$s. Wala pa ring pahintulot sa internet ang AdaptKey mismo.</string>
     <string name="d679_hint_title">Pag-download sa isang tap</string>
     <string name="d679_hint">Ang opsyonal na app na Fetchling ang nagda-download ng mga language pack at ng mini-LLM para sa AdaptKey. Wala pa ring access sa internet ang AdaptKey mismo.</string>
     <string name="d679_hint_view">Tingnan</string>
     <string name="d679_hint_decline">Hindi, salamat</string>
+    <string name="d701_update">I-update</string>
+    <string name="d701_info_title">Nananatiling offline ang AdaptKey</string>
+    <string name="d701_info">Kinukuha lang ng %1$s ang hiniling na file at ipinapasa ito. Hindi nito kailanman nalalaman ang tina-type mo.</string>
 </resources>
 
