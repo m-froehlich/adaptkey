@@ -7,6 +7,7 @@
 #   python build_pack.py --add-emoji <code> <version> [<target.zip>]     same target
 #
 # --add-emoji takes the hosted archive as it is and only adds or replaces emoji.tsv, so that no dictionary can change by accident.
+# A test pack may keep the hosted version: its higher data level makes it an update, and the final pack is still newer.
 #
 # The word pairs are cleaned on the way (the checks of quality_gate.py: a word that is not in the dictionary, no letters, foreign
 # pairs), so the large bigram.tsv files need not be committed again. A test pack needs a higher version than the installed one.
@@ -60,7 +61,8 @@ def add_emoji(code, version, target):
     with zipfile.ZipFile(HOSTED / f"adaptkey-lang-{code}.zip") as hosted, \
             zipfile.ZipFile(staged, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as pack:
         old_version = int(hosted.read("version.txt").split()[0])
-        if version <= old_version or "forms.tsv" not in hosted.namelist():
+        lowest = old_version + 1 if target.resolve().parent == HOSTED.resolve() else old_version
+        if version < lowest or "forms.tsv" not in hosted.namelist():
             sys.exit(f"{code}: the hosted pack has version {old_version}, or it has no word forms")
         for entry in hosted.infolist():
             if entry.filename not in ("version.txt", "emoji.tsv"):
