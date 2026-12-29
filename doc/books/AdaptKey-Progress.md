@@ -801,7 +801,7 @@ its note lives under Older Rounds). Never read this section in full - locate per
   `resolveKey` in `AdaptKeyboardView` asks it after the touch model. `MistapCorrectionTracker` finds a mistap that is corrected at once,
   `OffsetModel.unrecord` takes it back. Setting text changed in 32 locales, no new settings. Tests: `StickyBackspaceZoneTest`,
   `StickyBackspaceRoboTest`, `MistapCorrectionTrackerTest`. Plan `apostrophe-and-sticky-backspace.md`, Spec L-04 and T-03.
-- **D-682 [Emoji Chips In The Suggestion Bar] - RESOLVED (§723, 1.6.37), device-confirmed 2026-12-29 with a German test pack:** `emoji/EmojiChipWords.kt` finds the emoji
+- **D-682 [Emoji Chips In The Suggestion Bar] - RESOLVED (§724, 1.6.37), device-confirmed 2026-12-29 with a German test pack:** `emoji/EmojiChipWords.kt` finds the emoji
   of a typed or finished word, `suggestion/EmojiReplacement.kt` decides about Backspace, `suggestion/EmojiChipPlacement.kt` places it, `AdaptKeyService.withEmojiChip` holds the conditions. The lists are
   `dictionaries/<code>/emoji_chips.tsv`; only German and English are written by hand, the others come from one-word CLDR names plus
   30 everyday words, with ambiguous words struck out, and are not reviewed by native speakers. They ship with the packs of D-703.

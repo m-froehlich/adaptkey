@@ -36911,3 +36911,30 @@ in einer Runde, damit niemand jedes Paket zweimal lädt. Die Wörterbücher in d
 
 **Abnahme:** Der Nutzer hat die deutschen und englischen Suchwörter und Chip-Wörter freigegeben und Suche und Chips auf dem Gerät bestätigt, die Suche mit
 Testpaketen für Deutsch und Spanisch. Die Wörter der übrigen Sprachen hat kein Muttersprachler geprüft.
+
+## §724 - D-682: Emoji-Chips in der Vorschlagsleiste (1.6.37)
+
+**Anlass:** Die Zeile "Emoji chips in the suggestion bar" der Gap-Analyse, also Gleichstand mit Gboard und SwiftKey. Ein Nutzerwunsch dazu lag
+nicht vor. Der Plan vom 2026-12-23 wurde am 2026-12-29 mit dem Nutzer neu gefasst.
+
+**Warum neu gefasst:** Der erste Entwurf schlug das getippte Wort in den Suchbegriffen der Emoji-Suche nach. Gemessen hätten damit rund 15 % der
+Wörter in deutschem Text einen Chip bekommen, darunter "die" 🎲, "war" 🥷 und "hat" 🤠, während "Grüße" gar keinen Treffer hatte. Suchbegriffe
+sollen etwas finden, Chip-Wörter müssen eindeutig sein. Deshalb gibt es eigene, kurze Listen mit genau einem Emoji pro Wort.
+
+**Umsetzung:** Ein Chip an dritter Stelle, nur für die aktive Sprache, im Hautton des Panels. Die Listen (`dictionaries/<code>/emoji_chips.tsv`)
+kommen mit der `emoji.tsv` der Sprachpakete aus D-703; Englisch ist eingebaut. Deutsch (484) und Englisch (418) sind von Hand geschrieben und vom
+Nutzer freigegeben. Die anderen 30 Listen (176 bis 295 Wörter) bestehen aus rund 30 Alltagswörtern und eindeutigen CLDR-Namen; Mehrdeutiges wie
+serbisch "тако", dänisch "får" oder finnisch "voi" wurde gestrichen. Muttersprachler haben sie nicht geprüft. Der Nutzer wollte alle Sprachen
+sofort, damit niemand die Pakete zweimal laden muss.
+
+**Ersetzen oder anhängen (Vorschlag des Nutzers nach dem ersten Gerätetest):** Zuerst behielt der Tap das Wort immer. Jetzt entscheidet das
+Leerzeichen: davor ersetzt das Emoji das Wort, direkt dahinter wird es angehängt. Das löst den Streit zwischen beiden Varianten, und auch ein aus
+der Leiste übernommenes Wort bekommt so seinen Chip. Backspace holt ein ersetztes Wort zurück, einfach oder doppelt wie bei der Autokorrektur
+(D-348).
+
+**Kein Chip beim ersten Gerätetest:** Auf dem Handy lag noch das Testpaket 81 ohne Chip-Wörter. Seitdem nennt das Log beim Laden die Sprache und
+die Zahl der Wörter (`emojiChips: language=… words=…`).
+
+**Gerätebestätigung (2026-12-29):** Der Nutzer: "Das neue Chip-Verhalten klappt." Getestet wurde mit dem deutschen Testpaket 82.
+
+**Bekannte Grenze:** Nur die gelisteten Wortformen zählen. In Sprachen mit vielen Endungen wie Finnisch oder Türkisch kommt der Chip daher seltener.

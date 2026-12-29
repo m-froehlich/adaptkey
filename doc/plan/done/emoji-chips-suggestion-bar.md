@@ -2,7 +2,7 @@
 
 **Status: DONE — created 2026-12-23, revised 2026-12-29 after a check against the bundled data and the code. On the
 user's Go of the same day the lists of all languages, the app code and the tests were written, and the user confirmed the chips on the device,
-including the rule of decision 4, and approved the German and the English list. Released with the packs of `multilingual-emoji-search.md` in version 1.6.37 (`AdaptKey-History.md`, §723).**
+including the rule of decision 4, and approved the German and the English list. Released with the packs of `multilingual-emoji-search.md` in version 1.6.37 (`AdaptKey-History.md`, §724).**
 
 Origin: the Tier-2 row "Emoji chips in the suggestion bar" in `doc/analysis/feature-gap-vs-mainstream-keyboards.md`
 ("useful", not "everyone expects it"). It rests on parity with Gboard and SwiftKey; there is no user request for it.
