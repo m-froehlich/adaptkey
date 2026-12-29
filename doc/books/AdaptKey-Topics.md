@@ -839,4 +839,6 @@ Conventions:
 
 | D-702 | Apostrophe Seed and Growing Sticky Zone | the apostrophe key gets a narrow touch-zone seed without a sideways shift, so that it no longer takes taps on `l`; the sticky zone of Backspace is off after the first tap and grows with a fast series up to its maximum, with a small zone for Enter from the start; redirected taps are not learned, and a mistap corrected at once is unlearned | ← User report and proposal 2026-12-29, plan `apostrophe-and-sticky-backspace.md` |
 
-**Next free number: D-703.** (Highest assigned: D-702.)
+| D-703 | Multilingual Emoji Search | the emoji search terms move into the language packs as `emoji.tsv`, for all languages, with English built in; whole words come before word starts and parts of words, accents are ignored, and each emoji appears once in the remembered skin tone | ← User request 2026-12-29, plan `multilingual-emoji-search.md` |
+
+**Next free number: D-704.** (Highest assigned: D-703.)
