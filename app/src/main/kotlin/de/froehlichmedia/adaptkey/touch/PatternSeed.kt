@@ -92,6 +92,19 @@ object PatternSeed {
      * ([meanDx] / [meanDy], D-71) shifting the expected strike point away from the key's own centre. */
     private data class Shape(val stdDevX: Double, val stdDevY: Double, val meanDx: Double, val meanDy: Double)
     
+    /**
+     * D-702: the apostrophe key is aimed at deliberately instead of being hit in the flow of typing, so neither the
+     * spread nor the shift that grow with the reach apply to it. Seeded like a letter it took taps far inside `l`.
+     */
+    private fun apostropheShape(pattern: TypingPattern, c: OffsetModel.Candidate, referenceHalfWidth: Double): Shape {
+        val stdDevYFactor = when (pattern) {
+            TypingPattern.TWO_THUMBS -> TWO_THUMBS_STD_Y
+            TypingPattern.LEFT_THUMB, TypingPattern.RIGHT_THUMB -> THUMB_BASE_VERT_STD
+            else -> INDEX_BASE_VERT_STD
+        }
+        return Shape(APOSTROPHE_STD_X * referenceHalfWidth, stdDevYFactor * c.halfHeight, 0.0, 0.0)
+    }
+    
     private fun shapeFor(
         pattern: TypingPattern,
         c: OffsetModel.Candidate,
@@ -99,6 +112,9 @@ object PatternSeed {
         rowFraction: Double,
         referenceHalfWidth: Double
     ): Shape {
+        if (c.id == APOSTROPHE_KEY_ID) {
+            return apostropheShape(pattern, c, referenceHalfWidth)
+        }
         if (pattern == TypingPattern.TWO_THUMBS) {
             // No positional skew at all - flat spread, no directional bias.
             return Shape(TWO_THUMBS_STD_X * referenceHalfWidth, TWO_THUMBS_STD_Y * c.halfHeight, 0.0, 0.0)
@@ -174,4 +190,9 @@ object PatternSeed {
     // Two-thumb typing: flat, moderately wide, no positional skew at all.
     private const val TWO_THUMBS_STD_X = 0.65
     private const val TWO_THUMBS_STD_Y = 0.55
+    
+    // D-702: the apostrophe key right of `l`/`m`. With 0.45 it could still win a tap in the corner of a narrowly
+    // learned `l` once its own spread had grown to the variance ceiling.
+    private const val APOSTROPHE_KEY_ID = "c:'"
+    private const val APOSTROPHE_STD_X = 0.35
 }

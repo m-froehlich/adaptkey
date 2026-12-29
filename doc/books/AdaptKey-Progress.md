@@ -791,6 +791,12 @@ its note lives under Older Rounds). Never read this section in full - locate per
   `LanguagePacksActivity` and `Tier3ModelActivity` their look. "Get" is now "Get with <app>", an update "Update". Removing the model asks first.
   `d679_note` and `c06_model_remove` are gone, 3 new strings x 32 locales. Tests: `BridgeRoboTest`, `Tier3ModelStatusRoboTest`. Spec §30.
 
+- **D-702 [Apostrophe Seed and Growing Sticky Zone] - IMPLEMENTED (1.6.34), NOT yet device-confirmed:** `PatternSeed` gives `c:'` a
+  narrow seed without a shift, which also caps an already learned zone. `StickyBackspaceZone` holds the growing zone of Backspace,
+  `resolveKey` in `AdaptKeyboardView` asks it after the touch model. `MistapCorrectionTracker` finds a mistap that is corrected at once,
+  `OffsetModel.unrecord` takes it back. Setting text changed in 32 locales, no new settings. Tests: `StickyBackspaceZoneTest`,
+  `StickyBackspaceRoboTest`, `MistapCorrectionTrackerTest`. Plan `apostrophe-and-sticky-backspace.md`, Spec L-04 and T-03.
+
 - **D-684 [Multilingual Typing (DE+EN)] - RESOLVED (1.6.32), device-confirmed 2026-12-28:** the setting "Fremdsprachige Wörter" with the levels
   Korrigieren, Akzeptieren (default, as before) and Vorschlagen, and one chip from a chosen second language in third place (spec §59).
   Learning from the chip and next-word predictions in the second language are left for later. Plan `multilingual-typing.md`.

@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Askelpalauttimen lisäleveys</string>
     <string name="c01_backspace_summary">Prosentuaalinen lisä, otettu viereisiltä näppäimiltä (L-04).</string>
     <string name="d361_backspace_sticky_title">Tahmea Askelpalautin</string>
-    <string name="d361_backspace_sticky_summary">Nopea uusi napautus heti Askelpalauttimen jälkeen pysyy Askelpalauttimena, vaikka se osuisi viereiselle näppäimelle (esim. Enter). Käyttää yllä olevaa kaksoisnapautuksen viivettä aikaikkunana.</string>
+    <string name="d361_backspace_sticky_summary">Kun poistat nopeasti useita merkkejä, Askelpalautin ottaa yhä enemmän vastaan myös viereiselle näppäimelle lipsahtavat napautukset. Enter on suojattu heti ensimmäisestä Askelpalauttimen painalluksesta. Käyttää yllä olevaa kaksoisnapautuksen viivettä aikaikkunana.</string>
     <string name="d401_cursor_control_title">Kohdistimen hallintaele</string>
     <string name="d401_cursor_control_summary">Paina välilyöntinäppäintä pitkään siirtääksesi kohdistinta vetämällä; pysy paikallaan siirtyäksesi tekstin valintaan.</string>
     <string name="d19_surface_swipe_title">Vaihda näppäimistön sivua pyyhkäisemällä</string>

@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Extra šířka Backspace</string>
     <string name="c01_backspace_summary">Procentuální příplatek, odebraný sousedním klávesám (L-04).</string>
     <string name="d361_backspace_sticky_title">Lepkavý Backspace</string>
-    <string name="d361_backspace_sticky_summary">Rychlé opětovné klepnutí hned po Backspace zůstane Backspace, i když padne na sousední klávesu (např. Enter). Jako okno používá zpoždění dvojitého klepnutí výše.</string>
+    <string name="d361_backspace_sticky_summary">Když rychle mažete několik znaků, Backspace stále více přebírá i klepnutí, která sklouznou na sousední klávesu. Enter je chráněn už od prvního Backspace. Jako okno používá zpoždění dvojitého klepnutí výše.</string>
     <string name="d401_cursor_control_title">Gesto ovládání kurzoru</string>
     <string name="d401_cursor_control_summary">Dlouze stiskněte mezerník a táhnutím posouvejte kurzor; zůstaňte v klidu a přepnete na výběr textu.</string>
     <string name="d19_surface_swipe_title">Přepínání stránek klávesnice přejetím</string>

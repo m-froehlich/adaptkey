@@ -235,4 +235,16 @@ class PatternSeedTest {
 
         assertTrue(PatternSeed.seed(TypingPattern.TWO_THUMBS, extended, emptyList()).isEmpty())
     }
+
+    @Test
+    fun `D-702 the apostrophe key is narrow and not shifted, whatever the pattern`() {
+        val apostrophe = OffsetModel.Candidate("c:'", centerX = 140f, centerY = 0f, halfWidth = 20f, halfHeight = 20f)
+
+        for (pattern in TypingPattern.entries.filter { it != TypingPattern.UNKNOWN }) {
+            val seed = PatternSeed.seed(pattern, row() + apostrophe)["c:'"]
+            assertEquals(0.35 * 20, stdDevX(seed), 1e-9, pattern.name)
+            assertEquals(0.0, seed!!.meanDx, 1e-9, pattern.name)
+            assertEquals(0.0, seed.meanDy, 1e-9, pattern.name)
+        }
+    }
 }

@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">A Backspace extra szélessége</string>
     <string name="c01_backspace_summary">Százalékos pótdíj, a szomszédos billentyűktől véve (L-04).</string>
     <string name="d361_backspace_sticky_title">Ragadós Backspace</string>
-    <string name="d361_backspace_sticky_summary">A Backspace után közvetlenül érkező gyors újabb érintés Backspace marad, akkor is, ha szomszédos billentyűre esik (pl. Enter). A fenti dupla érintés késleltetését használja időablakként.</string>
+    <string name="d361_backspace_sticky_summary">Ha gyorsan több karaktert töröl, a Backspace egyre inkább a szomszédos billentyűre csúszó érintéseket is magára veszi. Az Enter már az első Backspace-től védett. A fenti dupla érintés késleltetését használja időablakként.</string>
     <string name="d401_cursor_control_title">Kurzorvezérlő kézmozdulat</string>
     <string name="d401_cursor_control_summary">Nyomd hosszan a szóközt, hogy húzással mozgasd a kurzort; maradj mozdulatlan, hogy szövegkijelölésre válts.</string>
     <string name="d19_surface_swipe_title">Billentyűzetoldal váltása csúsztatással</string>

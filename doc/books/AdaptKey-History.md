@@ -36841,3 +36841,21 @@ Zeilen mit Buttons geben; inzwischen haben auch aktuelle Pakete keinen auffälli
 **Dabei aufgefallen:** "Modell entfernen" löschte die 378 MB ohne Rückfrage. Jetzt fragt es nach, wie bei den Sprachpaketen.
 
 **Gerätebestätigung (2026-12-29):** Der Nutzer: "Funktioniert und ist perfekt so."
+
+
+## §720 - D-702: Enger Apostroph-Seed und wachsende Klebezone von Backspace (1.6.34)
+
+**Anlass (Nutzer, 2026-12-29):** Statt `l` erschien `'`, und beim Korrigieren löschte Backspace dann das Zeichen davor, was "ohne eine
+eingelegte Pause und etwas Ärger offenbar ewig so weiter gehen würde". Das Log zeigte, dass der Nutzer beide Male `l` getroffen hatte.
+
+**Ursachen:** Der Seed macht Tasten umso breiter, je weiter sie von der Hand entfernt sind; so gewann `'` einen Tap in der Ecke von `l`,
+150 px von der eigenen Mitte entfernt. Danach lag der Tap auf `l` 0,8 px in der festen Klebezone (45 %), und jeder so umgedeutete Tap
+startete das Zeitfenster neu.
+
+**Vorschläge des Nutzers:** `'` wird bewusst angetippt und braucht deshalb einen viel engeren Seed. Die Klebezone soll beim ersten Backspace
+aus sein und erst mit einer schnellen Folge bis zum Maximum wachsen, denn nur dann wird sie gebraucht.
+
+**Verworfen:** eine allgemeine Regel im Touch-Modell, die Taps klar innerhalb einer Taste schützt. Sie kommt erst wieder auf den Tisch,
+wenn im Log ein weiteres Tastenpaar auffällt.
+
+**Gerätebestätigung:** steht noch aus.

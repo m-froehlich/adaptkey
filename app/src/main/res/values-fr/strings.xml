@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Largeur supplémentaire de Retour arrière</string>
     <string name="c01_backspace_summary">Supplément en pourcentage, pris sur les touches voisines (L-04).</string>
     <string name="d361_backspace_sticky_title">Retour arrière collant</string>
-    <string name="d361_backspace_sticky_summary">Un nouvel appui rapide juste après Retour arrière reste un Retour arrière, même s\'il tombe sur une touche voisine (p. ex. Entrée). Utilise le délai de double appui ci-dessus comme fenêtre.</string>
+    <string name="d361_backspace_sticky_summary">Lorsque vous effacez rapidement plusieurs caractères, Retour arrière capte de plus en plus aussi les appuis qui glissent sur une touche voisine. Entrée est protégée dès le premier Retour arrière. Utilise le délai de double appui ci-dessus comme fenêtre.</string>
     <string name="d401_cursor_control_title">Geste de contrôle du curseur</string>
     <string name="d401_cursor_control_summary">Un appui long sur la barre d\'espace déplace le curseur par glissement ; restez immobile pour passer à la sélection de texte.</string>
     <string name="d19_surface_swipe_title">Balayer pour changer de page du clavier</string>

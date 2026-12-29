@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Ancho extra de Retroceso</string>
     <string name="c01_backspace_summary">Recargo porcentual, tomado de las teclas vecinas (L-04).</string>
     <string name="d361_backspace_sticky_title">Retroceso pegajoso</string>
-    <string name="d361_backspace_sticky_summary">Un nuevo toque rápido justo después de Retroceso sigue siendo Retroceso, aunque caiga en una tecla vecina (p. ej. Intro). Usa el retardo de doble toque de arriba como ventana.</string>
+    <string name="d361_backspace_sticky_summary">Al borrar varios caracteres rápidamente, Retroceso recoge cada vez más también los toques que se deslizan a una tecla vecina. Intro está protegida desde el primer Retroceso. Usa el retardo de doble toque de arriba como ventana.</string>
     <string name="d401_cursor_control_title">Gesto de control del cursor</string>
     <string name="d401_cursor_control_summary">Mantén pulsada la barra espaciadora para mover el cursor arrastrando; quédate quieto para pasar a la selección de texto.</string>
     <string name="d19_surface_swipe_title">Deslizar para cambiar de página del teclado</string>

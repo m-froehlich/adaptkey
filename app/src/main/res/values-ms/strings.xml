@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Lebar tambahan Backspace</string>
     <string name="c01_backspace_summary">Tambahan peratusan, diambil daripada kekunci jiran (L-04).</string>
     <string name="d361_backspace_sticky_title">Backspace melekit</string>
-    <string name="d361_backspace_sticky_summary">Ketikan pantas sekali lagi sebaik sahaja selepas Backspace kekal sebagai Backspace, walaupun ia jatuh pada kekunci jiran (cth. Enter). Menggunakan kelewatan ketik dua kali di atas sebagai tetingkap.</string>
+    <string name="d361_backspace_sticky_summary">Apabila anda memadam beberapa aksara dengan pantas, Backspace semakin banyak menangkap juga ketikan yang tergelincir ke kekunci jiran. Enter dilindungi sejak Backspace pertama. Menggunakan kelewatan ketik dua kali di atas sebagai tetingkap.</string>
     <string name="d401_cursor_control_title">Gerak isyarat kawalan kursor</string>
     <string name="d401_cursor_control_summary">Tekan lama bar ruang untuk menggerakkan kursor dengan menyeret; diam sebentar untuk beralih kepada pemilihan teks.</string>
     <string name="d19_surface_swipe_title">Leret untuk menukar halaman papan kekunci</string>

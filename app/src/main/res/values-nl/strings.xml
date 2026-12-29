@@ -107,7 +107,7 @@
     <string name="c01_backspace_title">Extra breedte van Backspace</string>
     <string name="c01_backspace_summary">Procentuele toeslag, van de naburige toetsen afgenomen (L-04).</string>
     <string name="d361_backspace_sticky_title">Klevende Backspace</string>
-    <string name="d361_backspace_sticky_summary">Een snelle nieuwe tik direct na Backspace blijft Backspace, ook als hij op een naburige toets belandt (bijv. Enter). Gebruikt de dubbeltikvertraging hierboven als tijdvenster.</string>
+    <string name="d361_backspace_sticky_summary">Als je snel meerdere tekens wist, vangt Backspace steeds meer ook tikken op die op een naburige toets belanden. Enter is al vanaf de eerste Backspace beschermd. Gebruikt de dubbeltikvertraging hierboven als tijdvenster.</string>
     <string name="d401_cursor_control_title">Gebaar voor cursorbesturing</string>
     <string name="d401_cursor_control_summary">Druk lang op de spatiebalk om de cursor door te slepen te verplaatsen; houd stil om over te schakelen naar tekstselectie.</string>
     <string name="d19_surface_swipe_title">Vegen om van toetsenbordpagina te wisselen</string>
