@@ -841,4 +841,6 @@ Conventions:
 
 | D-703 | Multilingual Emoji Search | the emoji search terms move into the language packs as `emoji.tsv`, for all languages, with English built in; whole words come before word starts and parts of words, accents are ignored, and each emoji appears once in the remembered skin tone | ← User request 2026-12-29, plan `multilingual-emoji-search.md` |
 
-**Next free number: D-704.** (Highest assigned: D-703.)
+| D-704 | Slovenian Language Pack | a complete pack for Slovenian with word forms (including the dual) from the lexicon Sloleks, emoji words and measured mini-LLM switches; it enters the catalogue only if it keeps up with Croatian and Slovak | ← Issue 21 on GitHub, user decision 2026-12-29, plan `slovenian-language-pack.md` |
+
+**Next free number: D-705.** (Highest assigned: D-704.)
