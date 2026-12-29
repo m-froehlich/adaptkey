@@ -36895,3 +36895,19 @@ Nomen von 61 auf 80 %, falsche Wörter von 1,0 auf 1,1 %, veränderte unbekannte
 
 **Falls es stört:** Zuerst auf unbekannte Vornamen und Umgangssprache achten. Der Weg zurück ist eine eigene Referenz für `Nominal.NOUN` in
 `CorrectionConfidence.frequencyFactor`.
+
+## §723 - D-703, D-682: Emoji-Suche in allen Sprachen und Emoji-Chips (1.6.37)
+
+**Anlass:** Die Emoji-Suche kannte nur Deutsch und Englisch. Für die Emoji-Chips wurde ohnehin eine Datei je Sprache gebraucht.
+
+**Entscheidungen des Nutzers (2026-12-29):** Die Daten liegen in den Sprachpaketen, für alle Sprachen auf einmal. Die deutschen Suchbegriffe verlassen die App
+ohne Ersatz; ohne deutsches Paket sucht niemand auf Deutsch. App und Pakete werden zusammen gepusht. Emojis mit zwei verschiedenen Hauttönen fallen aus der Suche.
+
+**Umsetzung:** Jedes Paket enthält `emoji.tsv` mit Suchbegriffen (Unicode CLDR 49.1 und eigene Alltagswörter) und Chip-Wörtern, Datenstufe 3. Ganze Wörter
+stehen vor Wortanfängen und Treffern im Wort, Akzente zählen nicht. Das deutsche Paket trägt die 83, weil die 82 ein Testpaket war. Beide Datensorten kamen
+in einer Runde, damit niemand jedes Paket zweimal lädt. Die Wörterbücher in den Archiven sind unverändert (CRC-Vergleich beim Bau).
+
+**Nebenbei:** Bei Emojis wie dem Weihnachtsmann ignorierte das Panel den gewählten Hautton, weil einzelne Surrogate verglichen wurden.
+
+**Abnahme:** Der Nutzer hat die deutschen und englischen Suchwörter und Chip-Wörter freigegeben und Suche und Chips auf dem Gerät bestätigt, die Suche mit
+Testpaketen für Deutsch und Spanisch. Die Wörter der übrigen Sprachen hat kein Muttersprachler geprüft.

@@ -19,7 +19,7 @@ Features
 * German capitalisation done right: sentence starts, nouns vs. proper nouns, hyphen segments, the e-mail-salutation comma rule, abbreviations, and a configurable shift-grace window.
 * Retroactive fixes: missed-space word split and spurious-space merge, driven by touch ambiguity.
 * Gestures: swipe to delete a whole word, swipe down to dismiss, drag a suggestion to trash to blacklist it, word-end shift for casing/camelCase.
-* Emoji panel with recents and a live keyword search (English and German).
+* Emoji panel with favorites and a live keyword search in English and every installed language.
 * Optional on-device mini-LLM (opt-in, work in progress): when the on-device dictionary is uncertain, a small local language model can improve predictions. It is never bundled or downloaded by the app - you import it yourself via the system file picker, and it stays fully offline afterwards.
 * Backup and restore your personal learned words, settings and blacklist as a single file.
 

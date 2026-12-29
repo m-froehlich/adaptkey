@@ -801,10 +801,15 @@ its note lives under Older Rounds). Never read this section in full - locate per
   `resolveKey` in `AdaptKeyboardView` asks it after the touch model. `MistapCorrectionTracker` finds a mistap that is corrected at once,
   `OffsetModel.unrecord` takes it back. Setting text changed in 32 locales, no new settings. Tests: `StickyBackspaceZoneTest`,
   `StickyBackspaceRoboTest`, `MistapCorrectionTrackerTest`. Plan `apostrophe-and-sticky-backspace.md`, Spec L-04 and T-03.
-- **D-682 [Emoji Chips In The Suggestion Bar] - IMPLEMENTED, device-confirmed 2026-12-29 with a German test pack, not yet released:** `emoji/EmojiChipWords.kt` finds the emoji
+- **D-682 [Emoji Chips In The Suggestion Bar] - RESOLVED (§723, 1.6.37), device-confirmed 2026-12-29 with a German test pack:** `emoji/EmojiChipWords.kt` finds the emoji
   of a typed or finished word, `suggestion/EmojiReplacement.kt` decides about Backspace, `suggestion/EmojiChipPlacement.kt` places it, `AdaptKeyService.withEmojiChip` holds the conditions. The lists are
   `dictionaries/<code>/emoji_chips.tsv`; only German and English are written by hand, the others come from one-word CLDR names plus
   30 everyday words, with ambiguous words struck out, and are not reviewed by native speakers. They ship with the packs of D-703.
+
+- **D-703 [Multilingual Emoji Search] - RESOLVED (§723, 1.6.37), device-confirmed 2026-12-29 with test packs for German and Spanish:** `emoji/EmojiSearch.kt` ranks
+  the matches, `emoji/EmojiSearcher.kt` loads the terms while the panel is open. They come from `emoji.tsv` in the packs (data level 3, German pack 83,
+  the others one version up), English is built in. `dictionaries/build_emoji.py` writes the files, `dictionaries/build_pack.py --add-emoji` puts them into
+  a hosted pack. The extra words of the 30 other languages are not reviewed by native speakers. Plan `multilingual-emoji-search.md`, Spec L-03.
 
 - **D-684 [Multilingual Typing (DE+EN)] - RESOLVED (1.6.32), device-confirmed 2026-12-28:** the setting "Fremdsprachige Wörter" with the levels
   Korrigieren, Akzeptieren (default, as before) and Vorschlagen, and one chip from a chosen second language in third place (spec §59).

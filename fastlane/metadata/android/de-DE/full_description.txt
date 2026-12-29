@@ -19,7 +19,7 @@ Funktionen
 * Deutsche Groß-/Kleinschreibung richtig gemacht: Satzanfänge, Substantive vs. andere Wortarten, Bindestrich-Segmente, die Komma-Regel bei der E-Mail-Anrede, Abkürzungen und ein konfigurierbares Zeitfenster für die Umschalttaste.
 * Rückwirkende Korrekturen: nachträgliche Worttrennung bei vergessenem Leerzeichen und Zusammenführung bei versehentlichem Leerzeichen, gesteuert über die Tipp-Unschärfe.
 * Gesten: Wischen zum Löschen eines ganzen Worts, Wischen nach unten zum Schließen, ein Vorschlag zum Verwerfen in den Papierkorb ziehen, Umschalttaste am Wortende für Groß-/Kleinschreibung bzw. camelCase.
-* Emoji-Panel mit zuletzt verwendeten Emojis und einer Live-Stichwortsuche (Deutsch und Englisch).
+* Emoji-Panel mit Favoriten und einer Live-Stichwortsuche auf Englisch und in allen installierten Sprachen.
 * Optionales lokales Mini-LLM (opt-in, in Entwicklung): Ist sich das lokale Wörterbuch unsicher, kann ein kleines lokales Sprachmodell die Vorschläge verbessern. Es wird nie von der App gebündelt oder heruntergeladen - du importierst es selbst über den Dateiauswähler, danach läuft alles weiterhin vollständig offline.
 * Sicherung und Wiederherstellung deiner gelernten Wörter, Einstellungen und der Sperrliste als einzelne Datei.
 
