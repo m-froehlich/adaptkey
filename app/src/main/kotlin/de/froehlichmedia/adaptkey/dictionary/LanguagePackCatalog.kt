@@ -712,7 +712,8 @@ object LanguagePackCatalog {
             // "Bearbeitungsstand". Version 79 raises "LLM" and removes 64 LaTeX commands such as "lim".
             // D-611: version 80 moves 3,610 names and foreign words out of the plain nouns and removes 11,778 rare names
             // that no lexicon knows. Numbers and decisions: `AdaptKey-Dictionary.md`.
-            version = 80,
+            // Version 81 does the same for 179 more common names and English words such as "Duke".
+            version = 81,
             quality = 68,
             dataLevel = LanguagePackDataLevel.WORD_FORMS,
             // D-600: German is the base-notice reference - it has every German-booked core class by

@@ -6,8 +6,8 @@
 (4.226). Geräteabnahme (§7 Phase 1) vom Nutzer am 2026-12-29 vorsichtig bestätigt. Artefakt-Zensus vom
 2026-12-29: rund 7 %; zweite Bereinigung am selben Tag umgesetzt (Pack 80), danach rund 1,4 %, in den Bändern ab 50 aber noch 2 bis 3 % (§4.1). Die anderen Sprachen sind am
 selben Tag gemessen, Griechisch, Türkisch und Serbisch bereinigt (Q18 im Ledger überall erledigt, siehe
-`AdaptKey-Dictionary.md`). OFFEN: Geräteabnahme von Pack 80, der Rest der Namen in den Bändern ab 50 und Phase 2 (D-611, der
-Kurven-Split), die noch nicht begonnen ist. Eine Wörterbuch-Runde nach der anderen, Review-Liste vor jedem Sweep.**
+`AdaptKey-Dictionary.md`). Pack 81 brachte die Bänder ab 50 auf rund 1 %. Phase 2
+(D-611) IMPLEMENTED 2026-12-29 (§720) mit Referenz 100. OFFEN: Geräteabnahme beider Phasen (Pack 81), danach der Schritt auf 25.**
 
 Origin: Nutzer-Anfrage (2026-11-30) — Anschluss an die O→P-Runde (D-609,
 `first-key-neighbour-confidence.md`, Abschnitt 6): der Wunsch, die Nomen-Strafe der
@@ -272,7 +272,18 @@ ein gelöschter Name beim Tippen erst einmal korrigiert wird, ist unbedenklich, 
 12–49 etwa 1 %, 50–99 etwa 2,4 %, 100–299 etwa 2,8 %, gewichtet rund 1,4 %. Das Gate ist damit im Mittel erfüllt, in den beiden
 oberen Bändern noch nicht. Übrig sind Wörter wie „Lloyd", „Osiris", „Modena" und „Traffic", die Wiktionary auch als Nomen führt.
 
+**Dritter Durchgang, Pack 81:** 179 häufigere Namen und englische Wörter wie „Duke" und „Osiris" zu PROPER_NOUN, ausgewählt durch
+Lesen aller Nomen ab Frequenz 50, die nur ein Lexikon kennt, deren Bedeutung einen Namen beschreibt oder die auch englisch sind.
+Stichprobe mit 500 Nomen je Band: rund 1 % in 50–99 und unter 1 % in 100–299. **Damit ist das Phasen-Gate erfüllt.**
+
 ### 4.2 Design
+
+**Umgesetzt (2026-12-29), enger als hier geplant:** Die neue Kurve gilt nur für einen einzelnen Vertipper (Kosten 1). Bei zwei
+Änderungen und im Split-Pfad behält ein Nomen die Referenz 2000. Grund waren zwei Funde der Tests: „frueh" wurde zu „Frust", und
+„übrigebs" hätte still zu „übrig EBS" werden können. Die Drei-Teilung heißt im Code `CorrectionConfidence.Nominal` (NONE, NOUN, NAME).
+Simulation (`scratchpad/d611_curve.py`, Mittel, ein Vertipper in einem Nomen): still behoben 25 % bei 2000, 61 % bei 100, 80 % bei 25;
+falsches Wort 0,7 / 1,0 / 1,1 %; veränderte unbekannte Wörter je Million 1.086 / 1.574 / 1.860, vor allem Namen („Gerd" → „Herd").
+
 
 `CorrectionConfidence.frequencyFactor` wird auf zwei Kurven gespalten — der Konstanten-Kommentar
 („D-353/D-227: the noun-tagged candidate frequency … so a rare noun („Virgin" …)") beschreibt

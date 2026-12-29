@@ -44,11 +44,38 @@ import kotlin.math.ln
 object CorrectionConfidence {
     
     /**
+     * D-611: what a candidate's part-of-speech tags say about how far its frequency can be trusted, see [frequencyFactor].
+     */
+    enum class Nominal {
+        NONE,
+        /** A noun that is no name. */
+        NOUN,
+        /** Carries [PartOfSpeech.PROPER_NOUN], alone or next to other tags. */
+        NAME;
+        
+        companion object {
+            
+            /**
+             * @param tags the tags of a dictionary entry
+             *
+             * @return the kind, [NAME] as soon as one of the tags is a name's
+             */
+            fun of(tags: Set<PartOfSpeech>): Nominal {
+                return when {
+                    PartOfSpeech.PROPER_NOUN in tags -> NAME
+                    PartOfSpeech.NOUN in tags -> NOUN
+                    else -> NONE
+                }
+            }
+        }
+    }
+    
+    /**
      * Confidence for correcting an unknown (not itself a dictionary word) typed token to [candidate].
      * 
      * @param cost the candidate's edit cost from the typed token (D-28)
      * @param candidateFrequency the candidate's own dictionary frequency
-     * @param candidateIsNounLike whether the candidate is tagged [PartOfSpeech.NOUN] / [PartOfSpeech.PROPER_NOUN]
+     * @param candidateNominal whether the candidate is a noun or a name (D-611)
      * @param prefixShiftsAway [prefixShiftsAway]'s own result for this typed/candidate pair (D-354)
      * @param typedEndsInDigit D-371: whether the typed token itself ends in a digit (e.g. `"Str12"`) - see
      *        [DIGIT_SUFFIX_CONFIDENCE_CAP]'s own KDoc
@@ -64,12 +91,14 @@ object CorrectionConfidence {
     fun forUnknownToken(
         cost: Int,
         candidateFrequency: Long,
-        candidateIsNounLike: Boolean,
+        candidateNominal: Nominal,
         prefixShiftsAway: Boolean,
         typedEndsInDigit: Boolean,
         firstKeyNeighbour: Boolean = false
     ): Double {
-        var raw = costFactor(cost) * frequencyFactor(candidateFrequency, candidateIsNounLike)
+        // D-611: only one slip is evidence enough for a rare noun. With two edits "frueh" (früh) would become "Frust".
+        val nominal = if (cost > ADJACENT_COST && candidateNominal == Nominal.NOUN) Nominal.NAME else candidateNominal
+        var raw = costFactor(cost) * frequencyFactor(candidateFrequency, nominal)
         if (firstKeyNeighbour && cost <= ADJACENT_COST) {
             raw = (raw + FIRST_KEY_NEIGHBOUR_BONUS).coerceAtMost(1.0)
         }
@@ -109,10 +138,10 @@ object CorrectionConfidence {
      * halves, so a split is only as confident as its weakest half (D-227's "a rare noun is
      * disproportionately a Wikipedia extraction artefact" reasoning applies equally to either side of a
      * split): the historical `"der"` + `"Kinderarzt"` case (D-203) now scores ~0.35, since `"Kinderarzt"`
-     * (frequency 14) is exactly the kind of rare noun {@link #NOUN_REFERENCE_FREQUENCY} already treats with
+     * (frequency 14) is exactly the kind of rare noun {@link #NAME_REFERENCE_FREQUENCY} already treats with
      * suspicion elsewhere - it still clears every {@link AutocorrectAggressiveness#chipOfferThreshold}, so
      * the split still surfaces, just no longer applies silently, consistent with the same "rare noun ->
-     * chip, not silent" precedent {@link #NOUN_REFERENCE_FREQUENCY} was calibrated for in the first place.
+     * chip, not silent" precedent {@link #NAME_REFERENCE_FREQUENCY} was calibrated for in the first place.
      * 
      * D-473: this alone does not close every reported false-positive split - a coincidentally frequent
      * short fragment (e.g. `"trotz"` + `"de"`, both individually unremarkable) can still score high on pure
@@ -132,7 +161,8 @@ object CorrectionConfidence {
         if (leftFrequency < SPLIT_SILENT_HALF_FREQUENCY || rightFrequency < SPLIT_SILENT_HALF_FREQUENCY) {
             return 0.0
         }
-        return frequencyFactor(leftFrequency, leftIsNounLike) * frequencyFactor(rightFrequency, rightIsNounLike)
+        // D-611: a noun keeps the high bar of the names here, as a split rewrites two words: "übrigebs" must not become "übrig EBS".
+        return splitFactor(leftFrequency, leftIsNounLike) * splitFactor(rightFrequency, rightIsNounLike)
     }
     
     /**
@@ -245,9 +275,17 @@ object CorrectionConfidence {
         return if (cost <= ADJACENT_COST) 1.0 else CORRECTION_COST_PENALTY_FACTOR
     }
     
-    private fun frequencyFactor(frequency: Long, isNounLike: Boolean): Double {
-        val reference = if (isNounLike) NOUN_REFERENCE_FREQUENCY else REFERENCE_FREQUENCY
+    private fun frequencyFactor(frequency: Long, nominal: Nominal): Double {
+        val reference = when (nominal) {
+            Nominal.NONE -> REFERENCE_FREQUENCY
+            Nominal.NOUN -> NOUN_REFERENCE_FREQUENCY
+            Nominal.NAME -> NAME_REFERENCE_FREQUENCY
+        }
         return (ln(frequency.coerceAtLeast(1).toDouble()) / ln(reference)).coerceIn(0.0, 1.0)
+    }
+    
+    private fun splitFactor(frequency: Long, isNounLike: Boolean): Double {
+        return frequencyFactor(frequency, if (isNounLike) Nominal.NAME else Nominal.NONE)
     }
     
     private fun ratioFactor(ratio: Double): Double {
@@ -302,14 +340,22 @@ object CorrectionConfidence {
     private const val REFERENCE_FREQUENCY = 25.0
     
     /**
-     * D-353/D-227: the noun-tagged candidate frequency at which [frequencyFactor] saturates to 1.0 -
+     * D-353/D-227: the frequency of a name at which [frequencyFactor] saturates to 1.0 -
      * dramatically higher than [REFERENCE_FREQUENCY], so a rare noun ("Virgin", frequency 62, a Wikipedia
      * proper-noun artefact) stays well short of any [AutocorrectAggressiveness] auto threshold while a
      * genuinely common, correctly-recognised noun ("Jahren", frequency 2,000) is not penalised once its own
      * frequency clears this bar - a flat "nouns always cost 0.5x" multiplier would have wrongly punished the
      * latter just as much as the former; see [AutocorrectAggressiveness]'s own KDoc for the worked numbers.
      */
-    private const val NOUN_REFERENCE_FREQUENCY = 2000.0
+    private const val NAME_REFERENCE_FREQUENCY = 2000.0
+    
+    /**
+     * D-611: the same for a noun that is no name. It shared the bar of the names until the dictionaries told the two apart; since
+     * then a rare noun is a real word, and "Pfeffer" (157) need not pay for "Virgin". It counts for a single slip only, see
+     * [forUnknownToken]. 100 lets a noun from about 32 on apply silently at [AutocorrectAggressiveness.MEDIUM]. The goal is
+     * [REFERENCE_FREQUENCY], once this has proven itself on a device.
+     */
+    private const val NOUN_REFERENCE_FREQUENCY = 100.0
     
     /**
      * D-353: replaces D-244's flat 100x bar with a log-scaled curve reaching 1.0 at this ratio - calibrated

@@ -451,9 +451,7 @@ class DictionarySuggestionProvider(
     private fun candidateConfidence(token: String, candidate: String, candidateLower: String, cost: Int): Double {
         val entry = store.entryOf(candidate)
         val frequency = entry?.frequency ?: 0L
-        val isNounLike = entry?.partsOfSpeech?.any {
-            it == PartOfSpeech.NOUN || it == PartOfSpeech.PROPER_NOUN
-        } ?: true
+        val nominal = entry?.let { CorrectionConfidence.Nominal.of(it.partsOfSpeech) } ?: CorrectionConfidence.Nominal.NAME
         // D-371: a digit-ending typed token (e.g. a house/model number glued onto a word, "Str12") caps the
         // resulting confidence so it can only ever auto-apply at AGGRESSIVE - see
         // CorrectionConfidence.DIGIT_SUFFIX_CONFIDENCE_CAP's own KDoc for the exact threshold placement.
@@ -470,7 +468,7 @@ class DictionarySuggestionProvider(
         return CorrectionConfidence.forUnknownToken(
             cost,
             frequency,
-            isNounLike,
+            nominal,
             CorrectionConfidence.prefixShiftsAway(token, candidateLower),
             endsInDigit,
             firstKeyNeighbour

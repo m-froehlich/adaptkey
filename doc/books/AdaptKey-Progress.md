@@ -786,6 +786,11 @@ its note lives under Older Rounds). Never read this section in full - locate per
   chips, also in real e-mail fields. No new strings or settings. Tests: `EmailAddressRoboTest`, `EmailTokenPolicyTest`, `AddressLeadTest`.
   Plan `inline-email-addresses.md`, Spec E-02.
 
+- **D-611 [Noun Curve Split] - IMPLEMENTED (§720), not yet device-confirmed:** `CorrectionConfidence.Nominal` tells nouns from names; a
+  noun has the reference 100 for a single slip, names keep 2000, so do two edits and splits. German pack 81. To check on the device: rare
+  nouns correct silently at Medium ("pfefver" to "Pfeffer"), "Virhin" stays a chip, first names are not a nuisance. Then 25.
+  Plan `plain-noun-noise-purge.md`.
+
 - **D-701 [Download Card and Button Roles] - RESOLVED (1.6.33), device-confirmed 2026-12-29:** `view_bridge_info.xml` is the card shown
   with an installed bridge, `BridgeUi.updateCards` chooses between it and `view_bridge_hint.xml`. `ButtonRole` gives the buttons of
   `LanguagePacksActivity` and `Tier3ModelActivity` their look. "Get" is now "Get with <app>", an update "Update". Removing the model asks first.

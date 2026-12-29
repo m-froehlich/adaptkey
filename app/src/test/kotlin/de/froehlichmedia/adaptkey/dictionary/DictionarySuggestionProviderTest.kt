@@ -539,13 +539,13 @@ class DictionarySuggestionProviderTest {
     }
     
     @Test
-    fun `D-114 D-353 a noun-tagged candidate at a low confidence is never offered, however good its edit cost`() {
+    fun `D-114 D-353 a name at a low confidence is never offered, however good its edit cost`() {
         // Reproduces the reported bug: "vorhin" is missing from the dictionary entirely, and "Virgin" (an
-        // English-proper-noun artefact of the German Wikipedia corpus, tagged NOUN like the real
+        // English-proper-noun artefact of the German Wikipedia corpus, tagged as a name like the real
         // dict_de.tsv entry) was the only candidate within the edit-cost budget - low-confidence, but
         // nothing stopped it from winning by default. D-353: the confidence gate is no longer opt-in via a
         // constructor parameter - every provider now applies it, at the default (MEDIUM) aggressiveness.
-        store.putWord(WordEntry("Virgin", 62L, partsOfSpeech = setOf(PartOfSpeech.NOUN)))
+        store.putWord(WordEntry("Virgin", 62L, partsOfSpeech = setOf(PartOfSpeech.NOUN, PartOfSpeech.PROPER_NOUN)))
         store.putWord(WordEntry("Vorhinein", 11L))
         
         assertNull(provider.autocorrectFor("Virhin", null))
@@ -595,22 +595,23 @@ class DictionarySuggestionProviderTest {
     }
     
     @Test
-    fun `D-609 a mid-word neighbour slip into the same rare noun still does not autocorrect`() {
-        // The position needle: "pfefver" -> "Pfeffer" (f/v QWERTZ neighbours, cost 1 at position 4) has the
-        // same cost tier, the same candidate and the same frequency as the ofeffer case - only the position
-        // differs, so no bonus applies and the plain noun curve keeps it below MEDIUM's auto threshold.
+    fun `D-609 D-611 a mid-word neighbour slip corrects to a noun, but not to a rarer one without the first-key bonus`() {
+        // "pfefver" -> "Pfeffer" (f/v QWERTZ neighbours, cost 1 at position 4): since D-611 a noun no longer pays for the names.
         store.putWord(WordEntry("Pfeffer", 157L, partsOfSpeech = setOf(PartOfSpeech.NOUN)))
-        
-        assertNull(provider.autocorrectFor("pfefver", null))
+        assertEquals("Pfeffer", provider.autocorrectFor("pfefver", null))
+        // The position needle: at 25 only the slip on the first key gets the bonus that clears MEDIUM.
+        store.putWord(WordEntry("Pinsel", 25L, partsOfSpeech = setOf(PartOfSpeech.NOUN)))
+        assertEquals("Pinsel", provider.autocorrectFor("oinsel", null))
+        assertNull(provider.autocorrectFor("pindel", null))
     }
     
     @Test
     fun `D-609 at CAUTIOUS the first-key neighbour correction stays chip-only`() {
         // The aggressiveness gradation survives the bonus: CAUTIOUS's 0.90 auto threshold is deliberately
-        // out of reach for "Pfeffer" (157 + bonus ~ 0.765), so the most conservative level still only
+        // out of reach for a noun with 25 (0.70 + bonus ~ 0.80), so the most conservative level still only
         // offers it - never silently applies.
         val cautiousStore = InMemoryDictionaryStore()
-        cautiousStore.putWord(WordEntry("Pfeffer", 157L, partsOfSpeech = setOf(PartOfSpeech.NOUN)))
+        cautiousStore.putWord(WordEntry("Pfeffer", 25L, partsOfSpeech = setOf(PartOfSpeech.NOUN)))
         val cautious = DictionarySuggestionProvider(cautiousStore, diacriticFolding = Umlaut, aggressiveness = AutocorrectAggressiveness.CAUTIOUS)
         
         assertNull(cautious.autocorrectFor("ofeffer", null))

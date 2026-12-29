@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.dictionary
 
+import de.froehlichmedia.adaptkey.dictionary.CorrectionConfidence.Nominal
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -16,13 +17,13 @@ class CorrectionConfidenceTest {
     
     @Test
     fun `forUnknownToken clamps to 1_0 for a frequency at or beyond the reference`() {
-        assertEquals(1.0, CorrectionConfidence.forUnknownToken(1, 1_000_000L, false, false, false))
+        assertEquals(1.0, CorrectionConfidence.forUnknownToken(1, 1_000_000L, Nominal.NONE, false, false))
     }
     
     @Test
     fun `forUnknownToken a cost-2 candidate scores lower than an otherwise identical cost-1 one`() {
-        val cost1 = CorrectionConfidence.forUnknownToken(1, 1_000L, false, false, false)
-        val cost2 = CorrectionConfidence.forUnknownToken(2, 1_000L, false, false, false)
+        val cost1 = CorrectionConfidence.forUnknownToken(1, 1_000L, Nominal.NONE, false, false)
+        val cost2 = CorrectionConfidence.forUnknownToken(2, 1_000L, Nominal.NONE, false, false)
         assertTrue(cost2 < cost1)
     }
     
@@ -31,29 +32,56 @@ class CorrectionConfidenceTest {
         // "jahreb" -> "Jahren" (cost 1, frequency 2,000, tagged NOUN): must clear MEDIUM's own auto
         // threshold (0.75) - a flat noun penalty would have wrongly punished this exactly like a rare
         // proper-noun corpus artefact would be.
-        val score = CorrectionConfidence.forUnknownToken(1, 2_000L, true, false, false)
+        val score = CorrectionConfidence.forUnknownToken(1, 2_000L, Nominal.NOUN, false, false)
         assertTrue(score >= AutocorrectAggressiveness.MEDIUM.autoApplyThreshold, "expected >= 0.75, was $score")
     }
     
     @Test
-    fun `forUnknownToken D-114 a rare noun stays below every aggressiveness level's auto threshold - Virgin`() {
-        // "Virhin" -> "Virgin" (cost 1, frequency 62, tagged NOUN, D-114's own reported bug).
-        val score = CorrectionConfidence.forUnknownToken(1, 62L, true, false, false)
+    fun `forUnknownToken D-114 a rare name stays below every aggressiveness level's auto threshold - Virgin`() {
+        // "Virhin" -> "Virgin" (cost 1, frequency 62, D-114's own reported bug). D-611: the word is tagged as a
+        // name since D-610, and only names still have to clear the high bar.
+        val score = CorrectionConfidence.forUnknownToken(1, 62L, Nominal.NAME, false, false)
         for (level in AutocorrectAggressiveness.entries) {
             assertTrue(score < level.autoApplyThreshold, "expected < ${level.autoApplyThreshold} at $level, was $score")
         }
     }
     
     @Test
+    fun `forUnknownToken D-611 a rare noun applies silently where a name of the same frequency does not`() {
+        // "Ventil" (69) and "Virgin" (62) sit next to each other in frequency; the tag alone tells them apart.
+        val medium = AutocorrectAggressiveness.MEDIUM.autoApplyThreshold
+        assertTrue(CorrectionConfidence.forUnknownToken(1, 69L, Nominal.NOUN, false, false) >= medium)
+        assertTrue(CorrectionConfidence.forUnknownToken(1, 69L, Nominal.NAME, false, false) < medium)
+        // "Kerbe" (33) just clears the bar, a noun with 20 does not.
+        assertTrue(CorrectionConfidence.forUnknownToken(1, 33L, Nominal.NOUN, false, false) >= medium)
+        assertTrue(CorrectionConfidence.forUnknownToken(1, 20L, Nominal.NOUN, false, false) < medium)
+    }
+    
+    @Test
+    fun `D-611 a word that is also a name counts as a name`() {
+        assertEquals(Nominal.NAME, Nominal.of(setOf(PartOfSpeech.NOUN, PartOfSpeech.PROPER_NOUN)))
+        assertEquals(Nominal.NOUN, Nominal.of(setOf(PartOfSpeech.NOUN, PartOfSpeech.OTHER)))
+        assertEquals(Nominal.NONE, Nominal.of(setOf(PartOfSpeech.VERB)))
+        assertEquals(Nominal.NONE, Nominal.of(emptySet()))
+    }
+    
+    @Test
+    fun `D-611 two edits and a split keep the high bar for a rare noun`() {
+        // "frueh" -> "Frust" (two edits) must not beat "früh"; "übrigebs" -> "übrig" + "EBS" (300, NOUN) must not apply silently.
+        assertTrue(CorrectionConfidence.forUnknownToken(2, 157L, Nominal.NOUN, false, false) < AutocorrectAggressiveness.AGGRESSIVE.autoApplyThreshold)
+        assertTrue(CorrectionConfidence.forSplit(325L, false, 300L, true) < CorrectionConfidence.SPLIT_AUTO_APPLY_CONFIDENCE)
+    }
+    
+    @Test
     fun `forUnknownToken D-227 a rare non-noun clears MEDIUM's auto threshold - übrigens`() {
         // "übrigebs" -> "übrigens" (cost 1, frequency 79, tagged OTHER, D-227's own reported bug).
-        val score = CorrectionConfidence.forUnknownToken(1, 79L, false, false, false)
+        val score = CorrectionConfidence.forUnknownToken(1, 79L, Nominal.NONE, false, false)
         assertTrue(score >= AutocorrectAggressiveness.MEDIUM.autoApplyThreshold, "expected >= 0.75, was $score")
     }
     
     @Test
     fun `forUnknownToken D-28 a cost-2 correction still clears MEDIUM's auto threshold - komplezz to komplett`() {
-        val score = CorrectionConfidence.forUnknownToken(2, 40L, false, false, false)
+        val score = CorrectionConfidence.forUnknownToken(2, 40L, Nominal.NONE, false, false)
         assertTrue(score >= AutocorrectAggressiveness.MEDIUM.autoApplyThreshold, "expected >= 0.75, was $score")
     }
     
@@ -62,7 +90,7 @@ class CorrectionConfidenceTest {
         // An otherwise maximally-confident candidate (frequency at/beyond the reference, cost 1) for a
         // typed token ending in a digit (e.g. "Str12") - the digit-suffix cap must let AGGRESSIVE still
         // auto-apply while MEDIUM/CAUTIOUS are held back to a chip offer only.
-        val score = CorrectionConfidence.forUnknownToken(1, 1_000_000L, false, false, true)
+        val score = CorrectionConfidence.forUnknownToken(1, 1_000_000L, Nominal.NONE, false, true)
         assertTrue(
             score >= AutocorrectAggressiveness.AGGRESSIVE.autoApplyThreshold,
             "expected >= AGGRESSIVE (${AutocorrectAggressiveness.AGGRESSIVE.autoApplyThreshold}), was $score"
@@ -85,20 +113,21 @@ class CorrectionConfidenceTest {
         // The digit-suffix cap only ever lowers a score, never raises one - a candidate that would not have
         // cleared MEDIUM anyway (D-114's own Virgin case) must not be pushed up to AGGRESSIVE's threshold
         // just because the typed token also happens to end in a digit.
-        val score = CorrectionConfidence.forUnknownToken(1, 62L, true, false, true)
+        val score = CorrectionConfidence.forUnknownToken(1, 62L, Nominal.NAME, false, true)
         for (level in AutocorrectAggressiveness.entries) {
             assertTrue(score < level.autoApplyThreshold, "expected < ${level.autoApplyThreshold} at $level, was $score")
         }
     }
     
     @Test
-    fun `forUnknownToken D-609 a first-key neighbour substitution clears MEDIUM - ofeffer to Pfeffer`() {
+    fun `forUnknownToken D-609 a first-key neighbour substitution lifts a rare noun over MEDIUM`() {
+        // D-611: "Pfeffer" (157), the reported case, needs no bonus any more, so this uses a noun with 25.
         // "ofeffer" -> "Pfeffer" (cost 1, frequency 157, tagged NOUN, real bundled data): the typed token's
         // only difference is its very first character (o/p are QWERTZ neighbours - the user's reported
         // left-index-finger class, mirror-cased q/w for the other hand). The plain noun curve alone scored
         // ~0.665, below even AGGRESSIVE's 0.70; the D-609 bonus lifts exactly this shape over
         // MEDIUM/AGGRESSIVE while CAUTIOUS keeps it chip-only, and every level's chip floor still clears.
-        val score = CorrectionConfidence.forUnknownToken(1, 157L, true, false, false, firstKeyNeighbour = true)
+        val score = CorrectionConfidence.forUnknownToken(1, 25L, Nominal.NOUN, false, false, firstKeyNeighbour = true)
         assertTrue(score >= AutocorrectAggressiveness.MEDIUM.autoApplyThreshold, "expected >= 0.75, was $score")
         assertTrue(score >= AutocorrectAggressiveness.AGGRESSIVE.autoApplyThreshold, "expected >= 0.70, was $score")
         assertTrue(score < AutocorrectAggressiveness.CAUTIOUS.autoApplyThreshold, "expected < 0.90, was $score")
@@ -113,7 +142,7 @@ class CorrectionConfidenceTest {
         // own reported bug, and its substitution sits at position 3 (h/g), so the provider never sets the
         // flag. This proves the bonus alone could not reopen it even if a caller ever mis-computed the
         // position: 62 stays below every aggressiveness level's auto threshold with the flag set.
-        val score = CorrectionConfidence.forUnknownToken(1, 62L, true, false, false, firstKeyNeighbour = true)
+        val score = CorrectionConfidence.forUnknownToken(1, 62L, Nominal.NAME, false, false, firstKeyNeighbour = true)
         for (level in AutocorrectAggressiveness.entries) {
             assertTrue(score < level.autoApplyThreshold, "expected < ${level.autoApplyThreshold} at $level, was $score")
         }
@@ -124,7 +153,7 @@ class CorrectionConfidenceTest {
         // A cost-1 first-key neighbour slip that ALSO shifts a plausible German prefix (the
         // "aberkennen" -> "anerkennen" shape) must stay capped: the bonus is applied before capped(), so a
         // prefix-shifting candidate never silently applies at any level, exactly as before D-609.
-        val score = CorrectionConfidence.forUnknownToken(1, 1_000_000L, true, true, false, firstKeyNeighbour = true)
+        val score = CorrectionConfidence.forUnknownToken(1, 1_000_000L, Nominal.NOUN, true, false, firstKeyNeighbour = true)
         assertEquals(0.55, score, 1e-9)
     }
     
@@ -184,7 +213,7 @@ class CorrectionConfidenceTest {
         // "aberkennen" (unknown, frequency-wise plausible: cost 1, no dictionary entry, corrected to the
         // far more frequent "anerkennen", frequency 165) - the exact motivating case for D-354. Must be
         // capped below every AutocorrectAggressiveness auto threshold, yet still clear every chip threshold.
-        val score = CorrectionConfidence.forUnknownToken(1, 165L, false, true, false)
+        val score = CorrectionConfidence.forUnknownToken(1, 165L, Nominal.NONE, true, false)
         for (level in AutocorrectAggressiveness.entries) {
             assertTrue(score < level.autoApplyThreshold, "expected < ${level.autoApplyThreshold} at $level, was $score")
             assertTrue(score >= level.chipOfferThreshold, "expected >= ${level.chipOfferThreshold} at $level, was $score")

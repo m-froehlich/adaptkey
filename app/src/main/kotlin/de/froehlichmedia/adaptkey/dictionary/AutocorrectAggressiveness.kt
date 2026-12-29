@@ -13,10 +13,10 @@ package de.froehlichmedia.adaptkey.dictionary
  *
  * - `komplett`/40 at cost 2 ("komplezz" -> "komplett", D-28): score 0.85 - must clear [MEDIUM]'s auto
  *   threshold (it always has).
- * - `Virgin`/62, noun-tagged (D-114): score ~0.54 - must stay below [MEDIUM]'s auto threshold.
+ * - `Virgin`/62, tagged as a name (D-114, D-611): score ~0.54 - must stay below [MEDIUM]'s auto threshold.
  * - `Jahren`/2,000, noun-tagged (D-116's compound rest): score 1.0 - must clear [MEDIUM] easily; a rare
  *   noun and a common, correctly-recognised one must not be treated alike (see
- *   [CorrectionConfidence]'s own KDoc on [CorrectionConfidence].NOUN_REFERENCE_FREQUENCY).
+ *   [CorrectionConfidence]'s own KDoc on [CorrectionConfidence].NAME_REFERENCE_FREQUENCY).
  * - `ddr`/`der`, ratio 228x (D-244): score ~0.87 - must clear [MEDIUM].
  * - `due`/`die`, ratio 37,000x+ (§44): score 1.0 (clamped) - must clear every level.
  * - `Ohren`/`Ihren`, ratio 70x (D-244's own regression): score ~0.68 - must **never** clear any level's

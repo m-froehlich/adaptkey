@@ -36841,3 +36841,23 @@ Zeilen mit Buttons geben; inzwischen haben auch aktuelle Pakete keinen auffälli
 **Dabei aufgefallen:** "Modell entfernen" löschte die 378 MB ohne Rückfrage. Jetzt fragt es nach, wie bei den Sprachpaketen.
 
 **Gerätebestätigung (2026-12-29):** Der Nutzer: "Funktioniert und ist perfekt so."
+
+## §720 - D-611: Seltene Nomen werden nicht mehr wie Namen behandelt (Pack 81)
+
+**Anlass:** Die Autokorrektur traute einem seltenen Nomen so wenig wie einem Namen, weil das Wörterbuch beide nicht unterschied. Darunter litten
+Wörter wie "Pfeffer". Nach drei Bereinigungen (`AdaptKey-Dictionary.md`, Packs 63, 80 und 81) sind noch rund 1 % der Nomen Namen.
+
+**Umsetzung:** `CorrectionConfidence` unterscheidet kein Nomen (Referenz 25), Nomen (neu 100) und Namen (weiter 2000). Ein Nomen wird bei einem einzelnen
+Vertipper auf Mittel damit ab Frequenz 32 statt 300 still korrigiert. "Virgin" bleibt auf jeder Stufe ein Chip.
+
+**Enger als geplant:** Bei zwei Änderungen am Wort und beim Auftrennen gilt für Nomen weiter 2000. Die Tests hatten gezeigt, dass sonst "frueh" zu
+"Frust" wird und "übrigebs" still zu "übrig EBS" werden könnte.
+
+**Wert:** 100 als Startpunkt, 25 als Ziel nach der Geräteabnahme, wie vom Nutzer am 2026-11-30 bestätigt. Zahlen der Simulation: Plan
+`plain-noun-noise-purge.md`, §4.2.
+
+**Bekannter Preis:** Unbekannte Namen werden öfter korrigiert ("Gerd" zu "Herd"), und "gestem" wird still zu "Gesten" statt "gestern". Der Nutzer hält
+das bei Namen für unbedenklich, weil AdaptKey sie lernt.
+
+**Geänderte Tests:** Die Fälle zu D-114 und D-609 schrieben die alte Strafe fest. "Virgin" ist dort jetzt als Name getaggt wie im Wörterbuch, der Bonus
+für die erste Taste wird an einem Nomen mit Frequenz 25 geprüft.

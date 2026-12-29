@@ -230,3 +230,10 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
 - **Ledger:** Q18 is `x` for Greek, Turkish and Serbian and `n` (measured clean) for the other 27. So Q18 is no longer missing anywhere.
 - **Not applied:** the proposal to make "l'amour" or "dell'arte" names. The sources know only the surname "L'Amour", the elided word is an ordinary one.
 - **Not checked by a speaker:** the Greek, Turkish and Serbian lists were only read in samples by the session.
+
+### 2026-12-29 — The more common names (D-611)
+- **Why:** after version 80 a sample still showed 2 to 3 % names among the German nouns from frequency 50 to 299.
+- **Changed,** as pack version 81: 179 names and English words such as "Duke", "Osiris" and "Traffic" became PROPER_NOUN. Nothing was deleted.
+- **How:** read all nouns from frequency 50 on that only one lexicon knows, whose meaning in Wiktionary describes a name, or that are English words
+  too. The choice is in `scratchpad/d611_third.py`.
+- **Result:** about 1 % left in a sample of 500 per band. With that the noun penalty of autocorrect could be lowered, see History §720.
