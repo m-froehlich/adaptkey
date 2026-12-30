@@ -861,4 +861,6 @@ Conventions:
 
 | D-713 | Extra Row Cleanup | the login key and the web address switch move to the left of the suggestion bar, shown only in fields they belong to; settings and touch zones move into a three-dot menu, together with the login switch for fields that are not recognised; the extra row no longer opens by itself in login and web address fields | ← User request 2026-12-30, plan `extra-row-cleanup.md` |
 
-**Next free number: D-714.** (Highest assigned: D-713.)
+| D-714 | Settings Regrouping | the mini-LLM and the personal data (logins, contacts, clipboard history) get settings pages of their own; the statistics and the introduction of the mini-LLM move up to its page; "Dictionary" becomes "Languages & Dictionary"; the switches for the verbatim and the emoji chip move to the suggestion bar's group | ← User request 2026-12-30, plan `settings-regrouping.md` |
+
+**Next free number: D-715.** (Highest assigned: D-714.)

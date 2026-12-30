@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Forutsigelse av neste ord</string>
     <string name="d89_f15_desc">Forslagslinjen forutsier et sannsynlig neste ord før du har skrevet én eneste bokstav av det.</string>
     <string name="d89_f16_title">Valgfri KI på enheten</string>
-    <string name="d89_f16_desc">En liten språkmodell (Qwen3, ~378 MB) kan lastes ned én gang og importeres — den leser hele setningen og fullfører eller justerer ord ut fra den konteksten. Den kjører helt på enheten, så garantien for frakoblet bruk endres aldri.</string>
+    <string name="d89_f16_desc">En liten språkmodell (noen hundre MB) kan lastes ned én gang og importeres — den leser hele setningen og fullfører eller justerer ord ut fra den konteksten. Den kjører helt på enheten, så garantien for frakoblet bruk endres aldri.</string>
     <string name="d89_f17_title">Automatisk språkbytte</string>
     <string name="d89_f17_desc">Skriv noen ord på rad på et annet installert språk, og AdaptKey bytter selv — det bevisste sveivet på mellomromstasten virker fortsatt ved siden av.</string>
     <string name="d89_f52_title">Ord fra et andre språk</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Valgfritt: et ord AdaptKey stille har lært seg forsvinner igjen når det ikke har vært brukt lenge nok — av som standard, så ingenting glemmes med mindre du slår det på.</string>
     <string name="cat_key_behavior">Tastoppførsel</string>
     <string name="cat_layout">Utforming</string>
-    <string name="cat_dictionary">Ordliste</string>
+    <string name="cat_dictionary">Språk og ordliste</string>
     <string name="cat_capitalisation">Korrigering og forslag</string>
     <string name="c01_comma_title">Bredden på komma</string>
     <string name="c01_period_title">Bredden på punktum</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Skriver automatisk med stor bokstav første ord i setninger og ord som bare finnes som substantiv (f.eks. tyske substantiv). Avslått skrives ingenting med stor bokstav med mindre du selv gjør det med Shift eller Caps Lock. Autokorrektur og forslag oppfører seg som innstilt.</string>
     <string name="c10_title">Ingen setningsstart etter en linje med komma</string>
     <string name="c10_summary">Etter en linje som ender med komma (f.eks. en hilsen i en e-post) begynner ikke neste linje med stor bokstav.</string>
-    <string name="c06_model_pref_title">Mini-LLM (nivå 3)</string>
-    <string name="c06_model_pref_summary">Sjekker ved sveipeskriving og autokorrektur hvilket ord som passer til setningen. På tysk velger den også ordets form.</string>
-    <string name="c06_model_pref_open">Statistikk og modell</string>
+    <string name="c06_model_pref_title">Språkmodell</string>
+    <string name="c06_model_pref_summary">Sjekker ved sveipeskriving og autokorrektur hvilket ord som passer til setningen. På tysk, polsk og noen andre språk hjelper den også med å finne riktig ordform.</string>
+    <string name="c06_model_pref_open">Administrer modell</string>
     <string name="c06_model_pref_setup_now">Sett opp nå</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM i detalj</string>
-    <string name="c06_model_details">På tysk avhenger formen til et ord av setningen: «mit dem Kind», men «mit den Kindern». Ordboken kjenner alle formene, men ikke hvilken som passer.\n\nMini-LLM leser teksten før markøren og velger den passende av disse formene, både for de neste ordene og for fullføringer. Bokstavene den har endret, er <annotation style="amber">ravfargede</annotation>. Den finner ikke opp ord og endrer ikke skrevet tekst.\n\nVed sveipeskriving velger den mellom ord med nesten samme form. Ved autokorrektur hindrer den at et sjeldent, men passende ord blir erstattet. På noen språk velger den også mellom like nærliggende rettelser.\n\nDine egne tekster kommer først: Det du har skrevet ofte nok, er kjent uten Mini-LLM. Derfor trengs den stadig sjeldnere.\n\nOrdformer velger den på tysk; på polsk, tsjekkisk, slovakisk, slovensk, kroatisk og serbisk setter den den passende formen av substantivet først. Ved sveipeskriving og autokorrektur hjelper den også på mange andre språk. En kort ravfarget strek på mellomromstasten viser hvor den virker. Den bruker batteri og tar omtrent 0,5 GB minne mens du skriver. Den er av i passordfelt og i strømsparingsmodus, og du kan slå den av når som helst.\n\nModellen lastes ned én gang i nettleseren og importeres. Etterpå kjører alt på enheten, uten internett.</string>
-    <string name="c06_model_intro">Tier-3 mini-LLM (C-06) er valgfritt. Modellen (~378 MB, Qwen3 GGUF) følger ikke med i appen. Last den ned én gang og importer den etterpå - da fungerer appen fortsatt helt frakoblet. Modellen bruker rundt 0,5 GB minne mens tastaturet kjører.</string>
+    <string name="c06_model_details">På tysk avhenger formen til et ord av setningen: «mit dem Kind», men «mit den Kindern». Ordboken kjenner alle formene, men ikke hvilken som passer.\n\nMini-LLM leser teksten før markøren og velger den passende av disse formene, både for de neste ordene og for fullføringer. Bokstavene den har endret, er <annotation style="amber">ravfargede</annotation>. Den finner ikke opp ord og endrer ikke skrevet tekst.\n\nVed sveipeskriving velger den mellom ord med nesten samme form. Ved autokorrektur hindrer den at et sjeldent, men passende ord blir erstattet. På noen språk velger den også mellom like nærliggende rettelser.\n\nDine egne tekster kommer først: Det du har skrevet ofte nok, er kjent uten Mini-LLM. Derfor trengs den stadig sjeldnere.\n\nOrdformer velger den på tysk; på polsk, tsjekkisk, slovakisk, slovensk, kroatisk og serbisk setter den den passende formen av substantivet først. Ved sveipeskriving og autokorrektur hjelper den også på mange andre språk. En kort ravfarget strek på mellomromstasten viser hvor den virker. Den bruker batteri. Den er av i passordfelt og i strømsparingsmodus, og du kan slå den av når som helst.\n\nModellen lastes ned én gang i nettleseren og importeres. Etterpå kjører alt på enheten, uten internett.</string>
+    <string name="d714_model_memory">Mens du skriver, bruker modellen omtrent %1$s GB minne.</string>
+    <string name="c06_model_intro">Mini-LLM er valgfritt. Modellen (noen hundre MB) følger ikke med i appen. Last den ned én gang og importer den etterpå - da fungerer appen fortsatt helt frakoblet. Mens du skriver, bruker den omtrent like mye minne.</string>
     <string name="c06_model_present">Modell installert.</string>
-    <string name="c06_model_absent">Ingen modell installert. Nivå 3 er inaktivt; tastaturet fungerer som vanlig.</string>
+    <string name="c06_model_absent">Ingen modell installert. Tastaturet fungerer som vanlig.</string>
     <string name="c06_model_importing">Importerer modellen …</string>
     <string name="c06_model_imported">Modell importert.</string>
     <string name="c06_model_import_failed">Importen mislyktes.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Vis / del diagnostikkloggen</string>
     <string name="d_diag_log_summary">Viser gjeldende logg og lar deg kopiere eller dele den.</string>
     <string name="d_diag_activity_title">Diagnostikklogg</string>
-    <string name="d_diag_empty">Ingen oppføringer ennå. Slå på opptak i Innstillinger, gjenskap problemet og kom tilbake hit innen 5 minutter.</string>
+    <string name="d_diag_empty">Ingen oppføringer ennå. Slå på opptak i Innstillinger, gjenskap problemet og kom tilbake hit innen 1 minutt.</string>
     <string name="d_diag_share">Del</string>
     <string name="d_diag_copy">Kopier</string>
     <string name="d_diag_clear">Tøm</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Retting under skriving</string>
     <string name="cat_suggestion_bar">Forslagslinje</string>
     <string name="cat_letter_case">Store og små bokstaver</string>
-    <string name="cat_on_device_ai">KI på enheten</string>
     <string name="cat_hold_double_tap">Holde inne og dobbelttrykke</string>
     <string name="cat_backspace">Slettetast</string>
     <string name="cat_gestures">Bevegelser</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Et raskt sveip på . eller , åpner symbolene med en gang - sveip til et tegn og slipp for å skrive det.</string>
     <string name="settings_screen_backup_diagnostics_title">Sikkerhetskopi og diagnostikk</string>
     <string name="settings_screen_calibration_summary">Kalibrering av skrivestil, berøringslæring</string>
-    <string name="settings_screen_dictionary_summary">Språkpakker, språkbytte, svarteliste, lærte ord, lagrede brukernavn, kontakter</string>
-    <string name="settings_screen_correction_summary">Autokorrektur, oppdeling og sammenslåing av ord, forslag, store bokstaver, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Språkpakker, språkbytte, svarteliste, lærte ord</string>
+    <string name="cat_personal_data">Personlige data</string>
+    <string name="settings_screen_personal_data_summary">Lagrede brukernavn, kontakter, utklippstavle</string>
+    <string name="settings_screen_llm_summary">KI på enheten: statistikk og modell</string>
+    <string name="settings_screen_correction_summary">Autokorrektur, oppdeling og sammenslåing av ord, forslag, store bokstaver</string>
     <string name="settings_screen_keys_summary">Skrivetempo, tider for langt trykk og dobbelttrykk, slettetast, sveipebevegelser, sveipeskriving</string>
     <string name="settings_screen_layout_summary">Tallrad, ekstra taster, avstander, tastebredder, plass under tastaturet</string>
     <string name="settings_screen_feedback_summary">Tastelyd og vibrasjon</string>

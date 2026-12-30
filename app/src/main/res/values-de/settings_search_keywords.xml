@@ -5,7 +5,9 @@
         <!-- Screens -->
         <item>screen_calibration|kalibrieren, Genauigkeit, Berührung, Tippen, Versatz, Einrichtung</item>
         <item>screen_dictionary|Wörter, Wortschatz, Sprache, Wörterbuch, Rechtschreibung</item>
+        <item>screen_personal_data|persönlich, Datenschutz, Anmeldung, Kontakte, Zwischenablage</item>
         <item>screen_correction|Autokorrektur, Rechtschreibung, Vorschläge, Großschreibung, Großbuchstaben</item>
+        <item>screen_llm|KI, künstliche Intelligenz, LLM, Sprachmodell, Statistik, Akku</item>
         <item>screen_keys|Tasten, Gesten, Wischen, Verzögerung, Zeit, lange drücken</item>
         <item>screen_layout|Layout, Größe, Breite, Höhe, Reihen, Tasten, Aussehen</item>
         <item>screen_feedback|Ton, Klang, Vibration, vibrieren, Haptik, Klick, Rückmeldung</item>

@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Predicción de la palabra siguiente</string>
     <string name="d89_f15_desc">La barra de sugerencias predice una palabra probable antes de que hayas escrito una sola letra de ella.</string>
     <string name="d89_f16_title">Mini-IA opcional en el dispositivo</string>
-    <string name="d89_f16_desc">Se puede descargar una vez un pequeño modelo de lenguaje (Qwen3, ~378 MB) e importarlo — lee la frase entera y completa o ajusta palabras a partir de ese contexto. Funciona por completo en el dispositivo, así que la garantía de uso sin conexión no cambia nunca.</string>
+    <string name="d89_f16_desc">Se puede descargar una vez un pequeño modelo de lenguaje (unos cientos de MB) e importarlo — lee la frase entera y completa o ajusta palabras a partir de ese contexto. Funciona por completo en el dispositivo, así que la garantía de uso sin conexión no cambia nunca.</string>
     <string name="d89_f17_title">Cambio de idioma automático</string>
     <string name="d89_f17_desc">Escribe unas palabras seguidas en otro idioma instalado y AdaptKey cambia por sí solo — el deslizamiento deliberado sobre la barra espaciadora sigue funcionando al lado.</string>
     <string name="d89_f52_title">Palabras de un segundo idioma</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Opcionalmente, una palabra que AdaptKey se ha enseñado discretamente vuelve a desaparecer cuando lleva sin usarse el tiempo suficiente — desactivado por defecto, así que nunca se olvida nada a menos que lo actives.</string>
     <string name="cat_key_behavior">Comportamiento de las teclas</string>
     <string name="cat_layout">Diseño</string>
-    <string name="cat_dictionary">Diccionario</string>
+    <string name="cat_dictionary">Idiomas y diccionario</string>
     <string name="cat_capitalisation">Corrección y sugerencias</string>
     <string name="c01_comma_title">Ancho de la coma</string>
     <string name="c01_period_title">Ancho del punto</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Escribe automáticamente con mayúscula la primera palabra de las frases y las palabras que solo existen como sustantivos (p. ej., los sustantivos alemanes). Desactivada, nada se escribe con mayúscula salvo que lo escribas tú con Mayús o Bloq Mayús. La corrección automática y las sugerencias funcionan según su configuración.</string>
     <string name="c10_title">Sin inicio de frase tras una línea con coma</string>
     <string name="c10_summary">Después de una línea que termina en coma (p. ej. un saludo de correo), la línea siguiente no empieza en mayúscula.</string>
-    <string name="c06_model_pref_title">Mini-LLM (nivel 3)</string>
-    <string name="c06_model_pref_summary">Al escribir deslizando el dedo y en la autocorrección, comprueba qué palabra encaja en la frase. En alemán elige también la forma de la palabra.</string>
-    <string name="c06_model_pref_open">Estadísticas y modelo</string>
+    <string name="c06_model_pref_title">Modelo de lenguaje</string>
+    <string name="c06_model_pref_summary">Al escribir deslizando el dedo y en la autocorrección, comprueba qué palabra encaja en la frase. En alemán, polaco y algunos otros idiomas ayuda también a encontrar la forma adecuada de la palabra.</string>
+    <string name="c06_model_pref_open">Gestionar modelo</string>
     <string name="c06_model_pref_setup_now">Configurar ahora</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">El mini-LLM en detalle</string>
-    <string name="c06_model_details">En alemán, la forma de una palabra depende de la frase: «mit dem Kind», pero «mit den Kindern». El diccionario conoce todas las formas, pero no sabe cuál encaja.\n\nEl mini-LLM lee el texto anterior al cursor y elige la forma adecuada, para las palabras siguientes y para completar palabras. Las letras que ha cambiado son de <annotation style="amber">color ámbar</annotation>. No inventa palabras ni cambia el texto escrito.\n\nAl escribir deslizando el dedo, decide entre palabras de forma casi igual. En la autocorrección evita que se sustituya una palabra rara pero adecuada. En algunos idiomas también elige entre correcciones igual de cercanas.\n\nTus propios textos van primero: lo que has escrito con suficiente frecuencia se sabe sin el mini-LLM. Por eso se necesita cada vez menos.\n\nElige formas de palabras en alemán; en polaco, checo, eslovaco, esloveno, croata y serbio pone primero la forma adecuada del sustantivo. Al escribir deslizando el dedo y en la autocorrección ayuda también en muchos otros idiomas. Una línea corta de color ámbar en la barra espaciadora muestra dónde funciona. Gasta batería y ocupa unos 0,5 GB de memoria mientras escribes. Permanece apagado en campos de contraseña y en modo de ahorro de batería, y puedes desactivarlo cuando quieras.\n\nEl modelo se descarga una vez en el navegador y se importa. Después todo funciona en el dispositivo, sin internet.</string>
-    <string name="c06_model_intro">El mini-LLM de nivel 3 (C-06) es opcional. El modelo (~378 MB, Qwen3 GGUF) no viene incluido en la app. Descárgalo una vez e impórtalo después: la app sigue funcionando totalmente sin conexión. El modelo ocupa unos 0,5 GB de memoria mientras el teclado está en ejecución.</string>
+    <string name="c06_model_details">En alemán, la forma de una palabra depende de la frase: «mit dem Kind», pero «mit den Kindern». El diccionario conoce todas las formas, pero no sabe cuál encaja.\n\nEl mini-LLM lee el texto anterior al cursor y elige la forma adecuada, para las palabras siguientes y para completar palabras. Las letras que ha cambiado son de <annotation style="amber">color ámbar</annotation>. No inventa palabras ni cambia el texto escrito.\n\nAl escribir deslizando el dedo, decide entre palabras de forma casi igual. En la autocorrección evita que se sustituya una palabra rara pero adecuada. En algunos idiomas también elige entre correcciones igual de cercanas.\n\nTus propios textos van primero: lo que has escrito con suficiente frecuencia se sabe sin el mini-LLM. Por eso se necesita cada vez menos.\n\nElige formas de palabras en alemán; en polaco, checo, eslovaco, esloveno, croata y serbio pone primero la forma adecuada del sustantivo. Al escribir deslizando el dedo y en la autocorrección ayuda también en muchos otros idiomas. Una línea corta de color ámbar en la barra espaciadora muestra dónde funciona. Gasta batería. Permanece apagado en campos de contraseña y en modo de ahorro de batería, y puedes desactivarlo cuando quieras.\n\nEl modelo se descarga una vez en el navegador y se importa. Después todo funciona en el dispositivo, sin internet.</string>
+    <string name="d714_model_memory">Mientras escribes, el modelo ocupa unos %1$s GB de memoria.</string>
+    <string name="c06_model_intro">El mini-LLM es opcional. El modelo (unos cientos de MB) no viene incluido en la app. Descárgalo una vez e impórtalo después: la app sigue funcionando totalmente sin conexión. Mientras escribes, ocupa más o menos la misma cantidad de memoria.</string>
     <string name="c06_model_present">Modelo instalado.</string>
-    <string name="c06_model_absent">No hay ningún modelo instalado. El nivel 3 está inactivo; el teclado funciona como de costumbre.</string>
+    <string name="c06_model_absent">No hay ningún modelo instalado. El teclado funciona como de costumbre.</string>
     <string name="c06_model_importing">Importando el modelo …</string>
     <string name="c06_model_imported">Modelo importado.</string>
     <string name="c06_model_import_failed">Error al importar.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Ver / compartir el registro de diagnóstico</string>
     <string name="d_diag_log_summary">Muestra el registro actual y permite copiarlo o compartirlo.</string>
     <string name="d_diag_activity_title">Registro de diagnóstico</string>
-    <string name="d_diag_empty">Aún no hay entradas. Activa la grabación en Ajustes, reproduce el problema y vuelve aquí en menos de 5 minutos.</string>
+    <string name="d_diag_empty">Aún no hay entradas. Activa la grabación en Ajustes, reproduce el problema y vuelve aquí en menos de 1 minuto.</string>
     <string name="d_diag_share">Compartir</string>
     <string name="d_diag_copy">Copiar</string>
     <string name="d_diag_clear">Borrar</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Corrección al escribir</string>
     <string name="cat_suggestion_bar">Barra de sugerencias</string>
     <string name="cat_letter_case">Mayúsculas y minúsculas</string>
-    <string name="cat_on_device_ai">IA en el dispositivo</string>
     <string name="cat_hold_double_tap">Mantener pulsado y doble toque</string>
     <string name="cat_backspace">Tecla de borrar</string>
     <string name="cat_gestures">Gestos</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Una pasada rápida por . o , abre sus símbolos al instante - desliza hacia uno y suelta para escribirlo.</string>
     <string name="settings_screen_backup_diagnostics_title">Copia de seguridad y diagnóstico</string>
     <string name="settings_screen_calibration_summary">Calibración del estilo de escritura, aprendizaje táctil</string>
-    <string name="settings_screen_dictionary_summary">Paquetes de idioma, cambio de idioma, lista negra, palabras aprendidas, nombres de usuario guardados, contactos</string>
-    <string name="settings_screen_correction_summary">Autocorrección, separación y unión de palabras, sugerencias, mayúsculas, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Paquetes de idioma, cambio de idioma, lista negra, palabras aprendidas</string>
+    <string name="cat_personal_data">Datos personales</string>
+    <string name="settings_screen_personal_data_summary">Nombres de usuario guardados, contactos, portapapeles</string>
+    <string name="settings_screen_llm_summary">IA en el dispositivo: estadísticas y modelo</string>
+    <string name="settings_screen_correction_summary">Autocorrección, separación y unión de palabras, sugerencias, mayúsculas</string>
     <string name="settings_screen_keys_summary">Ritmo de escritura, tiempos de pulsación larga y doble toque, retroceso, gestos de deslizamiento, escritura deslizada</string>
     <string name="settings_screen_layout_summary">Fila de números, teclas adicionales, espaciado, anchos de tecla, espacio bajo el teclado</string>
     <string name="settings_screen_feedback_summary">Sonido de teclas y vibración</string>

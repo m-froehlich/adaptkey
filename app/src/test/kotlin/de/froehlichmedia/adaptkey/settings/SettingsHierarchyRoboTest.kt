@@ -112,10 +112,25 @@ class SettingsHierarchyRoboTest {
     fun `the long pages are divided by headings, only the speed profile stands above them`() {
         for (screen in listOf(SettingsScreens.DICTIONARY, SettingsScreens.CORRECTION, SettingsScreens.KEYS, SettingsScreens.LAYOUT)) {
             val entries = SettingsScreens.entriesOf(context, screen)
-            assertTrue(entries.count { it.isGroup } in 3..4)
+            assertTrue(entries.count { it.isGroup } in 2..4)
             val ungrouped = entries.filter { !it.isGroup && it.groupKey == null }.map { it.key }
             assertEquals(if (screen == SettingsScreens.KEYS) listOf("d508_calibration_profile") else emptyList<String>(), ungrouped)
         }
+    }
+    
+    /** D-714. */
+    @Test
+    fun `personal data and the mini-LLM have screens of their own`() {
+        fun groupsOf(screen: SettingsScreen) = SettingsScreens.entriesOf(context, screen).filter { it.isGroup }.map { it.key }
+        assertEquals(listOf("cat_input_languages_group", "cat_learned_words_group"), groupsOf(SettingsScreens.DICTIONARY))
+        assertEquals(listOf("cat_credentials_contacts_group", "cat_clipboard_group"), groupsOf(SettingsScreens.PERSONAL_DATA))
+        assertEquals(
+            listOf("c06_model", "d694_llm_enabled", "d673_show_original"),
+            SettingsScreens.entriesOf(context, SettingsScreens.LLM).filterNot { it.isGroup }.map { it.key }
+        )
+        val chips = SettingsScreens.entriesOf(context, SettingsScreens.CORRECTION).filter { it.key in setOf("d618_verbatim_chip", "d682_emoji_chips") }
+        assertEquals(listOf("cat_suggestion_bar_group", "cat_suggestion_bar_group"), chips.map { it.groupKey })
+        assertEquals(SettingsScreens.all.indexOf(SettingsScreens.CORRECTION) + 1, SettingsScreens.all.indexOf(SettingsScreens.LLM))
     }
     
     @Test
@@ -148,11 +163,11 @@ class SettingsHierarchyRoboTest {
     }
     
     @Test
-    fun `the root starts with the setup wizard and lists one entry per screen, 5 to 9 of them`() {
+    fun `the root starts with the setup wizard and lists one entry per screen, 5 to 10 of them`() {
         val activity = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
         val root = shownFragment(activity).preferenceScreen
         
-        assertTrue(SettingsScreens.all.size in 5..9)
+        assertTrue(SettingsScreens.all.size in 5..10)
         assertEquals(listOf(SettingsScreens.WIZARD_KEY) + SettingsScreens.all.map { it.id },
             (0 until root.preferenceCount).map { root.getPreference(it).key })
         for (screen in SettingsScreens.all) {

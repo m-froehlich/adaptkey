@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Předvídání dalšího slova</string>
     <string name="d89_f15_desc">Lišta návrhů předpoví pravděpodobné další slovo dřív, než napíšete třeba jen jediné jeho písmeno.</string>
     <string name="d89_f16_title">Volitelná mini-AI v zařízení</string>
-    <string name="d89_f16_desc">Malý jazykový model (Qwen3, ~378 MB) lze jednou stáhnout a importovat — čte celou větu a z tohoto kontextu doplňuje nebo upravuje slova. Běží celý v zařízení, takže záruka offline provozu se nikdy nemění.</string>
+    <string name="d89_f16_desc">Malý jazykový model (několik set MB) lze jednou stáhnout a importovat — čte celou větu a z tohoto kontextu doplňuje nebo upravuje slova. Běží celý v zařízení, takže záruka offline provozu se nikdy nemění.</string>
     <string name="d89_f17_title">Automatická změna jazyka</string>
     <string name="d89_f17_desc">Napište několik slov za sebou v jiném nainstalovaném jazyce a AdaptKey se přepne sám — záměrné přejetí po mezerníku dál funguje vedle.</string>
     <string name="d89_f52_title">Slova druhého jazyka</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Volitelně slovo, které se AdaptKey tiše naučil, znovu zmizí, pokud nebylo dost dlouho použito — ve výchozím stavu vypnuto, takže se nikdy nic nezapomíná, pokud to nezapnete.</string>
     <string name="cat_key_behavior">Chování kláves</string>
     <string name="cat_layout">Rozvržení</string>
-    <string name="cat_dictionary">Slovník</string>
+    <string name="cat_dictionary">Jazyky a slovník</string>
     <string name="cat_capitalisation">Opravy a návrhy</string>
     <string name="c01_comma_title">Šířka čárky</string>
     <string name="c01_period_title">Šířka tečky</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Automaticky píše velkým písmenem první slovo vět a slova existující jen jako podstatná jména (např. německá podstatná jména). Při vypnutí se nic nepíše velkým písmenem, pokud to sami nenapíšete pomocí Shift nebo Caps Lock. Autokorekce a návrhy se chovají podle nastavení.</string>
     <string name="c10_title">Žádný začátek věty po řádku s čárkou</string>
     <string name="c10_summary">Po řádku končícím čárkou (např. oslovení v e-mailu) další řádek nezačíná velkým písmenem.</string>
-    <string name="c06_model_pref_title">Mini-LLM (úroveň 3)</string>
-    <string name="c06_model_pref_summary">Při psaní tahem a u automatických oprav ověřuje, které slovo se hodí do věty. V němčině vybírá i tvar slova.</string>
-    <string name="c06_model_pref_open">Statistika a model</string>
+    <string name="c06_model_pref_title">Jazykový model</string>
+    <string name="c06_model_pref_summary">Při psaní tahem a u automatických oprav ověřuje, které slovo se hodí do věty. V němčině, češtině a některých dalších jazycích pomáhá i s výběrem tvaru slova.</string>
+    <string name="c06_model_pref_open">Spravovat model</string>
     <string name="c06_model_pref_setup_now">Nastavit nyní</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM podrobně</string>
-    <string name="c06_model_details">V němčině závisí tvar slova na větě: „mit dem Kind“, ale „mit den Kindern“. Slovník zná všechny tvary, ale neví, který se právě hodí.\n\nMini-LLM čte text před kurzorem a vybírá z těchto tvarů ten vhodný, pro další slova i pro doplňování. Písmena, která změnilo, jsou <annotation style="amber">jantarová</annotation>. Nevymýšlí slova a nemění napsaný text.\n\nPři psaní tahem rozhoduje mezi slovy téměř stejného tvaru. U automatických oprav brání tomu, aby bylo vzácné, ale vhodné slovo nahrazeno. V některých jazycích také vybírá mezi stejně blízkými opravami.\n\nVaše vlastní texty mají přednost: co jste napsali dost často, je známo i bez Mini-LLM. Je tedy potřeba čím dál méně.\n\nTvary slov vybírá v němčině; v polštině, češtině, slovenštině, slovinštině, chorvatštině a srbštině staví vhodný tvar podstatného jména na první místo. Při psaní tahem a u automatických oprav pomáhá i v mnoha dalších jazycích. Krátká jantarová čárka na mezerníku ukazuje, kde pracuje. Spotřebovává baterii a při psaní zabírá asi 0,5 GB paměti. V polích pro hesla a v úsporném režimu zůstává vypnuté a můžete je kdykoli vypnout.\n\nModel se jednou stáhne v prohlížeči a importuje. Potom vše běží v zařízení, bez internetu.</string>
-    <string name="c06_model_intro">Tier-3 mini-LLM (C-06) je volitelné. Model (~378 MB, Qwen3 GGUF) není v aplikaci obsažen. Jednou si jej stáhněte a poté importujte - poté aplikace dál funguje plně offline. Model zabírá, když klávesnice běží, zhruba 0,5 GB paměti.</string>
+    <string name="c06_model_details">V němčině závisí tvar slova na větě: „mit dem Kind“, ale „mit den Kindern“. Slovník zná všechny tvary, ale neví, který se právě hodí.\n\nMini-LLM čte text před kurzorem a vybírá z těchto tvarů ten vhodný, pro další slova i pro doplňování. Písmena, která změnilo, jsou <annotation style="amber">jantarová</annotation>. Nevymýšlí slova a nemění napsaný text.\n\nPři psaní tahem rozhoduje mezi slovy téměř stejného tvaru. U automatických oprav brání tomu, aby bylo vzácné, ale vhodné slovo nahrazeno. V některých jazycích také vybírá mezi stejně blízkými opravami.\n\nVaše vlastní texty mají přednost: co jste napsali dost často, je známo i bez Mini-LLM. Je tedy potřeba čím dál méně.\n\nTvary slov vybírá v němčině; v polštině, češtině, slovenštině, slovinštině, chorvatštině a srbštině staví vhodný tvar podstatného jména na první místo. Při psaní tahem a u automatických oprav pomáhá i v mnoha dalších jazycích. Krátká jantarová čárka na mezerníku ukazuje, kde pracuje. Spotřebovává baterii. V polích pro hesla a v úsporném režimu zůstává vypnuté a můžete je kdykoli vypnout.\n\nModel se jednou stáhne v prohlížeči a importuje. Potom vše běží v zařízení, bez internetu.</string>
+    <string name="d714_model_memory">Při psaní model zabírá asi %1$s GB paměti.</string>
+    <string name="c06_model_intro">Mini-LLM je volitelné. Model (několik set MB) není v aplikaci obsažen. Jednou si jej stáhněte a poté importujte - poté aplikace dál funguje plně offline. Při psaní zabírá přibližně stejně paměti.</string>
     <string name="c06_model_present">Model nainstalován.</string>
-    <string name="c06_model_absent">Není nainstalován žádný model. Úroveň 3 je neaktivní; klávesnice funguje jako obvykle.</string>
+    <string name="c06_model_absent">Není nainstalován žádný model. Klávesnice funguje jako obvykle.</string>
     <string name="c06_model_importing">Importuje se model …</string>
     <string name="c06_model_imported">Model importován.</string>
     <string name="c06_model_import_failed">Import se nezdařil.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Zobrazit / sdílet diagnostický protokol</string>
     <string name="d_diag_log_summary">Zobrazí aktuální protokol a umožní ho zkopírovat nebo sdílet.</string>
     <string name="d_diag_activity_title">Diagnostický protokol</string>
-    <string name="d_diag_empty">Zatím žádné záznamy. Zapněte v Nastavení nahrávání, problém zopakujte a vraťte se sem do 5 minut.</string>
+    <string name="d_diag_empty">Zatím žádné záznamy. Zapněte v Nastavení nahrávání, problém zopakujte a vraťte se sem do 1 minuty.</string>
     <string name="d_diag_share">Sdílet</string>
     <string name="d_diag_copy">Kopírovat</string>
     <string name="d_diag_clear">Vymazat</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Opravy při psaní</string>
     <string name="cat_suggestion_bar">Lišta návrhů</string>
     <string name="cat_letter_case">Velká a malá písmena</string>
-    <string name="cat_on_device_ai">AI v zařízení</string>
     <string name="cat_hold_double_tap">Podržení a dvojité klepnutí</string>
     <string name="cat_backspace">Klávesa Backspace</string>
     <string name="cat_gestures">Gesta</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Rychlé přejetí po . nebo , hned otevře symboly - přejeďte na znak a pusťte, napíše se.</string>
     <string name="settings_screen_backup_diagnostics_title">Záloha a diagnostika</string>
     <string name="settings_screen_calibration_summary">Kalibrace stylu psaní, učení dotyků</string>
-    <string name="settings_screen_dictionary_summary">Jazykové balíčky, přepínání jazyka, černá listina, naučená slova, uložená uživatelská jména, kontakty</string>
-    <string name="settings_screen_correction_summary">Automatické opravy, rozdělování a spojování slov, návrhy, velká písmena, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Jazykové balíčky, přepínání jazyka, černá listina, naučená slova</string>
+    <string name="cat_personal_data">Osobní údaje</string>
+    <string name="settings_screen_personal_data_summary">Uložená uživatelská jména, kontakty, schránka</string>
+    <string name="settings_screen_llm_summary">AI v zařízení: statistika a model</string>
+    <string name="settings_screen_correction_summary">Automatické opravy, rozdělování a spojování slov, návrhy, velká písmena</string>
     <string name="settings_screen_keys_summary">Tempo psaní, doba dlouhého stisku a dvojitého klepnutí, Backspace, gesta přejetí, psaní tahem</string>
     <string name="settings_screen_layout_summary">Řada číslic, doplňkové klávesy, mezery, šířky kláves, místo pod klávesnicí</string>
     <string name="settings_screen_feedback_summary">Zvuk kláves a vibrace</string>

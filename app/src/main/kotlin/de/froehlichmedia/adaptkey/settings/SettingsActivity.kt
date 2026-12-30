@@ -47,6 +47,7 @@ import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.preference.ListPreference
 import androidx.preference.Preference
+import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
@@ -1135,8 +1136,25 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             }
         }
         
+        /** D-694: whenever the screen is shown, as the counters may have changed while the user was typing elsewhere. */
+        private fun showLlmStatistics() {
+            val group = findPreference<PreferenceCategory>("cat_llm_statistics_group") ?: return
+            group.removeAll()
+            val rows = LlmStatisticsText.rows(requireContext()).ifEmpty { listOf(null to getString(R.string.d694_stats_none)) }
+            for ((label, value) in rows) {
+                group.addPreference(Preference(preferenceManager.context).apply {
+                    title = label
+                    summary = value
+                    isSelectable = false
+                    isPersistent = false
+                    isSingleLineTitle = false
+                })
+            }
+        }
+        
         /** The resumed screen became visible to the user: on resume, or when its tab is switched to (D-671). */
         internal fun onShown() {
+            showLlmStatistics()
             // D-685: the accident moment is the swipe LEAVING the app - the re-show of the newest
             // unconsumed change on return is the undo offer exactly when it is needed (plan §3).
             // Dismiss deliberately does not consume: the entry stays until acted on, expired, or

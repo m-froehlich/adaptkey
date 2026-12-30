@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Predicția următorului cuvânt</string>
     <string name="d89_f15_desc">Bara de sugestii prezice un cuvânt probabil următor înainte ca tu să fi scris măcar o literă din el.</string>
     <string name="d89_f16_title">Mini-IA opțională pe dispozitiv</string>
-    <string name="d89_f16_desc">Un mic model de limbă (Qwen3, ~378 MB) poate fi descărcat o dată și importat — citește propoziția întreagă și completează sau ajustează cuvinte din acest context. Rulează în întregime pe dispozitiv, deci garanția de funcționare offline nu se schimbă niciodată.</string>
+    <string name="d89_f16_desc">Un mic model de limbă (câteva sute de MB) poate fi descărcat o dată și importat — citește propoziția întreagă și completează sau ajustează cuvinte din acest context. Rulează în întregime pe dispozitiv, deci garanția de funcționare offline nu se schimbă niciodată.</string>
     <string name="d89_f17_title">Schimbare automată de limbă</string>
     <string name="d89_f17_desc">Scrie câteva cuvinte la rând într-o altă limbă instalată și AdaptKey trece singur la ea — glisarea deliberată pe bara de spațiu continuă să funcționeze alături.</string>
     <string name="d89_f52_title">Cuvinte dintr-o a doua limbă</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Opțional, un cuvânt pe care AdaptKey și l-a însușit în liniște dispare din nou când n-a mai fost folosit destul de mult — dezactivat implicit, așa că nimic nu este uitat niciodată dacă nu activezi asta.</string>
     <string name="cat_key_behavior">Comportamentul tastelor</string>
     <string name="cat_layout">Aspect</string>
-    <string name="cat_dictionary">Dicționar</string>
+    <string name="cat_dictionary">Limbi și dicționar</string>
     <string name="cat_capitalisation">Corectare și sugestii</string>
     <string name="c01_comma_title">Lățimea virgulei</string>
     <string name="c01_period_title">Lățimea punctului</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Scrie automat cu majusculă primul cuvânt al frazelor și cuvintele care există doar ca substantive (de ex. substantivele germane). Dezactivat, nimic nu se scrie cu majusculă dacă nu îl tastați singur cu Shift sau Caps Lock. Corectarea automată și sugestiile funcționează conform setărilor.</string>
     <string name="c10_title">Fără început de propoziție după o linie cu virgulă</string>
     <string name="c10_summary">După o linie care se termină cu virgulă (de ex. o formulă de adresare într-un e-mail), linia următoare nu începe cu majusculă.</string>
-    <string name="c06_model_pref_title">Mini-LLM (nivelul 3)</string>
-    <string name="c06_model_pref_summary">La tastarea prin glisare și la corectarea automată verifică ce cuvânt se potrivește propoziției. În germană alege și forma cuvântului.</string>
-    <string name="c06_model_pref_open">Statistică și model</string>
+    <string name="c06_model_pref_title">Model lingvistic</string>
+    <string name="c06_model_pref_summary">La tastarea prin glisare și la corectarea automată verifică ce cuvânt se potrivește propoziției. În germană, poloneză și alte câteva limbi ajută și la găsirea formei potrivite a cuvântului.</string>
+    <string name="c06_model_pref_open">Gestionează modelul</string>
     <string name="c06_model_pref_setup_now">Configurează acum</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM în detaliu</string>
-    <string name="c06_model_details">În germană, forma unui cuvânt depinde de propoziție: „mit dem Kind”, dar „mit den Kindern”. Dicționarul cunoaște toate formele, dar nu știe care se potrivește.\n\nMini-LLM citește textul dinaintea cursorului și alege forma potrivită, pentru cuvintele următoare și pentru completări. Literele pe care le-a schimbat sunt <annotation style="amber">chihlimbarii</annotation>. Nu inventează cuvinte și nu modifică textul scris.\n\nLa tastarea prin glisare alege între cuvinte cu formă aproape identică. La corectarea automată împiedică înlocuirea unui cuvânt rar, dar potrivit. În unele limbi alege și între corecturi la fel de apropiate.\n\nTextele tale au prioritate: ce ai scris destul de des este cunoscut și fără Mini-LLM. Așa că este nevoie de el tot mai rar.\n\nAlege forme de cuvinte în germană; în polonă, cehă, slovacă, slovenă, croată și sârbă pune pe primul loc forma potrivită a substantivului. La tastarea prin glisare și la corectarea automată ajută și în multe alte limbi. O linie scurtă, chihlimbarie, pe bara de spațiu arată unde funcționează. Consumă baterie și ocupă circa 0,5 GB de memorie în timp ce scrii. Rămâne oprit în câmpurile de parolă și în modul de economisire a bateriei și îl poți dezactiva oricând.\n\nModelul se descarcă o dată în browser și se importă. Apoi totul rulează pe dispozitiv, fără internet.</string>
-    <string name="c06_model_intro">Mini-LLM-ul de nivel 3 (C-06) este opțional. Modelul (~378 MB, Qwen3 GGUF) nu este inclus în aplicație. Descarcă-l o dată, apoi importă-l - după aceea aplicația continuă să funcționeze complet offline. Modelul ocupă circa 0,5 GB de memorie cât timp tastatura rulează.</string>
+    <string name="c06_model_details">În germană, forma unui cuvânt depinde de propoziție: „mit dem Kind”, dar „mit den Kindern”. Dicționarul cunoaște toate formele, dar nu știe care se potrivește.\n\nMini-LLM citește textul dinaintea cursorului și alege forma potrivită, pentru cuvintele următoare și pentru completări. Literele pe care le-a schimbat sunt <annotation style="amber">chihlimbarii</annotation>. Nu inventează cuvinte și nu modifică textul scris.\n\nLa tastarea prin glisare alege între cuvinte cu formă aproape identică. La corectarea automată împiedică înlocuirea unui cuvânt rar, dar potrivit. În unele limbi alege și între corecturi la fel de apropiate.\n\nTextele tale au prioritate: ce ai scris destul de des este cunoscut și fără Mini-LLM. Așa că este nevoie de el tot mai rar.\n\nAlege forme de cuvinte în germană; în polonă, cehă, slovacă, slovenă, croată și sârbă pune pe primul loc forma potrivită a substantivului. La tastarea prin glisare și la corectarea automată ajută și în multe alte limbi. O linie scurtă, chihlimbarie, pe bara de spațiu arată unde funcționează. Consumă baterie. Rămâne oprit în câmpurile de parolă și în modul de economisire a bateriei și îl poți dezactiva oricând.\n\nModelul se descarcă o dată în browser și se importă. Apoi totul rulează pe dispozitiv, fără internet.</string>
+    <string name="d714_model_memory">În timp ce scrii, modelul ocupă circa %1$s GB de memorie.</string>
+    <string name="c06_model_intro">Mini-LLM-ul este opțional. Modelul (câteva sute de MB) nu este inclus în aplicație. Descarcă-l o dată, apoi importă-l - după aceea aplicația continuă să funcționeze complet offline. În timp ce scrii, ocupă cam tot atâta memorie.</string>
     <string name="c06_model_present">Model instalat.</string>
-    <string name="c06_model_absent">Niciun model instalat. Nivelul 3 este inactiv; tastatura funcționează ca de obicei.</string>
+    <string name="c06_model_absent">Niciun model instalat. Tastatura funcționează ca de obicei.</string>
     <string name="c06_model_importing">Se importă modelul …</string>
     <string name="c06_model_imported">Model importat.</string>
     <string name="c06_model_import_failed">Importul a eșuat.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Vezi / distribuie jurnalul de diagnosticare</string>
     <string name="d_diag_log_summary">Arată jurnalul curent și te lasă să-l copiezi sau să-l distribui.</string>
     <string name="d_diag_activity_title">Jurnal de diagnosticare</string>
-    <string name="d_diag_empty">Încă nicio intrare. Pornește înregistrarea în Setări, reproduce problema, apoi revino aici în 5 minute.</string>
+    <string name="d_diag_empty">Încă nicio intrare. Pornește înregistrarea în Setări, reproduce problema, apoi revino aici într-un minut.</string>
     <string name="d_diag_share">Distribuie</string>
     <string name="d_diag_copy">Copiază</string>
     <string name="d_diag_clear">Golește</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Corectare în timpul tastării</string>
     <string name="cat_suggestion_bar">Bara de sugestii</string>
     <string name="cat_letter_case">Majuscule și minuscule</string>
-    <string name="cat_on_device_ai">AI pe dispozitiv</string>
     <string name="cat_hold_double_tap">Apăsare lungă și atingere dublă</string>
     <string name="cat_backspace">Tasta de ștergere</string>
     <string name="cat_gestures">Gesturi</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ O glisare rapidă pe . sau , deschide simbolurile pe loc - glisează până la unul și eliberează pentru a-l scrie.</string>
     <string name="settings_screen_backup_diagnostics_title">Copie de rezervă și diagnosticare</string>
     <string name="settings_screen_calibration_summary">Calibrarea stilului de tastare, învățarea atingerilor</string>
-    <string name="settings_screen_dictionary_summary">Pachete de limbă, schimbarea limbii, listă neagră, cuvinte învățate, nume de utilizator salvate, contacte</string>
-    <string name="settings_screen_correction_summary">Corectare automată, separarea și unirea cuvintelor, sugestii, majuscule, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Pachete de limbă, schimbarea limbii, listă neagră, cuvinte învățate</string>
+    <string name="cat_personal_data">Date personale</string>
+    <string name="settings_screen_personal_data_summary">Nume de utilizator salvate, contacte, clipboard</string>
+    <string name="settings_screen_llm_summary">AI pe dispozitiv: statistică și model</string>
+    <string name="settings_screen_correction_summary">Corectare automată, separarea și unirea cuvintelor, sugestii, majuscule</string>
     <string name="settings_screen_keys_summary">Ritmul de tastare, timpii de apăsare lungă și dublă atingere, backspace, gesturi de glisare, tastare prin glisare</string>
     <string name="settings_screen_layout_summary">Rândul de cifre, taste suplimentare, spațiere, lățimea tastelor, spațiu sub tastatură</string>
     <string name="settings_screen_feedback_summary">Sunetul tastelor și vibrații</string>

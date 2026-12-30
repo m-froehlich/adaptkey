@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Järgmise sõna ennustamine</string>
     <string name="d89_f15_desc">Soovitusriba ennustab tõenäolise järgmise sõna enne, kui oled sellest ühtegi tähte kirjutanud.</string>
     <string name="d89_f16_title">Valikuline seadmesisene mini-tehisaru</string>
-    <string name="d89_f16_desc">Väikese keelemudeli (Qwen3, ~378 MB) saab ühe korra alla laadida ja importida — see loeb terviklause ja sellest kontekstist sõnu lõpetab või kohandab. See töötab täielikult seadmes, seega võrguühenduseta töö garantii ei muutu kunagi.</string>
+    <string name="d89_f16_desc">Väikese keelemudeli (paarsada MB) saab ühe korra alla laadida ja importida — see loeb terviklause ja sellest kontekstist sõnu lõpetab või kohandab. See töötab täielikult seadmes, seega võrguühenduseta töö garantii ei muutu kunagi.</string>
     <string name="d89_f17_title">Automaatne keelelülitus</string>
     <string name="d89_f17_desc">Kirjuta paar sõna järjest teises paigaldatud keeles ja AdaptKey lülitub ise — sihilik tühikuklahvi pühkimine töötab edasi kõrval.</string>
     <string name="d89_f52_title">Teise keele sõnad</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Soovi korral kaob sõna, mille AdaptKey on vaikselt omandanud, uuesti, kui seda pole piisavalt kaua kasutatud — vaikimisi välja lülitatud, seega ei unustata kunagi midagi, kui sa seda sisse ei lülita.</string>
     <string name="cat_key_behavior">Klahvide käitumine</string>
     <string name="cat_layout">Paigutus</string>
-    <string name="cat_dictionary">Sõnastik</string>
+    <string name="cat_dictionary">Keeled ja sõnastik</string>
     <string name="cat_capitalisation">Parandus ja soovitused</string>
     <string name="c01_comma_title">Koma laius</string>
     <string name="c01_period_title">Punkti laius</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Kirjutab automaatselt suurtähega lause esimese sõna ja sõnad, mis eksisteerivad ainult nimisõnadena (nt saksa nimisõnad). Välja lülitatuna ei kirjutata midagi suurtähega, kui sa ei tee seda ise Shifti või Caps Lockiga. Autokorrektuur ja soovitused käituvad vastavalt seadistusele.</string>
     <string name="c10_title">Ei lausealgust pärast komaga rida</string>
     <string name="c10_summary">Pärast komaga lõppevat rida (nt kirja pöördumine) ei alga järgmine rida suurtähega.</string>
-    <string name="c06_model_pref_title">Mini-LLM (tase 3)</string>
-    <string name="c06_model_pref_summary">Kontrollib libistades kirjutamisel ja automaatparanduses, milline sõna lausesse sobib. Saksa keeles valib ka sõna vormi.</string>
-    <string name="c06_model_pref_open">Statistika ja mudel</string>
+    <string name="c06_model_pref_title">Keelemudel</string>
+    <string name="c06_model_pref_summary">Kontrollib libistades kirjutamisel ja automaatparanduses, milline sõna lausesse sobib. Saksa, poola ja mõnes muus keeles aitab leida ka sõna õige vormi.</string>
+    <string name="c06_model_pref_open">Halda mudelit</string>
     <string name="c06_model_pref_setup_now">Seadista kohe</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM üksikasjalikult</string>
-    <string name="c06_model_details">Saksa keeles sõltub sõna vorm lausest: „mit dem Kind“, aga „mit den Kindern“. Sõnastik tunneb kõiki vorme, kuid ei tea, milline sobib.\n\nMini-LLM loeb kursorile eelnevat teksti ja valib nende vormide seast sobiva, nii järgmiste sõnade kui ka lõpetamiste jaoks. Tähed, mida ta muutis, on <annotation style="amber">merevaigukollased</annotation>. Ta ei mõtle sõnu välja ega muuda kirjutatud teksti.\n\nLibistades kirjutamisel otsustab ta peaaegu ühesuguse kujuga sõnade vahel. Automaatparanduses hoiab ta ära, et haruldane, kuid sobiv sõna asendatakse. Mõnes keeles valib ta ka võrdselt lähedaste paranduste vahel.\n\nSinu enda tekstid on esikohal: mida oled piisavalt sageli kirjutanud, on teada ka ilma Mini-LLM-ita. Nii läheb seda aina vähem vaja.\n\nSõnavorme valib see saksa keeles; poola, tšehhi, slovaki, sloveeni, horvaadi ja serbia keeles paneb see nimisõna sobiva vormi esimeseks. Libistades kirjutamisel ja automaatparanduses aitab see ka paljudes teistes keeltes. Lühike merevaigukollane joon tühikuklahvil näitab, kus see töötab. See kulutab akut ja võtab kirjutamise ajal umbes 0,5 GB mälu. Parooliväljadel ja akusäästurežiimis on see väljas ning saad selle igal ajal välja lülitada.\n\nMudel laaditakse brauseris üks kord alla ja imporditakse. Seejärel töötab kõik seadmes, ilma internetita.</string>
-    <string name="c06_model_intro">3. taseme mini-LLM (C-06) on valikuline. Mudel (~378 MB, Qwen3 GGUF) ei ole rakenduses kaasas. Lae see ühe korra alla ja impordi see seejärel - pärast töötab rakendus ikka täielikult võrguühenduseta. Mudel hoiab klaviatuuri töötamisel umbes 0,5 GB mälu.</string>
+    <string name="c06_model_details">Saksa keeles sõltub sõna vorm lausest: „mit dem Kind“, aga „mit den Kindern“. Sõnastik tunneb kõiki vorme, kuid ei tea, milline sobib.\n\nMini-LLM loeb kursorile eelnevat teksti ja valib nende vormide seast sobiva, nii järgmiste sõnade kui ka lõpetamiste jaoks. Tähed, mida ta muutis, on <annotation style="amber">merevaigukollased</annotation>. Ta ei mõtle sõnu välja ega muuda kirjutatud teksti.\n\nLibistades kirjutamisel otsustab ta peaaegu ühesuguse kujuga sõnade vahel. Automaatparanduses hoiab ta ära, et haruldane, kuid sobiv sõna asendatakse. Mõnes keeles valib ta ka võrdselt lähedaste paranduste vahel.\n\nSinu enda tekstid on esikohal: mida oled piisavalt sageli kirjutanud, on teada ka ilma Mini-LLM-ita. Nii läheb seda aina vähem vaja.\n\nSõnavorme valib see saksa keeles; poola, tšehhi, slovaki, sloveeni, horvaadi ja serbia keeles paneb see nimisõna sobiva vormi esimeseks. Libistades kirjutamisel ja automaatparanduses aitab see ka paljudes teistes keeltes. Lühike merevaigukollane joon tühikuklahvil näitab, kus see töötab. See kulutab akut. Parooliväljadel ja akusäästurežiimis on see väljas ning saad selle igal ajal välja lülitada.\n\nMudel laaditakse brauseris üks kord alla ja imporditakse. Seejärel töötab kõik seadmes, ilma internetita.</string>
+    <string name="d714_model_memory">Kirjutamise ajal võtab mudel umbes %1$s GB mälu.</string>
+    <string name="c06_model_intro">Mini-LLM on valikuline. Mudel (paarsada MB) ei ole rakenduses kaasas. Lae see ühe korra alla ja impordi see seejärel - pärast töötab rakendus ikka täielikult võrguühenduseta. Kirjutamise ajal võtab see umbes sama palju mälu.</string>
     <string name="c06_model_present">Mudel installitud.</string>
-    <string name="c06_model_absent">Mudelit pole installitud. Tase 3 on passiivne; klaviatuur töötab nagu tavaliselt.</string>
+    <string name="c06_model_absent">Mudelit pole installitud. Klaviatuur töötab nagu tavaliselt.</string>
     <string name="c06_model_importing">Mudelit imporditakse …</string>
     <string name="c06_model_imported">Mudel imporditud.</string>
     <string name="c06_model_import_failed">Import ebaõnnestus.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Vaata / jaga diagnostikalogi</string>
     <string name="d_diag_log_summary">Näitab praegust logi ja lubab seda kopeerida või jagada.</string>
     <string name="d_diag_activity_title">Diagnostikalogi</string>
-    <string name="d_diag_empty">Kirjeid pole veel. Lülita seadetes salvestamine sisse, reprodutseeri probleem ja tule 5 minuti jooksul siia tagasi.</string>
+    <string name="d_diag_empty">Kirjeid pole veel. Lülita seadetes salvestamine sisse, reprodutseeri probleem ja tule 1 minuti jooksul siia tagasi.</string>
     <string name="d_diag_share">Jaga</string>
     <string name="d_diag_copy">Kopeeri</string>
     <string name="d_diag_clear">Tühjenda</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Parandamine kirjutamisel</string>
     <string name="cat_suggestion_bar">Soovituste riba</string>
     <string name="cat_letter_case">Suur- ja väiketähed</string>
-    <string name="cat_on_device_ai">Seadmesisene tehisaru</string>
     <string name="cat_hold_double_tap">Hoidmine ja topeltpuudutus</string>
     <string name="cat_backspace">Kustutusklahv</string>
     <string name="cat_gestures">Žestid</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Kiire pühkimine punktil või kommal avab sümbolid kohe - pühkige sümbolini ja vabastage, see kirjutatakse.</string>
     <string name="settings_screen_backup_diagnostics_title">Varukoopia ja diagnostika</string>
     <string name="settings_screen_calibration_summary">Tippimisstiili kalibreerimine, puutekoolitus</string>
-    <string name="settings_screen_dictionary_summary">Keelepaketid, keele vahetamine, must nimekiri, õpitud sõnad, salvestatud kasutajanimed, kontaktid</string>
-    <string name="settings_screen_correction_summary">Automaatparandus, sõnade poolitamine ja liitmine, soovitused, suurtähed, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Keelepaketid, keele vahetamine, must nimekiri, õpitud sõnad</string>
+    <string name="cat_personal_data">Isikuandmed</string>
+    <string name="settings_screen_personal_data_summary">Salvestatud kasutajanimed, kontaktid, lõikelaud</string>
+    <string name="settings_screen_llm_summary">Seadmesisene tehisaru: statistika ja mudel</string>
+    <string name="settings_screen_correction_summary">Automaatparandus, sõnade poolitamine ja liitmine, soovitused, suurtähed</string>
     <string name="settings_screen_keys_summary">Sisestustempo, pika vajutuse ja topeltpuudutuse ajad, tagasilüke, pühkimisžestid, libistamisega kirjutamine</string>
     <string name="settings_screen_layout_summary">Numbririda, lisaklahvid, vahed, klahvide laiused, ruum klaviatuuri all</string>
     <string name="settings_screen_feedback_summary">Klahviheli ja vibratsioon</string>

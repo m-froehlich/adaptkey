@@ -70,9 +70,17 @@ object SettingsScreens {
         "screen_dictionary", R.xml.settings_dictionary, R.string.cat_dictionary,
         R.string.settings_screen_dictionary_summary, "📚"
     )
+    val PERSONAL_DATA = SettingsScreen(
+        "screen_personal_data", R.xml.settings_personal_data, R.string.cat_personal_data,
+        R.string.settings_screen_personal_data_summary, "⚿"
+    )
     val CORRECTION = SettingsScreen(
         "screen_correction", R.xml.settings_correction, R.string.cat_capitalisation,
         R.string.settings_screen_correction_summary, "✓"
+    )
+    val LLM = SettingsScreen(
+        "screen_llm", R.xml.settings_llm, R.string.c06_model_title,
+        R.string.settings_screen_llm_summary, "✦"
     )
     val KEYS = SettingsScreen(
         "screen_keys", R.xml.settings_keys, R.string.cat_key_behavior,
@@ -96,7 +104,7 @@ object SettingsScreens {
     )
 
     /** Every screen, in root-page order. */
-    val all: List<SettingsScreen> = listOf(CALIBRATION, DICTIONARY, CORRECTION, KEYS, LAYOUT, FEEDBACK, BACKUP_DIAGNOSTICS, INFO)
+    val all: List<SettingsScreen> = listOf(CALIBRATION, DICTIONARY, PERSONAL_DATA, CORRECTION, LLM, KEYS, LAYOUT, FEEDBACK, BACKUP_DIAGNOSTICS, INFO)
 
     /** @return the screen with [id], or null */
     fun byId(id: String?): SettingsScreen? = all.firstOrNull { it.id == id }

@@ -41,7 +41,7 @@ class ClipboardHistoryPreferenceRoboTest {
     
     @Test
     fun `the time shows only while the history is on and switching off deletes the file`() {
-        val activity = Robolectric.buildActivity(SettingsActivity::class.java, SettingsActivity.intentFor(context, SettingsScreens.DICTIONARY)).setup().get()
+        val activity = Robolectric.buildActivity(SettingsActivity::class.java, SettingsActivity.intentFor(context, SettingsScreens.PERSONAL_DATA)).setup().get()
         activity.supportFragmentManager.executePendingTransactions()
         val fragment = activity.supportFragmentManager.findFragmentById(R.id.settings_container) as PreferenceFragmentCompat
         val history = fragment.findPreference<SwitchPreferenceCompat>(SettingsStore.KEY_CLIPBOARD_HISTORY)!!

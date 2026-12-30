@@ -37096,3 +37096,19 @@ Nachsehen nichts ändert. Der Tipp erscheint sofort beim ersten Öffnen, solange
 **Nachbesserung in 1.6.54 (Nutzer, 2026-12-30):** Beim Öffnen des Verlaufs schrumpfte die Tastatur auf die Höhe ohne Nummernreihe. Die feste Höhe war vom
 Emoji-Panel übernommen und dort ein Relikt aus der Zeit vor der Nummernreihe. Beide Panels sind jetzt genau so hoch wie die Tasten, die sie verdecken
 (`KeyboardContainer` misst die Tasten auch dann, wenn sie ausgeblendet sind); die festen Höhen sind gelöscht.
+
+## §736 - D-714: Settings neu geordnet (1.6.55)
+
+**Anlass:** Der Zwischenablage-Verlauf (D-676) passte auf keine Seite, "Wörterbuch" enthielt mehr, als der Name sagt, und das Mini-LLM stand als letzte
+Gruppe auf einer langen Seite.
+
+**Entscheidungen des Nutzers (2026-12-30):** Das Mini-LLM bekommt eine eigene Seite, direkt hinter "Korrektur & Vorschläge", weil es den Vorschlägen
+nachgelagert ist. Statistik und Einleitung wandern eine Ebene nach oben; "Tier 3" und "C-06" haben in den Texten dazu nichts verloren. Laden und
+Entfernen des Modells bleiben auf dem eigenen Screen, den auch der Einrichtungsassistent verwendet.
+
+**Dabei gefunden:** Die Beschreibung nannte in allen Sprachen nur Deutsch, wenn es um Wortformen geht; das Mini-LLM hilft dabei auch in sechs slawischen
+Sprachen (D-698). Das Shift-Schonfenster trug im Deutschen noch "Logik folgt.", und das leere Diagnoseprotokoll sprach von 5 Minuten statt einer (D-150).
+
+**Nachbesserung in 1.6.56 (Nutzer, 2026-12-30):** Die Mini-LLM-Seite und die Funktionsübersicht nennen kein bestimmtes Modell mehr, "Modell verwalten"
+dafür das installierte ganz genau. Die Idee, das Modell nach seinem Namen zu fragen, wurde verworfen: Ein Base-Modell beantwortet keine Fragen und kennt
+seine Quantisierung nicht. Beides steht im Kopf der GGUF-Datei. Der Arbeitsspeicher ist eine Schätzung, Dateigröße plus 40 % (gemessen: 165 MB).

@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Sonraki sözcük tahmini</string>
     <string name="d89_f15_desc">Öneri çubuğu, daha bir harfini bile yazmadan olası bir sonraki sözcüğü tahmin eder.</string>
     <string name="d89_f16_title">İsteğe bağlı cihaz içi mini yapay zeka</string>
-    <string name="d89_f16_desc">Küçük bir dil modeli (Qwen3, ~378 MB) bir kez indirilip içe aktarılabilir — tüm cümleyi okur ve bu bağlamdan sözcükleri tamamlar ya da uyarlar. Tamamen cihazda çalışır, bu yüzden çevrimdışı garantisi hiç değişmez.</string>
+    <string name="d89_f16_desc">Küçük bir dil modeli (birkaç yüz MB) bir kez indirilip içe aktarılabilir — tüm cümleyi okur ve bu bağlamdan sözcükleri tamamlar ya da uyarlar. Tamamen cihazda çalışır, bu yüzden çevrimdışı garantisi hiç değişmez.</string>
     <string name="d89_f17_title">Otomatik dil geçişi</string>
     <string name="d89_f17_desc">Kurulu başka bir dilde birkaç sözcük art arda yaz, AdaptKey kendisi geçer — boşluk çubuğundaki kasıtlı kaydırma yanında çalışmayı sürdürür.</string>
     <string name="d89_f52_title">İkinci bir dilin sözcükleri</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">İsteğe bağlı olarak, AdaptKey\'in sessizce kendine öğrettiği bir sözcük yeterince uzun süre kullanılmazsa yeniden düşer — varsayılan olarak kapalı, yani sen açmadıkça hiçbir şey unutulmaz.</string>
     <string name="cat_key_behavior">Tuş davranışı</string>
     <string name="cat_layout">Düzen</string>
-    <string name="cat_dictionary">Sözlük</string>
+    <string name="cat_dictionary">Diller ve sözlük</string>
     <string name="cat_capitalisation">Düzeltme ve öneriler</string>
     <string name="c01_comma_title">Virgül genişliği</string>
     <string name="c01_period_title">Nokta genişliği</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Cümlelerin ilk kelimesini ve yalnızca isim olarak var olan kelimeleri (örn. Almanca isimler) otomatik olarak büyük harfle yazar. Kapalıyken, kendiniz Shift veya Caps Lock ile yazmadıkça hiçbir şey büyük harfle yazılmaz. Otomatik düzeltme ve öneriler ayarlarına göre çalışır.</string>
     <string name="c10_title">Virgüllü satırdan sonra cümle başı yok</string>
     <string name="c10_summary">Virgülle biten bir satırdan sonra (ör. bir e-posta hitabı) sonraki satır büyük harfle başlamaz.</string>
-    <string name="c06_model_pref_title">Mini-LLM (3. katman)</string>
-    <string name="c06_model_pref_summary">Kaydırarak yazarken ve otomatik düzeltmede hangi sözcüğün cümleye uyduğunu denetler. Almancada sözcüğün biçimini de seçer.</string>
-    <string name="c06_model_pref_open">İstatistik ve model</string>
+    <string name="c06_model_pref_title">Dil modeli</string>
+    <string name="c06_model_pref_summary">Kaydırarak yazarken ve otomatik düzeltmede hangi sözcüğün cümleye uyduğunu denetler. Almanca, Lehçe ve bazı başka dillerde sözcüğün doğru biçimini bulmaya da yardımcı olur.</string>
+    <string name="c06_model_pref_open">Modeli yönet</string>
     <string name="c06_model_pref_setup_now">Şimdi kur</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM ayrıntılı</string>
-    <string name="c06_model_details">Almancada bir sözcüğün biçimi cümleye bağlıdır: “mit dem Kind”, ama “mit den Kindern”. Sözlük bütün biçimleri bilir, ama hangisinin uyduğunu bilmez.\n\nMini-LLM imleçten önceki metni okur ve bu biçimlerden uygun olanı seçer; hem sonraki sözcükler hem de tamamlamalar için. Değiştirdiği harfler <annotation style="amber">kehribar</annotation> rengindedir. Sözcük uydurmaz ve yazılmış metni değiştirmez.\n\nKaydırarak yazarken biçimi neredeyse aynı olan sözcükler arasında karar verir. Otomatik düzeltmede seyrek ama uygun bir sözcüğün değiştirilmesini önler. Bazı dillerde eşit derecede yakın düzeltmeler arasında da seçim yapar.\n\nKendi metinleriniz önce gelir: yeterince sık yazdıklarınız Mini-LLM olmadan da bilinir. Bu yüzden ona giderek daha az gerek duyulur.\n\nSözcük biçimlerini Almancada seçer; Lehçe, Çekçe, Slovakça, Slovence, Hırvatça ve Sırpçada adın uygun biçimini en başa koyar. Kaydırarak yazarken ve otomatik düzeltmede birçok başka dilde de yardımcı olur. Boşluk çubuğundaki kısa kehribar rengi çizgi nerede çalıştığını gösterir. Pil harcar ve siz yazarken yaklaşık 0,5 GB bellek kullanır. Parola alanlarında ve pil tasarrufu modunda kapalı kalır; dilediğiniz zaman kapatabilirsiniz.\n\nModel tarayıcıda bir kez indirilir ve içe aktarılır. Sonrasında her şey internetsiz, cihazda çalışır.</string>
-    <string name="c06_model_intro">Tier-3 mini-LLM (C-06) isteğe bağlıdır. Model (~378 MB, Qwen3 GGUF) uygulamaya dahil değildir. Bir kez indirin ve sonra içe aktarın - bundan sonra uygulama tamamen çevrimdışı çalışmaya devam eder. Model, klavye çalışırken yaklaşık 0,5 GB bellek tutar.</string>
+    <string name="c06_model_details">Almancada bir sözcüğün biçimi cümleye bağlıdır: “mit dem Kind”, ama “mit den Kindern”. Sözlük bütün biçimleri bilir, ama hangisinin uyduğunu bilmez.\n\nMini-LLM imleçten önceki metni okur ve bu biçimlerden uygun olanı seçer; hem sonraki sözcükler hem de tamamlamalar için. Değiştirdiği harfler <annotation style="amber">kehribar</annotation> rengindedir. Sözcük uydurmaz ve yazılmış metni değiştirmez.\n\nKaydırarak yazarken biçimi neredeyse aynı olan sözcükler arasında karar verir. Otomatik düzeltmede seyrek ama uygun bir sözcüğün değiştirilmesini önler. Bazı dillerde eşit derecede yakın düzeltmeler arasında da seçim yapar.\n\nKendi metinleriniz önce gelir: yeterince sık yazdıklarınız Mini-LLM olmadan da bilinir. Bu yüzden ona giderek daha az gerek duyulur.\n\nSözcük biçimlerini Almancada seçer; Lehçe, Çekçe, Slovakça, Slovence, Hırvatça ve Sırpçada adın uygun biçimini en başa koyar. Kaydırarak yazarken ve otomatik düzeltmede birçok başka dilde de yardımcı olur. Boşluk çubuğundaki kısa kehribar rengi çizgi nerede çalıştığını gösterir. Pil harcar. Parola alanlarında ve pil tasarrufu modunda kapalı kalır; dilediğiniz zaman kapatabilirsiniz.\n\nModel tarayıcıda bir kez indirilir ve içe aktarılır. Sonrasında her şey internetsiz, cihazda çalışır.</string>
+    <string name="d714_model_memory">Siz yazarken model yaklaşık %1$s GB bellek kullanır.</string>
+    <string name="c06_model_intro">Mini-LLM isteğe bağlıdır. Model (birkaç yüz MB) uygulamaya dahil değildir. Bir kez indirin ve sonra içe aktarın - bundan sonra uygulama tamamen çevrimdışı çalışmaya devam eder. Yazarken yaklaşık aynı miktarda bellek kullanır.</string>
     <string name="c06_model_present">Model yüklü.</string>
-    <string name="c06_model_absent">Yüklü model yok. 3. katman etkin değil; klavye her zamanki gibi çalışır.</string>
+    <string name="c06_model_absent">Yüklü model yok. Klavye her zamanki gibi çalışır.</string>
     <string name="c06_model_importing">Model içe aktarılıyor …</string>
     <string name="c06_model_imported">Model içe aktarıldı.</string>
     <string name="c06_model_import_failed">İçe aktarma başarısız.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Tanılama günlüğünü görüntüle / paylaş</string>
     <string name="d_diag_log_summary">Geçerli günlüğü gösterir ve kopyalamana veya paylaşmana izin verir.</string>
     <string name="d_diag_activity_title">Tanılama günlüğü</string>
-    <string name="d_diag_empty">Henüz kayıt yok. Ayarlardan kaydı aç, sorunu yeniden oluştur, sonra 5 dakika içinde buraya dön.</string>
+    <string name="d_diag_empty">Henüz kayıt yok. Ayarlardan kaydı aç, sorunu yeniden oluştur, sonra 1 dakika içinde buraya dön.</string>
     <string name="d_diag_share">Paylaş</string>
     <string name="d_diag_copy">Kopyala</string>
     <string name="d_diag_clear">Temizle</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Yazarken düzeltme</string>
     <string name="cat_suggestion_bar">Öneri çubuğu</string>
     <string name="cat_letter_case">Büyük ve küçük harfler</string>
-    <string name="cat_on_device_ai">Cihazdaki yapay zekâ</string>
     <string name="cat_hold_double_tap">Basılı tutma ve çift dokunma</string>
     <string name="cat_backspace">Silme tuşu</string>
     <string name="cat_gestures">Hareketler</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ . veya , tuşunda hızlı bir kaydırma simgeleri anında açar - bir simgeye kaydırın ve yazması için bırakın.</string>
     <string name="settings_screen_backup_diagnostics_title">Yedekleme ve tanılama</string>
     <string name="settings_screen_calibration_summary">Yazma stili kalibrasyonu, dokunma öğrenimi</string>
-    <string name="settings_screen_dictionary_summary">Dil paketleri, dil değiştirme, kara liste, öğrenilen kelimeler, kayıtlı kullanıcı adları, kişiler</string>
-    <string name="settings_screen_correction_summary">Otomatik düzeltme, kelime ayırma ve birleştirme, öneriler, büyük harf, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Dil paketleri, dil değiştirme, kara liste, öğrenilen kelimeler</string>
+    <string name="cat_personal_data">Kişisel veriler</string>
+    <string name="settings_screen_personal_data_summary">Kayıtlı kullanıcı adları, kişiler, pano</string>
+    <string name="settings_screen_llm_summary">Cihazdaki yapay zekâ: istatistik ve model</string>
+    <string name="settings_screen_correction_summary">Otomatik düzeltme, kelime ayırma ve birleştirme, öneriler, büyük harf</string>
     <string name="settings_screen_keys_summary">Yazma temposu, uzun basma ve çift dokunma süreleri, geri silme, kaydırma hareketleri, kaydırarak yazma</string>
     <string name="settings_screen_layout_summary">Rakam satırı, ek tuşlar, boşluklar, tuş genişlikleri, klavyenin altındaki alan</string>
     <string name="settings_screen_feedback_summary">Tuş sesi ve titreşim</string>

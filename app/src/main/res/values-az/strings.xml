@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Növbəti sözün proqnozu</string>
     <string name="d89_f15_desc">Təklif çubuğu siz hələ bir hərf belə yazmamış növbəti ehtimal olunan sözü proqnozlaşdırır.</string>
     <string name="d89_f16_title">Cihazda könüllü mini-AI</string>
-    <string name="d89_f16_desc">Kiçik dil modelini (Qwen3, ~378 MB) bir dəfə yükləyib idxal etmək olar — bütün cümləni oxuyur və bu kontekstdən sözləri tamamlayır və ya uyğunlaşdırır. Tamamilə cihazda işləyir, ona görə oflayn zəmanəti heç vaxt dəyişmir.</string>
+    <string name="d89_f16_desc">Kiçik dil modelini (bir neçə yüz MB) bir dəfə yükləyib idxal etmək olar — bütün cümləni oxuyur və bu kontekstdən sözləri tamamlayır və ya uyğunlaşdırır. Tamamilə cihazda işləyir, ona görə oflayn zəmanəti heç vaxt dəyişmir.</string>
     <string name="d89_f17_title">Avtomatik dil keçidi</string>
     <string name="d89_f17_desc">Quraşdırılmış başqa dildə bir neçə söz ardıcıl yazın, AdaptKey özü keçir — boşluq düyməsindəki qəsdən sürüşdürmə yanında işləməyə davam edir.</string>
     <string name="d89_f52_title">İkinci dilin sözləri</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">İstəyə görə, AdaptKey-in səssizcə öyrəndiyi söz kifayət qədər uzun müddət istifadə edilməsə yenidən yox olur — standart olaraq söndürülüb, ona görə də siz aktivləşdirməyincə heç nə unudulmur.</string>
     <string name="cat_key_behavior">Düymə davranışı</string>
     <string name="cat_layout">Düzülüş</string>
-    <string name="cat_dictionary">Lüğət</string>
+    <string name="cat_dictionary">Dillər və lüğət</string>
     <string name="cat_capitalisation">Düzəliş və Təkliflər</string>
     <string name="c01_comma_title">Vergülün eni</string>
     <string name="c01_period_title">Nöqtənin eni</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Cümlələrin ilk sözünü və yalnız isim kimi mövcud olan sözləri (məs. alman isimləri) avtomatik böyük hərflə yazır. Söndürüldükdə Shift və ya Caps Lock ilə özünüz yazmadığınız heç nə böyük hərflə yazılmır. Avtodüzəliş və təkliflər quraşdırıldığı kimi işləyir.</string>
     <string name="c10_title">Vergüllü sətirdən sonra cümlə başlanğıcı olmasın</string>
     <string name="c10_summary">Vergüllə bitən sətirdən sonra (məs. e-poçtda salamlama) növbəti sətir böyük hərflə başlamır.</string>
-    <string name="c06_model_pref_title">Mini-LLM (səviyyə 3)</string>
-    <string name="c06_model_pref_summary">Sürüşdürərək yazanda və avtomatik düzəlişdə hansı sözün cümləyə uyğun olduğunu yoxlayır. Alman dilində sözün formasını da seçir.</string>
-    <string name="c06_model_pref_open">Statistika və model</string>
+    <string name="c06_model_pref_title">Dil modeli</string>
+    <string name="c06_model_pref_summary">Sürüşdürərək yazanda və avtomatik düzəlişdə hansı sözün cümləyə uyğun olduğunu yoxlayır. Alman, polyak və bəzi başqa dillərdə sözün uyğun formasını tapmağa da kömək edir.</string>
+    <string name="c06_model_pref_open">Modeli idarə et</string>
     <string name="c06_model_pref_setup_now">İndi qur</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM ətraflı</string>
-    <string name="c06_model_details">Alman dilində sözün forması cümlədən asılıdır: “mit dem Kind”, amma “mit den Kindern”. Lüğət bütün formaları bilir, amma hansının uyğun olduğunu bilmir.\n\nMini-LLM kursordan əvvəlki mətni oxuyur və növbəti sözlər və tamamlamalar üçün bu formalardan uyğun olanı seçir. Dəyişdiyi hərflər <annotation style="amber">kəhrəba rəngindədir</annotation>. O, söz uydurmur və yazılmış mətni dəyişmir.\n\nSürüşdürərək yazanda demək olar eyni formalı sözlər arasında seçim edir. Avtomatik düzəlişdə nadir, lakin uyğun sözün əvəz olunmasının qarşısını alır. Bəzi dillərdə eyni dərəcədə yaxın düzəlişlər arasında da seçim edir.\n\nÖz mətnləriniz öndədir: kifayət qədər tez-tez yazdıqlarınız Mini-LLM olmadan da məlumdur. Buna görə o, getdikcə daha az lazım olur.\n\nSöz formalarını alman dilində seçir; polyak, çex, slovak, sloven, xorvat və serb dillərində isə ismin uyğun formasını birinci yerə qoyur. Sürüşdürərək yazanda və avtomatik düzəlişdə bir çox başqa dildə də kömək edir. Boşluq düyməsindəki qısa kəhrəba xətt onun harada işlədiyini göstərir. Batareya sərf edir və yazarkən təxminən 0,5 GB yaddaş tutur. Parol sahələrində və enerjiyə qənaət rejimində söndürülür, onu istənilən vaxt özünüz də söndürə bilərsiniz.\n\nModel brauzerdə bir dəfə endirilir və idxal olunur. Bundan sonra hər şey internetsiz, cihazda işləyir.</string>
-    <string name="c06_model_intro">Tier-3 mini-LLM (C-06) istəyə bağlıdır. Model (~378 MB, Qwen3 GGUF) tətbiqə daxil deyil. Bir dəfə yükləyin və sonra idxal edin - bundan sonra tətbiq tam oflayn işləyir. Model klaviatura işləyən zaman təxminən 0.5 GB yaddaş tutur.</string>
+    <string name="c06_model_details">Alman dilində sözün forması cümlədən asılıdır: “mit dem Kind”, amma “mit den Kindern”. Lüğət bütün formaları bilir, amma hansının uyğun olduğunu bilmir.\n\nMini-LLM kursordan əvvəlki mətni oxuyur və növbəti sözlər və tamamlamalar üçün bu formalardan uyğun olanı seçir. Dəyişdiyi hərflər <annotation style="amber">kəhrəba rəngindədir</annotation>. O, söz uydurmur və yazılmış mətni dəyişmir.\n\nSürüşdürərək yazanda demək olar eyni formalı sözlər arasında seçim edir. Avtomatik düzəlişdə nadir, lakin uyğun sözün əvəz olunmasının qarşısını alır. Bəzi dillərdə eyni dərəcədə yaxın düzəlişlər arasında da seçim edir.\n\nÖz mətnləriniz öndədir: kifayət qədər tez-tez yazdıqlarınız Mini-LLM olmadan da məlumdur. Buna görə o, getdikcə daha az lazım olur.\n\nSöz formalarını alman dilində seçir; polyak, çex, slovak, sloven, xorvat və serb dillərində isə ismin uyğun formasını birinci yerə qoyur. Sürüşdürərək yazanda və avtomatik düzəlişdə bir çox başqa dildə də kömək edir. Boşluq düyməsindəki qısa kəhrəba xətt onun harada işlədiyini göstərir. Batareya sərf edir. Parol sahələrində və enerjiyə qənaət rejimində söndürülür, onu istənilən vaxt özünüz də söndürə bilərsiniz.\n\nModel brauzerdə bir dəfə endirilir və idxal olunur. Bundan sonra hər şey internetsiz, cihazda işləyir.</string>
+    <string name="d714_model_memory">Yazarkən model təxminən %1$s GB yaddaş tutur.</string>
+    <string name="c06_model_intro">Mini-LLM istəyə bağlıdır. Model (bir neçə yüz MB) tətbiqə daxil deyil. Bir dəfə yükləyin və sonra idxal edin - bundan sonra tətbiq tam oflayn işləyir. Yazarkən təxminən bu qədər də yaddaş tutur.</string>
     <string name="c06_model_present">Model quraşdırılıb.</string>
-    <string name="c06_model_absent">Model quraşdırılmayıb. Səviyyə 3 qeyri-aktivdir; klaviatura həmişəki kimi işləyir.</string>
+    <string name="c06_model_absent">Model quraşdırılmayıb. Klaviatura həmişəki kimi işləyir.</string>
     <string name="c06_model_importing">Model idxal olunur …</string>
     <string name="c06_model_imported">Model idxal olundu.</string>
     <string name="c06_model_import_failed">İdxal alınmadı.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Diaqnostika jurnalına bax / paylaş</string>
     <string name="d_diag_log_summary">Cari jurnalı göstərir və onu kopyalamağa və ya paylaşmağa imkan verir.</string>
     <string name="d_diag_activity_title">Diaqnostika jurnalı</string>
-    <string name="d_diag_empty">Hələ qeyd yoxdur. Parametrlərdə qeydi aktivləşdirin, problemi təkrarlayın, sonra 5 dəqiqə ərzində bura qayıdın.</string>
+    <string name="d_diag_empty">Hələ qeyd yoxdur. Parametrlərdə qeydi aktivləşdirin, problemi təkrarlayın, sonra 1 dəqiqə ərzində bura qayıdın.</string>
     <string name="d_diag_share">Paylaş</string>
     <string name="d_diag_copy">Kopyala</string>
     <string name="d_diag_clear">Təmizlə</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Yazarkən düzəliş</string>
     <string name="cat_suggestion_bar">Təklif paneli</string>
     <string name="cat_letter_case">Böyük və kiçik hərflər</string>
-    <string name="cat_on_device_ai">Cihazdakı süni intellekt</string>
     <string name="cat_hold_double_tap">Basıb saxlama və ikiqat toxunma</string>
     <string name="cat_backspace">Silmə düyməsi</string>
     <string name="cat_gestures">Jestlər</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ . və ya , düyməsində sürətli sürüşdürmə simvolları dərhal açır - bir simvola sürüşdürün və yazması üçün buraxın.</string>
     <string name="settings_screen_backup_diagnostics_title">Ehtiyat nüsxə və diaqnostika</string>
     <string name="settings_screen_calibration_summary">Yazı üslubunun kalibrlənməsi, toxunuş öyrənmə</string>
-    <string name="settings_screen_dictionary_summary">Dil paketləri, dil dəyişmə, qara siyahı, öyrənilmiş sözlər, saxlanmış istifadəçi adları, kontaktlar</string>
-    <string name="settings_screen_correction_summary">Avtokorreksiya, sözlərin ayrılması və birləşdirilməsi, təkliflər, böyük hərf, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Dil paketləri, dil dəyişmə, qara siyahı, öyrənilmiş sözlər</string>
+    <string name="cat_personal_data">Şəxsi məlumatlar</string>
+    <string name="settings_screen_personal_data_summary">Saxlanmış istifadəçi adları, kontaktlar, mübadilə buferi</string>
+    <string name="settings_screen_llm_summary">Cihazdakı süni intellekt: statistika və model</string>
+    <string name="settings_screen_correction_summary">Avtokorreksiya, sözlərin ayrılması və birləşdirilməsi, təkliflər, böyük hərf</string>
     <string name="settings_screen_keys_summary">Yazma tempi, uzun basma və iki dəfə toxunma vaxtı, silmə düyməsi, sürüşdürmə jestləri, sürüşdürərək yazma</string>
     <string name="settings_screen_layout_summary">Rəqəm sırası, əlavə düymələr, aralıqlar, düymə enləri, klaviatura altındakı yer</string>
     <string name="settings_screen_feedback_summary">Düymə səsi və vibrasiya</string>

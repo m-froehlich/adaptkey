@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Prédiction du mot suivant</string>
     <string name="d89_f15_desc">La barre de suggestions prédit un mot probable avant même que vous en ayez tapé la première lettre.</string>
     <string name="d89_f16_title">Mini-IA facultative sur l\'appareil</string>
-    <string name="d89_f16_desc">Un petit modèle de langage (Qwen3, ~378 Mo) peut être téléchargé une fois puis importé — il lit la phrase entière et complète ou ajuste les mots à partir de ce contexte. Il fonctionne entièrement sur l\'appareil, la garantie hors ligne ne change donc jamais.</string>
+    <string name="d89_f16_desc">Un petit modèle de langage (quelques centaines de Mo) peut être téléchargé une fois puis importé — il lit la phrase entière et complète ou ajuste les mots à partir de ce contexte. Il fonctionne entièrement sur l\'appareil, la garantie hors ligne ne change donc jamais.</string>
     <string name="d89_f17_title">Changement de langue automatique</string>
     <string name="d89_f17_desc">Tapez quelques mots d\'affilée dans une autre langue installée et AdaptKey bascule tout seul — le balayage délibéré sur la barre d\'espace continue de fonctionner à côté.</string>
     <string name="d89_f52_title">Mots d\'une deuxième langue</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Facultatif : un mot qu\'AdaptKey s\'est appris discrètement disparaît de nouveau quand il n\'a pas été utilisé assez longtemps — désactivé par défaut, donc rien n\'est jamais oublié sauf si vous activez cette option.</string>
     <string name="cat_key_behavior">Comportement des touches</string>
     <string name="cat_layout">Disposition</string>
-    <string name="cat_dictionary">Dictionnaire</string>
+    <string name="cat_dictionary">Langues et dictionnaire</string>
     <string name="cat_capitalisation">Correction et suggestions</string>
     <string name="c01_comma_title">Largeur de la virgule</string>
     <string name="c01_period_title">Largeur du point</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Met automatiquement en majuscule le premier mot des phrases et les mots qui n\'existent que comme noms (p. ex. les noms allemands). Désactivé, rien n\'est mis en majuscule si vous ne le tapez vous-même avec Maj ou Verr Maj. La correction automatique et les suggestions fonctionnent selon leur réglage.</string>
     <string name="c10_title">Pas de début de phrase après une ligne à virgule</string>
     <string name="c10_summary">Après une ligne se terminant par une virgule (p. ex. une formule d\'appel dans un e-mail), la ligne suivante ne prend pas de majuscule.</string>
-    <string name="c06_model_pref_title">Mini-LLM (niveau 3)</string>
-    <string name="c06_model_pref_summary">Vérifie, lors de la saisie gestuelle et de la correction automatique, quel mot convient à la phrase. En allemand, il choisit aussi la forme du mot.</string>
-    <string name="c06_model_pref_open">Statistiques et modèle</string>
+    <string name="c06_model_pref_title">Modèle de langage</string>
+    <string name="c06_model_pref_summary">Vérifie, lors de la saisie gestuelle et de la correction automatique, quel mot convient à la phrase. En allemand, en polonais et dans quelques autres langues, il aide aussi à trouver la bonne forme du mot.</string>
+    <string name="c06_model_pref_open">Gérer le modèle</string>
     <string name="c06_model_pref_setup_now">Configurer maintenant</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Le mini-LLM en détail</string>
-    <string name="c06_model_details">En allemand, la forme d’un mot dépend de la phrase : « mit dem Kind », mais « mit den Kindern ». Le dictionnaire connaît toutes les formes, mais pas celle qui convient.\n\nLe mini-LLM lit le texte avant le curseur et choisit la forme qui convient, pour les mots suivants comme pour la complétion. Les lettres qu’il a changées sont <annotation style="amber">ambrées</annotation>. Il n’invente aucun mot et ne modifie pas le texte écrit.\n\nLors de la saisie gestuelle, il choisit entre des mots de forme presque identique. Pour la correction automatique, il empêche qu’un mot rare mais approprié soit remplacé. Dans certaines langues, il choisit aussi entre des corrections aussi proches l’une que l’autre.\n\nVos propres textes passent avant : ce que vous avez écrit assez souvent est connu sans le mini-LLM. Il sert donc de moins en moins.\n\nIl choisit la forme des mots en allemand ; en polonais, tchèque, slovaque, slovène, croate et serbe, il place en premier la forme du nom qui convient. Pour la saisie gestuelle et la correction automatique, il aide aussi dans beaucoup d’autres langues. Un court trait ambré sur la barre d’espace montre où il fonctionne. Il consomme de la batterie et occupe environ 0,5 Go de mémoire pendant la saisie. Il reste désactivé dans les champs de mot de passe et en mode économie d’énergie, et vous pouvez le désactiver à tout moment.\n\nLe modèle est téléchargé une fois dans le navigateur, puis importé. Ensuite, tout fonctionne sur l’appareil, sans internet.</string>
-    <string name="c06_model_intro">Le mini-LLM de niveau 3 (C-06) est facultatif. Le modèle (~378 MB, GGUF Qwen3) n\'est pas intégré à l\'application. Télécharge-le une fois puis importe-le : ensuite, l\'application continue de fonctionner entièrement hors ligne. Le modèle occupe environ 0,5 Go de mémoire pendant que le clavier fonctionne.</string>
+    <string name="c06_model_details">En allemand, la forme d’un mot dépend de la phrase : « mit dem Kind », mais « mit den Kindern ». Le dictionnaire connaît toutes les formes, mais pas celle qui convient.\n\nLe mini-LLM lit le texte avant le curseur et choisit la forme qui convient, pour les mots suivants comme pour la complétion. Les lettres qu’il a changées sont <annotation style="amber">ambrées</annotation>. Il n’invente aucun mot et ne modifie pas le texte écrit.\n\nLors de la saisie gestuelle, il choisit entre des mots de forme presque identique. Pour la correction automatique, il empêche qu’un mot rare mais approprié soit remplacé. Dans certaines langues, il choisit aussi entre des corrections aussi proches l’une que l’autre.\n\nVos propres textes passent avant : ce que vous avez écrit assez souvent est connu sans le mini-LLM. Il sert donc de moins en moins.\n\nIl choisit la forme des mots en allemand ; en polonais, tchèque, slovaque, slovène, croate et serbe, il place en premier la forme du nom qui convient. Pour la saisie gestuelle et la correction automatique, il aide aussi dans beaucoup d’autres langues. Un court trait ambré sur la barre d’espace montre où il fonctionne. Il consomme de la batterie. Il reste désactivé dans les champs de mot de passe et en mode économie d’énergie, et vous pouvez le désactiver à tout moment.\n\nLe modèle est téléchargé une fois dans le navigateur, puis importé. Ensuite, tout fonctionne sur l’appareil, sans internet.</string>
+    <string name="d714_model_memory">Pendant la saisie, le modèle occupe environ %1$s Go de mémoire.</string>
+    <string name="c06_model_intro">Le mini-LLM est facultatif. Le modèle (quelques centaines de Mo) n\'est pas intégré à l\'application. Télécharge-le une fois puis importe-le : ensuite, l\'application continue de fonctionner entièrement hors ligne. Pendant la saisie, il occupe à peu près autant de mémoire.</string>
     <string name="c06_model_present">Modèle installé.</string>
-    <string name="c06_model_absent">Aucun modèle installé. Le niveau 3 est inactif ; le clavier fonctionne comme d\'habitude.</string>
+    <string name="c06_model_absent">Aucun modèle installé. Le clavier fonctionne comme d\'habitude.</string>
     <string name="c06_model_importing">Importation du modèle …</string>
     <string name="c06_model_imported">Modèle importé.</string>
     <string name="c06_model_import_failed">Échec de l\'importation.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Afficher / partager le journal de diagnostic</string>
     <string name="d_diag_log_summary">Affiche le journal actuel et permet de le copier ou de le partager.</string>
     <string name="d_diag_activity_title">Journal de diagnostic</string>
-    <string name="d_diag_empty">Aucune entrée pour l\'instant. Activez l\'enregistrement dans les paramètres, reproduisez le problème, puis revenez ici dans les 5 minutes.</string>
+    <string name="d_diag_empty">Aucune entrée pour l\'instant. Activez l\'enregistrement dans les paramètres, reproduisez le problème, puis revenez ici dans la minute.</string>
     <string name="d_diag_share">Partager</string>
     <string name="d_diag_copy">Copier</string>
     <string name="d_diag_clear">Effacer</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Correction pendant la frappe</string>
     <string name="cat_suggestion_bar">Barre de suggestions</string>
     <string name="cat_letter_case">Majuscules et minuscules</string>
-    <string name="cat_on_device_ai">IA sur l\'appareil</string>
     <string name="cat_hold_double_tap">Appui long et double appui</string>
     <string name="cat_backspace">Touche retour arrière</string>
     <string name="cat_gestures">Gestes</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Une courte glisse sur . ou , ouvre ses symboles aussitôt - glissez dessus et relâchez pour l\'écrire.</string>
     <string name="settings_screen_backup_diagnostics_title">Sauvegarde et diagnostic</string>
     <string name="settings_screen_calibration_summary">Calibrage du style de frappe, apprentissage tactile</string>
-    <string name="settings_screen_dictionary_summary">Packs de langue, changement de langue, liste noire, mots appris, identifiants enregistrés, contacts</string>
-    <string name="settings_screen_correction_summary">Correction automatique, séparation et fusion de mots, suggestions, majuscules, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Packs de langue, changement de langue, liste noire, mots appris</string>
+    <string name="cat_personal_data">Données personnelles</string>
+    <string name="settings_screen_personal_data_summary">Identifiants enregistrés, contacts, presse-papiers</string>
+    <string name="settings_screen_llm_summary">IA sur l\'appareil : statistiques et modèle</string>
+    <string name="settings_screen_correction_summary">Correction automatique, séparation et fusion de mots, suggestions, majuscules</string>
     <string name="settings_screen_keys_summary">Rythme de saisie, délais d\'appui long et de double appui, retour arrière, gestes de balayage, saisie gestuelle</string>
     <string name="settings_screen_layout_summary">Rangée de chiffres, touches supplémentaires, espacements, largeurs des touches, espace sous le clavier</string>
     <string name="settings_screen_feedback_summary">Son des touches et vibration</string>

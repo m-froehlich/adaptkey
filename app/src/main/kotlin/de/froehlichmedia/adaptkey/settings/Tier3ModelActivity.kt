@@ -10,7 +10,6 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.net.Uri
-import android.os.BatteryManager
 import android.os.Bundle
 import android.provider.OpenableColumns
 import android.text.Annotation
@@ -32,14 +31,13 @@ import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.download.DownloadFileSupport
 import de.froehlichmedia.adaptkey.download.DownloadSources
 import de.froehlichmedia.adaptkey.download.bridge.BridgeDownload
-import de.froehlichmedia.adaptkey.prediction.LlmStatistics
-import de.froehlichmedia.adaptkey.prediction.LlmStatistics.Count
+import de.froehlichmedia.adaptkey.prediction.GgufInfo
 import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelImport
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelInstaller
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
-import java.text.NumberFormat
+import java.io.File
 import java.util.Locale
 
 /**
@@ -68,12 +66,16 @@ import java.util.Locale
 class Tier3ModelActivity : SettingsScreenActivity() {
     
     private lateinit var statusView: TextView
-    private lateinit var statisticsView: TextView
     private lateinit var statusColors: ColorStateList
     private lateinit var progressBar: ProgressBar
     private lateinit var getButton: MaterialButton
     private lateinit var menuButton: MaterialButton
     private lateinit var modelView: TextView
+    private lateinit var memoryView: TextView
+    
+    /** The installed file [modelInfo] belongs to; the file can be replaced while the screen is open. */
+    private var modelStamp = 0L to 0L
+    private var modelInfo: GgufInfo? = null
     private var busy = false
     private var bridgeName: String? = null
     private val bridgeObserver = { onBridgeChanged() }
@@ -110,9 +112,10 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         }
         
         statusView = findViewById(R.id.tier3_status)
-        statisticsView = findViewById(R.id.tier3_statistics)
         statusColors = statusView.textColors
+        findViewById<View>(R.id.tier3_intro).isVisible = !intent.getBooleanExtra(EXTRA_FROM_SETTINGS, false)
         modelView = findViewById(R.id.tier3_model)
+        memoryView = findViewById(R.id.tier3_memory)
         progressBar = findViewById(R.id.tier3_progress)
         getButton = findViewById(R.id.tier3_get)
         menuButton = findViewById(R.id.tier3_menu)
@@ -333,10 +336,8 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         refreshButtons()
     }
     
-    /** The counters may have changed while the user was typing elsewhere. */
     override fun onResume() {
         super.onResume()
-        showStatistics()
         // The bridge may have been installed or removed meanwhile.
         bridgeName = BridgeUi.installedName(this)
         BridgeUi.updateCards(this, bridgeName)
@@ -350,40 +351,6 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             BridgeDownload.observer = null
         }
         super.onStop()
-    }
-    
-    /** D-694: what the mini-LLM has contributed in the last days and what it has cost. */
-    private fun showStatistics() {
-        val summary = LlmStatistics.of(this).lastDays()
-        if (summary == null) {
-            statisticsView.setText(R.string.d694_stats_none)
-            return
-        }
-        val percent = NumberFormat.getPercentInstance().apply { maximumFractionDigits = 1 }
-        val integer = NumberFormat.getIntegerInstance()
-        fun share(label: Int, part: Long, whole: Long): String {
-            val share = if (whole == 0L) "" else " (${percent.format(part.toDouble() / whole)})"
-            return "${getString(label)}: ${integer.format(part)} / ${integer.format(whole)}$share"
-        }
-        val used = summary.milliampereHoursPerDay
-        val charge = batteryMilliampereHours()?.let { " (${percent.format(used / it)})" }.orEmpty()
-        val learned = summary[Count.LEARNED_ANSWERS]
-        statisticsView.text = listOf(
-            share(R.string.d694_stats_chips, summary[Count.LLM_CHIPS], summary[Count.CHIPS]),
-            share(R.string.d694_stats_taps, summary[Count.LLM_TAPS], summary[Count.TAPS]),
-            share(R.string.d694_stats_learned, learned, learned + summary[Count.LLM_ANSWERS]),
-            share(R.string.d694_stats_prevented, summary[Count.PREVENTED_CORRECTIONS], summary[Count.CORRECTIONS]),
-            "${getString(R.string.d694_stats_battery)}: ${integer.format(used)} mAh$charge"
-        ).joinToString("\n")
-    }
-    
-    /** The charge of the full battery, estimated from the present one; null if the phone does not tell. */
-    private fun batteryMilliampereHours(): Double? {
-        val manager = getSystemService(BatteryManager::class.java) ?: return null
-        val percent = manager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
-        val microampereHours = manager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)
-        // Some phones report nonsense here.
-        return if (percent in 1..100) (microampereHours / 10.0 / percent).takeIf { it in 1_000.0..20_000.0 } else null
     }
     
     private fun refresh() {
@@ -400,6 +367,37 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             else -> getString(R.string.c06_model_present)
         }
         refreshButtons()
+    }
+    
+    /** Has the installed model file read in the background if it is another one than before. */
+    private fun readModelInfo(file: File) {
+        val stamp = file.length() to file.lastModified()
+        if (stamp == modelStamp) {
+            return
+        }
+        modelStamp = stamp
+        modelInfo = null
+        Thread {
+            val info = GgufInfo.read(file)
+            runOnUiThread {
+                if (stamp == modelStamp && !isDestroyed) {
+                    modelInfo = info
+                    refreshButtons()
+                }
+            }
+        }.start()
+    }
+    
+    /** D-714: name, size and memory use of the installed model, or of the one the app offers. */
+    private fun showModel(installed: Boolean) {
+        val file = Tier3ModelStorage.modelFile(this)
+        if (installed) {
+            readModelInfo(file)
+        }
+        val bytes = if (installed) file.length() else Tier3ModelFiles.EXPECTED_Q4_K_M_BYTES
+        modelView.text = listOfNotNull(if (installed) modelInfo?.label else OFFERED_MODEL, formatMb(bytes)).joinToString(" · ")
+        val gigabytes = String.format(Locale.getDefault(), "%.1f", bytes * MEMORY_FACTOR / (1024.0 * 1024.0 * 1024.0))
+        memoryView.text = getString(R.string.d714_model_memory, gigabytes)
     }
     
     private fun refreshButtons() {
@@ -433,7 +431,8 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             else -> role.applyTo(getButton, getString(R.string.d280_download), R.drawable.ic_action_download)
         }
         getButton.isEnabled = !busy && job?.phase != BridgeDownload.Phase.INSTALLING
-        modelView.text = if (downloaded) getString(R.string.d280_import) else MODEL_LABEL
+        showModel(installed)
+        if (downloaded) modelView.setText(R.string.d280_import)
         if (downloaded) modelView.setTextColor(getColor(R.color.link_text)) else modelView.setTextColor(statusColors)
         menuButton.isVisible = job == null
         menuButton.isEnabled = !busy
@@ -443,8 +442,21 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     
     companion object {
         
-        /** D-710: name and size of the model, the same in every language. */
-        private const val MODEL_LABEL = "Qwen3 · 378 MB"
+        /** The model at [DownloadSources.MODEL], named as its file names itself. */
+        private const val OFFERED_MODEL = "Qwen3 0.6B Base Q4_K_M"
+        
+        /** The model file is mapped into memory; working memory of about 40 percent comes on top (165 MB measured, D-694). */
+        private const val MEMORY_FACTOR = 1.4
+        
+        /** D-714: set by the settings page, which has just shown the introduction itself. */
+        private const val EXTRA_FROM_SETTINGS = "de.froehlichmedia.adaptkey.settings.EXTRA_FROM_SETTINGS"
+        
+        /**
+         * @param context any valid context
+         *
+         * @return the intent that opens this screen from the settings page of the mini-LLM
+         */
+        internal fun intentFromSettings(context: Context): Intent = Intent(context, Tier3ModelActivity::class.java).putExtra(EXTRA_FROM_SETTINGS, true)
         
         /**
          * @param context any valid context

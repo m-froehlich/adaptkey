@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Utabiri wa neno linalofuata</string>
     <string name="d89_f15_desc">Upau wa mapendekezo hutabiri neno linalowezekana kufuata kabla hujaandika hata herufi moja yake.</string>
     <string name="d89_f16_title">Mini-AI ya hiari kwenye kifaa</string>
-    <string name="d89_f16_desc">Modeli ndogo ya lugha (Qwen3, ~378 MB) inaweza kupakuliwa mara moja na kuingizwa — inasoma sentensi nzima na kukamilisha au kurekebisha maneno kutoka kwa muktadha huo. Huendeshwa kabisa kwenye kifaa, kwa hivyo hakikisho la kutotumia mtandao halibadiliki kamwe.</string>
+    <string name="d89_f16_desc">Modeli ndogo ya lugha (MB mia kadhaa) inaweza kupakuliwa mara moja na kuingizwa — inasoma sentensi nzima na kukamilisha au kurekebisha maneno kutoka kwa muktadha huo. Huendeshwa kabisa kwenye kifaa, kwa hivyo hakikisho la kutotumia mtandao halibadiliki kamwe.</string>
     <string name="d89_f17_title">Kubadilisha lugha kiotomatiki</string>
     <string name="d89_f17_desc">Andika maneno machache mfululizo kwa lugha nyingine iliyosakinishwa na AdaptKey inabadilika yenyewe — kusogeza kwa makusudi juu ya kitufe cha nafasi kinaendelea kufanya kazi kando.</string>
     <string name="d89_f52_title">Maneno ya lugha ya pili</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Kwa hiari, neno ambalo AdaptKey imejifunza kimya kimya hupotea tena likishakaa bila kutumika kwa muda wa kutosha — limezimwa kwa chaguo-msingi, kwa hivyo hakuna kinachosahaulika kamwe isipokuwa uliwashe.</string>
     <string name="cat_key_behavior">Tabia ya vitufe</string>
     <string name="cat_layout">Mpangilio</string>
-    <string name="cat_dictionary">Kamusi</string>
+    <string name="cat_dictionary">Lugha na kamusi</string>
     <string name="cat_capitalisation">Usahihishaji na Mapendekezo</string>
     <string name="c01_comma_title">Upana wa koma</string>
     <string name="c01_period_title">Upana wa nukta</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Huandika kiotomatiki kwa herufi kubwa neno la kwanza la sentensi na maneno yaliyopo kama nomino tu (mf. nomino za Kijerumani). Ikizimwa, hakuna kinachoandikwa kwa herufi kubwa isipokuwa wewe mwenyewe kwa Shift au Caps Lock. Ukorekaji wa kiotomatiki na mapendekezo hufanya kazi kwa mujibu wa mipangilio.</string>
     <string name="c10_title">Hakuna mwanzo wa sentensi baada ya mstari wenye koma</string>
     <string name="c10_summary">Baada ya mstari unaoishia kwa koma (mf. salamu ya barua pepe), mstari unaofuata hauanzi kwa herufi kubwa.</string>
-    <string name="c06_model_pref_title">Mini-LLM (kiwango cha 3)</string>
-    <string name="c06_model_pref_summary">Katika uandishi wa kutelezesha na usahihishaji otomatiki, hukagua ni neno gani linalofaa sentensi. Kwa Kijerumani huchagua pia umbo la neno.</string>
-    <string name="c06_model_pref_open">Takwimu na modeli</string>
+    <string name="c06_model_pref_title">Modeli ya lugha</string>
+    <string name="c06_model_pref_summary">Katika uandishi wa kutelezesha na usahihishaji otomatiki, hukagua ni neno gani linalofaa sentensi. Kwa Kijerumani, Kipolandi na lugha nyingine kadhaa husaidia pia kupata umbo sahihi la neno.</string>
+    <string name="c06_model_pref_open">Dhibiti modeli</string>
     <string name="c06_model_pref_setup_now">Sanidi sasa</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM kwa undani</string>
-    <string name="c06_model_details">Katika Kijerumani, umbo la neno hutegemea sentensi: “mit dem Kind”, lakini “mit den Kindern”. Kamusi inajua maumbo yote, lakini haijui lipi linafaa.\n\nMini-LLM husoma maandishi yaliyo kabla ya kishale na kuchagua umbo linalofaa, kwa maneno yanayofuata na kwa kukamilisha maneno. Herufi ilizobadilisha zina <annotation style="amber">rangi ya kaharabu</annotation>. Haibuni maneno wala haibadilishi maandishi yaliyoandikwa.\n\nKatika uandishi wa kutelezesha, huchagua kati ya maneno yenye umbo karibu sawa. Katika usahihishaji otomatiki huzuia neno adimu lakini linalofaa lisibadilishwe. Katika lugha kadhaa huchagua pia kati ya masahihisho yaliyo karibu sawa.\n\nMaandishi yako mwenyewe hutangulia: uliyoandika mara za kutosha yanajulikana bila Mini-LLM. Hivyo inahitajika kidogo zaidi kadiri muda unavyopita.\n\nHuchagua maumbo ya maneno kwa Kijerumani; kwa Kipolandi, Kicheki, Kislovakia, Kislovenia, Kikroeshia na Kiserbia huweka umbo linalofaa la nomino mbele. Katika uandishi wa kutelezesha na usahihishaji otomatiki husaidia pia katika lugha nyingine nyingi. Mstari mfupi wa rangi ya kaharabu kwenye kitufe cha nafasi unaonyesha inapofanya kazi. Hutumia betri na takriban GB 0.5 ya kumbukumbu unapoandika. Huwa imezimwa katika sehemu za nenosiri na katika hali ya kuokoa betri, na unaweza kuizima wakati wowote.\n\nModeli hupakuliwa mara moja kwenye kivinjari na kuingizwa. Baada ya hapo kila kitu hufanya kazi kwenye kifaa, bila intaneti.</string>
-    <string name="c06_model_intro">Mini-LLM ya tier-3 (C-06) ni ya hiari. Modeli (~378 MB, Qwen3 GGUF) haijajumuishwa katika programu. Pakua mara moja kisha iingize - baadaye programu inaendelea kufanya kazi bila mtandao kabisa. Modeli inatumia takriban GB 0.5 ya kumbukumbu wakati kibodi inafanya kazi.</string>
+    <string name="c06_model_details">Katika Kijerumani, umbo la neno hutegemea sentensi: “mit dem Kind”, lakini “mit den Kindern”. Kamusi inajua maumbo yote, lakini haijui lipi linafaa.\n\nMini-LLM husoma maandishi yaliyo kabla ya kishale na kuchagua umbo linalofaa, kwa maneno yanayofuata na kwa kukamilisha maneno. Herufi ilizobadilisha zina <annotation style="amber">rangi ya kaharabu</annotation>. Haibuni maneno wala haibadilishi maandishi yaliyoandikwa.\n\nKatika uandishi wa kutelezesha, huchagua kati ya maneno yenye umbo karibu sawa. Katika usahihishaji otomatiki huzuia neno adimu lakini linalofaa lisibadilishwe. Katika lugha kadhaa huchagua pia kati ya masahihisho yaliyo karibu sawa.\n\nMaandishi yako mwenyewe hutangulia: uliyoandika mara za kutosha yanajulikana bila Mini-LLM. Hivyo inahitajika kidogo zaidi kadiri muda unavyopita.\n\nHuchagua maumbo ya maneno kwa Kijerumani; kwa Kipolandi, Kicheki, Kislovakia, Kislovenia, Kikroeshia na Kiserbia huweka umbo linalofaa la nomino mbele. Katika uandishi wa kutelezesha na usahihishaji otomatiki husaidia pia katika lugha nyingine nyingi. Mstari mfupi wa rangi ya kaharabu kwenye kitufe cha nafasi unaonyesha inapofanya kazi. Hutumia betri. Huwa imezimwa katika sehemu za nenosiri na katika hali ya kuokoa betri, na unaweza kuizima wakati wowote.\n\nModeli hupakuliwa mara moja kwenye kivinjari na kuingizwa. Baada ya hapo kila kitu hufanya kazi kwenye kifaa, bila intaneti.</string>
+    <string name="d714_model_memory">Unapoandika, modeli hutumia takriban GB %1$s ya kumbukumbu.</string>
+    <string name="c06_model_intro">Mini-LLM ni ya hiari. Modeli (MB mia kadhaa) haijajumuishwa katika programu. Pakua mara moja kisha iingize - baadaye programu inaendelea kufanya kazi bila mtandao kabisa. Unapoandika, inatumia takriban kiasi hicho hicho cha kumbukumbu.</string>
     <string name="c06_model_present">Modeli imesakinishwa.</string>
-    <string name="c06_model_absent">Hakuna modeli iliyosakinishwa. Kiwango cha 3 hakitumiki; kibodi hufanya kazi kama kawaida.</string>
+    <string name="c06_model_absent">Hakuna modeli iliyosakinishwa. Kibodi hufanya kazi kama kawaida.</string>
     <string name="c06_model_importing">Inaingiza modeli …</string>
     <string name="c06_model_imported">Modeli imeingizwa.</string>
     <string name="c06_model_import_failed">Kuingiza kumeshindwa.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Tazama / shiriki kumbukumbu ya uchunguzi</string>
     <string name="d_diag_log_summary">Huonyesha kumbukumbu ya sasa na hukuruhusu kuinakili au kuishiriki.</string>
     <string name="d_diag_activity_title">Kumbukumbu ya uchunguzi</string>
-    <string name="d_diag_empty">Bado hakuna maingizo. Washa kurekodi kwenye Mipangilio, rudia tatizo, kisha urudi hapa ndani ya dakika 5.</string>
+    <string name="d_diag_empty">Bado hakuna maingizo. Washa kurekodi kwenye Mipangilio, rudia tatizo, kisha urudi hapa ndani ya dakika 1.</string>
     <string name="d_diag_share">Shiriki</string>
     <string name="d_diag_copy">Nakili</string>
     <string name="d_diag_clear">Safisha</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Usahihishaji unapoandika</string>
     <string name="cat_suggestion_bar">Upau wa mapendekezo</string>
     <string name="cat_letter_case">Herufi kubwa na ndogo</string>
-    <string name="cat_on_device_ai">AI kwenye kifaa</string>
     <string name="cat_hold_double_tap">Kushikilia na kugusa mara mbili</string>
     <string name="cat_backspace">Kitufe cha kufuta</string>
     <string name="cat_gestures">Ishara</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Kusogeza haraka kwenye . au , hufungua alama zake mara moja - sogeza hadi alama moja na uachie iandikwe.</string>
     <string name="settings_screen_backup_diagnostics_title">Hifadhi nakala na uchunguzi</string>
     <string name="settings_screen_calibration_summary">Kusawazisha mtindo wa kuandika, kujifunza miguso</string>
-    <string name="settings_screen_dictionary_summary">Vifurushi vya lugha, kubadilisha lugha, orodha ya marufuku, maneno yaliyojifunzwa, majina ya mtumiaji yaliyohifadhiwa, anwani</string>
-    <string name="settings_screen_correction_summary">Usahihishaji otomatiki, kutenganisha na kuunganisha maneno, mapendekezo, herufi kubwa, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Vifurushi vya lugha, kubadilisha lugha, orodha ya marufuku, maneno yaliyojifunzwa</string>
+    <string name="cat_personal_data">Data binafsi</string>
+    <string name="settings_screen_personal_data_summary">Majina ya mtumiaji yaliyohifadhiwa, anwani, ubao wa kunakili</string>
+    <string name="settings_screen_llm_summary">AI kwenye kifaa: takwimu na modeli</string>
+    <string name="settings_screen_correction_summary">Usahihishaji otomatiki, kutenganisha na kuunganisha maneno, mapendekezo, herufi kubwa</string>
     <string name="settings_screen_keys_summary">Kasi ya kuandika, muda wa kubonyeza kwa muda mrefu na kugusa mara mbili, kufuta, ishara za kutelezesha, kuandika kwa kutelezesha</string>
     <string name="settings_screen_layout_summary">Safu ya nambari, vitufe vya ziada, nafasi, upana wa vitufe, nafasi chini ya kibodi</string>
     <string name="settings_screen_feedback_summary">Sauti ya vitufe na mtetemo</string>

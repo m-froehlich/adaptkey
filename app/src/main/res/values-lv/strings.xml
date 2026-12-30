@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Nākamā vārda prognozēšana</string>
     <string name="d89_f15_desc">Ieteikumu josla prognozē iespējamo nākamo vārdu, pirms esat uzrakstījis pat vienu tā burtu.</string>
     <string name="d89_f16_title">Neobligāts mazais MI ierīcē</string>
-    <string name="d89_f16_desc">Nelielu valodas modeli (Qwen3, ~378 MB) var vienreiz lejupielādēt un importēt — tas lasa veselu teikumu un no šī konteksta papildina vai pielāgo vārdus. Tas darbojas pilnībā ierīcē, tāpēc bezsaistes garantija nekad nemainās.</string>
+    <string name="d89_f16_desc">Nelielu valodas modeli (daži simti MB) var vienreiz lejupielādēt un importēt — tas lasa veselu teikumu un no šī konteksta papildina vai pielāgo vārdus. Tas darbojas pilnībā ierīcē, tāpēc bezsaistes garantija nekad nemainās.</string>
     <string name="d89_f17_title">Automātiska valodu maiņa</string>
     <string name="d89_f17_desc">Rakstiet dažus vārdus pēc kārtas citā uzstādītajā valodā, un AdaptKey pārslēdzas pats — apzināta vilkšana pa atstarpes taustiņu turpina strādāt blakus.</string>
     <string name="d89_f52_title">Otrās valodas vārdi</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Pēc izvēles vārds, ko AdaptKey ir klusi apguvis, atkal pazūd, kad tas nav lietots pietiekami ilgi — pēc noklusējuma izslēgts, tāpēc nekas nekad netiek aizmirsts, ja vien to neieslēdzat.</string>
     <string name="cat_key_behavior">Taustiņu uzvedība</string>
     <string name="cat_layout">Izkārtojums</string>
-    <string name="cat_dictionary">Vārdnīca</string>
+    <string name="cat_dictionary">Valodas un vārdnīca</string>
     <string name="cat_capitalisation">Labošana un ieteikumi</string>
     <string name="c01_comma_title">Komata platums</string>
     <string name="c01_period_title">Punkta platums</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Automātiski raksta ar lielo burtu teikumu pirmo vārdu un vārdus, kas pastāv tikai kā lietvārdi (piem., vācu lietvārdus). Izslēgts nekas netiek rakstīts ar lielo burtu, ja vien pats to nerakstāt ar Shift vai Caps Lock. Autokorekcija un ieteikumi darbojas pēc iestatījumiem.</string>
     <string name="c10_title">Nav teikuma sākuma pēc rindas ar komatu</string>
     <string name="c10_summary">Pēc rindas, kas beidzas ar komatu (piem., e-pasta uzruna), nākamā rinda nesākas ar lielo burtu.</string>
-    <string name="c06_model_pref_title">Mini-LLM (3. līmenis)</string>
-    <string name="c06_model_pref_summary">Rakstot ar vilkšanu un automātiskajā labošanā pārbauda, kurš vārds der teikumam. Vācu valodā izvēlas arī vārda formu.</string>
-    <string name="c06_model_pref_open">Statistika un modelis</string>
+    <string name="c06_model_pref_title">Valodas modelis</string>
+    <string name="c06_model_pref_summary">Rakstot ar vilkšanu un automātiskajā labošanā pārbauda, kurš vārds der teikumam. Vācu, poļu un dažās citās valodās palīdz atrast arī pareizo vārda formu.</string>
+    <string name="c06_model_pref_open">Pārvaldīt modeli</string>
     <string name="c06_model_pref_setup_now">Iestatīt tagad</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM sīkāk</string>
-    <string name="c06_model_details">Vācu valodā vārda forma ir atkarīga no teikuma: “mit dem Kind”, bet “mit den Kindern”. Vārdnīca zina visas formas, bet nezina, kura der.\n\nMini-LLM lasa tekstu pirms kursora un no šīm formām izvēlas piemēroto gan nākamajiem vārdiem, gan pabeigšanai. Tā mainītie burti ir <annotation style="amber">dzintara krāsā</annotation>. Tas neizdomā vārdus un nemaina uzrakstīto tekstu.\n\nRakstot ar vilkšanu, tas izvēlas starp gandrīz vienādas formas vārdiem. Automātiskajā labošanā tas neļauj aizstāt retu, bet piemērotu vārdu. Dažās valodās tas izvēlas arī starp vienlīdz tuviem labojumiem.\n\nJūsu pašu teksti ir pirmajā vietā: pietiekami bieži rakstītais ir zināms arī bez Mini-LLM. Tāpēc tas vajadzīgs arvien retāk.\n\nVārdu formas tas izvēlas vācu valodā; poļu, čehu, slovāku, slovēņu, horvātu un serbu valodā tas piemēroto lietvārda formu liek pirmajā vietā. Rakstot ar vilkšanu un automātiskajā labošanā tas palīdz arī daudzās citās valodās. Īsa līnija dzintara krāsā uz atstarpes taustiņa rāda, kur tas darbojas. Tas tērē akumulatoru un rakstīšanas laikā aizņem apmēram 0,5 GB atmiņas. Paroļu laukos un enerģijas taupīšanas režīmā tas ir izslēgts, un jūs varat to izslēgt jebkurā laikā.\n\nModeli vienreiz lejupielādē pārlūkā un importē. Pēc tam viss darbojas ierīcē, bez interneta.</string>
-    <string name="c06_model_intro">3. līmeņa mini-LLM (C-06) ir izvēles iespēja. Modelis (~378 MB, Qwen3 GGUF) nav iekļauts lietotnē. Lejupielādē to vienreiz un pēc tam importē - pēc tam lietotnē turpina strādāt pilnībā bezsaistē. Modelis aizņem apmēram 0,5 GB atmiņas, kamēr tastatūra darbojas.</string>
+    <string name="c06_model_details">Vācu valodā vārda forma ir atkarīga no teikuma: “mit dem Kind”, bet “mit den Kindern”. Vārdnīca zina visas formas, bet nezina, kura der.\n\nMini-LLM lasa tekstu pirms kursora un no šīm formām izvēlas piemēroto gan nākamajiem vārdiem, gan pabeigšanai. Tā mainītie burti ir <annotation style="amber">dzintara krāsā</annotation>. Tas neizdomā vārdus un nemaina uzrakstīto tekstu.\n\nRakstot ar vilkšanu, tas izvēlas starp gandrīz vienādas formas vārdiem. Automātiskajā labošanā tas neļauj aizstāt retu, bet piemērotu vārdu. Dažās valodās tas izvēlas arī starp vienlīdz tuviem labojumiem.\n\nJūsu pašu teksti ir pirmajā vietā: pietiekami bieži rakstītais ir zināms arī bez Mini-LLM. Tāpēc tas vajadzīgs arvien retāk.\n\nVārdu formas tas izvēlas vācu valodā; poļu, čehu, slovāku, slovēņu, horvātu un serbu valodā tas piemēroto lietvārda formu liek pirmajā vietā. Rakstot ar vilkšanu un automātiskajā labošanā tas palīdz arī daudzās citās valodās. Īsa līnija dzintara krāsā uz atstarpes taustiņa rāda, kur tas darbojas. Tas tērē akumulatoru. Paroļu laukos un enerģijas taupīšanas režīmā tas ir izslēgts, un jūs varat to izslēgt jebkurā laikā.\n\nModeli vienreiz lejupielādē pārlūkā un importē. Pēc tam viss darbojas ierīcē, bez interneta.</string>
+    <string name="d714_model_memory">Rakstīšanas laikā modelis aizņem apmēram %1$s GB atmiņas.</string>
+    <string name="c06_model_intro">Mini-LLM ir izvēles iespēja. Modelis (daži simti MB) nav iekļauts lietotnē. Lejupielādē to vienreiz un pēc tam importē - pēc tam lietotnē turpina strādāt pilnībā bezsaistē. Rakstīšanas laikā tas aizņem aptuveni tikpat daudz atmiņas.</string>
     <string name="c06_model_present">Modelis instalēts.</string>
-    <string name="c06_model_absent">Nav instalēts neviens modelis. 3. līmenis ir neaktīvs; tastatūra darbojas kā parasti.</string>
+    <string name="c06_model_absent">Nav instalēts neviens modelis. Tastatūra darbojas kā parasti.</string>
     <string name="c06_model_importing">Modelis tiek importēts …</string>
     <string name="c06_model_imported">Modelis importēts.</string>
     <string name="c06_model_import_failed">Imports neizdevās.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Skatīt / kopīgot diagnostikas žurnālu</string>
     <string name="d_diag_log_summary">Parāda pašreizējo žurnālu un ļauj to nokopēt vai kopīgot.</string>
     <string name="d_diag_activity_title">Diagnostikas žurnāls</string>
-    <string name="d_diag_empty">Vēl nav ierakstu. Ieslēdziet ierakstīšanu Iestatījumos, atkārtojiet problēmu un atgriezieties šeit 5 minūšu laikā.</string>
+    <string name="d_diag_empty">Vēl nav ierakstu. Ieslēdziet ierakstīšanu Iestatījumos, atkārtojiet problēmu un atgriezieties šeit 1 minūtes laikā.</string>
     <string name="d_diag_share">Kopīgot</string>
     <string name="d_diag_copy">Kopēt</string>
     <string name="d_diag_clear">Notīrīt</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Labošana rakstot</string>
     <string name="cat_suggestion_bar">Ieteikumu josla</string>
     <string name="cat_letter_case">Lielie un mazie burti</string>
-    <string name="cat_on_device_ai">MI ierīcē</string>
     <string name="cat_hold_double_tap">Turēšana un dubultskāriens</string>
     <string name="cat_backspace">Dzēšanas taustiņš</string>
     <string name="cat_gestures">Žesti</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Ātra vilkšana pa punktu vai komatu uzreiz atver simbolus - velciet līdz zīmei un atlaidiet, un tā tiks ierakstīta.</string>
     <string name="settings_screen_backup_diagnostics_title">Dublējums un diagnostika</string>
     <string name="settings_screen_calibration_summary">Rakstīšanas stila kalibrēšana, pieskārienu apgūšana</string>
-    <string name="settings_screen_dictionary_summary">Valodu pakotnes, valodas pārslēgšana, melnais saraksts, apgūtie vārdi, saglabātie lietotājvārdi, kontakti</string>
-    <string name="settings_screen_correction_summary">Automātiskā labošana, vārdu sadalīšana un apvienošana, ieteikumi, lielie burti, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Valodu pakotnes, valodas pārslēgšana, melnais saraksts, apgūtie vārdi</string>
+    <string name="cat_personal_data">Personas dati</string>
+    <string name="settings_screen_personal_data_summary">Saglabātie lietotājvārdi, kontakti, starpliktuve</string>
+    <string name="settings_screen_llm_summary">MI ierīcē: statistika un modelis</string>
+    <string name="settings_screen_correction_summary">Automātiskā labošana, vārdu sadalīšana un apvienošana, ieteikumi, lielie burti</string>
     <string name="settings_screen_keys_summary">Ievades temps, ilgās nospiešanas un dubultskāriena laiki, atpakaļatkāpe, vilkšanas žesti, rakstīšana ar vilkšanu</string>
     <string name="settings_screen_layout_summary">Ciparu rinda, papildu taustiņi, atstarpes, taustiņu platumi, vieta zem tastatūras</string>
     <string name="settings_screen_feedback_summary">Taustiņu skaņa un vibrācija</string>

@@ -61,7 +61,7 @@
     <string name="d89_f15_title">Vorhersage des nächsten Worts</string>
     <string name="d89_f15_desc">Die Vorschlagsleiste sagt ein wahrscheinliches nächstes Wort voraus, noch bevor du auch nur einen Buchstaben davon getippt hast.</string>
     <string name="d89_f16_title">Optionale KI auf dem Gerät</string>
-    <string name="d89_f16_desc">Ein kleines Sprachmodell (Qwen3, ~378 MB) lässt sich einmalig herunterladen und einbinden - es liest den ganzen Satz und vervollständigt oder passt Wörter aus diesem Kontext. Es läuft vollständig auf dem Gerät, an der Offline-Garantie ändert sich nichts.</string>
+    <string name="d89_f16_desc">Ein kleines Sprachmodell (ein paar hundert MB) lässt sich einmalig herunterladen und einbinden - es liest den ganzen Satz und vervollständigt oder passt Wörter aus diesem Kontext. Es läuft vollständig auf dem Gerät, an der Offline-Garantie ändert sich nichts.</string>
     <string name="d89_f17_title">Automatischer Sprachwechsel</string>
     <string name="d89_f17_desc">Tippt du mehrere Wörter hintereinander in einer anderen installierten Sprache, wechselt AdaptKey von selbst dorthin - der ausdrückliche Wisch auf der Leertaste bleibt daneben.</string>
     <string name="d89_f52_title">Wörter einer zweiten Sprache</string>
@@ -109,7 +109,7 @@
     <!-- Settings screen (C-01 … C-09). -->
     <string name="cat_key_behavior">Tasten-Verhalten</string>
     <string name="cat_layout">Layout</string>
-    <string name="cat_dictionary">Wörterbuch</string>
+    <string name="cat_dictionary">Sprachen &amp; Wörterbuch</string>
     <string name="cat_capitalisation">Korrektur &amp; Vorschläge</string>
 
     <string name="c01_comma_title">Breite des Kommas</string>
@@ -227,7 +227,7 @@
     <string name="d191_contact_names_summary">Namen aus deinem Adressbuch werden zu bekannten Wörtern: Sie werden beim Tippen vorgeschlagen und nie wegkorrigiert. Nur im Arbeitsspeicher gehalten, nie gespeichert oder gesichert. Beim Einschalten wird einmalig hier nach der Kontakte-Berechtigung gefragt.</string>
 
     <string name="c07_title">Shift-Schonfenster</string>
-    <string name="c07_summary">Gegen überraschende Feld-Großschreibung (0–500 ms). Logik folgt.</string>
+    <string name="c07_summary">Gegen überraschende Feld-Großschreibung (0–500 ms).</string>
 
     <string name="d500_auto_capitalisation_title">Automatische Großschreibung</string>
     <string name="d500_auto_capitalisation_summary">Schreibt das erste Wort eines Satzes und Wörter, die nur als Nomen existieren (z. B. deutsche Nomen), automatisch groß. Aus: Nichts wird groß geschrieben, was du nicht selbst mit Shift oder Feststelltaste tippst. Autokorrektur und Vorschlagschips verhalten sich wie eingestellt.</string>
@@ -236,16 +236,17 @@
 
 
     <!-- C-06 tier-3 model management (browser download + file import). -->
-    <string name="c06_model_pref_title">Mini-LLM (Tier 3)</string>
-    <string name="c06_model_pref_summary">Prüft beim Glide-Typing und bei der Autokorrektur, welches Wort zum Satz passt. Im Deutschen wählt es auch die Wortform.</string>
-    <string name="c06_model_pref_open">Statistik &amp; Modell</string>
+    <string name="c06_model_pref_title">Sprachmodell</string>
+    <string name="c06_model_pref_summary">Prüft beim Glide-Typing und bei der Autokorrektur, welches Wort zum Satz passt. Im Deutschen, Polnischen und einigen weiteren Sprachen hilft es auch, die passende Wortform zu finden.</string>
+    <string name="c06_model_pref_open">Modell verwalten</string>
     <string name="c06_model_pref_setup_now">Jetzt einrichten</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM im Detail</string>
-    <string name="c06_model_details">Im Deutschen hängt die Form eines Wortes vom Satz ab: „mit dem Kind“, aber „mit den Kindern“. Das Wörterbuch kennt alle Formen, aber nicht, welche gerade passt.\n\nDas Mini-LLM liest den Text vor dem Cursor und wählt unter diesen Formen die passende aus, für die nächsten Wörter und für Vervollständigungen. Die Buchstaben, die es geändert hat, sind <annotation style="amber">amber</annotation>. Es erfindet keine Wörter und ändert keinen geschriebenen Text.\n\nBeim Glide-Typing entscheidet es zwischen Wörtern, die fast gleich aussehen. Bei der Autokorrektur verhindert es, dass ein seltenes, aber passendes Wort ersetzt wird. In einigen Sprachen wählt es auch zwischen gleich naheliegenden Korrekturen.\n\nDeine eigenen Texte gehen vor: Was du oft genug geschrieben hast, weiß die Tastatur auch ohne das Mini-LLM. Es wird also immer seltener gebraucht.\n\nWortformen wählt es im Deutschen; im Polnischen, Tschechischen, Slowakischen, Slowenischen, Kroatischen und Serbischen stellt es die passende Form eines Substantivs nach vorn. Beim Glide-Typing und bei der Autokorrektur hilft es auch in vielen anderen Sprachen. Ein kurzer Strich in Amber auf der Leertaste zeigt, wo es arbeitet. Es kostet Akku und belegt beim Tippen rund 0,5 GB Arbeitsspeicher. In Passwortfeldern und im Energiesparmodus bleibt es aus, und du kannst es jederzeit ausschalten.\n\nDas Modell wird einmal im Browser heruntergeladen und importiert. Danach läuft alles auf dem Gerät, ohne Internet.</string>
-    <string name="c06_model_intro">Das Tier-3-Mini-LLM (C-06) ist optional. Das Modell (~378 MB, Qwen3-GGUF) ist nicht in der App enthalten. Lade es einmalig herunter und importiere es anschließend - danach arbeitet die App weiterhin vollständig offline. Das Modell belegt während des Tippens rund 0,5 GB Arbeitsspeicher.</string>
+    <string name="c06_model_details">Im Deutschen hängt die Form eines Wortes vom Satz ab: „mit dem Kind“, aber „mit den Kindern“. Das Wörterbuch kennt alle Formen, aber nicht, welche gerade passt.\n\nDas Mini-LLM liest den Text vor dem Cursor und wählt unter diesen Formen die passende aus, für die nächsten Wörter und für Vervollständigungen. Die Buchstaben, die es geändert hat, sind <annotation style="amber">amber</annotation>. Es erfindet keine Wörter und ändert keinen geschriebenen Text.\n\nBeim Glide-Typing entscheidet es zwischen Wörtern, die fast gleich aussehen. Bei der Autokorrektur verhindert es, dass ein seltenes, aber passendes Wort ersetzt wird. In einigen Sprachen wählt es auch zwischen gleich naheliegenden Korrekturen.\n\nDeine eigenen Texte gehen vor: Was du oft genug geschrieben hast, weiß die Tastatur auch ohne das Mini-LLM. Es wird also immer seltener gebraucht.\n\nWortformen wählt es im Deutschen; im Polnischen, Tschechischen, Slowakischen, Slowenischen, Kroatischen und Serbischen stellt es die passende Form eines Substantivs nach vorn. Beim Glide-Typing und bei der Autokorrektur hilft es auch in vielen anderen Sprachen. Ein kurzer Strich in Amber auf der Leertaste zeigt, wo es arbeitet. Es kostet Akku. In Passwortfeldern und im Energiesparmodus bleibt es aus, und du kannst es jederzeit ausschalten.\n\nDas Modell wird einmal im Browser heruntergeladen und importiert. Danach läuft alles auf dem Gerät, ohne Internet.</string>
+    <string name="d714_model_memory">Beim Tippen belegt das Modell etwa %1$s GB Arbeitsspeicher.</string>
+    <string name="c06_model_intro">Das Mini-LLM ist optional. Das Modell ist ein paar hundert MB groß und nicht in der App enthalten. Lade es einmalig herunter und importiere es anschließend - danach arbeitet die App weiterhin vollständig offline. Beim Tippen belegt es ähnlich viel Arbeitsspeicher.</string>
     <string name="c06_model_present">Modell installiert.</string>
-    <string name="c06_model_absent">Kein Modell installiert. Tier 3 ist inaktiv, die Tastatur arbeitet wie gewohnt.</string>
+    <string name="c06_model_absent">Kein Modell installiert. Die Tastatur arbeitet wie gewohnt.</string>
     <string name="c06_model_importing">Modell wird importiert …</string>
     <string name="c06_model_imported">Modell importiert.</string>
     <string name="c06_model_import_failed">Import fehlgeschlagen.</string>
@@ -415,7 +416,7 @@
     <string name="d_diag_log_title">Diagnoseprotokoll ansehen / teilen</string>
     <string name="d_diag_log_summary">Zeigt das aktuelle Protokoll und erlaubt Kopieren oder Teilen.</string>
     <string name="d_diag_activity_title">Diagnoseprotokoll</string>
-    <string name="d_diag_empty">Noch keine Einträge. Aufzeichnung in den Einstellungen aktivieren, den Fehler reproduzieren, dann innerhalb von 5 Minuten hierher zurückkehren.</string>
+    <string name="d_diag_empty">Noch keine Einträge. Aufzeichnung in den Einstellungen aktivieren, den Fehler reproduzieren, dann innerhalb von 1 Minute hierher zurückkehren.</string>
     <string name="d_diag_share">Teilen</string>
     <string name="d_diag_copy">Kopieren</string>
     <string name="d_diag_clear">Leeren</string>
@@ -431,7 +432,6 @@
     <string name="cat_typing_correction">Korrektur beim Tippen</string>
     <string name="cat_suggestion_bar">Vorschlagsleiste</string>
     <string name="cat_letter_case">Groß- und Kleinschreibung</string>
-    <string name="cat_on_device_ai">KI auf dem Gerät</string>
     <string name="cat_hold_double_tap">Halten und Doppeltippen</string>
     <string name="cat_backspace">Rücktaste</string>
     <string name="cat_gestures">Gesten</string>
@@ -520,8 +520,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Kurzes Wischen auf . oder , öffnet die Symbole sofort - auf ein Zeichen ziehen und loslassen.</string>
     <string name="settings_screen_backup_diagnostics_title">Sicherung &amp; Diagnose</string>
     <string name="settings_screen_calibration_summary">Kalibrierung des Tippstils, Touch-Lernen</string>
-    <string name="settings_screen_dictionary_summary">Sprachpakete, Sprachwechsel, Sperrliste, gelernte Wörter, gespeicherte Benutzernamen, Kontakte</string>
-    <string name="settings_screen_correction_summary">Autokorrektur, Wörter trennen und zusammenfügen, Vorschläge, Großschreibung, Mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Sprachpakete, Sprachwechsel, Sperrliste, gelernte Wörter</string>
+    <string name="cat_personal_data">Persönliche Daten</string>
+    <string name="settings_screen_personal_data_summary">Gespeicherte Benutzernamen, Kontakte, Zwischenablage</string>
+    <string name="settings_screen_llm_summary">KI auf dem Gerät: Statistik &amp; Modell</string>
+    <string name="settings_screen_correction_summary">Autokorrektur, Wörter trennen und zusammenfügen, Vorschläge, Großschreibung</string>
     <string name="settings_screen_keys_summary">Eingabetempo, Lang- und Doppeltipp-Zeiten, Rücktaste, Wischgesten, Gleitschreiben</string>
     <string name="settings_screen_layout_summary">Zahlenreihe, Zusatztasten, Abstände, Tastenbreiten, Platz unter der Tastatur</string>
     <string name="settings_screen_feedback_summary">Tastenton und Vibration</string>
@@ -626,7 +629,7 @@
     <string name="d673_empty">Es gibt noch keinen Text zum Prüfen.</string>
     <string name="d673_unavailable">Korrekturlesen ist gerade nicht möglich. Ist der Energiesparmodus an?</string>
     <string name="d673_failed">Das Mini-LLM konnte die Prüfung nicht beenden.</string>
-    <string name="d673_show_original_title">Original beim Korrekturlesen zeigen</string>
+    <string name="d673_show_original_title">Korrekturlesen mit Original</string>
     <string name="d673_show_original_summary">Vor einem korrigierten Wort steht das Original durchgestrichen.</string>
     <string name="d680_checksum_mismatch">Die Prüfsumme stimmt nicht: Das ist nicht die Datei, die AdaptKey erwartet. Sie kann beschädigt, veraltet oder manipuliert sein.</string>
     <string name="d680_import_anyway">Trotzdem importieren</string>

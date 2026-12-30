@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Ramalan perkataan seterusnya</string>
     <string name="d89_f15_desc">Bar cadangan meramalkan perkataan seterusnya yang mungkin sebelum anda menaip walau satu huruf pun daripadanya.</string>
     <string name="d89_f16_title">Mini-AI pilihan pada peranti</string>
-    <string name="d89_f16_desc">Model bahasa kecil (Qwen3, ~378 MB) boleh dimuat turun sekali dan diimport — ia membaca ayat penuh dan melengkapkan atau menyesuaikan perkataan daripada konteks itu. Ia berjalan sepenuhnya pada peranti, jadi jaminan luar talian tidak pernah berubah.</string>
+    <string name="d89_f16_desc">Model bahasa kecil (beberapa ratus MB) boleh dimuat turun sekali dan diimport — ia membaca ayat penuh dan melengkapkan atau menyesuaikan perkataan daripada konteks itu. Ia berjalan sepenuhnya pada peranti, jadi jaminan luar talian tidak pernah berubah.</string>
     <string name="d89_f17_title">Pertukaran bahasa automatik</string>
     <string name="d89_f17_desc">Taip beberapa kata berturut-turut dalam bahasa terpasang yang lain dan AdaptKey bertukar sendiri — lusan yang sengaja pada bar ruang kekal berfungsi di sisinya.</string>
     <string name="d89_f52_title">Perkataan bahasa kedua</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Secara pilihan, perkataan yang AdaptKey pelajari secara senyap akan hilang semula setelah tidak digunakan cukup lama — tidak aktif secara lalai, jadi tiada apa yang pernah dilupakan melainkan anda mengaktifkannya.</string>
     <string name="cat_key_behavior">Kelakuan kekunci</string>
     <string name="cat_layout">Susun atur</string>
-    <string name="cat_dictionary">Kamus</string>
+    <string name="cat_dictionary">Bahasa &amp; kamus</string>
     <string name="cat_capitalisation">Pembetulan &amp; Cadangan</string>
     <string name="c01_comma_title">Lebar koma</string>
     <string name="c01_period_title">Lebar noktah</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Menulis secara automatik dengan huruf besar perkataan pertama ayat dan perkataan yang wujud sebagai kata nama sahaja (cth. kata nama Jerman). Apabila dimatikan, tiada apa-apa ditulis dengan huruf besar melainkan anda menaipnya sendiri dengan Shift atau Caps Lock. Pembetulan automatik dan cadangan berfungsi mengikut tetapan.</string>
     <string name="c10_title">Tiada permulaan ayat selepas baris berkoma</string>
     <string name="c10_summary">Selepas baris yang berakhir dengan koma (cth. salam pembuka e-mel), baris seterusnya tidak bermula dengan huruf besar.</string>
-    <string name="c06_model_pref_title">Mini-LLM (peringkat 3)</string>
-    <string name="c06_model_pref_summary">Menyemak perkataan yang sesuai dengan ayat semasa menaip secara meluncur dan dalam pembetulan automatik. Dalam bahasa Jerman, bentuk perkataan juga dipilih.</string>
-    <string name="c06_model_pref_open">Statistik &amp; model</string>
+    <string name="c06_model_pref_title">Model bahasa</string>
+    <string name="c06_model_pref_summary">Menyemak perkataan yang sesuai dengan ayat semasa menaip secara meluncur dan dalam pembetulan automatik. Dalam bahasa Jerman, Poland dan beberapa bahasa lain, ia juga membantu mencari bentuk perkataan yang betul.</string>
+    <string name="c06_model_pref_open">Urus model</string>
     <string name="c06_model_pref_setup_now">Sediakan sekarang</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM secara terperinci</string>
-    <string name="c06_model_details">Dalam bahasa Jerman, bentuk perkataan bergantung pada ayat: “mit dem Kind”, tetapi “mit den Kindern”. Kamus mengenali semua bentuk, tetapi tidak tahu yang mana sesuai.\n\nMini-LLM membaca teks sebelum kursor dan memilih bentuk yang sesuai, untuk perkataan seterusnya dan untuk pelengkapan perkataan. Huruf yang diubahnya berwarna <annotation style="amber">ambar</annotation>. Mini-LLM tidak mereka-reka perkataan dan tidak mengubah teks yang ditulis.\n\nSemasa menaip secara meluncur, Mini-LLM memilih antara perkataan yang bentuk luncurannya hampir sama. Dalam pembetulan automatik, ia menghalang perkataan yang jarang tetapi sesuai daripada diganti. Dalam sesetengah bahasa, ia juga memilih antara pembetulan yang sama hampir.\n\nTeks anda sendiri didahulukan: apa yang cukup kerap anda tulis sudah diketahui tanpa Mini-LLM. Jadi ia semakin kurang diperlukan.\n\nBentuk perkataan dipilih dalam bahasa Jerman; dalam bahasa Poland, Czech, Slovak, Slovenia, Croatia dan Serbia, bentuk kata nama yang sesuai diletakkan di hadapan. Semasa menaip secara meluncur dan dalam pembetulan automatik, Mini-LLM turut membantu dalam banyak bahasa lain. Garis pendek berwarna ambar pada bar ruang menunjukkan di mana ia berfungsi. Ia menggunakan bateri dan kira-kira 0.5 GB memori semasa anda menaip. Ia dimatikan dalam medan kata laluan dan mod penjimatan bateri, dan anda boleh mematikannya pada bila-bila masa.\n\nModel dimuat turun sekali dalam pelayar dan diimport. Selepas itu semuanya berjalan pada peranti, tanpa internet.</string>
-    <string name="c06_model_intro">Mini-LLM tier-3 (C-06) adalah pilihan. Model (~378 MB, Qwen3 GGUF) tidak dibundulkan dalam aplikasi. Muat turunnya sekali kemudian import - selepas itu aplikasi terus berfungsi sepenuhnya luar talian. Model mengambil kira-kira 0.5 GB memori sementara papan kekunci berjalan.</string>
+    <string name="c06_model_details">Dalam bahasa Jerman, bentuk perkataan bergantung pada ayat: “mit dem Kind”, tetapi “mit den Kindern”. Kamus mengenali semua bentuk, tetapi tidak tahu yang mana sesuai.\n\nMini-LLM membaca teks sebelum kursor dan memilih bentuk yang sesuai, untuk perkataan seterusnya dan untuk pelengkapan perkataan. Huruf yang diubahnya berwarna <annotation style="amber">ambar</annotation>. Mini-LLM tidak mereka-reka perkataan dan tidak mengubah teks yang ditulis.\n\nSemasa menaip secara meluncur, Mini-LLM memilih antara perkataan yang bentuk luncurannya hampir sama. Dalam pembetulan automatik, ia menghalang perkataan yang jarang tetapi sesuai daripada diganti. Dalam sesetengah bahasa, ia juga memilih antara pembetulan yang sama hampir.\n\nTeks anda sendiri didahulukan: apa yang cukup kerap anda tulis sudah diketahui tanpa Mini-LLM. Jadi ia semakin kurang diperlukan.\n\nBentuk perkataan dipilih dalam bahasa Jerman; dalam bahasa Poland, Czech, Slovak, Slovenia, Croatia dan Serbia, bentuk kata nama yang sesuai diletakkan di hadapan. Semasa menaip secara meluncur dan dalam pembetulan automatik, Mini-LLM turut membantu dalam banyak bahasa lain. Garis pendek berwarna ambar pada bar ruang menunjukkan di mana ia berfungsi. Ia menggunakan bateri. Ia dimatikan dalam medan kata laluan dan mod penjimatan bateri, dan anda boleh mematikannya pada bila-bila masa.\n\nModel dimuat turun sekali dalam pelayar dan diimport. Selepas itu semuanya berjalan pada peranti, tanpa internet.</string>
+    <string name="d714_model_memory">Semasa anda menaip, model menggunakan kira-kira %1$s GB memori.</string>
+    <string name="c06_model_intro">Mini-LLM adalah pilihan. Model (beberapa ratus MB) tidak dibundulkan dalam aplikasi. Muat turunnya sekali kemudian import - selepas itu aplikasi terus berfungsi sepenuhnya luar talian. Semasa anda menaip, model menggunakan memori yang lebih kurang sama banyaknya.</string>
     <string name="c06_model_present">Model dipasang.</string>
-    <string name="c06_model_absent">Tiada model dipasang. Peringkat 3 tidak aktif; papan kekunci berfungsi seperti biasa.</string>
+    <string name="c06_model_absent">Tiada model dipasang. Papan kekunci berfungsi seperti biasa.</string>
     <string name="c06_model_importing">Mengimport model …</string>
     <string name="c06_model_imported">Model diimport.</string>
     <string name="c06_model_import_failed">Import gagal.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Lihat / kongsi log diagnostik</string>
     <string name="d_diag_log_summary">Menunjukkan log semasa dan membolehkan anda menyalin atau berkongsinya.</string>
     <string name="d_diag_activity_title">Log diagnostik</string>
-    <string name="d_diag_empty">Belum ada entri. Hidupkan rakaman dalam Tetapan, hasilkan semula masalah, kemudian kembali ke sini dalam masa 5 minit.</string>
+    <string name="d_diag_empty">Belum ada entri. Hidupkan rakaman dalam Tetapan, hasilkan semula masalah, kemudian kembali ke sini dalam masa 1 minit.</string>
     <string name="d_diag_share">Kongsi</string>
     <string name="d_diag_copy">Salin</string>
     <string name="d_diag_clear">Kosongkan</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Pembetulan semasa menaip</string>
     <string name="cat_suggestion_bar">Bar cadangan</string>
     <string name="cat_letter_case">Huruf besar dan kecil</string>
-    <string name="cat_on_device_ai">AI pada peranti</string>
     <string name="cat_hold_double_tap">Tekan lama dan ketik dua kali</string>
     <string name="cat_backspace">Kekunci padam</string>
     <string name="cat_gestures">Gerak isyarat</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Leret pantas di . atau , terus membuka simbolnya - leret ke satu simbol dan lepaskan untuk menaipnya.</string>
     <string name="settings_screen_backup_diagnostics_title">Sandaran &amp; diagnostik</string>
     <string name="settings_screen_calibration_summary">Penentukuran gaya menaip, pembelajaran sentuhan</string>
-    <string name="settings_screen_dictionary_summary">Pek bahasa, pertukaran bahasa, senarai hitam, perkataan yang dipelajari, nama pengguna yang disimpan, kenalan</string>
-    <string name="settings_screen_correction_summary">Autopembetulan, pemisahan dan penggabungan perkataan, cadangan, huruf besar, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Pek bahasa, pertukaran bahasa, senarai hitam, perkataan yang dipelajari</string>
+    <string name="cat_personal_data">Data peribadi</string>
+    <string name="settings_screen_personal_data_summary">Nama pengguna yang disimpan, kenalan, papan keratan</string>
+    <string name="settings_screen_llm_summary">AI pada peranti: statistik &amp; model</string>
+    <string name="settings_screen_correction_summary">Autopembetulan, pemisahan dan penggabungan perkataan, cadangan, huruf besar</string>
     <string name="settings_screen_keys_summary">Tempo input, masa tekan lama dan ketik dua kali, backspace, gerak isyarat leret, menaip leret</string>
     <string name="settings_screen_layout_summary">Baris nombor, kekunci tambahan, jarak, lebar kekunci, ruang di bawah papan kekunci</string>
     <string name="settings_screen_feedback_summary">Bunyi kekunci dan getaran</string>

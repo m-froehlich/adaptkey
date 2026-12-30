@@ -4865,7 +4865,7 @@ That is every language but German and the six with many cases below; in ten othe
 - **A short amber line in the space bar** shows that the mini-LLM really works in this field: not in password fields, in battery-saver
   mode, for a language it does not know, or after it has paused. It gives way to the dictionary update marker, which is blue, so that
   amber stands for the mini-LLM only.
-- **The model screen shows statistics of the last 7 days** (`LlmStatistics`): how many suggested words the mini-LLM changed, how many of
+- **The settings page of the mini-LLM shows statistics of the last 7 days** (`LlmStatistics`): how many suggested words the mini-LLM changed, how many of
   the tapped ones, how many word forms were known from the user's own texts, how many of the
   corrections autocorrect wanted to make at the end of a word it prevented, and the estimated battery use per day. A word counts once
   as long as it stays in the bar. The battery use is computing time (measured) times 1900 mA (measured roughly on a Pixel 9a), so other
@@ -5054,8 +5054,10 @@ user-initiated). Device-confirmed shipped as 1.5.61.
 ## 57. Try-It-Out Tab & Settings Shell (D-671) [Try-It-Out Field]
 
 The settings app consists of two tabs. **"Try it out"** is the start tab, **"Set up"** holds the settings
-hierarchy with its sub-screens and search; the four long sub-screens are divided by headings (D-672), which the search
-results name in their path. The settings entry in the extra row's menu and every deep link
+hierarchy with its sub-screens and search; the long sub-screens are divided by headings (D-672), which the search
+results name in their path. Logins, contacts and the clipboard history share the sub-screen "Personal Data", and the mini-LLM has
+one of its own with its switches, introduction and statistics; the screen for downloading and removing the model lies behind it (D-714).
+That screen names the installed model as its file names itself (`GgufInfo`), with its size and the memory it takes: the file size plus 40 %. The settings entry in the extra row's menu and every deep link
 into a settings screen open "Set up"; the menu entry leaves a sub-screen that is open there as it is.
 
 **The field** is an outlined box that fills the tab and scrolls its text. It brings up the real keyboard with

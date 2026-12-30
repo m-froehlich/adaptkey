@@ -59,7 +59,7 @@
     <string name="d89_f15_title">Napoved naslednje besede</string>
     <string name="d89_f15_desc">Vrstica s predlogi napove verjetno naslednjo besedo, še preden natipkate prvo črko.</string>
     <string name="d89_f16_title">Neobvezna mini UI v napravi</string>
-    <string name="d89_f16_desc">Majhen jezikovni model (Qwen3, približno 378 MB) lahko enkrat prenesete in uvozite. Prebere celoten stavek in iz tega konteksta dopolni ali prilagodi besede. Deluje v celoti v napravi, zato jamstvo delovanja brez povezave ostane nespremenjeno.</string>
+    <string name="d89_f16_desc">Majhen jezikovni model (nekaj sto MB) lahko enkrat prenesete in uvozite. Prebere celoten stavek in iz tega konteksta dopolni ali prilagodi besede. Deluje v celoti v napravi, zato jamstvo delovanja brez povezave ostane nespremenjeno.</string>
     <string name="d89_f17_title">Samodejni preklop jezika</string>
     <string name="d89_f17_desc">Natipkajte nekaj zaporednih besed v drugem nameščenem jeziku in AdaptKey preklopi sam. Namerni poteg po preslednici deluje še naprej.</string>
     <string name="d89_f52_title">Besede drugega jezika</string>
@@ -104,7 +104,7 @@
     <string name="d89_f38_desc">Po želji beseda, ki se je je AdaptKey naučil sam, tiho izgine, če je dovolj dolgo ne uporabite. Privzeto je izklopljeno, zato se nič ne pozabi, dokler tega ne vklopite.</string>
     <string name="cat_key_behavior">Vedenje tipk</string>
     <string name="cat_layout">Razporeditev</string>
-    <string name="cat_dictionary">Slovar</string>
+    <string name="cat_dictionary">Jeziki in slovar</string>
     <string name="cat_capitalisation">Popravki in predlogi</string>
     <string name="c01_comma_title">Širina vejice</string>
     <string name="c01_period_title">Širina pike</string>
@@ -238,16 +238,17 @@
     <string name="d500_auto_capitalisation_summary">Samodejno zapiše z veliko začetnico prvo besedo stavka in besede, ki obstajajo samo kot samostalniki (npr. nemške samostalnike). Če je izklopljeno, je z veliko le tisto, kar sami vnesete s tipko Shift ali Caps Lock. Samodejni popravki in predlogi delujejo, kot je nastavljeno.</string>
     <string name="c10_title">Po vrstici z vejico ni začetka stavka</string>
     <string name="c10_summary">Po vrstici, ki se konča z vejico (npr. nagovor v e-pošti), se naslednja vrstica ne začne z veliko začetnico.</string>
-    <string name="c06_model_pref_title">Mini LLM (stopnja 3)</string>
-    <string name="c06_model_pref_summary">Pri tipkanju z drsenjem in samodejnih popravkih preveri, katera beseda ustreza stavku. V nemščini izbere tudi obliko besede.</string>
-    <string name="c06_model_pref_open">Statistika in model</string>
+    <string name="c06_model_pref_title">Jezikovni model</string>
+    <string name="c06_model_pref_summary">Pri tipkanju z drsenjem in samodejnih popravkih preveri, katera beseda ustreza stavku. V nemščini, slovenščini in nekaterih drugih jezikih pomaga tudi pri izbiri oblike besede.</string>
+    <string name="c06_model_pref_open">Upravljaj model</string>
     <string name="c06_model_pref_setup_now">Nastavi zdaj</string>
     <string name="c06_model_title">Mini LLM</string>
     <string name="c06_model_details_title">Mini LLM podrobno</string>
-    <string name="c06_model_details">V nemščini je oblika besede odvisna od stavka: „mit dem Kind“, vendar „mit den Kindern“. Slovar pozna vse oblike, ne ve pa, katera ustreza.\n\nMini LLM prebere besedilo pred kazalcem in izmed teh oblik izbere ustrezno, za naslednje besede in za dopolnitve. Črke, ki jih je spremenil, so <annotation style="amber">jantarne</annotation>. Besed si ne izmišljuje in že napisanega besedila ne spreminja.\n\nPri tipkanju z drsenjem odloča med besedami skoraj enake oblike potega. Pri samodejnih popravkih prepreči, da bi bila zamenjana redka, a ustrezna beseda. V nekaterih jezikih izbira tudi med enako bližnjimi popravki.\n\nVaša besedila imajo prednost: kar ste napisali dovolj pogosto, je znano tudi brez mini LLM. Zato je potreben vse manj.\n\nOblike besed izbira v nemščini; v poljščini, češčini, slovaščini, hrvaščini, srbščini in slovenščini postavi ustrezno obliko samostalnika na prvo mesto. Pri tipkanju z drsenjem in samodejnih popravkih pomaga še v številnih drugih jezikih. Kratka jantarna črta na preslednici pokaže, kje deluje. Porablja baterijo in med tipkanjem zasede približno 0,5 GB pomnilnika. V poljih za geslo in v načinu varčevanja z baterijo ostane izklopljen, izklopite pa ga lahko kadar koli.\n\nModel enkrat prenesete v brskalniku in ga uvozite. Potem vse poteka v napravi, brez interneta.</string>
-    <string name="c06_model_intro">Mini LLM stopnje 3 (C-06) je neobvezen. Model (približno 378 MB, Qwen3 GGUF) ni priložen aplikaciji. Enkrat ga prenesite in nato uvozite; aplikacija potem še naprej deluje povsem brez povezave. Model med delovanjem tipkovnice zasede približno 0,5 GB pomnilnika.</string>
+    <string name="c06_model_details">V nemščini je oblika besede odvisna od stavka: „mit dem Kind“, vendar „mit den Kindern“. Slovar pozna vse oblike, ne ve pa, katera ustreza.\n\nMini LLM prebere besedilo pred kazalcem in izmed teh oblik izbere ustrezno, za naslednje besede in za dopolnitve. Črke, ki jih je spremenil, so <annotation style="amber">jantarne</annotation>. Besed si ne izmišljuje in že napisanega besedila ne spreminja.\n\nPri tipkanju z drsenjem odloča med besedami skoraj enake oblike potega. Pri samodejnih popravkih prepreči, da bi bila zamenjana redka, a ustrezna beseda. V nekaterih jezikih izbira tudi med enako bližnjimi popravki.\n\nVaša besedila imajo prednost: kar ste napisali dovolj pogosto, je znano tudi brez mini LLM. Zato je potreben vse manj.\n\nOblike besed izbira v nemščini; v poljščini, češčini, slovaščini, hrvaščini, srbščini in slovenščini postavi ustrezno obliko samostalnika na prvo mesto. Pri tipkanju z drsenjem in samodejnih popravkih pomaga še v številnih drugih jezikih. Kratka jantarna črta na preslednici pokaže, kje deluje. Porablja baterijo. V poljih za geslo in v načinu varčevanja z baterijo ostane izklopljen, izklopite pa ga lahko kadar koli.\n\nModel enkrat prenesete v brskalniku in ga uvozite. Potem vse poteka v napravi, brez interneta.</string>
+    <string name="d714_model_memory">Med tipkanjem model zasede približno %1$s GB pomnilnika.</string>
+    <string name="c06_model_intro">Mini LLM je neobvezen. Model (nekaj sto MB) ni priložen aplikaciji. Enkrat ga prenesite in nato uvozite; aplikacija potem še naprej deluje povsem brez povezave. Med tipkanjem zasede približno enako količino pomnilnika.</string>
     <string name="c06_model_present">Model je nameščen.</string>
-    <string name="c06_model_absent">Model ni nameščen. Stopnja 3 ni dejavna; tipkovnica deluje kot običajno.</string>
+    <string name="c06_model_absent">Model ni nameščen. Tipkovnica deluje kot običajno.</string>
     <string name="c06_model_importing">Uvažanje modela …</string>
     <string name="c06_model_imported">Model je uvožen.</string>
     <string name="c06_model_import_failed">Uvoz ni uspel.</string>
@@ -394,7 +395,7 @@
     <string name="d_diag_log_title">Oglej si / deli diagnostični dnevnik</string>
     <string name="d_diag_log_summary">Pokaže trenutni dnevnik in omogoča kopiranje ali deljenje.</string>
     <string name="d_diag_activity_title">Diagnostični dnevnik</string>
-    <string name="d_diag_empty">Ni še vnosov. V nastavitvah vklopite snemanje, ponovite težavo in se v petih minutah vrnite sem.</string>
+    <string name="d_diag_empty">Ni še vnosov. V nastavitvah vklopite snemanje, ponovite težavo in se v eni minuti vrnite sem.</string>
     <string name="d_diag_share">Deli</string>
     <string name="d_diag_copy">Kopiraj</string>
     <string name="d_diag_clear">Počisti</string>
@@ -407,7 +408,6 @@
     <string name="cat_typing_correction">Popravki med tipkanjem</string>
     <string name="cat_suggestion_bar">Vrstica s predlogi</string>
     <string name="cat_letter_case">Velike začetnice</string>
-    <string name="cat_on_device_ai">UI v napravi</string>
     <string name="cat_hold_double_tap">Držanje in dvojni dotik</string>
     <string name="cat_backspace">Vračalka</string>
     <string name="cat_gestures">Poteze</string>
@@ -467,8 +467,11 @@
     <string name="d89_f49_desc">Stran s črkami neposredno ponuja skoraj vsak pomemben znak: tipke z dvema vogaloma, vrstico s številkami z njenimi simboli in okna za dolgi pritisk. Zato pri vsakdanjem tipkanju nikoli ne potrebujete strani s posebnimi znaki.</string>
     <string name="settings_screen_backup_diagnostics_title">Varnostna kopija in diagnostika</string>
     <string name="settings_screen_calibration_summary">Umerjanje sloga tipkanja, učenje dotika</string>
-    <string name="settings_screen_dictionary_summary">Jezikovni paketi, preklop jezika, črni seznam, naučene besede, shranjena uporabniška imena, stiki</string>
-    <string name="settings_screen_correction_summary">Samodejni popravki, ločevanje in združevanje besed, predlogi, velike začetnice, mini LLM</string>
+    <string name="settings_screen_dictionary_summary">Jezikovni paketi, preklop jezika, črni seznam, naučene besede</string>
+    <string name="cat_personal_data">Osebni podatki</string>
+    <string name="settings_screen_personal_data_summary">Shranjena uporabniška imena, stiki, odložišče</string>
+    <string name="settings_screen_llm_summary">UI v napravi: statistika in model</string>
+    <string name="settings_screen_correction_summary">Samodejni popravki, ločevanje in združevanje besed, predlogi, velike začetnice</string>
     <string name="settings_screen_keys_summary">Hitrost vnosa, čas dolgega pritiska in dvojnega dotika, vračalka, poteze, tipkanje z drsenjem</string>
     <string name="settings_screen_layout_summary">Vrstica s številkami, dodatne tipke, razmiki, širina tipk, prostor pod tipkovnico</string>
     <string name="settings_screen_feedback_summary">Zvok tipk in vibriranje</string>

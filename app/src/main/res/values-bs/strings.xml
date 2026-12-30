@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Predviđanje sljedeće riječi</string>
     <string name="d89_f15_desc">Traka prijedloga predviđa vjerovatnu sljedeću riječ prije nego što ste ukucali i jedno njeno slovo.</string>
     <string name="d89_f16_title">Neobavezna mini-VI na uređaju</string>
-    <string name="d89_f16_desc">Mali jezički model (Qwen3, ~378 MB) može se jednom preuzeti i uvesti — čita celu rečenicu i iz tog konteksta dopunjuje ili prilagođava riječi. Radi u potpunosti na uređaju, pa se garancija rada bez interneta nikad ne mijenja.</string>
+    <string name="d89_f16_desc">Mali jezički model (nekoliko stotina MB) može se jednom preuzeti i uvesti — čita celu rečenicu i iz tog konteksta dopunjuje ili prilagođava riječi. Radi u potpunosti na uređaju, pa se garancija rada bez interneta nikad ne mijenja.</string>
     <string name="d89_f17_title">Automatska promjena jezika</string>
     <string name="d89_f17_desc">Ukucajte nekoliko riječi zaredom na drugom instaliranom jeziku i AdaptKey će sam prijeći na njega — izričito prevlačenje po razmaknici dalje radi uz to.</string>
     <string name="d89_f52_title">Riječi drugog jezika</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Neobavezno, riječ koju je AdaptKey tiho naučio ponovo nestaje kad se dovoljno dugo nije koristila — prema zadanim postavkama isključeno, pa se ništa nikad ne zaboravlja osim ako to uključite.</string>
     <string name="cat_key_behavior">Ponašanje tipki</string>
     <string name="cat_layout">Raspored</string>
-    <string name="cat_dictionary">Rječnik</string>
+    <string name="cat_dictionary">Jezici i rječnik</string>
     <string name="cat_capitalisation">Ispravka i prijedlozi</string>
     <string name="c01_comma_title">Širina zareza</string>
     <string name="c01_period_title">Širina tačke</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Automatski piše velikim slovom prvu riječ rečenica i riječi koje postoje samo kao imenice (npr. njemačke imenice). Isključeno, ništa se ne piše velikim slovom osim ako to sami ne ukucate Shiftom ili Caps Lockom. Autokorekcija i prijedlozi rade prema postavkama.</string>
     <string name="c10_title">Bez početka rečenice nakon reda sa zarezom</string>
     <string name="c10_summary">Nakon reda koji završava zarezom (npr. oslovljavanje u e-pošti) sljedeći red ne počinje velikim slovom.</string>
-    <string name="c06_model_pref_title">Mini-LLM (nivo 3)</string>
-    <string name="c06_model_pref_summary">Pri pisanju klizanjem i kod automatske ispravke provjerava koja riječ odgovara rečenici. U njemačkom bira i oblik riječi.</string>
-    <string name="c06_model_pref_open">Statistika i model</string>
+    <string name="c06_model_pref_title">Jezički model</string>
+    <string name="c06_model_pref_summary">Pri pisanju klizanjem i kod automatske ispravke provjerava koja riječ odgovara rečenici. U njemačkom, poljskom i nekim drugim jezicima pomaže i pri izboru oblika riječi.</string>
+    <string name="c06_model_pref_open">Upravljaj modelom</string>
     <string name="c06_model_pref_setup_now">Postavi sada</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM detaljno</string>
-    <string name="c06_model_details">U njemačkom oblik riječi ovisi o rečenici: “mit dem Kind”, ali “mit den Kindern”. Rječnik poznaje sve oblike, ali ne zna koji odgovara.\n\nMini-LLM čita tekst ispred kursora i među tim oblicima bira odgovarajući, za sljedeće riječi i za dopunjavanje. Slova koja je promijenio su <annotation style="amber">boje ćilibara</annotation>. Ne izmišlja riječi i ne mijenja napisani tekst.\n\nPri pisanju klizanjem odlučuje između riječi gotovo istog oblika. Kod automatske ispravke sprečava da se rijetka, ali odgovarajuća riječ zamijeni. U nekim jezicima bira i između jednako bliskih ispravki.\n\nVaši tekstovi imaju prednost: ono što ste dovoljno često pisali poznato je i bez Mini-LLM-a. Zato je sve rjeđe potreban.\n\nOblike riječi bira u njemačkom; u poljskom, češkom, slovačkom, slovenačkom, hrvatskom i srpskom odgovarajući oblik imenice stavlja na prvo mjesto. Pri pisanju klizanjem i kod automatske ispravke pomaže i u mnogim drugim jezicima. Kratka crta boje ćilibara na razmaknici pokazuje gdje radi. Troši bateriju i tokom kucanja zauzima oko 0,5 GB memorije. Isključen je u poljima za lozinku i u režimu štednje baterije, a možete ga isključiti u svakom trenutku.\n\nModel se jednom preuzme u pregledniku i uveze. Nakon toga sve radi na uređaju, bez interneta.</string>
-    <string name="c06_model_intro">Tier-3 mini-LLM (C-06) je opcionalan. Model (~378 MB, Qwen3 GGUF) nije uključen u aplikaciju. Preuzmite ga jednom i zatim ga uvezite - nakon toga aplikacija nastavlja raditi potpuno offline. Model zauzima oko 0.5 GB memorije dok tastatura radi.</string>
+    <string name="c06_model_details">U njemačkom oblik riječi ovisi o rečenici: “mit dem Kind”, ali “mit den Kindern”. Rječnik poznaje sve oblike, ali ne zna koji odgovara.\n\nMini-LLM čita tekst ispred kursora i među tim oblicima bira odgovarajući, za sljedeće riječi i za dopunjavanje. Slova koja je promijenio su <annotation style="amber">boje ćilibara</annotation>. Ne izmišlja riječi i ne mijenja napisani tekst.\n\nPri pisanju klizanjem odlučuje između riječi gotovo istog oblika. Kod automatske ispravke sprečava da se rijetka, ali odgovarajuća riječ zamijeni. U nekim jezicima bira i između jednako bliskih ispravki.\n\nVaši tekstovi imaju prednost: ono što ste dovoljno često pisali poznato je i bez Mini-LLM-a. Zato je sve rjeđe potreban.\n\nOblike riječi bira u njemačkom; u poljskom, češkom, slovačkom, slovenačkom, hrvatskom i srpskom odgovarajući oblik imenice stavlja na prvo mjesto. Pri pisanju klizanjem i kod automatske ispravke pomaže i u mnogim drugim jezicima. Kratka crta boje ćilibara na razmaknici pokazuje gdje radi. Troši bateriju. Isključen je u poljima za lozinku i u režimu štednje baterije, a možete ga isključiti u svakom trenutku.\n\nModel se jednom preuzme u pregledniku i uveze. Nakon toga sve radi na uređaju, bez interneta.</string>
+    <string name="d714_model_memory">Tokom kucanja model zauzima oko %1$s GB memorije.</string>
+    <string name="c06_model_intro">Mini-LLM je opcionalan. Model (nekoliko stotina MB) nije uključen u aplikaciju. Preuzmite ga jednom i zatim ga uvezite - nakon toga aplikacija nastavlja raditi potpuno offline. Tokom kucanja zauzima otprilike isto toliko memorije.</string>
     <string name="c06_model_present">Model instaliran.</string>
-    <string name="c06_model_absent">Nema instaliranog modela. Nivo 3 je neaktivan; tastatura radi kao i obično.</string>
+    <string name="c06_model_absent">Nema instaliranog modela. Tastatura radi kao i obično.</string>
     <string name="c06_model_importing">Uvoz modela …</string>
     <string name="c06_model_imported">Model uvezen.</string>
     <string name="c06_model_import_failed">Uvoz nije uspio.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Prikaži / podijeli dijagnostički zapisnik</string>
     <string name="d_diag_log_summary">Prikazuje trenutni zapisnik i omogućuje da ga kopirate ili podijelite.</string>
     <string name="d_diag_activity_title">Dijagnostički zapisnik</string>
-    <string name="d_diag_empty">Još nema unosa. Uključite snimanje u Postavkama, reproducirajte problem, a zatim se vratite ovamo u roku od 5 minuta.</string>
+    <string name="d_diag_empty">Još nema unosa. Uključite snimanje u Postavkama, reproducirajte problem, a zatim se vratite ovamo u roku od 1 minute.</string>
     <string name="d_diag_share">Podijeli</string>
     <string name="d_diag_copy">Kopiraj</string>
     <string name="d_diag_clear">Očisti</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Ispravke pri kucanju</string>
     <string name="cat_suggestion_bar">Traka s prijedlozima</string>
     <string name="cat_letter_case">Velika i mala slova</string>
-    <string name="cat_on_device_ai">AI na uređaju</string>
     <string name="cat_hold_double_tap">Držanje i dvostruki dodir</string>
     <string name="cat_backspace">Tipka za brisanje</string>
     <string name="cat_gestures">Gestovi</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Brzo prevlačenje po . ili , odmah otvara simbole - prevucite do znaka i pustite, upisaće se.</string>
     <string name="settings_screen_backup_diagnostics_title">Sigurnosna kopija i dijagnostika</string>
     <string name="settings_screen_calibration_summary">Kalibracija stila kucanja, učenje dodira</string>
-    <string name="settings_screen_dictionary_summary">Jezički paketi, promjena jezika, crna lista, naučene riječi, sačuvana korisnička imena, kontakti</string>
-    <string name="settings_screen_correction_summary">Automatsko ispravljanje, razdvajanje i spajanje riječi, prijedlozi, velika slova, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Jezički paketi, promjena jezika, crna lista, naučene riječi</string>
+    <string name="cat_personal_data">Lični podaci</string>
+    <string name="settings_screen_personal_data_summary">Sačuvana korisnička imena, kontakti, međuspremnik</string>
+    <string name="settings_screen_llm_summary">AI na uređaju: statistika i model</string>
+    <string name="settings_screen_correction_summary">Automatsko ispravljanje, razdvajanje i spajanje riječi, prijedlozi, velika slova</string>
     <string name="settings_screen_keys_summary">Tempo unosa, vrijeme dugog pritiska i dvostrukog dodira, brisanje, pokreti prevlačenja, klizno kucanje</string>
     <string name="settings_screen_layout_summary">Red brojeva, dodatne tipke, razmaci, širine tipki, prostor ispod tastature</string>
     <string name="settings_screen_feedback_summary">Zvuk tipki i vibracija</string>

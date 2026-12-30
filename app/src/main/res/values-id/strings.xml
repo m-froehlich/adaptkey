@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Prediksi kata berikutnya</string>
     <string name="d89_f15_desc">Bilah saran memprediksi kata berikutnya yang mungkin sebelum Anda mengetik satu huruf pun darinya.</string>
     <string name="d89_f16_title">Mini-AI opsional di perangkat</string>
-    <string name="d89_f16_desc">Model bahasa kecil (Qwen3, ~378 MB) dapat diunduh sekali dan diimpor — ia membaca seluruh kalimat dan melengkapi atau menyesuaikan kata dari konteks itu. Berjalan sepenuhnya di perangkat, sehingga jaminan luring tidak pernah berubah.</string>
+    <string name="d89_f16_desc">Model bahasa kecil (beberapa ratus MB) dapat diunduh sekali dan diimpor — ia membaca seluruh kalimat dan melengkapi atau menyesuaikan kata dari konteks itu. Berjalan sepenuhnya di perangkat, sehingga jaminan luring tidak pernah berubah.</string>
     <string name="d89_f17_title">Pergantian bahasa otomatis</string>
     <string name="d89_f17_desc">Ketik beberapa kata berturut-turut dalam bahasa terpasang lain dan AdaptKey beralih sendiri — geseran disengaja pada bilah spasi tetap berfungsi di sampingnya.</string>
     <string name="d89_f52_title">Kata dari bahasa kedua</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Secara opsional, kata yang diam-diam dipelajari AdaptKey akan hilang lagi setelah cukup lama tidak digunakan — nonaktif secara bawaan, sehingga tidak ada yang pernah dilupakan kecuali Anda mengaktifkannya.</string>
     <string name="cat_key_behavior">Perilaku tombol</string>
     <string name="cat_layout">Tata letak</string>
-    <string name="cat_dictionary">Kamus</string>
+    <string name="cat_dictionary">Bahasa &amp; kamus</string>
     <string name="cat_capitalisation">Koreksi &amp; Saran</string>
     <string name="c01_comma_title">Lebar koma</string>
     <string name="c01_period_title">Lebar titik</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Mengkapitalisasi kata pertama kalimat dan kata yang hanya ada sebagai nomina (mis. nomina Jerman) secara otomatis. Saat nonaktif, tidak ada yang dikapitalisasi kecuali Anda mengetiknya sendiri dengan Shift atau Caps Lock. Koreksi otomatis dan saran berperilaku sesuai pengaturannya.</string>
     <string name="c10_title">Tanpa awal kalimat setelah baris berkoma</string>
     <string name="c10_summary">Setelah baris yang diakhiri koma (mis. salam pembuka email), baris berikutnya tidak diawali huruf besar.</string>
-    <string name="c06_model_pref_title">Mini-LLM (tingkat 3)</string>
-    <string name="c06_model_pref_summary">Memeriksa kata mana yang cocok dengan kalimat saat mengetik dengan menggeser dan pada koreksi otomatis. Dalam bahasa Jerman, bentuk katanya juga dipilih.</string>
-    <string name="c06_model_pref_open">Statistik &amp; model</string>
+    <string name="c06_model_pref_title">Model bahasa</string>
+    <string name="c06_model_pref_summary">Memeriksa kata mana yang cocok dengan kalimat saat mengetik dengan menggeser dan pada koreksi otomatis. Dalam bahasa Jerman, Polandia, dan beberapa bahasa lain, fitur ini juga membantu menemukan bentuk kata yang tepat.</string>
+    <string name="c06_model_pref_open">Kelola model</string>
     <string name="c06_model_pref_setup_now">Siapkan sekarang</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM secara rinci</string>
-    <string name="c06_model_details">Dalam bahasa Jerman, bentuk kata bergantung pada kalimat: “mit dem Kind”, tetapi “mit den Kindern”. Kamus mengenal semua bentuk, tetapi tidak tahu mana yang cocok.\n\nMini-LLM membaca teks sebelum kursor dan memilih bentuk yang cocok, untuk kata berikutnya dan untuk pelengkapan kata. Huruf yang diubahnya berwarna <annotation style="amber">kuning sawo</annotation>. Mini-LLM tidak mengarang kata dan tidak mengubah teks yang sudah ditulis.\n\nSaat mengetik dengan menggeser, Mini-LLM memilih di antara kata yang bentuk gesekannya hampir sama. Pada koreksi otomatis, Mini-LLM mencegah kata yang jarang tetapi cocok diganti. Dalam beberapa bahasa, Mini-LLM juga memilih di antara koreksi yang sama dekatnya.\n\nTeks Anda sendiri didahulukan: yang sudah cukup sering Anda tulis diketahui tanpa Mini-LLM. Jadi, makin lama makin jarang diperlukan.\n\nBentuk kata dipilih dalam bahasa Jerman; dalam bahasa Polandia, Ceko, Slowakia, Slovenia, Kroasia, dan Serbia, bentuk kata benda yang cocok ditempatkan paling depan. Saat mengetik dengan menggeser dan pada koreksi otomatis, Mini-LLM juga membantu dalam banyak bahasa lain. Garis pendek berwarna kuning sawo di tombol spasi menunjukkan di mana Mini-LLM bekerja. Mini-LLM memakai baterai dan sekitar 0,5 GB memori saat Anda mengetik. Mini-LLM tidak aktif di kolom sandi dan mode hemat baterai, dan Anda dapat mematikannya kapan saja.\n\nModel diunduh sekali di browser lalu diimpor. Setelah itu semuanya berjalan di perangkat, tanpa internet.</string>
-    <string name="c06_model_intro">Mini-LLM tier-3 (C-06) bersifat opsional. Model (~378 MB, Qwen3 GGUF) tidak dibundelkan dalam aplikasi. Unduh sekali lalu impor - setelah itu aplikasi tetap berfungsi sepenuhnya offline. Model memakai sekitar 0,5 GB memori selagi papan tombol berjalan.</string>
+    <string name="c06_model_details">Dalam bahasa Jerman, bentuk kata bergantung pada kalimat: “mit dem Kind”, tetapi “mit den Kindern”. Kamus mengenal semua bentuk, tetapi tidak tahu mana yang cocok.\n\nMini-LLM membaca teks sebelum kursor dan memilih bentuk yang cocok, untuk kata berikutnya dan untuk pelengkapan kata. Huruf yang diubahnya berwarna <annotation style="amber">kuning sawo</annotation>. Mini-LLM tidak mengarang kata dan tidak mengubah teks yang sudah ditulis.\n\nSaat mengetik dengan menggeser, Mini-LLM memilih di antara kata yang bentuk gesekannya hampir sama. Pada koreksi otomatis, Mini-LLM mencegah kata yang jarang tetapi cocok diganti. Dalam beberapa bahasa, Mini-LLM juga memilih di antara koreksi yang sama dekatnya.\n\nTeks Anda sendiri didahulukan: yang sudah cukup sering Anda tulis diketahui tanpa Mini-LLM. Jadi, makin lama makin jarang diperlukan.\n\nBentuk kata dipilih dalam bahasa Jerman; dalam bahasa Polandia, Ceko, Slowakia, Slovenia, Kroasia, dan Serbia, bentuk kata benda yang cocok ditempatkan paling depan. Saat mengetik dengan menggeser dan pada koreksi otomatis, Mini-LLM juga membantu dalam banyak bahasa lain. Garis pendek berwarna kuning sawo di tombol spasi menunjukkan di mana Mini-LLM bekerja. Mini-LLM memakai baterai. Mini-LLM tidak aktif di kolom sandi dan mode hemat baterai, dan Anda dapat mematikannya kapan saja.\n\nModel diunduh sekali di browser lalu diimpor. Setelah itu semuanya berjalan di perangkat, tanpa internet.</string>
+    <string name="d714_model_memory">Saat Anda mengetik, model memakai sekitar %1$s GB memori.</string>
+    <string name="c06_model_intro">Mini-LLM bersifat opsional. Model (beberapa ratus MB) tidak dibundelkan dalam aplikasi. Unduh sekali lalu impor - setelah itu aplikasi tetap berfungsi sepenuhnya offline. Saat Anda mengetik, model memakai memori yang kurang lebih sama besarnya.</string>
     <string name="c06_model_present">Model terpasang.</string>
-    <string name="c06_model_absent">Tidak ada model terpasang. Tingkat 3 tidak aktif; papan ketik berfungsi seperti biasa.</string>
+    <string name="c06_model_absent">Tidak ada model terpasang. Papan ketik berfungsi seperti biasa.</string>
     <string name="c06_model_importing">Mengimpor model …</string>
     <string name="c06_model_imported">Model diimpor.</string>
     <string name="c06_model_import_failed">Impor gagal.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Lihat / bagikan log diagnostik</string>
     <string name="d_diag_log_summary">Menampilkan log saat ini dan memungkinkan Anda menyalin atau membagikannya.</string>
     <string name="d_diag_activity_title">Log diagnostik</string>
-    <string name="d_diag_empty">Belum ada entri. Aktifkan perekaman di Pengaturan, ulangi masalahnya, lalu kembali ke sini dalam 5 menit.</string>
+    <string name="d_diag_empty">Belum ada entri. Aktifkan perekaman di Pengaturan, ulangi masalahnya, lalu kembali ke sini dalam 1 menit.</string>
     <string name="d_diag_share">Bagikan</string>
     <string name="d_diag_copy">Salin</string>
     <string name="d_diag_clear">Bersihkan</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Koreksi saat mengetik</string>
     <string name="cat_suggestion_bar">Bilah saran</string>
     <string name="cat_letter_case">Huruf besar dan kecil</string>
-    <string name="cat_on_device_ai">AI di perangkat</string>
     <string name="cat_hold_double_tap">Tekan lama dan ketuk dua kali</string>
     <string name="cat_backspace">Tombol hapus</string>
     <string name="cat_gestures">Gestur</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Usapan cepat di . atau , langsung membuka simbolnya - usap ke satu simbol dan lepas untuk mengetiknya.</string>
     <string name="settings_screen_backup_diagnostics_title">Cadangan &amp; diagnostik</string>
     <string name="settings_screen_calibration_summary">Kalibrasi gaya mengetik, pembelajaran sentuhan</string>
-    <string name="settings_screen_dictionary_summary">Paket bahasa, pergantian bahasa, daftar hitam, kata yang dipelajari, nama pengguna tersimpan, kontak</string>
-    <string name="settings_screen_correction_summary">Koreksi otomatis, pemisahan dan penggabungan kata, saran, huruf kapital, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Paket bahasa, pergantian bahasa, daftar hitam, kata yang dipelajari</string>
+    <string name="cat_personal_data">Data pribadi</string>
+    <string name="settings_screen_personal_data_summary">Nama pengguna tersimpan, kontak, papan klip</string>
+    <string name="settings_screen_llm_summary">AI di perangkat: statistik &amp; model</string>
+    <string name="settings_screen_correction_summary">Koreksi otomatis, pemisahan dan penggabungan kata, saran, huruf kapital</string>
     <string name="settings_screen_keys_summary">Tempo input, waktu tekan lama dan ketuk dua kali, backspace, gerakan geser, mengetik geser</string>
     <string name="settings_screen_layout_summary">Baris angka, tombol tambahan, jarak, lebar tombol, ruang di bawah keyboard</string>
     <string name="settings_screen_feedback_summary">Suara tombol dan getaran</string>

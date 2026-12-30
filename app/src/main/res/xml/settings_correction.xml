@@ -11,24 +11,6 @@
             android:summary="@string/d353_autocorrect_aggressiveness_summary"
             android:defaultValue="medium" />
 
-        <!-- D-618: the S-06 verbatim "keep as typed" chip, surfaced whenever an autocorrect is
-             pending (default on). Off hides only the verbatim chip - the pending-replacement
-             preview stays pinned and tappable, so the bar still previews what the next delimiter
-             would silently apply; what goes is the keep-as-typed escape hatch (and the chip's own
-             learn-on-tap channel). The switch's own label is the feature's documentation. -->
-        <SwitchPreferenceCompat
-            android:key="d618_verbatim_chip"
-            android:title="@string/d618_verbatim_chip_title"
-            android:summary="@string/d618_verbatim_chip_summary"
-            android:defaultValue="true" />
-
-        <!-- D-682: the emoji of the word being typed, as a chip in third place of the bar. -->
-        <SwitchPreferenceCompat
-            android:key="d682_emoji_chips"
-            android:title="@string/d682_emoji_chips_title"
-            android:summary="@string/d682_emoji_chips_summary"
-            android:defaultValue="true" />
-
         <de.froehlichmedia.adaptkey.settings.LabeledSeekBarPreference
             android:key="d352_auto_split_mode"
             android:title="@string/d352_auto_split_mode_title"
@@ -78,6 +60,24 @@
             app:seekBarIncrement="1"
             app:showSeekBarValue="true" />
 
+        <!-- D-618: the S-06 verbatim "keep as typed" chip, surfaced whenever an autocorrect is
+             pending (default on). Off hides only the verbatim chip - the pending-replacement
+             preview stays pinned and tappable, so the bar still previews what the next delimiter
+             would silently apply; what goes is the keep-as-typed escape hatch (and the chip's own
+             learn-on-tap channel). The switch's own label is the feature's documentation. -->
+        <SwitchPreferenceCompat
+            android:key="d618_verbatim_chip"
+            android:title="@string/d618_verbatim_chip_title"
+            android:summary="@string/d618_verbatim_chip_summary"
+            android:defaultValue="true" />
+
+        <!-- D-682: the emoji of the word being typed, as a chip in third place of the bar. -->
+        <SwitchPreferenceCompat
+            android:key="d682_emoji_chips"
+            android:title="@string/d682_emoji_chips_title"
+            android:summary="@string/d682_emoji_chips_summary"
+            android:defaultValue="true" />
+
     </PreferenceCategory>
 
     <PreferenceCategory android:key="cat_letter_case_group" android:title="@string/cat_letter_case">
@@ -103,29 +103,6 @@
             app:min="0"
             app:seekBarIncrement="50"
             app:showSeekBarValue="true" />
-
-    </PreferenceCategory>
-
-    <PreferenceCategory android:key="cat_on_device_ai_group" android:title="@string/cat_on_device_ai">
-
-        <de.froehlichmedia.adaptkey.settings.Tier3ModelPreference
-            android:key="c06_model"
-            android:title="@string/c06_model_pref_title"
-            android:summary="@string/c06_model_pref_summary" />
-
-        <!-- D-694: the one switch for the mini-LLM; the extra row has the same one as a button. -->
-        <SwitchPreferenceCompat
-            android:key="d694_llm_enabled"
-            android:title="@string/c06_model_title"
-            android:summary="@string/d641_llm_nextword_suggestions_summary"
-            android:defaultValue="true" />
-
-        <!-- D-673: how the proofreading panel shows a corrected word. -->
-        <SwitchPreferenceCompat
-            android:key="d673_show_original"
-            android:title="@string/d673_show_original_title"
-            android:summary="@string/d673_show_original_summary"
-            android:defaultValue="true" />
 
     </PreferenceCategory>
 

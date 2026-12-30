@@ -15,6 +15,7 @@
         <include layout="@layout/view_bridge_info" />
 
         <TextView
+            android:id="@+id/tier3_intro"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/c06_model_intro" />
@@ -68,18 +69,10 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/tier3_memory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/d694_stats_title"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tier3_statistics"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:lineSpacingExtra="4dp" />
+            android:layout_marginTop="8dp" />
 
         <TextView
             android:id="@+id/tier3_privacy"

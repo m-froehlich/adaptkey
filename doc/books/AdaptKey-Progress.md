@@ -799,6 +799,11 @@ its note lives under Older Rounds). Never read this section in full - locate per
   left of the suggestion bar, `showFieldModeButtons` in `AdaptKeyService` the one place that shows them. `ExtraRowMenuView` is the menu behind the
   three dots, a layer in the keyboard's own window. The extra row no longer opens by itself in login and URL fields, gaps 7 dp. 6 new strings x 33
   locales, `d89_f21_desc` and `d89_f26_desc` reworded. Tests: `ExtraRowMenuRoboTest`, `ExtraRowViewRoboTest`. Plan `extra-row-cleanup.md`, Spec §14.
+- **D-714 [Settings Regrouping] - DONE (1.6.56), closed by the user 2026-12-30:** new pages `settings_personal_data.xml` and `settings_llm.xml` in
+  `SettingsScreens`, ten pages now; no preference key or default changed. `LlmStatisticsText` supplies the statistics, `SettingsActivity` shows them as
+  rows; `Tier3ModelActivity` shows the introduction only when it was not opened from the settings page. 1.6.56: it names the model from the
+  header of its file (`GgufInfo`), all other texts name none. 4 new strings and 11 reworded ones x 33 locales, unreviewed. Tests:
+  `SettingsHierarchyRoboTest`, `Tier3ModelStatusRoboTest`, `GgufInfoTest`. Plan `settings-regrouping.md`, Spec §53 and §57.
 - **D-676 [Clipboard History + Pin] - DONE (1.6.54), closed by the user 2026-12-30:** package `clipboard`: `ClipboardHistory` holds the rules,
   `ClipboardCapturePolicy` decides what gets in, `ClipboardHistoryStore` keeps the file in `noBackupFilesDir`, `ClipboardPanelView` is the panel
   (`InputSurface.CLIPBOARD`). Password fields no longer read the clipboard at all, which also takes the paste chips away there. 16 new strings x 33

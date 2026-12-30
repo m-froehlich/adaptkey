@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Kito žodžio numatymas</string>
     <string name="d89_f15_desc">Pasiūlymų juosta numato tikėtiną kitą žodį dar prieš jums įvedant net vieną jo raidę.</string>
     <string name="d89_f16_title">Neprivalomas įrenginyje veikiantis mini DI</string>
-    <string name="d89_f16_desc">Nedidelį kalbos modelį (Qwen3, ~378 MB) galima vieną kartą atsisiųsti ir importuoti — jis skaito visą sakymą ir iš šio konteksto užbaigia ar koreguoja žodžius. Jis veikia visiškai įrenginyje, todėl veikimo be interneto garantija niekada nesikeičia.</string>
+    <string name="d89_f16_desc">Nedidelį kalbos modelį (keli šimtai MB) galima vieną kartą atsisiųsti ir importuoti — jis skaito visą sakymą ir iš šio konteksto užbaigia ar koreguoja žodžius. Jis veikia visiškai įrenginyje, todėl veikimo be interneto garantija niekada nesikeičia.</string>
     <string name="d89_f17_title">Automatinis kalbos pakeitimas</string>
     <string name="d89_f17_desc">Parašykite kelis žodžius iš eilės kita įdiegota kalba ir AdaptKey persijungia pats — tyčia atliktas braukimas per tarpą veikia toliau šalia.</string>
     <string name="d89_f52_title">Antrosios kalbos žodžiai</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Pasirinktinai žodis, kurį „AdaptKey“ tyliai išmoko, vėl dingsta, kai pakankamai ilgai nebuvo naudojamas — pagal numatytuosius nustatymus išjungta, todėl niekas niekada nepamirštama, nebent tai įjungtumėte.</string>
     <string name="cat_key_behavior">Klavišų elgsena</string>
     <string name="cat_layout">Išdėstymas</string>
-    <string name="cat_dictionary">Žodynas</string>
+    <string name="cat_dictionary">Kalbos ir žodynas</string>
     <string name="cat_capitalisation">Taisymas ir pasiūlymai</string>
     <string name="c01_comma_title">Kablelio plotis</string>
     <string name="c01_period_title">Taško plotis</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Automatiškai rašo didžiąja raide sakinių pirmąjį žodį ir žodžius, kurie egzistuoja tik kaip daiktavardžiai (pvz., vokiški daiktavardžiai). Išjungus niekas nerašoma didžiąja raide, jei pats to neįrašote Shift arba Caps Lock klavišais. Autopataisa ir siūlymai veikia pagal nustatymus.</string>
     <string name="c10_title">Jokios sakinio pradžios po eilutės su kableliu</string>
     <string name="c10_summary">Po eilutės, pasibaigiančios kableliu (pvz., kreipinio laiške), kita eilutė nepradedama didžiąja raide.</string>
-    <string name="c06_model_pref_title">Mini-LLM (3 lygis)</string>
-    <string name="c06_model_pref_summary">Rašant braukimu ir taisant automatiškai tikrina, kuris žodis tinka sakiniui. Vokiečių kalba parenka ir žodžio formą.</string>
-    <string name="c06_model_pref_open">Statistika ir modelis</string>
+    <string name="c06_model_pref_title">Kalbos modelis</string>
+    <string name="c06_model_pref_summary">Rašant braukimu ir taisant automatiškai tikrina, kuris žodis tinka sakiniui. Vokiečių, lenkų ir kai kuriomis kitomis kalbomis padeda rasti ir tinkamą žodžio formą.</string>
+    <string name="c06_model_pref_open">Tvarkyti modelį</string>
     <string name="c06_model_pref_setup_now">Nustatyti dabar</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM išsamiau</string>
-    <string name="c06_model_details">Vokiečių kalboje žodžio forma priklauso nuo sakinio: „mit dem Kind“, bet „mit den Kindern“. Žodynas žino visas formas, bet nežino, kuri tinka.\n\nMini-LLM skaito tekstą prieš žymeklį ir iš šių formų parenka tinkamą – tiek kitiems žodžiams, tiek užbaigimams. Jo pakeistos raidės yra <annotation style="amber">gintaro spalvos</annotation>. Jis neišgalvoja žodžių ir nekeičia parašyto teksto.\n\nRašant braukimu jis renkasi iš beveik vienodos formos žodžių. Taisant automatiškai jis neleidžia pakeisti reto, bet tinkamo žodžio. Kai kuriomis kalbomis jis taip pat renkasi iš vienodai artimų pataisymų.\n\nPirmiausia žiūrima į jūsų pačių tekstus: ką rašėte pakankamai dažnai, žinoma ir be Mini-LLM. Todėl jo reikia vis rečiau.\n\nŽodžių formas parenka vokiečių kalba; lenkų, čekų, slovakų, slovėnų, kroatų ir serbų kalbomis tinkamą daiktavardžio formą iškelia į pirmą vietą. Rašant braukimu ir taisant automatiškai jis padeda ir daugeliu kitų kalbų. Trumpas gintaro spalvos brūkšnys ant tarpo klavišo rodo, kur jis veikia. Naudoja bateriją ir rašant užima apie 0,5 GB atminties. Slaptažodžių laukuose ir energijos taupymo režimu jis išjungtas, o jūs galite jį išjungti bet kada.\n\nModelis vieną kartą atsisiunčiamas naršyklėje ir importuojamas. Po to viskas veikia įrenginyje, be interneto.</string>
-    <string name="c06_model_intro">3-ojo lygio mini-LLM (C-06) yra pasirinktinis. Modelis (~378 MB, Qwen3 GGUF) nėra įtrauktas į programą. Atsisiųskite jį vieną kartą ir importuokite - po to programa ir toliau veikia visiškai be interneto. Modelis užima apie 0,5 GB atminties, kol klaviatūra veikia.</string>
+    <string name="c06_model_details">Vokiečių kalboje žodžio forma priklauso nuo sakinio: „mit dem Kind“, bet „mit den Kindern“. Žodynas žino visas formas, bet nežino, kuri tinka.\n\nMini-LLM skaito tekstą prieš žymeklį ir iš šių formų parenka tinkamą – tiek kitiems žodžiams, tiek užbaigimams. Jo pakeistos raidės yra <annotation style="amber">gintaro spalvos</annotation>. Jis neišgalvoja žodžių ir nekeičia parašyto teksto.\n\nRašant braukimu jis renkasi iš beveik vienodos formos žodžių. Taisant automatiškai jis neleidžia pakeisti reto, bet tinkamo žodžio. Kai kuriomis kalbomis jis taip pat renkasi iš vienodai artimų pataisymų.\n\nPirmiausia žiūrima į jūsų pačių tekstus: ką rašėte pakankamai dažnai, žinoma ir be Mini-LLM. Todėl jo reikia vis rečiau.\n\nŽodžių formas parenka vokiečių kalba; lenkų, čekų, slovakų, slovėnų, kroatų ir serbų kalbomis tinkamą daiktavardžio formą iškelia į pirmą vietą. Rašant braukimu ir taisant automatiškai jis padeda ir daugeliu kitų kalbų. Trumpas gintaro spalvos brūkšnys ant tarpo klavišo rodo, kur jis veikia. Naudoja bateriją. Slaptažodžių laukuose ir energijos taupymo režimu jis išjungtas, o jūs galite jį išjungti bet kada.\n\nModelis vieną kartą atsisiunčiamas naršyklėje ir importuojamas. Po to viskas veikia įrenginyje, be interneto.</string>
+    <string name="d714_model_memory">Rašant modelis užima apie %1$s GB atminties.</string>
+    <string name="c06_model_intro">Mini-LLM yra pasirinktinis. Modelis (keli šimtai MB) nėra įtrauktas į programą. Atsisiųskite jį vieną kartą ir importuokite - po to programa ir toliau veikia visiškai be interneto. Rašant jis užima maždaug tiek pat atminties.</string>
     <string name="c06_model_present">Modelis įdiegtas.</string>
-    <string name="c06_model_absent">Modelis neįdiegtas. 3 lygis neaktyvus; klaviatūra veikia kaip įprasta.</string>
+    <string name="c06_model_absent">Modelis neįdiegtas. Klaviatūra veikia kaip įprasta.</string>
     <string name="c06_model_importing">Importuojamas modelis …</string>
     <string name="c06_model_imported">Modelis importuotas.</string>
     <string name="c06_model_import_failed">Importuoti nepavyko.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Peržiūrėti / bendrinti diagnostikos žurnalą</string>
     <string name="d_diag_log_summary">Rodo dabartinį žurnalą ir leidžia jį nukopijuoti ar bendrinti.</string>
     <string name="d_diag_activity_title">Diagnostikos žurnalas</string>
-    <string name="d_diag_empty">Dar nėra įrašų. Įjunkite įrašymą Nustatymuose, atkurkite problemą ir grįžkite čia per 5 minutes.</string>
+    <string name="d_diag_empty">Dar nėra įrašų. Įjunkite įrašymą Nustatymuose, atkurkite problemą ir grįžkite čia per 1 minutę.</string>
     <string name="d_diag_share">Bendrinti</string>
     <string name="d_diag_copy">Kopijuoti</string>
     <string name="d_diag_clear">Išvalyti</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Taisymas rašant</string>
     <string name="cat_suggestion_bar">Pasiūlymų juosta</string>
     <string name="cat_letter_case">Didžiosios ir mažosios raidės</string>
-    <string name="cat_on_device_ai">DI įrenginyje</string>
     <string name="cat_hold_double_tap">Laikymas ir dvigubas bakstelėjimas</string>
     <string name="cat_backspace">Naikinimo klavišas</string>
     <string name="cat_gestures">Gestai</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Greitas perbraukimas po taško arba kablelio iškart atverčia simbolius - braukite iki ženklo ir atleiskite, jis įrašys.</string>
     <string name="settings_screen_backup_diagnostics_title">Atsarginė kopija ir diagnostika</string>
     <string name="settings_screen_calibration_summary">Rašymo stiliaus kalibravimas, prisilietimų mokymasis</string>
-    <string name="settings_screen_dictionary_summary">Kalbų paketai, kalbos keitimas, juodasis sąrašas, išmokti žodžiai, išsaugoti naudotojų vardai, kontaktai</string>
-    <string name="settings_screen_correction_summary">Automatinis taisymas, žodžių skaidymas ir sujungimas, pasiūlymai, didžiosios raidės, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Kalbų paketai, kalbos keitimas, juodasis sąrašas, išmokti žodžiai</string>
+    <string name="cat_personal_data">Asmeniniai duomenys</string>
+    <string name="settings_screen_personal_data_summary">Išsaugoti naudotojų vardai, kontaktai, iškarpinė</string>
+    <string name="settings_screen_llm_summary">DI įrenginyje: statistika ir modelis</string>
+    <string name="settings_screen_correction_summary">Automatinis taisymas, žodžių skaidymas ir sujungimas, pasiūlymai, didžiosios raidės</string>
     <string name="settings_screen_keys_summary">Įvesties tempas, ilgo paspaudimo ir dvigubo bakstelėjimo laikas, trynimo klavišas, braukimo gestai, rašymas braukiant</string>
     <string name="settings_screen_layout_summary">Skaičių eilutė, papildomi klavišai, tarpai, klavišų pločiai, vieta po klaviatūra</string>
     <string name="settings_screen_feedback_summary">Klavišų garsas ir vibracija</string>

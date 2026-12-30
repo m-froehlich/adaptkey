@@ -4,9 +4,9 @@
 package de.froehlichmedia.adaptkey.settings
 
 import android.content.Context
-import android.content.Intent
 import android.util.AttributeSet
 import android.widget.Button
+import android.widget.TextView
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import de.froehlichmedia.adaptkey.R
@@ -47,11 +47,15 @@ class Tier3ModelPreference @JvmOverloads constructor(
     
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
+        // D-714: the introduction stands here instead of beside the model file; the row's layout would cut it after ten lines.
+        val summaryView = holder.findViewById(android.R.id.summary) as TextView
+        summaryView.maxLines = Int.MAX_VALUE
+        summaryView.text = context.getString(R.string.c06_model_pref_summary) + "\n\n" + context.getString(R.string.c06_model_intro)
         val installed = Tier3ModelStorage.isModelInstalled(context)
         val setupButton = holder.findViewById(R.id.tier3_pref_setup) as Button
         setupButton.setText(setupLabelFor(installed, Tier3RuntimeState.providerBuild(context)))
         setupButton.setOnClickListener {
-            context.startActivity(Intent(context, Tier3ModelActivity::class.java))
+            context.startActivity(Tier3ModelActivity.intentFromSettings(context))
         }
         val learnMoreButton = holder.findViewById(R.id.tier3_pref_learn_more) as Button
         learnMoreButton.setOnClickListener {
@@ -63,7 +67,7 @@ class Tier3ModelPreference @JvmOverloads constructor(
         
         /**
          * D-641 finding 3: the button label's own three-way truth, extracted pure for the pin - a failed
-         * build reads as failed. D-694: otherwise the button names what it opens, the statistics and the
+         * build reads as failed. D-694: otherwise the button names what it opens, the management of the
          * model. It no longer claims readiness; the model screen shows the state.
          *
          * @param installed whether the model file is present

@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Seuraavan sanan ennustus</string>
     <string name="d89_f15_desc">Ehdotuspalkki ennustaa todennäköisen seuraavan sanan ennen kuin olet kirjoittanut siitä yhtään kirjainta.</string>
     <string name="d89_f16_title">Valinnainen laitteella toimiva minitekoäly</string>
-    <string name="d89_f16_desc">Pienen kielimallin (Qwen3, ~378 Mt) voi ladata kerran ja tuoda — se lukee koko virkkeen ja täydentää tai sovittaa sanoja sen kontekstista. Se toimii kokonaan laitteella, joten offline-takuu ei koskaan muutu.</string>
+    <string name="d89_f16_desc">Pienen kielimallin (muutama sata Mt) voi ladata kerran ja tuoda — se lukee koko virkkeen ja täydentää tai sovittaa sanoja sen kontekstista. Se toimii kokonaan laitteella, joten offline-takuu ei koskaan muutu.</string>
     <string name="d89_f17_title">Automaattinen kielenvaihto</string>
     <string name="d89_f17_desc">Kirjoita pari sanaa peräkkäin toisella asennetulla kielellä ja AdaptKey vaihtaa itse — tarkoituksellinen välilyöntinäppäimen pyyhkäisy toimii edelleen vierellä.</string>
     <string name="d89_f52_title">Toisen kielen sanat</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Valinnaisesti sana, jonka AdaptKey on hiljaa opettanut itselleen, putoaa taas pois, kun sitä ei ole käytetty tarpeeksi pitkään — oletuksena pois päältä, joten mitään ei koskaan unohdeta, ellet kytke sitä päälle.</string>
     <string name="cat_key_behavior">Näppäinten toiminta</string>
     <string name="cat_layout">Asettelu</string>
-    <string name="cat_dictionary">Sanakirja</string>
+    <string name="cat_dictionary">Kielet ja sanakirja</string>
     <string name="cat_capitalisation">Korjaus ja ehdotukset</string>
     <string name="c01_comma_title">Pilkun leveys</string>
     <string name="c01_period_title">Pisteen leveys</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Kirjoittaa automaattisesti isolla alkukirjaimella lauseiden ensimmäisen sanan ja sanat, jotka ovat vain substantiiveja (esim. saksan substantiivit). Pois käytöstä mikään ei kirjoitu isolla, ellet kirjoita sitä itse Shift- tai Caps Lock -näppäimellä. Autokorjaus ja ehdotukset toimivat asetusten mukaan.</string>
     <string name="c10_title">Ei virkkeen alkua pilkkurivin jälkeen</string>
     <string name="c10_summary">Pilkkuun päättyvän rivin (esim. sähköpostin tervehdyksen) jälkeen seuraava rivi ei ala isolla kirjaimella.</string>
-    <string name="c06_model_pref_title">Mini-LLM (taso 3)</string>
-    <string name="c06_model_pref_summary">Tarkistaa liukukirjoituksessa ja automaattisessa korjauksessa, mikä sana sopii lauseeseen. Saksassa se valitsee myös sanan muodon.</string>
-    <string name="c06_model_pref_open">Tilastot ja malli</string>
+    <string name="c06_model_pref_title">Kielimalli</string>
+    <string name="c06_model_pref_summary">Tarkistaa liukukirjoituksessa ja automaattisessa korjauksessa, mikä sana sopii lauseeseen. Saksassa, puolassa ja joissakin muissa kielissä se auttaa löytämään myös sanan oikean muodon.</string>
+    <string name="c06_model_pref_open">Hallitse mallia</string>
     <string name="c06_model_pref_setup_now">Määritä nyt</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM tarkemmin</string>
-    <string name="c06_model_details">Saksassa sanan muoto riippuu lauseesta: ”mit dem Kind”, mutta ”mit den Kindern”. Sanakirja tuntee kaikki muodot, mutta ei tiedä, mikä sopii.\n\nMini-LLM lukee kohdistinta edeltävän tekstin ja valitsee näistä muodoista sopivan sekä seuraaville sanoille että täydennyksille. Sen muuttamat kirjaimet ovat <annotation style="amber">meripihkan värisiä</annotation>. Se ei keksi sanoja eikä muuta kirjoitettua tekstiä.\n\nLiukukirjoituksessa se valitsee lähes samanmuotoisten sanojen väliltä. Automaattisessa korjauksessa se estää harvinaista mutta sopivaa sanaa korvautumasta. Joissakin kielissä se valitsee myös yhtä läheisten korjausten väliltä.\n\nOmat tekstisi ovat etusijalla: riittävän usein kirjoittamasi tiedetään ilman Mini-LLM:ää. Siksi sitä tarvitaan yhä harvemmin.\n\nSanamuotoja se valitsee saksassa; puolassa, tšekissä, slovakissa, sloveenissa, kroatiassa ja serbiassa se nostaa substantiivin sopivan muodon ensimmäiseksi. Liukukirjoituksessa ja automaattisessa korjauksessa se auttaa myös monissa muissa kielissä. Lyhyt meripihkanvärinen viiva välilyöntinäppäimessä näyttää, missä se toimii. Se kuluttaa akkua ja vie kirjoittaessa noin 0,5 Gt muistia. Se on pois päältä salasanakentissä ja virransäästötilassa, ja voit poistaa sen käytöstä milloin tahansa.\n\nMalli ladataan kerran selaimella ja tuodaan. Sen jälkeen kaikki toimii laitteella ilman internetiä.</string>
-    <string name="c06_model_intro">Tason 3 mini-LLM (C-06) on valinnainen. Mallia (~378 MB, Qwen3 GGUF) ei ole pakettina sovelluksessa. Lataa se kerran ja tuo se sen jälkeen - sen jälkeen sovellus toimii täysin offline-tilassa. Malli vie noin 0,5 GB muistia näppäimistön ollessa käynnissä.</string>
+    <string name="c06_model_details">Saksassa sanan muoto riippuu lauseesta: ”mit dem Kind”, mutta ”mit den Kindern”. Sanakirja tuntee kaikki muodot, mutta ei tiedä, mikä sopii.\n\nMini-LLM lukee kohdistinta edeltävän tekstin ja valitsee näistä muodoista sopivan sekä seuraaville sanoille että täydennyksille. Sen muuttamat kirjaimet ovat <annotation style="amber">meripihkan värisiä</annotation>. Se ei keksi sanoja eikä muuta kirjoitettua tekstiä.\n\nLiukukirjoituksessa se valitsee lähes samanmuotoisten sanojen väliltä. Automaattisessa korjauksessa se estää harvinaista mutta sopivaa sanaa korvautumasta. Joissakin kielissä se valitsee myös yhtä läheisten korjausten väliltä.\n\nOmat tekstisi ovat etusijalla: riittävän usein kirjoittamasi tiedetään ilman Mini-LLM:ää. Siksi sitä tarvitaan yhä harvemmin.\n\nSanamuotoja se valitsee saksassa; puolassa, tšekissä, slovakissa, sloveenissa, kroatiassa ja serbiassa se nostaa substantiivin sopivan muodon ensimmäiseksi. Liukukirjoituksessa ja automaattisessa korjauksessa se auttaa myös monissa muissa kielissä. Lyhyt meripihkanvärinen viiva välilyöntinäppäimessä näyttää, missä se toimii. Se kuluttaa akkua. Se on pois päältä salasanakentissä ja virransäästötilassa, ja voit poistaa sen käytöstä milloin tahansa.\n\nMalli ladataan kerran selaimella ja tuodaan. Sen jälkeen kaikki toimii laitteella ilman internetiä.</string>
+    <string name="d714_model_memory">Kirjoittaessa malli vie noin %1$s Gt muistia.</string>
+    <string name="c06_model_intro">Mini-LLM on valinnainen. Mallia (muutama sata Mt) ei ole pakettina sovelluksessa. Lataa se kerran ja tuo se sen jälkeen - sen jälkeen sovellus toimii täysin offline-tilassa. Kirjoittaessa se vie suunnilleen saman verran muistia.</string>
     <string name="c06_model_present">Malli asennettu.</string>
-    <string name="c06_model_absent">Mallia ei ole asennettu. Taso 3 on ei-aktiivinen; näppäimistö toimii kuten aina.</string>
+    <string name="c06_model_absent">Mallia ei ole asennettu. Näppäimistö toimii kuten aina.</string>
     <string name="c06_model_importing">Tuodaan mallia …</string>
     <string name="c06_model_imported">Malli tuotu.</string>
     <string name="c06_model_import_failed">Tuonti epäonnistui.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Näytä / jaa diagnostiikkaloki</string>
     <string name="d_diag_log_summary">Näyttää nykyisen lokin ja antaa kopioida tai jakaa sen.</string>
     <string name="d_diag_activity_title">Diagnostiikkaloki</string>
-    <string name="d_diag_empty">Ei vielä merkintöjä. Kytke tallennus päälle Asetuksissa, toista ongelma ja palaa sitten tänne 5 minuutin kuluessa.</string>
+    <string name="d_diag_empty">Ei vielä merkintöjä. Kytke tallennus päälle Asetuksissa, toista ongelma ja palaa sitten tänne 1 minuutin kuluessa.</string>
     <string name="d_diag_share">Jaa</string>
     <string name="d_diag_copy">Kopioi</string>
     <string name="d_diag_clear">Tyhjennä</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Korjaus kirjoitettaessa</string>
     <string name="cat_suggestion_bar">Ehdotuspalkki</string>
     <string name="cat_letter_case">Isot ja pienet kirjaimet</string>
-    <string name="cat_on_device_ai">Laitteen tekoäly</string>
     <string name="cat_hold_double_tap">Pitkä painallus ja kaksoisnapautus</string>
     <string name="cat_backspace">Askelpalautin</string>
     <string name="cat_gestures">Eleet</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Nopea pyyhkäisy pisteessä tai pilkussa avaa symbolit heti - pyyhkäise merkille ja päästä irti, niin se kirjoittuu.</string>
     <string name="settings_screen_backup_diagnostics_title">Varmuuskopio ja diagnostiikka</string>
     <string name="settings_screen_calibration_summary">Kirjoitustyylin kalibrointi, kosketusten oppiminen</string>
-    <string name="settings_screen_dictionary_summary">Kielipaketit, kielen vaihto, estolista, opitut sanat, tallennetut käyttäjänimet, yhteystiedot</string>
-    <string name="settings_screen_correction_summary">Automaattinen korjaus, sanojen jakaminen ja yhdistäminen, ehdotukset, isot kirjaimet, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Kielipaketit, kielen vaihto, estolista, opitut sanat</string>
+    <string name="cat_personal_data">Henkilökohtaiset tiedot</string>
+    <string name="settings_screen_personal_data_summary">Tallennetut käyttäjänimet, yhteystiedot, leikepöytä</string>
+    <string name="settings_screen_llm_summary">Laitteen tekoäly: tilastot ja malli</string>
+    <string name="settings_screen_correction_summary">Automaattinen korjaus, sanojen jakaminen ja yhdistäminen, ehdotukset, isot kirjaimet</string>
     <string name="settings_screen_keys_summary">Kirjoitustahti, pitkän painalluksen ja kaksoisnapautuksen ajat, askelpalautin, pyyhkäisyeleet, liukukirjoitus</string>
     <string name="settings_screen_layout_summary">Numerorivi, lisänäppäimet, välit, näppäinten leveydet, tila näppäimistön alla</string>
     <string name="settings_screen_feedback_summary">Näppäinääni ja värinä</string>

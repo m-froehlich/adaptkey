@@ -9,8 +9,11 @@ import android.content.res.Configuration
 import android.os.Looper
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import androidx.preference.PreferenceCategory
+import androidx.preference.PreferenceFragmentCompat
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.prediction.LlmStatistics
 import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
@@ -25,9 +28,13 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowDialog
 import java.io.File
+import java.io.RandomAccessFile
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.util.Locale
 
 /**
@@ -110,12 +117,53 @@ class Tier3ModelStatusRoboTest {
         assertFalse(app.getString(R.string.d280_remove) in menu.menuTitles())
     }
     
+    /** D-714: the offered model is named without a file, an installed one by its own header. */
+    @Test
+    fun theModelIsNamedExactly() {
+        val app = RuntimeEnvironment.getApplication()
+        fun text(activity: Tier3ModelActivity, id: Int) = activity.findViewById<TextView>(id).text.toString()
+        val offered = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()
+        assertEquals("Qwen3 0.6B Base Q4_K_M · 378 MB", text(offered, R.id.tier3_model))
+        assertEquals(app.getString(R.string.d714_model_memory, "0.5"), text(offered, R.id.tier3_memory))
+        
+        installFakeModel()
+        val name = "Other Model"
+        val header = ByteBuffer.allocate(100).order(ByteOrder.LITTLE_ENDIAN).put("GGUF".toByteArray()).putInt(3).putLong(0).putLong(1)
+            .putLong(12).put("general.name".toByteArray()).putInt(8).putLong(name.length.toLong()).put(name.toByteArray())
+        RandomAccessFile(Tier3ModelStorage.modelFile(app), "rw").use {
+            it.write(header.array())
+            it.setLength(200L * 1024 * 1024)
+        }
+        val activity = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()
+        val end = System.nanoTime() + 10_000_000_000
+        while (text(activity, R.id.tier3_model) == "200 MB" && System.nanoTime() < end) {
+            Thread.sleep(5)
+            shadowOf(Looper.getMainLooper()).idle()
+        }
+        assertEquals("Other Model · 200 MB", text(activity, R.id.tier3_model))
+        assertEquals(app.getString(R.string.d714_model_memory, "0.3"), text(activity, R.id.tier3_memory))
+    }
+    
+    /** D-714: the settings page and the screen for the model never show the introduction one after the other. */
+    @Test
+    fun theIntroductionIsLeftOutBehindTheSettingsPage() {
+        val app = RuntimeEnvironment.getApplication()
+        fun intro(controller: ActivityController<Tier3ModelActivity>) = controller.setup().get().findViewById<View>(R.id.tier3_intro).visibility
+        assertEquals(View.VISIBLE, intro(Robolectric.buildActivity(Tier3ModelActivity::class.java)))
+        assertEquals(View.GONE, intro(Robolectric.buildActivity(Tier3ModelActivity::class.java, Tier3ModelActivity.intentFromSettings(app))))
+    }
+    
+    /** D-714: in the settings, where the statistics stand since then. */
     @Test
     fun statisticsAreShownFromTheFirstCountOn() {
         val app = RuntimeEnvironment.getApplication()
-        val controller = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup()
-        val view = controller.get().findViewById<TextView>(R.id.tier3_statistics)
-        assertEquals(app.getString(R.string.d694_stats_none), view.text.toString())
+        val controller = Robolectric.buildActivity(SettingsActivity::class.java, SettingsActivity.intentFor(app, SettingsScreens.LLM)).setup()
+        val manager = controller.get().supportFragmentManager
+        manager.executePendingTransactions()
+        val fragment = manager.findFragmentById(R.id.settings_container) as PreferenceFragmentCompat
+        val group = fragment.findPreference<PreferenceCategory>("cat_llm_statistics_group")!!
+        fun rows() = (0 until group.preferenceCount).map { group.getPreference(it).run { title?.toString() to summary.toString() } }
+        assertEquals(listOf(null to app.getString(R.string.d694_stats_none)), rows())
         controller.pause()
         LlmStatistics.of(app).add(
             LlmStatistics.Count.CHIPS to 200L, LlmStatistics.Count.LLM_CHIPS to 25L,
@@ -125,13 +173,13 @@ class Tier3ModelStatusRoboTest {
         controller.resume()
         assertEquals(
             listOf(
-                app.getString(R.string.d694_stats_chips) + ": 25 / 200 (12.5%)",
-                app.getString(R.string.d694_stats_taps) + ": 0 / 0",
-                app.getString(R.string.d694_stats_learned) + ": 1 / 4 (25%)",
-                app.getString(R.string.d694_stats_prevented) + ": 2 / 8 (25%)",
-                app.getString(R.string.d694_stats_battery) + ": 19 mAh"
+                app.getString(R.string.d694_stats_chips) to "25 / 200 (12.5%)",
+                app.getString(R.string.d694_stats_taps) to "0 / 0",
+                app.getString(R.string.d694_stats_learned) to "1 / 4 (25%)",
+                app.getString(R.string.d694_stats_prevented) to "2 / 8 (25%)",
+                app.getString(R.string.d694_stats_battery) to "19 mAh"
             ),
-            view.text.toString().lines()
+            rows()
         )
     }
     

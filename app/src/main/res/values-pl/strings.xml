@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Przewidywanie następnego wyrazu</string>
     <string name="d89_f15_desc">Pasek sugestii przewiduje prawdopodobny następny wyraz, zanim wpiszesz choćby jedną jego literę.</string>
     <string name="d89_f16_title">Opcjonalna mini-AI na urządzeniu</string>
-    <string name="d89_f16_desc">Mały model językowy (Qwen3, ~378 MB) można raz pobrać i zaimportować — czyta całe zdanie i uzupełnia lub poprawia słowa na podstawie tego kontekstu. Działa w całości na urządzeniu, więc gwarancja pracy offline nigdy się nie zmienia.</string>
+    <string name="d89_f16_desc">Mały model językowy (kilkaset MB) można raz pobrać i zaimportować — czyta całe zdanie i uzupełnia lub poprawia słowa na podstawie tego kontekstu. Działa w całości na urządzeniu, więc gwarancja pracy offline nigdy się nie zmienia.</string>
     <string name="d89_f17_title">Automatyczna zmiana języka</string>
     <string name="d89_f17_desc">Wpisz kilka słów z rzędu w innym zainstalowanym języku, a AdaptKey sam się przełączy — świadome przesunięcie po spacji dalej działa obok.</string>
     <string name="d89_f52_title">Słowa z drugiego języka</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Opcjonalnie wyraz, którego AdaptKey nauczył się po cichu, znowu znika, gdy nie był używany wystarczająco długo — domyślnie wyłączone, więc nic nie jest zapominane, chyba że to włączysz.</string>
     <string name="cat_key_behavior">Działanie klawiszy</string>
     <string name="cat_layout">Układ</string>
-    <string name="cat_dictionary">Słownik</string>
+    <string name="cat_dictionary">Języki i słownik</string>
     <string name="cat_capitalisation">Korekta i sugestie</string>
     <string name="c01_comma_title">Szerokość przecinka</string>
     <string name="c01_period_title">Szerokość kropki</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Automatycznie pisze wielką literą pierwsze słowo zdań oraz słowa istniejące tylko jako rzeczowniki (np. niemieckie rzeczowniki). Gdy wyłączone, nic nie jest pisane wielką literą, chyba że sam napiszesz to klawiszem Shift lub Caps Lock. Autokorekta i podpowiedzi działają według ustawień.</string>
     <string name="c10_title">Brak początku zdania po wierszu z przecinkiem</string>
     <string name="c10_summary">Po wierszu kończącym się przecinkiem (np. zwrot grzecznościowy w e-mailu) następny wiersz nie zaczyna się wielką literą.</string>
-    <string name="c06_model_pref_title">Mini-LLM (poziom 3)</string>
-    <string name="c06_model_pref_summary">Przy pisaniu gestem i w autokorekcie sprawdza, które słowo pasuje do zdania. W niemieckim wybiera też formę słowa.</string>
-    <string name="c06_model_pref_open">Statystyka i model</string>
+    <string name="c06_model_pref_title">Model językowy</string>
+    <string name="c06_model_pref_summary">Przy pisaniu gestem i w autokorekcie sprawdza, które słowo pasuje do zdania. W niemieckim, polskim i kilku innych językach pomaga też dobrać właściwą formę słowa.</string>
+    <string name="c06_model_pref_open">Zarządzaj modelem</string>
     <string name="c06_model_pref_setup_now">Skonfiguruj teraz</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM szczegółowo</string>
-    <string name="c06_model_details">W języku niemieckim forma słowa zależy od zdania: „mit dem Kind”, ale „mit den Kindern”. Słownik zna wszystkie formy, ale nie wie, która pasuje.\n\nMini-LLM czyta tekst przed kursorem i wybiera z tych form właściwą, dla następnych słów i dla uzupełnień. Zmienione przez niego litery są <annotation style="amber">bursztynowe</annotation>. Nie wymyśla słów i nie zmienia napisanego tekstu.\n\nPrzy pisaniu gestem wybiera między słowami o niemal takim samym kształcie. W autokorekcie zapobiega zastąpieniu rzadkiego, ale pasującego słowa. W niektórych językach wybiera też między równie bliskimi poprawkami.\n\nTwoje własne teksty mają pierwszeństwo: to, co piszesz wystarczająco często, jest znane bez Mini-LLM. Dlatego jest potrzebny coraz rzadziej.\n\nFormy słów wybiera w niemieckim; w polskim, czeskim, słowackim, słoweńskim, chorwackim i serbskim stawia pasującą formę rzeczownika na pierwszym miejscu. Przy pisaniu gestem i w autokorekcie pomaga też w wielu innych językach. Krótka bursztynowa kreska na spacji pokazuje, gdzie działa. Zużywa baterię i podczas pisania zajmuje około 0,5 GB pamięci. W polach haseł i w trybie oszczędzania baterii pozostaje wyłączony, a wyłączyć go możesz w każdej chwili.\n\nModel pobiera się raz w przeglądarce i importuje. Potem wszystko działa na urządzeniu, bez internetu.</string>
-    <string name="c06_model_intro">Mini-LLM poziomu 3 (C-06) jest opcjonalny. Model (~378 MB, Qwen3 GGUF) nie jest dołączony do aplikacji. Pobierz go raz, a następnie zaimportuj - potem aplikacja nadal działa w pełni offline. Model zajmuje około 0,5 GB pamięci, dopóki klawiatura działa.</string>
+    <string name="c06_model_details">W języku niemieckim forma słowa zależy od zdania: „mit dem Kind”, ale „mit den Kindern”. Słownik zna wszystkie formy, ale nie wie, która pasuje.\n\nMini-LLM czyta tekst przed kursorem i wybiera z tych form właściwą, dla następnych słów i dla uzupełnień. Zmienione przez niego litery są <annotation style="amber">bursztynowe</annotation>. Nie wymyśla słów i nie zmienia napisanego tekstu.\n\nPrzy pisaniu gestem wybiera między słowami o niemal takim samym kształcie. W autokorekcie zapobiega zastąpieniu rzadkiego, ale pasującego słowa. W niektórych językach wybiera też między równie bliskimi poprawkami.\n\nTwoje własne teksty mają pierwszeństwo: to, co piszesz wystarczająco często, jest znane bez Mini-LLM. Dlatego jest potrzebny coraz rzadziej.\n\nFormy słów wybiera w niemieckim; w polskim, czeskim, słowackim, słoweńskim, chorwackim i serbskim stawia pasującą formę rzeczownika na pierwszym miejscu. Przy pisaniu gestem i w autokorekcie pomaga też w wielu innych językach. Krótka bursztynowa kreska na spacji pokazuje, gdzie działa. Zużywa baterię. W polach haseł i w trybie oszczędzania baterii pozostaje wyłączony, a wyłączyć go możesz w każdej chwili.\n\nModel pobiera się raz w przeglądarce i importuje. Potem wszystko działa na urządzeniu, bez internetu.</string>
+    <string name="d714_model_memory">Podczas pisania model zajmuje około %1$s GB pamięci.</string>
+    <string name="c06_model_intro">Mini-LLM jest opcjonalny. Model (kilkaset MB) nie jest dołączony do aplikacji. Pobierz go raz, a następnie zaimportuj - potem aplikacja nadal działa w pełni offline. Podczas pisania zajmuje mniej więcej tyle samo pamięci.</string>
     <string name="c06_model_present">Model zainstalowany.</string>
-    <string name="c06_model_absent">Brak zainstalowanego modelu. Poziom 3 jest nieaktywny; klawiatura działa jak zwykle.</string>
+    <string name="c06_model_absent">Brak zainstalowanego modelu. Klawiatura działa jak zwykle.</string>
     <string name="c06_model_importing">Importowanie modelu …</string>
     <string name="c06_model_imported">Model zaimportowany.</string>
     <string name="c06_model_import_failed">Import nie powiódł się.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Wyświetl / udostępnij dziennik diagnostyczny</string>
     <string name="d_diag_log_summary">Pokazuje bieżący dziennik i pozwala go skopiować lub udostępnić.</string>
     <string name="d_diag_activity_title">Dziennik diagnostyczny</string>
-    <string name="d_diag_empty">Brak wpisów. Włącz nagrywanie w Ustawieniach, odtwórz problem, a potem wróć tutaj w ciągu 5 minut.</string>
+    <string name="d_diag_empty">Brak wpisów. Włącz nagrywanie w Ustawieniach, odtwórz problem, a potem wróć tutaj w ciągu 1 minuty.</string>
     <string name="d_diag_share">Udostępnij</string>
     <string name="d_diag_copy">Kopiuj</string>
     <string name="d_diag_clear">Wyczyść</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Korekta podczas pisania</string>
     <string name="cat_suggestion_bar">Pasek podpowiedzi</string>
     <string name="cat_letter_case">Wielkie i małe litery</string>
-    <string name="cat_on_device_ai">AI na urządzeniu</string>
     <string name="cat_hold_double_tap">Przytrzymanie i dwukrotne stuknięcie</string>
     <string name="cat_backspace">Klawisz Backspace</string>
     <string name="cat_gestures">Gesty</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Szybkie przesunięcie po . lub , od razu otwiera symbole - przesuń na znak i puść, by go wpisać.</string>
     <string name="settings_screen_backup_diagnostics_title">Kopia zapasowa i diagnostyka</string>
     <string name="settings_screen_calibration_summary">Kalibracja stylu pisania, uczenie się dotyku</string>
-    <string name="settings_screen_dictionary_summary">Pakiety językowe, zmiana języka, czarna lista, nauczone słowa, zapisane nazwy użytkowników, kontakty</string>
-    <string name="settings_screen_correction_summary">Autokorekta, dzielenie i łączenie słów, podpowiedzi, wielkie litery, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Pakiety językowe, zmiana języka, czarna lista, nauczone słowa</string>
+    <string name="cat_personal_data">Dane osobiste</string>
+    <string name="settings_screen_personal_data_summary">Zapisane nazwy użytkowników, kontakty, schowek</string>
+    <string name="settings_screen_llm_summary">AI na urządzeniu: statystyka i model</string>
+    <string name="settings_screen_correction_summary">Autokorekta, dzielenie i łączenie słów, podpowiedzi, wielkie litery</string>
     <string name="settings_screen_keys_summary">Tempo pisania, czasy długiego naciśnięcia i podwójnego dotknięcia, Backspace, gesty przesunięcia, pisanie przesuwaniem</string>
     <string name="settings_screen_layout_summary">Rząd cyfr, dodatkowe klawisze, odstępy, szerokości klawiszy, miejsce pod klawiaturą</string>
     <string name="settings_screen_feedback_summary">Dźwięk klawiszy i wibracje</string>

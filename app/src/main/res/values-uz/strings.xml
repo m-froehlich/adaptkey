@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Keyingi so‘zni bashorat qilish</string>
     <string name="d89_f15_desc">Takliflar paneli siz hali bitta harf ham yozmasdan keyingi ehtimoliy so‘zni bashorat qiladi.</string>
     <string name="d89_f16_title">Qurilmadagi ixtiyoriy mini-AI</string>
-    <string name="d89_f16_desc">Kichik til modelini (Qwen3, ~378 MB) bir marta yuklab olib import qilish mumkin — u butun gapni o‘qiydi va shu kontekstdan so‘zlarni to‘ldiradi yoki moslashtiradi. U butunlay qurilmada ishlaydi, shuning uchun oflayn kafolat hech qachon o‘zgarmaydi.</string>
+    <string name="d89_f16_desc">Kichik til modelini (bir necha yuz MB) bir marta yuklab olib import qilish mumkin — u butun gapni o‘qiydi va shu kontekstdan so‘zlarni to‘ldiradi yoki moslashtiradi. U butunlay qurilmada ishlaydi, shuning uchun oflayn kafolat hech qachon o‘zgarmaydi.</string>
     <string name="d89_f17_title">Avtomatik til almashinuvi</string>
     <string name="d89_f17_desc">O\'rnatilgan boshqa tilda bir nechta so\'z ketma-ket yozsangiz, AdaptKey o\'zi o\'tadi — probel tugmasidagi atayin surish yonida ishlashda davom etadi.</string>
     <string name="d89_f52_title">Ikkinchi til soʻzlari</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Xohlasangiz, AdaptKey jimgina o‘rgangan so‘z yetarlicha uzoq ishlatilmasa yana yo‘qoladi — standart bo‘yicha o‘chirilgan, shuning uchun siz yoqmaguningizcha hech narsa unutilmaydi.</string>
     <string name="cat_key_behavior">Tugmalar xatti-harakati</string>
     <string name="cat_layout">Joylashuv</string>
-    <string name="cat_dictionary">Lug‘at</string>
+    <string name="cat_dictionary">Tillar va lug‘at</string>
     <string name="cat_capitalisation">Tuzatish va takliflar</string>
     <string name="c01_comma_title">Vergul kengligi</string>
     <string name="c01_period_title">Nuqta kengligi</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Gaplarning birinchi so\'zini va faqat ot sifatida mavjud bo\'lgan so\'zlarni (masalan, nemis otlarini) avtomatik katta harf bilan yozadi. O\'chirilganda, o\'zingiz Shift yoki Caps Lock bilan yozmaganingizcha hech narsa katta harf bilan yozilmaydi. Avto-tuzatish va takliflar o\'z sozlamalariga muvofiq ishlaydi.</string>
     <string name="c10_title">Vergulli qatordan keyin gap boshi bo‘lmasin</string>
     <string name="c10_summary">Vergul bilan tugagan qatordan keyin (masalan, e-pochtadagi salomlashuv) keyingi qator bosh harf bilan boshlanmaydi.</string>
-    <string name="c06_model_pref_title">Mini-LLM (3-daraja)</string>
-    <string name="c06_model_pref_summary">Surib yozishda va avtotuzatishda qaysi soʻz gapga mosligini tekshiradi. Nemis tilida soʻz shaklini ham tanlaydi.</string>
-    <string name="c06_model_pref_open">Statistika va model</string>
+    <string name="c06_model_pref_title">Til modeli</string>
+    <string name="c06_model_pref_summary">Surib yozishda va avtotuzatishda qaysi soʻz gapga mosligini tekshiradi. Nemis, polyak va boshqa ayrim tillarda soʻzning mos shaklini topishga ham yordam beradi.</string>
+    <string name="c06_model_pref_open">Modelni boshqarish</string>
     <string name="c06_model_pref_setup_now">Hozir sozlash</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM batafsil</string>
-    <string name="c06_model_details">Nemis tilida soʻzning shakli gapga bogʻliq: “mit dem Kind”, lekin “mit den Kindern”. Lugʻat barcha shakllarni biladi, ammo qaysi biri mosligini bilmaydi.\n\nMini-LLM kursordan oldingi matnni oʻqiydi va keyingi soʻzlar hamda toʻldirishlar uchun shu shakllardan mosini tanlaydi. U oʻzgartirgan harflar <annotation style="amber">qahrabo</annotation> rangda. U soʻz oʻylab topmaydi va yozilgan matnni oʻzgartirmaydi.\n\nSurib yozishda u shakli deyarli bir xil soʻzlar orasidan tanlaydi. Avtotuzatishda kam uchraydigan, lekin mos soʻzning almashtirilishiga yoʻl qoʻymaydi. Baʼzi tillarda bir xil darajada yaqin tuzatishlar orasidan ham tanlaydi.\n\nOʻz matnlaringiz birinchi oʻrinda: yetarlicha koʻp yozganlaringiz Mini-LLMsiz ham maʼlum. Shuning uchun u borgan sari kamroq kerak boʻladi.\n\nSoʻz shakllarini nemis tilida tanlaydi; polyak, chex, slovak, sloven, xorvat va serb tillarida esa otning mos shaklini birinchi oʻringa qoʻyadi. Surib yozishda va avtotuzatishda boshqa koʻplab tillarda ham yordam beradi. Boʻshliq tugmasidagi qisqa qahrabo chiziq uning qayerda ishlashini koʻrsatadi. Batareya sarflaydi va yozish paytida taxminan 0,5 GB xotira egallaydi. Parol maydonlarida va quvvat tejash rejimida oʻchiq turadi, uni istalgan vaqtda oʻzingiz ham oʻchirishingiz mumkin.\n\nModel brauzerda bir marta yuklab olinadi va import qilinadi. Shundan keyin hammasi qurilmada, internetsiz ishlaydi.</string>
-    <string name="c06_model_intro">Tier-3 mini-LLM (C-06) ixtiyoriy. Model (~378 MB, Qwen3 GGUF) ilovaga kirmagan. Bir marta yuklab olib, keyin import qiling - shundan keyin ilova toliq oflayn ishlashda davom etadi. Model klaviatura ishlaganda taxminan 0.5 GB xotira egallaydi.</string>
+    <string name="c06_model_details">Nemis tilida soʻzning shakli gapga bogʻliq: “mit dem Kind”, lekin “mit den Kindern”. Lugʻat barcha shakllarni biladi, ammo qaysi biri mosligini bilmaydi.\n\nMini-LLM kursordan oldingi matnni oʻqiydi va keyingi soʻzlar hamda toʻldirishlar uchun shu shakllardan mosini tanlaydi. U oʻzgartirgan harflar <annotation style="amber">qahrabo</annotation> rangda. U soʻz oʻylab topmaydi va yozilgan matnni oʻzgartirmaydi.\n\nSurib yozishda u shakli deyarli bir xil soʻzlar orasidan tanlaydi. Avtotuzatishda kam uchraydigan, lekin mos soʻzning almashtirilishiga yoʻl qoʻymaydi. Baʼzi tillarda bir xil darajada yaqin tuzatishlar orasidan ham tanlaydi.\n\nOʻz matnlaringiz birinchi oʻrinda: yetarlicha koʻp yozganlaringiz Mini-LLMsiz ham maʼlum. Shuning uchun u borgan sari kamroq kerak boʻladi.\n\nSoʻz shakllarini nemis tilida tanlaydi; polyak, chex, slovak, sloven, xorvat va serb tillarida esa otning mos shaklini birinchi oʻringa qoʻyadi. Surib yozishda va avtotuzatishda boshqa koʻplab tillarda ham yordam beradi. Boʻshliq tugmasidagi qisqa qahrabo chiziq uning qayerda ishlashini koʻrsatadi. Batareya sarflaydi. Parol maydonlarida va quvvat tejash rejimida oʻchiq turadi, uni istalgan vaqtda oʻzingiz ham oʻchirishingiz mumkin.\n\nModel brauzerda bir marta yuklab olinadi va import qilinadi. Shundan keyin hammasi qurilmada, internetsiz ishlaydi.</string>
+    <string name="d714_model_memory">Yozish paytida model taxminan %1$s GB xotira egallaydi.</string>
+    <string name="c06_model_intro">Mini-LLM ixtiyoriy. Model (bir necha yuz MB) ilovaga kirmagan. Bir marta yuklab olib, keyin import qiling - shundan keyin ilova toliq oflayn ishlashda davom etadi. Yozish paytida taxminan shuncha xotira egallaydi.</string>
     <string name="c06_model_present">Model o‘rnatilgan.</string>
-    <string name="c06_model_absent">Model o‘rnatilmagan. 3-daraja nofaol; klaviatura odatdagidek ishlaydi.</string>
+    <string name="c06_model_absent">Model o‘rnatilmagan. Klaviatura odatdagidek ishlaydi.</string>
     <string name="c06_model_importing">Model import qilinmoqda …</string>
     <string name="c06_model_imported">Model import qilindi.</string>
     <string name="c06_model_import_failed">Import amalga oshmadi.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Diagnostika jurnalini ko‘rish / ulashish</string>
     <string name="d_diag_log_summary">Joriy jurnalni ko‘rsatadi va uni nusxalash yoki ulashish imkonini beradi.</string>
     <string name="d_diag_activity_title">Diagnostika jurnali</string>
-    <string name="d_diag_empty">Hali yozuvlar yo‘q. Sozlamalarda yozib borishni yoqing, muammoni takrorlang, so‘ng 5 daqiqa ichida bu yerga qayting.</string>
+    <string name="d_diag_empty">Hali yozuvlar yo‘q. Sozlamalarda yozib borishni yoqing, muammoni takrorlang, so‘ng 1 daqiqa ichida bu yerga qayting.</string>
     <string name="d_diag_share">Ulashish</string>
     <string name="d_diag_copy">Nusxalash</string>
     <string name="d_diag_clear">Tozalash</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Yozishda tuzatish</string>
     <string name="cat_suggestion_bar">Takliflar paneli</string>
     <string name="cat_letter_case">Katta va kichik harflar</string>
-    <string name="cat_on_device_ai">Qurilmadagi sunʼiy intellekt</string>
     <string name="cat_hold_double_tap">Bosib turish va ikki marta bosish</string>
     <string name="cat_backspace">Oʻchirish tugmasi</string>
     <string name="cat_gestures">Imo-ishoralar</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ . yoki , tugmasida tez surish belgilarni zudlik bilan ochadi - bir belgiga surib qo‘yib yuboring, yoziladi.</string>
     <string name="settings_screen_backup_diagnostics_title">Zaxira nusxa va diagnostika</string>
     <string name="settings_screen_calibration_summary">Yozish uslubini kalibrlash, teginishni o‘rganish</string>
-    <string name="settings_screen_dictionary_summary">Til paketlari, tilni almashtirish, qora ro‘yxat, o‘rganilgan so‘zlar, saqlangan foydalanuvchi nomlari, kontaktlar</string>
-    <string name="settings_screen_correction_summary">Avtotuzatish, so‘zlarni ajratish va birlashtirish, takliflar, bosh harflar, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Til paketlari, tilni almashtirish, qora ro‘yxat, o‘rganilgan so‘zlar</string>
+    <string name="cat_personal_data">Shaxsiy maʼlumotlar</string>
+    <string name="settings_screen_personal_data_summary">Saqlangan foydalanuvchi nomlari, kontaktlar, almashish buferi</string>
+    <string name="settings_screen_llm_summary">Qurilmadagi sunʼiy intellekt: statistika va model</string>
+    <string name="settings_screen_correction_summary">Avtotuzatish, so‘zlarni ajratish va birlashtirish, takliflar, bosh harflar</string>
     <string name="settings_screen_keys_summary">Yozish sur’ati, uzoq bosish va ikki marta teginish vaqtlari, o‘chirish tugmasi, surish imo-ishoralari, surib yozish</string>
     <string name="settings_screen_layout_summary">Raqamlar qatori, qo‘shimcha tugmalar, oraliqlar, tugma kengliklari, klaviatura ostidagi joy</string>
     <string name="settings_screen_feedback_summary">Tugma ovozi va tebranish</string>

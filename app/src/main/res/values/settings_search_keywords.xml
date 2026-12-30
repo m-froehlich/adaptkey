@@ -7,7 +7,9 @@
         <!-- Screens -->
         <item>screen_calibration|calibrate, accuracy, touch, tap, offset, setup</item>
         <item>screen_dictionary|words, vocabulary, language, dictionary, spelling</item>
+        <item>screen_personal_data|personal, privacy, login, contacts, clipboard</item>
         <item>screen_correction|autocorrect, spelling, suggestions, predictions, capital, uppercase</item>
+        <item>screen_llm|ai, llm, language model, artificial intelligence, statistics, battery</item>
         <item>screen_keys|keys, gestures, swipe, delay, timing, long press</item>
         <item>screen_layout|layout, size, width, height, rows, keys, appearance</item>
         <item>screen_feedback|sound, vibration, haptic, buzz, click, feedback</item>

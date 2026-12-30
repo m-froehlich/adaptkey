@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Következő szó előrejelzése</string>
     <string name="d89_f15_desc">A javaslatsáv előre jelez egy valószínű következő szót, mielőtt akár egyetlen betűjét is beírtad volna.</string>
     <string name="d89_f16_title">Opcionális, eszközön futó mini-MI</string>
-    <string name="d89_f16_desc">Egy kis nyelvi modell (Qwen3, ~378 MB) egyszer letölthető és importálható — egész mondatokat olvas, és ebből a kontextusból egészít ki vagy igazít szavakat. Teljesen az eszközön fut, így az offline garancia soha nem változik.</string>
+    <string name="d89_f16_desc">Egy kis nyelvi modell (néhány száz MB) egyszer letölthető és importálható — egész mondatokat olvas, és ebből a kontextusból egészít ki vagy igazít szavakat. Teljesen az eszközön fut, így az offline garancia soha nem változik.</string>
     <string name="d89_f17_title">Automatikus nyelvváltás</string>
     <string name="d89_f17_desc">Írj néhány szót egymás után egy másik telepített nyelven, és az AdaptKey magától átáll — a szóköz gombon végzett kimondott söprés továbbra is működik mellette.</string>
     <string name="d89_f52_title">Egy második nyelv szavai</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Opcionálisan egy szó, amelyet az AdaptKey csendben megtanult, újra kiesik, ha elég sokáig nem használták — alapértelmezés szerint kikapcsolva, így semmi sem felejtődik el, hacsak be nem kapcsolod.</string>
     <string name="cat_key_behavior">Billentyűk viselkedése</string>
     <string name="cat_layout">Kiosztás</string>
-    <string name="cat_dictionary">Szótár</string>
+    <string name="cat_dictionary">Nyelvek és szótár</string>
     <string name="cat_capitalisation">Javítás és javaslatok</string>
     <string name="c01_comma_title">A vessző szélessége</string>
     <string name="c01_period_title">A pont szélessége</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Automatikusan nagybetűvel írja a mondatok első szavát és a csak főnévként létező szavakat (pl. német főnevek). Kikapcsolva semmit nem ír nagybetűvel, hacsak Ön maga nem írja Shifttel vagy Caps Lockkal. Az automatikus javítás és a javaslatok a beállítások szerint működnek.</string>
     <string name="c10_title">Nincs mondatkezdés vesszős sor után</string>
     <string name="c10_summary">Egy vesszővel végződő sor után (pl. egy levél megszólítása) a következő sor nem kezdődik nagybetűvel.</string>
-    <string name="c06_model_pref_title">Mini-LLM (3. szint)</string>
-    <string name="c06_model_pref_summary">Csúsztatásos gépeléskor és az automatikus javításnál ellenőrzi, melyik szó illik a mondatba. Németül a szó alakját is kiválasztja.</string>
-    <string name="c06_model_pref_open">Statisztika és modell</string>
+    <string name="c06_model_pref_title">Nyelvi modell</string>
+    <string name="c06_model_pref_summary">Csúsztatásos gépeléskor és az automatikus javításnál ellenőrzi, melyik szó illik a mondatba. Németül, lengyelül és néhány más nyelven a szó megfelelő alakját is segít megtalálni.</string>
+    <string name="c06_model_pref_open">Modell kezelése</string>
     <string name="c06_model_pref_setup_now">Beállítás most</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">A mini-LLM részletesen</string>
-    <string name="c06_model_details">A németben a szó alakja a mondattól függ: „mit dem Kind”, de „mit den Kindern”. A szótár minden alakot ismer, de azt nem tudja, melyik illik oda.\n\nA mini-LLM elolvassa a kurzor előtti szöveget, és kiválasztja ezek közül a megfelelő alakot, a következő szavakhoz és a kiegészítésekhez is. Az általa módosított betűk <annotation style="amber">borostyánsárgák</annotation>. Nem talál ki szavakat, és nem módosítja a leírt szöveget.\n\nCsúsztatásos gépeléskor a szinte azonos alakú szavak között dönt. Az automatikus javításnál megakadályozza, hogy egy ritka, de odaillő szó lecserélődjön. Néhány nyelvben az egyformán közeli javítások között is választ.\n\nA saját szövegeid az elsők: amit elég gyakran írtál, az a mini-LLM nélkül is ismert. Így egyre ritkábban van rá szükség.\n\nSzóalakot németül választ; lengyelül, csehül, szlovákul, szlovénul, horvátul és szerbül a főnév megfelelő alakját teszi az első helyre. Csúsztatásos gépeléskor és az automatikus javításnál sok más nyelvben is segít. A szóköz billentyűn egy rövid borostyánsárga vonal mutatja, hol működik. Fogyasztja az akkumulátort, és gépelés közben kb. 0,5 GB memóriát foglal. Jelszómezőkben és energiatakarékos módban kikapcsolva marad, és bármikor kikapcsolhatod.\n\nA modellt egyszer kell letölteni a böngészőben és importálni. Utána minden az eszközön fut, internet nélkül.</string>
-    <string name="c06_model_intro">A tier-3 mini-LLM (C-06) opcionális. A modell (~378 MB, Qwen3 GGUF) nem része az alkalmazásnak. Töltsd le egyszer, majd importáld - utána az alkalmazás teljesen offline működik tovább. A modell körülbelül 0,5 GB memóriát foglal, amíg a billentyűzet fut.</string>
+    <string name="c06_model_details">A németben a szó alakja a mondattól függ: „mit dem Kind”, de „mit den Kindern”. A szótár minden alakot ismer, de azt nem tudja, melyik illik oda.\n\nA mini-LLM elolvassa a kurzor előtti szöveget, és kiválasztja ezek közül a megfelelő alakot, a következő szavakhoz és a kiegészítésekhez is. Az általa módosított betűk <annotation style="amber">borostyánsárgák</annotation>. Nem talál ki szavakat, és nem módosítja a leírt szöveget.\n\nCsúsztatásos gépeléskor a szinte azonos alakú szavak között dönt. Az automatikus javításnál megakadályozza, hogy egy ritka, de odaillő szó lecserélődjön. Néhány nyelvben az egyformán közeli javítások között is választ.\n\nA saját szövegeid az elsők: amit elég gyakran írtál, az a mini-LLM nélkül is ismert. Így egyre ritkábban van rá szükség.\n\nSzóalakot németül választ; lengyelül, csehül, szlovákul, szlovénul, horvátul és szerbül a főnév megfelelő alakját teszi az első helyre. Csúsztatásos gépeléskor és az automatikus javításnál sok más nyelvben is segít. A szóköz billentyűn egy rövid borostyánsárga vonal mutatja, hol működik. Fogyasztja az akkumulátort. Jelszómezőkben és energiatakarékos módban kikapcsolva marad, és bármikor kikapcsolhatod.\n\nA modellt egyszer kell letölteni a böngészőben és importálni. Utána minden az eszközön fut, internet nélkül.</string>
+    <string name="d714_model_memory">Gépelés közben a modell körülbelül %1$s GB memóriát foglal.</string>
+    <string name="c06_model_intro">A mini-LLM opcionális. A modell (néhány száz MB) nem része az alkalmazásnak. Töltsd le egyszer, majd importáld - utána az alkalmazás teljesen offline működik tovább. Gépelés közben nagyjából ugyanennyi memóriát foglal.</string>
     <string name="c06_model_present">Modell telepítve.</string>
-    <string name="c06_model_absent">Nincs telepített modell. A 3. szint inaktív; a billentyűzet a megszokott módon működik.</string>
+    <string name="c06_model_absent">Nincs telepített modell. A billentyűzet a megszokott módon működik.</string>
     <string name="c06_model_importing">Modell importálása …</string>
     <string name="c06_model_imported">Modell importálva.</string>
     <string name="c06_model_import_failed">Az importálás sikertelen.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Diagnosztikai napló megtekintése / megosztása</string>
     <string name="d_diag_log_summary">Megmutatja az aktuális naplót, és lehetővé teszi a másolását vagy megosztását.</string>
     <string name="d_diag_activity_title">Diagnosztikai napló</string>
-    <string name="d_diag_empty">Még nincsenek bejegyzések. Kapcsold be a rögzítést a Beállításokban, reprodukáld a hibát, majd térj vissza ide 5 percen belül.</string>
+    <string name="d_diag_empty">Még nincsenek bejegyzések. Kapcsold be a rögzítést a Beállításokban, reprodukáld a hibát, majd térj vissza ide 1 percen belül.</string>
     <string name="d_diag_share">Megosztás</string>
     <string name="d_diag_copy">Másolás</string>
     <string name="d_diag_clear">Törlés</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Javítás gépelés közben</string>
     <string name="cat_suggestion_bar">Javaslatsáv</string>
     <string name="cat_letter_case">Kis- és nagybetűk</string>
-    <string name="cat_on_device_ai">MI az eszközön</string>
     <string name="cat_hold_double_tap">Nyomva tartás és dupla koppintás</string>
     <string name="cat_backspace">Törlés billentyű</string>
     <string name="cat_gestures">Kézmozdulatok</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Egy gyors húzás a . vagy , billentyűn azonnal nyitja a szimbólumokat - húzz rá egy jelre és engedd el.</string>
     <string name="settings_screen_backup_diagnostics_title">Biztonsági mentés és diagnosztika</string>
     <string name="settings_screen_calibration_summary">Gépelési stílus kalibrálása, érintéstanulás</string>
-    <string name="settings_screen_dictionary_summary">Nyelvi csomagok, nyelvváltás, tiltólista, tanult szavak, mentett felhasználónevek, névjegyek</string>
-    <string name="settings_screen_correction_summary">Automatikus javítás, szavak szétválasztása és összevonása, javaslatok, nagybetűk, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Nyelvi csomagok, nyelvváltás, tiltólista, tanult szavak</string>
+    <string name="cat_personal_data">Személyes adatok</string>
+    <string name="settings_screen_personal_data_summary">Mentett felhasználónevek, névjegyek, vágólap</string>
+    <string name="settings_screen_llm_summary">MI az eszközön: statisztika és modell</string>
+    <string name="settings_screen_correction_summary">Automatikus javítás, szavak szétválasztása és összevonása, javaslatok, nagybetűk</string>
     <string name="settings_screen_keys_summary">Gépelési tempó, hosszú nyomás és dupla koppintás ideje, visszatörlés, csúsztatási gesztusok, csúsztatásos gépelés</string>
     <string name="settings_screen_layout_summary">Számsor, extra billentyűk, térközök, billentyűszélességek, hely a billentyűzet alatt</string>
     <string name="settings_screen_feedback_summary">Billentyűhang és rezgés</string>

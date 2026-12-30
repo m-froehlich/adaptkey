@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Hula sa susunod na salita</string>
     <string name="d89_f15_desc">Hinuhulaan ng suggestion bar ang malamang na susunod na salita bago ka pa makapag-type ng kahit isang letra nito.</string>
     <string name="d89_f16_title">Opsyonal na mini-AI sa device</string>
-    <string name="d89_f16_desc">Maaaring i-download nang isang beses ang maliit na language model (Qwen3, ~378 MB) at i-import — binabasa nito ang buong pangungusap at kinukumpleto o iniaangkop ang mga salita mula sa kontekstong iyon. Tumatakbo ito nang buo sa device, kaya hindi kailanman nagbabago ang garantiya ng offline.</string>
+    <string name="d89_f16_desc">Maaaring i-download nang isang beses ang maliit na language model (ilang daang MB) at i-import — binabasa nito ang buong pangungusap at kinukumpleto o iniaangkop ang mga salita mula sa kontekstong iyon. Tumatakbo ito nang buo sa device, kaya hindi kailanman nagbabago ang garantiya ng offline.</string>
     <string name="d89_f17_title">Awtomatikong paglipat ng wika</string>
     <string name="d89_f17_desc">Mag-type ng ilang salita magkasunod sa ibang naka-install na wika at maglilipat ang AdaptKey mag-isa — ang sadyang swipe sa space bar ay nananatiling gumagana sa tabi.</string>
     <string name="d89_f52_title">Mga salita ng pangalawang wika</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Opsyonal, ang salitang tahimik na itinuro ng AdaptKey sa sarili nito ay nawawala muli kapag hindi ito nagamit nang sapat na tagal — naka-off bilang default, kaya walang nalilimutan maliban kung i-on mo ito.</string>
     <string name="cat_key_behavior">Gawi ng mga key</string>
     <string name="cat_layout">Layout</string>
-    <string name="cat_dictionary">Diksyunaryo</string>
+    <string name="cat_dictionary">Mga wika at diksyunaryo</string>
     <string name="cat_capitalisation">Pagwawasto at Mga Mungkahi</string>
     <string name="c01_comma_title">Lapad ng kuwit</string>
     <string name="c01_period_title">Lapad ng tuldok</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Awtomatikong isinusulat nang malaking titik ang unang salita ng mga pangungusap at mga salitang pangngalan lamang (hal. mga pangngalan sa Aleman). Kapag naka-off, walang awtomatikong malaking titik maliban sa iyong sariling pag-type gamit ang Shift o Caps Lock. Ang autocorrect at mga suhestiyon ay gumagana ayon sa setting.</string>
     <string name="c10_title">Walang simula ng pangungusap pagkatapos ng linyang may kuwit</string>
     <string name="c10_summary">Pagkatapos ng linyang nagtatapos sa kuwit (hal. bati sa isang email), ang susunod na linya ay hindi nagsisimula sa malaking letra.</string>
-    <string name="c06_model_pref_title">Mini-LLM (tier 3)</string>
-    <string name="c06_model_pref_summary">Sinusuri sa glide typing at autocorrect kung aling salita ang bagay sa pangungusap. Sa German, pinipili rin nito ang anyo ng salita.</string>
-    <string name="c06_model_pref_open">Estadistika at modelo</string>
+    <string name="c06_model_pref_title">Language model</string>
+    <string name="c06_model_pref_summary">Sinusuri sa glide typing at autocorrect kung aling salita ang bagay sa pangungusap. Sa German, Polish at ilan pang wika, tumutulong din itong mahanap ang tamang anyo ng salita.</string>
+    <string name="c06_model_pref_open">Pamahalaan ang modelo</string>
     <string name="c06_model_pref_setup_now">I-set up ngayon</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM nang detalyado</string>
-    <string name="c06_model_details">Sa German, nakadepende sa pangungusap ang anyo ng salita: “mit dem Kind”, pero “mit den Kindern”. Alam ng diksyunaryo ang lahat ng anyo, pero hindi kung alin ang bagay.\n\nBinabasa ng mini-LLM ang teksto bago ang cursor at pinipili ang bagay sa mga anyong ito, para sa mga susunod na salita at sa pagkumpleto ng salita. <annotation style="amber">Kulay-amber</annotation> ang mga titik na binago nito. Hindi ito nag-iimbento ng salita at hindi nito binabago ang naisulat na teksto.\n\nSa glide typing, pumipili ito sa mga salitang halos magkapareho ang hugis. Sa autocorrect, pinipigilan nitong mapalitan ang isang bihira pero angkop na salita. Sa ilang wika, pumipili rin ito sa mga pagwawastong magkakasinglapit.\n\nNauuna ang sarili mong mga teksto: alam na kahit walang mini-LLM ang mga madalas mo nang isulat. Kaya paunti nang paunti ang pangangailangan dito.\n\nPumipili ito ng anyo ng salita sa German; sa Polish, Czech, Slovak, Slovenian, Croatian at Serbian, inuuna nito ang angkop na anyo ng pangngalan. Sa glide typing at autocorrect, tumutulong din ito sa maraming ibang wika. Ipinapakita ng maikling linyang kulay-amber sa space bar kung saan ito gumagana. Kumokonsumo ito ng baterya at gumagamit ng mga 0.5 GB na memory habang nagta-type ka. Naka-off ito sa mga field ng password at sa battery saver, at maaari mo itong i-off anumang oras.\n\nIsang beses dina-download ang model sa browser at ini-import. Pagkatapos, tumatakbo ang lahat sa device, nang walang internet.</string>
-    <string name="c06_model_intro">Ang tier-3 mini-LLM (C-06) ay opsyonal. Ang model (~378 MB, Qwen3 GGUF) ay hindi kasama sa app. I-download ito nang isang beses at pagkatapos ay i-import - pagkatapos, gumagana pa rin ang app nang buong offline. Aabot sa ~0.5 GB ng memory ang model habang gumagana ang keyboard.</string>
+    <string name="c06_model_details">Sa German, nakadepende sa pangungusap ang anyo ng salita: “mit dem Kind”, pero “mit den Kindern”. Alam ng diksyunaryo ang lahat ng anyo, pero hindi kung alin ang bagay.\n\nBinabasa ng mini-LLM ang teksto bago ang cursor at pinipili ang bagay sa mga anyong ito, para sa mga susunod na salita at sa pagkumpleto ng salita. <annotation style="amber">Kulay-amber</annotation> ang mga titik na binago nito. Hindi ito nag-iimbento ng salita at hindi nito binabago ang naisulat na teksto.\n\nSa glide typing, pumipili ito sa mga salitang halos magkapareho ang hugis. Sa autocorrect, pinipigilan nitong mapalitan ang isang bihira pero angkop na salita. Sa ilang wika, pumipili rin ito sa mga pagwawastong magkakasinglapit.\n\nNauuna ang sarili mong mga teksto: alam na kahit walang mini-LLM ang mga madalas mo nang isulat. Kaya paunti nang paunti ang pangangailangan dito.\n\nPumipili ito ng anyo ng salita sa German; sa Polish, Czech, Slovak, Slovenian, Croatian at Serbian, inuuna nito ang angkop na anyo ng pangngalan. Sa glide typing at autocorrect, tumutulong din ito sa maraming ibang wika. Ipinapakita ng maikling linyang kulay-amber sa space bar kung saan ito gumagana. Kumokonsumo ito ng baterya. Naka-off ito sa mga field ng password at sa battery saver, at maaari mo itong i-off anumang oras.\n\nIsang beses dina-download ang model sa browser at ini-import. Pagkatapos, tumatakbo ang lahat sa device, nang walang internet.</string>
+    <string name="d714_model_memory">Habang nagta-type ka, gumagamit ang model ng mga %1$s GB na memory.</string>
+    <string name="c06_model_intro">Ang mini-LLM ay opsyonal. Ang model (ilang daang MB) ay hindi kasama sa app. I-download ito nang isang beses at pagkatapos ay i-import - pagkatapos, gumagana pa rin ang app nang buong offline. Habang nagta-type ka, halos ganoon din karaming memory ang ginagamit nito.</string>
     <string name="c06_model_present">Naka-install ang model.</string>
-    <string name="c06_model_absent">Walang naka-install na model. Hindi aktibo ang tier 3; gumagana ang keyboard gaya ng dati.</string>
+    <string name="c06_model_absent">Walang naka-install na model. Gumagana ang keyboard gaya ng dati.</string>
     <string name="c06_model_importing">Ini-import ang model …</string>
     <string name="c06_model_imported">Na-import ang model.</string>
     <string name="c06_model_import_failed">Nabigo ang pag-import.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Tingnan / ibahagi ang diagnostic log</string>
     <string name="d_diag_log_summary">Ipinapakita ang kasalukuyang log at hinahayaan kang kopyahin o ibahagi ito.</string>
     <string name="d_diag_activity_title">Diagnostic log</string>
-    <string name="d_diag_empty">Wala pang entry. I-on ang pag-record sa Mga Setting, ulitin ang problema, saka bumalik dito sa loob ng 5 minuto.</string>
+    <string name="d_diag_empty">Wala pang entry. I-on ang pag-record sa Mga Setting, ulitin ang problema, saka bumalik dito sa loob ng 1 minuto.</string>
     <string name="d_diag_share">Ibahagi</string>
     <string name="d_diag_copy">Kopyahin</string>
     <string name="d_diag_clear">Linisin</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Pagwawasto habang nagta-type</string>
     <string name="cat_suggestion_bar">Bar ng mga mungkahi</string>
     <string name="cat_letter_case">Malaki at maliit na titik</string>
-    <string name="cat_on_device_ai">AI sa device</string>
     <string name="cat_hold_double_tap">Pagpindot nang matagal at dobleng tap</string>
     <string name="cat_backspace">Backspace</string>
     <string name="cat_gestures">Mga galaw</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Mabilis na swipe sa tuldok o kuwit - bubuksan agad ang mga simbolo nito; dumako sa isang simbolo at bitawan para ma-type.</string>
     <string name="settings_screen_backup_diagnostics_title">Backup at diagnostics</string>
     <string name="settings_screen_calibration_summary">Pag-calibrate ng istilo ng pag-type, pag-aaral ng pindot</string>
-    <string name="settings_screen_dictionary_summary">Mga language pack, pagpapalit ng wika, blacklist, mga natutunang salita, mga naka-save na username, mga contact</string>
-    <string name="settings_screen_correction_summary">Autocorrect, paghihiwalay at pagsasama ng salita, mga mungkahi, malalaking titik, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Mga language pack, pagpapalit ng wika, blacklist, mga natutunang salita</string>
+    <string name="cat_personal_data">Personal na data</string>
+    <string name="settings_screen_personal_data_summary">Mga naka-save na username, mga contact, clipboard</string>
+    <string name="settings_screen_llm_summary">AI sa device: estadistika at modelo</string>
+    <string name="settings_screen_correction_summary">Autocorrect, paghihiwalay at pagsasama ng salita, mga mungkahi, malalaking titik</string>
     <string name="settings_screen_keys_summary">Bilis ng pag-type, oras ng matagal na pindot at double-tap, backspace, mga swipe gesture, glide typing</string>
     <string name="settings_screen_layout_summary">Hanay ng numero, mga dagdag na key, pagitan, lapad ng key, espasyo sa ilalim ng keyboard</string>
     <string name="settings_screen_feedback_summary">Tunog ng key at vibration</string>

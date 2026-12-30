@@ -55,7 +55,7 @@
     <string name="d89_f15_title">Voorspelling van het volgende woord</string>
     <string name="d89_f15_desc">De suggestiebalk voorspelt een waarschijnlijk volgend woord nog voordat je er één letter van hebt getypt.</string>
     <string name="d89_f16_title">Optionele mini-AI op het apparaat</string>
-    <string name="d89_f16_desc">Een klein taalmodel (Qwen3, ~378 MB) kan eenmalig worden gedownload en geïmporteerd — het leest de hele zin en maakt woorden uit die context af of past ze aan. Het draait volledig op het apparaat, dus de offlinegarantie verandert nooit.</string>
+    <string name="d89_f16_desc">Een klein taalmodel (een paar honderd MB) kan eenmalig worden gedownload en geïmporteerd — het leest de hele zin en maakt woorden uit die context af of past ze aan. Het draait volledig op het apparaat, dus de offlinegarantie verandert nooit.</string>
     <string name="d89_f17_title">Automatische taalwissel</string>
     <string name="d89_f17_desc">Typ een paar woorden achter elkaar in een andere geïnstalleerde taal en AdaptKey schakelt vanzelf over — de bewuste veeg over de spatiebalk blijft daarnaast gewoon werken.</string>
     <string name="d89_f52_title">Woorden uit een tweede taal</string>
@@ -100,7 +100,7 @@
     <string name="d89_f38_desc">Optioneel verdwijnt een woord dat AdaptKey zichzelf stilletjes heeft aangeleerd weer als het lang genoeg niet is gebruikt — standaard uit, dus er wordt nooit iets vergeten tenzij je dit inschakelt.</string>
     <string name="cat_key_behavior">Toetsgedrag</string>
     <string name="cat_layout">Indeling</string>
-    <string name="cat_dictionary">Woordenboek</string>
+    <string name="cat_dictionary">Talen en woordenboek</string>
     <string name="cat_capitalisation">Correctie en suggesties</string>
     <string name="c01_comma_title">Breedte van de komma</string>
     <string name="c01_period_title">Breedte van de punt</string>
@@ -212,16 +212,17 @@
     <string name="d500_auto_capitalisation_summary">Schrijft automatisch met een hoofdletter het eerste woord van zinnen en woorden die alleen als zelfstandig naamwoord bestaan (bijv. Duitse zelfstandige naamwoorden). Uitgeschakeld wordt niets met een hoofdletter geschreven tenzij je dat zelf met Shift of Caps Lock typt. Autocorrectie en suggesties werken volgens hun instelling.</string>
     <string name="c10_title">Geen zinsbegin na een regel met komma</string>
     <string name="c10_summary">Na een regel die op een komma eindigt (bijv. een aanhef in een mail) begint de volgende regel niet met een hoofdletter.</string>
-    <string name="c06_model_pref_title">Mini-LLM (niveau 3)</string>
-    <string name="c06_model_pref_summary">Controleert bij swipend typen en autocorrectie welk woord bij de zin past. In het Duits kiest hij ook de woordvorm.</string>
-    <string name="c06_model_pref_open">Statistieken en model</string>
+    <string name="c06_model_pref_title">Taalmodel</string>
+    <string name="c06_model_pref_summary">Controleert bij swipend typen en autocorrectie welk woord bij de zin past. In het Duits, Pools en enkele andere talen helpt hij ook de juiste woordvorm te vinden.</string>
+    <string name="c06_model_pref_open">Model beheren</string>
     <string name="c06_model_pref_setup_now">Nu instellen</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">De mini-LLM in detail</string>
-    <string name="c06_model_details">In het Duits hangt de vorm van een woord af van de zin: “mit dem Kind”, maar “mit den Kindern”. Het woordenboek kent alle vormen, maar weet niet welke past.\n\nDe mini-LLM leest de tekst vóór de cursor en kiest uit die vormen de passende, voor de volgende woorden en voor aanvullingen. De letters die hij heeft veranderd, zijn <annotation style="amber">amberkleurig</annotation>. Hij verzint geen woorden en verandert geen geschreven tekst.\n\nBij swipend typen kiest hij tussen woorden met bijna dezelfde vorm. Bij autocorrectie voorkomt hij dat een zeldzaam maar passend woord wordt vervangen. In sommige talen kiest hij ook tussen even nabije correcties.\n\nJe eigen teksten gaan voor: wat je vaak genoeg hebt geschreven, is ook zonder de mini-LLM bekend. Hij is dus steeds minder nodig.\n\nWoordvormen kiest hij in het Duits; in het Pools, Tsjechisch, Slowaaks, Sloveens, Kroatisch en Servisch zet hij de passende vorm van het zelfstandig naamwoord vooraan. Bij swipend typen en autocorrectie helpt hij ook in veel andere talen. Een kort amberkleurig streepje op de spatiebalk laat zien waar hij werkt. Hij kost batterij en gebruikt tijdens het typen ongeveer 0,5 GB geheugen. In wachtwoordvelden en in de batterijbesparing blijft hij uit, en je kunt hem altijd uitschakelen.\n\nHet model wordt één keer in de browser gedownload en geïmporteerd. Daarna draait alles op het apparaat, zonder internet.</string>
-    <string name="c06_model_intro">De tier-3 mini-LLM (C-06) is optioneel. Het model (~378 MB, Qwen3 GGUF) zit niet in de app. Download het één keer en importeer het daarna - daarna blijft de app volledig offline werken. Het model gebruikt zo\'n 0,5 GB geheugen terwijl het toetsenbord draait.</string>
+    <string name="c06_model_details">In het Duits hangt de vorm van een woord af van de zin: “mit dem Kind”, maar “mit den Kindern”. Het woordenboek kent alle vormen, maar weet niet welke past.\n\nDe mini-LLM leest de tekst vóór de cursor en kiest uit die vormen de passende, voor de volgende woorden en voor aanvullingen. De letters die hij heeft veranderd, zijn <annotation style="amber">amberkleurig</annotation>. Hij verzint geen woorden en verandert geen geschreven tekst.\n\nBij swipend typen kiest hij tussen woorden met bijna dezelfde vorm. Bij autocorrectie voorkomt hij dat een zeldzaam maar passend woord wordt vervangen. In sommige talen kiest hij ook tussen even nabije correcties.\n\nJe eigen teksten gaan voor: wat je vaak genoeg hebt geschreven, is ook zonder de mini-LLM bekend. Hij is dus steeds minder nodig.\n\nWoordvormen kiest hij in het Duits; in het Pools, Tsjechisch, Slowaaks, Sloveens, Kroatisch en Servisch zet hij de passende vorm van het zelfstandig naamwoord vooraan. Bij swipend typen en autocorrectie helpt hij ook in veel andere talen. Een kort amberkleurig streepje op de spatiebalk laat zien waar hij werkt. Hij kost batterij. In wachtwoordvelden en in de batterijbesparing blijft hij uit, en je kunt hem altijd uitschakelen.\n\nHet model wordt één keer in de browser gedownload en geïmporteerd. Daarna draait alles op het apparaat, zonder internet.</string>
+    <string name="d714_model_memory">Tijdens het typen gebruikt het model ongeveer %1$s GB geheugen.</string>
+    <string name="c06_model_intro">De mini-LLM is optioneel. Het model (een paar honderd MB) zit niet in de app. Download het één keer en importeer het daarna - daarna blijft de app volledig offline werken. Tijdens het typen gebruikt het ongeveer evenveel geheugen.</string>
     <string name="c06_model_present">Model geïnstalleerd.</string>
-    <string name="c06_model_absent">Geen model geïnstalleerd. Niveau 3 is inactief; het toetsenbord werkt zoals gewoonlijk.</string>
+    <string name="c06_model_absent">Geen model geïnstalleerd. Het toetsenbord werkt zoals gewoonlijk.</string>
     <string name="c06_model_importing">Model importeren …</string>
     <string name="c06_model_imported">Model geïmporteerd.</string>
     <string name="c06_model_import_failed">Importeren mislukt.</string>
@@ -355,7 +356,7 @@
     <string name="d_diag_log_title">Diagnostisch logboek bekijken / delen</string>
     <string name="d_diag_log_summary">Toont het huidige logboek en laat je het kopiëren of delen.</string>
     <string name="d_diag_activity_title">Diagnostisch logboek</string>
-    <string name="d_diag_empty">Nog geen items. Zet opnemen aan in de instellingen, reproduceer het probleem en kom binnen 5 minuten hier terug.</string>
+    <string name="d_diag_empty">Nog geen items. Zet opnemen aan in de instellingen, reproduceer het probleem en kom binnen 1 minuut hier terug.</string>
     <string name="d_diag_share">Delen</string>
     <string name="d_diag_copy">Kopiëren</string>
     <string name="d_diag_clear">Wissen</string>
@@ -369,7 +370,6 @@
     <string name="cat_typing_correction">Correctie tijdens het typen</string>
     <string name="cat_suggestion_bar">Suggestiebalk</string>
     <string name="cat_letter_case">Hoofdletters en kleine letters</string>
-    <string name="cat_on_device_ai">AI op het apparaat</string>
     <string name="cat_hold_double_tap">Vasthouden en dubbeltikken</string>
     <string name="cat_backspace">Backspacetoets</string>
     <string name="cat_gestures">Gebaren</string>
@@ -458,8 +458,11 @@
     <string name="d632_tip_alt_swipe_chip">✨ Een korte veeg op . of , opent de symbolen meteen - veeg naar een teken en laat los om het te typen.</string>
     <string name="settings_screen_backup_diagnostics_title">Back-up &amp; diagnose</string>
     <string name="settings_screen_calibration_summary">Kalibratie van typestijl, aanraakleren</string>
-    <string name="settings_screen_dictionary_summary">Taalpakketten, taalwissel, zwarte lijst, geleerde woorden, opgeslagen gebruikersnamen, contacten</string>
-    <string name="settings_screen_correction_summary">Autocorrectie, woorden splitsen en samenvoegen, suggesties, hoofdletters, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Taalpakketten, taalwissel, zwarte lijst, geleerde woorden</string>
+    <string name="cat_personal_data">Persoonlijke gegevens</string>
+    <string name="settings_screen_personal_data_summary">Opgeslagen gebruikersnamen, contacten, klembord</string>
+    <string name="settings_screen_llm_summary">AI op het apparaat: statistieken en model</string>
+    <string name="settings_screen_correction_summary">Autocorrectie, woorden splitsen en samenvoegen, suggesties, hoofdletters</string>
     <string name="settings_screen_keys_summary">Typetempo, tijden voor lang indrukken en dubbeltikken, backspace, veegbewegingen, glijdend typen</string>
     <string name="settings_screen_layout_summary">Cijferrij, extra toetsen, tussenruimte, toetsbreedtes, ruimte onder het toetsenbord</string>
     <string name="settings_screen_feedback_summary">Toetsgeluid en trillen</string>

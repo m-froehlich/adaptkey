@@ -75,7 +75,7 @@
     <string name="d89_f15_title">Next-word prediction</string>
     <string name="d89_f15_desc">The suggestion bar predicts a likely next word before you\'ve typed a single letter of it.</string>
     <string name="d89_f16_title">Optional on-device mini-AI</string>
-    <string name="d89_f16_desc">A small language model (Qwen3, ~378 MB) can be downloaded once and imported — it reads the whole sentence and completes or adjusts words from that context. It runs entirely on the device, so the offline guarantee never changes.</string>
+    <string name="d89_f16_desc">A small language model (a few hundred MB) can be downloaded once and imported — it reads the whole sentence and completes or adjusts words from that context. It runs entirely on the device, so the offline guarantee never changes.</string>
     <string name="d89_f17_title">Automatic language switch</string>
     <string name="d89_f17_desc">Type a few words in a row in another installed language and AdaptKey switches over on its own - the deliberate swipe on the space bar keeps working alongside.</string>
     <string name="d89_f52_title">Words of a second language</string>
@@ -123,7 +123,7 @@
     <!-- Settings screen (C-01 … C-09). -->
     <string name="cat_key_behavior">Key Behaviour</string>
     <string name="cat_layout">Layout</string>
-    <string name="cat_dictionary">Dictionary</string>
+    <string name="cat_dictionary">Languages &amp; Dictionary</string>
     <string name="cat_capitalisation">Correction &amp; Suggestions</string>
 
     <string name="c01_comma_title">Comma width</string>
@@ -291,16 +291,17 @@
 
 
     <!-- C-06 tier-3 model management (browser download + file import). -->
-    <string name="c06_model_pref_title">Mini-LLM (tier 3)</string>
-    <string name="c06_model_pref_summary">Checks in glide typing and autocorrect which word fits the sentence. In German it also chooses the word form.</string>
-    <string name="c06_model_pref_open">Statistics &amp; model</string>
+    <string name="c06_model_pref_title">Language model</string>
+    <string name="c06_model_pref_summary">Checks in glide typing and autocorrect which word fits the sentence. In German, Polish and some other languages it also helps to find the right word form.</string>
+    <string name="c06_model_pref_open">Manage model</string>
     <string name="c06_model_pref_setup_now">Set up now</string>
     <string name="c06_model_title">Mini-LLM</string>
     <string name="c06_model_details_title">Mini-LLM in detail</string>
-    <string name="c06_model_details">In German, the form of a word depends on the sentence: “mit dem Kind”, but “mit den Kindern”. The dictionary knows all the forms, but not which one fits.\n\nThe mini-LLM reads the text before the cursor and picks the fitting one of these forms, for the next words and for completions. The letters it changed are <annotation style="amber">amber</annotation>. It invents no words and does not change written text.\n\nIn glide typing it decides between words of nearly the same shape. In autocorrect it keeps a rare but fitting word from being replaced. In some languages it also chooses between equally close corrections.\n\nYour own texts come first: whatever you have written often enough is known without the mini-LLM. So it is needed less and less.\n\nIt chooses word forms in German; in Polish, Czech, Slovak, Slovenian, Croatian and Serbian it puts the fitting noun form first. In glide typing and autocorrect it also helps in many other languages. A short amber line in the space bar shows where it works. It costs battery and takes about 0.5 GB of memory while you type. It stays off in password fields and in battery-saver mode, and you can switch it off at any time.\n\nThe model is downloaded once in the browser and imported. After that everything runs on the device, without internet.</string>
-    <string name="c06_model_intro">The tier-3 mini-LLM (C-06) is optional. The model (~378 MB, Qwen3 GGUF) is not bundled in the app. Download it once and then import it - afterwards the app keeps working fully offline. The model occupies roughly 0.5 GB of memory while the keyboard runs.</string>
+    <string name="c06_model_details">In German, the form of a word depends on the sentence: “mit dem Kind”, but “mit den Kindern”. The dictionary knows all the forms, but not which one fits.\n\nThe mini-LLM reads the text before the cursor and picks the fitting one of these forms, for the next words and for completions. The letters it changed are <annotation style="amber">amber</annotation>. It invents no words and does not change written text.\n\nIn glide typing it decides between words of nearly the same shape. In autocorrect it keeps a rare but fitting word from being replaced. In some languages it also chooses between equally close corrections.\n\nYour own texts come first: whatever you have written often enough is known without the mini-LLM. So it is needed less and less.\n\nIt chooses word forms in German; in Polish, Czech, Slovak, Slovenian, Croatian and Serbian it puts the fitting noun form first. In glide typing and autocorrect it also helps in many other languages. A short amber line in the space bar shows where it works. It costs battery. It stays off in password fields and in battery-saver mode, and you can switch it off at any time.\n\nThe model is downloaded once in the browser and imported. After that everything runs on the device, without internet.</string>
+    <string name="d714_model_memory">While you type, the model takes about %1$s GB of memory.</string>
+    <string name="c06_model_intro">The mini-LLM is optional. The model (a few hundred MB) is not bundled in the app. Download it once and then import it - afterwards the app keeps working fully offline. While you type, it takes about as much memory.</string>
     <string name="c06_model_present">Model installed.</string>
-    <string name="c06_model_absent">No model installed. Tier 3 is inactive; the keyboard works as usual.</string>
+    <string name="c06_model_absent">No model installed. The keyboard works as usual.</string>
     <string name="c06_model_importing">Importing model …</string>
     <string name="c06_model_imported">Model imported.</string>
     <string name="c06_model_import_failed">Import failed.</string>
@@ -511,7 +512,7 @@
     <string name="d_diag_log_title">View / share diagnostic log</string>
     <string name="d_diag_log_summary">Shows the current log and lets you copy or share it.</string>
     <string name="d_diag_activity_title">Diagnostic log</string>
-    <string name="d_diag_empty">No entries yet. Turn on recording in Settings, reproduce the issue, then come back here within 5 minutes.</string>
+    <string name="d_diag_empty">No entries yet. Turn on recording in Settings, reproduce the issue, then come back here within 1 minute.</string>
     <string name="d_diag_share">Share</string>
     <string name="d_diag_copy">Copy</string>
     <string name="d_diag_clear">Clear</string>
@@ -527,7 +528,6 @@
     <string name="cat_typing_correction">Correction while typing</string>
     <string name="cat_suggestion_bar">Suggestion bar</string>
     <string name="cat_letter_case">Capitalisation</string>
-    <string name="cat_on_device_ai">On-device AI</string>
     <string name="cat_hold_double_tap">Holding and double-tapping</string>
     <string name="cat_backspace">Backspace</string>
     <string name="cat_gestures">Gestures</string>
@@ -592,8 +592,11 @@
     <!-- Settings hierarchy: root entries (titles reuse cat_*) and their content summaries. -->
     <string name="settings_screen_backup_diagnostics_title">Backup &amp; diagnostics</string>
     <string name="settings_screen_calibration_summary">Typing style calibration, touch learning</string>
-    <string name="settings_screen_dictionary_summary">Language packs, language switching, blacklist, learned words, saved usernames, contacts</string>
-    <string name="settings_screen_correction_summary">Autocorrect, word splitting and merging, suggestions, capitalisation, mini-LLM</string>
+    <string name="settings_screen_dictionary_summary">Language packs, language switching, blacklist, learned words</string>
+    <string name="cat_personal_data">Personal Data</string>
+    <string name="settings_screen_personal_data_summary">Saved usernames, contacts, clipboard</string>
+    <string name="settings_screen_llm_summary">On-device AI: statistics &amp; model</string>
+    <string name="settings_screen_correction_summary">Autocorrect, word splitting and merging, suggestions, capitalisation</string>
     <string name="settings_screen_keys_summary">Input tempo, long-press and double-tap timing, backspace, swipe gestures, glide typing</string>
     <string name="settings_screen_layout_summary">Number row, extra keys, spacing, key widths, room below the keyboard</string>
     <string name="settings_screen_feedback_summary">Key sound and vibration</string>

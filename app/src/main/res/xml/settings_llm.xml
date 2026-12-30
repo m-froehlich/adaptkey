@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mini-LLM sub-screen (D-714); registered in SettingsScreens. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <de.froehlichmedia.adaptkey.settings.Tier3ModelPreference
+        android:key="c06_model"
+        android:title="@string/c06_model_pref_title"
+        android:summary="@string/c06_model_pref_summary" />
+
+    <!-- D-694: the one switch for the mini-LLM; the extra row has the same one as a button. -->
+    <SwitchPreferenceCompat
+        android:key="d694_llm_enabled"
+        android:title="@string/c06_model_title"
+        android:summary="@string/d641_llm_nextword_suggestions_summary"
+        android:defaultValue="true" />
+
+    <!-- D-673: how the proofreading panel shows a corrected word. -->
+    <SwitchPreferenceCompat
+        android:key="d673_show_original"
+        android:title="@string/d673_show_original_title"
+        android:summary="@string/d673_show_original_summary"
+        android:defaultValue="true" />
+
+    <!-- D-694: filled by SettingsActivity.showLlmStatistics. -->
+    <PreferenceCategory android:key="cat_llm_statistics_group" android:title="@string/d694_stats_title" />
+
+</PreferenceScreen>
