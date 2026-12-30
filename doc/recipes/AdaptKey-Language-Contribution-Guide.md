@@ -37,7 +37,7 @@ This split matters for how much work adding your language actually is:
   like Turkish may warrant one too. Do not assume QWERTY is good enough for these without checking what
   users of that language actually expect; building a new *geometry* (still Latin letters, different physical
   arrangement) is real work but the same *kind* of work as English/German's existing QWERTY/QWERTZ split -
-  see §5. If an existing layout fits (German, Slovenian and Croatian use QWERTZ), one line in `LayoutRegistry` is enough, but set the same
+  see §5. If an existing layout fits (German, Slovenian, Croatian and Bosnian use QWERTZ), one line in `LayoutRegistry` is enough, but set the same
   `layout` under `calibrate` in `<code>/forms_config.json`: the frequencies depend on the neighbouring keys (D-706).
 - If your language uses a **genuinely different alphabet** (Cyrillic, Arabic, Han, ...), you additionally
   need a new compiled layout, mirroring `GreekLayout.kt` - see §5. This is real work and needs an app
@@ -395,19 +395,17 @@ tracker and audits that every round booked what it shipped.
 
 ### The rules
 
-1. **One row per measure class, one column per language.** Cells are `x` (applied to this pack),
-   `-` (not applied yet) or `n` (not applicable - structurally satisfied without a booking; the
-   case is documented in the class's own procedure section, e.g. az's reform-conform hints for
-   Q13). A pack's score = Σ weights of its `x` rows. A `-` may become `x` (the work landed) or
-   `n` (a documented decision), an `n` may become `x`; an `x` never becomes anything else.
+1. **One row per measure class, one column per language.** Cells are `x` (the pack is on the level of this class), `-` (not reached
+   or not checked) or `n` (the class does not exist for this language, e.g. hints for Cyrillic). A pack's score = Σ weights of its
+   `x` rows. A `-` may become `x` or `n`, an `n` may become `x`; an `x` never becomes anything else.
 2. **Append-only.** Rows and `x` marks are only ever added; weights and ids are fixed forever
    after their first commit. Higher-value follow-up work gets a NEW row (an accumulation stage,
    e.g. a "+2 stage 2" row booked once a class's documented threshold is reached) - never a weight
    bump. This is what makes monotonicity structural instead of disciplinary.
-3. **Initial-build content does not book; only post-build sharpening does.** The pipeline packs'
-   built-in bare-noun safety check books nothing (Q05 - only el/en's real retrofit fixes do), and
-   az's built-after-the-reform hints book nothing (Q13 - there was nothing left to apply). Without
-   this rule the initial build would book every class at once and the score would mean nothing.
+3. **It does not matter how a pack got there (D-707).** Built in from the start, repaired later, or checked and found good: all
+   count the same. But an `x` needs evidence, a measurement or a documented check, never an assumption. `python ledger_check.py <code>`
+   measures Q05, Q09, Q17 and Q21 on a finished dictionary. Until 2026-12-30 only later repairs counted, so a good new pack got
+   fewer points than a repaired one. The exception is maintenance: fixes from real use over time (Q07) cannot be there from the start.
 4. **The procedure counts, not the yield.** ms's source-limited Wortfamilien still book Q03/Q04;
    the yield differences (native edition vs fallback, paradigm caps) live in each class's
    documentation below, not in the cells. Ties between differently-improved packs are accepted by
@@ -447,8 +445,7 @@ Method: band-scans by class signature (short low-frequency OTHER rows, wrong-scr
 duplicate-confusable lookup against the correctly-spelled higher-frequency twin), review every
 candidate individually with real linguistic judgement before removing, log `git diff --stat` per
 round. Reference implementations: de (D-306, D-402, D-504's `clean_dict.py`), el (D-425/D-426),
-en (D-568/D-569/D-570/D-576). Book only genuine post-build sweeps - noise already excluded by the
-initial pipeline does not book.
+en (D-568/D-569/D-570/D-576). A pack that has none of this noise books it after a check of the same classes.
 
 #### Q02 — POS/homograph retagging campaign (weight 3)
 Systematic re-tagging of *existing* rows: noun/verb homographs (D-368's weak-verb-infinitive
@@ -481,14 +478,13 @@ collision rule as Q03, structural scope decisions surfaced to the user rather th
 Finnish/Hungarian possessive-suffix caps, D-450). A source-limited partial completion (Portuguese's
 verbs-only) books the narrower language-specific row instead (Q16 pattern), never a half-weight.
 
-#### Q05 — Bare-noun capitalisation safety fix, retrofit only (weight 2)
+#### Q05 — Bare-noun capitalisation safety fix (weight 2)
 For shipped packs whose tag sets contain exactly `{NOUN}` rows (CapitalisationEngine's rule 3
 reads the tag set unconditionally): `fix_bare_noun.py` adds `OTHER` to every such row, verified
-zero remaining bare-NOUN rows. Bookable only for real retrofit rounds (el's 46,608 rows, D-444;
-English's own D-444 fix) - packs built after Guide §8's step-4 mandate have the check structurally
-from day one and book nothing. de never books this class either: it is a capitalises-nouns
+zero remaining bare-NOUN rows. Repaired in el (46,608 rows, D-444) and
+English (D-444); packs built after Guide §8's step-4 mandate are clean from day one and book it too once measured. de never books this class either: it is a capitalises-nouns
 language (D-464), a bare NOUN is its intended tagging, so the retrofit is misaimed by construction
-and its cell stays "-" with nothing to apply (D-592 audit).
+and its cell is "n" (D-592 audit, D-707).
 
 #### Q06 — Lemma-column repair (weight 2)
 `lemma_repair.py`/`lemma_check.py` over an existing lemma column: flatten chains onto their deepest
@@ -544,7 +540,7 @@ Post-build bigram repair: orphaned rows (prev/next word absent from dict.tsv - s
 words in or drop the rows), foreign-language leakage pairs, non-alpha keys, then chat-context
 coverage (greeting/function-word continuations with documented floors, D-584's list). Rebuild
 method with sentence-boundary guard documented in the guide (§3/M4). Initial real-corpus bigrams
-do NOT book (every pipeline pack has them); only the post-build revision books.
+alone do NOT book, since they are not checked; the points below have to be fulfilled.
 
 Reference implementation - D-584 (de, en; the numbers below are de's, en ran the same classes):
 
@@ -616,9 +612,9 @@ correction; the promoted gate floors are COLLOQUIAL_FLOORS in the en cut).
 `hints.tsv` post-build refinement: the D-513 union-merge delta (drop stale German-derived symbols,
 keep every language's own letters verbatim), D-497's multi-variant hints (a letter's second real
 variant becomes a popup cell), and base-map additions (D-521's `k=&`) that reach older installed
-packs via the union merge. Packs built after the reform are conform by construction - nothing to
-apply, nothing to book (az). Cyrillic packs have no hints.tsv at all (standalone code points, not
-diacritic composites) and book nothing.
+packs via the union merge. Packs built after the reform are conform by construction and
+book it (az, sl). Greek and Cyrillic packs have no hints.tsv at all (standalone code points, not
+diacritic composites), so their cell is "n".
 
 #### Q14 — Veto-blocker data fix (weight 1)
 The D-106 veto census for the language pair with EN (EN freq ≤ 20, this language ≥ 300): remove
@@ -652,7 +648,7 @@ stay at orphans 0 after the sweep. (4) The real rare forms the purge gives up (`
 paired with that inheritance round (de: D-590), never shipped alone into a ranking that reads
 own-frequency only. (5) Golden set before/after must hold every floor; the tail lives at the long
 end the harness deliberately does not reach, so Vorher = Nachher is the expected result, not a
-failure. (6) A language with no minted tail books "n" with the measurement documented (en: 654
+failure. (6) A language with no minted tail (less than 0.1 % of all words) books "x" as well (en: 654
 freq-1 remainder, 649 of them ADJECTIVE - a different, D-568..D-576-pruned class, not this one).
 Reference: de's D-589 (5,363 rows out, 9 keepers lifted, 189,586 -> 184,223 rows; paired with
 D-590).
@@ -711,12 +707,12 @@ evidence. Run in `dictionaries/`:
    everyday language knows and that are no form of a known name. Decisions by hand go to `<code>/round_exceptions.tsv`.
 3. `name_round.py --write <code>`, then `repair_links.py`, `quality_gate.py` and `build_pack.py`.
 
-**`n` cells:** a language is measured clean if the sources find no name among its nouns, no rare unknown names, and
+**Checked, nothing to do:** a language is measured clean and books "x" if the sources find no name among its nouns, no rare unknown names, and
 the nouns no source knows are not known as names to other languages either. On 2026-12-29 that held for all but Greek, Turkish and
 Serbian, since D-688 had already sorted names with the same sources. Up to three stray words per language were left alone.
 A new language books `x` only after an own round.
 
-**Slovenian (D-704)** was built after these procedures existed, from a reference lexicon with grammatical features. Q06, Q13, Q18 and Q21 are `n` there:
+**Slovenian (D-704)** was built after these procedures existed, from a reference lexicon with grammatical features. Q06, Q13, Q18 and Q21 needed no repair there:
 no chains or cycles, hints without stale symbols, no names among the nouns, and no generated forms.
 
 #### Q19 to Q25 — word families, frequencies, spelling and vocabulary (D-688)
@@ -747,7 +743,8 @@ overwrites a link that is one of several right answers. Look at a sample of the 
 **Q21 — invented forms (weight 3).** Earlier rounds generated forms by rule; some never existed ("gegreifbart"). A form goes only
 if several independent signs agree: neither source has it, no text corpus has it, and it is no compound of known words. A list
 is reviewed before anything is removed. The automatic step is off unless `forms_config.json` has `"remove_invented": true`; in
-Ukrainian and Spanish it would have removed real words. A real rare word that is lost is worse than an invented one that stays.
+Ukrainian and Spanish it would have removed real words. A pack is on the level if such forms are at most as frequent among its linked
+forms as in German (0.21 %). Without a wordfreq list this cannot be decided. A real rare word that is lost is worse than an invented one that stays.
 
 **Q22 — hidden readings (weight 2).** There is one row per word whatever its casing, so a frequent reading can hide another:
 base forms that are missing although their inflected forms are there, names behind common words, in German nouns behind a
@@ -835,7 +832,7 @@ packs that cannot muster the floors manpower. de is the reference implementation
    list (OpenSubtitles-class subtitle frequencies or `wordfreq` data) at BUILD TIME - never at
    runtime, the app stays offline. License and attribution go into `CREDITS.md` before anything
    lands. The blend's output is a candidate list like any other: it passes rule 5's review list
-   and never applies unseen. An initial-build blend books nothing (§7c rule 3); a post-build blend
+   and never applies unseen. An initial-build blend counts like any other (§7c rule 3); a post-build blend
    sharpening round books Q12 exactly like a floors round. No codebase wiring exists today, by
    decision (plan §4-3): de runs floors, and en ran its colloquial round (D-591) as a floors round
    too.

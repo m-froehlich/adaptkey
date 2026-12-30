@@ -1116,6 +1116,10 @@ mišića	2204	NOUN,OTHER	mišić
 linija	2203	NOUN,OTHER
 pjesmu	2201	NOUN,OTHER	pjesma
 stanovništvo	2201	NOUN,OTHER
+kal	2200	NOUN,OTHER
+kap	2200	NOUN,OTHER
+kak	2200	OTHER
+jao	2200	OTHER
 vratio	2193	VERB	vratiti
 sastava	2191	NOUN,OTHER	sastav
 rizik	2191	NOUN,OTHER
@@ -1363,6 +1367,8 @@ nauke	1856	NOUN,OTHER	nauka
 pjesme	1855	NOUN,OTHER	pjesma
 skupština	1853	NOUN,OTHER
 prethodno	1850	ADJECTIVE,OTHER
+moji	1849	OTHER
+komi	1849	NOUN,OTHER	koma
 manji	1848	ADJECTIVE	malen
 sud	1848	NOUN,OTHER
 upotrebi	1847	NOUN,OTHER	upotreba
@@ -1925,6 +1931,7 @@ knjigu	1326	NOUN,OTHER	knjiga
 prosječna	1326	ADJECTIVE	prosječan
 živio	1326	VERB	živjeti
 pokrajine	1325	NOUN,OTHER	pokrajina
+uli	1325	VERB
 africi	1324	PROPER_NOUN
 desilo	1324	VERB
 stepen	1323	NOUN,OTHER
@@ -2259,6 +2266,9 @@ bazi	1149	NOUN,OTHER	baza
 mandat	1149	NOUN,OTHER
 manjih	1149	ADJECTIVE	malen
 morao	1149	VERB	morati
+niue	1149	OTHER
+bije	1149	VERB
+mije	1149	VERB
 vjerovatno	1148	OTHER
 scene	1148	NOUN,OTHER	scena
 napravi	1148	NOUN,VERB,OTHER	napraviti
@@ -2387,6 +2397,7 @@ josip	1091	PROPER_NOUN
 određena	1091	VERB,ADJECTIVE	odrediti
 crno	1091	ADJECTIVE,OTHER	crn
 patrijarh	1091	NOUN,OTHER
+kamo	1091	OTHER
 najmanji	1090	ADJECTIVE	malen
 njemačke	1090	ADJECTIVE	njemački
 projekat	1090	NOUN,OTHER
@@ -2822,6 +2833,9 @@ sredstava	938	NOUN,OTHER	sredstvo
 uspjela	938	VERB	uspjeti
 trag	938	NOUN,OTHER
 kakvu	937	OTHER	kakav
+koza	937	NOUN,OTHER
+koma	937	NOUN,OTHER
+koka	937	NOUN,OTHER
 igraju	936	VERB	igrati
 lokacije	935	NOUN,OTHER	lokacija
 marie	935	PROPER_NOUN
@@ -2927,6 +2941,7 @@ otpora	903	NOUN,OTHER	otpor
 samim	903	ADJECTIVE	sam
 austrijski	902	ADJECTIVE,OTHER
 evo	902	OTHER
+sge	902	OTHER
 prethodne	901	ADJECTIVE
 razred	901	NOUN,OTHER
 njemačka	900	ADJECTIVE	njemački
@@ -2941,6 +2956,7 @@ uticajem	897	NOUN,OTHER	uticaj
 austrija	896	PROPER_NOUN
 nudi	896	VERB	nuditi
 učestvovala	896	VERB	učestvovati
+koš	896	NOUN,OTHER
 vratiti	895	VERB
 udaljena	894	VERB,ADJECTIVE	udaljiti
 gena	894	NOUN,OTHER	gen
@@ -3213,6 +3229,8 @@ lokalnim	831	ADJECTIVE
 ugovora	831	NOUN,OTHER	ugovor
 varijanti	831	NOUN,OTHER	varijanta
 učinili	831	VERB	učiniti
+samp	831	OTHER
+damo	831	VERB	dati
 državna	830	ADJECTIVE	državni
 igrači	830	NOUN,OTHER	igrač
 kalendar	830	NOUN,OTHER
@@ -3307,6 +3325,8 @@ razvili	811	VERB	razviti
 sk	811	PROPER_NOUN
 zdravlja	811	NOUN,OTHER	zdravlje
 smisao	811	NOUN,OTHER
+koze	811	NOUN,OTHER	koza
+koke	811	NOUN,OTHER	koka
 bugarska	810	ADJECTIVE	bugarski
 iskustvo	810	NOUN,OTHER
 sport	810	NOUN,OTHER
@@ -3315,6 +3335,10 @@ službena	809	ADJECTIVE	služben
 ruskog	809	ADJECTIVE	ruski
 scena	808	NOUN,OTHER
 nov	808	ADJECTIVE
+bik	808	NOUN,OTHER
+boo	808	NOUN,OTHER	boa
+bip	808	OTHER
+bil	808	OTHER
 izrazito	807	ADJECTIVE,OTHER	izrazit
 usko	807	ADJECTIVE,OTHER	uzak
 čuti	806	VERB
@@ -3852,6 +3876,7 @@ očiju	700	NOUN,OTHER	oko
 skraćeno	700	VERB	skratiti
 zauzvrat	700	OTHER
 detalje	700	NOUN,OTHER	detalj
+viti	700	VERB
 predstavljala	699	VERB	predstavljati
 važni	699	ADJECTIVE	važan
 britanija	698	PROPER_NOUN
@@ -4516,6 +4541,10 @@ politici	599	NOUN,OTHER	politika
 predstava	599	NOUN,OTHER
 televiziji	599	NOUN,OTHER	televizija
 trka	599	NOUN,OTHER
+alu	599	NOUN,OTHER	ala
+sli	599	VERB	sliti
+alk	599	OTHER
+alo	599	NOUN,OTHER	ala
 dijelovi	598	NOUN,OTHER	dio
 arapski	598	ADJECTIVE,OTHER
 automobil	598	NOUN,OTHER
@@ -4639,6 +4668,7 @@ mišićima	582	NOUN,OTHER	mišić
 transporta	582	NOUN,OTHER	transport
 odgovarajući	582	VERB,ADJECTIVE
 deli	582	OTHER
+geje	582	OTHER
 ponovnog	581	ADJECTIVE
 sovjetska	581	ADJECTIVE	sovjetski
 spomenici	581	NOUN,OTHER	spomenik
@@ -4690,6 +4720,7 @@ vjere	577	NOUN,OTHER	vjera
 širem	577	ADJECTIVE	širok
 njujork	577	PROPER_NOUN
 ul	577	PROPER_NOUN
+amo	577	OTHER
 crvenog	576	ADJECTIVE	crven
 moskvi	576	PROPER_NOUN
 rep	576	NOUN,OTHER
@@ -4825,6 +4856,9 @@ možeš	561	VERB	moći
 dna	560	NOUN,OTHER	dno
 organizmu	560	NOUN,OTHER	organizam
 otvor	560	NOUN,OTHER
+okp	560	OTHER
+iko	560	OTHER
+omo	560	OTHER
 vijek	559	NOUN,OTHER
 izazivaju	559	VERB	izazivati
 mehanizma	559	NOUN,OTHER	mehanizam
@@ -4990,9 +5024,16 @@ plaća	542	NOUN,VERB,OTHER
 jazz	541	NOUN,OTHER
 pratiti	541	VERB
 rezultatima	541	NOUN,OTHER	rezultat
+jod	541	NOUN,OTHER
 dobit	541	NOUN,VERB,OTHER	dobiti
+mod	541	NOUN,OTHER
+kos	541	NOUN,OTHER
 dozvoliti	541	VERB
 želimo	541	VERB	željeti
+lod	541	OTHER
+kor	541	NOUN,OTHER
+kov	541	NOUN,OTHER
+kpd	541	OTHER
 dogoditi	540	VERB
 evropsku	540	ADJECTIVE
 izabrani	540	VERB,ADJECTIVE	izabrati
@@ -5224,6 +5265,9 @@ zatvoru	516	NOUN,OTHER	zatvor
 rodom	516	NOUN,OTHER	rod
 valja	516	VERB	valjati
 čudno	516	ADJECTIVE,OTHER	čudan
+mer	516	OTHER
+jed	516	NOUN,OTHER
+ker	516	NOUN,OTHER
 administrativno	515	ADJECTIVE,OTHER
 aplikacije	515	NOUN,OTHER	aplikacija
 dostupne	515	ADJECTIVE	dostupan
@@ -5357,7 +5401,13 @@ prijevod	505	NOUN,OTHER
 sekundarni	505	ADJECTIVE	sekundaran
 specifičnim	505	ADJECTIVE	specifičan
 svakih	505	OTHER
+vila	505	NOUN,VERB,OTHER
+bola	505	NOUN,VERB,OTHER	bol
 partneri	505	NOUN,OTHER	partner
+bika	505	NOUN,OTHER	bik
+gila	505	OTHER
+bula	505	NOUN,OTHER
+fila	505	VERB
 gene	504	NOUN,OTHER	gen
 filozofski	504	ADJECTIVE,OTHER
 pravac	504	NOUN,OTHER
@@ -5887,7 +5937,12 @@ psa	460	NOUN,OTHER	pas
 samoubistvo	460	NOUN,OTHER
 svakim	460	OTHER
 puka	460	NOUN,ADJECTIVE,OTHER	puk
+kara	460	NOUN,VERB,OTHER	karo
 nikakvih	460	OTHER
+kafa	460	NOUN,OTHER
+jada	460	NOUN,VERB,OTHER	jad
+kasa	460	NOUN,OTHER
+kava	460	NOUN,OTHER
 austrijskom	459	ADJECTIVE	austrijski
 dodavanje	459	NOUN,OTHER
 funkcionalne	459	ADJECTIVE	funkcionalan
@@ -5937,7 +5992,7 @@ zapadnu	456	VERB,ADJECTIVE	zapadni
 proveli	456	VERB	provesti
 zanimljiv	456	ADJECTIVE
 preda	456	VERB,PREPOSITION	predati
-mila	456	VERB,ADJECTIVE	mio
+mila	456	VERB,ADJECTIVE	miti
 osijeku	456	NOUN,OTHER	osijek
 mestu	456	NOUN,OTHER
 nisi	456	VERB	biti
@@ -6124,6 +6179,7 @@ većom	441	ADJECTIVE	velik
 znakove	441	NOUN,OTHER	znak
 životinjskih	441	ADJECTIVE	životinjski
 nikolić	441	PROPER_NOUN
+rokom	441	NOUN,OTHER	rok
 oštećenje	440	NOUN,OTHER
 bogati	440	VERB,ADJECTIVE	bogat
 davida	440	PROPER_NOUN
@@ -6160,6 +6216,7 @@ visoravni	439	NOUN,OTHER	visoravan
 široke	439	ADJECTIVE	širok
 španskog	439	ADJECTIVE	španski
 odlučiti	439	VERB
+nalazu	439	NOUN,OTHER	nalaz
 asocijacije	438	NOUN,OTHER	asocijacija
 autoput	438	NOUN,OTHER
 brzi	438	ADJECTIVE	brz
@@ -6383,7 +6440,12 @@ poremećajima	424	NOUN,OTHER	poremećaj
 raspoređenih	424	VERB,ADJECTIVE	rasporediti
 tumori	424	NOUN,OTHER	tumor
 časopisima	424	NOUN,OTHER	časopis
+uma	424	NOUN,OTHER	um
 zbivanja	424	NOUN,OTHER	zbivanje
+ina	424	ADJECTIVE	in
+ija	424	OTHER
+oma	424	NOUN,OTHER	om
+ika	424	OTHER
 posjete	423	NOUN,VERB,OTHER	posjetiti
 aktivne	423	ADJECTIVE	aktivan
 britanskom	423	ADJECTIVE	britanski
@@ -6530,6 +6592,7 @@ zgloba	415	NOUN,OTHER	zglob
 dimitrije	415	PROPER_NOUN
 krenuti	415	VERB
 dam	415	VERB	dati
+saj	415	ADJECTIVE
 distribucije	414	NOUN,OTHER	distribucija
 dizajniran	414	VERB	dizajnirati
 irak	414	PROPER_NOUN
@@ -6843,6 +6906,8 @@ razvijene	392	VERB,ADJECTIVE	razviti
 sagradio	392	VERB	sagraditi
 zidu	392	NOUN,OTHER	zid
 banci	392	NOUN,OTHER	banka
+motu	392	NOUN,OTHER	moto
+jogu	392	NOUN,OTHER	joga
 opisan	391	VERB	opisati
 dol	391	NOUN,OTHER
 bojom	391	NOUN,OTHER	boja
@@ -6860,10 +6925,13 @@ poboljšava	391	VERB	poboljšavati
 rude	391	NOUN,OTHER	ruda
 sportista	391	NOUN,OTHER
 štete	391	NOUN,VERB,OTHER	šteta
+doi	391	OTHER
+doo	391	OTHER
 europske	391	ADJECTIVE	evropski
 suviše	391	OTHER
 tobom	391	OTHER
 zaslužuje	391	VERB
+dik	391	OTHER
 pobjednika	390	NOUN,OTHER	pobjednik
 izložba	390	NOUN,OTHER
 jedinstvene	390	ADJECTIVE	jedinstven
@@ -6876,7 +6944,6 @@ odgovarajućim	390	ADJECTIVE	odgovarajući
 okolnih	390	ADJECTIVE	okolni
 osjeća	390	VERB	osjećati
 planiranje	390	NOUN,OTHER
-uma	390	NOUN,OTHER	um
 utjecati	390	VERB
 vrše	390	NOUN,VERB,OTHER	vrh
 zajedničkim	390	ADJECTIVE	zajednički
@@ -7063,7 +7130,6 @@ turneju	381	NOUN,OTHER	turneja
 zube	381	NOUN,OTHER	zub
 govorimo	381	VERB	govoriti
 kancelariji	381	NOUN,OTHER	kancelarija
-moji	381	OTHER
 allen	380	PROPER_NOUN
 karakteristične	380	ADJECTIVE	karakterističan
 kraljevi	380	NOUN,OTHER	kralj
@@ -7122,8 +7188,12 @@ studenti	376	NOUN,OTHER	student
 tvrđavu	376	NOUN,OTHER	tvrđava
 zavoda	376	NOUN,OTHER	zavod
 čvor	376	NOUN,OTHER
+por	376	OTHER
 eparhija	376	NOUN,OTHER
 svetskog	376	ADJECTIVE	svetski
+pkd	376	OTHER
+ppd	376	OTHER
+pos	376	OTHER
 aktivnih	375	ADJECTIVE	aktivan
 definiciji	375	NOUN,OTHER	definicija
 kćerkom	375	NOUN,OTHER	kćerka
@@ -7384,6 +7454,7 @@ vile	363	NOUN,VERB,OTHER
 slavni	363	ADJECTIVE	slavan
 nj	363	OTHER
 odavde	363	OTHER
+diše	363	VERB	disati
 njemačkom	362	ADJECTIVE	njemački
 košarkaški	362	ADJECTIVE,OTHER
 bavila	362	VERB	baviti
@@ -7403,7 +7474,6 @@ siriji	362	PROPER_NOUN
 tijelima	362	NOUN,OTHER	tijelo
 tradicionalna	362	ADJECTIVE	tradicionalan
 trebinja	362	OTHER
-vila	362	NOUN,VERB,OTHER
 milosti	362	NOUN,OTHER	milost
 barbara	361	PROPER_NOUN
 brze	361	ADJECTIVE	brz
@@ -7868,6 +7938,9 @@ zaštitni	339	ADJECTIVE
 maske	339	NOUN,OTHER	maska
 prestati	339	VERB
 običan	339	ADJECTIVE
+ini	339	ADJECTIVE
+obi	339	VERB	obiti
+omi	339	NOUN,OTHER	om
 argentine	338	PROPER_NOUN
 bočne	338	ADJECTIVE	bočni
 komanda	338	NOUN,OTHER
@@ -7905,6 +7978,7 @@ viša	337	ADJECTIVE	visok
 viziju	337	NOUN,OTHER	vizija
 sar	337	OTHER
 sas	337	OTHER
+ssd	337	OTHER
 proteini	336	NOUN,OTHER	protein
 crkava	336	NOUN,VERB,OTHER	crkva
 identificirati	336	VERB
@@ -7990,7 +8064,6 @@ serijama	333	NOUN,OTHER	serija
 svećenik	333	NOUN,OTHER
 ustavnog	333	ADJECTIVE	ustavan
 usvojio	333	VERB	usvojiti
-bola	333	NOUN,VERB,OTHER	bol
 hitnu	333	ADJECTIVE	hitan
 ujedinjenog	332	VERB	ujediniti
 debi	332	NOUN,OTHER
@@ -8210,6 +8283,11 @@ zamjene	324	NOUN,OTHER	zamjena
 zastavi	324	NOUN,OTHER	zastava
 zeland	324	PROPER_NOUN
 običaji	324	NOUN,OTHER	običaj
+duo	324	NOUN,OTHER
+sio	324	OTHER
+dil	324	NOUN,OTHER
+cio	324	ADJECTIVE
+dip	324	OTHER
 uzrokovana	323	VERB	uzrokovati
 redove	323	NOUN,OTHER	red
 brzog	323	ADJECTIVE	brz
@@ -8324,7 +8402,6 @@ ravnotežu	319	NOUN,OTHER	ravnoteža
 rudnika	319	NOUN,OTHER	rudnik
 uvjerenja	319	NOUN,OTHER	uvjerenje
 raspoređeni	319	VERB,ADJECTIVE	rasporediti
-kara	319	NOUN,VERB,OTHER	karo
 strasti	319	NOUN,OTHER	strast
 kiseonika	319	NOUN,OTHER
 varijacije	318	NOUN,OTHER	varijacija
@@ -8555,7 +8632,6 @@ uvjeren	310	VERB,ADJECTIVE
 veb	310	NOUN,OTHER
 pristupljeno	310	VERB	pristupiti
 mraku	310	NOUN,OTHER	mrak
-kap	310	NOUN,OTHER
 sjeverna	309	ADJECTIVE	sjeverni
 napravljene	309	VERB,ADJECTIVE	napraviti
 angelesa	309	PROPER_NOUN
@@ -8593,7 +8669,7 @@ dvora	308	NOUN,OTHER	dvor
 hsp	308	OTHER
 jacob	308	PROPER_NOUN
 liječiti	308	VERB
-mile	308	VERB,ADJECTIVE	mio
+mile	308	VERB,ADJECTIVE	miti
 nalaz	308	NOUN,OTHER
 nađeni	308	VERB	naći
 osigurala	308	VERB	osigurati
@@ -8793,6 +8869,7 @@ ugledni	302	ADJECTIVE	ugledan
 lak	302	NOUN,ADJECTIVE,OTHER
 molio	302	VERB	moliti
 uzalud	302	OTHER
+trena	302	NOUN,OTHER	tren
 arapskog	301	ADJECTIVE	arapski
 analizom	301	NOUN,OTHER	analiza
 bazena	301	NOUN,OTHER	bazen
@@ -9078,9 +9155,11 @@ susan	291	PROPER_NOUN
 zahtjevima	291	NOUN,OTHER	zahtjev
 štetne	291	ADJECTIVE	štetan
 snežana	291	PROPER_NOUN
+novj	291	OTHER
 javila	291	VERB	javiti
 momčad	291	NOUN,OTHER
 pročitati	291	VERB
+jovi	291	NOUN,OTHER	jova
 mutacije	290	NOUN,OTHER	mutacija
 vežu	290	NOUN,VERB,OTHER	vezati
 akutne	290	ADJECTIVE	akutan
@@ -9136,7 +9215,7 @@ zaštićena	289	VERB	zaštititi
 zvanom	289	VERB,ADJECTIVE	zvati
 škotskoj	289	PROPER_NOUN
 narednik	289	NOUN,OTHER
-milo	289	VERB,ADJECTIVE,OTHER	mio
+milo	289	VERB,ADJECTIVE,OTHER	miti
 tužbu	289	NOUN,OTHER	tužba
 sluge	289	NOUN,OTHER	sluga
 čašu	289	NOUN,OTHER	čaša
@@ -9264,6 +9343,8 @@ sara	285	NOUN,OTHER
 stradalo	285	VERB	stradati
 stignu	285	VERB	stići
 biću	285	NOUN,OTHER	biće
+sasa	285	OTHER
+dada	285	NOUN,OTHER
 pjevačica	284	NOUN,OTHER
 udio	284	NOUN,OTHER
 izraelski	284	ADJECTIVE
@@ -9404,6 +9485,9 @@ umesto	281	PREPOSITION,OTHER
 upravnom	281	ADJECTIVE	upravni
 zaboraviti	281	VERB
 iskreno	281	ADJECTIVE,OTHER	iskren
+tru	281	OTHER
+tdi	281	OTHER
+trk	281	NOUN,OTHER
 glukoze	280	NOUN,OTHER	glukoza
 uključene	280	VERB,ADJECTIVE	uključiti
 vjerske	280	ADJECTIVE	vjerski
@@ -9713,11 +9797,13 @@ crnim	270	VERB,ADJECTIVE	crn
 objavljenih	270	VERB,ADJECTIVE	objaviti
 oskara	270	NOUN,OTHER	oskar
 morave	270	PROPER_NOUN
-por	270	OTHER
 valjevo	270	PROPER_NOUN
 okupili	270	VERB	okupiti
+kar	270	OTHER
 duši	270	NOUN,VERB,OTHER	duša
 ovakvom	270	OTHER	ovakav
+lad	270	OTHER
+jad	270	NOUN,OTHER
 sjevernom	269	ADJECTIVE	sjeverni
 djelovanjem	269	NOUN,OTHER	djelovanje
 antičke	269	ADJECTIVE	antički
@@ -9868,6 +9954,7 @@ hrišćanski	265	ADJECTIVE,OTHER
 novcu	265	NOUN,OTHER	novac
 stajala	265	VERB	stajati
 nestati	265	VERB
+pna	265	OTHER
 ristić	264	OTHER
 alžir	264	PROPER_NOUN
 dodjele	264	NOUN,OTHER	dodjela
@@ -9936,6 +10023,9 @@ godišnjica	263	NOUN,OTHER
 dokaže	263	VERB	dokazati
 obranu	263	NOUN,VERB,OTHER	obrana
 rečnik	263	NOUN,OTHER
+svj	263	OTHER
+dvi	263	OTHER
+sdi	263	OTHER
 piper	262	PROPER_NOUN
 fizičar	262	NOUN,OTHER
 eksperimentalni	262	ADJECTIVE	eksperimentalan
@@ -10200,6 +10290,7 @@ arhitektonski	255	ADJECTIVE,OTHER
 operi	255	NOUN,VERB,OTHER	opera
 uspostavi	255	NOUN,VERB,OTHER	uspostaviti
 krstić	255	PROPER_NOUN
+imamu	255	NOUN,OTHER
 armiji	254	NOUN,OTHER	armija
 brodsko-posavska	254	OTHER
 dublje	254	ADJECTIVE,OTHER	dubok
@@ -10497,6 +10588,8 @@ crkvenim	247	ADJECTIVE
 uklapa	247	VERB	uklapati
 avantura	247	NOUN,OTHER
 iznenađenja	247	NOUN,OTHER	iznenađenje
+rasi	247	NOUN,OTHER	rasa
+gadi	247	VERB
 držala	246	NOUN,VERB,OTHER	držati
 posjeti	246	NOUN,VERB,OTHER	posjetiti
 postojeći	246	VERB,ADJECTIVE
@@ -10602,7 +10695,9 @@ ekstremno	244	ADJECTIVE,OTHER	ekstreman
 hema	244	PROPER_NOUN
 maršal	244	NOUN,OTHER
 pauzu	244	NOUN,OTHER	pauza
+nena	244	NOUN,OTHER
 patrijaršije	244	NOUN,OTHER	patrijaršija
+gema	244	NOUN,OTHER	gem
 razmjena	243	NOUN,OTHER
 ekspedicija	243	NOUN,OTHER
 antičkih	243	ADJECTIVE	antički
@@ -10888,12 +10983,16 @@ zasnovano	237	VERB,ADJECTIVE,OTHER	zasnovan
 napravljeno	237	VERB,ADJECTIVE,OTHER	napraviti
 složen	237	VERB,ADJECTIVE
 teku	237	NOUN,VERB,OTHER	tek
+roga	237	NOUN,OTHER	rog
+prime	237	VERB	primiti
 uporno	237	ADJECTIVE,OTHER	uporan
+tora	237	NOUN,OTHER	tor
 srede	237	VERB	srediti
 svojevrsni	237	ADJECTIVE	svojevrstan
 remek	237	ADJECTIVE,OTHER
 klijenata	237	NOUN,OTHER	klijent
 pošao	237	VERB	poći
+tova	237	NOUN,OTHER	tov
 zenica	236	PROPER_NOUN
 arterije	236	NOUN,OTHER	arterija
 umjetnici	236	NOUN,OTHER	umjetnik
@@ -11050,6 +11149,7 @@ tjelesna	234	ADJECTIVE	tjelesni
 treningu	234	NOUN,OTHER	trening
 ubila	234	VERB	ubiti
 šibenik	234	PROPER_NOUN
+vili	234	NOUN,VERB,OTHER	viti
 nebeskog	234	ADJECTIVE	nebeski
 brinuti	234	VERB
 pribor	234	NOUN,OTHER
@@ -11083,6 +11183,7 @@ veličinom	233	NOUN,OTHER	veličina
 župi	233	NOUN,OTHER	župa
 napomene	233	NOUN,VERB,OTHER	napomena
 naseljen	233	VERB
+ovan	233	NOUN,OTHER
 albanskih	233	ADJECTIVE	albanski
 demona	233	NOUN,OTHER	demon
 ponoći	233	NOUN,OTHER	ponoć
@@ -11180,6 +11281,7 @@ upada	231	NOUN,VERB,OTHER	upadati
 značajnije	231	ADJECTIVE,OTHER	značajan
 zoru	231	NOUN,OTHER	zora
 bačka	231	ADJECTIVE	bački
+jasnije	231	ADJECTIVE,OTHER	jasan
 usled	231	PREPOSITION
 isplati	231	NOUN,VERB,OTHER	isplata
 izveštaj	231	NOUN,OTHER
@@ -11327,9 +11429,11 @@ stric	228	NOUN,OTHER
 ispuni	228	NOUN,VERB,OTHER	ispuniti
 izgledala	228	VERB	izgledati
 dječji	228	ADJECTIVE
+tam	228	OTHER
 hrt	228	NOUN,OTHER
 zrakoplova	228	NOUN,OTHER	zrakoplov
 pazi	228	VERB	paziti
+haj	228	VERB
 varijacija	227	NOUN,OTHER
 doživjela	227	VERB	doživjeti
 svetlana	227	PROPER_NOUN
@@ -11634,6 +11738,7 @@ problemu	221	NOUN,OTHER	problem
 agenciju	221	NOUN,OTHER	agencija
 tableta	221	NOUN,OTHER
 zadruga	221	NOUN,OTHER
+brom	221	NOUN,OTHER
 ulicom	221	NOUN,OTHER	ulica
 bolno	221	ADJECTIVE,OTHER	bolan
 uspomena	221	NOUN,OTHER
@@ -11883,7 +11988,6 @@ deluju	216	VERB
 dobijemo	216	VERB	dobiti
 gledamo	216	VERB	gledati
 gospoda	216	NOUN,OTHER
-iko	216	OTHER
 sekvence	215	NOUN,OTHER	sekvenca
 ćelijskog	215	ADJECTIVE	ćelijski
 rijetka	215	ADJECTIVE	rijedak
@@ -11928,6 +12032,7 @@ dag	215	PROPER_NOUN
 duguje	215	VERB	dugovati
 ugledao	215	VERB	ugledati
 zabrinuti	215	VERB,ADJECTIVE
+ran	215	ADJECTIVE
 karlovačka	214	ADJECTIVE	karlovački
 globus	214	NOUN,OTHER
 funkcionira	214	VERB	funkcionirati
@@ -11980,11 +12085,13 @@ značaju	214	NOUN,OTHER	značaj
 zvanu	214	VERB,ADJECTIVE	zvati
 bašte	214	NOUN,OTHER	bašta
 pričate	214	VERB	pričati
+graf	214	NOUN,OTHER
 igralište	214	NOUN,OTHER
 sjajni	214	ADJECTIVE	sjajan
 viđenja	214	NOUN,OTHER	viđenje
 računati	214	VERB
 inostranih	214	ADJECTIVE
+gras	214	OTHER
 bihać	213	PROPER_NOUN
 samostan	213	NOUN,OTHER
 vladan	213	PROPER_NOUN
@@ -12077,6 +12184,7 @@ višestrukih	212	ADJECTIVE	višestruk
 vjerskog	212	ADJECTIVE	vjerski
 značajnijih	212	ADJECTIVE	značajan
 činila	212	VERB	činiti
+brada	212	NOUN,OTHER
 vazduhoplovstva	212	NOUN,OTHER	vazduhoplovstvo
 najvjerojatnije	212	ADJECTIVE,OTHER	vjerojatan
 nebojša	212	PROPER_NOUN
@@ -12084,6 +12192,7 @@ poznajemo	212	VERB	poznavati
 pustio	212	VERB	pustiti
 potpisati	212	VERB
 suradnje	212	NOUN,OTHER	suradnja
+grafa	212	NOUN,OTHER	graf
 iskren	212	ADJECTIVE
 briselu	211	OTHER
 bitaka	211	NOUN,OTHER	bitka
@@ -12232,7 +12341,6 @@ topola	209	NOUN,OTHER
 petrovića	209	PROPER_NOUN
 večernje	209	ADJECTIVE,OTHER	večernji
 zabavni	209	ADJECTIVE	zabavan
-kafa	209	NOUN,OTHER
 dozvolite	209	VERB	dozvoliti
 domovinskog	209	ADJECTIVE	domovinski
 arterija	208	NOUN,OTHER
@@ -12254,7 +12362,6 @@ kompletna	208	ADJECTIVE	kompletan
 mrlje	208	NOUN,OTHER	mrlja
 nezadovoljstvo	208	NOUN,OTHER
 norme	208	NOUN,OTHER	norma
-novj	208	OTHER
 odlikuju	208	VERB	odlikovati
 odnosio	208	VERB	odnositi
 pogodan	208	ADJECTIVE
@@ -12432,7 +12539,6 @@ imaš	205	VERB	imati
 prstom	205	NOUN,OTHER	prst
 zenici	204	PROPER_NOUN
 fluida	204	NOUN,OTHER	fluid
-bik	204	NOUN,OTHER
 biljnim	204	ADJECTIVE	biljni
 elektronskih	204	ADJECTIVE	elektronski
 geometrije	204	NOUN,OTHER	geometrija
@@ -12675,6 +12781,7 @@ karticu	200	NOUN,OTHER	kartica
 strašno	200	ADJECTIVE,OTHER	strašan
 teroristi	200	NOUN,OTHER	terorist
 živimo	200	VERB	živjeti
+buve	200	NOUN,OTHER	buva
 posjeduju	199	VERB	posjedovati
 električno	199	ADJECTIVE,OTHER	električni
 ambasadori	199	NOUN,OTHER	ambasador
@@ -12757,6 +12864,8 @@ uvrstio	198	VERB	uvrstiti
 vjetrovi	198	NOUN,OTHER	vjetar
 vođena	198	VERB	voditi
 zmije	198	NOUN,OTHER	zmija
+vez	198	NOUN,OTHER
+bej	198	OTHER
 neprijatelju	198	NOUN,OTHER	neprijatelj
 ušima	198	NOUN,OTHER	uho
 prekršio	198	VERB	prekršiti
@@ -12770,7 +12879,6 @@ bratu	197	NOUN,OTHER	brat
 cas	197	PROPER_NOUN
 cirkulaciju	197	NOUN,OTHER	cirkulacija
 civilnih	197	ADJECTIVE	civilni
-doi	197	OTHER
 dresu	197	NOUN,OTHER	dres
 elektronskim	197	ADJECTIVE	elektronski
 grace	197	NOUN,OTHER	gradac
@@ -12783,7 +12891,6 @@ kritički	197	ADJECTIVE
 ladislav	197	PROPER_NOUN
 matica	197	NOUN,OTHER
 mogućnostima	197	NOUN,OTHER	mogućnost
-ovan	197	NOUN,OTHER
 oštre	197	VERB,ADJECTIVE	oštar
 palestinske	197	ADJECTIVE	palestinski
 paraziti	197	NOUN,OTHER	parazit
@@ -12799,7 +12906,6 @@ pruske	197	ADJECTIVE	pruski
 prvobitne	197	ADJECTIVE	prvobitan
 punog	197	ADJECTIVE	pun
 rasprostranjen	197	VERB	rasprostraniti
-roga	197	NOUN,OTHER	rog
 schmidt	197	PROPER_NOUN
 stresom	197	NOUN,OTHER	stres
 teškoće	197	NOUN,OTHER	teškoća
@@ -12814,11 +12920,14 @@ voditeljica	197	NOUN,OTHER
 zaliha	197	NOUN,OTHER
 želeći	197	VERB	željeti
 ženskom	197	ADJECTIVE	ženski
+daha	197	NOUN,OTHER
 prorok	197	NOUN,OTHER
+dans	197	OTHER
 čarape	197	NOUN,OTHER	čarapa
 crkveno	197	ADJECTIVE,OTHER	crkven
 vadi	197	VERB	vaditi
 gosta	197	NOUN,OTHER	gost
+vana	197	NOUN,OTHER
 nogometna	196	ADJECTIVE	nogometni
 ilidža	196	PROPER_NOUN
 jevrejski	196	ADJECTIVE,OTHER
@@ -13113,6 +13222,8 @@ osijeka	192	NOUN,OTHER	osijek
 posebice	192	OTHER
 ljuti	192	VERB,ADJECTIVE	ljut
 maleni	192	ADJECTIVE	malen
+nosu	192	NOUN,OTHER	nos
+misu	192	NOUN,OTHER	misa
 korijena	191	NOUN,OTHER	korijen
 prostate	191	NOUN,OTHER	prostata
 omer	191	PROPER_NOUN
@@ -13229,6 +13340,7 @@ sledeće	190	ADJECTIVE	sledeći
 taman	190	ADJECTIVE
 telo	190	NOUN,OTHER
 ujutru	190	OTHER
+ori	190	VERB	oriti
 tekućine	189	NOUN,OTHER	tekućina
 aktivnu	189	ADJECTIVE	aktivan
 arthura	189	OTHER
@@ -13337,7 +13449,6 @@ crnac	188	NOUN,OTHER
 bačke	188	ADJECTIVE	bački
 jeli	188	VERB	jesti
 istrazi	188	NOUN,OTHER	istraga
-kamo	188	OTHER
 njezino	188	OTHER
 regijama	187	NOUN,OTHER	regija
 allah	187	PROPER_NOUN
@@ -13400,6 +13511,8 @@ sresti	187	VERB
 uliva	187	OTHER
 đavo	187	NOUN,OTHER
 kuhinju	187	NOUN,OTHER	kuhinja
+viri	187	VERB	viriti
+rara	187	OTHER
 cjelina	186	NOUN,OTHER
 bos	186	NOUN,ADJECTIVE,OTHER
 krupa	186	PROPER_NOUN
@@ -13464,6 +13577,7 @@ zrnca	186	NOUN,OTHER	zrnce
 hip-hop	186	OTHER
 trudimo	186	VERB	truditi
 ri	186	OTHER
+oce	186	NOUN,OTHER	otac
 košarku	186	NOUN,OTHER	košarka
 istaknuo	186	VERB	istaknuti
 odbaciti	186	VERB
@@ -13472,6 +13586,7 @@ ležao	186	VERB	ležati
 hrišćanska	186	ADJECTIVE	hrišćanski
 moskovski	186	ADJECTIVE
 obuhvaća	186	VERB	obuhvaćati
+zi	186	OTHER
 prostoriju	186	NOUN,OTHER	prostorija
 obavili	186	VERB	obaviti
 kazališta	186	NOUN,OTHER	kazalište
@@ -13687,7 +13802,6 @@ južnoafričke	182	ADJECTIVE	južnoafrički
 koncepte	182	NOUN,OTHER	koncept
 kriminala	182	NOUN,OTHER	kriminal
 mletačke	182	ADJECTIVE	mletački
-mod	182	NOUN,OTHER
 moto	182	NOUN,OTHER
 napuste	182	VERB	napustiti
 nastoje	182	VERB	nastojati
@@ -13762,6 +13876,7 @@ potpukovnik	181	NOUN,OTHER
 financijski	181	ADJECTIVE,OTHER
 krivica	181	NOUN,OTHER
 razumljivo	181	ADJECTIVE,OTHER	razumljiv
+imap	181	OTHER
 potječe	180	VERB	potjecati
 željezo	180	NOUN,OTHER
 ambasada	180	NOUN,OTHER
@@ -13907,6 +14022,7 @@ natrijum	179	NOUN,OTHER
 izvuče	179	VERB	izvući
 subote	179	NOUN,OTHER	subota
 gomilu	179	NOUN,OTHER	gomila
+ino	179	ADJECTIVE,OTHER	in
 jajce	178	NOUN,OTHER
 rizikom	178	NOUN,OTHER	rizik
 austrougarskog	178	ADJECTIVE	austrougarski
@@ -13969,7 +14085,6 @@ isporuka	178	NOUN,OTHER
 kišu	178	NOUN,VERB,OTHER	kiša
 boks	178	NOUN,OTHER
 hale	178	NOUN,OTHER	hala
-jasnije	178	ADJECTIVE,OTHER	jasan
 zdravi	178	ADJECTIVE	zdrav
 razlogom	178	NOUN,OTHER	razlog
 istorijskih	178	ADJECTIVE
@@ -14040,12 +14155,14 @@ violina	177	NOUN,OTHER
 žanru	177	NOUN,OTHER	žanr
 lazić	177	OTHER
 samardžić	177	OTHER
+komu	177	NOUN,OTHER	koma
 profesionalci	177	NOUN,OTHER	profesionalac
 korišćenjem	177	NOUN,OTHER	korišćenje
 kupatila	177	NOUN,OTHER	kupatilo
 nabaviti	177	VERB
 krađa	177	NOUN,OTHER
 tvrtku	177	NOUN,OTHER	tvrtka
+kozu	177	NOUN,OTHER	koza
 sindromom	176	NOUN,OTHER	sindrom
 korijen	176	NOUN,OTHER
 herbert	176	PROPER_NOUN
@@ -14101,6 +14218,9 @@ urbane	176	ADJECTIVE	urban
 vaskularne	176	ADJECTIVE	vaskularni
 zločinima	176	NOUN,OTHER	zločin
 članstva	176	NOUN,OTHER	članstvo
+pvo	176	OTHER
+ovk	176	OTHER
+odo	176	NOUN,OTHER	oda
 pravdi	176	NOUN,OTHER	pravda
 junaci	176	NOUN,OTHER	junak
 ispitati	176	VERB
@@ -14583,7 +14703,6 @@ zdrave	170	ADJECTIVE	zdrav
 razumno	170	ADJECTIVE,OTHER	razuman
 socijalista	170	NOUN,OTHER	socijalist
 upao	170	VERB	upasti
-nosu	170	NOUN,OTHER	nos
 olakšanje	170	NOUN,OTHER
 tepih	170	NOUN,OTHER
 izdrži	170	VERB	izdržati
@@ -14826,7 +14945,6 @@ jednostavnije	167	ADJECTIVE,OTHER	jednostavan
 poraziti	167	VERB
 talenta	167	NOUN,OTHER	talenat
 žalosti	167	NOUN,VERB,OTHER	žalost
-sato	167	OTHER
 sremski	167	ADJECTIVE,OTHER
 kutiji	167	NOUN,OTHER	kutija
 novoga	167	ADJECTIVE	nov
@@ -14908,11 +15026,13 @@ zaštićene	166	VERB	zaštititi
 zimu	166	NOUN,OTHER	zima
 kupe	166	NOUN,VERB,OTHER	kup
 suštinski	166	ADJECTIVE,OTHER
+pit	166	VERB	piti
 ruši	166	VERB	rušiti
 tuče	166	NOUN,VERB,OTHER	tući
 inda	166	PROPER_NOUN
 predložiti	166	VERB
 maštu	166	NOUN,OTHER	mašta
+lut	166	OTHER
 obrana	166	NOUN,VERB,ADJECTIVE,OTHER
 znanstveni	166	ADJECTIVE
 jugoistočna	165	ADJECTIVE	jugoistočni
@@ -15070,6 +15190,7 @@ poklona	164	NOUN,OTHER	poklon
 pomisao	164	NOUN,OTHER
 užas	164	NOUN,OTHER
 povijesni	164	ADJECTIVE
+maže	164	VERB	mazati
 dd	163	OTHER
 analizama	163	NOUN,OTHER	analiza
 anders	163	OTHER
@@ -15191,7 +15312,6 @@ pretrage	162	NOUN,OTHER	pretraga
 prijateljem	162	NOUN,OTHER	prijatelj
 privrednog	162	ADJECTIVE	privredni
 prognozu	162	NOUN,OTHER	prognoza
-pvo	162	OTHER
 rasne	162	ADJECTIVE	rasan
 raspoređena	162	VERB,ADJECTIVE	rasporediti
 realnih	162	ADJECTIVE	realan
@@ -15566,12 +15686,11 @@ krštenje	158	NOUN,OTHER
 pretragu	158	NOUN,OTHER	pretraga
 jeftinije	158	ADJECTIVE,OTHER	jeftin
 tamošnje	158	ADJECTIVE,OTHER	tamošnji
-mili	158	VERB,ADJECTIVE	mio
+mili	158	VERB,ADJECTIVE	miti
 policijskoj	158	ADJECTIVE	policijski
 uhvatili	158	VERB	uhvatiti
 zainteresovani	158	VERB,ADJECTIVE
 draža	158	ADJECTIVE	drag
-diše	158	VERB	disati
 strašan	158	ADJECTIVE
 bronzanu	157	ADJECTIVE
 rijetke	157	ADJECTIVE	rijedak
@@ -15630,6 +15749,7 @@ zapovjedništvom	157	NOUN,OTHER	zapovjedništvo
 zastupljene	157	VERB,ADJECTIVE	zastupljen
 štamparija	157	NOUN,OTHER
 stabilno	157	ADJECTIVE,OTHER	stabilan
+oda	157	NOUN,VERB,OTHER
 odlikovao	157	VERB	odlikovati
 ključeve	157	NOUN,OTHER	ključ
 omiljene	157	ADJECTIVE	omiljen
@@ -15911,7 +16031,6 @@ allan	153	PROPER_NOUN
 alternative	153	NOUN,OTHER	alternativa
 berlinskog	153	ADJECTIVE	berlinski
 božiji	153	ADJECTIVE
-daha	153	NOUN,OTHER
 deseti	153	OTHER
 diplomatskih	153	ADJECTIVE	diplomatski
 iu	153	OTHER
@@ -15920,7 +16039,6 @@ julian	153	PROPER_NOUN
 karibima	153	OTHER
 katoličkih	153	ADJECTIVE	katolički
 kolumbiji	153	PROPER_NOUN
-koš	153	NOUN,OTHER
 kraljevskoj	153	ADJECTIVE	kraljevski
 latinska	153	ADJECTIVE	latinski
 ličnu	153	ADJECTIVE	ličan
@@ -16003,7 +16121,6 @@ donošenjem	152	NOUN,OTHER	donošenje
 epa	152	NOUN,OTHER	ep
 evropljani	152	PROPER_NOUN
 file	152	NOUN,OTHER
-graf	152	NOUN,OTHER
 grafičkih	152	ADJECTIVE	grafički
 hlađenja	152	NOUN,OTHER	hlađenje
 irina	152	PROPER_NOUN
@@ -16012,7 +16129,6 @@ italijansku	152	ADJECTIVE	italijanski
 izabrala	152	VERB	izabrati
 koncertne	152	ADJECTIVE	koncertni
 konje	152	NOUN,OTHER	konj
-koza	152	NOUN,OTHER
 muslimansku	152	ADJECTIVE	muslimanski
 naredna	152	ADJECTIVE	naredni
 nošenje	152	NOUN,OTHER
@@ -16521,13 +16637,17 @@ bus	147	NOUN,OTHER
 šefica	147	NOUN,OTHER
 odreći	147	VERB
 tuđe	147	ADJECTIVE,OTHER	tuđ
+ike	147	OTHER
 ramenu	147	NOUN,OTHER	rame
 žrtvi	147	NOUN,OTHER	žrtva
 đurđa	147	PROPER_NOUN
 brus	147	NOUN,OTHER
 postrojbe	147	NOUN,OTHER	postrojba
 tolika	147	OTHER	tolik
+ine	147	ADJECTIVE	in
 poći	147	VERB
+ije	147	OTHER
+ume	147	NOUN,OTHER	um
 osjetljivost	146	NOUN,OTHER
 opisivanje	146	NOUN,OTHER
 vanjskog	146	ADJECTIVE	vanjski
@@ -16650,7 +16770,6 @@ issn	145	OTHER
 izjavili	145	VERB	izjaviti
 izmjenama	145	NOUN,OTHER	izmjena
 jona	145	PROPER_NOUN
-kal	145	NOUN,OTHER
 katoličkoj	145	ADJECTIVE	katolički
 kontroverzna	145	ADJECTIVE	kontroverzan
 krajini	145	NOUN,OTHER	krajina
@@ -16940,7 +17059,6 @@ jevreje	142	PROPER_NOUN
 kiseli	142	VERB,ADJECTIVE	kiseo
 kišne	142	ADJECTIVE	kišni
 konzumiraju	142	VERB	konzumirati
-kos	142	NOUN,OTHER
 lovaca	142	NOUN,OTHER	lovac
 mastersa	142	NOUN,OTHER	masters
 materiju	142	NOUN,OTHER	materija
@@ -17194,6 +17312,7 @@ oprez	140	NOUN,OTHER
 pametne	140	ADJECTIVE	pametan
 postavljati	140	VERB
 pozdravio	140	VERB	pozdraviti
+vesta	140	NOUN,OTHER
 seoba	140	NOUN,OTHER
 telefoni	140	NOUN,OTHER	telefon
 tužbe	140	NOUN,OTHER	tužba
@@ -17211,7 +17330,6 @@ pameti	140	NOUN,OTHER	pamet
 pišem	140	VERB	pisati
 severna	140	ADJECTIVE	severni
 tvojih	140	OTHER
-ume	140	NOUN,OTHER	um
 veruje	140	VERB
 vrednost	140	NOUN,OTHER
 čoveka	140	NOUN,OTHER
@@ -17304,6 +17422,7 @@ obeležje	139	NOUN,OTHER
 pogrešnom	139	ADJECTIVE	pogrešan
 iskušenje	139	NOUN,OTHER
 vatrogasci	139	NOUN,OTHER	vatrogasac
+mojem	139	OTHER
 kur	138	OTHER
 sekvenci	138	NOUN,OTHER	sekvenca
 barcelona	138	PROPER_NOUN
@@ -17390,7 +17509,6 @@ tokovi	138	NOUN,OTHER	tok
 uži	138	ADJECTIVE	uzak
 vuku	138	NOUN,VERB,OTHER	vuk
 štapa	138	NOUN,OTHER	štap
-ina	138	ADJECTIVE	in
 petkom	138	NOUN,OTHER	petak
 pripremili	138	VERB	pripremiti
 vojnički	138	ADJECTIVE
@@ -17477,7 +17595,6 @@ pogoršati	137	VERB
 povuku	137	VERB	povući
 predali	137	VERB	predati
 prekrivene	137	VERB	prekriti
-prime	137	VERB	primiti
 privredi	137	NOUN,OTHER	privreda
 protivljenje	137	NOUN,OTHER
 rajha	137	PROPER_NOUN
@@ -17515,6 +17632,7 @@ krađu	137	NOUN,OTHER	krađa
 pila	137	NOUN,VERB,OTHER	piti
 sobama	137	NOUN,OTHER	soba
 torbu	137	NOUN,OTHER	torba
+prado	137	OTHER
 genoma	136	NOUN,OTHER	genom
 kisikom	136	NOUN,OTHER	kisik
 konjice	136	NOUN,OTHER	konjic
@@ -17594,9 +17712,11 @@ uzbekistan	136	PROPER_NOUN
 zasjedanje	136	NOUN,OTHER
 zimama	136	NOUN,OTHER	zima
 živci	136	NOUN,OTHER	živac
+gripa	136	NOUN,OTHER
 premijeri	136	NOUN,OTHER	premijer
 hara	136	VERB	harati
 školstvo	136	NOUN,OTHER
+luta	136	VERB	lutati
 posjetitelja	136	NOUN,OTHER	posjetitelj
 genije	136	NOUN,OTHER
 maksima	136	NOUN,OTHER
@@ -17609,7 +17729,7 @@ novaca	136	NOUN,OTHER	novac
 odbaci	136	VERB	odbaciti
 zovem	136	VERB	zvati
 skine	136	VERB	skinuti
-kor	136	NOUN,OTHER
+pura	136	NOUN,OTHER
 pregledaču	135	NOUN,OTHER	pregledač
 približan	135	ADJECTIVE
 kanton	135	NOUN,OTHER
@@ -17817,6 +17937,7 @@ smeća	134	NOUN,OTHER	smeće
 sudjelovalo	134	VERB	sudjelovati
 događalo	134	VERB	događati
 jeo	134	VERB	jesti
+vrli	134	ADJECTIVE
 ekspresije	133	NOUN,OTHER	ekspresija
 kičmenjaka	133	OTHER
 manchester	133	PROPER_NOUN
@@ -17905,6 +18026,7 @@ zvati	133	VERB
 krenete	133	VERB	krenuti
 kupujete	133	VERB	kupovati
 živanović	133	OTHER
+tara	133	NOUN,OTHER
 lošije	133	ADJECTIVE,OTHER	loš
 jugoslovenskoj	133	ADJECTIVE	jugoslovenski
 kamerama	133	NOUN,OTHER	kamera
@@ -18023,6 +18145,7 @@ kazalištu	132	NOUN,OTHER	kazalište
 mitropolija	132	NOUN,OTHER	mitropolije
 mobilnog	132	ADJECTIVE	mobilan
 jahanje	132	NOUN,OTHER
+rilm	132	OTHER
 zanimaju	132	VERB	zanimati
 lani	132	OTHER
 bošnjačkog	131	ADJECTIVE	bošnjački
@@ -18235,7 +18358,6 @@ vraćam	130	VERB	vraćati
 ponosno	130	OTHER
 pustili	130	VERB	pustiti
 zakazano	130	VERB,ADJECTIVE,OTHER	zakazati
-bil	130	OTHER
 brate	130	NOUN,VERB,OTHER	brat
 glazbu	130	NOUN,OTHER	glazba
 imajte	130	VERB	imati
@@ -18354,7 +18476,6 @@ zatvorenom	129	VERB,ADJECTIVE	zatvoriti
 špansko	129	ADJECTIVE	španski
 štampanje	129	NOUN,OTHER
 žalbe	129	NOUN,OTHER	žalba
-oda	129	NOUN,VERB,OTHER
 pari	129	NOUN,VERB,OTHER	para
 planiran	129	VERB,ADJECTIVE	planirati
 planirani	129	VERB,ADJECTIVE	planirati
@@ -18581,6 +18702,7 @@ zatvorenici	127	NOUN,OTHER	zatvorenik
 životna	127	ADJECTIVE	životan
 saznajte	127	VERB	saznati
 dan-danas	127	OTHER
+osom	127	NOUN,OTHER	osa
 lađa	127	NOUN,OTHER
 mateja	127	PROPER_NOUN
 uživanje	127	NOUN,OTHER
@@ -19067,6 +19189,7 @@ isplatu	123	NOUN,OTHER	isplata
 uglednog	123	ADJECTIVE	ugledan
 poruci	123	NOUN,OTHER	poruka
 naprosto	123	OTHER
+gladni	123	ADJECTIVE	gladan
 stabljike	122	NOUN,OTHER	stabljika
 freud	122	PROPER_NOUN
 ravnoteži	122	NOUN,OTHER	ravnoteža
@@ -19402,6 +19525,7 @@ tetovaže	120	NOUN,OTHER	tetovaža
 točno	120	ADJECTIVE,OTHER	točan
 vašim	120	OTHER
 čekam	120	VERB	čekati
+sege	120	OTHER
 sisačko	120	ADJECTIVE	sisački
 općem	119	ADJECTIVE	opći
 topom	119	NOUN,OTHER	top
@@ -19676,7 +19800,6 @@ pilule	118	NOUN,OTHER	pilula
 promatra	118	VERB	promatrati
 učili	118	VERB	učiti
 užica	118	VERB
-koka	118	NOUN,OTHER
 stradanje	118	NOUN,OTHER
 iskrenost	118	NOUN,OTHER
 skoči	118	VERB	skočiti
@@ -20036,6 +20159,7 @@ stevo	115	PROPER_NOUN
 ub	115	OTHER
 zaječar	115	PROPER_NOUN
 obrt	115	NOUN,OTHER
+svoji	115	OTHER
 kupci	115	NOUN,OTHER	kupac
 casino	115	NOUN,OTHER
 mošti	115	NOUN,OTHER
@@ -20047,6 +20171,7 @@ laptop	115	NOUN,OTHER
 poštovani	115	VERB	poštovati
 gledaj	115	VERB
 mesne	115	ADJECTIVE	mesni
+sviju	115	VERB,OTHER	sviti
 ugasi	115	VERB	ugasiti
 božja	115	ADJECTIVE	božji
 dolazimo	115	VERB	dolaziti
@@ -20113,7 +20238,6 @@ katedri	114	NOUN,OTHER	katedra
 kisela	114	ADJECTIVE	kiseo
 kolonijalnog	114	ADJECTIVE	kolonijalan
 konzumira	114	VERB	konzumirati
-koze	114	NOUN,OTHER	koza
 locirana	114	VERB	locirati
 magistrirala	114	VERB
 maniru	114	NOUN,OTHER	manira
@@ -20198,6 +20322,7 @@ terzić	114	PROPER_NOUN
 mitić	114	PROPER_NOUN
 završite	114	VERB	završiti
 fenomenalno	114	ADJECTIVE,OTHER	fenomenalan
+fas	114	OTHER
 policijskom	114	ADJECTIVE	policijski
 opštim	114	VERB,ADJECTIVE
 nepravedno	114	ADJECTIVE,OTHER	nepravedan
@@ -20214,7 +20339,9 @@ ljubimac	114	NOUN,OTHER
 plažu	114	NOUN,OTHER	plaža
 povrh	114	PREPOSITION
 stožera	114	NOUN,OTHER	stožer
+veste	114	NOUN,OTHER	vesta
 žuri	114	VERB	žuriti
+vad	114	OTHER
 gelo	113	OTHER
 hemisferi	113	NOUN,OTHER	hemisfera
 rastvoru	113	NOUN,OTHER	rastvor
@@ -20330,18 +20457,19 @@ zvano	113	VERB,ADJECTIVE,OTHER	zvati
 veran	113	ADJECTIVE
 pametnije	113	ADJECTIVE,OTHER	pametan
 pokažem	113	VERB	pokazati
+neue	113	OTHER
 kotoru	113	PROPER_NOUN
 mladeži	113	NOUN,OTHER	mladež
 koštalo	113	VERB	koštati
 kradu	113	VERB	krasti
 oaza	113	NOUN,OTHER
-misu	113	NOUN,OTHER	misa
 garaže	113	NOUN,OTHER	garaža
 nevine	113	ADJECTIVE	nevin
 znanstvenih	113	ADJECTIVE
 platila	113	VERB	platiti
 poželi	113	VERB	poželjeti
 sude	113	VERB	suditi
+sbih	113	OTHER
 aktivacije	112	NOUN,OTHER	aktivacija
 primata	112	NOUN,OTHER	primat
 varirati	112	VERB
@@ -20359,7 +20487,6 @@ kontra	112	PREPOSITION
 lazarevića	112	OTHER
 lester	112	PROPER_NOUN
 mimi	112	PROPER_NOUN
-ovk	112	OTHER
 sedeti	112	VERB
 slavoljub	112	PROPER_NOUN
 titl	112	NOUN,OTHER
@@ -20754,6 +20881,7 @@ legat	110	NOUN,OTHER
 srećko	110	NOUN,OTHER	srećka
 hvali	110	VERB	hvaliti
 prošlom	110	ADJECTIVE	prošli
+matta	110	OTHER
 dragutina	110	PROPER_NOUN
 krštenja	110	NOUN,OTHER	krštenje
 priključi	110	VERB	priključiti
@@ -21029,6 +21157,7 @@ potrudite	108	VERB	potruditi
 priznam	108	VERB	priznati
 banjaluka	108	PROPER_NOUN
 upoznamo	108	VERB	upoznati
+bremena	108	NOUN,OTHER	breme
 pripadamo	108	VERB	pripadati
 napunio	108	VERB	napuniti
 plamenu	108	NOUN,ADJECTIVE,OTHER	plamen
@@ -21203,6 +21332,7 @@ semestra	107	NOUN,OTHER	semestar
 najbitnije	107	ADJECTIVE,OTHER	bitan
 urbanistički	107	ADJECTIVE
 okupu	107	NOUN,OTHER	okup
+područna	107	ADJECTIVE	područni
 poniženje	107	NOUN,OTHER
 kolača	107	NOUN,OTHER	kolač
 trenuci	107	NOUN,OTHER	trenutak
@@ -21458,7 +21588,6 @@ transportnih	105	ADJECTIVE	transportni
 vegasa	105	OTHER
 vidjevši	105	VERB	vidjeti
 vidom	105	NOUN,OTHER	vid
-vili	105	NOUN,VERB,OTHER	viti
 vitezu	105	NOUN,OTHER	vitez
 vlakno	105	NOUN,OTHER
 vlastela	105	NOUN,OTHER
@@ -21483,7 +21612,6 @@ germana	105	PROPER_NOUN
 huan	105	OTHER
 lampa	105	NOUN,OTHER
 mae	105	OTHER
-oce	105	NOUN,OTHER	otac
 oro	105	NOUN,OTHER
 pamela	105	PROPER_NOUN
 patike	105	NOUN,OTHER	patika
@@ -21516,6 +21644,7 @@ otpočeli	105	VERB	otpočeti
 saslušanja	105	NOUN,OTHER	saslušanje
 spasenje	105	NOUN,OTHER
 užasa	105	NOUN,OTHER	užas
+peg	105	OTHER
 tečaj	105	NOUN,OTHER
 travanj	105	NOUN,OTHER
 izgledali	105	VERB	izgledati
@@ -21527,7 +21656,6 @@ isplata	105	NOUN,OTHER
 kaj	105	VERB
 pristojan	105	VERB,ADJECTIVE
 vesti	105	NOUN,VERB,OTHER
-alo	105	NOUN,OTHER	ala
 besmisleno	105	ADJECTIVE,OTHER	besmislen
 blagoslovi	105	NOUN,VERB,OTHER	blagoslov
 blagoslovio	105	VERB	blagosloviti
@@ -21557,6 +21685,7 @@ zaboravila	105	VERB	zaboraviti
 zbilja	105	NOUN,OTHER
 časnika	105	NOUN,OTHER	časnik
 čestitke	105	NOUN,OTHER	čestitka
+krali	105	VERB	krasti
 nervnom	104	ADJECTIVE	nervni
 uključenih	104	VERB,ADJECTIVE	uključiti
 bitki	104	NOUN,OTHER	bitka
@@ -21669,7 +21798,6 @@ spoznaja	104	NOUN,OTHER
 sprečavanju	104	NOUN,OTHER	sprečavanje
 svijetla	104	ADJECTIVE	svijetao
 tanak	104	ADJECTIVE
-tara	104	NOUN,OTHER
 trećini	104	NOUN,OTHER	trećina
 trske	104	NOUN,OTHER	trska
 ubijene	104	VERB,ADJECTIVE	ubiti
@@ -21709,11 +21837,14 @@ ustaje	104	VERB	ustajati
 anđele	104	NOUN,OTHER	anđeo
 stefanu	104	PROPER_NOUN
 njezini	104	OTHER
+usto	104	OTHER
 skromni	104	ADJECTIVE	skroman
 starica	104	NOUN,OTHER
 razmišljali	104	VERB	razmišljati
 njezinim	104	OTHER
 bački	104	ADJECTIVE,OTHER
+bule	104	NOUN,OTHER	bula
+bole	104	VERB	bosti
 receptori	103	NOUN,OTHER	receptor
 ćelijskih	103	ADJECTIVE	ćelijski
 atomi	103	NOUN,OTHER	atom
@@ -21726,12 +21857,10 @@ malezije	103	PROPER_NOUN
 izdan	103	VERB,ADJECTIVE	izdati
 jajca	103	NOUN,OTHER	jajce
 plijena	103	NOUN,OTHER	plijen
-jod	103	NOUN,OTHER
 alergije	103	NOUN,OTHER	alergija
 banane	103	NOUN,OTHER	banana
 bedem	103	NOUN,OTHER
 bolesnici	103	NOUN,OTHER	bolesnik
-brada	103	NOUN,OTHER
 crtanje	103	NOUN,OTHER
 dalj	103	NOUN,OTHER
 daljine	103	NOUN,OTHER	daljina
@@ -22285,8 +22414,11 @@ zavodu	101	NOUN,OTHER	zavod
 zubima	101	NOUN,OTHER	zub
 šahovskog	101	ADJECTIVE	šahovski
 šeme	101	NOUN,OTHER	šema
+maha	101	NOUN,OTHER	mah
+dvojim	101	NOUN,OTHER	dvoje
 nemo	101	ADJECTIVE,OTHER	nem
 batina	101	NOUN,VERB,OTHER
+haja	101	OTHER
 vrtić	101	NOUN,OTHER
 povijesno	101	ADJECTIVE,OTHER	povijesni
 razbila	101	VERB	razbiti
@@ -22299,6 +22431,7 @@ predugo	101	ADJECTIVE	predug
 peče	101	VERB	peći
 joga	101	NOUN,OTHER
 doktoru	101	NOUN,OTHER	doktor
+kaja	101	OTHER
 štedi	101	VERB	štedjeti
 plačem	101	NOUN,VERB,OTHER	plakati
 sladoled	101	NOUN,OTHER
@@ -22460,7 +22593,6 @@ zauzet	100	VERB	zauzeti
 zavjera	100	NOUN,OTHER
 žirafa	100	NOUN,OTHER
 tami	100	NOUN,OTHER	tama
-zi	100	OTHER
 antologije	100	NOUN,OTHER	antologija
 iznenađuje	100	VERB	iznenađivati
 klupu	100	NOUN,OTHER	klupa
@@ -22484,6 +22616,7 @@ slatkiša	100	NOUN,OTHER	slatkiš
 pička	100	NOUN,OTHER
 isplatiti	100	VERB
 beskrajno	100	ADJECTIVE,OTHER	beskrajan
+ramo	100	OTHER
 gospode	100	NOUN,OTHER	gospodin
 veru	100	NOUN,VERB,OTHER	vera
 braćo	100	NOUN,OTHER	braća
@@ -22662,6 +22795,7 @@ olovka	99	NOUN,OTHER
 poklonila	99	VERB	pokloniti
 tekstilne	99	ADJECTIVE
 đure	99	PROPER_NOUN
+janje	99	NOUN,OTHER
 izbornik	99	NOUN,OTHER
 parohije	99	NOUN,OTHER	parohija
 sram	99	NOUN,OTHER
@@ -22710,7 +22844,6 @@ domaćoj	98	ADJECTIVE	domaći
 dozi	98	NOUN,OTHER	doza
 drniš	98	PROPER_NOUN
 dubrovačkom	98	ADJECTIVE	dubrovački
-duo	98	NOUN,OTHER
 engleza	98	NOUN,OTHER	englez
 finsku	98	ADJECTIVE	finski
 fokusiran	98	VERB	fokusirati
@@ -23011,7 +23144,9 @@ zvuku	97	NOUN,OTHER	zvuk
 žestoki	97	ADJECTIVE	žestok
 meka	97	NOUN,ADJECTIVE,OTHER	mek
 nela	97	PROPER_NOUN
+ivom	97	NOUN,OTHER	iva
 dragulj	97	NOUN,OTHER
+kraji	97	OTHER
 indijance	97	NOUN,OTHER	indijanac
 ležala	97	VERB	ležati
 izmislili	97	VERB	izmisliti
@@ -23022,7 +23157,6 @@ prepuna	97	ADJECTIVE	prepun
 slavnim	97	ADJECTIVE	slavan
 vratar	97	NOUN,OTHER
 aut	97	NOUN,OTHER
-usto	97	OTHER
 seosko	97	ADJECTIVE	seoski
 uzmimo	97	VERB	uzeti
 kvartu	97	NOUN,OTHER	kvart
@@ -23030,9 +23164,12 @@ ukrali	97	VERB	ukrasti
 mafija	97	NOUN,OTHER
 tinejdžeri	97	NOUN,OTHER	tinejdžer
 jastuk	97	NOUN,OTHER
+mota	97	NOUN,VERB,OTHER	moto
+njuh	97	NOUN,OTHER
 tuku	97	VERB	tući
 usamljen	97	ADJECTIVE
 šeta	97	VERB	šetati
+živoga	97	ADJECTIVE	živ
 inhibira	96	VERB	inhibirati
 lg	96	OTHER
 nogometno	96	ADJECTIVE,OTHER	nogometni
@@ -23198,6 +23335,7 @@ zum	96	NOUN,OTHER
 čuvao	96	VERB	čuvati
 škrge	96	NOUN,OTHER	škrga
 šut	96	NOUN,OTHER
+tik	96	NOUN,OTHER
 crn	96	ADJECTIVE
 liberali	96	NOUN,OTHER	liberal
 blic	96	NOUN,OTHER
@@ -23367,6 +23505,7 @@ daljini	95	NOUN,OTHER	daljina
 petnaestak	95	OTHER
 postupa	95	VERB	postupati
 riznica	95	NOUN,OTHER
+područne	95	ADJECTIVE	područni
 tragediji	95	NOUN,OTHER	tragedija
 zbunjeni	95	VERB	zbuniti
 kapiji	95	NOUN,OTHER	kapija
@@ -23747,6 +23886,7 @@ poljoprivredno	93	ADJECTIVE,OTHER	poljoprivredni
 proračuna	93	NOUN,OTHER	proračun
 spoji	93	VERB	spojiti
 vrijedno	93	ADJECTIVE,OTHER	vrijedan
+bode	93	VERB	bosti
 ijednog	93	OTHER
 malobrojni	93	ADJECTIVE	malobrojan
 puškama	93	NOUN,OTHER	puška
@@ -23922,7 +24062,6 @@ tamara	92	PROPER_NOUN
 teta	92	NOUN,OTHER
 tibet	92	PROPER_NOUN
 tonove	92	NOUN,OTHER	ton
-tora	92	NOUN,OTHER	tor
 tribina	92	NOUN,OTHER
 tvrdo	92	ADJECTIVE,OTHER	tvrd
 uhapšena	92	VERB,ADJECTIVE	uhapsiti
@@ -23966,6 +24105,7 @@ zarad	92	PREPOSITION
 izdaleka	92	OTHER
 stavimo	92	VERB	staviti
 žaliti	92	VERB
+jaguara	92	NOUN,OTHER	jaguar
 iskazivano	91	VERB	iskazivati
 promjera	91	NOUN,OTHER	promjer
 metil	91	NOUN,OTHER
@@ -23983,7 +24123,6 @@ eko	91	OTHER
 grip	91	NOUN,OTHER
 jat	91	OTHER
 jovo	91	NOUN,OTHER	jova
-kak	91	OTHER
 laza	91	OTHER
 monti	91	PROPER_NOUN
 nino	91	PROPER_NOUN
@@ -24203,7 +24342,6 @@ karakterističnog	90	ADJECTIVE	karakterističan
 kasniju	90	ADJECTIVE	kasan
 klasičan	90	ADJECTIVE
 kombinovana	90	VERB
-komu	90	NOUN,OTHER	koma
 konstitutivni	90	ADJECTIVE	konstitutivan
 kontrabas	90	NOUN,OTHER
 korisničkog	90	ADJECTIVE	korisnički
@@ -24282,7 +24420,6 @@ ukinute	90	VERB	ukinuti
 unutarnje	90	ADJECTIVE,OTHER	unutarnji
 valter	90	PROPER_NOUN
 varoši	90	NOUN,OTHER	varoš
-vez	90	NOUN,OTHER
 vjeran	90	ADJECTIVE
 vječni	90	ADJECTIVE	vječan
 vrativši	90	VERB	vratiti
@@ -24317,6 +24454,7 @@ stanara	90	NOUN,OTHER	stanar
 sudjelovale	90	VERB	sudjelovati
 vjerojatnost	90	NOUN,OTHER
 biznisu	90	OTHER
+gracu	90	NOUN,OTHER	gradac
 ljute	90	VERB,ADJECTIVE	ljut
 nepoštovanje	90	NOUN,OTHER
 prepusti	90	VERB,ADJECTIVE	prepustiti
@@ -24326,14 +24464,15 @@ dogovori	90	NOUN,VERB,OTHER	dogovor
 sretnu	90	VERB,ADJECTIVE	sresti
 ispričati	90	VERB
 potrošiti	90	VERB
+razboj	90	NOUN,OTHER
 ručku	90	NOUN,OTHER	ručak
 uporan	90	ADJECTIVE
 naporan	90	ADJECTIVE
 pecivo	90	NOUN,OTHER
 zvuke	90	NOUN,OTHER	zvuk
 spasitelj	90	NOUN,OTHER
+grafu	90	NOUN,OTHER	graf
 belom	90	PROPER_NOUN
-damo	90	VERB	dati
 dete	90	VERB	dati
 dočekati	90	VERB
 glupo	90	ADJECTIVE,OTHER	glup
@@ -24372,7 +24511,6 @@ naučim	89	VERB	naučiti
 anđelesu	89	OTHER
 bart	89	PROPER_NOUN
 bd	89	OTHER
-bej	89	OTHER
 blagoje	89	PROPER_NOUN
 ginger	89	OTHER
 jovanka	89	PROPER_NOUN
@@ -24540,6 +24678,7 @@ košulju	89	NOUN,OTHER	košulja
 padao	89	VERB	padati
 udarila	89	VERB	udariti
 persijski	89	ADJECTIVE,OTHER
+hula	89	NOUN,OTHER
 okrenu	89	VERB	okrenuti
 provala	89	NOUN,OTHER
 spavali	89	VERB	spavati
@@ -24712,6 +24851,7 @@ znacima	88	NOUN,OTHER	znak
 šator	88	NOUN,OTHER
 organizovano	88	VERB,ADJECTIVE,OTHER
 milojević	88	OTHER
+broma	88	NOUN,OTHER	brom
 predostrožnosti	88	NOUN,OTHER	predostrožnost
 silvio	88	PROPER_NOUN
 trajekt	88	NOUN,OTHER
@@ -24738,7 +24878,6 @@ njezinih	88	OTHER
 ubijao	88	VERB	ubijati
 apostoli	88	NOUN,OTHER	apostol
 izbace	88	VERB	izbaciti
-obi	88	VERB	obiti
 savršenom	88	ADJECTIVE	savršen
 drugove	88	NOUN,OTHER
 ispriča	88	VERB	ispričati
@@ -25039,7 +25178,6 @@ dodatku	86	NOUN,OTHER	dodatak
 doktorske	86	ADJECTIVE	doktorski
 domom	86	NOUN,OTHER	dom
 donoseći	86	VERB	donositi
-doo	86	OTHER
 dostignućima	86	NOUN,OTHER	dostignuće
 drvenog	86	ADJECTIVE	drven
 drvenu	86	ADJECTIVE	drven
@@ -25137,7 +25275,7 @@ restauracija	86	NOUN,OTHER
 roditeljske	86	ADJECTIVE	roditeljski
 rokenrol	86	NOUN,OTHER
 rozete	86	NOUN,OTHER	rozeta
-sage	86	NOUN,OTHER	sag
+sage	86	NOUN,OTHER	saga
 saobraćajnica	86	NOUN,OTHER
 sastave	86	NOUN,VERB,OTHER	sastav
 savladati	86	VERB
@@ -25174,7 +25312,10 @@ zaštićenog	86	VERB	zaštititi
 željezna	86	ADJECTIVE
 pljuju	86	VERB	pljuvati
 pomažemo	86	VERB	pomagati
+nod	86	OTHER
+nlr	86	OTHER
 tod	86	OTHER
+gpr	86	OTHER
 bolne	86	ADJECTIVE	bolan
 heroje	86	NOUN,OTHER	heroj
 okretati	86	VERB
@@ -25196,7 +25337,9 @@ pokupio	86	VERB	pokupiti
 bikini	86	NOUN,OTHER
 terasi	86	NOUN,OTHER	terasa
 zdravu	86	ADJECTIVE	zdrav
+nav	86	OTHER
 đaka	86	NOUN,OTHER	đak
+nar	86	NOUN,OTHER
 uniforma	86	NOUN,OTHER
 zapaljenja	86	NOUN,OTHER	zapaljenje
 ružne	86	ADJECTIVE	ružan
@@ -25230,6 +25373,7 @@ uzrokovani	85	VERB	uzrokovati
 konstante	85	NOUN,OTHER	konstanta
 rasprostranjene	85	VERB	rasprostraniti
 kulina	85	ADJECTIVE	kulin
+fad	85	OTHER
 razgovaram	85	VERB	razgovarati
 abe	85	PROPER_NOUN
 dajana	85	PROPER_NOUN
@@ -25286,7 +25430,6 @@ izraženu	85	VERB	izraziti
 izuzetna	85	ADJECTIVE	izuzetan
 klanac	85	NOUN,OTHER
 kolegom	85	NOUN,OTHER	kolega
-koma	85	NOUN,OTHER
 koracima	85	NOUN,OTHER	korak
 korijenima	85	NOUN,OTHER	korijen
 korozije	85	NOUN,OTHER	korozija
@@ -25387,11 +25530,13 @@ zvonko	85	ADJECTIVE,OTHER	zvonak
 šumskog	85	ADJECTIVE	šumski
 kuvati	85	VERB
 dužnosnika	85	NOUN,OTHER	dužnosnik
+gad	85	NOUN,OTHER
 parcela	85	NOUN,OTHER
 pomiri	85	VERB	pomiriti
 štale	85	NOUN,OTHER	štala
 priključiti	85	VERB
 guraju	85	VERB	gurati
+rae	85	OTHER
 raspoloženi	85	VERB,ADJECTIVE	raspoložen
 palanke	85	NOUN,OTHER	palanka
 pauzi	85	NOUN,OTHER	pauza
@@ -25487,7 +25632,6 @@ arheologiju	84	NOUN,OTHER	arheologija
 autobusi	84	NOUN,OTHER	autobus
 bauk	84	OTHER
 beogradsko	84	ADJECTIVE	beogradski
-bika	84	NOUN,OTHER	bik
 bolovi	84	NOUN,OTHER	bol
 božo	84	PROPER_NOUN
 brando	84	OTHER
@@ -26057,15 +26201,22 @@ zovemo	82	VERB	zvati
 školom	82	NOUN,OTHER	škola
 živce	82	NOUN,OTHER	živac
 šaljemo	82	VERB	slati
+rag	82	OTHER
+juha	82	NOUN,OTHER
 mani	82	NOUN,VERB,OTHER	mana
 nesposobni	82	ADJECTIVE	nesposoban
 zakazan	82	VERB,ADJECTIVE	zakazati
+gat	82	NOUN,OTHER
 izaslanstvo	82	NOUN,OTHER
+tat	82	NOUN,OTHER
+jom	82	OTHER
 plaču	82	NOUN,VERB,OTHER	plakati
 veličanstva	82	NOUN,OTHER	veličanstvo
 sjajnog	82	ADJECTIVE	sjajan
 gužvi	82	NOUN,OTHER	gužva
 invalid	82	NOUN,OTHER
+raz	82	NOUN,OTHER
+rar	82	OTHER
 kesu	82	NOUN,OTHER	kesa
 pojeo	82	VERB	pojesti
 zgodan	82	ADJECTIVE
@@ -26073,8 +26224,10 @@ pripravnosti	82	NOUN,OTHER	pripravnost
 pusta	82	VERB,ADJECTIVE	pust
 otadžbini	82	NOUN,OTHER	otadžbina
 masaža	82	NOUN,OTHER
+muna	82	OTHER
 omiljenu	82	ADJECTIVE	omiljen
 glupi	82	ADJECTIVE	glup
+noj	82	NOUN,OTHER
 skrining	81	NOUN,OTHER
 strukturno	81	ADJECTIVE,OTHER	strukturni
 sevdalinke	81	NOUN,OTHER	sevdalinka
@@ -26092,7 +26245,6 @@ mliječni	81	ADJECTIVE
 kardiovaskularnih	81	ADJECTIVE
 alfredo	81	OTHER
 alison	81	PROPER_NOUN
-dil	81	NOUN,OTHER
 dositej	81	OTHER
 džin	81	NOUN,OTHER
 emilio	81	PROPER_NOUN
@@ -26166,14 +26318,12 @@ nataliteta	81	NOUN,OTHER	natalitet
 nemire	81	NOUN,OTHER	nemir
 obložene	81	VERB	obložiti
 odbačen	81	VERB	odbaciti
-odo	81	NOUN,OTHER	oda
 ojačana	81	VERB	ojačati
 okosnica	81	NOUN,OTHER
 opekotine	81	NOUN,OTHER	opekotina
 organu	81	NOUN,OTHER	organ
 otmice	81	NOUN,OTHER	otmica
 oštećenjima	81	NOUN,OTHER	oštećenje
-pit	81	VERB	piti
 plesni	81	ADJECTIVE
 poduhvata	81	NOUN,OTHER	poduhvat
 poletio	81	VERB	poletjeti
@@ -26237,6 +26387,7 @@ jarko	81	ADJECTIVE,OTHER	jarki
 ninković	81	OTHER
 porazi	81	NOUN,VERB,OTHER	poraz
 složeno	81	VERB,ADJECTIVE,OTHER	složen
+sato	81	OTHER
 sari	81	NOUN,OTHER	sara
 gušter	81	NOUN,OTHER
 nametne	81	VERB	nametnuti
@@ -26244,6 +26395,7 @@ rajić	81	PROPER_NOUN
 zlim	81	ADJECTIVE	zao
 izgradimo	81	VERB	izgraditi
 zavodi	81	NOUN,VERB,OTHER	zavod
+druza	81	OTHER
 osuši	81	VERB	osušiti
 amateri	81	NOUN,OTHER	amater
 nabavio	81	VERB	nabaviti
@@ -26254,7 +26406,6 @@ sedmoro	81	OTHER
 vele	81	VERB	veli
 donaciju	81	NOUN,OTHER	donacija
 onamo	81	OTHER
-sviju	81	VERB,OTHER	sviti
 carigradske	81	ADJECTIVE	carigradski
 likvidaciju	81	NOUN,OTHER	likvidacija
 sudiji	81	NOUN,OTHER	sudija
@@ -26263,6 +26414,8 @@ spasu	81	NOUN,OTHER	spas
 muče	81	VERB	mučiti
 slagalice	81	NOUN,OTHER	slagalica
 dobrotu	81	NOUN,OTHER	dobrota
+sagi	81	NOUN,OTHER	saga
+mojeg	81	OTHER
 molekulska	80	ADJECTIVE	molekulski
 biatlonac	80	NOUN,OTHER
 eliptična	80	ADJECTIVE	eliptičan
@@ -26308,7 +26461,6 @@ blair	80	PROPER_NOUN
 blokiran	80	VERB	blokirati
 boku	80	NOUN,OTHER	bok
 brašna	80	NOUN,OTHER	brašno
-dans	80	OTHER
 doživi	80	VERB	doživjeti
 drač	80	NOUN,OTHER
 društvom	80	NOUN,OTHER	društvo
@@ -26514,7 +26666,6 @@ glazba	80	NOUN,OTHER
 gledate	80	VERB	gledati
 goni	80	VERB	goniti
 iznenadilo	80	VERB	iznenaditi
-jao	80	OTHER
 kažeš	80	VERB	kazati
 kolovozu	80	NOUN,OTHER	kolovoz
 kremu	80	NOUN,OTHER	krema
@@ -26675,7 +26826,6 @@ stražnjoj	79	ADJECTIVE	stražnji
 strme	79	ADJECTIVE	strm
 stvore	79	VERB	stvoriti
 takozvanim	79	ADJECTIVE	takozvani
-tam	79	OTHER
 traktat	79	NOUN,OTHER
 ubacio	79	VERB	ubaciti
 ukrasnih	79	ADJECTIVE	ukrasni
@@ -26707,6 +26857,8 @@ proizvodimo	79	VERB	proizvoditi
 sanda	79	PROPER_NOUN
 podnijet	79	VERB	podnijeti
 rumuniju	79	OTHER
+veljka	79	OTHER
+čeha	79	NOUN,OTHER	čeh
 danice	79	PROPER_NOUN
 juniora	79	NOUN,OTHER	junior
 ranjene	79	VERB	raniti
@@ -26950,6 +27102,8 @@ duguju	78	VERB	dugovati
 napravilo	78	VERB	napraviti
 poprave	78	VERB	popraviti
 pičke	78	NOUN,OTHER	pička
+jove	78	NOUN,OTHER	jova
+hove	78	OTHER
 skupili	78	VERB	skupiti
 eda	78	PROPER_NOUN
 obukao	78	VERB	obući
@@ -27127,6 +27281,7 @@ zracima	77	NOUN,OTHER	zrak
 župu	77	NOUN,OTHER	župa
 pozovite	77	VERB	pozvati
 palermo	77	PROPER_NOUN
+dova	77	NOUN,OTHER
 smi	77	OTHER
 tele	77	NOUN,VERB,OTHER
 spavala	77	NOUN,VERB,OTHER	spavati
@@ -27136,6 +27291,8 @@ tajnoj	77	ADJECTIVE	tajan
 optužuju	77	VERB	optuživati
 uložila	77	VERB	uložiti
 nevin	77	ADJECTIVE
+sno	77	OTHER
+doha	77	OTHER
 drugovima	77	NOUN,OTHER	drug
 obave	77	VERB	obaviti
 poslušao	77	VERB	poslušati
@@ -27143,6 +27300,7 @@ riječke	77	ADJECTIVE	riječki
 teolozi	77	NOUN,OTHER	teolog
 kupce	77	NOUN,OTHER	kupac
 lifta	77	NOUN,OTHER	lift
+ivu	77	NOUN,OTHER	iva
 sisa	77	NOUN,VERB,OTHER
 spektakl	77	NOUN,OTHER
 ustanicima	77	NOUN,OTHER	ustanik
@@ -27163,9 +27321,11 @@ glede	77	PREPOSITION
 iznajmljivanje	77	NOUN,OTHER
 stid	77	NOUN,OTHER
 vidiku	77	NOUN,OTHER	vidik
+doga	77	NOUN,OTHER
 pozdrava	77	NOUN,OTHER	pozdrav
 popio	77	VERB	popiti
 crnogorcima	77	PROPER_NOUN
+emo	77	NOUN,OTHER
 anno	76	OTHER
 domini	76	NOUN,OTHER	domina
 receptor	76	NOUN,OTHER
@@ -27388,6 +27548,7 @@ mašti	76	NOUN,OTHER	mašta
 ondašnje	76	ADJECTIVE,OTHER	ondašnji
 pogine	76	VERB	poginuti
 noktima	76	NOUN,OTHER	nokat
+duela	76	NOUN,OTHER	duel
 otomanske	76	ADJECTIVE	otomanski
 ubi	76	VERB	ubiti
 misi	76	NOUN,OTHER	misa
@@ -27582,6 +27743,7 @@ slažete	75	VERB	slagati
 poželite	75	VERB	poželjeti
 dozvolom	75	NOUN,OTHER	dozvola
 torture	75	NOUN,OTHER	tortura
+goku	75	OTHER
 gradonačelnici	75	NOUN,OTHER	gradonačelnik
 kuku	75	NOUN,OTHER	kuk
 naum	75	NOUN,OTHER
@@ -27611,7 +27773,6 @@ hrišćanskom	75	ADJECTIVE	hrišćanski
 izložiti	75	VERB
 carevima	75	NOUN,OTHER	car
 otkrivenje	75	NOUN,OTHER
-nar	75	NOUN,OTHER
 odvedu	75	VERB	odvesti
 minimalnoj	75	ADJECTIVE	minimalan
 tamnicu	75	NOUN,OTHER	tamnica
@@ -27633,7 +27794,6 @@ detinjstva	75	NOUN,OTHER
 devojke	75	NOUN,OTHER
 divni	75	ADJECTIVE	divan
 frizura	75	NOUN,OTHER
-gladni	75	ADJECTIVE	gladan
 glup	75	ADJECTIVE
 hns	75	PROPER_NOUN
 izvadi	75	VERB	izvaditi
@@ -27914,6 +28074,7 @@ izgubite	74	VERB	izgubiti
 stvorimo	74	VERB	stvoriti
 bioskopima	74	NOUN,OTHER
 srpkinja	74	NOUN,OTHER
+cvijetu	74	NOUN,OTHER	cvijet
 bilić	74	PROPER_NOUN
 dragu	74	NOUN,ADJECTIVE,OTHER	drag
 vruć	74	ADJECTIVE
@@ -28009,7 +28170,6 @@ liv	73	NOUN,OTHER
 ljuta	73	ADJECTIVE	ljut
 logično	73	ADJECTIVE,OTHER	logičan
 londonskoj	73	ADJECTIVE	londonski
-maha	73	NOUN,OTHER	mah
 marple	73	OTHER
 mirković	73	PROPER_NOUN
 mlađoj	73	ADJECTIVE	mlad
@@ -28181,6 +28341,7 @@ nevidljiv	73	ADJECTIVE
 velikoga	73	ADJECTIVE
 nevjerojatno	73	ADJECTIVE,OTHER	nevjerojatan
 obiteljska	73	ADJECTIVE	obiteljski
+jadno	73	ADJECTIVE,OTHER	jadan
 ekspresija	72	NOUN,OTHER
 magnitude	72	NOUN,OTHER	magnituda
 primjerci	72	NOUN,OTHER	primjerak
@@ -28427,7 +28588,6 @@ ničemu	72	OTHER
 razgovorom	72	NOUN,OTHER	razgovor
 sanjaju	72	VERB	sanjati
 podsjetiti	72	VERB
-bole	72	VERB	bosti
 spašavamo	72	VERB	spašavati
 biatlonu	71	NOUN,OTHER	biatlon
 namaz	71	NOUN,OTHER
@@ -28463,7 +28623,6 @@ trče	71	VERB	trčati
 viseći	71	VERB,ADJECTIVE
 ambicija	71	NOUN,OTHER
 ambicije	71	NOUN,OTHER	ambicija
-amo	71	OTHER
 ankete	71	NOUN,OTHER	anketa
 apsolutnom	71	ADJECTIVE	apsolutan
 arije	71	NOUN,OTHER	arija
@@ -28547,7 +28706,6 @@ magična	71	ADJECTIVE	magičan
 marti	71	OTHER
 maslina	71	NOUN,OTHER
 mentora	71	NOUN,OTHER	mentor
-mer	71	OTHER
 minimalnim	71	ADJECTIVE	minimalan
 mirisom	71	NOUN,OTHER	miris
 n-kraj	71	OTHER
@@ -28702,12 +28860,14 @@ inspekciju	71	NOUN,OTHER	inspekcija
 tuži	71	VERB	tužiti
 fajlove	71	NOUN,OTHER	fajl
 kej	71	NOUN,OTHER
+ivi	71	NOUN,OTHER	iva
 kante	71	NOUN,OTHER	kanta
 obveza	71	NOUN,OTHER
 osuditi	71	VERB
 tajnika	71	NOUN,OTHER	tajnik
 knjižicu	71	NOUN,OTHER	knjižica
 razuman	71	ADJECTIVE
+odi	71	NOUN,VERB,OTHER	oda
 lenji	71	ADJECTIVE	len
 lahko	70	OTHER
 bach	70	PROPER_NOUN
@@ -28737,7 +28897,6 @@ moćno	70	ADJECTIVE,OTHER	moćan
 sapuna	70	NOUN,VERB,OTHER	sapun
 sporno	70	ADJECTIVE,OTHER	sporan
 sretno	70	ADJECTIVE,OTHER	sretan
-tik	70	NOUN,OTHER
 usvojene	70	VERB,ADJECTIVE	usvojiti
 štabova	70	NOUN,OTHER	štab
 abrahama	70	PROPER_NOUN
@@ -28921,6 +29080,7 @@ rajković	70	PROPER_NOUN
 skidam	70	VERB	skidati
 pantelić	70	PROPER_NOUN
 zamislim	70	VERB	zamisliti
+bov	70	OTHER
 diskretno	70	ADJECTIVE,OTHER	diskretan
 kosovskoj	70	ADJECTIVE	kosovski
 rone	70	VERB	roniti
@@ -29034,7 +29194,6 @@ beo	69	ADJECTIVE
 bro	69	OTHER
 fridriha	69	OTHER
 jar	69	NOUN,OTHER
-kar	69	OTHER
 knić	69	OTHER
 kojić	69	OTHER
 metodije	69	OTHER
@@ -29043,7 +29202,6 @@ najradije	69	ADJECTIVE
 nevadi	69	OTHER
 travis	69	OTHER
 trista	69	OTHER
-veljka	69	OTHER
 šandor	69	OTHER
 došen	69	OTHER
 majstorović	69	OTHER
@@ -29557,6 +29715,7 @@ ratuje	68	VERB	ratovati
 maše	68	VERB	mahati
 deni	68	NOUN,OTHER	den
 sakupi	68	VERB	sakupiti
+gade	68	VERB	gaditi
 ozlijeđena	68	VERB	ozlijediti
 domovinskom	68	ADJECTIVE	domovinski
 gotovine	68	NOUN,OTHER	gotovina
@@ -29819,6 +29978,7 @@ izbjegavaju	66	VERB	izbjegavati
 romanopisac	66	NOUN,OTHER
 razvojnim	66	ADJECTIVE	razvojni
 elektroda	66	NOUN,OTHER
+snare	66	OTHER
 otvaram	66	VERB	otvarati
 anđelko	66	OTHER
 bač	66	OTHER
@@ -30023,6 +30183,8 @@ branimo	66	VERB	braniti
 banjaluke	66	OTHER
 pišite	66	VERB	pisati
 kontam	66	VERB
+cin	66	NOUN,OTHER
+sim	66	OTHER
 jaše	66	VERB	jahati
 kupališta	66	NOUN,OTHER	kupalište
 ministarka	66	NOUN,OTHER
@@ -30034,6 +30196,7 @@ inspekcija	66	NOUN,OTHER
 čudesna	66	ADJECTIVE	čudesan
 opasniji	66	ADJECTIVE	opasan
 razarača	66	NOUN,OTHER	razarač
+sig	66	OTHER
 sjediti	66	VERB
 vrane	66	NOUN,ADJECTIVE,OTHER	vran
 nestor	66	NOUN,OTHER
@@ -30047,12 +30210,13 @@ kažnjena	66	VERB	kazniti
 ustaničke	66	ADJECTIVE	ustanički
 brijanje	66	NOUN,OTHER
 predanost	66	NOUN,OTHER
+tof	66	OTHER
 zagrli	66	VERB	zagrliti
 plašimo	66	VERB	plašiti
 batler	66	NOUN,OTHER
+oper	66	OTHER
 zaljubljenih	66	ADJECTIVE	zaljubljen
 zalogaj	66	NOUN,OTHER
-haj	66	VERB
 pojeli	66	VERB	pojesti
 dupla	66	VERB,ADJECTIVE	dupli
 kupovao	66	VERB	kupovati
@@ -30066,6 +30230,8 @@ podario	66	VERB	podariti
 oglasi	66	NOUN,VERB,OTHER	oglas
 novčanik	66	NOUN,OTHER
 čuvam	66	VERB	čuvati
+kova	66	NOUN,OTHER	kov
+tov	66	NOUN,OTHER
 štafete	65	NOUN,OTHER	štafeta
 podravska	65	ADJECTIVE	podravski
 jugoslavenski	65	ADJECTIVE,OTHER
@@ -30289,7 +30455,9 @@ pepe	65	PROPER_NOUN
 rodriguez	65	OTHER
 sokobanja	65	OTHER
 štikle	65	NOUN,OTHER
+mekim	65	ADJECTIVE	mek
 košnica	65	NOUN,OTHER
+bekim	65	OTHER
 komadić	65	NOUN,OTHER
 otpočinje	65	VERB
 pilote	65	NOUN,OTHER	pilot
@@ -30298,6 +30466,7 @@ radikalnog	65	ADJECTIVE	radikalan
 kišobran	65	NOUN,OTHER
 konopac	65	NOUN,OTHER
 klanje	65	NOUN,OTHER
+žeje	65	OTHER
 makaze	65	NOUN,OTHER
 nestalim	65	ADJECTIVE	nestali
 saslušanju	65	NOUN,OTHER	saslušanje
@@ -30436,7 +30605,6 @@ garancije	64	NOUN,OTHER	garancija
 geologiju	64	NOUN,OTHER	geologija
 globe	64	NOUN,VERB,OTHER	globa
 govorni	64	ADJECTIVE
-gripa	64	NOUN,OTHER
 grmlja	64	NOUN,OTHER	grmlje
 gubio	64	VERB	gubiti
 gustavo	64	OTHER
@@ -30605,7 +30773,6 @@ leševe	64	NOUN,OTHER	leš
 solidan	64	ADJECTIVE
 zvuče	64	VERB	zvučati
 kvarta	64	NOUN,OTHER
-mota	64	NOUN,VERB,OTHER	moto
 papirima	64	NOUN,OTHER	papir
 plaćena	64	VERB	platiti
 rabi	64	VERB	rabiti
@@ -30702,7 +30869,6 @@ blanka	63	PROPER_NOUN
 brdski	63	ADJECTIVE
 bunkera	63	NOUN,OTHER	bunker
 buran	63	ADJECTIVE
-cio	63	ADJECTIVE
 delfina	63	NOUN,OTHER	delfin
 diplomirani	63	VERB,ADJECTIVE	diplomirati
 dobom	63	NOUN,OTHER	doba
@@ -31169,7 +31335,6 @@ cola	62	NOUN,OTHER	col
 dostojevskog	62	OTHER
 fei	62	PROPER_NOUN
 isaka	62	PROPER_NOUN
-jed	62	NOUN,OTHER
 juliet	62	PROPER_NOUN
 kolko	62	OTHER
 kosjerić	62	OTHER
@@ -31195,6 +31360,8 @@ vukan	62	PROPER_NOUN
 postignemo	62	VERB	postići
 stignemo	62	VERB	stići
 navijam	62	VERB	navijati
+kraha	62	NOUN,OTHER	krah
+popisi	62	NOUN,OTHER	popis
 bankara	62	NOUN,OTHER	bankar
 kriminalom	62	NOUN,OTHER	kriminal
 lome	62	VERB	lomiti
@@ -31246,6 +31413,7 @@ naivan	62	ADJECTIVE
 prekrasno	62	ADJECTIVE	prekrasan
 prodate	62	VERB	prodati
 ustali	62	VERB	ustati
+kime	62	OTHER
 fam	61	OTHER
 tirozin	61	NOUN,OTHER
 autosomno	61	ADJECTIVE,OTHER	autosomni
@@ -31479,6 +31647,8 @@ pijemo	61	VERB	piti
 trpimo	61	VERB	trpjeti
 dinka	61	PROPER_NOUN
 treniram	61	VERB	trenirati
+tihe	61	ADJECTIVE	tih
+rime	61	NOUN,OTHER	rima
 pićem	61	NOUN,OTHER	piće
 upadne	61	VERB,ADJECTIVE	upasti
 mjesnom	61	ADJECTIVE	mjesni
@@ -31577,7 +31747,6 @@ tragično	60	ADJECTIVE,OTHER	tragičan
 agencijom	60	NOUN,OTHER	agencija
 akcioni	60	ADJECTIVE
 aktima	60	NOUN,OTHER	akt
-alu	60	NOUN,OTHER	ala
 analogija	60	NOUN,OTHER
 andersona	60	OTHER
 aneksiju	60	NOUN,OTHER	aneksija
@@ -31593,7 +31762,6 @@ biogoriva	60	NOUN,OTHER	biogorivo
 blizanca	60	NOUN,OTHER	blizanac
 blokovima	60	NOUN,OTHER	blok
 brave	60	NOUN,OTHER	brava
-cin	60	NOUN,OTHER
 daljinsko	60	ADJECTIVE,OTHER	daljinski
 deklaracijom	60	NOUN,OTHER	deklaracija
 demonstrira	60	VERB	demonstrirati
@@ -31647,7 +31815,6 @@ krupni	60	ADJECTIVE	krupan
 krutost	60	NOUN,OTHER
 kurseva	60	NOUN,OTHER	kurs
 leeja	60	OTHER
-luta	60	VERB	lutati
 materijalno	60	ADJECTIVE,OTHER	materijalan
 metalurgija	60	NOUN,OTHER
 mjerila	60	NOUN,VERB,OTHER	mjeriti
@@ -31792,6 +31959,8 @@ lala	60	NOUN,OTHER
 voziš	60	VERB	voziti
 grdno	60	OTHER
 izgledate	60	VERB	izgledati
+jova	60	NOUN,OTHER
+lar	60	OTHER
 isključili	60	VERB	isključiti
 realizuje	60	VERB
 skinut	60	VERB	skinuti
@@ -31807,6 +31976,7 @@ učilište	60	NOUN,OTHER
 čudesa	60	NOUN,OTHER
 darom	60	NOUN,OTHER	dar
 nesigurno	60	ADJECTIVE,OTHER	nesiguran
+psr	60	OTHER
 istražitelj	60	NOUN,OTHER
 poduzetnika	60	NOUN,OTHER	poduzetnik
 posjetitelji	60	NOUN,OTHER	posjetitelj
@@ -32158,11 +32328,9 @@ zbira	59	NOUN,OTHER	zbir
 zapitajte	59	VERB	zapitati
 andronika	59	OTHER
 ass	59	OTHER
-dik	59	OTHER
 drugare	59	NOUN,OTHER	drugar
 fruške	59	OTHER
 garant	59	NOUN,OTHER
-ike	59	OTHER
 jaime	59	OTHER
 jermenski	59	NOUN,ADJECTIVE
 koh	59	PROPER_NOUN
@@ -32181,7 +32349,11 @@ pružimo	59	VERB	pružiti
 dobijam	59	VERB	dobijati
 postavljate	59	VERB	postavljati
 iskoristim	59	VERB	iskoristiti
+tem	59	OTHER
+oza	59	OTHER
 jas	59	OTHER
+naa	59	OTHER
+rer	59	OTHER
 kijevski	59	ADJECTIVE
 pekara	59	NOUN,OTHER
 pošiljka	59	NOUN,OTHER
@@ -32219,6 +32391,7 @@ besmislena	59	ADJECTIVE	besmislen
 kaosa	59	NOUN,OTHER	kaos
 aha	59	OTHER
 prevarili	59	VERB	prevariti
+stanke	59	NOUN,OTHER	stanka
 otmu	59	VERB	oteti
 crnkinja	59	NOUN,OTHER
 hrabrih	59	ADJECTIVE	hrabar
@@ -32235,6 +32408,7 @@ uvaženi	59	VERB,ADJECTIVE	uvažiti
 pešadije	59	NOUN,OTHER
 postelju	59	NOUN,OTHER	postelja
 recepciji	59	NOUN,OTHER	recepcija
+sranje	59	NOUN,OTHER
 uspem	59	VERB	usuti
 historijske	58	ADJECTIVE	historijski
 valin	58	OTHER
@@ -32670,6 +32844,7 @@ pukom	58	NOUN,ADJECTIVE,OTHER	puk
 čudom	58	NOUN,OTHER	čudo
 primjetio	58	OTHER
 trikove	58	NOUN,OTHER	trik
+miz	58	OTHER
 petke	58	NOUN,OTHER	petak
 pregovaranje	58	NOUN,OTHER
 vaznesenja	58	NOUN,OTHER
@@ -32685,7 +32860,6 @@ dodamo	58	VERB	dodati
 srijede	58	NOUN,OTHER	srijeda
 bundeve	58	NOUN,OTHER	bundeva
 elegantan	58	ADJECTIVE
-jad	58	NOUN,OTHER
 vrnjačka	58	ADJECTIVE
 uzvrati	58	NOUN,VERB,OTHER	uzvratiti
 liječniku	58	NOUN,OTHER	liječnik
@@ -32711,6 +32885,7 @@ majčinog	57	ADJECTIVE	majčin
 streaming	57	NOUN,OTHER
 omladinskim	57	ADJECTIVE	omladinski
 spriječile	57	VERB	spriječiti
+starr	57	OTHER
 bojić	57	OTHER
 rernu	57	NOUN,OTHER
 vernik	57	NOUN,OTHER
@@ -32810,7 +32985,6 @@ gladovanja	57	NOUN,OTHER	gladovanje
 glans	57	OTHER
 gmt	57	OTHER
 gondvane	57	OTHER
-grafa	57	NOUN,OTHER	graf
 gramu	57	NOUN,OTHER	gram
 grofice	57	NOUN,OTHER	grofica
 grupni	57	ADJECTIVE
@@ -33163,6 +33337,7 @@ očistio	57	VERB	očistiti
 pokusa	57	NOUN,VERB,OTHER	pokus
 zaklada	57	NOUN,OTHER
 ležajeva	57	NOUN,OTHER	ležaj
+mam	57	NOUN,OTHER
 otomanskog	57	ADJECTIVE	otomanski
 ozlijedio	57	VERB	ozlijediti
 unutarnja	57	ADJECTIVE	unutarnji
@@ -33180,6 +33355,7 @@ kriterijuma	57	NOUN,OTHER
 mračnu	57	ADJECTIVE	mračan
 partijska	57	ADJECTIVE	partijski
 uspori	57	VERB	usporiti
+budići	57	OTHER
 gomilom	57	NOUN,OTHER	gomila
 iznese	57	VERB	iznijeti
 uvali	57	NOUN,VERB,OTHER	uvala
@@ -33561,7 +33737,6 @@ sakupljaju	56	VERB	sakupljati
 sekret	56	NOUN,OTHER
 sekvenciranju	56	NOUN,OTHER	sekvenciranje
 shh	56	OTHER
-sim	56	OTHER
 simbolizuje	56	VERB
 sjajnim	56	ADJECTIVE	sjajan
 slali	56	VERB	slati
@@ -33642,12 +33817,15 @@ topološki	56	ADJECTIVE,OTHER
 štrajka	56	NOUN,VERB,OTHER	štrajk
 židovima	56	NOUN,OTHER	židov
 strahinja	56	PROPER_NOUN
-dvojim	56	NOUN,OTHER	dvoje
 izvoli	56	VERB
 sudačkog	56	ADJECTIVE	sudački
 madeža	56	NOUN,OTHER	madež
 lažemo	56	VERB	lagati
 šaltera	56	NOUN,OTHER	šalter
+ugra	56	OTHER
+maki	56	OTHER
+hali	56	NOUN,OTHER	hala
+ostalu	56	ADJECTIVE	ostali
 učiniš	56	VERB	učiniti
 akcentom	56	NOUN,OTHER	akcenat
 mic	56	OTHER
@@ -33713,6 +33891,7 @@ jezgri	55	NOUN,OTHER	jezgra
 podliježe	55	VERB	podlijegati
 tenku	55	NOUN,OTHER	tenk
 cijenjen	55	VERB,ADJECTIVE
+nosni	55	ADJECTIVE
 minimalac	55	NOUN,OTHER
 snimite	55	VERB	snimiti
 celulit	55	NOUN,OTHER
@@ -34137,7 +34316,6 @@ uspostavom	55	NOUN,OTHER	uspostava
 vale	55	NOUN,OTHER	val
 varijetet	55	NOUN,OTHER
 vašingtonskog	55	ADJECTIVE	vašingtonski
-vesta	55	NOUN,OTHER
 viole	55	NOUN,OTHER	viola
 visokoškolske	55	ADJECTIVE	visokoškolski
 vjerovatnim	55	OTHER
@@ -34203,7 +34381,6 @@ provoda	55	NOUN,OTHER	provod
 seth	55	OTHER
 sheila	55	OTHER
 svetitelji	55	NOUN,OTHER	svetitelj
-svj	55	OTHER
 talbot	55	OTHER
 teofil	55	PROPER_NOUN
 uglješa	55	OTHER
@@ -34233,7 +34410,10 @@ nie	55	OTHER
 gozbe	55	NOUN,OTHER	gozba
 kartom	55	NOUN,OTHER	karta
 ovuda	55	OTHER
+nme	55	OTHER
 prstenje	55	NOUN,OTHER
+grata	55	OTHER
+iba	55	OTHER
 ces	55	NOUN,OTHER
 sakrivena	55	VERB	sakriti
 izbije	55	VERB	izbiti
@@ -34278,7 +34458,6 @@ tužiocu	55	NOUN,OTHER	tužilac
 prikaži	55	VERB
 držim	55	VERB	držati
 aluminijuma	55	NOUN,OTHER
-bije	55	VERB
 božjim	55	ADJECTIVE	božji
 cev	55	NOUN,OTHER
 crnja	55	ADJECTIVE	crn
@@ -34856,6 +35035,8 @@ miladinović	54	PROPER_NOUN
 jakić	54	PROPER_NOUN
 kaotično	54	ADJECTIVE	kaotičan
 donesete	54	VERB	donijeti
+lire	54	NOUN,OTHER	lira
+žepi	54	NOUN,OTHER
 lula	54	NOUN,OTHER
 moro	54	NOUN,OTHER
 sef	54	NOUN,OTHER
@@ -34909,6 +35090,7 @@ dokažu	54	VERB	dokazati
 izreku	54	NOUN,VERB,OTHER	izreka
 obezbeđuju	54	VERB
 parfem	54	NOUN,OTHER
+sedan	54	NOUN,OTHER
 županijska	54	ADJECTIVE	županijski
 nebesku	54	ADJECTIVE	nebeski
 prišli	54	VERB	prići
@@ -34981,7 +35163,6 @@ bolna	53	ADJECTIVE	bolan
 bone	53	NOUN,OTHER	bon
 bošnjačkoj	53	ADJECTIVE	bošnjački
 branitelj	53	NOUN,OTHER
-bremena	53	NOUN,OTHER	breme
 briggs	53	OTHER
 brinula	53	VERB	brinuti
 brojanja	53	NOUN,OTHER	brojanje
@@ -35460,6 +35641,7 @@ bledu	53	ADJECTIVE
 kavama	53	NOUN,OTHER	kava
 operite	53	VERB	oprati
 pino	53	OTHER
+snaha	53	NOUN,OTHER
 hodate	53	VERB	hodati
 povucite	53	VERB	povući
 ličnošću	53	NOUN,OTHER	ličnost
@@ -35489,7 +35671,6 @@ kato	53	NOUN,OTHER	kata
 okupatori	53	NOUN,OTHER	okupator
 odmore	53	NOUN,VERB,OTHER	odmor
 dinarske	53	ADJECTIVE	dinarski
-noj	53	NOUN,OTHER
 pentagona	53	PROPER_NOUN
 plašila	53	VERB	plašiti
 džem	53	NOUN,OTHER
@@ -35512,6 +35693,8 @@ paroh	53	NOUN,OTHER
 cine	53	NOUN,OTHER	cin
 riječkog	53	ADJECTIVE	riječki
 odeljak	53	NOUN,OTHER
+bodi	53	NOUN,VERB,OTHER
+godi	53	VERB	goditi
 bizantijski	52	ADJECTIVE,OTHER
 mutacijama	52	NOUN,OTHER	mutacija
 proteinski	52	ADJECTIVE
@@ -35528,6 +35711,7 @@ oliv	52	OTHER
 atletskog	52	ADJECTIVE	atletski
 krško	52	ADJECTIVE	krški
 supstrata	52	NOUN,OTHER	supstrat
+idf	52	OTHER
 ovdašnjim	52	ADJECTIVE	ovdašnji
 psihopat	52	NOUN,OTHER
 krivokapić	52	PROPER_NOUN
@@ -35704,7 +35888,6 @@ liticama	52	NOUN,OTHER	litica
 lišen	52	VERB,ADJECTIVE	lišiti
 ljepotica	52	NOUN,OTHER
 ljušture	52	NOUN,OTHER	ljuštura
-lod	52	OTHER
 lučne	52	ADJECTIVE	lučni
 lv	52	OTHER
 malene	52	ADJECTIVE	malen
@@ -35925,7 +36108,6 @@ ubijajući	52	VERB	ubijati
 udžbenicima	52	NOUN,OTHER	udžbenik
 ugande	52	PROPER_NOUN
 uginu	52	VERB	uginuti
-ugra	52	OTHER
 ugrožavaju	52	VERB	ugrožavati
 ulema	52	NOUN,OTHER
 ulmus	52	OTHER
@@ -36049,11 +36231,9 @@ najdraže	52	ADJECTIVE,OTHER	drag
 sekira	52	VERB
 kviza	52	NOUN,OTHER	kviz
 pozornosti	52	NOUN,OTHER	pozornost
-stanke	52	NOUN,OTHER	stanka
 svijeću	52	NOUN,OTHER	svijeća
 čudnu	52	ADJECTIVE	čudan
 opštinski	52	ADJECTIVE
-ivi	52	NOUN,OTHER	iva
 izjutra	52	OTHER
 kotla	52	NOUN,OTHER	kotao
 pametnog	52	ADJECTIVE	pametan
@@ -36253,7 +36433,6 @@ hondurasa	51	PROPER_NOUN
 hromozom	51	NOUN,OTHER
 hss-a	51	OTHER
 identiteti	51	NOUN,OTHER	identitet
-ija	51	OTHER
 implikacija	51	NOUN,OTHER
 indijci	51	NOUN,OTHER	indijac
 indikatora	51	NOUN,OTHER	indikator
@@ -36268,7 +36447,6 @@ jarak	51	NOUN,OTHER
 jedrom	51	NOUN,ADJECTIVE,OTHER	jedro
 jele	51	NOUN,VERB,OTHER	jesti
 jonskog	51	ADJECTIVE	jonski
-jovi	51	NOUN,OTHER	jova
 kablovi	51	NOUN,OTHER	kabel
 kafana	51	NOUN,OTHER
 kalendarske	51	ADJECTIVE	kalendarski
@@ -36683,6 +36861,7 @@ pukla	51	VERB	pući
 razmotrite	51	VERB	razmotriti
 fotoaparat	51	NOUN,OTHER
 izbriše	51	VERB	izbrisati
+pitu	51	NOUN,OTHER	piti
 pozabaviti	51	VERB
 prometnu	51	ADJECTIVE	prometan
 plemenito	51	ADJECTIVE,OTHER	plemenit
@@ -36772,7 +36951,6 @@ budućoj	50	ADJECTIVE
 burundi	50	PROPER_NOUN
 buturović	50	OTHER
 ciljana	50	VERB	ciljati
-cvijetu	50	NOUN,OTHER	cvijet
 dai	50	OTHER
 dalida	50	PROPER_NOUN
 damom	50	NOUN,OTHER	dama
@@ -37053,7 +37231,6 @@ pge	50	OTHER
 pin	50	NOUN,OTHER
 pingvina	50	NOUN,OTHER	pingvin
 piridina	50	OTHER
-pkd	50	OTHER
 plastično	50	ADJECTIVE,OTHER	plastičan
 plazmamembrani	50	OTHER
 plitki	50	ADJECTIVE	plitak
@@ -37324,11 +37501,13 @@ satana	50	NOUN,OTHER
 skromnost	50	NOUN,OTHER
 primorsko	50	ADJECTIVE	primorski
 samopoštovanja	50	NOUN,OTHER	samopoštovanje
+stanku	50	NOUN,OTHER	stanka
 uselio	50	VERB	useliti
 jeftinu	50	ADJECTIVE	jeftin
 ljubazna	50	ADJECTIVE	ljubazan
 nasilnik	50	NOUN,OTHER
 pravdom	50	NOUN,OTHER	pravda
+sobar	50	NOUN,OTHER
 tragičnih	50	ADJECTIVE	tragičan
 ćao	50	OTHER
 žrtvenik	50	NOUN,OTHER
@@ -37858,7 +38037,6 @@ savjetodavnog	49	ADJECTIVE	savjetodavan
 secesija	49	NOUN,OTHER
 sedlo	49	NOUN,OTHER
 sfor	49	OTHER
-sge	49	OTHER
 sicilijanskog	49	ADJECTIVE	sicilijanski
 sidro	49	NOUN,OTHER
 sijarić	49	OTHER
@@ -37871,7 +38049,6 @@ slatkovodna	49	ADJECTIVE	slatkovodni
 slavenskom	49	ADJECTIVE	slavenski
 slavlja	49	NOUN,OTHER	slavlje
 slavonskog	49	ADJECTIVE	slavonski
-sli	49	VERB	sliti
 složile	49	VERB	složiti
 smio	49	VERB
 smjenjuje	49	VERB	smjenjivati
@@ -38006,7 +38183,6 @@ novgorod	49	OTHER
 ostaneš	49	VERB	ostati
 pupin	49	OTHER
 sutkinji	49	NOUN,OTHER	sutkinja
-svoji	49	OTHER
 terazijama	49	OTHER
 vašar	49	NOUN,OTHER
 velibor	49	PROPER_NOUN
@@ -38028,6 +38204,9 @@ prognozira	49	VERB	prognozirati
 vratarom	49	NOUN,OTHER	vratar
 barbieri	49	PROPER_NOUN
 kašić	49	OTHER
+žici	49	NOUN,OTHER	žica
+jetara	49	NOUN,OTHER	jetra
+mezara	49	NOUN,OTHER	mezar
 cezaru	49	NOUN,OTHER	cezar
 egzodusa	49	NOUN,OTHER	egzodus
 jarca	49	NOUN,OTHER	jarac
@@ -38041,7 +38220,6 @@ spavanju	49	NOUN,OTHER	spavanje
 teološko	49	ADJECTIVE,OTHER	teološki
 tovar	49	NOUN,OTHER
 dasku	49	NOUN,OTHER	daska
-fila	49	VERB
 ludosti	49	NOUN,OTHER	ludost
 pitajući	49	VERB	pitati
 računima	49	NOUN,OTHER	račun
@@ -38088,6 +38266,7 @@ znanstvenom	49	ADJECTIVE
 nabolje	49	OTHER
 pomisle	49	VERB	pomisliti
 trebaš	49	VERB	trebati
+sranja	49	NOUN,OTHER	sranje
 unsko	49	ADJECTIVE	unski
 tf	48	OTHER
 proteinske	48	ADJECTIVE	proteinski
@@ -38440,7 +38619,6 @@ povrat	48	NOUN,OTHER
 povredom	48	NOUN,OTHER	povreda
 povrćem	48	NOUN,OTHER	povrće
 pozitrona	48	NOUN,OTHER	pozitron
-ppd	48	OTHER
 prahistorijske	48	ADJECTIVE	prahistorijski
 predgovoru	48	NOUN,OTHER	predgovor
 predispoziciju	48	NOUN,OTHER	predispozicija
@@ -38465,7 +38643,6 @@ pušu	48	VERB	puhati
 pv	48	OTHER
 radijalna	48	ADJECTIVE	radijalan
 ragnar	48	OTHER
-rasi	48	NOUN,OTHER	rasa
 raspoređuju	48	VERB	raspoređivati
 raspršivanje	48	NOUN,OTHER
 rastućem	48	ADJECTIVE	rastući
@@ -38657,10 +38834,12 @@ raspitajte	48	VERB	raspitati
 lopar	48	NOUN,OTHER
 svetinju	48	NOUN,OTHER	svetinja
 zaboravih	48	VERB	zaboraviti
+saha	48	OTHER
 krvavu	48	ADJECTIVE	krvav
 maramice	48	NOUN,OTHER	maramica
 padobranaca	48	NOUN,OTHER	padobranac
 prehlada	48	NOUN,OTHER
+razvoji	48	NOUN,OTHER	razvoj
 četnička	48	ADJECTIVE	četnički
 basena	48	NOUN,OTHER	basen
 izravan	48	ADJECTIVE
@@ -38767,7 +38946,6 @@ pleh	47	NOUN,OTHER
 popunite	47	VERB	popuniti
 privatnik	47	NOUN,OTHER
 alkoholno	47	ADJECTIVE,OTHER	alkoholni
-ivom	47	NOUN,OTHER	iva
 kolonijalno	47	ADJECTIVE,OTHER	kolonijalan
 lagane	47	VERB,ADJECTIVE	lagati
 mutiranog	47	ADJECTIVE	mutiran
@@ -38809,7 +38987,6 @@ biosistematika	47	OTHER
 bipolarnim	47	ADJECTIVE	bipolaran
 biseri	47	NOUN,OTHER	biser
 blokatora	47	NOUN,OTHER	blokator
-boo	47	NOUN,OTHER	boa
 borat	47	VERB	borati
 bosno	47	PROPER_NOUN
 božijom	47	ADJECTIVE	božiji
@@ -38953,7 +39130,6 @@ kofi	47	OTHER
 kolebanja	47	NOUN,OTHER	kolebanje
 kolegija	47	NOUN,OTHER	kolegij
 komedijama	47	NOUN,OTHER	komedija
-komi	47	NOUN,OTHER	koma
 kompatibilnosti	47	NOUN,OTHER	kompatibilnost
 kompilacijskom	47	ADJECTIVE	kompilacijski
 komunist	47	NOUN,OTHER
@@ -38992,7 +39168,6 @@ likvidacije	47	NOUN,OTHER	likvidacija
 limom	47	NOUN,OTHER	lim
 lingvističke	47	ADJECTIVE	lingvistički
 lippo	47	OTHER
-lire	47	NOUN,OTHER	lira
 liszt	47	PROPER_NOUN
 ljudevit	47	PROPER_NOUN
 londonskim	47	ADJECTIVE	londonski
@@ -39072,7 +39247,6 @@ oklopu	47	NOUN,OTHER	oklop
 okrenite	47	VERB	okrenuti
 olfaktorni	47	ADJECTIVE
 olimpija	47	PROPER_NOUN
-oma	47	NOUN,OTHER	om
 omnibus	47	NOUN,OTHER
 oprtalj	47	OTHER
 opsežni	47	ADJECTIVE	opsežan
@@ -39347,7 +39521,6 @@ leni	47	OTHER	len
 lip	47	NOUN,ADJECTIVE
 majdanpek	47	OTHER
 majer	47	PROPER_NOUN
-matta	47	OTHER
 morbila	47	NOUN,OTHER
 novgoroda	47	OTHER
 osetije	47	OTHER
@@ -39384,20 +39557,27 @@ hvalite	47	VERB	hvaliti
 potpisujem	47	VERB	potpisivati
 razgovarajte	47	VERB	razgovarati
 šampon	47	NOUN,OTHER
+til	47	NOUN,OTHER
+zip	47	OTHER
+tio	47	OTHER
+voje	47	NOUN,OTHER	voj
 buru	47	NOUN,OTHER	bura
 butine	47	NOUN,OTHER	butina
+gip	47	OTHER
 gradilišta	47	NOUN,OTHER	gradilište
 lažan	47	ADJECTIVE
 lovište	47	NOUN,OTHER
 najbližu	47	ADJECTIVE	blizak
 plemenit	47	ADJECTIVE
 uzele	47	VERB	uzeti
+vudu	47	OTHER
 diplomati	47	NOUN,OTHER	diplomat
 izvrsni	47	ADJECTIVE	izvrstan
 ležati	47	VERB
 modrić	47	PROPER_NOUN
 shvaćaju	47	VERB	shvaćati
 svesku	47	NOUN,OTHER	svezak
+tup	47	ADJECTIVE
 apsurda	47	NOUN,OTHER	apsurd
 kalendarom	47	NOUN,OTHER	kalendar
 kritikuju	47	VERB
@@ -39410,6 +39590,7 @@ pingvin	47	NOUN,OTHER
 stanovali	47	VERB	stanovati
 žudnja	47	NOUN,OTHER
 pristigli	47	VERB,ADJECTIVE	pristići
+busu	47	NOUN,OTHER	bus
 magistrala	47	NOUN,OTHER
 otkupiti	47	VERB
 tobože	47	OTHER
@@ -39468,6 +39649,7 @@ izmišlja	47	VERB	izmišljati
 kućicu	47	NOUN,OTHER	kućica
 nosiš	47	VERB	nositi
 staju	47	NOUN,VERB,OTHER	stajati
+pice	47	NOUN,OTHER	pica
 grosuplje	46	PROPER_NOUN
 gestro	46	OTHER
 pobjedničke	46	ADJECTIVE	pobjednički
@@ -40151,7 +40333,6 @@ grim	46	PROPER_NOUN
 hoo	46	OTHER
 imejl	46	NOUN,OTHER
 izlazite	46	VERB	izlaziti
-jova	46	NOUN,OTHER
 juno	46	OTHER
 klince	46	NOUN,OTHER	klinac
 manojla	46	OTHER
@@ -40198,6 +40379,7 @@ bezbolno	46	ADJECTIVE,OTHER	bezbolan
 braniteljima	46	NOUN,OTHER	branitelj
 dušanov	46	ADJECTIVE
 feljton	46	NOUN,OTHER
+polke	46	NOUN,OTHER	polka
 balkonu	46	NOUN,OTHER	balkon
 leko	46	PROPER_NOUN
 talijani	46	NOUN,OTHER	talijan
@@ -40207,7 +40389,6 @@ svršiti	46	VERB
 dirati	46	VERB
 lija	46	NOUN,OTHER
 najsigurniji	46	ADJECTIVE	siguran
-pitu	46	NOUN,OTHER	piti
 pokrivati	46	VERB
 poštene	46	ADJECTIVE	pošten
 prepuno	46	ADJECTIVE	prepun
@@ -40226,6 +40407,7 @@ učenog	46	VERB,ADJECTIVE	učiti
 voljen	46	VERB,ADJECTIVE
 najuspešniji	46	ADJECTIVE	uspešan
 uvredljivo	46	ADJECTIVE,OTHER	uvredljiv
+gladna	46	ADJECTIVE	gladan
 meridijan	45	NOUN,OTHER
 nadbubrežne	45	ADJECTIVE	nadbubrežni
 sazviježđe	45	NOUN,OTHER
@@ -40334,7 +40516,6 @@ biopsijom	45	NOUN,OTHER	biopsija
 biskupom	45	NOUN,OTHER	biskup
 bloisa	45	OTHER
 bobić	45	PROPER_NOUN
-bode	45	VERB	bosti
 bolesnim	45	ADJECTIVE	bolestan
 bradom	45	NOUN,OTHER	brada
 brazilskih	45	ADJECTIVE	brazilski
@@ -40811,7 +40992,6 @@ tematska	45	ADJECTIVE	tematski
 terenska	45	ADJECTIVE	terenski
 terenskim	45	ADJECTIVE	terenski
 testirali	45	VERB	testirati
-til	45	NOUN,OTHER
 tinte	45	NOUN,OTHER	tinta
 tiroksina	45	OTHER
 torzija	45	NOUN,OTHER
@@ -40867,7 +41047,6 @@ zapadnonjemačkog	45	ADJECTIVE	zapadnonjemački
 zarastanja	45	NOUN,OTHER	zarastanje
 zbacio	45	VERB	zbaciti
 zbtb	45	OTHER
-zip	45	OTHER
 zločinu	45	NOUN,OTHER	zločin
 znatnog	45	ADJECTIVE	znatan
 ćuprije	45	OTHER
@@ -40929,7 +41108,6 @@ nićifor	45	PROPER_NOUN
 okt	45	OTHER
 ralf	45	OTHER
 ringo	45	OTHER
-saj	45	ADJECTIVE
 salazar	45	OTHER
 smejati	45	VERB
 vidovdan	45	OTHER
@@ -40943,6 +41121,7 @@ drvenik	45	OTHER
 đuka	45	OTHER
 naknadi	45	NOUN,VERB,OTHER	naknada
 poodavno	45	OTHER
+luga	45	NOUN,OTHER	lug
 bačeno	45	VERB	baciti
 ispustio	45	VERB	ispustiti
 korpa	45	NOUN,OTHER
@@ -41025,7 +41204,6 @@ strašnom	45	ADJECTIVE	strašan
 voljenom	45	VERB,ADJECTIVE	voljeti
 ranac	45	NOUN,OTHER
 preuzmi	45	VERB
-kime	45	OTHER
 najlepše	45	ADJECTIVE,OTHER
 namene	45	NOUN,OTHER
 olako	45	ADJECTIVE,OTHER	olak
@@ -41101,7 +41279,6 @@ smeru	45	NOUN,OTHER	smer
 smeštena	45	VERB
 snabdevanje	45	NOUN,OTHER
 snaći	45	VERB
-sranje	45	NOUN,OTHER
 stižemo	45	VERB	stizati
 stojim	45	VERB	stajati
 streljali	45	VERB
@@ -41211,7 +41388,6 @@ franačko	44	ADJECTIVE,OTHER	franački
 hrastova	44	NOUN,ADJECTIVE,OTHER	hrast
 isteku	44	NOUN,OTHER	istek
 istoimeno	44	ADJECTIVE,OTHER	istoimen
-jada	44	NOUN,VERB,OTHER	jad
 jezično	44	ADJECTIVE,OTHER	jezični
 kontinuiranih	44	ADJECTIVE	kontinuiran
 makro	44	NOUN,ADJECTIVE,OTHER
@@ -41381,7 +41557,6 @@ grčeve	44	NOUN,OTHER	grč
 gunsberg	44	OTHER
 gvineju	44	OTHER
 haitiju	44	PROPER_NOUN
-haja	44	OTHER
 haldun	44	OTHER
 halifom	44	NOUN,OTHER
 hanti-mansijsku	44	OTHER
@@ -41761,7 +41936,6 @@ tekstopisca	44	NOUN,OTHER	tekstopisac
 tekstualnih	44	OTHER
 telefonska	44	ADJECTIVE	telefonski
 telura	44	OTHER
-tem	44	OTHER
 temperamenta	44	NOUN,OTHER	temperament
 tempest	44	OTHER
 teologa	44	NOUN,OTHER	teolog
@@ -41877,6 +42051,7 @@ izgledam	44	VERB	izgledati
 spadam	44	VERB	spadati
 fakti	44	NOUN,OTHER	fakat
 mija	44	OTHER
+polia	44	OTHER
 bandita	44	NOUN,OTHER	bandit
 beskućnika	44	NOUN,OTHER	beskućnik
 dahu	44	NOUN,OTHER	dah
@@ -42235,7 +42410,6 @@ koronavirus	43	OTHER
 korčuli	43	PROPER_NOUN
 kosovom	43	PROPER_NOUN
 koti	43	NOUN,VERB,OTHER	kota
-kraji	43	OTHER
 krajiški	43	ADJECTIVE
 kratkoročne	43	ADJECTIVE	kratkoročan
 kreativnog	43	ADJECTIVE	kreativan
@@ -42660,7 +42834,6 @@ dobrila	43	PROPER_NOUN
 dra	43	OTHER
 kalabić	43	PROPER_NOUN
 kijevo	43	PROPER_NOUN
-kraha	43	NOUN,OTHER	krah
 krunić	43	OTHER
 nadia	43	PROPER_NOUN
 odesi	43	PROPER_NOUN
@@ -42689,6 +42862,7 @@ ranieri	43	PROPER_NOUN
 otpremnina	43	NOUN,OTHER
 petranović	43	OTHER
 pročitah	43	VERB	pročitati
+prev	43	OTHER
 mučki	43	ADJECTIVE
 ispitaju	43	VERB	ispitati
 koncesiju	43	NOUN,OTHER	koncesija
@@ -42767,7 +42941,6 @@ ubace	43	VERB	ubaciti
 osobnom	43	ADJECTIVE
 strahovima	43	NOUN,OTHER	strah
 ugljeni	43	NOUN,ADJECTIVE,OTHER
-ino	43	ADJECTIVE,OTHER	in
 pogrešku	43	NOUN,OTHER	pogreška
 travnjaku	43	NOUN,OTHER	travnjak
 tuđi	43	ADJECTIVE	tuđ
@@ -42787,6 +42960,7 @@ koverti	43	NOUN,OTHER	koverta
 pučke	43	ADJECTIVE	pučki
 useli	43	VERB	useliti
 viđali	43	VERB	viđati
+gord	43	ADJECTIVE
 apoptoze	42	NOUN,OTHER	apoptoza
 podjelom	42	NOUN,OTHER	podjela
 predjulijanskog	42	OTHER
@@ -43264,7 +43438,6 @@ pomjeren	42	VERB	pomjeriti
 ponavljanjima	42	NOUN,OTHER	ponavljanje
 poništavaju	42	VERB	poništavati
 poole	42	NOUN,OTHER
-popisi	42	NOUN,OTHER	popis
 popunjene	42	VERB	popuniti
 posljetku	42	OTHER
 potisnuli	42	VERB	potisnuti
@@ -43512,7 +43685,6 @@ vraćate	42	VERB	vraćati
 zabočki	42	ADJECTIVE,OTHER
 zagrade	42	NOUN,VERB,OTHER	zagrada
 zaobljeni	42	VERB,ADJECTIVE	zaobljen
-čeha	42	NOUN,OTHER	čeh
 posvetim	42	VERB	posvetiti
 slavenom	42	PROPER_NOUN
 ostvarim	42	VERB	ostvariti
@@ -43540,7 +43712,6 @@ dravić	42	OTHER
 fjodora	42	OTHER
 gallagher	42	OTHER
 gang	42	PROPER_NOUN
-gras	42	OTHER
 jev	42	OTHER
 kasandra	42	PROPER_NOUN
 kirsten	42	OTHER
@@ -43659,6 +43830,7 @@ simpatičan	42	ADJECTIVE
 stadijumu	42	NOUN,OTHER
 suzan	42	ADJECTIVE
 talentovana	42	ADJECTIVE
+goda	42	NOUN,OTHER	god
 narudžbinu	42	ADJECTIVE
 genskih	41	ADJECTIVE	genski
 medresa	41	NOUN,OTHER
@@ -44105,7 +44277,6 @@ otjecanja	41	NOUN,OTHER	otjecanje
 otpustiti	41	VERB
 otrovnosti	41	NOUN,OTHER	otrovnost
 ovdašnjeg	41	ADJECTIVE	ovdašnji
-oza	41	OTHER
 označavamo	41	VERB	označavati
 označavanju	41	NOUN,OTHER	označavanje
 označenu	41	VERB	označiti
@@ -44462,6 +44633,10 @@ hvalevrijedan	41	ADJECTIVE
 žbukom	41	NOUN,OTHER	žbuka
 lenka	41	PROPER_NOUN
 bag	41	NOUN,OTHER
+nogo	41	NOUN,OTHER	noga
+igd	41	OTHER
+bae	41	OTHER
+sag	41	NOUN,OTHER
 mailom	41	NOUN,OTHER	mail
 bombardovali	41	VERB
 kostimu	41	NOUN,OTHER	kostim
@@ -44476,6 +44651,7 @@ tamjana	41	NOUN,OTHER	tamjan
 štala	41	NOUN,OTHER
 slavim	41	VERB	slaviti
 emotivni	41	ADJECTIVE	emotivan
+jale	41	NOUN,OTHER	jal
 koks	41	NOUN,OTHER
 kolodvor	41	NOUN,OTHER
 kopati	41	VERB
@@ -44845,7 +45021,6 @@ izvanrednom	40	ADJECTIVE	izvanredan
 izvedenog	40	VERB	izvesti
 izvrsnost	40	NOUN,OTHER
 jakoba	40	PROPER_NOUN
-janje	40	NOUN,OTHER
 jardi	40	NOUN,OTHER	jard
 jaruga	40	NOUN,OTHER
 jasnog	40	ADJECTIVE	jasan
@@ -45363,7 +45538,6 @@ zvornički	40	ADJECTIVE,OTHER
 šuplju	40	ADJECTIVE	šuplji
 švicarskim	40	ADJECTIVE	švicarski
 žabno	40	OTHER
-žepi	40	NOUN,OTHER
 žrtvovanja	40	NOUN,OTHER	žrtvovanje
 žumberački	40	ADJECTIVE,OTHER
 kulturno-umjetnički	40	OTHER
@@ -45436,8 +45610,12 @@ općinskoga	40	ADJECTIVE	općinski
 zoranić	40	OTHER
 profinjeno	40	ADJECTIVE	profinjen
 svetiljke	40	NOUN,OTHER	svetiljka
+rao	40	OTHER
 vlas	40	NOUN,OTHER
+gdf	40	OTHER
 gee	40	PROPER_NOUN
+dap	40	OTHER
+gripu	40	NOUN,OTHER	gripa
 užina	40	NOUN,OTHER
 dobroti	40	NOUN,OTHER	dobrota
 ekselencija	40	NOUN,OTHER
@@ -45447,6 +45625,7 @@ raskošnim	40	ADJECTIVE	raskošan
 samoubica	40	NOUN,OTHER
 tepihu	40	NOUN,OTHER	tepih
 zadivljen	40	VERB	zadiviti
+boljke	40	NOUN,OTHER	boljka
 batista	40	NOUN,OTHER
 demokraciju	40	NOUN,OTHER	demokracija
 harija	40	PROPER_NOUN
@@ -45454,6 +45633,7 @@ raspusta	40	NOUN,OTHER	raspust
 ronioci	40	NOUN,OTHER	ronilac
 zaglavlje	40	NOUN,OTHER
 bočice	40	NOUN,OTHER	bočica
+briju	40	VERB	brijati
 dragica	40	PROPER_NOUN
 filologa	40	NOUN,OTHER	filolog
 olimpijadu	40	NOUN,OTHER	olimpijada
@@ -45537,7 +45717,6 @@ dohvati	40	NOUN,VERB,OTHER	dohvat
 doznati	40	VERB
 eks	40	OTHER
 episkopija	40	NOUN,OTHER
-gladna	40	ADJECTIVE	gladan
 glazbena	40	ADJECTIVE
 govoriš	40	VERB	govoriti
 igraš	40	VERB	igrati
@@ -45549,7 +45728,6 @@ izdajnici	40	NOUN,OTHER	izdajnik
 izmišljotina	40	NOUN,OTHER
 izvesno	40	ADJECTIVE,OTHER
 izvješću	40	NOUN,OTHER	izvješće
-kava	40	NOUN,OTHER
 keks	40	NOUN,OTHER
 kemijski	40	ADJECTIVE,OTHER
 kirurg	40	NOUN,OTHER
@@ -45615,7 +45793,6 @@ telu	40	NOUN,OTHER	tel
 tijek	40	NOUN,OTHER
 tjedan	40	NOUN,OTHER
 tolikim	40	OTHER	tolik
-trena	40	NOUN,OTHER	tren
 tužnu	40	ADJECTIVE	tužan
 umetničke	40	ADJECTIVE	umetnički
 upoznate	40	VERB	upoznati
@@ -45993,7 +46170,6 @@ klona	39	NOUN,OTHER	klon
 kobold	39	OTHER
 kodiranju	39	NOUN,OTHER	kodiranje
 kodirati	39	VERB
-koke	39	NOUN,OTHER	koka
 kolektivnu	39	ADJECTIVE	kolektivan
 kolkata	39	OTHER
 kolonijalnim	39	ADJECTIVE	kolonijalan
@@ -46110,7 +46286,6 @@ neustrije	39	OTHER
 neznanja	39	NOUN,OTHER	neznanje
 nikefor	39	OTHER
 nist	39	OTHER
-niue	39	OTHER
 nizina	39	NOUN,OTHER
 nišanom	39	NOUN,OTHER	nišan
 njujorški	39	ADJECTIVE,OTHER
@@ -46288,7 +46463,6 @@ riboza	39	OTHER
 ribozima	39	OTHER
 rodopsina	39	NOUN,OTHER	rodopsin
 roje	39	NOUN,VERB,OTHER	roj
-rokom	39	NOUN,OTHER	rok
 romula	39	OTHER
 rovovima	39	NOUN,OTHER	rov
 russ	39	OTHER
@@ -46296,7 +46470,6 @@ ruud	39	OTHER
 sabahu	39	NOUN,OTHER	sabah
 sadie	39	OTHER
 sadnje	39	NOUN,OTHER	sadnja
-saha	39	OTHER
 saopštio	39	VERB
 sarkomera	39	OTHER
 savanama	39	NOUN,OTHER	savana
@@ -46562,6 +46735,9 @@ obrtničkog	39	ADJECTIVE	obrtnički
 uložite	39	VERB	uložiti
 vjerovnike	39	NOUN,OTHER	vjerovnik
 dari	39	NOUN,OTHER	dar
+fasta	39	OTHER
+ihre	39	OTHER
+navija	39	VERB	navijati
 istražujem	39	VERB	istraživati
 glumici	39	NOUN,OTHER	glumica
 iskopali	39	VERB	iskopati
@@ -46589,8 +46765,8 @@ udaljiti	39	VERB
 vati	39	NOUN,OTHER	vat
 školovani	39	VERB,ADJECTIVE	školovati
 kriminalno	39	ADJECTIVE,OTHER	kriminalan
-mojem	39	OTHER
 naručje	39	NOUN,OTHER
+osti	39	NOUN,OTHER
 palanci	39	NOUN,OTHER	palanka
 receptu	39	NOUN,OTHER	recept
 reflektora	39	NOUN,OTHER	reflektor
@@ -46640,7 +46816,6 @@ domašaja	39	NOUN,OTHER	domašaj
 grudnjak	39	NOUN,OTHER
 kućici	39	NOUN,OTHER	kućica
 natjecatelja	39	NOUN,OTHER	natjecatelj
-odi	39	NOUN,VERB,OTHER	oda
 ostavljati	39	VERB
 pobije	39	VERB	pobiti
 predstoji	39	VERB
@@ -46670,6 +46845,7 @@ prljav	39	ADJECTIVE
 roja	39	NOUN,OTHER	roj
 sustavno	39	ADJECTIVE,OTHER
 terasu	39	NOUN,OTHER	terasa
+tasta	39	NOUN,OTHER	tast
 uspeš	39	VERB	usuti
 nobilo	38	PROPER_NOUN
 alpskom	38	ADJECTIVE	alpski
@@ -46833,6 +47009,7 @@ neurotransmiter	38	NOUN,OTHER
 ormož	38	PROPER_NOUN
 slavenske	38	ADJECTIVE	slavenski
 teorem	38	NOUN,OTHER
+žepe	38	NOUN,OTHER
 vrtove	38	NOUN,OTHER	vrt
 abdallah	38	OTHER
 adagio	38	OTHER
@@ -46975,7 +47152,6 @@ franačkom	38	ADJECTIVE	franački
 frodo	38	OTHER
 gable	38	OTHER
 gabriella	38	PROPER_NOUN
-gad	38	NOUN,OTHER
 galba	38	PROPER_NOUN
 gasteinu	38	OTHER
 gastrin	38	NOUN,OTHER
@@ -47067,7 +47243,6 @@ jednogodišnjih	38	ADJECTIVE	jednogodišnji
 jedrilica	38	NOUN,OTHER
 jezičkoj	38	ADJECTIVE
 joseon	38	OTHER
-juha	38	NOUN,OTHER
 julska	38	ADJECTIVE	julski
 kaba	38	PROPER_NOUN
 kaganata	38	NOUN,OTHER	kaganat
@@ -47147,7 +47322,6 @@ magnezijem	38	NOUN,OTHER	magnezij
 magnoliales	38	OTHER
 mahira	38	PROPER_NOUN
 maison	38	OTHER
-maki	38	OTHER
 makule	38	NOUN,OTHER	makula
 manastire	38	NOUN,OTHER	manastir
 maori	38	OTHER
@@ -47306,7 +47480,6 @@ plk	38	OTHER
 pobunjeničkih	38	ADJECTIVE	pobunjenički
 podhum	38	OTHER
 podoficira	38	NOUN,OTHER	podoficir
-područne	38	ADJECTIVE	područni
 podržavate	38	VERB	podržavati
 podudarnost	38	NOUN,OTHER
 poene	38	NOUN,OTHER	poen
@@ -47655,6 +47828,11 @@ korane	38	OTHER
 dokažem	38	VERB	dokazati
 odgovorimo	38	VERB	odgovoriti
 prijatnije	38	ADJECTIVE	prijatan
+metida	38	OTHER
+prostog	38	ADJECTIVE	prost
+tgv	38	OTHER
+ruki	38	OTHER
+seko	38	NOUN,OTHER	seka
 angele	38	PROPER_NOUN
 asfaltni	38	ADJECTIVE
 bajci	38	NOUN,OTHER	bajka
@@ -47745,6 +47923,7 @@ dozna	38	VERB,ADJECTIVE	doznati
 jezivo	38	ADJECTIVE,OTHER	jeziv
 maramu	38	NOUN,OTHER	marama
 saslušao	38	VERB	saslušati
+celo	38	ADJECTIVE,OTHER
 adhezije	37	NOUN,OTHER	adhezija
 dijamantne	37	ADJECTIVE
 medinu	37	PROPER_NOUN
@@ -48392,7 +48571,6 @@ plovnih	37	ADJECTIVE	plovan
 plummer	37	PROPER_NOUN
 plutajuće	37	ADJECTIVE,OTHER	plutajući
 plućno	37	ADJECTIVE,OTHER	plućni
-područna	37	ADJECTIVE	područni
 podunavlja	37	NOUN,OTHER	podunavlje
 poezijom	37	NOUN,OTHER	poezija
 pogonjen	37	VERB	pogoniti
@@ -48612,7 +48790,6 @@ terminali	37	NOUN,OTHER	terminal
 tetraedar	37	NOUN,OTHER
 thank	37	OTHER
 timora	37	NOUN,OTHER	timor
-tio	37	OTHER
 tjelesno	37	ADJECTIVE,OTHER	tjelesni
 tjesnaca	37	NOUN,OTHER	tjesnac
 touru	37	NOUN,OTHER	tour
@@ -48731,7 +48908,6 @@ radosav	37	OTHER
 simons	37	OTHER
 stepan	37	PROPER_NOUN
 tas	37	NOUN,OTHER
-tru	37	OTHER
 urala	37	OTHER
 ven	37	OTHER
 zee	37	OTHER
@@ -48777,6 +48953,7 @@ rafa	37	PROPER_NOUN
 karaman	37	PROPER_NOUN
 obrtničkim	37	ADJECTIVE	obrtnički
 elez	37	PROPER_NOUN
+kala	37	NOUN,VERB,OTHER
 citatima	37	NOUN,OTHER	citat
 epsku	37	ADJECTIVE	epski
 histerija	37	NOUN,OTHER
@@ -48806,6 +48983,7 @@ maturi	37	NOUN,OTHER	matura
 balone	37	NOUN,OTHER	balon
 branik	37	NOUN,OTHER
 grabi	37	VERB	grabiti
+hajka	37	NOUN,OTHER
 jašu	37	VERB	jahati
 kesi	37	VERB
 mišlju	37	NOUN,OTHER
@@ -48839,7 +49017,6 @@ bogataši	37	NOUN,OTHER	bogataš
 devetoro	37	OTHER
 iduću	37	ADJECTIVE	idući
 kaje	37	VERB	kajati
-kasa	37	NOUN,OTHER
 kompjutere	37	NOUN,OTHER	kompjuter
 kompjuterima	37	NOUN,OTHER	kompjuter
 neustrašivi	37	ADJECTIVE	neustrašiv
@@ -48885,6 +49062,7 @@ nevinog	37	ADJECTIVE	nevin
 niškog	37	ADJECTIVE	niški
 poslušali	37	VERB	poslušati
 povijesnu	37	ADJECTIVE	povijesni
+atara	37	NOUN,OTHER	atar
 msp	36	PROPER_NOUN
 glukozu	36	NOUN,OTHER	glukoza
 izomera	36	NOUN,OTHER	izomer
@@ -49462,7 +49640,6 @@ mrežnog	36	ADJECTIVE	mrežni
 muhammedovih	36	OTHER
 mura	36	PROPER_NOUN
 mutageni	36	NOUN,OTHER	mutagen
-naa	36	OTHER
 nadmašivši	36	VERB	nadmašiti
 nadmetanje	36	NOUN,OTHER
 nadoknada	36	NOUN,OTHER
@@ -49670,7 +49847,6 @@ radijskim	36	ADJECTIVE	radijski
 radijusom	36	NOUN,OTHER	radijus
 radničko	36	ADJECTIVE	radnički
 raider	36	OTHER
-ran	36	ADJECTIVE
 rapsodija	36	NOUN,OTHER
 rashodi	36	NOUN,OTHER	rashod
 rasmussen	36	OTHER
@@ -49713,7 +49889,6 @@ rutinske	36	ADJECTIVE	rutinski
 ružičastu	36	ADJECTIVE	ružičast
 sakupljač	36	NOUN,OTHER
 saopštila	36	VERB
-sasa	36	OTHER
 sastane	36	VERB	sastati
 satoshi	36	OTHER
 saudijsku	36	ADJECTIVE	saudijski
@@ -50004,7 +50179,6 @@ nemanjići	36	OTHER
 odustanem	36	VERB	odustati
 opstane	36	VERB	opstati
 osmijehe	36	NOUN,OTHER	osmijeh
-peg	36	OTHER
 pensilvanija	36	OTHER
 pj	36	OTHER
 pom	36	OTHER
@@ -50039,6 +50213,7 @@ jogurta	36	NOUN,OTHER	jogurt
 prozvani	36	VERB	prozvati
 sprovodili	36	VERB	sprovoditi
 saznaj	36	VERB
+bluzu	36	NOUN,OTHER	bluz
 cigare	36	NOUN,OTHER	cigara
 nerazdvojni	36	ADJECTIVE	nerazdvojan
 odeljku	36	NOUN,OTHER	odeljak
@@ -50419,7 +50594,6 @@ berlioz	35	OTHER
 bihevioralna	35	ADJECTIVE
 biljem	35	NOUN,OTHER	bilje
 biopsiju	35	NOUN,OTHER	biopsija
-bip	35	OTHER
 bistre	35	VERB,ADJECTIVE	bistar
 bloger	35	NOUN,OTHER
 bohemiji	35	OTHER
@@ -50679,7 +50853,6 @@ lough	35	OTHER
 lovce	35	NOUN,OTHER	lovac
 loža	35	NOUN,OTHER
 lukovo	35	OTHER
-lut	35	OTHER
 magarca	35	NOUN,OTHER	magarac
 magdalenu	35	PROPER_NOUN
 magneti	35	NOUN,OTHER	magnet
@@ -50962,7 +51135,6 @@ rekreacije	35	NOUN,OTHER	rekreacija
 relativnih	35	ADJECTIVE	relativan
 renesansnih	35	ADJECTIVE	renesansni
 repice	35	NOUN,OTHER	repica
-rer	35	OTHER
 retardacije	35	NOUN,OTHER	retardacija
 retardaciju	35	NOUN,OTHER	retardacija
 retoriku	35	NOUN,OTHER	retorika
@@ -51079,7 +51251,6 @@ terpeni	35	OTHER
 tetis	35	OTHER
 težišta	35	NOUN,OTHER	težište
 tigran	35	PROPER_NOUN
-tihe	35	ADJECTIVE	tih
 tikal	35	OTHER
 timošenko	35	OTHER
 tiraža	35	NOUN,OTHER
@@ -51292,6 +51463,11 @@ tarifnog	35	ADJECTIVE	tarifni
 tražen	35	VERB,ADJECTIVE	tražiti
 umno	35	ADJECTIVE,OTHER	uman
 učestale	35	VERB,ADJECTIVE	učestao
+zemljaka	35	NOUN,OTHER	zemljak
+kugu	35	NOUN,OTHER	kuga
+zemljana	35	ADJECTIVE	zemljani
+morf	35	NOUN,OTHER
+baga	35	NOUN,OTHER
 bogosloviji	35	NOUN,OTHER	bogoslovija
 bombardere	35	NOUN,OTHER	bombarder
 branku	35	PROPER_NOUN
@@ -51394,7 +51570,6 @@ spoljašnjem	35	ADJECTIVE	spoljašnji
 strojarstva	35	NOUN,OTHER	strojarstvo
 šarmantan	35	ADJECTIVE
 šetati	35	VERB
-bodi	35	NOUN,VERB,OTHER
 tanjiru	35	NOUN,OTHER	tanjir
 tužiteljstvo	35	NOUN,OTHER
 upaljena	35	VERB	upaliti
@@ -51403,7 +51578,6 @@ uplašiti	35	VERB
 zavoli	35	VERB	zavoljeti
 drolja	35	NOUN,OTHER
 dečje	35	ADJECTIVE,OTHER
-jadno	35	ADJECTIVE,OTHER	jadan
 jerusalimski	35	ADJECTIVE,OTHER
 španjolskoj	35	PROPER_NOUN
 španjolskom	35	ADJECTIVE	španjolski
@@ -51433,7 +51607,6 @@ garderobu	35	NOUN,OTHER	garderoba
 glazbenici	35	NOUN,OTHER	glazbenik
 glazbenih	35	ADJECTIVE
 glupe	35	ADJECTIVE	glup
-godi	35	VERB	goditi
 gospodarsku	35	ADJECTIVE	gospodarski
 istorijsku	35	ADJECTIVE
 izvinjenja	35	NOUN,OTHER	izvinjenje
@@ -51625,7 +51798,6 @@ bjeloruske	34	ADJECTIVE	bjeloruski
 bougainvillea	34	OTHER
 drugoplasiranog	34	ADJECTIVE	drugoplasiran
 estradiol	34	NOUN,OTHER
-fad	34	OTHER
 fitoplanktona	34	NOUN,OTHER	fitoplankton
 fragaria	34	OTHER
 hidrofobni	34	ADJECTIVE	hidrofoban
@@ -51920,7 +52092,6 @@ bombardovanjem	34	NOUN,OTHER
 bondu	34	PROPER_NOUN
 borki	34	OTHER
 bosa	34	NOUN,ADJECTIVE,OTHER	bos
-bov	34	OTHER
 bošnjačku	34	ADJECTIVE	bošnjački
 braničevski	34	OTHER
 branom	34	NOUN,OTHER	brati
@@ -52030,7 +52201,6 @@ g-proteinom	34	OTHER
 gaga	34	PROPER_NOUN
 gaines	34	OTHER
 gasovitom	34	ADJECTIVE
-gat	34	NOUN,OTHER
 gaussova	34	OTHER
 gazela	34	NOUN,OTHER
 gazette	34	OTHER
@@ -52082,7 +52252,6 @@ imanjima	34	NOUN,OTHER	imanje
 imigracija	34	NOUN,OTHER
 implantaciju	34	NOUN,OTHER	implantacija
 impresionirao	34	VERB	impresionirati
-ine	34	ADJECTIVE	in
 informaciona	34	ADJECTIVE
 infracrvenu	34	ADJECTIVE
 inkvizicija	34	NOUN,OTHER
@@ -52239,7 +52408,6 @@ marginata	34	OTHER
 markov	34	ADJECTIVE
 mbit	34	OTHER
 meeting	34	NOUN,OTHER
-mekim	34	ADJECTIVE	mek
 mellotron	34	NOUN,OTHER
 meristema	34	OTHER
 merjem	34	PROPER_NOUN
@@ -52413,7 +52581,6 @@ plazmamembrana	34	OTHER
 plaćala	34	VERB	plaćati
 plebejaca	34	NOUN,OTHER	plebejac
 plejmejkera	34	OTHER
-pna	34	OTHER
 pobijede	34	VERB	pobijediti
 pobrić	34	OTHER
 pobrđani	34	OTHER
@@ -52644,7 +52811,6 @@ takozvano	34	ADJECTIVE,OTHER	takozvani
 taksista	34	NOUN,OTHER
 tandemu	34	NOUN,OTHER	tandem
 tarikat	34	OTHER
-tat	34	NOUN,OTHER
 tatarima	34	OTHER
 tektonskim	34	ADJECTIVE	tektonski
 telefonije	34	NOUN,OTHER	telefonija
@@ -52853,6 +53019,11 @@ specijalizirano	34	VERB,ADJECTIVE,OTHER	specijalizirati
 vesele	34	VERB,ADJECTIVE	veseo
 đelo	34	OTHER
 školovan	34	VERB,ADJECTIVE	školovati
+stranje	34	OTHER
+prvenstveni	34	ADJECTIVE
+sti	34	OTHER
+kabala	34	NOUN,OTHER
+znatni	34	ADJECTIVE	znatan
 debakl	34	NOUN,OTHER
 izdajom	34	NOUN,OTHER	izdaja
 izvojevali	34	VERB	izvojevati
@@ -52913,6 +53084,7 @@ eksperta	34	NOUN,OTHER	ekspert
 krevete	34	NOUN,OTHER	krevet
 misterij	34	NOUN,OTHER
 mitrovića	34	PROPER_NOUN
+naročiti	34	ADJECTIVE	naročit
 ore	34	VERB	orati
 osvećena	34	VERB	osvetiti
 popunjeno	34	VERB	popuniti
@@ -52973,6 +53145,7 @@ pilat	34	VERB
 preporuča	34	VERB
 vekove	34	NOUN,OTHER	vek
 štene	34	NOUN,OTHER
+kanapa	34	NOUN,OTHER
 kodirana	33	VERB,ADJECTIVE	kodirati
 biosintezu	33	OTHER
 centurion	33	NOUN,OTHER
@@ -53523,7 +53696,6 @@ dovođenjem	33	NOUN,OTHER	dovođenje
 dragičević	33	PROPER_NOUN
 dresova	33	NOUN,OTHER	dres
 drop	33	NOUN,OTHER
-druza	33	OTHER
 dugoročnom	33	ADJECTIVE	dugoročan
 dupliranje	33	NOUN,OTHER
 dvanaestopalačno	33	ADJECTIVE,OTHER
@@ -53577,7 +53749,6 @@ glasne	33	ADJECTIVE	glasan
 glikani	33	OTHER
 glutaminske	33	ADJECTIVE	glutaminski
 gnojivo	33	NOUN,OTHER
-goku	33	OTHER
 gomilanja	33	NOUN,OTHER	gomilanje
 gotički	33	ADJECTIVE
 govedarica	33	NOUN,OTHER
@@ -53732,7 +53903,6 @@ krovnog	33	ADJECTIVE	krovni
 kultnih	33	ADJECTIVE	kultni
 kupina	33	NOUN,OTHER
 kutnjak	33	NOUN,OTHER
-lar	33	OTHER
 laringitis	33	NOUN,OTHER
 legitimnim	33	ADJECTIVE	legitiman
 legitimnost	33	NOUN,OTHER
@@ -53857,7 +54027,6 @@ nezakonitog	33	ADJECTIVE	nezakonit
 ninom	33	PROPER_NOUN
 njegovanje	33	NOUN,OTHER
 nka	33	OTHER
-nogo	33	NOUN,OTHER	noga
 nominalnu	33	ADJECTIVE	nominalan
 norte	33	OTHER
 norvežani	33	NOUN,OTHER
@@ -54041,7 +54210,6 @@ pseudonimima	33	NOUN,OTHER	pseudonim
 ptoza	33	OTHER
 punoljetan	33	ADJECTIVE
 pustinjske	33	ADJECTIVE	pustinjski
-rae	33	OTHER
 rage	33	NOUN,OTHER	raga
 rajhu	33	OTHER
 rajski	33	ADJECTIVE
@@ -54068,7 +54236,6 @@ rhd	33	OTHER
 ribljim	33	ADJECTIVE	riblji
 rijeđe	33	OTHER
 riješene	33	VERB,ADJECTIVE	riješiti
-rilm	33	OTHER
 riznici	33	NOUN,OTHER	riznica
 rnap	33	OTHER
 robotika	33	NOUN,OTHER
@@ -54402,7 +54569,6 @@ noževa	33	NOUN,OTHER	nož
 oskudno	33	ADJECTIVE,OTHER	oskudan
 periferno	33	ADJECTIVE,OTHER	periferan
 prigradsko	33	ADJECTIVE,OTHER	prigradski
-rime	33	NOUN,OTHER	rima
 rudina	33	NOUN,OTHER
 skora	33	NOUN,ADJECTIVE,OTHER	skor
 sličnije	33	ADJECTIVE,OTHER	sličan
@@ -54695,7 +54861,6 @@ individualnosti	33	NOUN,OTHER	individualnost
 indoevropskog	33	ADJECTIVE	indoevropski
 induktora	33	NOUN,OTHER	induktor
 informativnih	33	ADJECTIVE	informativan
-ini	33	ADJECTIVE
 inicijala	33	NOUN,OTHER	inicijal
 insipidusa	33	OTHER
 institucijom	33	NOUN,OTHER	institucija
@@ -55348,7 +55513,6 @@ zatočen	33	VERB
 zaustavilo	33	VERB	zaustaviti
 zbio	33	VERB	zbiti
 zbirni	33	ADJECTIVE
-zemljaka	33	NOUN,OTHER	zemljak
 zidnim	33	ADJECTIVE	zidni
 zimsku	33	ADJECTIVE	zimski
 značajka	33	NOUN,OTHER
@@ -55383,8 +55547,13 @@ zvornička	33	ADJECTIVE	zvornički
 ždrijelu	33	NOUN,OTHER	ždrijelo
 željo	33	NOUN,OTHER	želja
 žetva	33	NOUN,OTHER
-žici	33	NOUN,OTHER	žica
+taka	33	NOUN,OTHER
+adp-a	33	OTHER
+ulova	33	NOUN,OTHER	ulov
+ligo	33	NOUN,OTHER	liga
+liri	33	NOUN,OTHER	lira
 mekom	33	NOUN,ADJECTIVE,OTHER	mek
+libi	33	VERB	libiti
 osiguramo	33	VERB	osigurati
 avangardne	33	ADJECTIVE	avangardni
 avokado	33	NOUN,OTHER
@@ -55598,7 +55767,6 @@ rendgenskih	32	ADJECTIVE	rendgenski
 rezus	32	NOUN,OTHER
 siječe	32	VERB
 simetrična	32	ADJECTIVE	simetričan
-snare	32	OTHER
 terminalni	32	ADJECTIVE
 thunb	32	OTHER
 transkripti	32	NOUN,OTHER	transkript
@@ -56077,7 +56245,6 @@ earle	32	OTHER
 fulton	32	OTHER
 georgiji	32	OTHER
 georgiju	32	OTHER
-gila	32	OTHER
 guangdong	32	OTHER
 hobson	32	OTHER
 ijan	32	OTHER
@@ -56467,7 +56634,6 @@ grupnim	32	ADJECTIVE	grupni
 gudačke	32	ADJECTIVE	gudački
 gutaju	32	VERB	gutati
 haldane	32	OTHER
-hali	32	NOUN,OTHER	hala
 halilhodžić	32	OTHER
 haploidnih	32	ADJECTIVE	haploidan
 haplorrhini	32	OTHER
@@ -56949,7 +57115,6 @@ radinović	32	OTHER
 radiografija	32	NOUN,OTHER
 radoja	32	OTHER
 rainier	32	OTHER
-rao	32	OTHER
 raptors	32	OTHER
 rasom	32	NOUN,OTHER	ras
 raspoznati	32	VERB
@@ -57253,6 +57418,10 @@ zupci	32	NOUN,OTHER	zubac
 žestokog	32	ADJECTIVE	žestok
 živiničke	32	OTHER
 žrijebu	32	NOUN,OTHER	žrijeb
+fara	32	ADJECTIVE
+rova	32	NOUN,OTHER	rov
+rida	32	VERB	ridati
+srne	32	NOUN,OTHER	srna
 tretirate	32	VERB	tretirati
 deterdžent	32	NOUN,OTHER
 goranske	32	ADJECTIVE	goranski
@@ -57295,11 +57464,9 @@ zaveden	32	VERB	zavesti
 gađaju	32	VERB	gađati
 isteklo	32	VERB,ADJECTIVE,OTHER	isteći
 kongresmena	32	NOUN,OTHER	kongresmen
-kova	32	NOUN,OTHER	kov
 kunem	32	VERB	kleti
 lizanje	32	NOUN,OTHER
 maticom	32	NOUN,OTHER	matica
-naročiti	32	ADJECTIVE	naročit
 nemilosrdan	32	ADJECTIVE
 nepodnošljiva	32	ADJECTIVE	nepodnošljiv
 pečeni	32	VERB	peći
@@ -57308,7 +57475,6 @@ povjeriti	32	VERB
 prijevare	32	NOUN,OTHER	prijevara
 pustom	32	ADJECTIVE	pust
 seobu	32	NOUN,OTHER	seoba
-uli	32	VERB	uliti
 vit	32	VERB	viti
 zadnjica	32	NOUN,OTHER
 žilavost	32	NOUN,OTHER
@@ -57600,7 +57766,6 @@ hf	31	OTHER
 hipofiza	31	NOUN,OTHER
 hipotalamusu	31	NOUN,OTHER	hipotalamus
 homolozi	31	OTHER
-idf	31	OTHER
 komplementarna	31	ADJECTIVE	komplementaran
 korelaciju	31	NOUN,OTHER	korelacija
 kramnik	31	OTHER
@@ -57813,7 +57978,6 @@ razgraditi	31	VERB
 razgradnjom	31	NOUN,OTHER	razgradnja
 razmjenom	31	NOUN,OTHER	razmjena
 sasanidskog	31	ADJECTIVE	sasanidski
-sio	31	OTHER
 srednjoevropskom	31	ADJECTIVE
 telomera	31	NOUN,OTHER
 transkripciji	31	NOUN,OTHER	transkripcija
@@ -57832,7 +57996,6 @@ alpama	31	PROPER_NOUN
 barcelonu	31	PROPER_NOUN
 bizanta	31	OTHER
 bottas	31	OTHER
-brom	31	NOUN,OTHER
 dalmati	31	OTHER
 diploidni	31	ADJECTIVE
 distalne	31	ADJECTIVE	distalni
@@ -57976,7 +58139,6 @@ plahti	31	NOUN,OTHER	plahta
 popravite	31	VERB	popraviti
 postajom	31	NOUN,OTHER	postaja
 pozovete	31	VERB	pozvati
-jetara	31	NOUN,OTHER	jetra
 dobroslav	31	PROPER_NOUN
 piješ	31	VERB	piti
 strašnije	31	ADJECTIVE,OTHER	strašan
@@ -58000,7 +58162,6 @@ frau	31	OTHER
 greena	31	OTHER
 harač	31	NOUN,OTHER
 herakle	31	OTHER
-ika	31	OTHER
 jeffa	31	OTHER
 jodie	31	OTHER
 kroničan	31	ADJECTIVE
@@ -58066,7 +58227,6 @@ alanom	31	PROPER_NOUN
 ale	31	NOUN,OTHER	ala
 aleksandrova	31	OTHER
 alergen	31	NOUN,OTHER
-alk	31	OTHER
 alte	31	NOUN,OTHER	alt
 aluvijalne	31	ADJECTIVE
 ambicijama	31	NOUN,OTHER	ambicija
@@ -58251,7 +58411,6 @@ ezh	31	OTHER
 fal	31	OTHER
 farmakološka	31	ADJECTIVE	farmakološki
 farza	31	OTHER
-fasta	31	OTHER
 faznog	31	ADJECTIVE	fazni
 fenotipsko	31	ADJECTIVE	fenotipski
 fermija	31	OTHER
@@ -58394,7 +58553,6 @@ jelavić	31	PROPER_NOUN
 jezgrama	31	NOUN,OTHER	jezgra
 jezična	31	ADJECTIVE	jezični
 joha	31	NOUN,OTHER
-jom	31	OTHER
 jugozapadnim	31	ADJECTIVE	jugozapadni
 jurišne	31	ADJECTIVE	jurišni
 južnobački	31	OTHER
@@ -58671,7 +58829,6 @@ olafa	31	OTHER
 oligosaharida	31	OTHER
 omara	31	NOUN,OTHER
 omotana	31	VERB	omotati
-ori	31	VERB	oriti
 orić	31	OTHER
 orka	31	NOUN,OTHER	ork
 osbourne	31	OTHER
@@ -59056,7 +59213,6 @@ vijka	31	NOUN,OTHER	vijak
 vikinške	31	ADJECTIVE	vikinški
 vinodolskog	31	ADJECTIVE	vinodolski
 violončela	31	NOUN,OTHER	violončelo
-viri	31	VERB	viriti
 vitezovima	31	NOUN,OTHER	vitez
 vitom	31	VERB	viti
 vizualnu	31	ADJECTIVE
@@ -59140,6 +59296,7 @@ učenički	31	ADJECTIVE
 virusno	31	ADJECTIVE,OTHER	virusni
 zaslužujemo	31	VERB	zasluživati
 đurđ	31	OTHER
+slije	31	VERB	sliti
 alojzija	31	PROPER_NOUN
 bizone	31	NOUN,OTHER	bizon
 bratski	31	ADJECTIVE,OTHER
@@ -59270,7 +59427,6 @@ sahranio	31	VERB	sahraniti
 blagoslove	31	NOUN,VERB,OTHER	blagoslov
 dečki	31	NOUN,OTHER	dečko
 dodeljeno	31	VERB
-jogu	31	NOUN,OTHER	joga
 kafanu	31	NOUN,OTHER	kafana
 kralježnice	31	NOUN,OTHER
 ljutiti	31	VERB,ADJECTIVE
@@ -59451,7 +59607,6 @@ najranijim	30	ADJECTIVE	ran
 nanotehnologija	30	NOUN,OTHER
 napadaja	30	NOUN,OTHER	napadaj
 nasljedstva	30	NOUN,OTHER	nasljedstvo
-nod	30	OTHER
 opsežnu	30	ADJECTIVE	opsežan
 orbiter	30	NOUN,OTHER
 ovisni	30	ADJECTIVE	ovisan
@@ -59642,7 +59797,6 @@ vladarom	30	NOUN,OTHER	vladar
 šentrupert	30	OTHER
 šerpa	30	NOUN,OTHER
 kukaju	30	VERB	kukati
-nena	30	NOUN,OTHER
 skladbama	30	NOUN,OTHER	skladba
 kompu	30	NOUN,OTHER	komp
 pregovaračkog	30	ADJECTIVE	pregovarački
@@ -59696,7 +59850,6 @@ mumtaz	30	OTHER
 narandžaste	30	ADJECTIVE	narandžast
 neon	30	NOUN,OTHER
 neuner	30	PROPER_NOUN
-nlr	30	OTHER
 odjeljka	30	NOUN,OTHER	odjeljak
 operna	30	ADJECTIVE	operni
 orijentalnog	30	ADJECTIVE	orijentalan
@@ -59834,7 +59987,6 @@ baill	30	OTHER
 beethovena	30	PROPER_NOUN
 bibliotekara	30	NOUN,OTHER	bibliotekar
 bonaire	30	OTHER
-broma	30	NOUN,OTHER	brom
 ciljani	30	VERB	ciljati
 citokine	30	NOUN,OTHER	citokin
 citosol	30	NOUN,OTHER
@@ -60030,11 +60182,9 @@ bret	30	OTHER
 družite	30	VERB	družiti
 guzi	30	NOUN,OTHER	guza
 hooper	30	OTHER
-hula	30	NOUN,OTHER
 kiriju	30	NOUN,OTHER	kirija
 krisa	30	NOUN,OTHER	kris
 ladno	30	ADJECTIVE	ladan
-omo	30	OTHER
 opasnoj	30	ADJECTIVE	opasan
 ormana	30	NOUN,OTHER	orman
 pameću	30	NOUN,OTHER	pamet
@@ -60383,7 +60533,6 @@ gorgone	30	OTHER
 gostionici	30	NOUN,OTHER	gostionica
 govorna	30	ADJECTIVE	govorni
 gošk	30	OTHER
-gracu	30	NOUN,OTHER	gradac
 grega	30	OTHER
 grgić	30	PROPER_NOUN
 grissoma	30	OTHER
@@ -60491,8 +60640,6 @@ johansen	30	OTHER
 juhani	30	OTHER
 juniori	30	NOUN,OTHER	junior
 kabinu	30	NOUN,OTHER	kabina
-kaja	30	OTHER
-kala	30	NOUN,VERB,OTHER
 kamberović	30	OTHER
 kanalska	30	ADJECTIVE	kanalski
 kanonskih	30	ADJECTIVE	kanonski
@@ -60842,7 +60989,6 @@ popularnija	30	ADJECTIVE	popularan
 poremećeno	30	VERB	poremetiti
 poreske	30	ADJECTIVE	poreski
 porođajnom	30	ADJECTIVE	porođajni
-pos	30	OTHER
 posjećivala	30	VERB	posjećivati
 poslovnik	30	NOUN,OTHER
 pospješuju	30	VERB
@@ -60882,7 +61028,6 @@ prepušten	30	VERB	prepustiti
 preraditi	30	VERB
 presvlačenja	30	NOUN,OTHER	presvlačenje
 preuzimati	30	VERB
-prev	30	OTHER
 prihvaćaju	30	VERB	prihvaćati
 prilagođavati	30	VERB
 primijenjenoj	30	VERB	primijeniti
@@ -60983,7 +61128,6 @@ saleh	30	PROPER_NOUN
 samoborski	30	ADJECTIVE,OTHER
 samokovlija	30	OTHER
 samoproglašena	30	ADJECTIVE	samoproglašen
-samp	30	OTHER
 sanaciju	30	NOUN,OTHER	sanacija
 sarkoidoza	30	NOUN,OTHER
 sarkoplazmatskog	30	OTHER
@@ -61097,13 +61241,11 @@ sveštenike	30	NOUN,OTHER	sveštenik
 svici	30	NOUN,OTHER	svitak
 svilu	30	NOUN,OTHER	svila
 svjetovima	30	NOUN,OTHER	svijet
-taka	30	NOUN,OTHER
 taktova	30	NOUN,OTHER	takt
 tamnoj	30	ADJECTIVE	taman
 tamošnjem	30	ADJECTIVE	tamošnji
 tankred	30	OTHER
 tardigrada	30	OTHER
-tdi	30	OTHER
 tdrd	30	OTHER
 teatarske	30	ADJECTIVE	teatarski
 teherana	30	PROPER_NOUN
@@ -61203,7 +61345,6 @@ vladarskih	30	ADJECTIVE	vladarski
 vladislavom	30	OTHER
 vlažan	30	ADJECTIVE
 vodosnabdijevanje	30	NOUN,OTHER
-voje	30	NOUN,OTHER	voj
 vojničku	30	ADJECTIVE	vojnički
 vokabulara	30	NOUN,OTHER	vokabular
 volonteri	30	NOUN,OTHER	volonter
@@ -61293,6 +61434,11 @@ romantično	30	ADJECTIVE,OTHER	romantičan
 uništenih	30	VERB,ADJECTIVE	uništiti
 vinogradara	30	NOUN,OTHER	vinogradar
 vire	30	VERB	viriti
+fagi	30	OTHER
+kabal	30	OTHER
+gide	30	PROPER_NOUN
+jal	30	NOUN,OTHER
+izuzetni	30	ADJECTIVE	izuzetan
 alatka	30	NOUN,OTHER
 barovi	30	NOUN,OTHER	bar
 bunili	30	VERB	buniti
@@ -61350,7 +61496,6 @@ ure	30	NOUN,OTHER	ur
 votke	30	NOUN,OTHER	votka
 izjavljujem	30	VERB	izjavljivati
 prisustvujem	30	VERB	prisustvovati
-mojeg	30	OTHER
 autokefalnost	30	NOUN,OTHER
 branitelje	30	NOUN,OTHER	branitelj
 crnca	30	NOUN,OTHER	crnac
@@ -61425,7 +61570,6 @@ smeštaj	30	NOUN,OTHER
 anoniman	30	ADJECTIVE
 anonimna	30	ADJECTIVE	anoniman
 arhangela	30	NOUN,OTHER
-atara	30	NOUN,OTHER	atar
 baniji	30	NOUN,OTHER	banija
 bačkog	30	ADJECTIVE	bački
 bezbednost	30	NOUN,OTHER
@@ -61481,7 +61625,6 @@ losion	30	NOUN,OTHER
 maštao	30	VERB	maštati
 merenja	30	NOUN,OTHER
 mešavina	30	NOUN,OTHER
-mije	30	VERB	miti
 milostiv	30	ADJECTIVE
 mirovine	30	NOUN,OTHER	mirovina
 mitropolitu	30	NOUN,OTHER	mitropolit
@@ -61516,7 +61659,6 @@ očajni	30	ADJECTIVE	očajan
 pantalonama	30	NOUN,OTHER	pantalone
 pelena	30	NOUN,OTHER
 pevam	30	VERB
-pice	30	NOUN,OTHER	pica
 pijte	30	VERB	piti
 piletinu	30	NOUN,OTHER	piletina
 plašiti	30	VERB
@@ -61797,9 +61939,7 @@ munaru	29	NOUN,OTHER	munara
 narodnooslobodilačkoj	29	ADJECTIVE	narodnooslobodilački
 naslijeđene	29	VERB	naslijediti
 nebodera	29	NOUN,OTHER	neboder
-neue	29	OTHER
 odrazna	29	ADJECTIVE
-okp	29	OTHER
 opsjeda	29	VERB	opsjedati
 pah	29	OTHER
 petersen	29	OTHER
@@ -61886,7 +62026,6 @@ frejmova	29	NOUN,OTHER
 funkcijski	29	ADJECTIVE,OTHER
 galij	29	NOUN,OTHER
 genomski	29	ADJECTIVE,OTHER
-gpr	29	OTHER
 henriku	29	PROPER_NOUN
 hljeba	29	NOUN,OTHER	hljeb
 hromosomskog	29	OTHER
@@ -62684,7 +62823,6 @@ bazene	29	NOUN,OTHER	bazen
 bdjeti	29	VERB
 beauv	29	OTHER
 beharu	29	NOUN,OTHER	behar
-bekim	29	OTHER
 belize	29	PROPER_NOUN
 belov	29	PROPER_NOUN
 beneluksa	29	OTHER
@@ -62976,7 +63114,6 @@ ibd	29	OTHER
 iberijskom	29	ADJECTIVE	iberijski
 ign-a	29	OTHER
 ignaz	29	OTHER
-ije	29	OTHER
 ikonoklazam	29	NOUN,OTHER
 ileum	29	NOUN,OTHER
 ilustrovao	29	VERB
@@ -63128,7 +63265,6 @@ krstača	29	NOUN,OTHER
 krstovi	29	NOUN,OTHER	krst
 krstu	29	NOUN,OTHER	krst
 krunisani	29	VERB	krunisati
-kugu	29	NOUN,OTHER	kuga
 kultova	29	NOUN,OTHER	kult
 kumulativna	29	ADJECTIVE	kumulativan
 kupljeno	29	VERB	kupiti
@@ -63165,7 +63301,6 @@ logičko	29	ADJECTIVE	logički
 louvreu	29	OTHER
 lovor	29	NOUN,OTHER
 lozinke	29	NOUN,OTHER	lozinka
-luga	29	NOUN,OTHER	lug
 lunder	29	PROPER_NOUN
 luterani	29	NOUN,OTHER	luteran
 lučna	29	ADJECTIVE	lučni
@@ -63244,7 +63379,6 @@ naslikano	29	VERB	naslikati
 nasumičnim	29	ADJECTIVE	nasumičan
 naučno-fantastični	29	OTHER
 naučnofantastična	29	ADJECTIVE
-nav	29	OTHER
 navodnu	29	ADJECTIVE	navodni
 nedostupan	29	ADJECTIVE
 nedostupna	29	ADJECTIVE	nedostupan
@@ -63600,7 +63734,6 @@ slušnih	29	ADJECTIVE	slušni
 smiješno	29	ADJECTIVE,OTHER	smiješan
 snajper	29	NOUN,OTHER
 snajperista	29	NOUN,OTHER	snajperist
-sno	29	OTHER
 snoop	29	OTHER
 solanales	29	OTHER
 solane	29	NOUN,OTHER	solana
@@ -63852,6 +63985,10 @@ serviser	29	NOUN,OTHER
 sindikatom	29	NOUN,OTHER	sindikat
 siroti	29	NOUN,ADJECTIVE,OTHER
 trajektnoj	29	ADJECTIVE	trajektni
+mif	29	OTHER
+pai	29	OTHER
+dizela	29	NOUN,OTHER	dizel
+hir	29	NOUN,OTHER
 odvažno	29	ADJECTIVE,OTHER	odvažan
 postupamo	29	VERB	postupati
 apostolu	29	NOUN,OTHER	apostol
@@ -63965,6 +64102,7 @@ znanstvenike	29	NOUN,OTHER	znanstvenik
 športskog	29	ADJECTIVE	športski
 biserka	29	NOUN,OTHER
 laptopa	29	NOUN,OTHER	laptop
+medi	29	NOUN,OTHER	medo
 nadin	29	ADJECTIVE
 odveć	29	OTHER
 opštom	29	ADJECTIVE
@@ -64127,7 +64265,6 @@ dizdara	28	NOUN,OTHER	dizdar
 dohi	28	OTHER
 dvolančani	28	OTHER
 džafer	28	PROPER_NOUN
-fas	28	OTHER
 folikul	28	NOUN,OTHER
 fragilnog	28	OTHER
 frankopana	28	PROPER_NOUN
@@ -64180,7 +64317,6 @@ pravdić	28	OTHER
 prehrambenim	28	ADJECTIVE
 proširenim	28	VERB	proširiti
 prstenovima	28	NOUN,OTHER	prsten
-rag	28	OTHER
 rastvorljivosti	28	NOUN,OTHER	rastvorljivost
 razlikovanju	28	NOUN,OTHER	razlikovanje
 reguliranje	28	NOUN,OTHER
@@ -64592,7 +64728,6 @@ nepalu	28	PROPER_NOUN
 neuspješne	28	ADJECTIVE	neuspješan
 nolte	28	OTHER
 nordijskoj	28	ADJECTIVE	nordijski
-nosni	28	ADJECTIVE
 obezbijedio	28	VERB	obezbijediti
 obezbjedili	28	OTHER
 olakšavajući	28	VERB,ADJECTIVE
@@ -64669,7 +64804,6 @@ cristiano	28	PROPER_NOUN
 derivacije	28	NOUN,OTHER	derivacija
 desalinizacije	28	NOUN,OTHER	desalinizacija
 difuzno	28	ADJECTIVE,OTHER	difuzan
-dova	28	NOUN,OTHER
 ekstenzije	28	NOUN,OTHER	ekstenzija
 ekvivalentne	28	ADJECTIVE	ekvivalentan
 elektroforeza	28	NOUN,OTHER
@@ -64719,7 +64853,6 @@ ocjenjivanje	28	NOUN,OTHER
 omogućujući	28	VERB
 optimizaciju	28	NOUN,OTHER	optimizacija
 osjećajući	28	VERB	osjećati
-osom	28	NOUN,OTHER	osa
 parabole	28	NOUN,OTHER	parabola
 peroksidaza	28	OTHER
 pijanistica	28	NOUN,OTHER
@@ -64825,7 +64958,6 @@ formate	28	NOUN,OTHER	format
 fosilima	28	NOUN,OTHER	fosil
 františek	28	PROPER_NOUN
 gbp	28	OTHER
-geje	28	OTHER
 glavici	28	NOUN,OTHER	glavica
 gljivične	28	ADJECTIVE
 gpt	28	OTHER
@@ -64922,7 +65054,6 @@ sod	28	OTHER
 somaliji	28	OTHER
 srednjobosanska	28	ADJECTIVE	srednjobosanski
 standl	28	OTHER
-starr	28	OTHER
 subjektima	28	NOUN,OTHER	subjekt
 sugerisao	28	VERB
 sullivana	28	OTHER
@@ -65230,7 +65361,6 @@ abdurahmana	28	PROPER_NOUN
 abhazija	28	PROPER_NOUN
 aboridžina	28	OTHER
 adjani	28	OTHER
-adp-a	28	OTHER
 adu	28	NOUN,OTHER	ada
 aerobnim	28	ADJECTIVE
 afž	28	OTHER
@@ -65396,7 +65526,6 @@ dimitrova	28	PROPER_NOUN
 dimorfizma	28	NOUN,OTHER	dimorfizam
 dinarska	28	ADJECTIVE	dinarski
 dinarskom	28	ADJECTIVE	dinarski
-dip	28	OTHER
 dirigenti	28	NOUN,OTHER	dirigent
 disajni	28	ADJECTIVE
 distanci	28	NOUN,OTHER	distanca
@@ -65406,7 +65535,6 @@ dječju	28	ADJECTIVE	dječji
 dns-a	28	OTHER
 doboj-istok	28	OTHER
 dobrotvora	28	NOUN,OTHER	dobrotvor
-doha	28	OTHER
 dolazaka	28	NOUN,OTHER	dolazak
 domaćice	28	NOUN,OTHER	domaćica
 domaćinske	28	ADJECTIVE	domaćinski
@@ -65516,7 +65644,6 @@ gastroenteritis	28	NOUN,OTHER
 gastrointestinalnim	28	ADJECTIVE
 gazele	28	NOUN,OTHER	gazela
 gazije	28	NOUN,OTHER	gazija
-gdf	28	OTHER
 genetsku	28	ADJECTIVE	genetski
 geofizika	28	NOUN,OTHER
 geomorfoloških	28	ADJECTIVE	geomorfološki
@@ -65606,11 +65733,9 @@ idriza	28	OTHER
 idžaza	28	OTHER
 iežina	28	OTHER
 iffhs	28	OTHER
-igd	28	OTHER
 iglesias	28	OTHER
 ilegalnom	28	ADJECTIVE	ilegalan
 ilustruju	28	VERB
-imap	28	OTHER
 imeđu	28	OTHER
 imigrantima	28	NOUN,OTHER	imigrant
 imunizacije	28	NOUN,OTHER	imunizacija
@@ -66287,7 +66412,6 @@ sekularizam	28	NOUN,OTHER
 seljana	28	NOUN,OTHER	seljanin
 seniora	28	NOUN,OTHER	senior
 senzornu	28	ADJECTIVE
-sig	28	OTHER
 sijaliltransferaza	28	OTHER
 silmarile	28	OTHER
 simbolizam	28	NOUN,OTHER
@@ -66592,6 +66716,8 @@ kupoprodajnog	28	ADJECTIVE	kupoprodajni
 kurca	28	NOUN,OTHER	kurac
 pravdati	28	VERB
 primim	28	VERB	primiti
+formiranu	28	VERB,ADJECTIVE	formirati
+nužne	28	ADJECTIVE	nužan
 istima	28	ADJECTIVE	isti
 admiralu	28	NOUN,OTHER	admiral
 autokefalna	28	ADJECTIVE
@@ -67478,7 +67604,6 @@ zeitung	27	OTHER
 zvorničkog	27	ADJECTIVE	zvornički
 čazme	27	OTHER
 željezara	27	NOUN,OTHER
-žepe	27	NOUN,OTHER
 karizmatični	27	ADJECTIVE	karizmatičan
 tjednog	27	ADJECTIVE	tjedni
 čavao	27	NOUN,OTHER
@@ -67550,7 +67675,6 @@ blaze	27	OTHER
 desimir	27	PROPER_NOUN
 dodd	27	OTHER
 duklje	27	OTHER
-fara	27	ADJECTIVE
 fašistima	27	NOUN,OTHER
 flo	27	OTHER
 frederika	27	PROPER_NOUN
@@ -67802,7 +67926,6 @@ dua	27	NOUN,OTHER	duo
 dugogodišnjem	27	ADJECTIVE	dugogodišnji
 duodenumu	27	OTHER
 dvanaestog	27	OTHER	dvanaesti
-dvi	27	OTHER
 dvogodišnja	27	ADJECTIVE	dvogodišnji
 dvolančanog	27	OTHER
 dvorce	27	NOUN,OTHER	dvorac
@@ -68131,7 +68254,6 @@ korumpirani	27	VERB,ADJECTIVE	korumpirati
 kosmopolitski	27	ADJECTIVE,OTHER
 kostajnice	27	PROPER_NOUN
 kotezi	27	OTHER
-kov	27	NOUN,OTHER
 kovanja	27	NOUN,OTHER	kovanje
 kovati	27	VERB
 kozaračke	27	ADJECTIVE	kozarački
@@ -68232,7 +68354,6 @@ metaforički	27	ADJECTIVE
 metagenomika	27	OTHER
 metformin	27	NOUN,OTHER
 metis	27	OTHER
-mezara	27	NOUN,OTHER	mezar
 mećava	27	NOUN,OTHER
 micelija	27	NOUN,OTHER	micelij
 mihajlovič	27	OTHER
@@ -68619,7 +68740,6 @@ raspušta	27	VERB	raspuštati
 ratifikovan	27	VERB
 ravnikar	27	OTHER
 ravnodnevnice	27	NOUN,OTHER	ravnodnevnica
-raz	27	NOUN,OTHER
 razdora	27	NOUN,OTHER	razdor
 razmatranjima	27	NOUN,OTHER	razmatranje
 razmišljajući	27	VERB	razmišljati
@@ -68997,6 +69117,7 @@ dimnjačara	27	NOUN,OTHER	dimnjačar
 strpljenju	27	NOUN,OTHER	strpljenje
 treme	27	NOUN,OTHER	trema
 ushita	27	NOUN,OTHER	ushit
+klade	27	NOUN,VERB,OTHER	kladiti
 gimnazijski	27	ADJECTIVE,OTHER
 celibat	27	NOUN,OTHER
 gondole	27	NOUN,OTHER	gondola
@@ -69148,7 +69269,6 @@ oprezna	27	ADJECTIVE	oprezan
 parohijska	27	ADJECTIVE	parohijski
 podunavske	27	ADJECTIVE	podunavski
 sednice	27	NOUN,OTHER	sednica
-tasta	27	NOUN,OTHER	tast
 vjerujete	27	VERB	vjerovati
 čips	27	NOUN,OTHER
 šampione	27	NOUN,OTHER	šampion
@@ -69260,7 +69380,6 @@ hvalimo	26	VERB	hvaliti
 jagger	26	OTHER
 jermenskog	26	ADJECTIVE	jermenski
 jez	26	OTHER
-jove	26	NOUN,OTHER	jova
 kiru	26	PROPER_NOUN
 komunicirate	26	VERB	komunicirati
 kru	26	OTHER
@@ -69644,7 +69763,6 @@ horova	26	NOUN,OTHER
 hotelskoj	26	ADJECTIVE	hotelski
 houseom	26	NOUN,OTHER	house
 houtman	26	OTHER
-hove	26	OTHER
 hrapava	26	ADJECTIVE	hrapav
 hrskavicu	26	NOUN,OTHER	hrskavica
 huntingtin	26	OTHER
@@ -69691,7 +69809,6 @@ istarskog	26	ADJECTIVE	istarski
 istiniti	26	ADJECTIVE	istinit
 isušivanja	26	NOUN,OTHER	isušivanje
 italijane	26	NOUN,OTHER
-ivu	26	NOUN,OTHER	iva
 izdizanje	26	NOUN,OTHER
 izdužuje	26	VERB	izduživati
 izgovaranje	26	NOUN,OTHER
@@ -70088,7 +70205,6 @@ osobene	26	ADJECTIVE	osoben
 osposobljavanja	26	NOUN,OTHER	osposobljavanje
 ostajali	26	VERB	ostajati
 ostajao	26	VERB	ostajati
-ostalu	26	ADJECTIVE	ostali
 ostavljeno	26	VERB	ostaviti
 ostrogoti	26	OTHER
 ostrvce	26	NOUN,OTHER
@@ -70345,7 +70461,6 @@ rastvorljivog	26	ADJECTIVE	rastvorljiv
 ravnopravna	26	ADJECTIVE	ravnopravan
 razapet	26	VERB	razapeti
 razbiju	26	VERB	razbiti
-razboj	26	NOUN,OTHER
 razjašnjavanje	26	NOUN,OTHER
 razmotre	26	VERB	razmotriti
 raznovrsnom	26	ADJECTIVE	raznovrstan
@@ -70385,7 +70500,6 @@ romanike	26	NOUN,OTHER	romanika
 romaničke	26	ADJECTIVE	romanički
 romasko	26	OTHER
 rossovog	26	OTHER
-rova	26	NOUN,OTHER	rov
 roč	26	OTHER
 rožni	26	OTHER
 rtf	26	OTHER
@@ -70480,7 +70594,6 @@ sprovedene	26	VERB,ADJECTIVE	sprovesti
 srebrenka	26	PROPER_NOUN
 sretnom	26	ADJECTIVE	sretan
 srušile	26	VERB	srušiti
-ssd	26	OTHER
 stabilizirani	26	VERB	stabilizirati
 staljinu	26	PROPER_NOUN
 standardiziran	26	VERB,ADJECTIVE
@@ -70497,7 +70610,6 @@ stiliziranim	26	ADJECTIVE
 stilpnaspis	26	OTHER
 stimulativni	26	ADJECTIVE	stimulativan
 stoja	26	NOUN,OTHER	stoj
-stranje	26	OTHER
 strategijom	26	NOUN,OTHER	strategija
 strategijski	26	ADJECTIVE,OTHER
 strepe	26	VERB	strepiti
@@ -70639,7 +70751,6 @@ vansolarne	26	OTHER
 vanzemaljske	26	ADJECTIVE	vanzemaljski
 vegetativnog	26	ADJECTIVE
 ventilatora	26	NOUN,OTHER	ventilator
-veste	26	NOUN,OTHER	vesta
 vezala	26	VERB	vezati
 veziri	26	NOUN,OTHER	vezir
 vezivo	26	NOUN,OTHER
@@ -70769,6 +70880,8 @@ sportašem	26	NOUN,OTHER	sportaš
 čovječje	26	ADJECTIVE	čovječji
 štednjom	26	NOUN,OTHER	štednja
 vali	26	NOUN,OTHER	val
+nosnu	26	ADJECTIVE	nosni
+faznim	26	ADJECTIVE	fazni
 brati	26	VERB
 najstrašnija	26	ADJECTIVE	strašan
 dažbine	26	NOUN,OTHER	dažbina
@@ -71298,7 +71411,6 @@ folklorista	25	NOUN,OTHER	folklorist
 foremana	25	OTHER
 forhend	25	NOUN,OTHER
 formatiranje	25	NOUN,OTHER
-formiranu	25	VERB,ADJECTIVE	formirati
 fosforilirati	25	OTHER
 fosilnom	25	ADJECTIVE	fosilni
 fotoreceptorskih	25	ADJECTIVE	fotoreceptorski
@@ -71413,7 +71525,6 @@ ibadet	25	OTHER
 identificirajući	25	VERB	identificirati
 identitetima	25	NOUN,OTHER	identitet
 ifk	25	OTHER
-ihre	25	OTHER
 iliriji	25	OTHER
 ilustrirana	25	VERB	ilustrirati
 imenjak	25	NOUN,OTHER
@@ -71832,7 +71943,6 @@ ninive	25	OTHER
 nitaste	25	ADJECTIVE
 njeguju	25	VERB	njegovati
 njemačko-američki	25	OTHER
-njuh	25	NOUN,OTHER
 nmdar	25	OTHER
 nobelij	25	NOUN,OTHER
 nobelovca	25	NOUN,OTHER	nobelovac
@@ -72090,7 +72200,6 @@ prozirnih	25	ADJECTIVE	proziran
 pročišćava	25	VERB	pročišćavati
 proživljava	25	VERB	proživljavati
 pruća	25	NOUN,OTHER	pruće
-prvenstveni	25	ADJECTIVE
 pseudopodija	25	OTHER
 psihoaktivne	25	ADJECTIVE
 psorijaze	25	NOUN,OTHER	psorijaza
@@ -72098,7 +72207,6 @@ puhačkih	25	ADJECTIVE	puhački
 pukova	25	NOUN,ADJECTIVE,OTHER	puk
 pume	25	NOUN,OTHER	puma
 punkcija	25	NOUN,OTHER
-pura	25	NOUN,OTHER
 putopise	25	NOUN,OTHER	putopis
 puču	25	NOUN,OTHER	puč
 puškarnica	25	NOUN,OTHER
@@ -72108,7 +72216,6 @@ radarskih	25	ADJECTIVE	radarski
 radina	25	ADJECTIVE	radin
 radivojevića	25	OTHER
 ramići	25	OTHER
-rar	25	OTHER
 raseljeni	25	VERB,ADJECTIVE	raseliti
 raspoređivanja	25	NOUN,OTHER	raspoređivanje
 raspravom	25	NOUN,OTHER	rasprava
@@ -72252,7 +72359,6 @@ slovi	25	VERB
 sluznicom	25	NOUN,OTHER	sluznica
 sluzokoži	25	NOUN,OTHER	sluzokoža
 smailović	25	OTHER
-snaha	25	NOUN,OTHER
 snai	25	OTHER
 snjegovi	25	NOUN,OTHER	snijeg
 snose	25	VERB	snositi
@@ -72387,7 +72493,6 @@ ulaganjima	25	NOUN,OTHER	ulaganje
 ulf	25	OTHER
 ulije	25	VERB	uliti
 ullman	25	OTHER
-ulova	25	NOUN,OTHER	ulov
 umirovljen	25	VERB
 umjereno-kontinentalna	25	OTHER
 unakrsnog	25	ADJECTIVE
@@ -72500,7 +72605,6 @@ zaštitile	25	VERB	zaštititi
 zbacila	25	VERB	zbaciti
 zbijenog	25	VERB	zbiti
 zelandom	25	PROPER_NOUN
-zemljana	25	ADJECTIVE	zemljani
 zemljoradnju	25	NOUN,OTHER	zemljoradnja
 zeničko	25	ADJECTIVE	zenički
 zenona	25	PROPER_NOUN
@@ -72554,6 +72658,10 @@ nadate	25	VERB	nadati
 prošetao	25	VERB	prošetati
 uzeće	25	VERB
 zezanje	25	NOUN,OTHER
+erf	25	OTHER
+sika	25	NOUN,OTHER
+kista	25	NOUN,OTHER	kist
+dud	25	NOUN,OTHER
 raspraviti	25	VERB
 podatcima	25	NOUN,OTHER
 bendove	25	NOUN,OTHER	bend
@@ -72666,7 +72774,6 @@ beskrajna	25	ADJECTIVE	beskrajan
 beži	25	VERB
 bogoslovskom	25	ADJECTIVE	bogoslovski
 bojte	25	VERB	bojati
-celo	25	ADJECTIVE,OTHER
 cveća	25	NOUN,OTHER
 danijele	25	PROPER_NOUN
 dejstvuju	25	VERB
@@ -72690,7 +72797,6 @@ dražu	25	ADJECTIVE	drag
 drskost	25	NOUN,OTHER
 drugde	25	OTHER
 dužnicima	25	NOUN,OTHER	dužnik
-emo	25	NOUN,OTHER
 evro	25	NOUN,OTHER
 farmerke	25	NOUN,OTHER	farmerka
 fenomenalan	25	ADJECTIVE
@@ -72868,7 +72974,6 @@ sveučilišne	25	ADJECTIVE	sveučilišni
 sveučilišni	25	ADJECTIVE
 sveže	25	VERB	svezati
 takvoga	25	OTHER
-tov	25	NOUN,OTHER
 točne	25	ADJECTIVE	točan
 ubijem	25	VERB	ubiti
 ubojstava	25	NOUN,OTHER	ubojstvo
@@ -73138,7 +73243,6 @@ azerbejdžanskih	24	ADJECTIVE	azerbejdžanski
 ažuriraju	24	VERB	ažurirati
 babuni	24	NOUN,OTHER	babun
 badajoz	24	OTHER
-bae	24	OTHER
 baird	24	OTHER
 bakrene	24	ADJECTIVE	bakren
 balaševića	24	PROPER_NOUN
@@ -73331,7 +73435,6 @@ eugenea	24	OTHER
 evakuirano	24	VERB,ADJECTIVE,OTHER	evakuirati
 evidentirao	24	VERB	evidentirati
 fabrički	24	ADJECTIVE
-fagi	24	OTHER
 famas	24	OTHER
 fandango	24	OTHER
 farmacije	24	NOUN,OTHER	farmacija
@@ -73781,7 +73884,6 @@ makalu	24	OTHER
 malehna	24	OTHER
 maloljetan	24	ADJECTIVE
 malteških	24	ADJECTIVE	malteški
-mam	24	NOUN,OTHER
 mammae	24	OTHER
 mandića	24	PROPER_NOUN
 mandžukić	24	PROPER_NOUN
@@ -73884,7 +73986,6 @@ naslovnom	24	ADJECTIVE	naslovni
 nastaloj	24	ADJECTIVE	nastao
 nasumičnog	24	ADJECTIVE	nasumičan
 naučno-fantastična	24	OTHER
-navija	24	VERB	navijati
 načelniku	24	NOUN,OTHER	načelnik
 nedostupni	24	ADJECTIVE	nedostupan
 neftis	24	OTHER
@@ -73917,10 +74018,8 @@ nilski	24	ADJECTIVE
 nizinski	24	ADJECTIVE
 njuškom	24	NOUN,OTHER	njuška
 njušku	24	NOUN,OTHER	njuška
-nme	24	OTHER
 nobunaga	24	OTHER
 nomadska	24	ADJECTIVE	nomadski
-nosnu	24	ADJECTIVE	nosni
 novajliju	24	NOUN,OTHER	novajlija
 novelist	24	NOUN,OTHER
 nošen	24	VERB	nositi
@@ -74220,7 +74319,6 @@ prud	24	OTHER
 pruščak	24	OTHER
 psihoterapijskih	24	ADJECTIVE	psihoterapijski
 psoralen	24	OTHER
-psr	24	OTHER
 ptov	24	OTHER
 ptuju	24	OTHER
 punktova	24	NOUN,OTHER	punkt
@@ -74281,7 +74379,6 @@ rezonovanje	24	NOUN,OTHER
 rhein	24	OTHER
 ribić	24	PROPER_NOUN
 ribonukleinske	24	ADJECTIVE
-rida	24	VERB	ridati
 rif	24	NOUN,OTHER
 riječnik	24	NOUN,OTHER
 ripenda	24	OTHER
@@ -74306,7 +74403,6 @@ sabirnog	24	ADJECTIVE	sabirni
 sabrane	24	VERB	sabrati
 sadnica	24	NOUN,OTHER
 sadnice	24	NOUN,OTHER	sadnica
-sag	24	NOUN,OTHER
 sahl	24	OTHER
 saitama	24	OTHER
 sakupljanju	24	NOUN,OTHER	sakupljanje
@@ -74324,7 +74420,6 @@ savladar	24	NOUN,OTHER
 saće	24	NOUN,OTHER
 sačmarice	24	NOUN,OTHER	sačmarica
 sažimanja	24	NOUN,OTHER	sažimanje
-sbih	24	OTHER
 sedlu	24	NOUN,OTHER	sedlo
 sejm	24	OTHER
 sekcijama	24	NOUN,OTHER	sekcija
@@ -74422,7 +74517,6 @@ sterilizaciju	24	NOUN,OTHER	sterilizacija
 sterilne	24	ADJECTIVE	sterilan
 sterol	24	OTHER
 stečaja	24	NOUN,OTHER	stečaj
-sti	24	OTHER
 stimulirana	24	VERB	stimulirati
 stimulirani	24	VERB	stimulirati
 stizali	24	VERB	stizati
@@ -74709,7 +74803,6 @@ zvjezdasti	24	ADJECTIVE
 šumovitom	24	ADJECTIVE	šumovit
 žarišna	24	ADJECTIVE	žarišni
 ždrijebe	24	NOUN,OTHER
-žeje	24	OTHER
 željezničko	24	ADJECTIVE	željeznički
 žkud	24	OTHER
 žumberačko	24	ADJECTIVE	žumberački
@@ -74734,6 +74827,7 @@ poslovodstva	24	NOUN,OTHER	poslovodstvo
 preporučite	24	VERB	preporučiti
 slasti	24	NOUN,OTHER	slast
 ubiše	24	VERB	ubiti
+volk	24	OTHER
 mažu	24	VERB	mazati
 vjerojatni	24	ADJECTIVE	vjerojatan
 bife	24	NOUN,OTHER
@@ -74755,7 +74849,6 @@ istopolnih	24	ADJECTIVE
 kardiolog	24	NOUN,OTHER
 komunističko	24	ADJECTIVE	komunistički
 konkordata	24	NOUN,OTHER	konkordat
-medi	24	NOUN,OTHER	medo
 mesiju	24	NOUN,OTHER	mesija
 najstrože	24	ADJECTIVE,OTHER	strog
 naplatio	24	VERB	naplatiti
@@ -74904,7 +74997,6 @@ priđem	23	VERB	prići
 tatom	23	NOUN,OTHER	tat
 zaslužujete	23	VERB	zasluživati
 latinka	23	NOUN,OTHER
-maže	23	VERB	mazati
 poslovnoga	23	ADJECTIVE	poslovan
 posred	23	OTHER
 sindi	23	PROPER_NOUN
@@ -75154,7 +75246,6 @@ dabarskog	23	OTHER
 dabrobosanske	23	ADJECTIVE
 dabrovi	23	NOUN,OTHER	dabar
 damp	23	OTHER
-dap	23	OTHER
 dardanele	23	OTHER
 dash	23	OTHER
 davuda	23	OTHER
@@ -75216,7 +75307,6 @@ državnici	23	NOUN,OTHER	državnik
 držač	23	NOUN,OTHER
 dublju	23	ADJECTIVE	dubok
 dudajeva	23	OTHER
-duela	23	NOUN,OTHER	duel
 duhanske	23	ADJECTIVE	duhanski
 duklja	23	OTHER
 dune	23	VERB
@@ -75255,7 +75345,6 @@ epitope	23	OTHER
 epskim	23	ADJECTIVE	epski
 epskoj	23	ADJECTIVE	epski
 er-rašid	23	OTHER
-erf	23	OTHER
 eriksen	23	OTHER
 eskalaciju	23	NOUN,OTHER	eskalacija
 estrogenih	23	OTHER
@@ -75340,7 +75429,6 @@ goveđa	23	ADJECTIVE	goveđi
 gradijenti	23	NOUN,OTHER	gradijent
 gradinskih	23	ADJECTIVE	gradinski
 grafen	23	OTHER
-grata	23	OTHER
 gravitacionih	23	ADJECTIVE
 grazioso	23	OTHER
 grbavci	23	NOUN,OTHER	grbavac
@@ -75417,7 +75505,6 @@ humskog	23	ADJECTIVE	humski
 huntington	23	OTHER
 hurst	23	OTHER
 huti	23	PROPER_NOUN
-iba	23	OTHER
 idriz	23	OTHER
 ifor-a	23	OTHER
 iftar	23	NOUN,OTHER
@@ -75565,7 +75652,6 @@ kees	23	OTHER
 keita	23	OTHER
 kennetha	23	PROPER_NOUN
 kenozoik	23	OTHER
-ker	23	NOUN,OTHER
 keratokonus	23	NOUN,OTHER
 kernelu	23	NOUN,OTHER	kernel
 kick	23	NOUN,OTHER
@@ -75752,7 +75838,6 @@ metloboj	23	NOUN,OTHER
 međuuniverzitetski	23	OTHER
 mgo	23	OTHER
 microsoftu	23	PROPER_NOUN
-mif	23	OTHER
 mijeloidnih	23	OTHER
 mikrobiolog	23	NOUN,OTHER
 mikrobiologiji	23	NOUN,OTHER	mikrobiologija
@@ -75809,7 +75894,6 @@ najsloženiji	23	ADJECTIVE	složen
 najuočljiviji	23	ADJECTIVE	uočljiv
 najznačajnih	23	OTHER
 nakšibendijski	23	OTHER
-nalazu	23	NOUN,OTHER	nalaz
 naletom	23	NOUN,OTHER	nalet
 nametnut	23	VERB	nametnuti
 nametnute	23	VERB	nametnuti
@@ -76054,7 +76138,6 @@ pokrivale	23	VERB	pokrivati
 pokrivalo	23	NOUN,VERB,OTHER	pokrivati
 pokušano	23	VERB	pokušati
 poletna	23	ADJECTIVE	poletan
-polia	23	OTHER
 polifosfati	23	OTHER
 politolog	23	NOUN,OTHER
 polumjesecom	23	NOUN,OTHER	polumjesec
@@ -76099,7 +76182,6 @@ početnicima	23	NOUN,OTHER	početnik
 počinilaca	23	NOUN,OTHER	počinilac
 počinjali	23	VERB	počinjati
 ppp-u	23	OTHER
-prado	23	OTHER
 pramenka	23	NOUN,OTHER
 prasak	23	NOUN,OTHER
 pravilnika	23	NOUN,OTHER	pravilnik
@@ -76570,7 +76652,6 @@ uzviknuo	23	VERB	uzviknuti
 učeniku	23	NOUN,OTHER	učenik
 učiteljima	23	NOUN,OTHER	učitelj
 učvršćena	23	VERB	učvrstiti
-vad	23	OTHER
 vaginskih	23	OTHER
 vakufa-uskoplja	23	OTHER
 vakufima	23	NOUN,OTHER	vakuf
@@ -76727,7 +76808,11 @@ namijeniti	23	VERB
 pardona	23	NOUN,OTHER	pardon
 reprezentativke	23	NOUN,OTHER	reprezentativka
 skupimo	23	VERB	skupiti
+goro	23	NOUN,OTHER
+krut	23	ADJECTIVE
+zori	23	NOUN,OTHER	zora
 udu	23	NOUN,OTHER	ud
+zebe	23	NOUN,OTHER	zeba
 zabrinute	23	VERB,ADJECTIVE	zabrinuti
 glupim	23	ADJECTIVE	glup
 grobar	23	NOUN,OTHER
@@ -77137,7 +77222,6 @@ brodska	22	ADJECTIVE	brodski
 brojevni	22	ADJECTIVE
 bromokriptin	22	OTHER
 bronzi	22	NOUN,OTHER
-bula	22	NOUN,OTHER
 bulom	22	NOUN,OTHER	bula
 bunkeri	22	NOUN,OTHER	bunker
 bunsen	22	OTHER
@@ -77387,7 +77471,6 @@ gravitacionom	22	ADJECTIVE
 gračišće	22	PROPER_NOUN
 grignard	22	OTHER
 grinje	22	NOUN,OTHER	grinja
-gripu	22	NOUN,OTHER	gripa
 griva	22	NOUN,OTHER
 grnčarija	22	NOUN,OTHER
 grobnim	22	ADJECTIVE	groban
@@ -77819,7 +77902,6 @@ mentalizam	22	OTHER
 merz	22	PROPER_NOUN
 mesožderke	22	NOUN,OTHER	mesožderka
 metamorfizam	22	NOUN,OTHER
-metida	22	OTHER
 metropolitanskoj	22	ADJECTIVE	metropolitanski
 mett	22	OTHER
 mezentera	22	OTHER
@@ -77849,7 +77931,6 @@ mitogenom	22	OTHER
 mitološka	22	ADJECTIVE	mitološki
 mitridat	22	OTHER
 mitskog	22	ADJECTIVE	mitski
-miz	22	OTHER
 mjehuru	22	NOUN,OTHER	mjehur
 mjereni	22	VERB,ADJECTIVE	mjeriti
 mjesnu	22	ADJECTIVE	mjesni
@@ -78101,7 +78182,6 @@ očno	22	ADJECTIVE,OTHER	očni
 pacifičkim	22	ADJECTIVE	pacifički
 padobranske	22	ADJECTIVE	padobranski
 paganskim	22	ADJECTIVE
-pai	22	OTHER
 palavestra	22	OTHER
 paleogen	22	OTHER
 palerma	22	PROPER_NOUN
@@ -78330,7 +78410,6 @@ propil	22	OTHER
 propisivao	22	VERB	propisivati
 propusne	22	ADJECTIVE	propusan
 prostiranja	22	NOUN,OTHER	prostiranje
-prostog	22	ADJECTIVE	prost
 prosvjetitelj	22	NOUN,OTHER
 prosvjetnog	22	ADJECTIVE
 proteales	22	OTHER
@@ -78376,7 +78455,6 @@ radiolarija	22	OTHER
 radiom	22	NOUN,OTHER
 radovanom	22	PROPER_NOUN
 rahić	22	OTHER
-ramo	22	OTHER
 ranili	22	VERB	raniti
 rapd	22	OTHER
 raskoši	22	NOUN,OTHER	raskoš
@@ -78399,7 +78477,6 @@ razlučiti	22	VERB
 razrađeni	22	VERB	razraditi
 razumjelo	22	VERB	razumjeti
 razvijenijim	22	ADJECTIVE	razvijen
-razvoji	22	NOUN,OTHER	razvoj
 računovodstva	22	NOUN,OTHER	računovodstvo
 rašidunskog	22	OTHER
 reagenasa	22	OTHER
@@ -78516,7 +78593,6 @@ shinoda	22	OTHER
 sigurnosno	22	ADJECTIVE,OTHER	sigurnosni
 sijeno	22	NOUN,OTHER
 sijenskih	22	ADJECTIVE	sijenski
-sika	22	NOUN,OTHER
 silikat	22	NOUN,OTHER
 silvan	22	PROPER_NOUN
 simbiont	22	NOUN,OTHER
@@ -78688,7 +78764,6 @@ testne	22	ADJECTIVE	testni
 tetku	22	NOUN,OTHER	tetak
 tetrasomije	22	OTHER
 tečenja	22	NOUN,OTHER	tečenje
-tgv	22	OTHER
 theodorea	22	OTHER
 thompsonom	22	OTHER
 thora	22	OTHER
@@ -78706,7 +78781,6 @@ tješi	22	VERB	tješiti
 tnt-a	22	OTHER
 tobruka	22	OTHER
 todorovo	22	OTHER
-tof	22	OTHER
 tolerancijom	22	NOUN,OTHER	tolerancija
 tomografije	22	NOUN,OTHER	tomografija
 tomografiju	22	NOUN,OTHER	tomografija
@@ -78842,7 +78916,6 @@ vlasteli	22	NOUN,OTHER	vlastelin
 vodilja	22	NOUN,OTHER
 vodotoke	22	NOUN,OTHER	vodotok
 voldemortovog	22	OTHER
-volk	22	OTHER
 vozovima	22	NOUN,OTHER	voz
 voćnjak	22	NOUN,OTHER
 vranjak	22	OTHER
@@ -78964,7 +79037,10 @@ grge	22	OTHER
 međunarodnome	22	ADJECTIVE	međunarodni
 stečevinu	22	NOUN,OTHER	stečevina
 voćari	22	NOUN,OTHER	voćar
+dokazu	22	NOUN,OTHER	dokaz
 nene	22	PROPER_NOUN
+pretežni	22	ADJECTIVE	pretežan
+resu	22	NOUN,OTHER	resa
 nago	22	ADJECTIVE,OTHER	nag
 formulara	22	NOUN,OTHER	formular
 procenjuju	22	VERB
@@ -78979,7 +79055,6 @@ investirati	22	VERB
 izmirenje	22	NOUN,OTHER
 jaši	22	VERB
 jebi	22	VERB
-kanapa	22	NOUN,OTHER
 kravate	22	NOUN,OTHER	kravata
 lavirintu	22	NOUN,OTHER
 mitropolitom	22	NOUN,OTHER	mitropolit
@@ -79008,6 +79083,7 @@ veštačkog	22	ADJECTIVE	veštački
 žrtvenika	22	NOUN,OTHER	žrtvenik
 pančevački	22	ADJECTIVE,OTHER
 čun	22	NOUN,OTHER
+dedu	22	NOUN,OTHER	deda
 blistao	21	VERB	blistati
 diskoteku	21	NOUN,OTHER	diskoteka
 nasmiješiti	21	VERB
@@ -79375,7 +79451,6 @@ brodskom	21	ADJECTIVE	brodski
 broglie	21	OTHER
 bubnjića	21	NOUN,OTHER	bubnjić
 bubo	21	NOUN,OTHER	buba
-budići	21	OTHER
 budnom	21	ADJECTIVE	budan
 buena	21	OTHER
 buffa	21	OTHER
@@ -79408,7 +79483,6 @@ crtati	21	VERB
 crvenkasta	21	ADJECTIVE	crvenkast
 crvenkasto	21	ADJECTIVE,OTHER	crvenkast
 cvati	21	VERB
-dada	21	NOUN,OTHER
 dafoe	21	OTHER
 dafovske	21	OTHER
 daljinska	21	ADJECTIVE	daljinski
@@ -79464,7 +79538,6 @@ dobson	21	OTHER
 dodiplomskog	21	ADJECTIVE	dodiplomski
 dogledno	21	ADJECTIVE,OTHER
 dojenačka	21	ADJECTIVE	dojenački
-dokazu	21	NOUN,OTHER	dokaz
 dokumentacijom	21	NOUN,OTHER	dokumentacija
 dokumentaraca	21	NOUN,OTHER	dokumentarac
 dokumentiranje	21	NOUN,OTHER
@@ -79623,7 +79696,6 @@ galton	21	OTHER
 gamespot	21	OTHER
 gansu	21	OTHER
 garantovao	21	VERB
-gema	21	NOUN,OTHER	gem
 genijalnost	21	NOUN,OTHER
 genik	21	OTHER
 genodermatoze	21	OTHER
@@ -79643,7 +79715,6 @@ gimnazijalac	21	NOUN,OTHER
 ginekologiju	21	NOUN,OTHER	ginekologija
 ginekomastiju	21	NOUN,OTHER	ginekomastija
 giovinazzi	21	OTHER
-gip	21	OTHER
 giurgiu	21	OTHER
 glagoljicom	21	NOUN,OTHER	glagoljica
 glagolske	21	ADJECTIVE	glagolski
@@ -79663,7 +79734,6 @@ gogha	21	OTHER
 gojer	21	OTHER
 golemu	21	ADJECTIVE	golem
 gondvana	21	OTHER
-goro	21	NOUN,OTHER
 gostionica	21	NOUN,OTHER
 gotičkim	21	ADJECTIVE	gotički
 gottfrieda	21	PROPER_NOUN
@@ -79753,7 +79823,6 @@ ideolog	21	NOUN,OTHER
 igrački	21	NOUN,ADJECTIVE,OTHER
 ikakav	21	OTHER
 ikolom	21	OTHER
-imamu	21	NOUN,OTHER
 imana	21	VERB	imati
 imidakloprid	21	OTHER
 imigrante	21	NOUN,OTHER	imigrant
@@ -79866,8 +79935,6 @@ jussieu	21	OTHER
 juta	21	NOUN,OTHER
 južnjački	21	ADJECTIVE
 južnoamerička	21	ADJECTIVE	južnoamerički
-kabal	21	OTHER
-kabala	21	NOUN,OTHER
 kaldere	21	NOUN,OTHER	kaldera
 kalendarima	21	NOUN,OTHER	kalendar
 kalkuti	21	OTHER
@@ -79967,7 +80034,6 @@ korupcijom	21	NOUN,OTHER	korupcija
 koscenarist	21	NOUN,OTHER
 kovačevićem	21	PROPER_NOUN
 kovačič	21	OTHER
-kpd	21	OTHER
 krajima	21	OTHER
 kraškoj	21	ADJECTIVE	kraški
 krek	21	OTHER
@@ -80021,7 +80087,6 @@ lezbijka	21	NOUN,OTHER
 leđnih	21	ADJECTIVE	leđni
 lfs	21	OTHER
 licencna	21	ADJECTIVE	licencni
-ligo	21	NOUN,OTHER	liga
 liječničkog	21	ADJECTIVE	liječnički
 liješće	21	OTHER
 liliuokalani	21	OTHER
@@ -80029,7 +80094,6 @@ limfoidnog	21	ADJECTIVE	limfoidni
 lindberg	21	OTHER
 linkovima	21	NOUN,OTHER	link
 lipovčani	21	OTHER
-liri	21	NOUN,OTHER	lira
 liriku	21	NOUN,OTHER	lirik
 lirskih	21	ADJECTIVE	lirski
 liske	21	NOUN,OTHER	liska
@@ -80290,7 +80354,6 @@ novogodišnju	21	ADJECTIVE	novogodišnji
 novootkrivenih	21	ADJECTIVE
 nuit	21	OTHER
 nukleofilne	21	OTHER
-nužne	21	ADJECTIVE	nužan
 oaks	21	OTHER
 obavijestila	21	VERB	obavijestiti
 obavještenje	21	NOUN,OTHER
@@ -80341,7 +80404,6 @@ ombudsmana	21	NOUN,OTHER	ombudsman
 omer-paše	21	OTHER
 onkologiju	21	NOUN,OTHER	onkologija
 onomatopeja	21	NOUN,OTHER
-oper	21	OTHER
 operativac	21	NOUN,OTHER
 opernim	21	ADJECTIVE	operni
 opernom	21	ADJECTIVE	operni
@@ -80679,7 +80741,6 @@ ramadan	21	PROPER_NOUN
 ramus	21	OTHER
 rangija	21	OTHER
 rangirali	21	VERB	rangirati
-rara	21	OTHER
 raspoloživog	21	ADJECTIVE	raspoloživ
 rasponreda	21	OTHER
 rasprostranjenu	21	VERB	rasprostraniti
@@ -80784,7 +80845,6 @@ saveznikom	21	NOUN,OTHER	saveznik
 sazove	21	VERB	sazvati
 sazrevanja	21	NOUN,OTHER
 sažimaju	21	VERB	sažimati
-sdi	21	OTHER
 sdrug	21	OTHER
 sedamnaesta	21	OTHER	sedamnaesti
 sedimentu	21	NOUN,OTHER	sediment
@@ -80864,7 +80924,6 @@ spregnutog	21	VERB	spregnuti
 srebreničke	21	ADJECTIVE	srebrenički
 sredio	21	VERB	srediti
 srednjoevropske	21	ADJECTIVE
-srne	21	NOUN,OTHER	srna
 srodnički	21	ADJECTIVE,OTHER
 stagnira	21	VERB	stagnirati
 staklenoj	21	ADJECTIVE	staklen
@@ -81106,7 +81165,6 @@ visovi	21	NOUN,OTHER	vis
 visovima	21	NOUN,OTHER	vis
 visočja	21	NOUN,OTHER	visočje
 visočkoj	21	ADJECTIVE	visočki
-viti	21	VERB
 vittata	21	OTHER
 vizigotski	21	ADJECTIVE,OTHER
 viđenog	21	VERB	vidjeti
@@ -81127,7 +81185,6 @@ vranovina	21	OTHER
 vrapče	21	NOUN,OTHER	vrabac
 vratnica	21	NOUN,OTHER
 vrč	21	NOUN,OTHER
-vudu	21	OTHER
 vučipolje	21	OTHER
 zabavom	21	NOUN,OTHER	zabava
 zadarskom	21	ADJECTIVE	zadarski
@@ -81160,7 +81217,6 @@ zidanja	21	NOUN,OTHER	zidanje
 ziegler	21	OTHER
 zigomorfni	21	OTHER
 zlostavljali	21	VERB	zlostavljati
-znatni	21	ADJECTIVE	znatan
 znatnih	21	ADJECTIVE	znatan
 zvučnom	21	ADJECTIVE	zvučan
 čarapama	21	NOUN,OTHER	čarapa
@@ -81231,12 +81287,16 @@ pušite	21	VERB	puhati
 vinarstva	21	NOUN,OTHER	vinarstvo
 zatrese	21	VERB	zatresti
 evu	21	PROPER_NOUN
+lugu	21	NOUN,OTHER	lug
+izgori	21	VERB
+beata	21	NOUN,OTHER	beat
+lapa	21	NOUN,OTHER	lap
+ugara	21	NOUN,OTHER	ugar
 inim	21	ADJECTIVE	in
 blagosloviti	21	VERB
 budalu	21	NOUN,OTHER	budala
 dejstvovala	21	VERB
 faca	21	NOUN,OTHER
-goda	21	NOUN,OTHER	god
 ispratio	21	VERB	ispratiti
 kvaka	21	NOUN,OTHER
 lavra	21	NOUN,OTHER
@@ -81765,7 +81825,6 @@ dmd	20	OTHER
 dobne	20	ADJECTIVE	dobni
 dobrotvornu	20	ADJECTIVE	dobrotvoran
 dodiplomskom	20	ADJECTIVE	dodiplomski
-doga	20	NOUN,OTHER
 dogovorima	20	NOUN,OTHER	dogovor
 dohotkom	20	NOUN,OTHER	dohodak
 dojiti	20	VERB
@@ -81932,7 +81991,6 @@ gerdom	20	PROPER_NOUN
 gerilskim	20	ADJECTIVE	gerilski
 gestalt	20	OTHER
 giambattista	20	OTHER
-gide	20	PROPER_NOUN
 giganta	20	NOUN,OTHER	gigant
 gillette	20	OTHER
 gimnastička	20	ADJECTIVE	gimnastički
@@ -82328,7 +82386,6 @@ krovove	20	NOUN,OTHER	krov
 krstašima	20	NOUN,OTHER	krstaš
 krunskim	20	ADJECTIVE	krunski
 krupniji	20	ADJECTIVE	krupan
-krut	20	ADJECTIVE
 krvavom	20	ADJECTIVE	krvav
 krčenjem	20	NOUN,OTHER	krčenje
 krškem	20	OTHER
@@ -82358,7 +82415,6 @@ kvalitetnijem	20	ADJECTIVE	kvalitetan
 kvarenje	20	NOUN,OTHER
 kz	20	OTHER
 l-tip	20	OTHER
-lad	20	OTHER
 ladislavom	20	PROPER_NOUN
 lahkoće	20	OTHER
 lakatna	20	ADJECTIVE	lakatni
@@ -82419,7 +82475,6 @@ lozom	20	NOUN,OTHER	loza
 lts	20	OTHER
 ludendorff	20	OTHER
 ludog	20	ADJECTIVE	lud
-lugu	20	NOUN,OTHER	lug
 lukavici	20	NOUN,OTHER	lukavica
 lukovici	20	NOUN,OTHER	lukovica
 lupanje	20	NOUN,OTHER
@@ -82535,12 +82590,10 @@ moni	20	PROPER_NOUN
 monooksigenaze	20	OTHER
 morene	20	NOUN,VERB,OTHER	moriti
 moreuzu	20	OTHER
-morf	20	NOUN,OTHER
 morin	20	ADJECTIVE
 morstan	20	OTHER
 mostaćima	20	OTHER
 motoričke	20	ADJECTIVE	motorički
-motu	20	NOUN,OTHER	moto
 mozaičke	20	ADJECTIVE	mozaički
 mramornih	20	ADJECTIVE
 mrežasti	20	ADJECTIVE
@@ -82551,7 +82604,6 @@ muhammedovim	20	OTHER
 multidisciplinarna	20	ADJECTIVE	multidisciplinaran
 multilateralne	20	ADJECTIVE
 multimedija	20	NOUN,OTHER
-muna	20	OTHER
 mural	20	NOUN,OTHER
 muratspahić	20	OTHER
 muskulaturu	20	NOUN,OTHER	muskulatura
@@ -83108,7 +83160,6 @@ rubljova	20	OTHER
 rublju	20	NOUN,OTHER	rublja
 rubni	20	ADJECTIVE
 rudare	20	NOUN,VERB,OTHER	rudar
-ruki	20	OTHER
 rukovodećih	20	ADJECTIVE	rukovodeći
 rupica	20	NOUN,OTHER
 saad	20	OTHER
@@ -83142,7 +83193,6 @@ sazrije	20	VERB
 sbno	20	OTHER
 sebastianom	20	PROPER_NOUN
 seferović	20	OTHER
-sege	20	OTHER
 segmentacija	20	NOUN,OTHER
 sekcijom	20	NOUN,OTHER	sekcija
 selama	20	OTHER
@@ -83406,7 +83456,6 @@ tržić	20	OTHER
 tugra	20	OTHER
 tumulu	20	NOUN,OTHER	tumul
 tumulusa	20	OTHER
-tup	20	ADJECTIVE
 turbetom	20	NOUN,OTHER
 turbulencije	20	NOUN,OTHER	turbulencija
 turkmeni	20	OTHER
@@ -83679,6 +83728,8 @@ pretoči	20	VERB	pretočiti
 sazrela	20	ADJECTIVE	sazreo
 slutim	20	VERB	slutiti
 uplatnicu	20	NOUN,OTHER	uplatnica
+tika	20	NOUN,OTHER	tik
+kaju	20	VERB	kajati
 auti	20	NOUN,OTHER	auto
 auro	20	NOUN,OTHER	aura
 besna	20	NOUN,OTHER	besan
@@ -83719,7 +83770,6 @@ cveće	20	NOUN,OTHER
 dalek	20	ADJECTIVE
 davi	20	VERB	daviti
 dašak	20	NOUN,OTHER
-dedu	20	NOUN,OTHER	deda
 desnicom	20	NOUN,OTHER	desnica
 dečji	20	ADJECTIVE
 divim	20	VERB	diviti
@@ -83744,7 +83794,6 @@ fascinira	20	VERB	fascinirati
 fotelja	20	NOUN,OTHER
 fotelje	20	NOUN,OTHER	fotelja
 fruškogorski	20	ADJECTIVE
-gadi	20	VERB	gaditi
 gasovod	20	NOUN,OTHER
 gledajte	20	VERB	gledati
 gledaš	20	VERB	gledati
@@ -84081,7 +84130,6 @@ zvezdani	20	ADJECTIVE	zvezdan
 ždrela	20	NOUN,OTHER	ždrelo
 ždrelo	20	NOUN,OTHER
 življem	20	NOUN,ADJECTIVE,OTHER	živ
-živoga	20	ADJECTIVE	živ
 žurbe	20	NOUN,OTHER	žurba
 žure	20	VERB	žuriti
 žurio	20	VERB	žuriti
@@ -84107,7 +84155,6 @@ veleposlanstva	20	NOUN,OTHER	veleposlanstvo
 leče	20	NOUN,OTHER	letak
 teši	20	VERB
 hvalu	19	NOUN,OTHER	hvala
-jal	19	NOUN,OTHER
 podrume	19	NOUN,OTHER	podrum
 poslovicu	19	NOUN,OTHER	poslovica
 pčelinjaku	19	NOUN,OTHER	pčelinjak
@@ -84339,7 +84386,6 @@ autopsije	19	NOUN,OTHER	autopsija
 autoritarne	19	ADJECTIVE	autoritaran
 autosomna	19	ADJECTIVE	autosomni
 azbuka	19	NOUN,OTHER
-baga	19	NOUN,OTHER
 bajer	19	NOUN,OTHER
 bakarne	19	ADJECTIVE
 baladama	19	NOUN,OTHER	balada
@@ -84394,7 +84440,6 @@ bršljan	19	NOUN,OTHER
 budimskog	19	ADJECTIVE	budimski
 buga	19	NOUN,OTHER	bug
 bujnim	19	ADJECTIVE	bujan
-bule	19	NOUN,OTHER	bula
 buma	19	NOUN,OTHER	bum
 buša	19	NOUN,OTHER
 bužimske	19	ADJECTIVE	bužimski
@@ -84544,7 +84589,6 @@ fabula	19	NOUN,OTHER
 fantastičnog	19	ADJECTIVE	fantastičan
 faringitis	19	NOUN,OTHER
 farmacija	19	NOUN,OTHER
-faznim	19	ADJECTIVE	fazni
 fenotipskim	19	ADJECTIVE	fenotipski
 fiber	19	NOUN,OTHER
 figuri	19	NOUN,OTHER	figura
@@ -84596,7 +84640,6 @@ gotska	19	ADJECTIVE	gotski
 govedine	19	NOUN,OTHER	govedina
 grabežljivca	19	NOUN,OTHER	grabežljivac
 grafičkoj	19	ADJECTIVE	grafički
-grafu	19	NOUN,OTHER	graf
 granat	19	VERB	granati
 granatirana	19	VERB	granatirati
 granatom	19	NOUN,OTHER	granata
@@ -84711,7 +84754,6 @@ isušena	19	VERB	isušiti
 izbiti	19	VERB
 izbočenja	19	NOUN,OTHER	izbočenje
 izbrisana	19	VERB	izbrisati
-izgori	19	VERB
 izjasnila	19	VERB	izjasniti
 izjavile	19	VERB	izjaviti
 izleže	19	VERB	izleći
@@ -84727,7 +84769,6 @@ izomerima	19	NOUN,OTHER	izomer
 izrađivala	19	VERB	izrađivati
 izražavala	19	VERB	izražavati
 izrezane	19	VERB	izrezati
-izuzetni	19	ADJECTIVE	izuzetan
 izvojevala	19	VERB	izvojevati
 izvozili	19	VERB	izvoziti
 izvoziti	19	VERB
@@ -86327,7 +86368,6 @@ divergiraju	18	VERB	divergirati
 divertikulitis	18	NOUN,OTHER
 divizijske	18	ADJECTIVE	divizijski
 divokoza	18	NOUN,OTHER
-dizela	18	NOUN,OTHER	dizel
 dizelskog	18	ADJECTIVE	dizelski
 djeljive	18	ADJECTIVE	djeljiv
 djelotvorne	18	ADJECTIVE	djelotvoran
@@ -86456,7 +86496,6 @@ fruktozu	18	NOUN,OTHER	fruktoza
 fundamentalizma	18	NOUN,OTHER	fundamentalizam
 fundamentalnog	18	ADJECTIVE	fundamentalan
 gabarita	18	NOUN,OTHER	gabarit
-gade	18	VERB	gaditi
 galaksijom	18	NOUN,OTHER	galaksija
 gaćica	18	NOUN,OTHER	gaćice
 generaliziranih	18	VERB	generalizirati
@@ -86619,7 +86658,6 @@ iška	18	ADJECTIVE
 jahanju	18	NOUN,OTHER	jahanje
 jajovode	18	NOUN,OTHER	jajovod
 jajovodima	18	NOUN,OTHER	jajovod
-jale	18	NOUN,OTHER	jal
 janjići	18	PROPER_NOUN
 janjičare	18	NOUN,OTHER	janjičar
 jaram	18	NOUN,OTHER
@@ -86659,7 +86697,6 @@ kbps	18	OTHER
 kelvinima	18	NOUN,OTHER	kelvin
 kilo	18	NOUN,OTHER	kila
 kipari	18	NOUN,OTHER	kipar
-kista	18	NOUN,OTHER	kist
 kistom	18	NOUN,OTHER	kist
 kišnom	18	ADJECTIVE	kišni
 klanovima	18	NOUN,OTHER	klan
@@ -87260,7 +87297,6 @@ preranim	18	ADJECTIVE
 prerađevina	18	NOUN,OTHER
 prerađevine	18	NOUN,OTHER	prerađevina
 presavijenih	18	ADJECTIVE	presavijen
-pretežni	18	ADJECTIVE	pretežan
 pretor	18	NOUN,OTHER
 pretorijanaca	18	NOUN,OTHER
 pretposljednjem	18	ADJECTIVE	pretposljednji
@@ -87456,7 +87492,6 @@ sažet	18	VERB,ADJECTIVE
 sedmična	18	ADJECTIVE	sedmični
 segmentacije	18	NOUN,OTHER	segmentacija
 seizmička	18	ADJECTIVE	seizmički
-seko	18	NOUN,OTHER	seka
 seldžučki	18	ADJECTIVE
 seniorska	18	ADJECTIVE	seniorski
 senzorski	18	ADJECTIVE,OTHER
@@ -87735,7 +87770,6 @@ ušćem	18	NOUN,OTHER	ušće
 vakuolama	18	NOUN,OTHER	vakuola
 validnost	18	NOUN,OTHER
 valom	18	NOUN,OTHER	val
-vana	18	NOUN,OTHER
 vandalizam	18	NOUN,OTHER
 vanilije	18	NOUN,OTHER	vanilija
 varka	18	NOUN,OTHER
@@ -87775,7 +87809,6 @@ vražići	18	NOUN,OTHER	vražić
 vrelim	18	ADJECTIVE	vreo
 vretenastog	18	ADJECTIVE	vretenast
 vrijednosnim	18	ADJECTIVE
-vrli	18	ADJECTIVE
 vrtloge	18	NOUN,OTHER	vrtlog
 vršnom	18	ADJECTIVE	vršni
 vučica	18	NOUN,OTHER
@@ -87992,6 +88025,10 @@ rastemo	18	VERB	rasti
 svježega	18	ADJECTIVE	svjež
 školice	18	NOUN,OTHER	školica
 župnike	18	NOUN,OTHER	župnik
+duelu	18	NOUN,OTHER	duel
+upi	18	VERB	upiti
+boi	18	NOUN,OTHER	boa
+godova	18	NOUN,OTHER	god
 beleški	17	NOUN,OTHER
 glasovitu	17	ADJECTIVE	glasovit
 madeže	17	NOUN,OTHER	madež
@@ -88022,7 +88059,6 @@ sumorne	17	ADJECTIVE	sumoran
 umirovljeniku	17	NOUN,OTHER	umirovljenik
 usporite	17	VERB	usporiti
 benzinci	17	NOUN,OTHER	benzinac
-boljke	17	NOUN,OTHER	boljka
 doprinosimo	17	VERB	doprinositi
 nedvojbeni	17	ADJECTIVE	nedvojben
 otpisu	17	NOUN,OTHER	otpis
@@ -88097,7 +88133,6 @@ vulgarno	17	ADJECTIVE,OTHER	vulgaran
 zaostajemo	17	VERB	zaostajati
 zavukao	17	VERB	zavući
 šampinjone	17	NOUN,OTHER	šampinjon
-busu	17	NOUN,OTHER	bus
 degutantno	17	ADJECTIVE,OTHER	degutantan
 dužničkom	17	ADJECTIVE	dužnički
 formiramo	17	VERB	formirati
@@ -88147,7 +88182,6 @@ odaberem	17	VERB	odabrati
 patimo	17	VERB	patiti
 pravovaljana	17	ADJECTIVE	pravovaljan
 prisluškuju	17	VERB	prisluškivati
-resu	17	NOUN,OTHER	resa
 skidate	17	VERB	skidati
 sportskoga	17	ADJECTIVE	sportski
 spuštam	17	VERB	spuštati
@@ -88477,8 +88511,6 @@ druidi	17	NOUN,OTHER	druid
 drvnoj	17	ADJECTIVE	drvni
 drvoreza	17	NOUN,OTHER	drvorez
 dubl	17	NOUN,OTHER
-dud	17	NOUN,OTHER
-duelu	17	NOUN,OTHER	duel
 duhovitim	17	ADJECTIVE	duhovit
 duhovnik	17	NOUN,OTHER
 duplikaciju	17	NOUN,OTHER	duplikacija
@@ -88788,7 +88820,6 @@ kelj	17	NOUN,OTHER
 kenguri	17	NOUN,OTHER
 kevlara	17	NOUN,OTHER	kevlar
 kinoteke	17	NOUN,OTHER	kinoteka
-klade	17	NOUN,VERB,OTHER	kladiti
 klare	17	PROPER_NOUN
 klasna	17	ADJECTIVE	klasni
 klesanih	17	VERB
@@ -89346,7 +89377,6 @@ poligonalne	17	ADJECTIVE	poligonalni
 polimerizira	17	VERB	polimerizirati
 poliomijelitisa	17	NOUN,OTHER	poliomijelitis
 polip	17	NOUN,OTHER
-polke	17	NOUN,OTHER	polka
 poludio	17	VERB	poludjeti
 polugu	17	NOUN,OTHER	poluga
 polukrug	17	NOUN,OTHER
@@ -89648,7 +89678,6 @@ rukometno	17	ADJECTIVE,OTHER	rukometni
 rumunsku	17	ADJECTIVE	rumunski
 runo	17	NOUN,OTHER
 ružičastim	17	ADJECTIVE	ružičast
-sagi	17	NOUN,OTHER	saga
 saglasni	17	ADJECTIVE
 sagovornika	17	NOUN,OTHER
 sahranjuju	17	VERB	sahranjivati
@@ -89769,7 +89798,6 @@ stacionarnom	17	ADJECTIVE	stacionaran
 stajaća	17	ADJECTIVE	stajaći
 standardizovan	17	VERB
 standardizovani	17	VERB
-stanku	17	NOUN,OTHER	stanka
 starosjedilačkog	17	ADJECTIVE	starosjedilački
 startup	17	NOUN,OTHER
 stepskih	17	ADJECTIVE	stepski
@@ -89833,7 +89861,6 @@ tetraedra	17	NOUN,OTHER	tetraedar
 tečajeve	17	NOUN,OTHER	tečaj
 tibija	17	NOUN,OTHER
 tihomira	17	PROPER_NOUN
-tika	17	NOUN,OTHER	tik
 timoru	17	NOUN,OTHER	timor
 tine	17	PROPER_NOUN
 tipka	17	NOUN,VERB,OTHER
@@ -89862,7 +89889,6 @@ tricu	17	NOUN,OTHER	trica
 tridesetim	17	OTHER	trideseti
 trigeminusa	17	NOUN,OTHER	trigeminus
 trigonometrije	17	NOUN,OTHER	trigonometrija
-trk	17	NOUN,OTHER
 trljanje	17	NOUN,OTHER
 trnce	17	NOUN,OTHER
 trodimenzionalnim	17	ADJECTIVE	trodimenzionalan
@@ -89913,7 +89939,6 @@ uočenom	17	VERB	uočiti
 upadali	17	VERB	upadati
 uparenim	17	VERB	upariti
 upariti	17	VERB
-upi	17	VERB	upiti
 upijajući	17	VERB,ADJECTIVE
 upisali	17	VERB	upisati
 upisivanja	17	NOUN,OTHER	upisivanje
@@ -90236,8 +90261,10 @@ preferiram	17	VERB	preferirati
 prekrajanje	17	NOUN,OTHER
 zahvalno	17	ADJECTIVE,OTHER	zahvalan
 šankom	17	NOUN,OTHER	šank
+grafovima	17	NOUN,OTHER	graf
 lega	17	NOUN,OTHER
 bisko	17	NOUN,OTHER	biska
+picu	17	NOUN,OTHER	pica
 bahatih	16	ADJECTIVE	bahat
 bližnjem	16	ADJECTIVE	bližnji
 divljan	16	NOUN,OTHER
@@ -90318,7 +90345,6 @@ toplani	16	NOUN,OTHER	toplana
 uvjereniji	16	ADJECTIVE	uvjeren
 zgoreg	16	OTHER
 izvedemo	16	VERB	izvesti
-kaju	16	VERB	kajati
 kombijem	16	NOUN,OTHER	kombi
 maestrala	16	NOUN,OTHER	maestral
 nadovežem	16	VERB	nadovezati
@@ -90584,7 +90610,6 @@ barijerama	16	NOUN,OTHER	barijera
 baterijom	16	NOUN,OTHER	baterija
 bazalni	16	ADJECTIVE
 bačvama	16	NOUN,OTHER	bačva
-beata	16	NOUN,OTHER	beat
 bebić	16	PROPER_NOUN
 benediktinci	16	NOUN,OTHER	benediktinac
 benignom	16	ADJECTIVE	benigan
@@ -90631,7 +90656,6 @@ brazdom	16	NOUN,OTHER	brazda
 brdovitim	16	ADJECTIVE	brdovit
 bregovi	16	NOUN,OTHER
 brendove	16	NOUN,OTHER	brend
-briju	16	VERB	brijati
 brojanjem	16	NOUN,OTHER	brojanje
 brojnija	16	ADJECTIVE	brojan
 bronha	16	NOUN,OTHER	bronh
@@ -90922,7 +90946,6 @@ hac	16	PROPER_NOUN
 hadžu	16	NOUN,OTHER	hadž
 haićanski	16	ADJECTIVE
 hajdukom	16	PROPER_NOUN
-hajka	16	NOUN,OTHER
 halogenida	16	NOUN,OTHER	halogenid
 hansu	16	PROPER_NOUN
 harfom	16	NOUN,OTHER	harfa
@@ -90941,7 +90964,6 @@ hidrotermalni	16	ADJECTIVE
 himnama	16	NOUN,OTHER	himna
 hipoksiji	16	NOUN,OTHER	hipoksija
 hipotenuza	16	NOUN,OTHER
-hir	16	NOUN,OTHER
 hisovog	16	ADJECTIVE	hisov
 histologije	16	NOUN,OTHER	histologija
 histologiji	16	NOUN,OTHER	histologija
@@ -91045,7 +91067,6 @@ izvršavajući	16	VERB	izvršavati
 izvršavanjem	16	NOUN,OTHER	izvršavanje
 izvršioca	16	NOUN,OTHER	izvršilac
 jadranskih	16	ADJECTIVE	jadranski
-jaguara	16	NOUN,OTHER	jaguar
 jajačka	16	ADJECTIVE	jajački
 jajnom	16	ADJECTIVE	jajni
 jakosne	16	ADJECTIVE
@@ -91208,7 +91229,6 @@ lakatni	16	ADJECTIVE
 lakota	16	NOUN,OTHER
 lančanog	16	ADJECTIVE	lančani
 lančanoj	16	ADJECTIVE	lančani
-lapa	16	NOUN,OTHER	lap
 laparoskopija	16	NOUN,OTHER
 lauru	16	PROPER_NOUN
 lašvanske	16	ADJECTIVE
@@ -91528,7 +91548,6 @@ oktet	16	NOUN,OTHER
 olovnim	16	ADJECTIVE
 olujom	16	NOUN,OTHER	oluja
 olupinu	16	NOUN,OTHER	olupina
-omi	16	NOUN,OTHER	om
 omska	16	ADJECTIVE	omski
 onemogućavanje	16	NOUN,OTHER
 operaterima	16	NOUN,OTHER	operater
@@ -91563,7 +91582,6 @@ osovinama	16	NOUN,OTHER	osovina
 osporeno	16	VERB	osporiti
 osposobljeni	16	VERB	osposobiti
 ostavkom	16	NOUN,OTHER	ostavka
-osti	16	NOUN,OTHER
 ostrvskim	16	ADJECTIVE
 osujećen	16	VERB	osujetiti
 osušene	16	VERB	osušiti
@@ -92013,7 +92031,6 @@ sazviježđima	16	NOUN,OTHER	sazviježđe
 sačuvale	16	VERB	sačuvati
 sažete	16	VERB,ADJECTIVE	sažeti
 scenskoj	16	ADJECTIVE	scenski
-sedan	16	NOUN,OTHER
 sedimentna	16	ADJECTIVE
 sedlar	16	NOUN,OTHER
 sedmičnom	16	ADJECTIVE	sedmični
@@ -92277,7 +92294,6 @@ udruživanju	16	NOUN,OTHER	udruživanje
 udvostručen	16	VERB,ADJECTIVE	udvostručiti
 udvostručilo	16	VERB	udvostručiti
 ugaonom	16	ADJECTIVE
-ugara	16	NOUN,OTHER	ugar
 ugarci	16	NOUN,OTHER	ugarak
 ugašene	16	VERB	ugasiti
 ugljikove	16	ADJECTIVE	ugljikov
@@ -92481,7 +92497,6 @@ zlonamjerni	16	ADJECTIVE	zlonamjeran
 zmajem	16	NOUN,OTHER	zmaj
 znatiželju	16	NOUN,OTHER	znatiželja
 značajnijoj	16	ADJECTIVE	značajan
-zori	16	NOUN,OTHER	zora
 zoroastrizma	16	NOUN,OTHER	zoroastrizam
 zvižduk	16	NOUN,OTHER
 zvonasta	16	ADJECTIVE	zvonast
@@ -92674,7 +92689,6 @@ decidirano	15	ADJECTIVE,OTHER	decidiran
 fotokopija	15	NOUN,OTHER
 jugoslavenskoga	15	ADJECTIVE	jugoslavenski
 krušku	15	NOUN,OTHER	kruška
-libi	15	VERB	libiti
 lopovska	15	ADJECTIVE	lopovski
 najkvalitetniju	15	ADJECTIVE	kvalitetan
 nedopustiv	15	ADJECTIVE
@@ -92912,7 +92926,6 @@ najčudnije	15	ADJECTIVE,OTHER	čudan
 podesiš	15	VERB	podesiti
 proradilo	15	VERB	proraditi
 saopšteno	15	VERB
-tova	15	NOUN,OTHER	tov
 zezao	15	VERB	zezati
 abdikaciji	15	NOUN,OTHER	abdikacija
 abdominalnu	15	ADJECTIVE
@@ -93053,11 +93066,9 @@ blistavi	15	ADJECTIVE	blistav
 blistavim	15	ADJECTIVE	blistav
 blizanka	15	NOUN,OTHER
 blizinom	15	NOUN,OTHER	blizina
-bluzu	15	NOUN,OTHER	bluz
 bodljikava	15	ADJECTIVE	bodljikav
 bogo	15	PROPER_NOUN
 bogumilstvo	15	NOUN,OTHER
-boi	15	NOUN,OTHER	boa
 bojkotovali	15	VERB
 bolnu	15	ADJECTIVE	bolan
 bombaškom	15	ADJECTIVE	bombaški
@@ -93328,7 +93339,6 @@ gnijezdima	15	NOUN,OTHER	gnijezdo
 goblini	15	NOUN,OTHER	goblin
 godišnjakinja	15	NOUN,OTHER
 godišta	15	NOUN,OTHER	godište
-godova	15	NOUN,OTHER	god
 gonadotropini	15	NOUN,OTHER	gonadotropin
 gospodarili	15	VERB	gospodariti
 gotovu	15	ADJECTIVE	gotov
@@ -93337,7 +93347,6 @@ govorništvo	15	NOUN,OTHER
 grabovo	15	ADJECTIVE	grabov
 graditeljskih	15	ADJECTIVE	graditeljski
 grafove	15	NOUN,OTHER	graf
-grafovima	15	NOUN,OTHER	graf
 gramima	15	NOUN,OTHER	gram
 granatirale	15	VERB	granatirati
 graničar	15	NOUN,OTHER
@@ -93696,7 +93705,6 @@ kosmičku	15	ADJECTIVE
 kosture	15	NOUN,OTHER	kostur
 kotorsko	15	ADJECTIVE	kotorski
 kozaru	15	NOUN,OTHER	kozar
-kozu	15	NOUN,OTHER	koza
 koštunice	15	PROPER_NOUN
 koščica	15	NOUN,OTHER
 kožasti	15	ADJECTIVE	kožast
@@ -94716,7 +94724,6 @@ smuđ	15	NOUN,OTHER
 snajperisti	15	NOUN,OTHER	snajperist
 snalaze	15	VERB	snalaziti
 snivaj	15	VERB
-sobar	15	NOUN,OTHER
 sociologinja	15	NOUN,OTHER
 sofisticiranu	15	ADJECTIVE	sofisticiran
 songa	15	NOUN,OTHER
@@ -95242,7 +95249,6 @@ prekršajno	15	ADJECTIVE,OTHER	prekršajni
 remetilački	15	ADJECTIVE,OTHER
 rezignirano	15	VERB,ADJECTIVE,OTHER	rezigniran
 ručkove	15	NOUN,OTHER	ručak
-slije	15	VERB	sliti
 stočić	15	NOUN,OTHER
 susretljiva	15	ADJECTIVE	susretljiv
 zabranite	15	VERB	zabraniti
@@ -95306,7 +95312,6 @@ potuku	15	VERB	potući
 spremaj	15	VERB
 jašem	15	VERB	jahati
 izvinjavamo	15	VERB	izvinjavati
-buve	15	NOUN,OTHER	buva
 korenu	15	VERB	koriti
 švajcarsku	15	ADJECTIVE	švajcarski
 neverovatnom	15	ADJECTIVE	neverovatan
@@ -95379,7 +95384,6 @@ glazbenoj	15	ADJECTIVE
 glupostima	15	NOUN,OTHER	glupost
 gneva	15	NOUN,OTHER
 gnezdo	15	NOUN,OTHER
-gord	15	ADJECTIVE
 gospodarskih	15	ADJECTIVE	gospodarski
 grejs	15	NOUN,OTHER
 gurao	15	VERB	gurati
@@ -95417,7 +95421,6 @@ komotno	15	ADJECTIVE,OTHER	komotan
 komplimente	15	NOUN,OTHER	kompliment
 koristiš	15	VERB	koristiti
 koverat	15	NOUN,OTHER
-krali	15	VERB	krasti
 krenem	15	VERB	krenuti
 krenemo	15	VERB	krenuti
 krećemo	15	VERB	kretati
@@ -95535,7 +95538,6 @@ pevanjem	15	NOUN,OTHER
 pešadijskih	15	ADJECTIVE
 pešadijskog	15	ADJECTIVE
 peščara	15	NOUN,OTHER
-picu	15	NOUN,OTHER	pica
 pijete	15	VERB	piti
 pirotskom	15	ADJECTIVE
 pitate	15	VERB	pitati
@@ -95670,7 +95672,6 @@ spokojno	15	ADJECTIVE,OTHER	spokojan
 spominjem	15	VERB	spominjati
 spremite	15	VERB	spremiti
 sprečili	15	VERB
-sranja	15	NOUN,OTHER	sranje
 sreda	15	NOUN,OTHER
 srednjevekovni	15	ADJECTIVE
 sremsku	15	ADJECTIVE
@@ -98683,6 +98684,7 @@ udružimo	14	VERB	udružiti
 hiru	14	NOUN,OTHER	hir
 naški	14	ADJECTIVE,OTHER
 tekli	14	VERB	teći
+ujeo	14	VERB	ujesti
 prišlo	14	VERB	prići
 posli	14	NOUN,OTHER	posao
 turama	14	NOUN,OTHER	tura
@@ -101080,7 +101082,7 @@ ružmarin	13	NOUN,OTHER
 saborsko	13	ADJECTIVE,OTHER	saborski
 sabrao	13	VERB	sabrati
 safavidsko	13	ADJECTIVE	safavidski
-sagu	13	NOUN,OTHER	sag
+sagu	13	NOUN,OTHER	saga
 sahranjuje	13	VERB	sahranjivati
 saksonskog	13	ADJECTIVE	saksonski
 samanidski	13	ADJECTIVE,OTHER
@@ -109533,7 +109535,6 @@ zbližila	11	VERB	zbližiti
 zbroju	11	NOUN,OTHER	zbroj
 zdenac	11	NOUN,OTHER
 združenog	11	VERB	združiti
-zebe	11	NOUN,OTHER	zeba
 zidara	11	NOUN,OTHER	zidar
 zijevalice	11	NOUN,OTHER	zijevalica
 zimovalištu	11	NOUN,OTHER	zimovalište
@@ -109878,7 +109879,6 @@ nare	11	NOUN,OTHER	nar
 tuci	11	VERB
 odjevnom	11	ADJECTIVE	odjevni
 motati	11	VERB
-pozlati	11	NOUN,VERB,OTHER	pozlatiti
 mekoga	11	ADJECTIVE	mek
 bezosjećajnost	10	NOUN,OTHER
 dosuđena	10	VERB	dosuditi
@@ -127167,7 +127167,6 @@ transparenti	8	NOUN,OTHER	transparent
 tresne	8	VERB	tresnuti
 triatlona	8	NOUN,OTHER	triatlon
 ugodniji	8	ADJECTIVE	ugodan
-ujeo	8	VERB	ujesti
 uklopim	8	VERB	uklopiti
 upustim	8	VERB	upustiti
 uvlačio	8	VERB	uvlačiti
@@ -127309,6 +127308,7 @@ topio	8	VERB	topiti
 upoznato	8	VERB	upoznati
 čuki	8	NOUN,OTHER	čuka
 goriti	8	VERB
+drazi	8	NOUN,OTHER
 plahi	8	ADJECTIVE	plah
 atleta	7	NOUN,OTHER	atlet
 domaćici	7	NOUN,OTHER	domaćica
@@ -135874,6 +135874,7 @@ zubaru	7	NOUN,OTHER	zubar
 šetale	7	VERB	šetati
 šljivi	7	NOUN,VERB,OTHER	šljiva
 žemlje	7	NOUN,OTHER	žemlja
+plaze	7	VERB
 ispostavili	7	VERB	ispostaviti
 legi	7	NOUN,OTHER	lega
 lunom	7	NOUN,OTHER	luna
@@ -141721,7 +141722,6 @@ plavljenje	6	NOUN,OTHER
 plavokosa	6	ADJECTIVE	plavokos
 plavokosi	6	ADJECTIVE	plavokos
 plavšićeve	6	ADJECTIVE
-plaze	6	VERB
 plazmatskim	6	ADJECTIVE	plazmatski
 plazmatsku	6	ADJECTIVE	plazmatski
 plaćom	6	NOUN,OTHER	plaća
@@ -146397,9 +146397,11 @@ znalce	6	NOUN,OTHER	znalac
 živne	6	VERB	živnuti
 žrtvujem	6	VERB	žrtvovati
 moku	6	NOUN,OTHER	moka
+pohvali	6	NOUN,VERB,OTHER	pohvaliti
 omanje	6	ADJECTIVE,OTHER	omanji
 ogledali	6	VERB	ogledati
 pilu	6	NOUN,OTHER
+mozi	6	VERB
 motalo	6	VERB	motati
 tovom	6	NOUN,OTHER	tov
 alternatora	5	NOUN,OTHER	alternator
@@ -150516,7 +150518,7 @@ inkrustacija	5	NOUN,OTHER
 inkubatori	5	NOUN,OTHER	inkubator
 inkubatoru	5	NOUN,OTHER	inkubator
 inkvizitor	5	NOUN,OTHER
-inog	5	ADJECTIVE	in
+inog	5	ADJECTIVE	ini
 inovativnog	5	ADJECTIVE	inovativan
 inovativnoj	5	ADJECTIVE	inovativan
 inscenaciju	5	NOUN,OTHER	inscenacija
@@ -154227,7 +154229,6 @@ pohlepna	5	ADJECTIVE	pohlepan
 pohodili	5	VERB	pohoditi
 pohotna	5	ADJECTIVE
 pohrlili	5	VERB	pohrliti
-pohvali	5	NOUN,VERB,OTHER	pohvaliti
 pohvalile	5	VERB	pohvaliti
 poimeničnom	5	ADJECTIVE
 poistovjećivala	5	VERB	poistovjećivati
@@ -160418,6 +160419,7 @@ pogledan	5	VERB	pogledati
 lasti	5	NOUN,OTHER	lasta
 busem	5	NOUN,OTHER	bus
 mrsku	5	ADJECTIVE	mrzak
+mazom	5	NOUN,OTHER	maza
 trudima	5	NOUN,OTHER	trud
 žarulje	5	NOUN,OTHER	žarulja
 prenete	5	VERB	prenuti
@@ -179638,13 +179640,12 @@ zrelima	4	ADJECTIVE	zreo
 šutnuti	4	VERB
 živahnih	4	ADJECTIVE	živahan
 motam	4	VERB	motati
-boze	4	NOUN,OTHER	boza
 gonile	4	VERB	goniti
 masla	4	NOUN,OTHER	maslo
-pasi	4	VERB
 pito	4	VERB	piti
 upoznah	4	VERB	upoznati
 čuku	4	NOUN,OTHER	čuka
+isplazi	4	VERB
 buću	4	NOUN,OTHER	buća
 huči	4	VERB
 inate	4	NOUN,VERB,OTHER	inat
@@ -184916,6 +184917,7 @@ botanikom	3	NOUN,OTHER	botanika
 botovo	3	ADJECTIVE
 botulin	3	NOUN,OTHER
 bova	3	NOUN,OTHER
+boze	3	NOUN,OTHER	boza
 boćanju	3	NOUN,OTHER	boćanje
 bočatom	3	ADJECTIVE
 bočicama	3	NOUN,OTHER	bočica
@@ -191426,7 +191428,6 @@ motorskom	3	ADJECTIVE
 motrio	3	VERB	motriti
 mozaičnih	3	ADJECTIVE
 mozambičkom	3	ADJECTIVE	mozambički
-mozi	3	VERB
 moćnima	3	ADJECTIVE	moćan
 moćnoga	3	ADJECTIVE	moćan
 moću	3	NOUN,OTHER
@@ -194351,6 +194352,7 @@ partnerstvima	3	NOUN,OTHER	partnerstvo
 partskom	3	ADJECTIVE	partski
 parčadi	3	NOUN,OTHER
 pasaž	3	NOUN,OTHER
+pasi	3	VERB
 pasjih	3	ADJECTIVE	pasji
 pasjim	3	ADJECTIVE	pasji
 paslo	3	VERB
@@ -195513,6 +195515,7 @@ pozivane	3	VERB	pozivati
 pozivne	3	ADJECTIVE	pozivni
 pozivnih	3	ADJECTIVE	pozivni
 pozivnog	3	ADJECTIVE	pozivni
+pozlati	3	NOUN,VERB,OTHER	pozlatiti
 pozlaćeno	3	VERB	pozlatiti
 pozlaćenoj	3	VERB	pozlatiti
 poznanica	3	NOUN,OTHER
@@ -204778,7 +204781,6 @@ dobrohotnom	3	ADJECTIVE	dobrohotan
 dogmatskom	3	ADJECTIVE	dogmatski
 dojurio	3	VERB
 dopadljivom	3	ADJECTIVE	dopadljiv
-drazi	3	NOUN,OTHER
 drijena	3	NOUN,OTHER	drijen
 drmala	3	VERB	drmati
 drogiranja	3	NOUN,OTHER	drogiranje
@@ -208135,17 +208137,17 @@ zviždeći	3	VERB	zviždati
 žigošu	3	VERB	žigosati
 žoharu	3	NOUN,OTHER	žohar
 žvrljotine	3	NOUN,OTHER	žvrljotina
+zbijali	3	VERB	zbijati
 mrštenje	3	NOUN,OTHER
 nevoljo	3	NOUN,OTHER	nevolja
 ruhom	3	NOUN,OTHER	ruho
 usprave	3	VERB	uspraviti
 vlaja	3	NOUN,OTHER
+zveče	3	VERB
 prozire	3	VERB
-prasne	3	VERB
 balom	3	NOUN,OTHER	bal
 pokisao	3	ADJECTIVE
 nožića	3	NOUN,OTHER	nožić
-spaze	3	VERB	spaziti
 frendovi	3	NOUN,OTHER	frend
 kili	3	NOUN,OTHER	kila
 leho	3	NOUN,OTHER
@@ -208170,7 +208172,6 @@ jadam	3	VERB
 uhapsilo	3	VERB	uhapsiti
 mećeš	3	VERB	metati
 mučenim	3	ADJECTIVE	mučiti
-posivi	3	VERB
 pravdo	3	NOUN,OTHER	pravda
 sapu	3	NOUN,OTHER	sapa
 zabrinutu	3	VERB,ADJECTIVE	zabrinuti
@@ -208657,7 +208658,6 @@ zastupnice	2	NOUN,OTHER	zastupnica
 zavrnula	2	VERB	zavrnuti
 začaranoga	2	ADJECTIVE	začarati
 začepio	2	VERB	začepiti
-zbijali	2	VERB	zbijati
 zdravici	2	NOUN,OTHER	zdravica
 zelenkastog	2	ADJECTIVE	zelenkast
 zgazim	2	VERB	zgaziti
@@ -211848,7 +211848,6 @@ iskakati	2	VERB
 ispaštali	2	VERB	ispaštati
 ispijena	2	VERB,ADJECTIVE	ispiti
 ispisom	2	NOUN,OTHER	ispis
-isplazi	2	VERB
 ispljunu	2	VERB	ispljunuti
 isporučilo	2	VERB	isporučiti
 ispreda	2	VERB
@@ -213004,7 +213003,6 @@ zborite	2	VERB	zboriti
 zgrozim	2	VERB	zgroziti
 zlovolju	2	NOUN,OTHER	zlovolja
 zubarskoj	2	ADJECTIVE	zubarski
-zveče	2	VERB
 zvonak	2	ADJECTIVE
 ćaskajući	2	VERB	ćaskati
 ćevabdžinice	2	NOUN,OTHER	ćevabdžinica
@@ -214168,6 +214166,7 @@ počupati	2	VERB
 požarnim	2	ADJECTIVE	požarni
 požrtvovanja	2	NOUN,OTHER	požrtvovanje
 pradjedovima	2	NOUN,OTHER	pradjed
+prasne	2	VERB
 prastaroj	2	ADJECTIVE	prastar
 praznimo	2	VERB	prazniti
 praštajući	2	VERB	praštati
@@ -216488,6 +216487,7 @@ snena	2	ADJECTIVE	snen
 sofijske	2	ADJECTIVE	sofijski
 solidnija	2	ADJECTIVE	solidan
 solidnosti	2	NOUN,OTHER	solidnost
+spaze	2	VERB	spaziti
 spremivši	2	VERB	spremiti
 srbijanskome	2	ADJECTIVE	srbijanski
 srdžbi	2	NOUN,OTHER	srdžba
@@ -220715,7 +220715,7 @@ sablazno	2	ADJECTIVE	sablazan
 saborskoj	2	ADJECTIVE	saborski
 sabotirala	2	VERB	sabotirati
 sadističkim	2	ADJECTIVE	sadistički
-sagom	2	NOUN,OTHER	sag
+sagom	2	NOUN,OTHER	saga
 samohranom	2	ADJECTIVE
 samozaposleni	2	ADJECTIVE
 satniče	2	NOUN,OTHER	satnik
@@ -221280,7 +221280,6 @@ manuskripte	2	NOUN,OTHER	manuskript
 markantnih	2	ADJECTIVE	markantan
 masivnoj	2	ADJECTIVE	masivan
 matićev	2	ADJECTIVE
-mazom	2	NOUN,OTHER	maza
 mađioničarske	2	ADJECTIVE	mađioničarski
 maštale	2	VERB	maštati
 maži	2	VERB
@@ -227431,7 +227430,6 @@ podesti	2	NOUN,OTHER	podest
 tuju	2	NOUN,OTHER	tuja
 vatrogascu	2	NOUN,OTHER	vatrogasac
 izmislilo	2	VERB	izmisliti
-svuci	2	VERB
 topike	2	NOUN,OTHER	topik
 zamazao	2	VERB	zamazati
 liturgika	2	NOUN,OTHER
@@ -227454,6 +227452,7 @@ pakli	2	NOUN,OTHER	pakao
 pripustiti	2	VERB
 rujni	2	NOUN,ADJECTIVE	rujan
 holokausti	2	NOUN,OTHER	holokaust
+vesa	2	PROPER_NOUN
 aise	2	OTHER
 gotovima	2	ADJECTIVE	gotov
 budake	2	NOUN,OTHER	budak
@@ -242131,6 +242130,7 @@ svinjogojstva	1	NOUN,OTHER	svinjogojstvo
 svojeglavu	1	ADJECTIVE	svojeglav
 svojevremenom	1	ADJECTIVE
 svojtu	1	NOUN,OTHER	svojta
+svuci	1	VERB
 tajništvu	1	NOUN,OTHER	tajništvo
 takmacu	1	NOUN,OTHER	takmac
 taknuo	1	VERB	taknuti
@@ -245619,6 +245619,7 @@ porazbija	1	VERB
 porculanske	1	ADJECTIVE	porculanski
 portirom	1	NOUN,OTHER	portir
 posipate	1	VERB	posipati
+posivi	1	VERB
 poskidani	1	VERB	poskidati
 poslužavnika	1	NOUN,OTHER	poslužavnik
 posredujem	1	VERB	posredovati
@@ -260383,7 +260384,6 @@ uštipka	1	NOUN,OTHER	uštipak
 užemu	1	ADJECTIVE
 velško	1	ADJECTIVE	velški
 vertikalnosti	1	NOUN,OTHER	vertikalnost
-vesa	1	PROPER_NOUN
 večerajući	1	VERB	večerati
 vidljivijem	1	ADJECTIVE	vidljiv
 vlažnijem	1	ADJECTIVE	vlažan

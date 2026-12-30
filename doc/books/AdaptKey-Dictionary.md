@@ -285,3 +285,17 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
 - **Mini-LLM:** the brake was measured again on QWERTZ, since the slips are different ones there. With lead 4 it lost 11, 20, 19 and 19 of 400 good corrections,
   together 4.3 % (limit 4 %), with lead 3 only 2.8 %. So Croatian now has lead 3; it still keeps 30 of 47 right words instead of 35. Glide with lead 6: 25/17 and
   23/14, still off. The case question does not depend on the layout.
+
+### 2026-12-30 — Bosnian adjusted to QWERTZ, version 77 (D-706)
+- **Why and how:** as for Croatian, the same keyboard. The frequencies of 416 words changed, no word came or went. Pairs at risk from frequency 15 on: 582 before,
+  173 now.
+- **Measured on QWERTZ,** 900 sentences, the same slips: corrected rightly 397 before, 396 now, wrongly 121 and 121. Known words autocorrect changes: 3 and 3.
+- **Mini-LLM:** Bosnian has none, so there was nothing to measure.
+
+### 2026-12-30 — The ledger counts the level, not the repair (D-707)
+- **Decision (user):** what is in a pack from the start, or was checked and found good, counts like a later repair. Only maintenance over time is a merit of its own.
+- **Booked anew** from measurements with `ledger_check.py`: 92 cells. Slovenian 27 → 42, Croatian and Bosnian 30 → 42, most others 30 → 36 to 39, English 55 → 64.
+  German stays at 68. No pack changed, so no version did either.
+- **Not reached, found on the way:** 26 of 33 dictionaries still have words of wiki markup such as "bgcolor" and "colspan" (Q09). German and English are
+  among them with "colspan" and "infobox", although they had booked the class. Only Slovenian, Croatian, Bosnian, Greek, Russian, Serbian and Ukrainian are free of them.
+- **Not decided:** invented forms (Q21) in Estonian, Swahili, Uzbek and Azerbaijani, which have no wordfreq list.

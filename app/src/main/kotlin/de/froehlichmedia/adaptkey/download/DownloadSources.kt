@@ -57,7 +57,7 @@ object DownloadSources {
         Language.HUNGARIAN to pack("hu", "f090ec23e4e06133bac2c1b766abe1982a1d569133a6e0de48058705578f8058"),
         Language.ROMANIAN to pack("ro", "fd9ed610ac8a1e5fef12c718c54c2a4020be0147ee5e93e1352d7cc3aaa0f364"),
         Language.CROATIAN to pack("hr", "6b64085d1b93dcaf6c35d868b4bcd864a85b1678b3c9a5fcb6085db39611b96e"),
-        Language.BOSNIAN to pack("bs", "29a3c2178216f72a195f09f713d03fcb812cdbc5546c1ed7bed95a0cc206512c"),
+        Language.BOSNIAN to pack("bs", "c32d5c21f39121e8c05dc5e27de628599aa31458979e55a2d0871dd744e080a6"),
         Language.ESTONIAN to pack("et", "191a6f0018aa91398b3005c04d1df813db8fc1b8c799b5490bce14b56d1132a7"),
         Language.LATVIAN to pack("lv", "f73f13bd316f5a02d05842bed311ed71c0aef7e161189de1b3bea6887e771f29"),
         Language.LITHUANIAN to pack("lt", "32d11431b12ce7a9c30cbdb6f29514cf31b3dbf0655a726af930f647f45827fb"),

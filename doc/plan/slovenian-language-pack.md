@@ -136,7 +136,7 @@ A missed value is reported with its cause. The user decides about exceptions, th
 
 ## 7. Results (2026-12-29)
 
-**The gate of §5 is passed except for one point of bookkeeping** (last row).
+**The gate of §5 is passed.**
 
 | | required | sl |
 |---|---|---|
@@ -147,9 +147,9 @@ A missed value is reported with its cause. The user decides about exceptions, th
 | Dual, 53 forms written down beforehand (`dictionaries/sl/dual_testset.txt`) | 96 % | **53 of 53** |
 | Right words autocorrect would change, 899 sentences | at most Croatian: 115 | **25 and 29** in two samples |
 | Missing among the 3,000 most frequent words | none without a reason | single letters, English words and English names |
-| Quality ledger | 30 points | **27** |
+| Quality ledger | 30 points | **42** (27 until the rule changed with D-707) |
 
-- **Ledger:** the missing 3 points are Q06 and Q13. They book repairs of older data; here there was nothing to repair, so they are `n`, not `-`.
+- **Ledger:** until D-707 only repairs of older data counted, and here there was nothing to repair.
 - **Croatian is a weak yardstick** for the changed words: its dictionary lacks nearly all words with "c" because of a mistake in its Wikipedia script.
 - **Independence:** 99.0 % of 69,085 functions agree with the English Wiktionary. 11,083 of 11,099 nouns of the treebank have the right gender.
 

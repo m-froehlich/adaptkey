@@ -36972,12 +36972,21 @@ und keine Prüfung schlug an, weil jedes Bruchstück wie ein Wort aussah.
 **Umsetzung:** Beide Wörterbücher sind nach dem Verfahren des slowenischen neu gebaut. Dadurch kommen auch viele andere fehlende Wörter hinzu; die Autokorrektur
 verändert nur noch ein Viertel bis gut ein Drittel so viele richtige Wörter wie vorher. Zahlen stehen in `AdaptKey-Dictionary.md`.
 
-## §727 - D-706: Kroatisch auf QWERTZ (1.6.40)
+## §727 - D-706: Kroatisch und Bosnisch auf QWERTZ (1.6.40, 1.6.41)
 
-**Anlass:** Nutzerwunsch vom 2026-12-30. In Kroatien ist QWERTZ üblich, die App zeigte bisher QWERTY.
+**Anlass:** Nutzerwünsche vom 2026-12-30. In Kroatien und Bosnien ist QWERTZ üblich, die App zeigte bisher QWERTY.
 
-**Umsetzung:** Ein Eintrag in `LayoutRegistry`. Nachbartasten, Glide und `TokenRepair` leiten sich daraus ab. Weil das Wörterbuch auf die Nachbarn von QWERTY
+**Umsetzung:** Je ein Eintrag in `LayoutRegistry`; Bosnisch folgte mit 1.6.41 auf demselben Weg (Paket 77, 416 Wörter). Nachbartasten, Glide und `TokenRepair` leiten sich daraus ab. Weil das Wörterbuch auf die Nachbarn von QWERTY
 abgestimmt war, sind die Häufigkeiten von 511 Wörtern angepasst (Paket 77), und die Bremse des Mini-LLM hat Vorsprung 3 statt 4. Messwerte stehen in
 `AdaptKey-Dictionary.md`.
 
 **Unverändert:** Ohne ausdrücklichen Sprachwechsel bestimmt weiter die Systemsprache das Layout (D-400, D-615).
+
+## §728 - D-707: Der Ledger zählt den erreichten Stand (1.6.41)
+
+**Anlass:** Das neu gebaute slowenische Paket bekam weniger Punkte als reparierte, weil nur nachträgliche Verbesserungen zählten. Entscheidung des Nutzers:
+Was von Anfang an enthalten ist oder geprüft und für gut befunden wurde, zählt voll. Nur die Pflege über die Zeit lässt sich nicht beim Bau erreichen.
+
+**Umsetzung:** `x` heißt jetzt "auf dem Stand dieser Klasse", `n` nur noch "gibt es in dieser Sprache nicht". Alle Pakete sind nach Messwerten neu gebucht
+(`ledger_check.py`, 92 Zellen). Die Punkte im Bildschirm der Sprachpakete ändern sich, die Pakete selbst nicht. Der Hinweis auf Grundqualität bleibt bei allen
+Sprachen, die ihn hatten.

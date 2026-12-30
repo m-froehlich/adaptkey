@@ -15,8 +15,8 @@ D-600 (plan `pack-quality-tier.md`) adds two things on the same source:
     expectation). A language shows the base-quality notice while it lacks a core class that the
     German reference (which can never show the notice itself) has booked; core classes German
     has not booked yet are dormant and create no expectation.
-  - the "n" cell: structurally satisfied without a booking (documented in the class's guide
-    section) - counts as fulfilled for the base-notice derivation.
+  - the "n" cell: the class does not exist for this language (documented in the class's guide
+    section) - it gives no points and is not missing for the base notice either.
 
 Usage:
     python quality_score.py                # print the per-language scores + base-notice table
@@ -24,8 +24,8 @@ Usage:
     python quality_score.py --language de  # print only one language's score + booked classes
 
 Ledger rules (see the header comment inside `quality_ledger.tsv`): append-only, cells are
-"x"/"-"/"n", weights are fixed forever, initial-build content does not book, the procedure counts
-rather than the yield. Every blueprint data round books its row/extension FIRST, then bumps
+"x"/"-"/"n", weights are fixed forever, what a pack has from the start counts like a later repair
+(D-707), the procedure counts rather than the yield. Every blueprint data round books its row/extension FIRST, then bumps
 `dictionaries/<code>/version.txt` and the catalog entry (version, quality AND coreMissing) in the
 same commit.
 """

@@ -18,6 +18,7 @@ class LayoutRegistryTest {
         assertEquals(LayoutKind.LATIN_QWERTZ, LayoutRegistry.kindFor(Language.GERMAN))
         assertEquals(LayoutKind.LATIN_QWERTZ, LayoutRegistry.kindFor(Language.SLOVENIAN))
         assertEquals(LayoutKind.LATIN_QWERTZ, LayoutRegistry.kindFor(Language.CROATIAN))
+        assertEquals(LayoutKind.LATIN_QWERTZ, LayoutRegistry.kindFor(Language.BOSNIAN))
         assertEquals(LayoutKind.LATIN_AZERTY, LayoutRegistry.kindFor(Language.FRENCH))
         assertEquals(LayoutKind.LATIN_AZERBAIJANI, LayoutRegistry.kindFor(Language.AZERBAIJANI))
         assertEquals(LayoutKind.GREEK, LayoutRegistry.kindFor(Language.GREEK))
