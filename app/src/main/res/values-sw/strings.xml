@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Kubadilisha herufi kubwa baadaye</string>
     <string name="d89_f13_desc">Kubonyeza Shift mara moja tu baada ya neno lililokamilika kubadilisha herufi yake ya kwanza — ukiendelea kuandika, herufi inayofuata ndiyo inakuwa kubwa (muhimu kwa camelCase); kubonyeza mara mbili kunabadilisha pande zote mbili, na kila kitu kibodi kilichojifunza kuhusu neno kinaenda pamoja na mabadiliko.</string>
     <string name="d89_f14_title">Kuweka kutoka ubao wa kunakili</string>
-    <string name="d89_f14_desc">Maudhui ya ubao wa kunakili yanaonekana moja kwa moja kwenye utepe wa mapendekezo; kubofya kunaweka. Chips mbili zaidi zinatoa tu mstari wa kwanza au sehemu ya kwanza ya kiungo/mcodes zinapotofautiana na maandishi kamili — manenos ya siri yanafichwa na ubao wa kunakili unasafishwa mara moja baada ya hapo.</string>
+    <string name="d89_f14_desc">Maudhui ya ubao wa kunakili yanaonekana moja kwa moja kwenye utepe wa mapendekezo; kubofya kunaweka. Chips mbili zaidi zinatoa tu mstari wa kwanza au sehemu ya kwanza ya kiungo/mcodes zinapotofautiana na maandishi kamili — manenos ya siri yanafichwa na ubao wa kunakili unasafishwa mara moja baada ya hapo. Historia ya ubao wa kunakili ikiwashwa, kitufe cha 📋 juu ya kibodi huonyesha ulichonakili awali, na unaweza kubandika juu maandishi unayohitaji mara kwa mara.</string>
     <string name="d89_f15_title">Utabiri wa neno linalofuata</string>
     <string name="d89_f15_desc">Upau wa mapendekezo hutabiri neno linalowezekana kufuata kabla hujaandika hata herufi moja yake.</string>
     <string name="d89_f16_title">Mini-AI ya hiari kwenye kifaa</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey hukabidhi tu anwani ya faili iliyoombwa, kamwe si unachoandika. <b>AdaptKey hubaki nje ya mtandao.</b></string>
     <string name="d710_installed">Zilizosakinishwa</string>
     <string name="d710_available">Zinazopatikana</string>
+    <string name="cat_clipboard">Ubao wa kunakili</string>
+    <string name="d676_title">Historia ya ubao wa kunakili</string>
+    <string name="d676_summary">Hukumbuka hadi maandishi 20 yaliyonakiliwa, hata kibodi ikiwa imefungwa. Kila kitu hubaki kwenye kifaa chako. Maandishi yaliyowekewa alama ya nyeti na chochote kilichonakiliwa katika sehemu za nenosiri au hali fiche hayahifadhiwi. Ukizima, historia inafutwa.</string>
+    <string name="d676_retention_title">Hifadhi maandishi yaliyonakiliwa</string>
+    <string name="d676_retention_summary">Maandishi yaliyobandikwa juu hubaki hadi uyafute. Ukichagua “Kipindi hiki tu”, hakuna kinachohifadhiwa, na kila kitu hupotea kibodi inapoanza upya, pamoja na yaliyobandikwa juu.</string>
+    <string name="d676_retention_session">Kipindi hiki tu</string>
+    <string name="d676_retention_day">Saa 24</string>
+    <string name="d676_retention_week">Siku 7</string>
+    <string name="d676_empty">Bado hakuna kilichonakiliwa</string>
+    <string name="d676_pin">Bandika juu</string>
+    <string name="d676_unpin">Bandua</string>
+    <string name="d676_delete">Futa</string>
+    <string name="d676_clear">Futa historia</string>
+    <string name="d676_clear_confirm">Futa yote isipokuwa yaliyobandikwa juu</string>
+    <string name="d676_pins_full">Unaweza kubandika juu maandishi yasiyozidi %1$d.</string>
+    <string name="d676_tip">✨ Gusa maandishi ili kuyaweka kwenye sehemu ya kuandika. Bonyeza kwa muda mrefu ili kuyabandika juu au kuyafuta.</string>
 </resources>
 

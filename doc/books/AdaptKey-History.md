@@ -37076,3 +37076,23 @@ sind entfallen, alte Taps verblassen. Die Werte sind Anteile der Tastengröße, 
 **Fund beim Testen:** Beim Daumen-Seed kappt der Deckel von 0,3 den Seed stark. Korrigiert der Nutzer dort keinen einzigen Fehltreffer sofort, lernt das
 seltene `z` Taps von `u` mit (3,7 auf 4,6 %). Mit jeder zweiten Korrektur verschwindet das. Ein Deckel von 0,5 senkte die Fehlgriffe dieses Tippers auf rund 2,5 %;
 das spricht für die spätere Lockerung.
+
+## §735 - D-676: Zwischenablage-Verlauf mit Anheften (1.6.53)
+
+**Anlass:** Lückenanalyse vom 2026-12-21, Plan `clipboard-history-pin.md`, vor der Umsetzung am 2026-12-30 am Code geprüft.
+
+**Entscheidungen des Nutzers (2026-12-30):** Mitgeschrieben wird auch bei geschlossener Tastatur, denn dass die aktive Tastatur mitliest, ist genau der
+Grund, weshalb sie voll vertrauenswürdig sein muss. Der Verlauf liegt außerhalb von Androids eigenem Backup.
+
+**Fehler im ersten Plan:** Er nahm an, Android lasse nur die fokussierte Tastatur lesen; die ausgewählte darf es immer. Und er übersah, dass
+`allowBackup="true"` die SharedPreferences mitsichert.
+
+**Abweichungen vom Plan:** Das Alter ("vor 5 Min.") kommt fertig vom System statt aus eigenen Texten. Ein siebtes Anheften wird mit einem kurzen Hinweis
+abgelehnt statt mit einem Aufblitzen. Das angefangene Wort wird erst beim Einfügen abgeschlossen, nicht schon beim Öffnen, damit bloßes
+Nachsehen nichts ändert. Der Tipp erscheint sofort beim ersten Öffnen, solange man die Texte sieht, die er erklärt.
+
+**Fund beim Testen:** `AtomicFile` ersetzt unter Windows keine bestehende Datei, die Tests scheiterten daran. Geschrieben wird jetzt über `Files.move`.
+
+**Nachbesserung in 1.6.54 (Nutzer, 2026-12-30):** Beim Öffnen des Verlaufs schrumpfte die Tastatur auf die Höhe ohne Nummernreihe. Die feste Höhe war vom
+Emoji-Panel übernommen und dort ein Relikt aus der Zeit vor der Nummernreihe. Beide Panels sind jetzt genau so hoch wie die Tasten, die sie verdecken
+(`KeyboardContainer` misst die Tasten auch dann, wenn sie ausgeblendet sind); die festen Höhen sind gelöscht.

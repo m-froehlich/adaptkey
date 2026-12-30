@@ -257,7 +257,7 @@ class EmojiPanelView @JvmOverloads constructor(
         addView(chipScroll)
         
         val gridScroll = ScrollView(context).apply {
-            layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, dp(GRID_HEIGHT_DP))
+            layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, 0, 1f)
             addView(gridHost)
         }
         addView(gridScroll)
@@ -659,7 +659,6 @@ class EmojiPanelView @JvmOverloads constructor(
         private const val GRID_COLUMNS = 7
         private const val TAB_BAR_HEIGHT_DP = 44
         private const val CHIP_BAR_HEIGHT_DP = 30
-        private const val GRID_HEIGHT_DP = 186
         private const val CELL_SIZE_DP = 40
         private const val TAB_PADDING_DP = 10
         private const val CHIP_PADDING_DP = 8

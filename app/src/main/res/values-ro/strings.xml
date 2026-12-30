@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Schimbă capitala unui cuvânt după aceea</string>
     <string name="d89_f13_desc">O apăsare de Shift chiar după un cuvânt terminat întoarce capitala primei lui litere — dacă continui să scrii, în schimb iese cu majusculă următoarea literă (util pentru camelCase); atingerea dublă întoarce în ambele sensuri, și tot ce a învățat tastatura despre cuvânt se mută odată cu întoarcerea.</string>
     <string name="d89_f14_title">Lipire din clipboard</string>
-    <string name="d89_f14_desc">Conținutul clipboardului apare chiar în bara de sugestii; o apăsare îl lipește. Încă două cipuri oferă doar primul rând sau primul fragment de legătură/cod când acestea diferă de textul complet — parolele sunt mascate, iar clipboardul se golește imediat după.</string>
+    <string name="d89_f14_desc">Conținutul clipboardului apare chiar în bara de sugestii; o apăsare îl lipește. Încă două cipuri oferă doar primul rând sau primul fragment de legătură/cod când acestea diferă de textul complet — parolele sunt mascate, iar clipboardul se golește imediat după. Când istoricul clipboardului este activat, butonul 📋 de deasupra tastaturii arată ce ai copiat înainte, iar textele de care ai des nevoie pot fi fixate.</string>
     <string name="d89_f15_title">Predicția următorului cuvânt</string>
     <string name="d89_f15_desc">Bara de sugestii prezice un cuvânt probabil următor înainte ca tu să fi scris măcar o literă din el.</string>
     <string name="d89_f16_title">Mini-IA opțională pe dispozitiv</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey transmite doar adresa fișierului cerut, niciodată ce scrii. <b>AdaptKey rămâne offline.</b></string>
     <string name="d710_installed">Instalate</string>
     <string name="d710_available">Disponibile</string>
+    <string name="cat_clipboard">Clipboard</string>
+    <string name="d676_title">Istoricul clipboardului</string>
+    <string name="d676_summary">Reține până la 20 de texte copiate, chiar și când tastatura este închisă. Totul rămâne pe dispozitivul tău. Textele marcate ca sensibile și tot ce este copiat în câmpuri de parolă sau incognito sunt omise. Dezactivarea șterge istoricul.</string>
+    <string name="d676_retention_title">Păstrează textele copiate</string>
+    <string name="d676_retention_summary">Textele fixate rămân până le ștergi. Cu „Doar această sesiune” nu se salvează nimic, iar la repornirea tastaturii dispare totul, inclusiv textele fixate.</string>
+    <string name="d676_retention_session">Doar această sesiune</string>
+    <string name="d676_retention_day">24 de ore</string>
+    <string name="d676_retention_week">7 zile</string>
+    <string name="d676_empty">Încă nu s-a copiat nimic</string>
+    <string name="d676_pin">Fixează</string>
+    <string name="d676_unpin">Anulează fixarea</string>
+    <string name="d676_delete">Șterge</string>
+    <string name="d676_clear">Golește istoricul</string>
+    <string name="d676_clear_confirm">Șterge tot în afară de cele fixate</string>
+    <string name="d676_pins_full">Pot fi fixate cel mult %1$d texte.</string>
+    <string name="d676_tip">✨ Atinge un text pentru a-l lipi. Ține apăsat pentru a-l fixa sau șterge.</string>
 </resources>
 

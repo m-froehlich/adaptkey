@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Naknadno promijeniti veliko slovo</string>
     <string name="d89_f13_desc">Pritisak Shift odmah nakon ukucane riječi mijenja veliko slovo njenog prvog slova u suprotno — ako nastavite kucati, velikim umjesto toga izlazi sljedeće slovo (korisno za camelCase); dvostruki pritisak mijenja u oba smjera, i sve što je tastatura naučila o riječi seli se zajedno s promjenom.</string>
     <string name="d89_f14_title">Lijepljenje iz međuspremnika</string>
-    <string name="d89_f14_desc">Sadržaj međuspremnika pojavljuje se direktno u traci prijedloga; pritisak ga lijepi. Još dvije pločice nude samo prvi red ili prvi odlomak veze/koda kad se razlikuju od cijelog teksta — lozinke se maskiraju, a međuspremnik se odmah potom prazni.</string>
+    <string name="d89_f14_desc">Sadržaj međuspremnika pojavljuje se direktno u traci prijedloga; pritisak ga lijepi. Još dvije pločice nude samo prvi red ili prvi odlomak veze/koda kad se razlikuju od cijelog teksta — lozinke se maskiraju, a međuspremnik se odmah potom prazni. Kad je historija međuspremnika uključena, dugme 📋 iznad tastature pokazuje šta ste ranije kopirali, a tekstove koje često trebate možete zakačiti.</string>
     <string name="d89_f15_title">Predviđanje sljedeće riječi</string>
     <string name="d89_f15_desc">Traka prijedloga predviđa vjerovatnu sljedeću riječ prije nego što ste ukucali i jedno njeno slovo.</string>
     <string name="d89_f16_title">Neobavezna mini-VI na uređaju</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey prosljeđuje samo adresu tražene datoteke, nikada ono što kucaš. <b>AdaptKey ostaje offline.</b></string>
     <string name="d710_installed">Instalirano</string>
     <string name="d710_available">Dostupno</string>
+    <string name="cat_clipboard">Međuspremnik</string>
+    <string name="d676_title">Historija međuspremnika</string>
+    <string name="d676_summary">Pamti do 20 kopiranih tekstova, i kad je tastatura zatvorena. Sve ostaje na vašem uređaju. Tekstovi označeni kao osjetljivi i sve što se kopira u poljima za lozinku ili u anonimnom načinu izostavljaju se. Isključivanje briše historiju.</string>
+    <string name="d676_retention_title">Čuvaj kopirane tekstove</string>
+    <string name="d676_retention_summary">Zakačeni tekstovi ostaju dok ih ne izbrišete. Uz „Samo ova sesija“ ništa se ne sprema, a kad se tastatura ponovo pokrene, sve nestaje, i zakačeni tekstovi.</string>
+    <string name="d676_retention_session">Samo ova sesija</string>
+    <string name="d676_retention_day">24 sata</string>
+    <string name="d676_retention_week">7 dana</string>
+    <string name="d676_empty">Još ništa nije kopirano</string>
+    <string name="d676_pin">Zakači</string>
+    <string name="d676_unpin">Otkači</string>
+    <string name="d676_delete">Izbriši</string>
+    <string name="d676_clear">Očisti historiju</string>
+    <string name="d676_clear_confirm">Izbriši sve osim zakačenog</string>
+    <string name="d676_pins_full">Najviše se može zakačiti %1$d tekstova.</string>
+    <string name="d676_tip">✨ Dodirnite tekst da ga zalijepite. Dugo ga pritisnite da ga zakačite ili izbrišete.</string>
 </resources>
 

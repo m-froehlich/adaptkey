@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Sanan suuraamus jälkikäteen</string>
     <string name="d89_f13_desc">Shift-painallus heti valmiin sanan jälkeen kääntää sen ensimmäisen kirjaimen suuraamuksen — jatkatko kirjoittamista, sen sijaan seuraava kirjain tulee suuraamukseksi (hyödyllistä camelCasessa); tuplanapautus kääntää molempiin suuntiin, ja kaikki mitä näppäimistö sanasta oppi, muuttaa mukana käänteessä.</string>
     <string name="d89_f14_title">Liittäminen leikepöydästä</string>
-    <string name="d89_f14_desc">Leikepöydän sisältö ilmestyy suoraan ehdotusriviin; napautus liittää sen. Kaksi muuta lasta tarjoavat vain ensimmäisen rivin tai ensimmäisen linkki/koodi-osan kun ne eroavat koko tekstistä — salasanat peitetään ja leikepöytä tyhjennetään heti perään.</string>
+    <string name="d89_f14_desc">Leikepöydän sisältö ilmestyy suoraan ehdotusriviin; napautus liittää sen. Kaksi muuta lasta tarjoavat vain ensimmäisen rivin tai ensimmäisen linkki/koodi-osan kun ne eroavat koko tekstistä — salasanat peitetään ja leikepöytä tyhjennetään heti perään. Kun leikepöydän historia on käytössä, näppäimistön yläpuolella oleva 📋-painike näyttää aiemmin kopioidut tekstit, ja usein tarvitsemasi tekstit voi kiinnittää.</string>
     <string name="d89_f15_title">Seuraavan sanan ennustus</string>
     <string name="d89_f15_desc">Ehdotuspalkki ennustaa todennäköisen seuraavan sanan ennen kuin olet kirjoittanut siitä yhtään kirjainta.</string>
     <string name="d89_f16_title">Valinnainen laitteella toimiva minitekoäly</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey välittää vain pyydetyn tiedoston osoitteen, ei koskaan sitä, mitä kirjoitat. <b>AdaptKey pysyy offline-tilassa.</b></string>
     <string name="d710_installed">Asennetut</string>
     <string name="d710_available">Saatavilla</string>
+    <string name="cat_clipboard">Leikepöytä</string>
+    <string name="d676_title">Leikepöydän historia</string>
+    <string name="d676_summary">Muistaa enintään 20 kopioitua tekstiä, myös näppäimistön ollessa suljettuna. Kaikki pysyy laitteellasi. Arkaluonteisiksi merkityt tekstit ja salasana- tai incognito-kentissä kopioidut tekstit jätetään pois. Poistaminen käytöstä tyhjentää historian.</string>
+    <string name="d676_retention_title">Säilytä kopioidut tekstit</string>
+    <string name="d676_retention_summary">Kiinnitetyt tekstit säilyvät, kunnes poistat ne. Valinnalla ”Vain tämä istunto” mitään ei tallenneta, ja kaikki häviää näppäimistön käynnistyessä uudelleen, myös kiinnitetyt tekstit.</string>
+    <string name="d676_retention_session">Vain tämä istunto</string>
+    <string name="d676_retention_day">24 tuntia</string>
+    <string name="d676_retention_week">7 päivää</string>
+    <string name="d676_empty">Mitään ei ole vielä kopioitu</string>
+    <string name="d676_pin">Kiinnitä</string>
+    <string name="d676_unpin">Irrota</string>
+    <string name="d676_delete">Poista</string>
+    <string name="d676_clear">Tyhjennä historia</string>
+    <string name="d676_clear_confirm">Poista kaikki paitsi kiinnitetyt</string>
+    <string name="d676_pins_full">Enintään %1$d tekstiä voi kiinnittää.</string>
+    <string name="d676_tip">✨ Liitä teksti napauttamalla sitä. Kiinnitä tai poista se painamalla pitkään.</string>
 </resources>
 

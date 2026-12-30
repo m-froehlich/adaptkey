@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Utólag nagybetűre vagy kisbetűre</string>
     <string name="d89_f13_desc">Egy Shift-nyomás közvetlenül a beírt szó után az első betűje nagybetűjét fordítja — ha tovább gépelsz, helyette a következő betű lesz nagy (hasznos camelCase-nél); a dupla koppintás mindkét irányban fordít, és minden, amit a billentyűzet a szóról megtanult, együtt költözik a fordítással.</string>
     <string name="d89_f14_title">Beillesztés a vágólapról</string>
-    <string name="d89_f14_desc">A vágólap tartalma közvetlenül a javasoltsávon jelenik meg; egy koppintás beilleszti. Két további chip csak az első sort vagy az első link/kód-részletet kínálja, ha eltérnek a teljes szövegtől — a jelszavak maszkolva vannak, a vágólap közvetlenül utána kiürül.</string>
+    <string name="d89_f14_desc">A vágólap tartalma közvetlenül a javasoltsávon jelenik meg; egy koppintás beilleszti. Két további chip csak az első sort vagy az első link/kód-részletet kínálja, ha eltérnek a teljes szövegtől — a jelszavak maszkolva vannak, a vágólap közvetlenül utána kiürül. Bekapcsolt vágólapelőzményeknél a billentyűzet feletti 📋 gomb megmutatja, mit másoltál korábban, és a gyakran használt szövegek rögzíthetők.</string>
     <string name="d89_f15_title">Következő szó előrejelzése</string>
     <string name="d89_f15_desc">A javaslatsáv előre jelez egy valószínű következő szót, mielőtt akár egyetlen betűjét is beírtad volna.</string>
     <string name="d89_f16_title">Opcionális, eszközön futó mini-MI</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">Az AdaptKey csak a kért fájl címét adja tovább, azt soha, amit gépelsz. <b>Az AdaptKey offline marad.</b></string>
     <string name="d710_installed">Telepítve</string>
     <string name="d710_available">Elérhető</string>
+    <string name="cat_clipboard">Vágólap</string>
+    <string name="d676_title">Vágólapelőzmények</string>
+    <string name="d676_summary">Legfeljebb 20 másolt szöveget jegyez meg, zárt billentyűzet mellett is. Minden az eszközödön marad. Az érzékenynek jelölt szövegek és a jelszó- vagy inkognitómezőkben másoltak kimaradnak. Kikapcsoláskor az előzmények törlődnek.</string>
+    <string name="d676_retention_title">Másolt szövegek megőrzése</string>
+    <string name="d676_retention_summary">A rögzített szövegek addig maradnak, amíg nem törlöd őket. A „Csak ez a munkamenet” beállításnál semmi sem kerül mentésre, és a billentyűzet újraindulásakor minden elvész, a rögzített szövegek is.</string>
+    <string name="d676_retention_session">Csak ez a munkamenet</string>
+    <string name="d676_retention_day">24 óra</string>
+    <string name="d676_retention_week">7 nap</string>
+    <string name="d676_empty">Még nincs másolt szöveg</string>
+    <string name="d676_pin">Rögzítés</string>
+    <string name="d676_unpin">Feloldás</string>
+    <string name="d676_delete">Törlés</string>
+    <string name="d676_clear">Előzmények törlése</string>
+    <string name="d676_clear_confirm">Minden törlése a rögzítettek kivételével</string>
+    <string name="d676_pins_full">Legfeljebb %1$d szöveg rögzíthető.</string>
+    <string name="d676_tip">✨ Koppints egy szövegre a beillesztéshez. Tartsd nyomva a rögzítéshez vagy törléshez.</string>
 </resources>
 

@@ -48,6 +48,19 @@
         <item>never</item>
     </string-array>
 
+    <!-- D-676: how long the clipboard history keeps a clip (label / stored value, matching ClipboardRetention's keys). -->
+    <string-array name="d676_retention_labels">
+        <item>@string/d676_retention_session</item>
+        <item>@string/d676_retention_day</item>
+        <item>@string/d676_retention_week</item>
+    </string-array>
+
+    <string-array name="d676_retention_values">
+        <item>session</item>
+        <item>day</item>
+        <item>week</item>
+    </string-array>
+
     <!-- D-684: what happens to foreign words (label / stored value, matching ForeignWordLevel's keys). -->
     <string-array name="d684_foreign_words_labels">
         <item>@string/d684_foreign_words_correct</item>

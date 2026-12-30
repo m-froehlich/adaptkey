@@ -130,4 +130,22 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory android:key="cat_clipboard_group" android:title="@string/cat_clipboard">
+
+        <SwitchPreferenceCompat
+            android:key="d676_clipboard_history"
+            android:title="@string/d676_title"
+            android:summary="@string/d676_summary"
+            android:defaultValue="false" />
+
+        <ListPreference
+            android:key="d676_clipboard_history_retention"
+            android:title="@string/d676_retention_title"
+            android:summary="@string/d676_retention_summary"
+            android:entries="@array/d676_retention_labels"
+            android:entryValues="@array/d676_retention_values"
+            android:defaultValue="day" />
+
+    </PreferenceCategory>
+
 </PreferenceScreen>

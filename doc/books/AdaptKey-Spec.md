@@ -3034,7 +3034,7 @@ counts, credential capture, blacklist writes, and the D-646 casing migration beh
 visible text edit itself stays allowed - and nothing personal is read: suggestion candidates come from the
 bundled dictionary and the bundled bigram tables only (learned-only candidates, the learned frequency/bigram
 boosts and the personal trigram pass are skipped; autocorrect scans bundled candidates only). The mini-LLM
-stays active (inference only; its chips derive from the delivered bundled-only candidates). Diagnostics record
+stays active (inference only; its chips derive from the delivered bundled-only candidates). What is copied is not remembered (V-05). Diagnostics record
 nothing while an incognito-effective field stays focused unless the diagnostics settings page's own switch
 (C-30, default off - D-675's reviewer-facing opt-in that revises D-669's F3 call) is explicitly on; the D-150
 password exclusion stays unconditional regardless of that switch, and the D-655/D-631 touch-stream lines keep
@@ -3255,7 +3255,7 @@ swipe closes the row first, and a second one (with the row already closed) dismi
 close the row.
 
 **Buttons (D-713).** From the left: the emoji panel (no setting gates it - opening the panel is described under L-03), incognito, and
-proofreading where the text can be proofread (D-673). From the right: the three-dot menu, the mini-LLM and glide typing. Where the row is too
+proofreading where the text can be proofread (D-673), and the clipboard history while there is one (V-05, D-676). From the right: the three-dot menu, the mini-LLM and glide typing. Where the row is too
 narrow for all buttons, the gaps shrink.
 
 - **Incognito (D-669)** is control and indicator of the incognito mode (§12, P-07): pressed whenever the mode is effective, whatever its
@@ -3336,12 +3336,15 @@ native paste cannot paste only part of the clipboard. Sensitive-clip masking and
 both apply identically to these chips. An explicitly iterative feature - the "code" extraction in particular
 is expected to need further tuning as real examples surface, not a closed, exhaustively-designed parser.
 
+**D-676:** in a password field the clipboard is not read at all while the field is active, so neither V-01 nor V-02 nor V-04 offers
+anything there. Pasting works through the field's own long-press menu.
+
 ### V-03 - Clipboard-Bar Clear Button
 Whenever the suggestion bar shows at least one clipboard chip (V-01/V-02), a dedicated clear button occupies
 the bar's own right edge, reserved space so the chips themselves keep only the row's remaining, still
 horizontally-scrollable width. Tapping it wipes the clipboard (same effect as R-01's former clear-clipboard
 button, which this replaces) and the bar reverts to its own ordinary state, since there is nothing left to
-offer a chip for. Not shown at any other time - no space is reserved for it while the bar holds ordinary
+offer a chip for. The clipboard history (V-05) is not touched. Not shown at any other time - no space is reserved for it while the bar holds ordinary
 suggestions, a credential list, or a "Gelernt: X" chip.
 
 ### V-04 - Clipboard Peek Button (D-36-followup)
@@ -3364,6 +3367,36 @@ D-428: tapping V-03's clear button while V-04's peek chips are showing must not 
 visible for a moment before disappearing again - the freshness check above is re-run synchronously right
 after clearing the clipboard, rather than waiting for the asynchronous clipboard-change notification the
 ordinary case relies on, which would otherwise still report the clip as fresh for one render.
+
+### V-05 - Clipboard History *(default off)* (D-676)
+With C-34 on, the keyboard remembers the last 20 copied texts for the time set in C-35. Android lets the selected keyboard read the
+clipboard at any time, so this works while the keyboard is closed too, e.g. for text copied from a web page or a received message. What is
+copied while the keyboard's process is not running is missed.
+
+**Never remembered** (`ClipboardCapturePolicy`): clips the copying app marked as sensitive (Android 13 and later; V-01), what is copied while a
+password field or an incognito field (P-07) is active or while the user has switched incognito on, with or without a field, copied files,
+and texts longer than 10,000 characters. A limit: text from a private browser page is remembered if no text field is active, because nothing
+tells the keyboard that the page is private.
+
+**Order and limits.** The last copied text is on top. A text that is there already is not added again but moves up; only the exact
+same text counts as a repetition. Beyond 20 the oldest goes. What has expired is dropped at the next opportunity, without a timer. A text that a
+sensitive paste clears from the clipboard is dropped from the history as well.
+
+**Storage.** One file in `noBackupFilesDir`, which Android's own backup leaves out; the export (Y-01) does not contain it either. With "This session
+only" nothing is written to disk. Switching C-34 off deletes everything at once. The diagnostic log names lengths only, never a text.
+
+**The panel** takes the place of the keys and, like the emoji panel, is exactly as high as they are, with the number row (C-09) if it is
+shown, so that nothing moves when it opens or closes. A button in the extra row (R-01) opens it; it is there only while there
+is something to show, and leads back to the keys while the panel is open (as in D-472). One line per text with its age ("5 min. ago", in
+the system's own words). A tap inserts the text and returns to the keys: the text that is still in the clipboard through the app's own
+paste (V-01), an older one as typed text, because a paste always takes the current clip. A long press offers "Pin" or "Unpin" and "Delete" in the
+suggestion bar. The bin in the title line deletes everything except pinned texts, after a tap on the chip that says so. A tip explains
+tap and long press when the panel is opened for the first time.
+
+### V-06 - Pinned Clips (D-676)
+Up to 6 texts can be pinned. They stand above the others, the last pinned one first, do not count towards the 20, never expire and survive V-03 and
+the clearing of the history. A seventh is refused with a short message. An unpinned text counts as copied just now. With "This session only"
+pinned texts end with the session as well.
 
 ---
 
@@ -3448,6 +3481,8 @@ the seed and the spread, as fractions of the key's half-size.
 | C-31 | Foreign words (§59, D-684) | Correct / Accept / Suggest | Accept |
 | C-32 | Second language (§59, D-684), shown at "Suggest" only | One of the installed languages | English, or the first other one if English is active |
 | C-33 | Emoji suggestions (S-13, D-682) | On / Off | On |
+| C-34 | Clipboard history (V-05, D-676) | On / Off | Off |
+| C-35 | Keep copied texts (V-05, D-676), shown while C-34 is on | This session only / 24 hours / 7 days | 24 hours |
 
 Individual feature sections above also document domain-specific, non-configurable defaults (e.g. the
 calculator layout's fixed key weights) that intentionally are not exposed here.
@@ -3507,7 +3542,7 @@ offered" flag would silently suppress that one-time offer on a device that has n
 
 Stored and transmitted as plain, unencrypted JSON, by explicit user decision: a saved username/email alone is
 not considered sensitive enough to warrant it, and password values are never stored by this app in the first
-place regardless of this setting (P-02).
+place regardless of this setting (P-02). Copied texts can be passwords, so the clipboard history (V-05) is never part of the file.
 
 ---
 

@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Žodžio didžioji raidė vėliau</string>
     <string name="d89_f13_desc">Shift paspaudimas iškart po parašyto žodžio apverčia jo pirmosios raidės didžiąją raidę — rašydami toliau, vietoje to didžioji išeina kitas raidė (naudinga camelCase atveju); dvigubas paspaudimas apverčia abiem kryptimis, ir viskas, ką klaviatūra sužinojo apie žodį, keliauja kartu su pakeitimu.</string>
     <string name="d89_f14_title">Įklijavimas iš iškarpinės</string>
-    <string name="d89_f14_desc">Iškarpinės turinys pasirodo tiesiogiai pasiūlymų juostoje; paspaudimas jį įklijuoja. Dar du čipai siūlo tik pirmąją eilutę arba pirmąjį nuorodos/kodo fragmentą, kai jie skiriasi nuo pilno teksto — slaptažodžiai uždengiami, o iškarpinė iškart po to išvaloma.</string>
+    <string name="d89_f14_desc">Iškarpinės turinys pasirodo tiesiogiai pasiūlymų juostoje; paspaudimas jį įklijuoja. Dar du čipai siūlo tik pirmąją eilutę arba pirmąjį nuorodos/kodo fragmentą, kai jie skiriasi nuo pilno teksto — slaptažodžiai uždengiami, o iškarpinė iškart po to išvaloma. Kai iškarpinės istorija įjungta, mygtukas 📋 virš klaviatūros rodo, ką nukopijavote anksčiau, o dažnai reikalingus tekstus galima prisegti.</string>
     <string name="d89_f15_title">Kito žodžio numatymas</string>
     <string name="d89_f15_desc">Pasiūlymų juosta numato tikėtiną kitą žodį dar prieš jums įvedant net vieną jo raidę.</string>
     <string name="d89_f16_title">Neprivalomas įrenginyje veikiantis mini DI</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">„AdaptKey“ perduoda tik prašomo failo adresą, bet niekada to, ką rašote. <b>„AdaptKey“ lieka neprisijungusi.</b></string>
     <string name="d710_installed">Įdiegtos</string>
     <string name="d710_available">Galimos</string>
+    <string name="cat_clipboard">Iškarpinė</string>
+    <string name="d676_title">Iškarpinės istorija</string>
+    <string name="d676_summary">Įsimena iki 20 nukopijuotų tekstų, net kai klaviatūra uždaryta. Viskas lieka jūsų įrenginyje. Kaip slapti pažymėti tekstai ir viskas, kas kopijuojama slaptažodžio ar inkognito laukuose, neįtraukiami. Išjungus istorija ištrinama.</string>
+    <string name="d676_retention_title">Saugoti nukopijuotus tekstus</string>
+    <string name="d676_retention_summary">Prisegti tekstai lieka, kol juos ištrinate. Pasirinkus „Tik šis seansas“ niekas neįrašoma, o klaviatūrai pasileidus iš naujo dingsta viskas, ir prisegti tekstai.</string>
+    <string name="d676_retention_session">Tik šis seansas</string>
+    <string name="d676_retention_day">24 valandos</string>
+    <string name="d676_retention_week">7 dienos</string>
+    <string name="d676_empty">Dar nieko nenukopijuota</string>
+    <string name="d676_pin">Prisegti</string>
+    <string name="d676_unpin">Atsegti</string>
+    <string name="d676_delete">Ištrinti</string>
+    <string name="d676_clear">Išvalyti istoriją</string>
+    <string name="d676_clear_confirm">Ištrinti viską, išskyrus prisegtus</string>
+    <string name="d676_pins_full">Daugiausia galima prisegti tekstų: %1$d.</string>
+    <string name="d676_tip">✨ Palieskite tekstą, kad jį įklijuotumėte. Palaikykite, kad prisegtumėte arba ištrintumėte.</string>
 </resources>
 

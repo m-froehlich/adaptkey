@@ -28,6 +28,9 @@ enum class FeatureTipId {
      */
     CLIPBOARD_CHIPS,
     
+    /** D-676: the first opening of the clipboard history. Shown at once, while the clips it explains are in view. */
+    CLIPBOARD_HISTORY,
+    
     /**
      * D-620: the first emoji-search result commit (D-317) - the proof of value, not merely
      * entering the capture mode.

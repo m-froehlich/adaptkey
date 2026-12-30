@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Dodatečne zmeniť veľkosť písmena</string>
     <string name="d89_f13_desc">Stlačenie Shift hneď po dopsanom slove preklopí veľkosť jeho prvého písmena — píšete-li ďalej, namiesto toho vychádza veľké ďalšie písmeno (praktické pri camelCase); dvojité klepnutie prekladá oboma smermi a všetko, čo klávesnica o slove naučila, sa sťahuje spolu so zmenou.</string>
     <string name="d89_f14_title">Vložiť zo schránky</string>
-    <string name="d89_f14_desc">Obsah schránky sa objaví priamo v rade návrhov; klepnutie ho vloží. Ďalšie dva čipy ponúkajú len prvý riadok alebo prvý úsek odkazu/kódu, keď sa líšia od celého textu — heslá sa maskujú a schránka sa hneď potom vyprázdni.</string>
+    <string name="d89_f14_desc">Obsah schránky sa objaví priamo v rade návrhov; klepnutie ho vloží. Ďalšie dva čipy ponúkajú len prvý riadok alebo prvý úsek odkazu/kódu, keď sa líšia od celého textu — heslá sa maskujú a schránka sa hneď potom vyprázdni. Ak je história schránky zapnutá, tlačidlo 📋 nad klávesnicou ukáže, čo ste skopírovali predtým, a často potrebné texty možno pripnúť.</string>
     <string name="d89_f15_title">Predvídanie ďalšieho slova</string>
     <string name="d89_f15_desc">Lišta návrhov predpovie pravdepodobné ďalšie slovo skôr, než napíšete čo len jediné jeho písmeno.</string>
     <string name="d89_f16_title">Voliteľná mini-AI v zariadení</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey odovzdáva len adresu požadovaného súboru, nikdy nie to, čo píšeš. <b>AdaptKey zostáva offline.</b></string>
     <string name="d710_installed">Nainštalované</string>
     <string name="d710_available">Dostupné</string>
+    <string name="cat_clipboard">Schránka</string>
+    <string name="d676_title">História schránky</string>
+    <string name="d676_summary">Pamätá si až 20 skopírovaných textov, aj keď je klávesnica zatvorená. Všetko zostáva vo vašom zariadení. Texty označené ako citlivé a všetko, čo skopírujete v poliach na heslo alebo v anonymnom režime, sa vynechávajú. Vypnutím sa história vymaže.</string>
+    <string name="d676_retention_title">Uchovávať skopírované texty</string>
+    <string name="d676_retention_summary">Pripnuté texty zostanú, kým ich nevymažete. Pri voľbe „Len táto relácia“ sa nič neukladá a po reštarte klávesnice všetko zmizne, aj pripnuté texty.</string>
+    <string name="d676_retention_session">Len táto relácia</string>
+    <string name="d676_retention_day">24 hodín</string>
+    <string name="d676_retention_week">7 dní</string>
+    <string name="d676_empty">Zatiaľ nič skopírované</string>
+    <string name="d676_pin">Pripnúť</string>
+    <string name="d676_unpin">Odopnúť</string>
+    <string name="d676_delete">Vymazať</string>
+    <string name="d676_clear">Vymazať históriu</string>
+    <string name="d676_clear_confirm">Vymazať všetko okrem pripnutých</string>
+    <string name="d676_pins_full">Pripnúť možno najviac %1$d textov.</string>
+    <string name="d676_tip">✨ Klepnutím text vložíte. Podržaním ho pripnete alebo vymažete.</string>
 </resources>
 

@@ -99,6 +99,12 @@ class ExtraRowView @JvmOverloads constructor(
         fun onProofreadClick()
     }
     
+    /** D-676: invoked when the clipboard history's button is tapped. */
+    fun interface OnClipboardClickListener {
+        
+        fun onClipboardClick()
+    }
+    
     /** D-669: invoked when the incognito toggle button is tapped. */
     fun interface OnIncognitoToggleClickListener {
         
@@ -122,6 +128,8 @@ class ExtraRowView @JvmOverloads constructor(
     var onIncognitoToggleClick: OnIncognitoToggleClickListener? = null
     
     var onProofreadClick: OnProofreadClickListener? = null
+    
+    var onClipboardClick: OnClipboardClickListener? = null
     
     var onSwipeDown: OnSwipeDownListener? = null
     
@@ -205,6 +213,25 @@ class ExtraRowView @JvmOverloads constructor(
             emojiButton.contentDescription = if (value) context.getString(R.string.d713_back_to_keyboard) else EMOJI_DESCRIPTION
         }
     
+    /** D-676: whether there is a clipboard history to open; without one the button takes no room. */
+    var clipboardButtonVisible: Boolean = false
+        set(value) {
+            if (field == value) {
+                return
+            }
+            field = value
+            clipboardButton.visibility = if (value) View.VISIBLE else View.GONE
+            placeButtons(placedWidth)
+        }
+    
+    /** D-676: whether the clipboard history is showing; its button then leads back to the keys, like the emoji button (D-472). */
+    var clipboardPanelActive: Boolean = false
+        set(value) {
+            field = value
+            clipboardButton.text = if (value) BACK_TO_KEYBOARD_ICON else CLIPBOARD_ICON
+            clipboardButton.contentDescription = context.getString(if (value) R.string.d713_back_to_keyboard else R.string.d676_title)
+        }
+    
     private val buttonSizePx = dp(BUTTON_SIZE_DP)
     
     /** The row width the buttons are placed for, 0 before the first layout. */
@@ -238,8 +265,12 @@ class ExtraRowView @JvmOverloads constructor(
         visibility = View.GONE
     }
     
+    private val clipboardButton = buttonFor(CLIPBOARD_ICON, R.string.d676_title) { onClipboardClick?.onClipboardClick() }.apply {
+        visibility = View.GONE
+    }
+    
     /** From the left edge inwards. */
-    private val startButtons = listOf(emojiButton, incognitoToggleButton, proofreadButton)
+    private val startButtons = listOf(emojiButton, incognitoToggleButton, proofreadButton, clipboardButton)
     
     /** From the right edge inwards. */
     private val endButtons = listOf(menuButton, llmToggleButton, glideToggleButton)
@@ -542,7 +573,7 @@ class ExtraRowView @JvmOverloads constructor(
     fun applySkin(newSkin: Skin) {
         skin = newSkin
         content.setBackgroundColor(newSkin.extraRowBackground)
-        for (button in listOf(emojiButton, proofreadButton)) {
+        for (button in listOf(emojiButton, proofreadButton, clipboardButton)) {
             button.setTextColor(newSkin.extraRowButtonText)
             button.background = buttonBackground(false)
         }
@@ -611,6 +642,7 @@ class ExtraRowView @JvmOverloads constructor(
         internal const val GLIDE_ICON = "〰"
         
         private const val PROOFREAD_ICON = "📝"
+        private const val CLIPBOARD_ICON = "📋"
         
         /** D-694: the same in every language. */
         private const val LLM_LABEL = "LLM"

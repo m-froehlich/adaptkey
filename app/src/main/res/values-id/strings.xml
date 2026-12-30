@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Memperbaiki kapitalisasi kata setelahnya</string>
     <string name="d89_f13_desc">Satu tekanan Shift tepat setelah kata selesai membalik kapitalisasi huruf pertamanya — jika Anda lanjut mengetik, huruf berikutnya yang keluar kapital (berguna untuk camelCase); tekanan ganda membalik ke kedua arah, dan semua yang dipelajari papan tombol tentang kata itu ikut serta dalam pembalikan.</string>
     <string name="d89_f14_title">Tempel dari papan klip</string>
-    <string name="d89_f14_desc">Isi papan klip muncul langsung di bilah saran; satu ketukan menempelkannya. Dua chip lagi menawarkan hanya baris pertama atau potongan tautan/kode pertama saat keduanya berbeda dari teks penuh — kata sandi disamarkan dan papan klip dikosongkan tepat setelahnya.</string>
+    <string name="d89_f14_desc">Isi papan klip muncul langsung di bilah saran; satu ketukan menempelkannya. Dua chip lagi menawarkan hanya baris pertama atau potongan tautan/kode pertama saat keduanya berbeda dari teks penuh — kata sandi disamarkan dan papan klip dikosongkan tepat setelahnya. Jika riwayat papan klip aktif, tombol 📋 di atas keyboard menampilkan apa yang Anda salin sebelumnya, dan teks yang sering diperlukan dapat disematkan.</string>
     <string name="d89_f15_title">Prediksi kata berikutnya</string>
     <string name="d89_f15_desc">Bilah saran memprediksi kata berikutnya yang mungkin sebelum Anda mengetik satu huruf pun darinya.</string>
     <string name="d89_f16_title">Mini-AI opsional di perangkat</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey hanya meneruskan alamat file yang diminta, tidak pernah apa yang Anda ketik. <b>AdaptKey tetap luring.</b></string>
     <string name="d710_installed">Terpasang</string>
     <string name="d710_available">Tersedia</string>
+    <string name="cat_clipboard">Papan klip</string>
+    <string name="d676_title">Riwayat papan klip</string>
+    <string name="d676_summary">Mengingat hingga 20 teks yang disalin, juga saat keyboard tertutup. Semuanya tetap di perangkat Anda. Teks yang ditandai sensitif dan apa pun yang disalin di kolom kata sandi atau penyamaran tidak disertakan. Menonaktifkannya akan menghapus riwayat.</string>
+    <string name="d676_retention_title">Simpan teks yang disalin</string>
+    <string name="d676_retention_summary">Teks yang disematkan tetap ada sampai Anda menghapusnya. Dengan “Hanya sesi ini”, tidak ada yang disimpan, dan semuanya hilang saat keyboard dimulai ulang, termasuk teks yang disematkan.</string>
+    <string name="d676_retention_session">Hanya sesi ini</string>
+    <string name="d676_retention_day">24 jam</string>
+    <string name="d676_retention_week">7 hari</string>
+    <string name="d676_empty">Belum ada yang disalin</string>
+    <string name="d676_pin">Sematkan</string>
+    <string name="d676_unpin">Lepas sematan</string>
+    <string name="d676_delete">Hapus</string>
+    <string name="d676_clear">Bersihkan riwayat</string>
+    <string name="d676_clear_confirm">Hapus semua kecuali yang disematkan</string>
+    <string name="d676_pins_full">Maksimal %1$d teks dapat disematkan.</string>
+    <string name="d676_tip">✨ Ketuk teks untuk menempelkannya. Tekan lama untuk menyematkan atau menghapusnya.</string>
 </resources>
 

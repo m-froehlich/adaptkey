@@ -143,7 +143,7 @@ object PanelNavigation {
         if (current == InputSurface.SYMBOLS && symbolPage != SPECIAL_KEYS_PAGE) {
             return if (forward) Page(InputSurface.SYMBOLS, SPECIAL_KEYS_PAGE) else Page(InputSurface.LETTERS, 1)
         }
-        val normalised = if (current == InputSurface.EMOJI) InputSurface.LETTERS else current
+        val normalised = if (current.isPanel) InputSurface.LETTERS else current
         val index = SWIPE_CYCLE.indexOfFirst { it.surface == normalised }.coerceAtLeast(0)
         val size = SWIPE_CYCLE.size
         val next = if (forward) (index + 1) % size else (index - 1 + size) % size

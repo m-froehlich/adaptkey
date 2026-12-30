@@ -164,6 +164,19 @@ class SuggestionController(private val config: SuggestionConfig) {
          * in the host's stale-bar set: it acts on the favorites store, not on composing text. */
         FAVORITE_DELETE,
         
+        /** D-676: pins the clip that was long-pressed in the clipboard history. Like the three below it is built by the service and shown
+         * until the panel closes. None of them carries the clip's text in [DisplayItem.word], because taps are logged. */
+        CLIP_PIN,
+        
+        /** D-676: unpins the clip that was long-pressed in the clipboard history. */
+        CLIP_UNPIN,
+        
+        /** D-676: deletes the clip that was long-pressed in the clipboard history. */
+        CLIP_DELETE,
+        
+        /** D-676: confirms that the clipboard history is to be cleared except for the pinned clips. */
+        CLIP_CLEAR,
+        
         /** D-673: takes back what the proofreading panel has just written into the field. Shown once, until the bar shows anything
          * else; a tap puts the old words back if the text has not changed since. */
         PROOFREAD_UNDO,

@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Ret et ords versal bagefter</string>
     <string name="d89_f13_desc">Et tryk på Shift lige efter et færdigskrevet ord vender dets første bogstavs versal — skriver du videre, bliver i stedet det næste bogstav versal (praktisk til camelCase); dobbelttrykket vender i begge retninger, og alt hvad tastaturet har lært om ordet flytter med i vendingen.</string>
     <string name="d89_f14_title">Indsæt fra udklipsholderen</string>
-    <string name="d89_f14_desc">Udklipsholderens indhold vises direkte i forslagslinjen; et tryk indsætter det. To yderligere chips tilbyder kun første linje eller det første link/kode-stykke, når de adskiller sig fra den fulde tekst — adgangskoder maskeres, og udklipsholderen tømmes lige efter.</string>
+    <string name="d89_f14_desc">Udklipsholderens indhold vises direkte i forslagslinjen; et tryk indsætter det. To yderligere chips tilbyder kun første linje eller det første link/kode-stykke, når de adskiller sig fra den fulde tekst — adgangskoder maskeres, og udklipsholderen tømmes lige efter. Når udklipshistorikken er slået til, viser knappen 📋 over tastaturet, hvad du har kopieret tidligere, og tekster, du ofte bruger, kan fastgøres.</string>
     <string name="d89_f15_title">Forudsigelse af næste ord</string>
     <string name="d89_f15_desc">Forslagslinjen forudsiger et sandsynligt næste ord, før du overhovedet har skrevet et bogstav af det.</string>
     <string name="d89_f16_title">Valgfri AI på enheden</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey giver kun adressen på den ønskede fil videre, aldrig det, du skriver. <b>AdaptKey forbliver offline.</b></string>
     <string name="d710_installed">Installerede</string>
     <string name="d710_available">Tilgængelige</string>
+    <string name="cat_clipboard">Udklipsholder</string>
+    <string name="d676_title">Udklipshistorik</string>
+    <string name="d676_summary">Husker op til 20 kopierede tekster, også når tastaturet er lukket. Alt bliver på din enhed. Tekster, der er markeret som følsomme, og alt, der kopieres i adgangskode- eller inkognitofelter, udelades. Når du slår den fra, slettes historikken.</string>
+    <string name="d676_retention_title">Behold kopierede tekster</string>
+    <string name="d676_retention_summary">Fastgjorte tekster bliver, indtil du sletter dem. Med “Kun denne session” gemmes intet, og alt er væk, når tastaturet genstarter, også fastgjorte tekster.</string>
+    <string name="d676_retention_session">Kun denne session</string>
+    <string name="d676_retention_day">24 timer</string>
+    <string name="d676_retention_week">7 dage</string>
+    <string name="d676_empty">Intet kopieret endnu</string>
+    <string name="d676_pin">Fastgør</string>
+    <string name="d676_unpin">Frigør</string>
+    <string name="d676_delete">Slet</string>
+    <string name="d676_clear">Ryd historik</string>
+    <string name="d676_clear_confirm">Slet alt undtagen fastgjorte</string>
+    <string name="d676_pins_full">Højst %1$d tekster kan fastgøres.</string>
+    <string name="d676_tip">✨ Tryk på en tekst for at indsætte den. Hold den nede for at fastgøre eller slette den.</string>
 </resources>
 

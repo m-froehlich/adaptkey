@@ -57,7 +57,7 @@
     <string name="d89_f13_title">Nachträglich groß-/kleinschreiben</string>
     <string name="d89_f13_desc">Ein Tipp auf Umschalt direkt nach einem fertig getippten Wort kippt dessen ersten Buchstaben - tippst du weiter, wird stattdessen der nächste Buchstabe großgeschrieben (praktisch für camelCase); der Doppel-Tipp kippt in beide Richtungen, und alles, was die Tastatur über das Wort gelernt hat, zieht beim Kippen mit.</string>
     <string name="d89_f14_title">Zwischenablage einfügen</string>
-    <string name="d89_f14_desc">Der Inhalt der Zwischenablage erscheint direkt in der Vorschlagsleiste; ein Tipp fügt ihn ein. Zwei weitere Chips bieten nur die erste Zeile oder den ersten Link-/Code-Abschnitt an, wann immer die sich vom vollständigen Text unterscheiden - Passwörter werden maskiert, die Zwischenablage direkt danach geleert.</string>
+    <string name="d89_f14_desc">Der Inhalt der Zwischenablage erscheint direkt in der Vorschlagsleiste; ein Tipp fügt ihn ein. Zwei weitere Chips bieten nur die erste Zeile oder den ersten Link-/Code-Abschnitt an, wann immer die sich vom vollständigen Text unterscheiden - Passwörter werden maskiert, die Zwischenablage direkt danach geleert. Ist der Zwischenablage-Verlauf eingeschaltet, zeigt der Button 📋 über der Tastatur, was du vorher kopiert hast, und oft gebrauchte Texte lassen sich anheften.</string>
     <string name="d89_f15_title">Vorhersage des nächsten Worts</string>
     <string name="d89_f15_desc">Die Vorschlagsleiste sagt ein wahrscheinliches nächstes Wort voraus, noch bevor du auch nur einen Buchstaben davon getippt hast.</string>
     <string name="d89_f16_title">Optionale KI auf dem Gerät</string>
@@ -653,5 +653,21 @@
     <string name="d701_info">AdaptKey gibt nur die Adresse der gewünschten Datei weiter, nie, was du tippst. <b>AdaptKey bleibt offline.</b></string>
     <string name="d710_installed">Installiert</string>
     <string name="d710_available">Verfügbar</string>
+    <string name="cat_clipboard">Zwischenablage</string>
+    <string name="d676_title">Zwischenablage-Verlauf</string>
+    <string name="d676_summary">Merkt sich bis zu 20 kopierte Texte, auch bei geschlossener Tastatur. Alles bleibt auf deinem Gerät. Als sensibel markierte Texte und alles, was in Passwort- oder Inkognito-Feldern kopiert wird, bleiben außen vor. Ausschalten löscht den Verlauf.</string>
+    <string name="d676_retention_title">Kopierte Texte behalten</string>
+    <string name="d676_retention_summary">Angeheftete Texte bleiben, bis du sie löschst. Bei „Nur diese Sitzung“ wird nichts gespeichert, und beim Neustart der Tastatur ist alles weg, auch Angeheftetes.</string>
+    <string name="d676_retention_session">Nur diese Sitzung</string>
+    <string name="d676_retention_day">24 Stunden</string>
+    <string name="d676_retention_week">7 Tage</string>
+    <string name="d676_empty">Noch nichts kopiert</string>
+    <string name="d676_pin">Anheften</string>
+    <string name="d676_unpin">Lösen</string>
+    <string name="d676_delete">Löschen</string>
+    <string name="d676_clear">Verlauf leeren</string>
+    <string name="d676_clear_confirm">Alles außer Angeheftetem löschen</string>
+    <string name="d676_pins_full">Höchstens %1$d Texte lassen sich anheften.</string>
+    <string name="d676_tip">✨ Tippe auf einen Text, um ihn einzufügen. Halte ihn gedrückt, um ihn anzuheften oder zu löschen.</string>
 </resources>
 

@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Corrigir a maiúscula de uma palavra depois</string>
     <string name="d89_f13_desc">Um toque em Shift logo depois de uma palavra terminada vira a maiúscula da primeira letra — se você continuar digitando, a letra seguinte sai maiúscula (útil para camelCase); o toque duplo vira em ambas as direções, e tudo o que o teclado aprendeu sobre a palavra acompanha a virada.</string>
     <string name="d89_f14_title">Colar da área de transferência</string>
-    <string name="d89_f14_desc">O conteúdo da área de transferência aparece direto na barra de sugestões; um toque cola. Mais dois chips oferecem só a primeira linha ou o primeiro trecho de link/código quando diferem do texto completo — senhas são mascaradas e a área de transferência é limpa logo depois.</string>
+    <string name="d89_f14_desc">O conteúdo da área de transferência aparece direto na barra de sugestões; um toque cola. Mais dois chips oferecem só a primeira linha ou o primeiro trecho de link/código quando diferem do texto completo — senhas são mascaradas e a área de transferência é limpa logo depois. Com o histórico da área de transferência ativado, o botão 📋 acima do teclado mostra o que copiou antes, e pode fixar os textos de que precisa com frequência.</string>
     <string name="d89_f15_title">Previsão da próxima palavra</string>
     <string name="d89_f15_desc">A barra de sugestões prevê uma palavra provável antes mesmo de você digitar uma única letra dela.</string>
     <string name="d89_f16_title">Mini-IA opcional no dispositivo</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">O AdaptKey transmite apenas o endereço do arquivo solicitado, nunca o que você digita. <b>O AdaptKey continua off-line.</b></string>
     <string name="d710_installed">Instalados</string>
     <string name="d710_available">Disponíveis</string>
+    <string name="cat_clipboard">Área de transferência</string>
+    <string name="d676_title">Histórico da área de transferência</string>
+    <string name="d676_summary">Memoriza até 20 textos copiados, também com o teclado fechado. Tudo fica no seu dispositivo. Os textos marcados como sensíveis e tudo o que for copiado em campos de palavra-passe ou anónimos são excluídos. Ao desativar, o histórico é apagado.</string>
+    <string name="d676_retention_title">Manter os textos copiados</string>
+    <string name="d676_retention_summary">Os textos fixados ficam até os eliminar. Com “Só esta sessão”, nada é guardado e tudo desaparece quando o teclado reinicia, incluindo os textos fixados.</string>
+    <string name="d676_retention_session">Só esta sessão</string>
+    <string name="d676_retention_day">24 horas</string>
+    <string name="d676_retention_week">7 dias</string>
+    <string name="d676_empty">Ainda nada copiado</string>
+    <string name="d676_pin">Fixar</string>
+    <string name="d676_unpin">Desafixar</string>
+    <string name="d676_delete">Eliminar</string>
+    <string name="d676_clear">Limpar histórico</string>
+    <string name="d676_clear_confirm">Eliminar tudo exceto os fixados</string>
+    <string name="d676_pins_full">Podem ser fixados no máximo %1$d textos.</string>
+    <string name="d676_tip">✨ Toque num texto para o colar. Mantenha-o premido para o fixar ou eliminar.</string>
 </resources>
 

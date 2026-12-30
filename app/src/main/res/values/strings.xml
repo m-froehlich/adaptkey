@@ -71,7 +71,7 @@
     <string name="d89_f13_title">Fix a word\'s capitalisation after the fact</string>
     <string name="d89_f13_desc">A Shift tap right after a finished word flips its first letter - keep typing and the next letter comes out capitalised instead (handy for camelCase); the double-tap flips in both directions, and everything the keyboard has learned about the word follows along.</string>
     <string name="d89_f14_title">Paste from the clipboard</string>
-    <string name="d89_f14_desc">The clipboard\'s content appears right in the suggestion bar; a tap pastes it. Two further chips offer just the first line or the first link/code-like section whenever those differ from the full text - passwords are masked, and the clipboard is cleared right after.</string>
+    <string name="d89_f14_desc">The clipboard\'s content appears right in the suggestion bar; a tap pastes it. Two further chips offer just the first line or the first link/code-like section whenever those differ from the full text - passwords are masked, and the clipboard is cleared right after. With the clipboard history switched on, the 📋 button above the keyboard shows what you copied before, and you can pin texts you need often.</string>
     <string name="d89_f15_title">Next-word prediction</string>
     <string name="d89_f15_desc">The suggestion bar predicts a likely next word before you\'ve typed a single letter of it.</string>
     <string name="d89_f16_title">Optional on-device mini-AI</string>
@@ -709,5 +709,21 @@
     <string name="d701_info">AdaptKey only passes on the address of the requested file, never what you type. <b>AdaptKey stays offline.</b></string>
     <string name="d710_installed">Installed</string>
     <string name="d710_available">Available</string>
+    <string name="cat_clipboard">Clipboard</string>
+    <string name="d676_title">Clipboard history</string>
+    <string name="d676_summary">Remembers up to 20 copied texts, also while the keyboard is closed. Everything stays on your device. Texts marked as sensitive and anything copied in password or incognito fields are left out. Switching it off deletes the history.</string>
+    <string name="d676_retention_title">Keep copied texts</string>
+    <string name="d676_retention_summary">Pinned texts stay until you delete them. With “This session only”, nothing is written to storage, and everything is gone when the keyboard restarts, pinned texts included.</string>
+    <string name="d676_retention_session">This session only</string>
+    <string name="d676_retention_day">24 hours</string>
+    <string name="d676_retention_week">7 days</string>
+    <string name="d676_empty">Nothing copied yet</string>
+    <string name="d676_pin">Pin</string>
+    <string name="d676_unpin">Unpin</string>
+    <string name="d676_delete">Delete</string>
+    <string name="d676_clear">Clear history</string>
+    <string name="d676_clear_confirm">Delete all except pinned</string>
+    <string name="d676_pins_full">At most %1$d texts can be pinned.</string>
+    <string name="d676_tip">✨ Tap a text to paste it. Long-press it to pin or delete it.</string>
 </resources>
 

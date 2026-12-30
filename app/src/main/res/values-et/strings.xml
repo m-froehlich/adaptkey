@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Sõna suurtäht tagantjärele</string>
     <string name="d89_f13_desc">Shift\'i vajutus kohe valminud sõna järel pöörab selle esimese tähe suurtähtsuse — kui edasi kirjutad, tuleb selle asemel suurtäht järgmine täht (kasulik camelCase\'i jaoks); topeltvajutus pöörab mõlemas suunas, ja kõik, mida klaviatuur sõna kohta õppis, kolib muudatusega kaasa.</string>
     <string name="d89_f14_title">Kleepimine lõikelaualt</string>
-    <string name="d89_f14_desc">Lõikelaua sisu ilmub otse soovitusteribale; vajutus kleebib selle. Veel kaks kiipu pakuvad ainult esimest rida või esimest linki/koodi lõiku, kui need erinevad kogu tekstist — paroolid varjatakse ja lõikelaud tühjendatakse kohe pärast.</string>
+    <string name="d89_f14_desc">Lõikelaua sisu ilmub otse soovitusteribale; vajutus kleebib selle. Veel kaks kiipu pakuvad ainult esimest rida või esimest linki/koodi lõiku, kui need erinevad kogu tekstist — paroolid varjatakse ja lõikelaud tühjendatakse kohe pärast. Kui lõikelaua ajalugu on sisse lülitatud, näitab nupp 📋 klaviatuuri kohal varem kopeeritut ja sageli vajalikud tekstid saab kinnitada.</string>
     <string name="d89_f15_title">Järgmise sõna ennustamine</string>
     <string name="d89_f15_desc">Soovitusriba ennustab tõenäolise järgmise sõna enne, kui oled sellest ühtegi tähte kirjutanud.</string>
     <string name="d89_f16_title">Valikuline seadmesisene mini-tehisaru</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey annab edasi ainult soovitud faili aadressi, mitte kunagi seda, mida sa kirjutad. <b>AdaptKey jääb võrguühenduseta.</b></string>
     <string name="d710_installed">Installitud</string>
     <string name="d710_available">Saadaval</string>
+    <string name="cat_clipboard">Lõikelaud</string>
+    <string name="d676_title">Lõikelaua ajalugu</string>
+    <string name="d676_summary">Jätab meelde kuni 20 kopeeritud teksti, ka siis, kui klaviatuur on suletud. Kõik jääb sinu seadmesse. Tundlikuks märgitud tekstid ja kõik, mis kopeeritakse parooli- või inkognitoväljadel, jäetakse välja. Väljalülitamine kustutab ajaloo.</string>
+    <string name="d676_retention_title">Säilita kopeeritud tekstid</string>
+    <string name="d676_retention_summary">Kinnitatud tekstid jäävad alles, kuni need kustutad. Valikuga „Ainult see seanss“ ei salvestata midagi ja klaviatuuri taaskäivitumisel kaob kõik, ka kinnitatud tekstid.</string>
+    <string name="d676_retention_session">Ainult see seanss</string>
+    <string name="d676_retention_day">24 tundi</string>
+    <string name="d676_retention_week">7 päeva</string>
+    <string name="d676_empty">Midagi pole veel kopeeritud</string>
+    <string name="d676_pin">Kinnita</string>
+    <string name="d676_unpin">Vabasta</string>
+    <string name="d676_delete">Kustuta</string>
+    <string name="d676_clear">Tühjenda ajalugu</string>
+    <string name="d676_clear_confirm">Kustuta kõik peale kinnitatute</string>
+    <string name="d676_pins_full">Kinnitada saab kuni %1$d teksti.</string>
+    <string name="d676_tip">✨ Kleepimiseks puuduta teksti. Kinnitamiseks või kustutamiseks hoia seda all.</string>
 </resources>
 

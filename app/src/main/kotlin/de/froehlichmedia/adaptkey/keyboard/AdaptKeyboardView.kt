@@ -1568,8 +1568,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
             }
             
             InputSurface.SYMBOLS -> SymbolLayout.rows(targetSymbolPage, proportions, systemLocale)
-            // The emoji panel is a separate view; this surface is never actually drawn.
-            InputSurface.EMOJI -> emptyList()
+            // The panels are separate views; these surfaces are never actually drawn.
+            InputSurface.EMOJI, InputSurface.CLIPBOARD -> emptyList()
         }
     }
     

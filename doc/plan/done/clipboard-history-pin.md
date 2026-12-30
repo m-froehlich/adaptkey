@@ -1,11 +1,9 @@
 # AdaptKey — Plan: Clipboard History + Pin (D-676)
 
-**Status: OPEN — plan created 2026-12-22 (D-676). The design is agreed with the user in the planning chat
-(2026-12-21/22, the calls in §2); no code yet. Revised 2026-12-30 against the code of 1.6.47: capture also
-runs while the keyboard is closed (§2 call 12), the store lives outside Android's own backup (§2 call 13), and
-the seams in §1 are up to date. Implementation opens in its own round(s) — the gap analysis estimates M (2-5
-device rounds). This document deliberately changes nothing in the spec yet: `doc/books/AdaptKey-Spec.md` §16
-gains V-05/V-06 only at implementation (M4).**
+**Status: IMPLEMENTED in 1.6.53, panel height corrected in 1.6.54 (2026-12-30), M1 to M4 in one round; closed by the user after the device test on 2026-12-30. The design was
+agreed with the user in the planning chat (2026-12-21/22, the calls in §2) and revised on 2026-12-30: capture also runs while the keyboard is
+closed (§2 call 12), the store lives outside Android's own backup (§2 call 13). `doc/books/AdaptKey-Spec.md`, V-05 and V-06, is authoritative now;
+where the implementation differs from this plan, "Differences" below says so.**
 
 Origin: the gap analysis `doc/analysis/feature-gap-vs-mainstream-keyboards.md` (Tier 2, "Clipboard
 history (multi-item + pin)" — Gboard toolbar clipboard, SwiftKey's rich history, Samsung; effort M).
@@ -330,3 +328,23 @@ and not part of this plan.
   honest answer, including its documented pre-Android-13 gap.
 - Search inside the panel, per-row "copy again", image/URI clips, cross-device sync (impossible by
   the promise), backup of pins (§10's V2 candidate).
+
+## 15. Differences (2026-12-30)
+
+- The ages come from the system's `RelativeDateTimeFormatter` instead of own plurals, which saves four strings in every language.
+- A seventh pin is refused with a toast that names the limit, not with a flash.
+- The word being typed is finalised when a clip is inserted, not when the panel opens, so that merely looking changes nothing.
+- The tip shows at once when the panel is opened for the first time, while the clips it explains are in view.
+- The file is replaced through `Files.move` instead of `AtomicFile`, which cannot replace a file on Windows, where the tests run.
+- After an unpin the clip counts as copied just now; otherwise one pinned for long would vanish at once.
+- The security clear after a sensitive paste (`scheduleClipboardClear`) still looks at the clipboard in a password field, or the secret could stay.
+- The panel is as high as the keys it covers, not as high as the emoji panel; the emoji panel follows the same rule since 1.6.54.
+
+## 16. Device test
+
+1. Switch the history on; copy a text, a long text, the same text twice, and one with the keyboard closed.
+2. Copy right after leaving a password field; copy a password from a password manager (must stay out); copy a text file (must stay out).
+3. Insert the latest and an older text, also with several lines.
+4. Pin seven texts, unpin, delete, clear; V-03's button must leave the history alone.
+5. Look of the panel and the button's place in the row, in both skins, by day and by night.
+6. Restart the phone: with "24 hours" the texts are still there, with "This session only" they are gone.

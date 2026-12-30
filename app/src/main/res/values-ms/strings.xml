@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Betulkan huruf besar kata kemudian</string>
     <string name="d89_f13_desc">Satu tekanan Shift tepat selepas kata selesai membalik huruf besar huruf pertamanya — jika Anda terus menaip, huruf seterusnya yang keluar huruf besar sebaliknya (berguna untuk camelCase); tekanan berganda membalik kedua-dua arah, dan semua yang dipelajari papan kekunci tentang kata itu berpindah bersama pembalikan.</string>
     <string name="d89_f14_title">Tampal daripada papan keratan</string>
-    <string name="d89_f14_desc">Kandungan papan keratan muncul terus di bar cadangan; satu ketukan menampalnya. Dua cip lagi menawarkan hanya baris pertama atau petikan pautan/kod pertama apabila keduanya berbeza daripada teks penuh — kata laluan disamarkan dan papan keratan dikosongkan tepat selepas itu.</string>
+    <string name="d89_f14_desc">Kandungan papan keratan muncul terus di bar cadangan; satu ketukan menampalnya. Dua cip lagi menawarkan hanya baris pertama atau petikan pautan/kod pertama apabila keduanya berbeza daripada teks penuh — kata laluan disamarkan dan papan keratan dikosongkan tepat selepas itu. Apabila sejarah papan keratan dihidupkan, butang 📋 di atas papan kekunci menunjukkan apa yang anda salin sebelum ini, dan teks yang kerap diperlukan boleh disemat.</string>
     <string name="d89_f15_title">Ramalan perkataan seterusnya</string>
     <string name="d89_f15_desc">Bar cadangan meramalkan perkataan seterusnya yang mungkin sebelum anda menaip walau satu huruf pun daripadanya.</string>
     <string name="d89_f16_title">Mini-AI pilihan pada peranti</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey hanya menyerahkan alamat fail yang diminta, tidak sekali-kali apa yang anda taip. <b>AdaptKey kekal luar talian.</b></string>
     <string name="d710_installed">Dipasang</string>
     <string name="d710_available">Tersedia</string>
+    <string name="cat_clipboard">Papan keratan</string>
+    <string name="d676_title">Sejarah papan keratan</string>
+    <string name="d676_summary">Mengingati sehingga 20 teks yang disalin, juga semasa papan kekunci ditutup. Semuanya kekal pada peranti anda. Teks yang ditandakan sensitif dan apa-apa yang disalin dalam medan kata laluan atau inkognito tidak disertakan. Mematikannya akan memadamkan sejarah.</string>
+    <string name="d676_retention_title">Simpan teks yang disalin</string>
+    <string name="d676_retention_summary">Teks yang disemat kekal sehingga anda memadamkannya. Dengan “Sesi ini sahaja”, tiada apa-apa disimpan, dan semuanya hilang apabila papan kekunci dimulakan semula, termasuk teks yang disemat.</string>
+    <string name="d676_retention_session">Sesi ini sahaja</string>
+    <string name="d676_retention_day">24 jam</string>
+    <string name="d676_retention_week">7 hari</string>
+    <string name="d676_empty">Belum ada yang disalin</string>
+    <string name="d676_pin">Semat</string>
+    <string name="d676_unpin">Nyahsemat</string>
+    <string name="d676_delete">Padam</string>
+    <string name="d676_clear">Kosongkan sejarah</string>
+    <string name="d676_clear_confirm">Padam semua kecuali yang disemat</string>
+    <string name="d676_pins_full">Paling banyak %1$d teks boleh disemat.</string>
+    <string name="d676_tip">✨ Sentuh teks untuk menampalnya. Tekan lama untuk menyemat atau memadamkannya.</string>
 </resources>
 

@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Ayusin ang capitalization ng salita pagkatapos</string>
     <string name="d89_f13_desc">Isang pindot ng Shift pagkatapos mismo ng natapos na salita ay binabaliktad ang capitalization ng unang letra nito — kung magpapatuloy ka sa pag-type, ang susunod na letra ang lalabas na malaking titik (kapaki-pakinabang para sa camelCase); ang dobleng pindot ay bumabalik sa parehong direksyon, at lahat ng natutunan ng keyboard tungkol sa salita ay sumasama sa pagbabaliktad.</string>
     <string name="d89_f14_title">I-paste mula sa clipboard</string>
-    <string name="d89_f14_desc">Ang laman ng clipboard ay lumilitaw mismo sa suggestion bar; isang tap ang nagpapaste nito. Dalawang chip pa ang nag-aalok lamang ng unang linya o unang bahagi ng link/code kapag magkaiba ang mga ito sa buong teksto — nakamaskara ang mga password at binubura ang clipboard pagkatapos mismo.</string>
+    <string name="d89_f14_desc">Ang laman ng clipboard ay lumilitaw mismo sa suggestion bar; isang tap ang nagpapaste nito. Dalawang chip pa ang nag-aalok lamang ng unang linya o unang bahagi ng link/code kapag magkaiba ang mga ito sa buong teksto — nakamaskara ang mga password at binubura ang clipboard pagkatapos mismo. Kapag naka-on ang history ng clipboard, ipinapakita ng button na 📋 sa itaas ng keyboard ang mga nakopya mo na, at puwede mong i-pin ang mga tekstong madalas mong kailangan.</string>
     <string name="d89_f15_title">Hula sa susunod na salita</string>
     <string name="d89_f15_desc">Hinuhulaan ng suggestion bar ang malamang na susunod na salita bago ka pa makapag-type ng kahit isang letra nito.</string>
     <string name="d89_f16_title">Opsyonal na mini-AI sa device</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">Ang address lang ng hiniling na file ang ipinapasa ng AdaptKey, hindi kailanman ang tina-type mo. <b>Nananatiling offline ang AdaptKey.</b></string>
     <string name="d710_installed">Naka-install</string>
     <string name="d710_available">Available</string>
+    <string name="cat_clipboard">Clipboard</string>
+    <string name="d676_title">History ng clipboard</string>
+    <string name="d676_summary">Tinatandaan ang hanggang 20 nakopyang teksto, kahit nakasara ang keyboard. Nananatili ang lahat sa iyong device. Hindi isinasama ang mga tekstong minarkahang sensitibo at ang anumang kinopya sa mga field ng password o incognito. Buburahin ang history kapag in-off ito.</string>
+    <string name="d676_retention_title">Panatilihin ang mga nakopyang teksto</string>
+    <string name="d676_retention_summary">Nananatili ang mga naka-pin na teksto hanggang sa i-delete mo ang mga ito. Sa “Sa session na ito lang”, walang sine-save, at mawawala ang lahat kapag nag-restart ang keyboard, pati ang mga naka-pin.</string>
+    <string name="d676_retention_session">Sa session na ito lang</string>
+    <string name="d676_retention_day">24 na oras</string>
+    <string name="d676_retention_week">7 araw</string>
+    <string name="d676_empty">Wala pang nakopya</string>
+    <string name="d676_pin">I-pin</string>
+    <string name="d676_unpin">I-unpin</string>
+    <string name="d676_delete">I-delete</string>
+    <string name="d676_clear">I-clear ang history</string>
+    <string name="d676_clear_confirm">I-delete ang lahat maliban sa naka-pin</string>
+    <string name="d676_pins_full">Hanggang %1$d teksto lang ang puwedeng i-pin.</string>
+    <string name="d676_tip">✨ I-tap ang teksto para i-paste ito. Pindutin nang matagal para i-pin o i-delete.</string>
 </resources>
 

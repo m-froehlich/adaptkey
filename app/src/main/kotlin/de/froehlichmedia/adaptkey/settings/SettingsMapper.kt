@@ -7,6 +7,7 @@ import de.froehlichmedia.adaptkey.capitalisation.Abbreviations
 import de.froehlichmedia.adaptkey.dictionary.AutoMergeAggressiveness
 import de.froehlichmedia.adaptkey.dictionary.AutoSplitMode
 import de.froehlichmedia.adaptkey.dictionary.AutocorrectAggressiveness
+import de.froehlichmedia.adaptkey.clipboard.ClipboardRetention
 import de.froehlichmedia.adaptkey.dictionary.LearnedWordExpiryWindow
 import de.froehlichmedia.adaptkey.keyboard.ApostropheKeyMode
 import de.froehlichmedia.adaptkey.keyboard.BackspaceRepeat
@@ -82,6 +83,8 @@ data class RawSettings(
     val autoMergeAggressivenessKey: String? = null,
     val sustainedLanguageSwitchThreshold: Int = AdaptSettings.DEFAULT_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD,
     val learnedWordExpiryWindowKey: String? = null,
+    val clipboardHistoryEnabled: Boolean = false,
+    val clipboardRetentionKey: String? = null,
     val cursorControlEnabled: Boolean = true,
     val surfaceSwipeEnabled: Boolean = true,
     val swipeDownDismissEnabled: Boolean = true,
@@ -430,6 +433,7 @@ object SettingsMapper {
                 MIN_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD, MAX_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD
             ),
             learnedWordExpiryWindow = toLearnedWordExpiryWindow(raw),
+            clipboardRetention = if (raw.clipboardHistoryEnabled) ClipboardRetention.fromKey(raw.clipboardRetentionKey) else null,
             cursorControlEnabled = raw.cursorControlEnabled,
             surfaceSwipeEnabled = raw.surfaceSwipeEnabled,
             swipeDownDismissEnabled = raw.swipeDownDismissEnabled,

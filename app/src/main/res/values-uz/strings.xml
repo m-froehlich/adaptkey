@@ -51,7 +51,7 @@
     <string name="d89_f13_title">So\'z bosh harfini keyin o\'zgartirish</string>
     <string name="d89_f13_desc">Yozilgan so\'zdan keyin darhol Shift bosish uning birinchi harfining bosh harfini almashtiradi — yozishni davom etsangiz, uning o\'rniga keyingi harf bosh harf chiqadi (camelCase uchun foydali); ikki marta bosish ikkala yo\'nalishda almashtiradi va klaviatura so\'z haqida o\'rgangan hamma narsa o\'zgarish bilan birga ko\'chadi.</string>
     <string name="d89_f14_title">Almashtirish buferidan joylash</string>
-    <string name="d89_f14_desc">Almashtirish buferi mazmuni to\'g\'ridan-to\'g\'ri takliflar panelida ko\'rinadi; bir bosish joylaydi. Yana ikki chip faqat birinchi qatorni yoki birinchi havola/kod bo\'lagini taklif qiladi, ular to\'liq matndan farq qilsa — parollar yashirinadi va bufer darhol keyin tozalanadi.</string>
+    <string name="d89_f14_desc">Almashtirish buferi mazmuni to\'g\'ridan-to\'g\'ri takliflar panelida ko\'rinadi; bir bosish joylaydi. Yana ikki chip faqat birinchi qatorni yoki birinchi havola/kod bo\'lagini taklif qiladi, ular to\'liq matndan farq qilsa — parollar yashirinadi va bufer darhol keyin tozalanadi. Almashish buferi tarixi yoqilganda, klaviatura ustidagi 📋 tugmasi avval nusxalaganlaringizni ko‘rsatadi va tez-tez kerak bo‘ladigan matnlarni qadab qo‘yish mumkin.</string>
     <string name="d89_f15_title">Keyingi so‘zni bashorat qilish</string>
     <string name="d89_f15_desc">Takliflar paneli siz hali bitta harf ham yozmasdan keyingi ehtimoliy so‘zni bashorat qiladi.</string>
     <string name="d89_f16_title">Qurilmadagi ixtiyoriy mini-AI</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey faqat soʻralgan faylning manzilini uzatadi, yozayotganlaringizni esa hech qachon. <b>AdaptKey oflayn qoladi.</b></string>
     <string name="d710_installed">O‘rnatilgan</string>
     <string name="d710_available">Mavjud</string>
+    <string name="cat_clipboard">Almashish buferi</string>
+    <string name="d676_title">Almashish buferi tarixi</string>
+    <string name="d676_summary">Klaviatura yopiq bo‘lsa ham, nusxalangan 20 tagacha matnni eslab qoladi. Hammasi qurilmangizda qoladi. Maxfiy deb belgilangan matnlar va parol yoki inkognito maydonlarida nusxalanganlar kiritilmaydi. O‘chirib qo‘yilsa, tarix o‘chiriladi.</string>
+    <string name="d676_retention_title">Nusxalangan matnlarni saqlash</string>
+    <string name="d676_retention_summary">Qadalgan matnlar siz o‘chirmaguningizcha qoladi. “Faqat shu seans” tanlansa, hech narsa saqlanmaydi va klaviatura qayta ishga tushganda qadalgan matnlar ham, qolganlari ham yo‘qoladi.</string>
+    <string name="d676_retention_session">Faqat shu seans</string>
+    <string name="d676_retention_day">24 soat</string>
+    <string name="d676_retention_week">7 kun</string>
+    <string name="d676_empty">Hali hech narsa nusxalanmagan</string>
+    <string name="d676_pin">Qadash</string>
+    <string name="d676_unpin">Qadashni bekor qilish</string>
+    <string name="d676_delete">O‘chirish</string>
+    <string name="d676_clear">Tarixni tozalash</string>
+    <string name="d676_clear_confirm">Qadalganlardan boshqa hammasini o‘chirish</string>
+    <string name="d676_pins_full">Ko‘pi bilan %1$d ta matnni qadash mumkin.</string>
+    <string name="d676_tip">✨ Qo‘yish uchun matnga bosing. Qadash yoki o‘chirish uchun uni bosib turing.</string>
 </resources>
 

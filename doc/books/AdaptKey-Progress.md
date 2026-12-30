@@ -799,6 +799,13 @@ its note lives under Older Rounds). Never read this section in full - locate per
   left of the suggestion bar, `showFieldModeButtons` in `AdaptKeyService` the one place that shows them. `ExtraRowMenuView` is the menu behind the
   three dots, a layer in the keyboard's own window. The extra row no longer opens by itself in login and URL fields, gaps 7 dp. 6 new strings x 33
   locales, `d89_f21_desc` and `d89_f26_desc` reworded. Tests: `ExtraRowMenuRoboTest`, `ExtraRowViewRoboTest`. Plan `extra-row-cleanup.md`, Spec §14.
+- **D-676 [Clipboard History + Pin] - DONE (1.6.54), closed by the user 2026-12-30:** package `clipboard`: `ClipboardHistory` holds the rules,
+  `ClipboardCapturePolicy` decides what gets in, `ClipboardHistoryStore` keeps the file in `noBackupFilesDir`, `ClipboardPanelView` is the panel
+  (`InputSurface.CLIPBOARD`). Password fields no longer read the clipboard at all, which also takes the paste chips away there. 16 new strings x 33
+  locales, `d89_f14_desc` extended; the ages come from the system. Tests: `ClipboardHistoryTest`, `ClipboardCapturePolicyTest`,
+  `ClipboardHistoryStoreRoboTest`, `ClipboardHistoryServiceRoboTest`, `ClipboardHistoryPreferenceRoboTest`. Plan `clipboard-history-pin.md`, Spec
+  V-05/V-06. The translations are unreviewed. 1.6.54: `KeyboardContainer` makes the history and the emoji panel exactly as high as the keys they
+  cover; their fixed heights, which matched a keyboard without the number row, are gone.
 
 - **D-710 [Compact Pack Rows] - IMPLEMENTED (1.6.45), not yet device-confirmed:** `ButtonRole` has INSTALL and UPDATE instead of PRIMARY and
   styles the round buttons, `ActionMenu` is the menu behind the three dots, `BridgeUi.showProgress` fills the bar,

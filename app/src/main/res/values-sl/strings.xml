@@ -55,7 +55,7 @@
     <string name="d89_f13_title">Naknadna sprememba velike začetnice</string>
     <string name="d89_f13_desc">Dotik tipke Shift takoj po končani besedi obrne velikost prve črke. Če tipkate naprej, bo namesto tega velika naslednja črka (priročno za camelCase). Dvojni dotik obrača v obe smeri, sledi pa mu tudi vse, kar se je tipkovnica o besedi naučila.</string>
     <string name="d89_f14_title">Lepljenje iz odložišča</string>
-    <string name="d89_f14_desc">Vsebina odložišča se prikaže kar v vrstici s predlogi; z dotikom jo prilepite. Dva dodatna gumba ponudita samo prvo vrstico oziroma prvo povezavo ali kodi podoben del, kadar se razlikujeta od celotnega besedila. Gesla so zakrita, odložišče pa se takoj zatem počisti.</string>
+    <string name="d89_f14_desc">Vsebina odložišča se prikaže kar v vrstici s predlogi; z dotikom jo prilepite. Dva dodatna gumba ponudita samo prvo vrstico oziroma prvo povezavo ali kodi podoben del, kadar se razlikujeta od celotnega besedila. Gesla so zakrita, odložišče pa se takoj zatem počisti. Ko je zgodovina odložišča vklopljena, gumb 📋 nad tipkovnico pokaže, kaj ste kopirali prej, besedila, ki jih pogosto potrebujete, pa lahko pripnete.</string>
     <string name="d89_f15_title">Napoved naslednje besede</string>
     <string name="d89_f15_desc">Vrstica s predlogi napove verjetno naslednjo besedo, še preden natipkate prvo črko.</string>
     <string name="d89_f16_title">Neobvezna mini UI v napravi</string>
@@ -581,4 +581,20 @@
     <string name="d701_info">AdaptKey posreduje samo naslov zahtevane datoteke, nikoli tega, kar tipkate. <b>AdaptKey ostane brez povezave.</b></string>
     <string name="d710_installed">Nameščeno</string>
     <string name="d710_available">Na voljo</string>
+    <string name="cat_clipboard">Odložišče</string>
+    <string name="d676_title">Zgodovina odložišča</string>
+    <string name="d676_summary">Zapomni si do 20 kopiranih besedil, tudi ko je tipkovnica zaprta. Vse ostane v vaši napravi. Besedila, označena kot občutljiva, in vse, kar kopirate v poljih za geslo ali v načinu brez beleženja zgodovine, se izpusti. Izklop izbriše zgodovino.</string>
+    <string name="d676_retention_title">Hrani kopirana besedila</string>
+    <string name="d676_retention_summary">Pripeta besedila ostanejo, dokler jih ne izbrišete. Pri možnosti »Samo ta seja« se nič ne shrani, ob ponovnem zagonu tipkovnice pa izgine vse, tudi pripeta besedila.</string>
+    <string name="d676_retention_session">Samo ta seja</string>
+    <string name="d676_retention_day">24 ur</string>
+    <string name="d676_retention_week">7 dni</string>
+    <string name="d676_empty">Nič še ni kopirano</string>
+    <string name="d676_pin">Pripni</string>
+    <string name="d676_unpin">Odpni</string>
+    <string name="d676_delete">Izbriši</string>
+    <string name="d676_clear">Počisti zgodovino</string>
+    <string name="d676_clear_confirm">Izbriši vse razen pripetih</string>
+    <string name="d676_pins_full">Pripeti je mogoče največ %1$d besedil.</string>
+    <string name="d676_tip">✨ Dotaknite se besedila, da ga prilepite. Pridržite ga, da ga pripnete ali izbrišete.</string>
 </resources>

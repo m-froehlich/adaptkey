@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Rätta ett ords versal i efterhand</string>
     <string name="d89_f13_desc">Ett tryck på Shift precis efter ett färdigskrivet ord vänder dess första bokstavs versal — skriver du vidare blir i stället nästa bokstav versal (praktiskt för camelCase); dubbeltrycket vänder i båda riktningarna, och allt tangentbordet lärt sig om ordet flyttar med i vändningen.</string>
     <string name="d89_f14_title">Klistra in från urklipp</string>
-    <string name="d89_f14_desc">Urklippets innehåll visas direkt i förslagsraden; ett tryck klistrar in det. Två ytterligare chips erbjuder bara första raden eller det första länk-/kodavsnittet när de skiljer sig från hela texten — lösenord maskeras och urklippet töms direkt efteråt.</string>
+    <string name="d89_f14_desc">Urklippets innehåll visas direkt i förslagsraden; ett tryck klistrar in det. Två ytterligare chips erbjuder bara första raden eller det första länk-/kodavsnittet när de skiljer sig från hela texten — lösenord maskeras och urklippet töms direkt efteråt. När urklippshistoriken är på visar knappen 📋 ovanför tangentbordet vad du har kopierat tidigare, och texter du ofta behöver kan fästas.</string>
     <string name="d89_f15_title">Förutsägelse av nästa ord</string>
     <string name="d89_f15_desc">Förslagsfältet förutsäger ett sannolikt nästa ord innan du ens skrivit en enda bokstav av det.</string>
     <string name="d89_f16_title">Valfri AI på enheten</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey lämnar bara adressen till den begärda filen vidare, aldrig det du skriver. <b>AdaptKey förblir offline.</b></string>
     <string name="d710_installed">Installerade</string>
     <string name="d710_available">Tillgängliga</string>
+    <string name="cat_clipboard">Urklipp</string>
+    <string name="d676_title">Urklippshistorik</string>
+    <string name="d676_summary">Kommer ihåg upp till 20 kopierade texter, även när tangentbordet är stängt. Allt stannar på din enhet. Texter som är markerade som känsliga och allt som kopieras i lösenords- eller inkognitofält utelämnas. När du stänger av den raderas historiken.</string>
+    <string name="d676_retention_title">Behåll kopierade texter</string>
+    <string name="d676_retention_summary">Fästa texter finns kvar tills du raderar dem. Med ”Endast den här sessionen” sparas inget, och allt är borta när tangentbordet startas om, även fästa texter.</string>
+    <string name="d676_retention_session">Endast den här sessionen</string>
+    <string name="d676_retention_day">24 timmar</string>
+    <string name="d676_retention_week">7 dagar</string>
+    <string name="d676_empty">Inget kopierat än</string>
+    <string name="d676_pin">Fäst</string>
+    <string name="d676_unpin">Lossa</string>
+    <string name="d676_delete">Radera</string>
+    <string name="d676_clear">Rensa historik</string>
+    <string name="d676_clear_confirm">Radera allt utom fästa</string>
+    <string name="d676_pins_full">Högst %1$d texter kan fästas.</string>
+    <string name="d676_tip">✨ Tryck på en text för att klistra in den. Håll den nedtryckt för att fästa eller radera den.</string>
 </resources>
 

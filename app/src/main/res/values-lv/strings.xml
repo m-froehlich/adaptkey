@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Vārda lielo burtu mainīt pēc tam</string>
     <string name="d89_f13_desc">Shift nospiediens tūlīt pēc uzrakstīta vārda apgriež tā pirmā burta lielo burtu — turpinot rakstīt, tā vietā lielais iznāk nākamais burts (noderīgi camelCase gadījumā); dubultais klikšķis apgriež abos virzienos, un viss, ko tastatūra iemācījās par vārdu, pārceļas kopā ar maiņu.</string>
     <string name="d89_f14_title">Ielīmēšana no starpliktuves</string>
-    <string name="d89_f14_desc">Starpliktuves saturs parādās tieši ieteikumu joslā; nospiediens to ielīmē. Vēl divas mikroshēmas piedāvā tikai pirmo rindu vai pirmo saites/koda fragmentu, kad tie atšķiras no pilnā teksta — paroles tiek maskētas un starpliktuve tūlīt pēc tam tiek iztīrīta.</string>
+    <string name="d89_f14_desc">Starpliktuves saturs parādās tieši ieteikumu joslā; nospiediens to ielīmē. Vēl divas mikroshēmas piedāvā tikai pirmo rindu vai pirmo saites/koda fragmentu, kad tie atšķiras no pilnā teksta — paroles tiek maskētas un starpliktuve tūlīt pēc tam tiek iztīrīta. Ja starpliktuves vēsture ir ieslēgta, poga 📋 virs tastatūras rāda iepriekš nokopēto, un bieži vajadzīgus tekstus var piespraust.</string>
     <string name="d89_f15_title">Nākamā vārda prognozēšana</string>
     <string name="d89_f15_desc">Ieteikumu josla prognozē iespējamo nākamo vārdu, pirms esat uzrakstījis pat vienu tā burtu.</string>
     <string name="d89_f16_title">Neobligāts mazais MI ierīcē</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey nodod tikai pieprasītā faila adresi, nekad to, ko jūs rakstāt. <b>AdaptKey paliek bezsaistē.</b></string>
     <string name="d710_installed">Instalētas</string>
     <string name="d710_available">Pieejamas</string>
+    <string name="cat_clipboard">Starpliktuve</string>
+    <string name="d676_title">Starpliktuves vēsture</string>
+    <string name="d676_summary">Atceras līdz 20 nokopētiem tekstiem, arī kad tastatūra ir aizvērta. Viss paliek jūsu ierīcē. Par sensitīviem atzīmēti teksti un viss, kas nokopēts paroles vai inkognito laukos, netiek iekļauts. Izslēdzot vēsture tiek dzēsta.</string>
+    <string name="d676_retention_title">Saglabāt nokopētos tekstus</string>
+    <string name="d676_retention_summary">Piespraustie teksti paliek, līdz tos izdzēšat. Ar “Tikai šī sesija” nekas netiek saglabāts, un, tastatūrai restartējoties, pazūd viss, arī piespraustie teksti.</string>
+    <string name="d676_retention_session">Tikai šī sesija</string>
+    <string name="d676_retention_day">24 stundas</string>
+    <string name="d676_retention_week">7 dienas</string>
+    <string name="d676_empty">Vēl nekas nav nokopēts</string>
+    <string name="d676_pin">Piespraust</string>
+    <string name="d676_unpin">Atspraust</string>
+    <string name="d676_delete">Dzēst</string>
+    <string name="d676_clear">Notīrīt vēsturi</string>
+    <string name="d676_clear_confirm">Dzēst visu, izņemot piespraustos</string>
+    <string name="d676_pins_full">Var piespraust ne vairāk kā %1$d tekstus.</string>
+    <string name="d676_tip">✨ Pieskarieties tekstam, lai to ielīmētu. Turiet nospiestu, lai to piespraustu vai dzēstu.</string>
 </resources>
 

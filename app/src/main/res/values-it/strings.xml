@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Correggere il maiuscolo di una parola dopo</string>
     <string name="d89_f13_desc">Una pressione di Maiusc subito dopo una parola finita rovescia la maiuscola della sua prima lettera — se continui a scrivere, è la lettera successiva a uscire in maiuscolo (utile per il camelCase); il doppio tocco rovescia in entrambe le direzioni, e tutto ciò che la tastiera ha imparato sulla parola accompagna il rovesciamento.</string>
     <string name="d89_f14_title">Incollare dagli appunti</string>
-    <string name="d89_f14_desc">Il contenuto degli appunti compare direttamente nella barra dei suggerimenti; un tocco lo incolla. Due chip ulteriori propongono solo la prima riga o il primo tratto di link/codice quando differiscono dal testo completo — le password sono mascherate e gli appunti vengono svuotati subito dopo.</string>
+    <string name="d89_f14_desc">Il contenuto degli appunti compare direttamente nella barra dei suggerimenti; un tocco lo incolla. Due chip ulteriori propongono solo la prima riga o il primo tratto di link/codice quando differiscono dal testo completo — le password sono mascherate e gli appunti vengono svuotati subito dopo. Con la cronologia degli appunti attiva, il pulsante 📋 sopra la tastiera mostra ciò che hai copiato prima, e puoi fissare i testi che usi spesso.</string>
     <string name="d89_f15_title">Previsione della parola successiva</string>
     <string name="d89_f15_desc">La barra dei suggerimenti prevede una parola probabile prima ancora che tu ne abbia scritto una sola lettera.</string>
     <string name="d89_f16_title">Mini-IA facoltativa sul dispositivo</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey trasmette solo l\'indirizzo del file richiesto, mai quello che scrivi. <b>AdaptKey resta offline.</b></string>
     <string name="d710_installed">Installate</string>
     <string name="d710_available">Disponibili</string>
+    <string name="cat_clipboard">Appunti</string>
+    <string name="d676_title">Cronologia degli appunti</string>
+    <string name="d676_summary">Ricorda fino a 20 testi copiati, anche a tastiera chiusa. Tutto resta sul tuo dispositivo. I testi contrassegnati come sensibili e quelli copiati nei campi password o in incognito sono esclusi. Disattivandola, la cronologia viene eliminata.</string>
+    <string name="d676_retention_title">Conserva i testi copiati</string>
+    <string name="d676_retention_summary">I testi fissati restano finché non li elimini. Con «Solo questa sessione» non viene salvato nulla e al riavvio della tastiera sparisce tutto, compresi i testi fissati.</string>
+    <string name="d676_retention_session">Solo questa sessione</string>
+    <string name="d676_retention_day">24 ore</string>
+    <string name="d676_retention_week">7 giorni</string>
+    <string name="d676_empty">Ancora nulla di copiato</string>
+    <string name="d676_pin">Fissa</string>
+    <string name="d676_unpin">Sblocca</string>
+    <string name="d676_delete">Elimina</string>
+    <string name="d676_clear">Cancella cronologia</string>
+    <string name="d676_clear_confirm">Elimina tutto tranne i testi fissati</string>
+    <string name="d676_pins_full">Si possono fissare al massimo %1$d testi.</string>
+    <string name="d676_tip">✨ Tocca un testo per incollarlo. Tienilo premuto per fissarlo o eliminarlo.</string>
 </resources>
 

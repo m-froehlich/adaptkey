@@ -57,6 +57,7 @@ import com.google.android.material.color.MaterialColors
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.clipboard.ClipboardHistoryStore
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
 import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
 import de.froehlichmedia.adaptkey.language.ForeignWordLevel
@@ -695,6 +696,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             setupListPreferenceCurrentValueSummary(SettingsStore.KEY_APOSTROPHE_KEY_MODE, R.string.d515_apostrophe_key_mode_summary)
             setupListPreferenceCurrentValueSummary(SettingsStore.KEY_KEYBOARD_SKIN, R.string.d644_keyboard_skin_summary)
             setupForeignWords()
+            setupClipboardHistory()
             
             // D-191: the runtime permission dialog only appears the moment the user actually opts in here,
             // never proactively - turning the toggle on with the permission not yet granted blocks the
@@ -1299,6 +1301,22 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             levels.setOnPreferenceChangeListener { _, newValue ->
                 updateListPreferenceCurrentValueSummary(SettingsStore.KEY_FOREIGN_WORDS, R.string.d684_foreign_words_summary, newValue as String)
                 show(ForeignWordLevel.fromKey(newValue))
+                true
+            }
+        }
+        
+        /** D-676: the clipboard history's switch and how long clips are kept, which only matters while it is on. */
+        private fun setupClipboardHistory() {
+            val history = findPreference<SwitchPreferenceCompat>(SettingsStore.KEY_CLIPBOARD_HISTORY) ?: return
+            val retention = findPreference<ListPreference>(SettingsStore.KEY_CLIPBOARD_RETENTION) ?: return
+            setupListPreferenceCurrentValueSummary(SettingsStore.KEY_CLIPBOARD_RETENTION, R.string.d676_retention_summary)
+            retention.isVisible = history.isChecked
+            history.setOnPreferenceChangeListener { _, newValue ->
+                retention.isVisible = newValue == true
+                if (newValue != true) {
+                    // The keyboard does it as well, but it need not be running.
+                    ClipboardHistoryStore.deleteFile(requireContext())
+                }
                 true
             }
         }

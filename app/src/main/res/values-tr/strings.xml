@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Sözcüğün büyük harfini sonradan düzeltmek</string>
     <string name="d89_f13_desc">Yazılmış bir sözcüğün hemen ardından Shift\'e dokunmak ilk harfinin büyük harfini çevirir — yazmaya devam edersen bunun yerine sonraki harf büyük çıkar (camelCase için kullanışlı); çift dokunuş her iki yönde çevirir ve klavyenin sözcük hakkında öğrendiği her şey değişimle birlikte taşınır.</string>
     <string name="d89_f14_title">Panodan yapıştırma</string>
-    <string name="d89_f14_desc">Pano içeriği doğrudan öneri çubuğunda görünür; bir dokunuş yapıştırır. İki çip daha, tam metinden farklı olduklarında yalnızca ilk satırı ya da ilk bağlantı/kod bölümünü sunar — parolalar maskelenir ve pano hemen ardından temizlenir.</string>
+    <string name="d89_f14_desc">Pano içeriği doğrudan öneri çubuğunda görünür; bir dokunuş yapıştırır. İki çip daha, tam metinden farklı olduklarında yalnızca ilk satırı ya da ilk bağlantı/kod bölümünü sunar — parolalar maskelenir ve pano hemen ardından temizlenir. Pano geçmişi açıkken klavyenin üstündeki 📋 düğmesi daha önce kopyaladıklarınızı gösterir ve sık kullandığınız metinleri sabitleyebilirsiniz.</string>
     <string name="d89_f15_title">Sonraki sözcük tahmini</string>
     <string name="d89_f15_desc">Öneri çubuğu, daha bir harfini bile yazmadan olası bir sonraki sözcüğü tahmin eder.</string>
     <string name="d89_f16_title">İsteğe bağlı cihaz içi mini yapay zeka</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey yalnızca istenen dosyanın adresini iletir, yazdıklarını asla. <b>AdaptKey çevrimdışı kalır.</b></string>
     <string name="d710_installed">Yüklü</string>
     <string name="d710_available">Kullanılabilir</string>
+    <string name="cat_clipboard">Pano</string>
+    <string name="d676_title">Pano geçmişi</string>
+    <string name="d676_summary">Klavye kapalıyken de kopyalanan en fazla 20 metni hatırlar. Her şey cihazınızda kalır. Hassas olarak işaretlenen metinler ile parola veya gizli mod alanlarında kopyalananlar dahil edilmez. Kapatıldığında geçmiş silinir.</string>
+    <string name="d676_retention_title">Kopyalanan metinleri sakla</string>
+    <string name="d676_retention_summary">Sabitlenen metinler siz silene kadar kalır. “Yalnızca bu oturum” seçildiğinde hiçbir şey kaydedilmez ve klavye yeniden başladığında sabitlenen metinler de dahil her şey silinir.</string>
+    <string name="d676_retention_session">Yalnızca bu oturum</string>
+    <string name="d676_retention_day">24 saat</string>
+    <string name="d676_retention_week">7 gün</string>
+    <string name="d676_empty">Henüz bir şey kopyalanmadı</string>
+    <string name="d676_pin">Sabitle</string>
+    <string name="d676_unpin">Sabitlemeyi kaldır</string>
+    <string name="d676_delete">Sil</string>
+    <string name="d676_clear">Geçmişi temizle</string>
+    <string name="d676_clear_confirm">Sabitlenenler dışında tümünü sil</string>
+    <string name="d676_pins_full">En fazla %1$d metin sabitlenebilir.</string>
+    <string name="d676_tip">✨ Yapıştırmak için bir metne dokunun. Sabitlemek veya silmek için basılı tutun.</string>
 </resources>
 

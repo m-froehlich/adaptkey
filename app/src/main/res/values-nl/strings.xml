@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Hoofdlettergebruik achteraf aanpassen</string>
     <string name="d89_f13_desc">Een tik op Shift vlak na een afgemaakt woord draait de hoofdletter van zijn eerste letter om — typ je door, dan komt in plaats daarvan de volgende letter als hoofdletter (handig voor camelCase); de dubbeltik draait in beide richtingen, en alles wat het toetsenbord over het woord heeft geleerd gaat met de draai mee.</string>
     <string name="d89_f14_title">Plakken vanaf het klembord</string>
-    <string name="d89_f14_desc">De inhoud van het klembord verschijnt direct in de suggestiebalk; een tik plakt hem. Twee extra chips bieden alleen de eerste regel of het eerste link-/codefragment aan wanneer die van de volledige tekst verschillen — wachtwoorden worden gemaskeerd en het klembord wordt direct daarna geleegd.</string>
+    <string name="d89_f14_desc">De inhoud van het klembord verschijnt direct in de suggestiebalk; een tik plakt hem. Twee extra chips bieden alleen de eerste regel of het eerste link-/codefragment aan wanneer die van de volledige tekst verschillen — wachtwoorden worden gemaskeerd en het klembord wordt direct daarna geleegd. Als de klembordgeschiedenis aanstaat, toont de knop 📋 boven het toetsenbord wat je eerder hebt gekopieerd, en teksten die je vaak nodig hebt, kun je vastzetten.</string>
     <string name="d89_f15_title">Voorspelling van het volgende woord</string>
     <string name="d89_f15_desc">De suggestiebalk voorspelt een waarschijnlijk volgend woord nog voordat je er één letter van hebt getypt.</string>
     <string name="d89_f16_title">Optionele mini-AI op het apparaat</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey geeft alleen het adres van het gevraagde bestand door, nooit wat je typt. <b>AdaptKey blijft offline.</b></string>
     <string name="d710_installed">Geïnstalleerd</string>
     <string name="d710_available">Beschikbaar</string>
+    <string name="cat_clipboard">Klembord</string>
+    <string name="d676_title">Klembordgeschiedenis</string>
+    <string name="d676_summary">Onthoudt tot 20 gekopieerde teksten, ook als het toetsenbord gesloten is. Alles blijft op je apparaat. Teksten die als gevoelig zijn gemarkeerd en alles wat in wachtwoord- of incognitovelden wordt gekopieerd, worden overgeslagen. Uitschakelen wist de geschiedenis.</string>
+    <string name="d676_retention_title">Gekopieerde teksten bewaren</string>
+    <string name="d676_retention_summary">Vastgezette teksten blijven tot je ze verwijdert. Met ‘Alleen deze sessie’ wordt niets opgeslagen en is alles weg als het toetsenbord opnieuw start, ook vastgezette teksten.</string>
+    <string name="d676_retention_session">Alleen deze sessie</string>
+    <string name="d676_retention_day">24 uur</string>
+    <string name="d676_retention_week">7 dagen</string>
+    <string name="d676_empty">Nog niets gekopieerd</string>
+    <string name="d676_pin">Vastzetten</string>
+    <string name="d676_unpin">Losmaken</string>
+    <string name="d676_delete">Verwijderen</string>
+    <string name="d676_clear">Geschiedenis wissen</string>
+    <string name="d676_clear_confirm">Alles verwijderen behalve vastgezette teksten</string>
+    <string name="d676_pins_full">Er kunnen hoogstens %1$d teksten worden vastgezet.</string>
+    <string name="d676_tip">✨ Tik op een tekst om hem te plakken. Houd hem ingedrukt om hem vast te zetten of te verwijderen.</string>
 </resources>
 

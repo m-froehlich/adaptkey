@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Sözün böyük hərfini sonra dəyişmək</string>
     <string name="d89_f13_desc">Yazılmış sözün ardından dərhal Shift-ə toxunmaq onun ilk hərfinin böyük hərfini çevirir — yazmağa davam etsəniz, bunun əvəzinə sonrakı hərf böyük çıxır (camelCase üçün faydalıdır); iki toxunuş hər iki istiqamətdə çevirir və klaviaturanın söz haqqında öyrəndiyi hər şey dəyişikliklə birlikdə daşınır.</string>
     <string name="d89_f14_title">Mübadilə buferindən yapışdırma</string>
-    <string name="d89_f14_desc">Mübadilə buferinin məzmunu birbaşa təklif zolağında görünür; bir toxunuş yapışdırır. İki çip daha, tam mətndən fərqləndikdə yalnız ilk sətri və ya ilk keçid/kod hissəsini təklif edir — parollar maskalanır və bufer dərhal sonra təmizlənir.</string>
+    <string name="d89_f14_desc">Mübadilə buferinin məzmunu birbaşa təklif zolağında görünür; bir toxunuş yapışdırır. İki çip daha, tam mətndən fərqləndikdə yalnız ilk sətri və ya ilk keçid/kod hissəsini təklif edir — parollar maskalanır və bufer dərhal sonra təmizlənir. Mübadilə buferi tarixçəsi aktiv olanda klaviaturanın üstündəki 📋 düyməsi əvvəl kopyaladıqlarınızı göstərir və tez-tez lazım olan mətnləri bərkidə bilərsiniz.</string>
     <string name="d89_f15_title">Növbəti sözün proqnozu</string>
     <string name="d89_f15_desc">Təklif çubuğu siz hələ bir hərf belə yazmamış növbəti ehtimal olunan sözü proqnozlaşdırır.</string>
     <string name="d89_f16_title">Cihazda könüllü mini-AI</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey yalnız istənilən faylın ünvanını ötürür, yazdıqlarınızı isə heç vaxt. <b>AdaptKey oflayn qalır.</b></string>
     <string name="d710_installed">Quraşdırılanlar</string>
     <string name="d710_available">Mövcud olanlar</string>
+    <string name="cat_clipboard">Mübadilə buferi</string>
+    <string name="d676_title">Mübadilə buferi tarixçəsi</string>
+    <string name="d676_summary">Klaviatura bağlı olanda da kopyalanmış 20-yə qədər mətni yadda saxlayır. Hər şey cihazınızda qalır. Həssas kimi işarələnmiş mətnlər və parol və ya inkoqnito sahələrində kopyalananlar daxil edilmir. Söndürdükdə tarixçə silinir.</string>
+    <string name="d676_retention_title">Kopyalanmış mətnləri saxla</string>
+    <string name="d676_retention_summary">Bərkidilmiş mətnlər siz silənə qədər qalır. “Yalnız bu sessiya” seçildikdə heç nə yaddaşa yazılmır və klaviatura yenidən başlayanda bərkidilmiş mətnlər də daxil olmaqla hər şey silinir.</string>
+    <string name="d676_retention_session">Yalnız bu sessiya</string>
+    <string name="d676_retention_day">24 saat</string>
+    <string name="d676_retention_week">7 gün</string>
+    <string name="d676_empty">Hələ heç nə kopyalanmayıb</string>
+    <string name="d676_pin">Bərkit</string>
+    <string name="d676_unpin">Bərkitməni ləğv et</string>
+    <string name="d676_delete">Sil</string>
+    <string name="d676_clear">Tarixçəni təmizlə</string>
+    <string name="d676_clear_confirm">Bərkidilmişlərdən başqa hamısını sil</string>
+    <string name="d676_pins_full">Ən çoxu %1$d mətn bərkidilə bilər.</string>
+    <string name="d676_tip">✨ Yapışdırmaq üçün mətnə toxunun. Bərkitmək və ya silmək üçün basıb saxlayın.</string>
 </resources>
 

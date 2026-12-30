@@ -129,6 +129,10 @@ object SettingsStore {
     /** D-682: whether the emoji of the word being typed is offered. */
     const val KEY_SHOW_EMOJI_CHIPS = "d682_emoji_chips"
     const val KEY_LEARNED_WORD_EXPIRY_WINDOW = "d389_learned_word_expiry_window"
+    /** D-676: whether copied texts are remembered at all. */
+    const val KEY_CLIPBOARD_HISTORY = "d676_clipboard_history"
+    /** D-676: how long, see [de.froehlichmedia.adaptkey.clipboard.ClipboardRetention.key]. */
+    const val KEY_CLIPBOARD_RETENTION = "d676_clipboard_history_retention"
     const val KEY_CURSOR_CONTROL_ENABLED = "d401_cursor_control"
     const val KEY_SURFACE_SWIPE_ENABLED = "d19_surface_swipe"
     const val KEY_SWIPE_DOWN_DISMISS_ENABLED = "g03_swipe_down_dismiss"
@@ -377,6 +381,8 @@ object SettingsStore {
             llmEnabled = loadLlmEnabled(p),
             proofreadShowsOriginal = p.getBoolean(KEY_PROOFREAD_SHOWS_ORIGINAL, DEF_PROOFREAD_SHOWS_ORIGINAL),
             learnedWordExpiryWindowKey = p.getString(KEY_LEARNED_WORD_EXPIRY_WINDOW, null),
+            clipboardHistoryEnabled = p.getBoolean(KEY_CLIPBOARD_HISTORY, false),
+            clipboardRetentionKey = p.getString(KEY_CLIPBOARD_RETENTION, null),
             cursorControlEnabled = p.getBoolean(KEY_CURSOR_CONTROL_ENABLED, DEF_CURSOR_CONTROL_ENABLED),
             surfaceSwipeEnabled = p.getBoolean(KEY_SURFACE_SWIPE_ENABLED, DEF_SURFACE_SWIPE_ENABLED),
             swipeDownDismissEnabled = p.getBoolean(KEY_SWIPE_DOWN_DISMISS_ENABLED, DEF_SWIPE_DOWN_DISMISS_ENABLED),
@@ -694,6 +700,8 @@ object SettingsStore {
         KEY_SAVE_CREDENTIALS,
         KEY_CONTACTS_SUGGESTIONS_ENABLED,
         KEY_CONTACT_NAMES_ENABLED,
+        KEY_CLIPBOARD_HISTORY,
+        KEY_CLIPBOARD_RETENTION,
         KEY_AUTO_SPLIT_MODE,
         KEY_AUTOCORRECT_AGGRESSIVENESS,
         KEY_AUTO_MERGE_AGGRESSIVENESS,

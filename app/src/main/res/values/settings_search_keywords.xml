@@ -33,6 +33,8 @@
         <item>d224_save_credentials|login, username, email, autofill, remember</item>
         <item>d191_contacts_suggestions_enabled|contacts, address book, email, people, permission</item>
         <item>d191_contact_names_enabled|names, contacts, address book, people, proper nouns, capitalisation</item>
+        <item>d676_clipboard_history|clipboard, copy, paste, history, pin, clips</item>
+        <item>d676_clipboard_history_retention|clipboard, copy, paste, history, forget, hours, days</item>
 
         <!-- Correction & suggestions -->
         <item>d353_autocorrect_aggressiveness|autocorrection, auto correct, spelling, typo, fix, correction, strength</item>

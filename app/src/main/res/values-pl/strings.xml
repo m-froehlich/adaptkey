@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Późniejsza zmiana wielkości litery</string>
     <string name="d89_f13_desc">Wciśnięcie Shift tuż po skończonym słowie przerzuca wielkość jego pierwszej litery — jeśli piszesz dalej, wielką zamiast tego wychodzi następna litera (wygodne przy camelCase); podwójne wciśnięcie przerzuca w obie strony, a wszystko, co klawiatura nauczyła się o słowie, przenosi się razem ze zmianą.</string>
     <string name="d89_f14_title">Wklejenie ze schowka</string>
-    <string name="d89_f14_desc">Zawartość schowka pojawia się wprost na pasku sugestii; wciśnięcie ją wkleja. Dwa kolejne chipy oferują tylko pierwszy wiersz albo pierwszy fragment linku/kodu, gdy różnią się od pełnego tekstu — hasła są maskowane, a schowek zaraz potem opróżniany.</string>
+    <string name="d89_f14_desc">Zawartość schowka pojawia się wprost na pasku sugestii; wciśnięcie ją wkleja. Dwa kolejne chipy oferują tylko pierwszy wiersz albo pierwszy fragment linku/kodu, gdy różnią się od pełnego tekstu — hasła są maskowane, a schowek zaraz potem opróżniany. Gdy historia schowka jest włączona, przycisk 📋 nad klawiaturą pokazuje wcześniej skopiowane teksty, a te często potrzebne można przypiąć.</string>
     <string name="d89_f15_title">Przewidywanie następnego wyrazu</string>
     <string name="d89_f15_desc">Pasek sugestii przewiduje prawdopodobny następny wyraz, zanim wpiszesz choćby jedną jego literę.</string>
     <string name="d89_f16_title">Opcjonalna mini-AI na urządzeniu</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey przekazuje tylko adres żądanego pliku, nigdy to, co piszesz. <b>AdaptKey pozostaje offline.</b></string>
     <string name="d710_installed">Zainstalowane</string>
     <string name="d710_available">Dostępne</string>
+    <string name="cat_clipboard">Schowek</string>
+    <string name="d676_title">Historia schowka</string>
+    <string name="d676_summary">Zapamiętuje do 20 skopiowanych tekstów, także przy zamkniętej klawiaturze. Wszystko pozostaje na urządzeniu. Teksty oznaczone jako poufne oraz wszystko, co skopiowano w polach hasła lub incognito, są pomijane. Wyłączenie usuwa historię.</string>
+    <string name="d676_retention_title">Przechowywanie skopiowanych tekstów</string>
+    <string name="d676_retention_summary">Przypięte teksty pozostają, dopóki ich nie usuniesz. Przy opcji „Tylko ta sesja” nic nie jest zapisywane, a po ponownym uruchomieniu klawiatury znika wszystko, także przypięte teksty.</string>
+    <string name="d676_retention_session">Tylko ta sesja</string>
+    <string name="d676_retention_day">24 godziny</string>
+    <string name="d676_retention_week">7 dni</string>
+    <string name="d676_empty">Nic jeszcze nie skopiowano</string>
+    <string name="d676_pin">Przypnij</string>
+    <string name="d676_unpin">Odepnij</string>
+    <string name="d676_delete">Usuń</string>
+    <string name="d676_clear">Wyczyść historię</string>
+    <string name="d676_clear_confirm">Usuń wszystko oprócz przypiętych</string>
+    <string name="d676_pins_full">Można przypiąć najwyżej %1$d tekstów.</string>
+    <string name="d676_tip">✨ Dotknij tekstu, aby go wkleić. Przytrzymaj, aby go przypiąć lub usunąć.</string>
 </resources>
 

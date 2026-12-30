@@ -7,6 +7,7 @@ import de.froehlichmedia.adaptkey.capitalisation.Abbreviations
 import de.froehlichmedia.adaptkey.dictionary.AutoMergeAggressiveness
 import de.froehlichmedia.adaptkey.dictionary.AutoSplitMode
 import de.froehlichmedia.adaptkey.dictionary.AutocorrectAggressiveness
+import de.froehlichmedia.adaptkey.clipboard.ClipboardRetention
 import de.froehlichmedia.adaptkey.dictionary.LearnedWordExpiryWindow
 import de.froehlichmedia.adaptkey.keyboard.ApostropheKeyMode
 import de.froehlichmedia.adaptkey.keyboard.BackspaceRepeat
@@ -153,6 +154,8 @@ import de.froehlichmedia.adaptkey.theme.KeyboardSkin
  * @property learnedWordExpiryWindow D-389: how long a learned word may go untouched before the daily
  *           [de.froehlichmedia.adaptkey.dictionary.LearnedWordExpirySweep] un-learns it (default
  *           [LearnedWordExpiryWindow.DEFAULT]) - a coarse früh/mittel/spät choice, not a raw duration.
+ * @property clipboardRetention D-676: how long the clipboard history keeps what was copied, or null while the history is switched off
+ *           (the default, because it stores personal texts).
  * @property cursorControlEnabled D-401: whether a long-press on the space bar arms the cursor/selection
  *           control gesture (default **on**, D-401-followup - the user's own explicit call: genuine
  *           accidental activation is unlikely (G-01's own language swipe is a plain swipe, not a long-press,
@@ -260,6 +263,7 @@ data class AdaptSettings(
     val autoMergeAggressiveness: AutoMergeAggressiveness = AutoMergeAggressiveness.DEFAULT,
     val sustainedLanguageSwitchThreshold: Int = DEFAULT_SUSTAINED_LANGUAGE_SWITCH_THRESHOLD,
     val learnedWordExpiryWindow: LearnedWordExpiryWindow = LearnedWordExpiryWindow.DEFAULT,
+    val clipboardRetention: ClipboardRetention? = null,
     val cursorControlEnabled: Boolean = true,
     val surfaceSwipeEnabled: Boolean = true,
     val swipeDownDismissEnabled: Boolean = true,

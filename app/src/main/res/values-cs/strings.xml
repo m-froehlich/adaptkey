@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Dodatečně změnit velikost písmene</string>
     <string name="d89_f13_desc">Stisknutí Shift hned po dopsaném slově překlopí velikost jeho prvního písmene — píšete-li dál, místo toho vychází velké další písmeno (praktické u camelCase); dvojité klepnutí překlápí oběma směry a vše, co klávesnice o slově naučila, se stěhuje spolu se změnou.</string>
     <string name="d89_f14_title">Vložit ze schránky</string>
-    <string name="d89_f14_desc">Obsah schránky se objeví přímo v řadě návrhů; klepnutí ho vloží. Další dva čipy nabízejí jen první řádek nebo první úsek odkazu/kódu, když se liší od celého textu — hesla se maskují a schránka se hned poté vyprázdní.</string>
+    <string name="d89_f14_desc">Obsah schránky se objeví přímo v řadě návrhů; klepnutí ho vloží. Další dva čipy nabízejí jen první řádek nebo první úsek odkazu/kódu, když se liší od celého textu — hesla se maskují a schránka se hned poté vyprázdní. Je-li historie schránky zapnutá, tlačítko 📋 nad klávesnicí ukáže, co jste zkopírovali dříve, a často potřebné texty lze připnout.</string>
     <string name="d89_f15_title">Předvídání dalšího slova</string>
     <string name="d89_f15_desc">Lišta návrhů předpoví pravděpodobné další slovo dřív, než napíšete třeba jen jediné jeho písmeno.</string>
     <string name="d89_f16_title">Volitelná mini-AI v zařízení</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey předává jen adresu požadovaného souboru, nikdy to, co píšeš. <b>AdaptKey zůstává offline.</b></string>
     <string name="d710_installed">Nainstalováno</string>
     <string name="d710_available">K dispozici</string>
+    <string name="cat_clipboard">Schránka</string>
+    <string name="d676_title">Historie schránky</string>
+    <string name="d676_summary">Pamatuje si až 20 zkopírovaných textů, i když je klávesnice zavřená. Vše zůstává ve vašem zařízení. Texty označené jako citlivé a vše, co zkopírujete v polích pro heslo nebo v anonymním režimu, se vynechávají. Vypnutím se historie smaže.</string>
+    <string name="d676_retention_title">Uchovávat zkopírované texty</string>
+    <string name="d676_retention_summary">Připnuté texty zůstanou, dokud je nesmažete. Při volbě „Jen tato relace“ se nic neukládá a po restartu klávesnice vše zmizí, i připnuté texty.</string>
+    <string name="d676_retention_session">Jen tato relace</string>
+    <string name="d676_retention_day">24 hodin</string>
+    <string name="d676_retention_week">7 dní</string>
+    <string name="d676_empty">Zatím nic zkopírováno</string>
+    <string name="d676_pin">Připnout</string>
+    <string name="d676_unpin">Odepnout</string>
+    <string name="d676_delete">Smazat</string>
+    <string name="d676_clear">Vymazat historii</string>
+    <string name="d676_clear_confirm">Smazat vše kromě připnutých</string>
+    <string name="d676_pins_full">Připnout lze nejvýše %1$d textů.</string>
+    <string name="d676_tip">✨ Klepnutím text vložíte. Podržením ho připnete nebo smažete.</string>
 </resources>
 

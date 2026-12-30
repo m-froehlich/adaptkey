@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Corregir la mayúscula de una palabra después</string>
     <string name="d89_f13_desc">Una pulsación de Mayús justo después de terminar una palabra cambia la mayúscula de su primera letra — si sigues escribiendo, la siguiente letra sale en mayúscula (útil para el camelCase); la doble pulsación cambia en ambas direcciones, y todo lo que el teclado ha aprendido sobre la palabra acompaña al cambio.</string>
     <string name="d89_f14_title">Pegar desde el portapapeles</string>
-    <string name="d89_f14_desc">El contenido del portapapeles aparece directamente en la barra de sugerencias; una pulsación lo pega. Dos chips más ofrecen solo la primera línea o el primer fragmento de enlace/código cuando difieren del texto completo — las contraseñas se enmascaran y el portapapeles se vacía justo después.</string>
+    <string name="d89_f14_desc">El contenido del portapapeles aparece directamente en la barra de sugerencias; una pulsación lo pega. Dos chips más ofrecen solo la primera línea o el primer fragmento de enlace/código cuando difieren del texto completo — las contraseñas se enmascaran y el portapapeles se vacía justo después. Con el historial del portapapeles activado, el botón 📋 encima del teclado muestra lo que copiaste antes, y puedes fijar los textos que uses a menudo.</string>
     <string name="d89_f15_title">Predicción de la palabra siguiente</string>
     <string name="d89_f15_desc">La barra de sugerencias predice una palabra probable antes de que hayas escrito una sola letra de ella.</string>
     <string name="d89_f16_title">Mini-IA opcional en el dispositivo</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey solo transmite la dirección del archivo solicitado, nunca lo que escribes. <b>AdaptKey sigue sin conexión.</b></string>
     <string name="d710_installed">Instalados</string>
     <string name="d710_available">Disponibles</string>
+    <string name="cat_clipboard">Portapapeles</string>
+    <string name="d676_title">Historial del portapapeles</string>
+    <string name="d676_summary">Recuerda hasta 20 textos copiados, también con el teclado cerrado. Todo se queda en tu dispositivo. Se omiten los textos marcados como confidenciales y lo que se copie en campos de contraseña o de incógnito. Al desactivarlo se borra el historial.</string>
+    <string name="d676_retention_title">Conservar los textos copiados</string>
+    <string name="d676_retention_summary">Los textos fijados se quedan hasta que los elimines. Con «Solo esta sesión» no se guarda nada, y al reiniciarse el teclado desaparece todo, también los textos fijados.</string>
+    <string name="d676_retention_session">Solo esta sesión</string>
+    <string name="d676_retention_day">24 horas</string>
+    <string name="d676_retention_week">7 días</string>
+    <string name="d676_empty">Aún no hay nada copiado</string>
+    <string name="d676_pin">Fijar</string>
+    <string name="d676_unpin">Desfijar</string>
+    <string name="d676_delete">Eliminar</string>
+    <string name="d676_clear">Borrar historial</string>
+    <string name="d676_clear_confirm">Eliminar todo salvo lo fijado</string>
+    <string name="d676_pins_full">Se pueden fijar %1$d textos como máximo.</string>
+    <string name="d676_tip">✨ Toca un texto para pegarlo. Mantenlo pulsado para fijarlo o eliminarlo.</string>
 </resources>
 

@@ -356,7 +356,9 @@ class SuggestionBarView @JvmOverloads constructor(
             SuggestionController.Kind.LEARNED_CAPS_CONFIRM,
             // D-666: the favorites-delete confirmation reads bold for the D-488 reason - a
             // decision demanding action, not one more suggestion.
-            SuggestionController.Kind.FAVORITE_DELETE -> Typeface.BOLD
+            SuggestionController.Kind.FAVORITE_DELETE,
+            SuggestionController.Kind.CLIP_DELETE,
+            SuggestionController.Kind.CLIP_CLEAR -> Typeface.BOLD
             SuggestionController.Kind.EMOJI_SEARCH_QUERY -> Typeface.ITALIC
             else -> Typeface.NORMAL
         }
@@ -412,7 +414,9 @@ class SuggestionBarView @JvmOverloads constructor(
             // D-666: the favorites-delete confirmation chip - the same "stop, decide first" red
             // and bold as the D-488/D-606 confirmations: it is the bar's takeover demanding a
             // decision, and "deleting" has exactly the urgency the confirm red already encodes.
-            item.kind == SuggestionController.Kind.FAVORITE_DELETE -> skin.barConfirmText
+            item.kind == SuggestionController.Kind.FAVORITE_DELETE ||
+                item.kind == SuggestionController.Kind.CLIP_DELETE ||
+                item.kind == SuggestionController.Kind.CLIP_CLEAR -> skin.barConfirmText
             // D-564: the feature-tip chip - violet, the bar's first free chip semantics (discovery/
             // hint), deliberately not a reuse of any belegte colour (blue=verbatim, green=learned/
             // confirm, orange=loading, red=decide/blacklist).

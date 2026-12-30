@@ -74,6 +74,11 @@ import de.froehlichmedia.adaptkey.capitalisation.CasingRulesRegistry
 import de.froehlichmedia.adaptkey.capitalisation.SentenceBoundary
 import de.froehlichmedia.adaptkey.capitalisation.ShiftGrace
 import de.froehlichmedia.adaptkey.capitalisation.WordEndShift
+import de.froehlichmedia.adaptkey.clipboard.ClipEntry
+import de.froehlichmedia.adaptkey.clipboard.ClipboardCapturePolicy
+import de.froehlichmedia.adaptkey.clipboard.ClipboardHistory
+import de.froehlichmedia.adaptkey.clipboard.ClipboardHistoryStore
+import de.froehlichmedia.adaptkey.clipboard.ClipboardPanelView
 import de.froehlichmedia.adaptkey.credential.AddressLead
 import de.froehlichmedia.adaptkey.credential.CredentialEntry
 import de.froehlichmedia.adaptkey.credential.CredentialRanking
@@ -136,6 +141,7 @@ import de.froehlichmedia.adaptkey.keyboard.InlineSuggestionsBarView
 import de.froehlichmedia.adaptkey.keyboard.InputSurface
 import de.froehlichmedia.adaptkey.keyboard.Key
 import de.froehlichmedia.adaptkey.keyboard.KeyCode
+import de.froehlichmedia.adaptkey.keyboard.KeyboardContainer
 import de.froehlichmedia.adaptkey.keyboard.LayoutKind
 import de.froehlichmedia.adaptkey.keyboard.LayoutRegistry
 import de.froehlichmedia.adaptkey.keyboard.NavigationModeReader
@@ -722,6 +728,30 @@ class AdaptKeyService : InputMethodService() {
     // without polling it - registered once for the service's lifetime in onCreate()/unregistered in
     // onDestroy(), mirroring prefsListener's own registration discipline below.
     private val clipboardPrimaryClipListener = ClipboardManager.OnPrimaryClipChangedListener { refreshClipboardSnapshotAsync() }
+    
+    // D-676: the clipboard history (V-05, V-06). Its file is written on a thread of its own, which finishes its work after onDestroy().
+    private val clipboardHistoryWriter = Executors.newSingleThreadExecutor()
+    private val clipboardHistory by lazy {
+        ClipboardHistoryStore(ClipboardHistoryStore.file(this), { task ->
+            if (!clipboardHistoryWriter.isShutdown) {
+                clipboardHistoryWriter.execute(task)
+            }
+        })
+    }
+    private var clipboardPanel: ClipboardPanelView? = null
+    
+    /** D-676: between [onStartInput] and [onFinishInput]. What is known about the field, e.g. [isPasswordField], outlives it. */
+    private var isFieldActive = false
+    
+    /** D-676: what the suggestion bar offers to do with the clipboard history, or null. */
+    private var pendingClipAction: PendingClipAction? = null
+    
+    /**
+     * An action on the clipboard history that waits for a tap in the suggestion bar.
+     *
+     * @property text the text of the clip that was long-pressed, or null if the whole history is to be cleared
+     */
+    private class PendingClipAction(val text: String?)
     
     // Only real settings keys reload the configuration (not feature-tip/setup-wizard/sweep bookkeeping),
     // and a burst of writes (backup import, migrations) is coalesced into one reload on the next loop.
@@ -1402,6 +1432,7 @@ class AdaptKeyService : InputMethodService() {
         settings = SettingsStore.load(this)
         config = settings.suggestionConfig
         controller = SuggestionController(config)
+        clipboardHistory.configure(settings.clipboardRetention)
         // D-626/D-627: a new keyboard session - the remaining gesture queue is derived from the
         // store's shown-flags (no separate queue persistence), and the grace counter resets.
         gestureTipQueue.onSessionStarted(FeatureTipStore.shownIds(this))
@@ -2070,12 +2101,6 @@ class AdaptKeyService : InputMethodService() {
     }
     
     override fun onCreateInputView(): View {
-        val container = FrameLayout(this)
-        // D-53: let the keyboard's long-press popup draw outside the keyboard bounds - a number-row popup
-        // reaches up over the suggestion bar rather than being clipped or flipped below the key.
-        container.clipChildren = false
-        container.clipToPadding = false
-        
         val view = AdaptKeyboardView(this)
         // The pattern rides along, because the view derives the model's seeds from it.
         view.typingPattern = offsetModelPattern
@@ -2097,8 +2122,16 @@ class AdaptKeyService : InputMethodService() {
         panel.visibility = View.GONE
         emojiPanel = panel
         
-        container.addView(view)
-        container.addView(panel)
+        val clipboard = ClipboardPanelView(this)
+        clipboard.listener = clipboardPanelListener
+        clipboard.visibility = View.GONE
+        clipboardPanel = clipboard
+        
+        val container = KeyboardContainer(this, view, listOf(panel, clipboard))
+        // D-53: let the keyboard's long-press popup draw outside the keyboard bounds - a number-row popup
+        // reaches up over the suggestion bar rather than being clipped or flipped below the key.
+        container.clipChildren = false
+        container.clipToPadding = false
         keyboardContainer = container
         
         // While the proofreading panel is stacked above the keyboard, the whole input view is forced to the screen
@@ -2198,6 +2231,7 @@ class AdaptKeyService : InputMethodService() {
         // D-694: the mini-LLM's switch.
         row.onLlmToggleClick = ExtraRowView.OnLlmToggleClickListener { toggleLlmFromExtraRow() }
         row.onProofreadClick = ExtraRowView.OnProofreadClickListener { startProofreading() }
+        row.onClipboardClick = ExtraRowView.OnClipboardClickListener { toggleClipboardPanel() }
         // D-669: the incognito toggle - the manual origin of the flag's field mode.
         row.onIncognitoToggleClick = ExtraRowView.OnIncognitoToggleClickListener { toggleIncognitoFromExtraRow() }
         // D-144: a downward swipe on the row itself closes it too, not only on the keyboard body below.
@@ -2560,6 +2594,12 @@ class AdaptKeyService : InputMethodService() {
         // D-532: the extra row's glide toggle mirrors the setting, so a change made on the settings
         // screen (or by the toggle itself) keeps the button's state honest whenever the row is open.
         extraRow?.glideTypingActive = s.glideTypingEnabled
+        // D-676: switching the clipboard history off forgets it at once.
+        clipboardHistory.configure(s.clipboardRetention)
+        if (!clipboardHistory.isEnabled && surface == InputSurface.CLIPBOARD) {
+            setSurface(InputSurface.LETTERS)
+        }
+        showClipboardHistory()
         applySkinIfChanged(s.keyboardSkin)
         // §56: the accepted-word flight matches the user's actual configured highlight colour (C-04/S-05),
         // not just its default.
@@ -2604,6 +2644,7 @@ class AdaptKeyService : InputMethodService() {
         urlModeButton?.applySkin(skin)
         emojiPanel?.applySkin(skin)
         proofreadPanel?.applySkin(skin)
+        clipboardPanel?.applySkin(skin)
         for (button in listOfNotNull(clearClipboardButtonView, cancelEmojiSearchButtonView, clipboardPeekButtonView)) {
             (button.background as? GradientDrawable)?.setColor(skin.barButtonBackground)
             val frame = button as? ViewGroup ?: continue
@@ -3078,6 +3119,7 @@ class AdaptKeyService : InputMethodService() {
     
     override fun onStartInput(info: EditorInfo?, restarting: Boolean) {
         super.onStartInput(info, restarting)
+        isFieldActive = true
         // Positions from the previous field/connection mean nothing here.
         caretLedger.clear()
         reclaimPossibleCacheEcho = -1L
@@ -4028,7 +4070,7 @@ class AdaptKeyService : InputMethodService() {
      * @return the chips to show, or null when there is nothing fresh/readable to offer
      */
     private fun buildClipboardChips(): List<SuggestionController.DisplayItem>? {
-        val snapshot = resolveClipboardSnapshot()
+        val snapshot = resolveClipboardSnapshot(readableClip())
         clipboardSnapshotGeneration++
         clipboardSnapshot = snapshot
         return snapshot.freshChips(System.currentTimeMillis())
@@ -4048,10 +4090,25 @@ class AdaptKeyService : InputMethodService() {
     private var clipboardSnapshotGeneration = 0
     private val clipboardExecutor = Executors.newSingleThreadExecutor()
     
+    /**
+     * The clipboard has changed: adopts the new clip for the chips and, D-676, for the history. What may be read and remembered is decided
+     * by the field that is focused now, not by the one focused when the clip has been read.
+     */
     private fun refreshClipboardSnapshotAsync() {
         val generation = ++clipboardSnapshotGeneration
+        val field = clipboardField()
+        if (!ClipboardCapturePolicy.mayRead(field)) {
+            clipboardSnapshot = ClipboardSnapshot(0L, null)
+            clipboardPeekAvailable = false
+            return
+        }
+        val mayCapture = clipboardHistory.isEnabled && ClipboardCapturePolicy.mayCapture(field)
         clipboardExecutor.execute {
-            val snapshot = runCatching { resolveClipboardSnapshot() }.getOrNull() ?: return@execute
+            val clip = runCatching { primaryClip() }.getOrNull()
+            if (mayCapture && clip != null) {
+                runCatching { capturableText(clip) }.getOrNull()?.let { text -> handler.post { rememberClip(text) } }
+            }
+            val snapshot = runCatching { resolveClipboardSnapshot(clip) }.getOrNull() ?: return@execute
             handler.post {
                 if (generation == clipboardSnapshotGeneration) {
                     clipboardSnapshot = snapshot
@@ -4061,9 +4118,25 @@ class AdaptKeyService : InputMethodService() {
         }
     }
     
-    /** Reads the primary clip (clipboard IPC, possibly a file read) - callable from any thread. */
-    private fun resolveClipboardSnapshot(): ClipboardSnapshot {
-        val clip = clipboardManager?.takeIf { it.hasPrimaryClip() }?.primaryClip ?: return ClipboardSnapshot(0L, null)
+    private fun clipboardField() = ClipboardCapturePolicy.Field(isFieldActive, isPasswordField, incognitoEffective, incognitoSessionOn)
+    
+    private fun primaryClip(): ClipData? = clipboardManager?.takeIf { it.hasPrimaryClip() }?.primaryClip
+    
+    /** D-676: the current clip, or null in a password field, where the clipboard is not read at all. */
+    private fun readableClip(): ClipData? = if (ClipboardCapturePolicy.mayRead(clipboardField())) primaryClip() else null
+    
+    /** D-676: the text of [clip] as the clipboard history would remember it, or null if it must not. */
+    private fun capturableText(clip: ClipData): String? {
+        val item = clip.takeIf { it.itemCount > 0 }?.getItemAt(0) ?: return null
+        val isReference = item.uri != null || item.intent != null
+        val text = if (isReference) null else item.coerceToText(this)
+        val facts = ClipboardCapturePolicy.Clip(isTextMimeType(clip), isReference, isSensitiveClip(clip))
+        return text?.takeIf { ClipboardCapturePolicy.accepts(facts, it) }?.toString()
+    }
+    
+    /** Turns the clip into chips (possibly a file read) - callable from any thread. */
+    private fun resolveClipboardSnapshot(clip: ClipData?): ClipboardSnapshot {
+        clip ?: return ClipboardSnapshot(0L, null)
         if (clip.itemCount == 0) {
             return ClipboardSnapshot(0L, null)
         }
@@ -4515,7 +4588,7 @@ class AdaptKeyService : InputMethodService() {
      * nothing. Mirrors [Kind.CLIPBOARD]'s own sensitive-clip auto-clear (§38).
      */
     private fun commitClipboardExtraction(ic: InputConnection, extract: (CharSequence) -> String?) {
-        val clip = clipboardManager?.takeIf { it.hasPrimaryClip() }?.primaryClip?.takeIf { it.itemCount > 0 } ?: return
+        val clip = readableClip()?.takeIf { it.itemCount > 0 } ?: return
         val text = resolveClipboardText(clip, clip.getItemAt(0)) ?: return
         val extracted = extract(text) ?: return
         ic.commitText(extracted, 1)
@@ -4562,6 +4635,9 @@ class AdaptKeyService : InputMethodService() {
      * else was copied in the meantime, and that must not be silently wiped.
      */
     private fun scheduleClipboardClear(expectedText: String) {
+        // D-676: what is sensitive now may have been copied without the mark before.
+        clipboardHistory.remove(expectedText)
+        showClipboardHistory()
         handler.postDelayed({
             val current = clipboardManager
                 ?.takeIf { it.hasPrimaryClip() }
@@ -4886,6 +4962,7 @@ class AdaptKeyService : InputMethodService() {
     
     override fun onFinishInput() {
         super.onFinishInput()
+        isFieldActive = false
         // Positions from the previous field/connection mean nothing here.
         caretLedger.clear()
         reclaimPossibleCacheEcho = -1L
@@ -4918,6 +4995,7 @@ class AdaptKeyService : InputMethodService() {
         featureTips.onFieldFinished()
         // D-666: so does an armed favorites-delete confirmation - the next field never inherits it.
         discardFavoriteDelete()
+        discardClipAction()
         clearSuggestions()
         // D-68: the typing pattern (T-04) is no longer re-derived here - it is now an explicit user choice
         // (see CalibrationActivity), not something inferred from live typing.
@@ -4946,6 +5024,7 @@ class AdaptKeyService : InputMethodService() {
         contactNamesSource.release()
         contactsExecutor.shutdownNow()
         clipboardExecutor.shutdownNow()
+        clipboardHistoryWriter.shutdown()
         emojiSearchExecutor.shutdownNow()
         super.onDestroy()
     }
@@ -6725,8 +6804,13 @@ class AdaptKeyService : InputMethodService() {
         surface = next
         extraRowMenu?.dismiss()
         val page = if (next == InputSurface.SYMBOLS) targetSymbolPage else 1
-        if (next != InputSurface.EMOJI) {
+        if (!next.isPanel) {
             keyboardView?.switchPage(next, page, forward)
+        }
+        if (next != InputSurface.CLIPBOARD) {
+            discardClipAction()
+        }
+        if (next != InputSurface.EMOJI) {
             // D-666: the panel closing takes an armed favorites-delete confirmation with it.
             discardFavoriteDelete()
             if (!emojiSearchActive) {
@@ -6735,8 +6819,9 @@ class AdaptKeyService : InputMethodService() {
         } else {
             emojiSearcher.prepare(emojiSearchLanguages())
         }
-        keyboardView?.visibility = if (next == InputSurface.EMOJI) View.GONE else View.VISIBLE
+        keyboardView?.visibility = if (next.isPanel) View.GONE else View.VISIBLE
         emojiPanel?.visibility = if (next == InputSurface.EMOJI) View.VISIBLE else View.GONE
+        clipboardPanel?.visibility = if (next == InputSurface.CLIPBOARD) View.VISIBLE else View.GONE
         if (next == InputSurface.EMOJI) {
             emojiPanel?.favorites = FavoriteEmojis.visible(favoriteEntries)
             // D-666: the panel opens on the favorites tab, every time - no state is remembered
@@ -6751,7 +6836,12 @@ class AdaptKeyService : InputMethodService() {
             // pre-existing edge where closing the row manually while the panel was open produced the same
             // stranded state.
             openExtraRow()
+        } else if (next == InputSurface.CLIPBOARD) {
+            // D-676: for the same reason, the way back is in the row.
+            openExtraRow()
         }
+        showClipboardHistory()
+        extraRow?.clipboardPanelActive = next == InputSurface.CLIPBOARD
         // D-472: the extra row's own emoji button doubles as the panel's "return to keyboard" button while
         // it is showing - the single choke point every surface change already goes through, so every path
         // (the field-reset in onStartInputView, emoji search's own setSurface(LETTERS), the ordinary back
@@ -7092,10 +7182,10 @@ class AdaptKeyService : InputMethodService() {
         // the swipe-down row-close step moves nothing. Deliberately only on the ordinary surfaces: the
         // emoji panel's own D-507 escape (straight to the dismissal step) still works, a pinned mode
         // must not trap the keyboard's own dismissal path. D-671: nor does the app's own try-it-out field pin it.
-        if (incognitoRowPinned && surface != InputSurface.EMOJI) {
+        if (incognitoRowPinned && !surface.isPanel) {
             return
         }
-        if (extraRow?.isOpen == true && surface != InputSurface.EMOJI) {
+        if (extraRow?.isOpen == true && !surface.isPanel) {
             closeExtraRow()
         } else if (settings.swipeDownDismissEnabled) {
             requestHideSelf(0)
@@ -7114,6 +7204,110 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun toggleEmojiPanelFromExtraRow() {
         setSurface(if (surface == InputSurface.EMOJI) InputSurface.LETTERS else InputSurface.EMOJI)
+    }
+    
+    /** D-676: remembers a copied text. The log names its length only. */
+    private fun rememberClip(text: String) {
+        clipboardHistory.capture(text)
+        diag("AdaptKey") { "clipboardHistory: captured length=${text.length} entries=${clipboardHistory.entries.size}" }
+        showClipboardHistory()
+    }
+    
+    /** D-676: brings the button in the extra row and the open panel in line with the history. */
+    private fun showClipboardHistory() {
+        val entries = clipboardHistory.entries
+        // While the panel is open the button is the way back, also after the last clip has been deleted.
+        extraRow?.clipboardButtonVisible = entries.isNotEmpty() || surface == InputSurface.CLIPBOARD
+        if (surface == InputSurface.CLIPBOARD) {
+            clipboardPanel?.show(entries, System.currentTimeMillis(), pendingClipAction?.text)
+        }
+    }
+    
+    /** D-676: the extra row's clipboard button: opens the history, and leads back to the keys from there. */
+    private fun toggleClipboardPanel() {
+        if (surface == InputSurface.CLIPBOARD) {
+            setSurface(InputSurface.LETTERS)
+            return
+        }
+        exitEmojiSearch()
+        clipboardHistory.purge()
+        setSurface(InputSurface.CLIPBOARD)
+        if (maybeArmFeatureTip(FeatureTipId.CLIPBOARD_HISTORY, getString(R.string.d676_tip))) {
+            showSuggestions()
+        }
+    }
+    
+    private val clipboardPanelListener = object : ClipboardPanelView.Listener {
+        
+        override fun onPaste(entry: ClipEntry) = pasteFromHistory(entry)
+        
+        override fun onActions(entry: ClipEntry) = offerClipAction(PendingClipAction(entry.text))
+        
+        override fun onClear() = offerClipAction(PendingClipAction(null))
+    }
+    
+    /**
+     * D-676: inserts a remembered text and returns to the keys. The clip that is still in the clipboard goes through the app's own paste,
+     * like V-01's chip; an older one can only be written as text, because a paste always takes the current clip.
+     */
+    private fun pasteFromHistory(entry: ClipEntry) {
+        val ic = currentInputConnection ?: return
+        finalizeAndCommit(ic, "")
+        clearUndo()
+        pendingMergeChar = null
+        hyphenChain.clear()
+        pendingSuggestionSpace = false
+        if (readableClip()?.let(::capturableText) == entry.text) {
+            ic.performContextMenuAction(android.R.id.paste)
+        } else {
+            ic.commitText(entry.text, 1)
+        }
+        setSurface(InputSurface.LETTERS)
+        clearSuggestions()
+    }
+    
+    private fun offerClipAction(action: PendingClipAction) {
+        pendingClipAction = action
+        keyboardView?.fireCorrectionHaptic()
+        showClipboardHistory()
+        showSuggestions()
+    }
+    
+    private fun discardClipAction() {
+        if (pendingClipAction != null) {
+            pendingClipAction = null
+            showSuggestions()
+        }
+    }
+    
+    /** The chips for [action], none if its clip is gone. */
+    private fun clipActionChips(action: PendingClipAction): List<SuggestionController.DisplayItem> {
+        fun chip(glyph: String, label: Int, kind: SuggestionController.Kind) = SuggestionController.DisplayItem("$glyph ${getString(label)}", kind, "")
+        val text = action.text ?: return listOf(chip("🗑", R.string.d676_clear_confirm, SuggestionController.Kind.CLIP_CLEAR))
+        val entry = clipboardHistory.entries.firstOrNull { it.text == text } ?: return emptyList()
+        val pin = if (entry.isPinned) {
+            chip("📌", R.string.d676_unpin, SuggestionController.Kind.CLIP_UNPIN)
+        } else {
+            chip("📌", R.string.d676_pin, SuggestionController.Kind.CLIP_PIN)
+        }
+        return listOf(pin, chip("🗑", R.string.d676_delete, SuggestionController.Kind.CLIP_DELETE))
+    }
+    
+    /** D-676: carries out what the tapped chip of [clipActionChips] stands for. */
+    private fun runClipAction(kind: SuggestionController.Kind) {
+        val action = pendingClipAction ?: return
+        pendingClipAction = null
+        val text = action.text
+        when {
+            text == null -> clipboardHistory.clearUnpinned()
+            kind == SuggestionController.Kind.CLIP_UNPIN -> clipboardHistory.unpin(text)
+            kind == SuggestionController.Kind.CLIP_DELETE -> clipboardHistory.remove(text)
+            !clipboardHistory.pin(text) ->
+                Toast.makeText(this, getString(R.string.d676_pins_full, ClipboardHistory.MAX_PINNED), Toast.LENGTH_SHORT).show()
+        }
+        keyboardView?.fireCorrectionHaptic()
+        showClipboardHistory()
+        showSuggestions()
     }
     
     /**
@@ -11130,6 +11324,16 @@ class AdaptKeyService : InputMethodService() {
         if (glideSessionActive) {
             return
         }
+        // D-676: the actions on the clipboard history the user has just asked for, ahead even of the tip that explains them.
+        pendingClipAction?.let { action ->
+            val chips = clipActionChips(action)
+            if (chips.isNotEmpty()) {
+                setSuggestionBarItems(chips)
+                suggestionBar?.visibility = View.VISIBLE
+                return
+            }
+            pendingClipAction = null
+        }
         // D-562: the feature-tip takeover - while a tip is active, it IS the bar's content (the
         // Nutzer-Call of 2026-11-18: takeover, not a pinned chip), re-asserted on every ordinary
         // refresh so no keystroke can push it off. Everything dedicated keeps its precedence for
@@ -12817,7 +13021,7 @@ class AdaptKeyService : InputMethodService() {
             // password, or anything else the copying app flagged sensitive, ever gets cleared - see
             // isSensitiveClip()).
             SuggestionController.Kind.CLIPBOARD -> {
-                val clip = clipboardManager?.takeIf { it.hasPrimaryClip() }?.primaryClip?.takeIf { it.itemCount > 0 }
+                val clip = readableClip()?.takeIf { it.itemCount > 0 }
                 val text = clip?.getItemAt(0)?.coerceToText(this)
                 if (!text.isNullOrEmpty()) {
                     ic.performContextMenuAction(android.R.id.paste)
@@ -12878,6 +13082,11 @@ class AdaptKeyService : InputMethodService() {
             // item.word is the armed emoji (the chip's text is built around it), so a stale render
             // tapping a chip for an already-discarded arming finds no pending entry and does nothing.
             SuggestionController.Kind.FAVORITE_DELETE -> confirmFavoriteDelete()
+            
+            SuggestionController.Kind.CLIP_PIN,
+            SuggestionController.Kind.CLIP_UNPIN,
+            SuggestionController.Kind.CLIP_DELETE,
+            SuggestionController.Kind.CLIP_CLEAR -> runClipAction(item.kind)
             
             SuggestionController.Kind.PROOFREAD_UNDO -> undoProofreading()
             

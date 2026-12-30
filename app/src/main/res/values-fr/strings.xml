@@ -51,7 +51,7 @@
     <string name="d89_f13_title">Corriger la casse d\'un mot après coup</string>
     <string name="d89_f13_desc">Un appui sur Maj juste après un mot terminé bascule la casse de sa première lettre — si vous continuez à taper, c\'est la lettre suivante qui sort en majuscule (pratique pour le camelCase) ; le double-appui bascule dans les deux sens, et tout ce que le clavier a appris du mot suit le basculement.</string>
     <string name="d89_f14_title">Coller depuis le presse-papiers</string>
-    <string name="d89_f14_desc">Le contenu du presse-papiers apparaît directement dans la barre de suggestions ; un appui le colle. Deux autres puces n\'offrent que la première ligne ou le premier segment de lien/code lorsqu\'ils diffèrent du texte complet — les mots de passe sont masqués, et le presse-papiers est vidé juste après.</string>
+    <string name="d89_f14_desc">Le contenu du presse-papiers apparaît directement dans la barre de suggestions ; un appui le colle. Deux autres puces n\'offrent que la première ligne ou le premier segment de lien/code lorsqu\'ils diffèrent du texte complet — les mots de passe sont masqués, et le presse-papiers est vidé juste après. Quand l\'historique du presse-papiers est activé, le bouton 📋 au-dessus du clavier montre ce que vous avez copié auparavant, et vous pouvez épingler les textes dont vous avez souvent besoin.</string>
     <string name="d89_f15_title">Prédiction du mot suivant</string>
     <string name="d89_f15_desc">La barre de suggestions prédit un mot probable avant même que vous en ayez tapé la première lettre.</string>
     <string name="d89_f16_title">Mini-IA facultative sur l\'appareil</string>
@@ -591,5 +591,21 @@
     <string name="d701_info">AdaptKey transmet uniquement l\'adresse du fichier demandé, jamais ce que vous tapez. <b>AdaptKey reste hors ligne.</b></string>
     <string name="d710_installed">Installées</string>
     <string name="d710_available">Disponibles</string>
+    <string name="cat_clipboard">Presse-papiers</string>
+    <string name="d676_title">Historique du presse-papiers</string>
+    <string name="d676_summary">Retient jusqu\'à 20 textes copiés, même quand le clavier est fermé. Tout reste sur votre appareil. Les textes marqués comme sensibles et tout ce qui est copié dans des champs de mot de passe ou de navigation privée sont exclus. La désactivation efface l\'historique.</string>
+    <string name="d676_retention_title">Conserver les textes copiés</string>
+    <string name="d676_retention_summary">Les textes épinglés restent jusqu\'à ce que vous les supprimiez. Avec « Cette session uniquement », rien n\'est enregistré et tout disparaît au redémarrage du clavier, y compris les textes épinglés.</string>
+    <string name="d676_retention_session">Cette session uniquement</string>
+    <string name="d676_retention_day">24 heures</string>
+    <string name="d676_retention_week">7 jours</string>
+    <string name="d676_empty">Rien de copié pour l\'instant</string>
+    <string name="d676_pin">Épingler</string>
+    <string name="d676_unpin">Désépingler</string>
+    <string name="d676_delete">Supprimer</string>
+    <string name="d676_clear">Effacer l\'historique</string>
+    <string name="d676_clear_confirm">Tout supprimer sauf les textes épinglés</string>
+    <string name="d676_pins_full">Vous pouvez épingler %1$d textes au maximum.</string>
+    <string name="d676_tip">✨ Touchez un texte pour le coller. Maintenez-le appuyé pour l\'épingler ou le supprimer.</string>
 </resources>
 
