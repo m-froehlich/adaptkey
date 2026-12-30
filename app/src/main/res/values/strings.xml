@@ -129,7 +129,7 @@
     <string name="c01_comma_title">Comma width</string>
     <string name="c01_period_title">Full-stop width</string>
     <string name="c01_backspace_title">Extra backspace width</string>
-    <string name="c01_backspace_summary">Percentage surcharge, taken from the neighbouring keys (L-04).</string>
+    <string name="c01_backspace_summary">Percentage surcharge, taken from the neighbouring keys.</string>
     <string name="d361_backspace_sticky_title">Sticky Backspace</string>
     <string name="d361_backspace_sticky_summary">When you delete several characters quickly, Backspace increasingly also takes taps that slip onto a neighbouring key. Enter is guarded from the first Backspace on. Uses the double-tap delay above as the window.</string>
     <string name="d401_cursor_control_title">Cursor control gesture</string>
@@ -156,7 +156,7 @@
     <string name="d401_hint_stage1">Drag to move the cursor. Hold still to select text.</string>
     <string name="d401_hint_stage2">Drag to select text. Tap to finish.</string>
     <string name="c01_shift_title">Extra shift width</string>
-    <string name="c01_shift_summary">Percentage surcharge for the shift key (D-16). Preset by calibration; adjustable.</string>
+    <string name="c01_shift_summary">Percentage surcharge for the shift key. Preset by calibration; adjustable.</string>
 
     <string name="d348_double_tap_backspace_undo_title">Double-tap Backspace to revert</string>
     <string name="d348_double_tap_backspace_undo_summary">When on, a single Backspace after an autocorrect just deletes a character; press Backspace twice quickly to revert the correction.</string>
@@ -222,11 +222,11 @@
     <string name="c03_summary">Number of suggestions offered at once (3–10).</string>
 
     <string name="c09_title">Number row</string>
-    <string name="c09_summary">Persistent digit row above the letters (L-06). When off, a swipe up for the extra row temporarily brings the digits back (D-554).</string>
+    <string name="c09_summary">Persistent digit row above the letters. When off, a swipe up for the extra row temporarily brings the digits back.</string>
     <string name="d32_title">Long-press delay</string>
-    <string name="d32_summary">How long to hold a key before its alternatives pop up, in ms (80-600 ms, D-32).</string>
+    <string name="d32_summary">How long to hold a key before its alternatives pop up, in ms (80-600 ms).</string>
     <string name="d614_alt_popup_hysteresis_title">Alt-popup hysteresis</string>
-    <string name="d614_alt_popup_hysteresis_summary">How far the finger must slide past the selected alternative\'s edge before the neighbouring entry is selected, in dp; moving back needs half (D-614).</string>
+    <string name="d614_alt_popup_hysteresis_summary">How far the finger must slide past the selected alternative\'s edge before the neighbouring entry is selected, in dp; moving back needs half.</string>
     <string name="double_tap_delay_title">Double-tap delay</string>
     <string name="double_tap_delay_summary">Maximum time between two taps to count as a double-tap, in ms - Shift case-toggle, double-tap Backspace to revert, and sticky Backspace all share this window. The double-space period gesture shares this window too.</string>
     <string name="d670_double_space_period_title">Double-space makes a period</string>
@@ -234,7 +234,7 @@
     <string name="d670_tip_double_space_period_chip">✨ Two fast Spaces just made a period - tap to dismiss.</string>
     <string name="d674_calc_not_computable">Can\'t compute this</string>
     <string name="d507_combined_key_title">Combined key (!?#/Emoji)</string>
-    <string name="d507_combined_key_summary">What the combined key in the bottom row does: jump to the special-characters page (!?#), open the emoji panel, or nothing - the key disappears and its slot stays empty (D-507).</string>
+    <string name="d507_combined_key_summary">What the combined key in the bottom row does: jump to the special-characters page (!?#), open the emoji panel, or nothing - the key disappears and its slot stays empty.</string>
     <string name="d555_emoji_key_title">Emoji key</string>
     <string name="d555_emoji_key_summary">Show an emoji key (😊) directly right of the special-characters key. Comma and full stop give up their extra width above a letter\'s width to make room. Off: bottom row as before.</string>
     <string name="d636_alt_hints_title">Long-press symbols</string>
@@ -243,11 +243,11 @@
     <string name="d507_mode_symbols">!?# only</string>
     <string name="d507_mode_emoji">Emoji only</string>
     <string name="d55_below_title">Space below number row</string>
-    <string name="d55_below_summary">Extra gap under the digits, in dp, to reduce mis-taps into the top letter row (D-55).</string>
+    <string name="d55_below_summary">Extra gap under the digits, in dp, to reduce mis-taps into the top letter row.</string>
     <string name="d55_above_title">Space above space bar</string>
-    <string name="d55_above_summary">Extra gap above the space/enter row, in dp, to reduce accidental Enter presses (D-55).</string>
+    <string name="d55_above_summary">Extra gap above the space/enter row, in dp, to reduce accidental Enter presses.</string>
     <string name="c05_title">Edit blacklist</string>
-    <string name="c05_summary">Permanently exclude words from suggestions and autocorrect (A-04).</string>
+    <string name="c05_summary">Permanently exclude words from suggestions and autocorrect.</string>
 
     <string name="d177_learned_words_title">Learned words</string>
     <string name="d177_learned_words_summary">Review or remove words the keyboard has taught itself from your own typing - including ones that never show up as a suggestion.</string>
@@ -311,7 +311,7 @@
 
     <!-- D-280 language packs (browser download + file import, one per language beyond English). -->
     <string name="d280_pref_title">Languages</string>
-    <string name="d280_pref_summary">Install or remove additional typing languages (C-19).</string>
+    <string name="d280_pref_summary">Install or remove additional typing languages.</string>
 
     <string name="d684_foreign_words_title">Foreign words</string>
     <string name="d684_foreign_words_summary">What happens to words of your other installed languages. Correct: they are corrected like typos, and the keyboard never changes the language on its own. Accept: they stay as typed. Suggest: they stay as typed, and the bar also offers words of a second language.</string>
@@ -393,11 +393,11 @@
     <string name="t04_pattern_unknown">Not set yet</string>
 
     <!-- Calibration / onboarding (K-01). -->
-    <string name="cat_calibration">Calibration (K-01)</string>
+    <string name="cat_calibration">Calibration</string>
     <string name="k01_title">Typing style</string>
     <string name="d474_touch_learning_title">Keep learning touch zones</string>
     <string name="d474_touch_learning_summary">When on, every tap keeps refining where your keys respond. When off, the zones stay exactly as they are now - nothing already learned is discarded. Tip: to freeze the clean starting zones, first use \"Reset calibration\" under Typing style, then switch this off.</string>
-    <string name="k01_summary">Tell AdaptKey how you type, so key detection fits you from the start (K-01).</string>
+    <string name="k01_summary">Tell AdaptKey how you type, so key detection fits you from the start.</string>
     <string name="k01_current_style">Currently: %1$s</string>
     <string name="k01_activity_title">Typing style</string>
     <string name="k01_intro">How do you usually type? This sets up realistic touch zones for your fingers right away; ordinary typing keeps refining them gently from there.</string>

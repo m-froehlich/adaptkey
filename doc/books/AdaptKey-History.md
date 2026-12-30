@@ -37112,3 +37112,6 @@ Sprachen (D-698). Das Shift-Schonfenster trug im Deutschen noch "Logik folgt.", 
 **Nachbesserung in 1.6.56 (Nutzer, 2026-12-30):** Die Mini-LLM-Seite und die Funktionsübersicht nennen kein bestimmtes Modell mehr, "Modell verwalten"
 dafür das installierte ganz genau. Die Idee, das Modell nach seinem Namen zu fragen, wurde verworfen: Ein Base-Modell beantwortet keine Fragen und kennt
 seine Quantisierung nicht. Beides steht im Kopf der GGUF-Datei. Der Arbeitsspeicher ist eine Schätzung, Dateigröße plus 40 % (gemessen: 165 MB).
+
+**Nachtrag in 1.6.57 (Nutzer, 2026-12-30):** Alle internen Codes sind aus den Texten der App entfernt (A-04, C-19, D-16, D-32, D-55, D-507, D-554, D-614,
+K-01, L-04, L-06), in allen 33 Sprachen; `UiLocaleConsistencyTest` verhindert neue. Die Zuordnung steht weiter in den String-Namen und in der Doku.

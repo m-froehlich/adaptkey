@@ -62,6 +62,16 @@ class UiLocaleConsistencyTest {
         }
     }
     
+    /** D-714: numbers such as "(K-01)" mean nothing to anyone who does not know the project's documents. */
+    @Test
+    fun `no text names an internal code`() {
+        val code = Regex("(?<![A-Za-z0-9])[A-Z]-\\d{1,3}(?!\\d)|[Tt]ier[ -]3|§")
+        for (file in listOf(File(resDir, "values/strings.xml")) + translationDirs().map { File(it, "strings.xml") }) {
+            val found = stringsOf(file).filterValues { code.containsMatchIn(it) }
+            assertTrue(found.isEmpty(), "${file.parentFile.name}: $found")
+        }
+    }
+    
     @Test
     fun `the per-app language list names English plus exactly the translation directories`() {
         val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(File(resDir, "xml/locales_config.xml"))

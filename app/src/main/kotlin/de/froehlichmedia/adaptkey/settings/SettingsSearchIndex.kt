@@ -51,8 +51,6 @@ class SettingsSearchIndex(val items: List<SettingsSearchItem>, private val engin
         const val BREADCRUMB_SEPARATOR = " › "
         private const val SUMMARY_MAX_CHARS = 110
 
-        // Requirement codes like "(K-01)" carry no meaning for users.
-        private val REQUIREMENT_CODE = Regex("\\s*\\([A-Z]{1,2}-\\d+\\)")
         private val SENTENCE_END = Regex("\\. ")
 
         private val executor: ExecutorService = Executors.newSingleThreadExecutor { runnable ->
@@ -155,7 +153,7 @@ class SettingsSearchIndex(val items: List<SettingsSearchItem>, private val engin
         }
 
         private fun text(resources: Resources, @StringRes id: Int): String =
-            REQUIREMENT_CODE.replace(resources.getString(id), "")
+            resources.getString(id)
 
         /** The screens from the top level down to [screen]. */
         private fun screenPath(screen: SettingsScreen): List<SettingsScreen> =

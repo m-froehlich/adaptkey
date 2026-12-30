@@ -115,7 +115,7 @@
     <string name="c01_comma_title">Breite des Kommas</string>
     <string name="c01_period_title">Breite des Punkts</string>
     <string name="c01_backspace_title">Zusatzbreite der Rücktaste</string>
-    <string name="c01_backspace_summary">Prozentualer Aufschlag, von den Nachbartasten genommen (L-04).</string>
+    <string name="c01_backspace_summary">Prozentualer Aufschlag, von den Nachbartasten genommen.</string>
     <string name="d361_backspace_sticky_title">Backspace klebend</string>
     <string name="d361_backspace_sticky_summary">Löschst du schnell mehrere Zeichen, fängt die Rücktaste zunehmend auch Tipps ab, die auf eine Nachbartaste rutschen. Enter ist schon ab dem ersten Löschen geschützt. Nutzt oben stehendes Doppeltipp-Delay als Zeitfenster.</string>
     <string name="d401_cursor_control_title">Cursor-Steuerungsgeste</string>
@@ -142,7 +142,7 @@
     <string name="d401_hint_stage1">Ziehen bewegt den Cursor. Stillhalten wechselt zur Auswahl.</string>
     <string name="d401_hint_stage2">Ziehen wählt Text aus. Tippen beendet.</string>
     <string name="c01_shift_title">Zusatzbreite der Shift-Taste</string>
-    <string name="c01_shift_summary">Prozentualer Aufschlag für die Shift-Taste (D-16). Von der Kalibrierung voreingestellt; anpassbar.</string>
+    <string name="c01_shift_summary">Prozentualer Aufschlag für die Shift-Taste. Von der Kalibrierung voreingestellt; anpassbar.</string>
 
     <string name="d352_auto_split_mode_title">Worttrennung</string>
     <string name="d352_auto_split_mode_summary">Wie ein fehlendes Leerzeichen zwischen zwei Wörtern behandelt wird. Automatisch wendet es still an; Nur Chip bietet es immer nur als antippbaren Vorschlag an; Aus deaktiviert die Funktion vollständig.</string>
@@ -170,11 +170,11 @@
     <string name="c03_summary">Anzahl gleichzeitig angebotener Vorschläge (3–10).</string>
 
     <string name="c09_title">Nummernreihe</string>
-    <string name="c09_summary">Dauerhafte Ziffernreihe oberhalb der Buchstaben (L-06). Bei ausgeschalteter Reihe holt ein Swipe-Up für die Extra-Zeile die Ziffern vorübergehend zurück (D-554).</string>
+    <string name="c09_summary">Dauerhafte Ziffernreihe oberhalb der Buchstaben. Bei ausgeschalteter Reihe holt ein Swipe-Up für die Extra-Zeile die Ziffern vorübergehend zurück.</string>
     <string name="d32_title">Long-Press-Verzögerung</string>
-    <string name="d32_summary">Wie lange eine Taste gehalten werden muss, bis die Alternativen erscheinen, in ms (80-600 ms, D-32).</string>
+    <string name="d32_summary">Wie lange eine Taste gehalten werden muss, bis die Alternativen erscheinen, in ms (80-600 ms).</string>
     <string name="d614_alt_popup_hysteresis_title">Alt-Popup-Hysterese</string>
-    <string name="d614_alt_popup_hysteresis_summary">Wie weit der Finger über die Kante des gewählten Eintrags hinausgleiten muss, bis der Nachbareintrag gewählt wird, in dp; der Rückweg braucht nur die Hälfte (D-614).</string>
+    <string name="d614_alt_popup_hysteresis_summary">Wie weit der Finger über die Kante des gewählten Eintrags hinausgleiten muss, bis der Nachbareintrag gewählt wird, in dp; der Rückweg braucht nur die Hälfte.</string>
     <string name="double_tap_delay_title">Doppeltipp-Verzögerung</string>
     <string name="double_tap_delay_summary">Maximale Zeit zwischen zwei Tipps, um als Doppeltipp zu zählen, in ms - Shift-Großschreibung umschalten, Doppel-Backspace zum Zurücksetzen und klebende Rücktaste teilen sich dieses Zeitfenster. Auch die Doppel-Leertaste (Satzpunkt) nutzt dieses Fenster.</string>
     <string name="d670_double_space_period_title">Doppel-Leertaste macht Punkt</string>
@@ -182,7 +182,7 @@
     <string name="d670_tip_double_space_period_chip">✨ Zwei schnelle Leertasten haben einen Punkt gemacht - zum Ausblenden tippen.</string>
     <string name="d674_calc_not_computable">Nicht berechenbar</string>
     <string name="d507_combined_key_title">Kombinierte Taste (!?#/Emoji)</string>
-    <string name="d507_combined_key_summary">Was die kombinierte Taste in der unteren Reihe macht: zur Sonderzeichen-Seite springen (!?#), das Emoji-Panel öffnen oder nichts - die Taste verschwindet, ihr Platz bleibt leer (D-507).</string>
+    <string name="d507_combined_key_summary">Was die kombinierte Taste in der unteren Reihe macht: zur Sonderzeichen-Seite springen (!?#), das Emoji-Panel öffnen oder nichts - die Taste verschwindet, ihr Platz bleibt leer.</string>
     <string name="d555_emoji_key_title">Emoji-Taste</string>
     <string name="d555_emoji_key_summary">Emoji-Taste (😊) direkt rechts neben der Sonderzeichen-Taste anzeigen. Komma und Punkt geben dafür ihre Verbreiterung über der Buchstabenbreite ab. Aus: untere Reihe wie bisher.</string>
     <string name="d636_alt_hints_title">Langdruck-Zeichen</string>
@@ -191,11 +191,11 @@
     <string name="d507_mode_symbols">Nur !?#</string>
     <string name="d507_mode_emoji">Nur Emoji</string>
     <string name="d55_below_title">Abstand unter der Ziffernreihe</string>
-    <string name="d55_below_summary">Zusätzlicher Abstand unter den Ziffern, in dp, gegen Vertipper in die obere Buchstabenreihe (D-55).</string>
+    <string name="d55_below_summary">Zusätzlicher Abstand unter den Ziffern, in dp, gegen Vertipper in die obere Buchstabenreihe.</string>
     <string name="d55_above_title">Abstand über der Leertaste</string>
-    <string name="d55_above_summary">Zusätzlicher Abstand über der Leer-/Enter-Reihe, in dp, gegen versehentliche Enter-Tipps (D-55).</string>
+    <string name="d55_above_summary">Zusätzlicher Abstand über der Leer-/Enter-Reihe, in dp, gegen versehentliche Enter-Tipps.</string>
     <string name="c05_title">Blacklist bearbeiten</string>
-    <string name="c05_summary">Wörter dauerhaft von Vorschlägen und Autokorrektur ausschließen (A-04).</string>
+    <string name="c05_summary">Wörter dauerhaft von Vorschlägen und Autokorrektur ausschließen.</string>
 
     <string name="d177_learned_words_title">Gelernte Wörter</string>
     <string name="d177_learned_words_summary">Wörter ansehen oder entfernen, die sich die Tastatur durch dein eigenes Tippen selbst beigebracht hat - auch solche, die nie als Vorschlag erscheinen.</string>
@@ -256,7 +256,7 @@
 
     <!-- D-280 Sprachpakete (Browser-Download + Datei-Import, eines pro Sprache außer Englisch). -->
     <string name="d280_pref_title">Sprachen</string>
-    <string name="d280_pref_summary">Weitere Eingabesprachen installieren oder entfernen (C-19).</string>
+    <string name="d280_pref_summary">Weitere Eingabesprachen installieren oder entfernen.</string>
 
     <string name="d684_foreign_words_title">Fremdsprachige Wörter</string>
     <string name="d684_foreign_words_summary">Was mit Wörtern deiner anderen installierten Sprachen passiert. Korrigieren: Sie werden wie Tippfehler korrigiert, und die Tastatur wechselt nie von selbst die Sprache. Akzeptieren: Sie bleiben, wie du sie getippt hast. Vorschlagen: Sie bleiben ebenfalls, und die Leiste bietet zusätzlich Wörter einer zweiten Sprache an.</string>
@@ -326,11 +326,11 @@
     <string name="t04_pattern_unknown">Noch nicht festgelegt</string>
 
     <!-- Calibration / onboarding (K-01). -->
-    <string name="cat_calibration">Kalibrierung (K-01)</string>
+    <string name="cat_calibration">Kalibrierung</string>
     <string name="k01_title">Tipp-Stil</string>
     <string name="d474_touch_learning_title">Tippzonen weiter lernen</string>
     <string name="d474_touch_learning_summary">Wenn aktiv, verfeinert jeder Tastendruck, wo deine Tasten reagieren. Wenn aus, bleiben die Zonen genau so, wie sie jetzt sind – nichts bereits Gelerntes geht verloren. Tipp: Um die saubere Ausgangsform einzufrieren, setze zuerst unter „Tipp-Stil“ die Kalibrierung zurück und schalte dies dann aus.</string>
-    <string name="k01_summary">Sag AdaptKey, wie du tippst, damit die Tastenerkennung von Anfang an zu dir passt (K-01).</string>
+    <string name="k01_summary">Sag AdaptKey, wie du tippst, damit die Tastenerkennung von Anfang an zu dir passt.</string>
     <string name="k01_current_style">Aktuell: %1$s</string>
     <string name="k01_activity_title">Tipp-Stil</string>
     <string name="k01_intro">Wie tippst du normalerweise? Damit werden sofort realistische Trefferzonen für deine Finger eingerichtet; normales Tippen verfeinert sie danach behutsam weiter.</string>

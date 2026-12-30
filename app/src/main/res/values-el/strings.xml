@@ -115,7 +115,7 @@
     <string name="c01_comma_title">Πλάτος κόμματος</string>
     <string name="c01_period_title">Πλάτος τελείας</string>
     <string name="c01_backspace_title">Πρόσθετο πλάτος backspace</string>
-    <string name="c01_backspace_summary">Ποσοστιαία προσαύξηση, από τα γειτονικά πλήκτρα (L-04).</string>
+    <string name="c01_backspace_summary">Ποσοστιαία προσαύξηση, από τα γειτονικά πλήκτρα.</string>
     <string name="d361_backspace_sticky_title">Κολλώδες Backspace</string>
     <string name="d361_backspace_sticky_summary">Όταν διαγράφετε γρήγορα πολλούς χαρακτήρες, το Backspace δέχεται όλο και περισσότερο και πατήματα που γλιστρούν σε γειτονικό πλήκτρο. Το Enter προστατεύεται ήδη από το πρώτο Backspace. Χρησιμοποιεί την παραπάνω καθυστέρηση διπλού πατήματος ως χρονικό παράθυρο.</string>
     <string name="d401_cursor_control_title">Χειρονομία ελέγχου δρομέα</string>
@@ -142,7 +142,7 @@
     <string name="d401_hint_stage1">Σύρε για να μετακινήσεις τον δρομέα. Μείνε ακίνητος για επιλογή.</string>
     <string name="d401_hint_stage2">Σύρε για να επιλέξεις κείμενο. Πάτησε για να τελειώσεις.</string>
     <string name="c01_shift_title">Πρόσθετο πλάτος Shift</string>
-    <string name="c01_shift_summary">Ποσοστιαία προσαύξηση για το πλήκτρο Shift (D-16). Προρυθμίζεται από τη βαθμονόμηση· ρυθμιζόμενο.</string>
+    <string name="c01_shift_summary">Ποσοστιαία προσαύξηση για το πλήκτρο Shift. Προρυθμίζεται από τη βαθμονόμηση· ρυθμιζόμενο.</string>
 
     <string name="d352_auto_split_mode_title">Διαχωρισμός λέξεων</string>
     <string name="d352_auto_split_mode_summary">Πώς αντιμετωπίζεται ένα κενό που λείπει ανάμεσα σε δύο λέξεις. Αυτόματο το εφαρμόζει σιωπηλά· Μόνο πρόταση το προσφέρει πάντα μόνο ως επιλογή προς πάτημα· Ανενεργό απενεργοποιεί τη λειτουργία εντελώς.</string>
@@ -170,11 +170,11 @@
     <string name="c03_summary">Αριθμός προτάσεων που προσφέρονται ταυτόχρονα (3–10).</string>
 
     <string name="c09_title">Σειρά αριθμών</string>
-    <string name="c09_summary">Μόνιμη σειρά ψηφίων πάνω από τα γράμματα (L-06).</string>
+    <string name="c09_summary">Μόνιμη σειρά ψηφίων πάνω από τα γράμματα.</string>
     <string name="d32_title">Καθυστέρηση παρατεταμένου πατήματος</string>
-    <string name="d32_summary">Πόση ώρα να κρατηθεί ένα πλήκτρο μέχρι να εμφανιστούν οι εναλλακτικές, σε ms (80-600 ms, D-32).</string>
+    <string name="d32_summary">Πόση ώρα να κρατηθεί ένα πλήκτρο μέχρι να εμφανιστούν οι εναλλακτικές, σε ms (80-600 ms).</string>
     <string name="d614_alt_popup_hysteresis_title">Υστέρηση αναδυόμενου εναλλακτικών</string>
-    <string name="d614_alt_popup_hysteresis_summary">Πόσο πρέπει να σύρει ο δείκτης πέρα από το άκρο της επιλεγμένης εναλλακτικής για να επιλεγεί η γειτονική, σε dp· η επιστροφή απαιτεί το μισό (D-614).</string>
+    <string name="d614_alt_popup_hysteresis_summary">Πόσο πρέπει να σύρει ο δείκτης πέρα από το άκρο της επιλεγμένης εναλλακτικής για να επιλεγεί η γειτονική, σε dp· η επιστροφή απαιτεί το μισό.</string>
     <string name="double_tap_delay_title">Καθυστέρηση διπλού πατήματος</string>
     <string name="double_tap_delay_summary">Μέγιστος χρόνος μεταξύ δύο πατημάτων για να μετρήσει ως διπλό πάτημα, σε ms - η εναλλαγή πεζών/κεφαλαίων με Shift, το διπλό Backspace για αναίρεση και το κολλώδες Backspace μοιράζονται αυτό το χρονικό παράθυρο. Το διπλό κενό (τελεία) χρησιμοποιεί επίσης αυτό το παράθυρο.</string>
     <string name="d670_double_space_period_title">Το διπλό κενό βάζει τελεία</string>
@@ -182,7 +182,7 @@
     <string name="d670_tip_double_space_period_chip">✨ Δύο γρήγορα κενά έβαλαν τελεία - πατήστε για απόκρυψη.</string>
     <string name="d674_calc_not_computable">Δεν υπολογίζεται</string>
     <string name="d507_combined_key_title">Συνδυασμένο πλήκτρο (!?#/Emoji)</string>
-    <string name="d507_combined_key_summary">Τι κάνει το συνδυασμένο πλήκτρο στην κάτω σειρά: μετάβαση στη σελίδα ειδικών χαρακτήρων (!?#), άνοιγμα του πίνακα emoji ή τίποτα - το πλήκτρο εξαφανίζεται και η θέση του μένει κενή (D-507).</string>
+    <string name="d507_combined_key_summary">Τι κάνει το συνδυασμένο πλήκτρο στην κάτω σειρά: μετάβαση στη σελίδα ειδικών χαρακτήρων (!?#), άνοιγμα του πίνακα emoji ή τίποτα - το πλήκτρο εξαφανίζεται και η θέση του μένει κενή.</string>
     <string name="d555_emoji_key_title">Πλήκτρο emoji</string>
     <string name="d555_emoji_key_summary">Εμφάνιση πλήκτρου emoji (αμέσως δεξιά του πλήκτρου ειδικών χαρακτήρων). Το κόμμα και η τελεία παραχωρούν το επιπλέον πλάτος τους πάνω από το πλάτος γράμματος. Ανενεργό: κάτω σειρά όπως πριν.</string>
     <string name="d636_alt_hints_title">Σύμβολα παρατεταμένου πατήματος</string>
@@ -191,11 +191,11 @@
     <string name="d507_mode_symbols">Μόνο !?#</string>
     <string name="d507_mode_emoji">Μόνο Emoji</string>
     <string name="d55_below_title">Κενό κάτω από τη σειρά αριθμών</string>
-    <string name="d55_below_summary">Επιπλέον κενό κάτω από τα ψηφία, σε dp, για λιγότερα λάθη στην πάνω σειρά γραμμάτων (D-55).</string>
+    <string name="d55_below_summary">Επιπλέον κενό κάτω από τα ψηφία, σε dp, για λιγότερα λάθη στην πάνω σειρά γραμμάτων.</string>
     <string name="d55_above_title">Κενό πάνω από το πλήκτρο διαστήματος</string>
-    <string name="d55_above_summary">Επιπλέον κενό πάνω από τη σειρά διαστήματος/Enter, σε dp, για λιγότερα κατά λάθος Enter (D-55).</string>
+    <string name="d55_above_summary">Επιπλέον κενό πάνω από τη σειρά διαστήματος/Enter, σε dp, για λιγότερα κατά λάθος Enter.</string>
     <string name="c05_title">Επεξεργασία λίστας αποκλεισμού</string>
-    <string name="c05_summary">Μόνιμος αποκλεισμός λέξεων από προτάσεις και αυτόματη διόρθωση (A-04).</string>
+    <string name="c05_summary">Μόνιμος αποκλεισμός λέξεων από προτάσεις και αυτόματη διόρθωση.</string>
 
     <string name="d177_learned_words_title">Λέξεις που έμαθε το πληκτρολόγιο</string>
     <string name="d177_learned_words_summary">Δες ή αφαίρεσε λέξεις που έμαθε μόνο του το πληκτρολόγιο από τη δική σου πληκτρολόγηση - ακόμη κι αν δεν εμφανίζονται ποτέ ως πρόταση.</string>
@@ -256,7 +256,7 @@
 
     <!-- D-280 γλωσσικά πακέτα (λήψη μέσω περιηγητή + εισαγωγή αρχείου, ένα ανά γλώσσα εκτός των Αγγλικών). -->
     <string name="d280_pref_title">Γλώσσες</string>
-    <string name="d280_pref_summary">Εγκατάσταση ή αφαίρεση επιπλέον γλωσσών πληκτρολόγησης (C-19).</string>
+    <string name="d280_pref_summary">Εγκατάσταση ή αφαίρεση επιπλέον γλωσσών πληκτρολόγησης.</string>
 
     <string name="d684_foreign_words_title">Ξένες λέξεις</string>
     <string name="d684_foreign_words_summary">Τι γίνεται με λέξεις από τις άλλες εγκατεστημένες γλώσσες σου. Διόρθωση: διορθώνονται σαν λάθη πληκτρολόγησης και το πληκτρολόγιο δεν αλλάζει ποτέ γλώσσα από μόνο του. Αποδοχή: μένουν όπως τις έγραψες. Πρόταση: μένουν όπως τις έγραψες και η γραμμή προτείνει επιπλέον λέξεις μιας δεύτερης γλώσσας.</string>
@@ -326,11 +326,11 @@
     <string name="t04_pattern_unknown">Δεν έχει οριστεί ακόμη</string>
 
     <!-- Calibration / onboarding (K-01). -->
-    <string name="cat_calibration">Βαθμονόμηση (K-01)</string>
+    <string name="cat_calibration">Βαθμονόμηση</string>
     <string name="k01_title">Στυλ πληκτρολόγησης</string>
     <string name="d474_touch_learning_title">Συνέχιση εκμάθησης ζωνών αφής</string>
     <string name="d474_touch_learning_summary">Όταν είναι ενεργό, κάθε πάτημα βελτιώνει το σημείο όπου ανταποκρίνονται τα πλήκτρα σας. Όταν είναι ανενεργό, οι ζώνες μένουν ακριβώς όπως είναι τώρα – τίποτα από όσα έχουν ήδη μαθευτεί δεν χάνεται. Συμβουλή: για να «παγώσετε» τις καθαρές αρχικές ζώνες, πρώτα επαναφέρετε τη βαθμονόμηση στο «Στυλ πληκτρολόγησης» και μετά απενεργοποιήστε αυτή την επιλογή.</string>
-    <string name="k01_summary">Πες στο AdaptKey πώς πληκτρολογείς, ώστε η αναγνώριση πλήκτρων να σου ταιριάζει από την αρχή (K-01).</string>
+    <string name="k01_summary">Πες στο AdaptKey πώς πληκτρολογείς, ώστε η αναγνώριση πλήκτρων να σου ταιριάζει από την αρχή.</string>
     <string name="k01_current_style">Τρέχον: %1$s</string>
     <string name="k01_activity_title">Στυλ πληκτρολόγησης</string>
     <string name="k01_intro">Πώς πληκτρολογείς συνήθως; Έτσι ρυθμίζονται αμέσως ρεαλιστικές ζώνες αφής για τα δάχτυλά σου· το κανονικό πληκτρολόγημα τις βελτιώνει με μέτρο από εκεί και πέρα.</string>

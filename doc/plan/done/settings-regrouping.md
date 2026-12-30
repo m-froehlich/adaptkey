@@ -29,6 +29,8 @@ Keys and defaults of all settings are unchanged. Ten pages are the new upper lim
 - The settings page speaks of "a few hundred MB" and names no model, so that it stays true after a change of the model. `Tier3ModelActivity` names it
   exactly, read from the header of the installed file, as the model itself would not know (it is a base model and cannot know its quantisation).
   The memory use is estimated there as the file size plus 40 %, and no longer stands in "Learn more".
+- Since 1.6.57 no text of the app names an internal code such as "(K-01)" any more; `UiLocaleConsistencyTest` guards that. The string names and the
+  books keep the relation.
 - The app language stays on the info page, so that it is not mistaken for an input language.
 
 ## Device test
