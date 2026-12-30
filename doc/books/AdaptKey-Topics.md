@@ -857,6 +857,8 @@ Conventions:
 
 | D-711 | Core Round of All Packs | noise, categories, confusables, word pairs, everyday words and contractions of every language pack brought to the level of the core classes and measured with one tool; maintenance no longer decides about "basic" | ← User decision 2026-12-30 |
 
+| D-712 | Touch Learning Core | the touch zones only learn where a key is hit, their size always comes from the seed; old taps fade, values are stored relative to the key size and per orientation, and the return spring and the edge weighting are dropped | ← User request 2026-12-30, plan `touch-learning-core.md` |
+
 | D-713 | Extra Row Cleanup | the login key and the web address switch move to the left of the suggestion bar, shown only in fields they belong to; settings and touch zones move into a three-dot menu, together with the login switch for fields that are not recognised; the extra row no longer opens by itself in login and web address fields | ← User request 2026-12-30, plan `extra-row-cleanup.md` |
 
 **Next free number: D-714.** (Highest assigned: D-713.)
