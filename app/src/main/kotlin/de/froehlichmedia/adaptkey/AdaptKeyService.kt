@@ -1070,7 +1070,7 @@ class AdaptKeyService : InputMethodService() {
     // D-140: the single touch-model sample a D-39 raw-coordinate correction actually changed, so it alone
     // (never the whole token - an ordinary dictionary/diacritic/split correction is never a touch-
     // resolution error) can be un-trained on undo. Null whenever the correction was not raw-coordinate-based.
-    private var undoRawCorrection: RawCorrectionUndo? = null
+    private var undoRawCorrection: OffsetModel.LearnedTap? = null
     
     // D-403/D-359: armed by performAutocorrectUndo() with the exact text just reverted to - the very next
     // finalizeAndCommit() call for a matching token bypasses every correction mechanism (diacritic
@@ -2077,8 +2077,7 @@ class AdaptKeyService : InputMethodService() {
         container.clipToPadding = false
         
         val view = AdaptKeyboardView(this)
-        // D-649: the pattern rides along, so the view can install the model's seed anchors (return
-        // spring + T-06 seed marker) against its live geometry.
+        // The pattern rides along, because the view derives the model's seeds from it.
         view.typingPattern = offsetModelPattern
         view.offsetModel = offsetModel
         keyboardView = view
@@ -4855,7 +4854,7 @@ class AdaptKeyService : InputMethodService() {
         val model = OffsetStore.load(this)
         offsetModel = model
         offsetModelPattern = OffsetStore.loadDetectedPattern(this)
-        // D-649: the pattern rides along so the view installs the fresh model's seed anchors.
+        // The pattern rides along, because the view derives the model's seeds from it.
         keyboardView?.typingPattern = offsetModelPattern
         keyboardView?.offsetModel = model
     }
@@ -4951,7 +4950,7 @@ class AdaptKeyService : InputMethodService() {
         super.onDestroy()
     }
     
-    private fun handleKey(key: Key, x: Float, y: Float, ambiguity: AmbiguityResult, weight: Double) {
+    private fun handleKey(key: Key, x: Float, y: Float, ambiguity: AmbiguityResult, learned: OffsetModel.LearnedTap?) {
         // D-528: this bail sits before the D-217 finally below, so a key dropped here used to be
         // completely invisible in the log - exactly the gap the fast-typing community repro could not
         // close. Logged so a device log can prove (or rule out) this path.
@@ -5183,13 +5182,13 @@ class AdaptKeyService : InputMethodService() {
                                 // D-62: the caret may sit inside (or against) an already-committed word - reclaim
                                 // it so autocorrect/suggestions see the whole word, not just what gets typed from
                                 // here.
-                                reclaimSurroundingWord(ic, TapPoint(x, y, weight))
+                                reclaimSurroundingWord(ic, TapPoint(x, y, learned))
                             }
                             val ch = if (isWordLetter && isUpperArmed()) raw.uppercaseChar() else raw
                             noteTokenStart()
                             // T-05 / D-39 / D-62: keeps composingFlags/composingTaps in lockstep and lands the new
                             // character at the logical edit point (the end, unless a reclaim left a tail after it).
-                            insertComposingChar(ch, ambiguity.kind, TapPoint(x, y, weight))
+                            insertComposingChar(ch, ambiguity.kind, TapPoint(x, y, learned))
                             consumeShift()
                             updateComposing(ic)
                         } finally {
@@ -6537,7 +6536,7 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun wireLetterKeyListeners() {
         val view = keyboardView ?: return
-        view.onKeyListener = AdaptKeyboardView.OnKeyListener { key, x, y, ambiguity, weight -> handleKey(key, x, y, ambiguity, weight) }
+        view.onKeyListener = AdaptKeyboardView.OnKeyListener { key, x, y, ambiguity, learned -> handleKey(key, x, y, ambiguity, learned) }
         view.onLongPressListener = AdaptKeyboardView.OnLongPressListener { key -> handleLongPress(key) }
         view.onSwipeListener = AdaptKeyboardView.OnSwipeListener { key, direction -> handleSwipe(key, direction) }
         view.onBackspaceRepeatListener = AdaptKeyboardView.OnBackspaceRepeatListener { step -> handleBackspaceRepeat(step) }
@@ -9099,18 +9098,6 @@ class AdaptKeyService : InputMethodService() {
             .firstOrNull { provider.isKnownWord(it) }
     }
     
-    /** D-140 / D-159: the single touch-model sample a D-39 raw-coordinate correction actually changed,
-     * captured so [OffsetModel.unrecord] can be called with exactly the arguments (including the D-159
-     * weight) the original [OffsetModel.record] call used. */
-    private data class RawCorrectionUndo(
-        val id: String,
-        val centerX: Float,
-        val centerY: Float,
-        val x: Float,
-        val y: Float,
-        val weight: Double
-    )
-    
     /**
      * D-140: finds the single character position where [rawCorrected] (a D-39 [rawCoordinateCorrection]
      * result) actually differs from [typed], and looks up the raw tap and key geometry recorded for it -
@@ -9121,17 +9108,15 @@ class AdaptKeyService : InputMethodService() {
      * 
      * @param typed the token as typed, before the raw-coordinate correction
      * @param rawCorrected the raw-coordinate-corrected word
-     * @return the touch sample to reverse on undo, or null
+     * @return the learned tap to take back on undo, or null when there is none, e.g. because it was not learned
      */
-    private fun rawCorrectionUndoFor(typed: String, rawCorrected: String): RawCorrectionUndo? {
+    private fun rawCorrectionUndoFor(typed: String, rawCorrected: String): OffsetModel.LearnedTap? {
         if (typed.length != rawCorrected.length) {
             return null
         }
         val index = typed.indices.firstOrNull { typed[it] != rawCorrected[it] } ?: return null
-        val tap = composingTaps.getOrNull(index) ?: return null
-        val id = "c:${typed[index].lowercaseChar()}"
-        val geometry = keyboardView?.charKeyGeometry()?.firstOrNull { it.id == id } ?: return null
-        return RawCorrectionUndo(id, geometry.centerX, geometry.centerY, tap.x, tap.y, tap.weight)
+        // Reclaimed characters carry the tap of the character typed next to them, hence the check of the id.
+        return composingTaps.getOrNull(index)?.learned?.takeIf { it.id == "c:${typed[index].lowercaseChar()}" }
     }
     
     /**
@@ -9575,14 +9560,7 @@ class AdaptKeyService : InputMethodService() {
         // correction never sets this (see rawCorrectionUndoFor's call site), so this only ever fires for
         // the raw-coordinate path, never for a purely linguistic correction the user happened to reject.
         if (rawCorrection != null) {
-            offsetModel?.unrecord(
-                rawCorrection.id,
-                rawCorrection.centerX,
-                rawCorrection.centerY,
-                rawCorrection.x,
-                rawCorrection.y,
-                rawCorrection.weight
-            )
+            offsetModel?.unrecord(rawCorrection)
         }
         if (wasFusion) {
             // D-391: typed here is "$previousWordText $currentToken" (the two original words, joined by the

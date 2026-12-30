@@ -37058,3 +37058,21 @@ sichtbar wäre. Der LLM-Schalter bleibt vorerst neben Glide, weil ein Umzug nur 
 
 **Fehler, behoben in 1.6.51:** Beim ersten Öffnen nach dem Start der Tastatur erschien das Menü ganz oben am Bildschirm, weil eine ausgeblendete View noch
 keine Höhe hat und die Position daraus berechnet wurde. Das war auch das scheinbare Zögern; das unsichtbare Vorzeichnen aus 1.6.49 ist wieder entfernt.
+
+## §734 - D-712: Einfacherer Lernkern der Touch-Zonen (1.6.50 und 1.6.52)
+
+**Anlass (Nutzer, 2026-12-30):** grundsätzliche Prüfung des Lernens. Sein Eindruck war, dass ein guter Seed die beste Ausgangslage ist und das Lernen
+ihn eher verschlechtert.
+
+**Befund:** Er hatte recht. Das Modell lernte auch die Größe der Zonen, und weil Taps am Rand kaum zählten, schrumpften häufig getippte Tasten. Messung am
+Gerät vor dem Umbau (halbe Tastenbreiten, linker Zeigefinger): `e` nach 669 Taps 0,285 statt 0,51 im Seed, `n` 0,527 statt 1,25, die kaum
+getippte `3` unverändert 0,516. In der Simulation stiegen die Fehlgriffe eines Tippers, der genau zum Seed passt, von 1,8 auf 4,9 %.
+
+**Umsetzung:** Gelernt wird nur noch, wo eine Taste getroffen wird. Rückfeder (D-649), Randgewichtung (D-159) und die Grenzen der Streuung (D-656)
+sind entfallen, alte Taps verblassen. Die Werte sind Anteile der Tastengröße, getrennt nach Hoch- und Querformat; die Symbolseiten lernen nicht mehr.
+
+**Entscheidung des Nutzers:** Alle gelernten Zonen beginnen einmalig neu beim Seed, der Tippstil bleibt.
+
+**Fund beim Testen:** Beim Daumen-Seed kappt der Deckel von 0,3 den Seed stark. Korrigiert der Nutzer dort keinen einzigen Fehltreffer sofort, lernt das
+seltene `z` Taps von `u` mit (3,7 auf 4,6 %). Mit jeder zweiten Korrektur verschwindet das. Ein Deckel von 0,5 senkte die Fehlgriffe dieses Tippers auf rund 2,5 %;
+das spricht für die spätere Lockerung.

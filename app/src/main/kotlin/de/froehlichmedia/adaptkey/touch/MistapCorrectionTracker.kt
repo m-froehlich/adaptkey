@@ -14,25 +14,12 @@ package de.froehlichmedia.adaptkey.touch
 class MistapCorrectionTracker {
 
     /**
-     * A tap with everything [OffsetModel.unrecord] needs to take it back.
+     * A tap on a char key.
      *
      * @property id the id of the key the tap was given to
-     * @property centerX the key centre x at the time of the tap
-     * @property centerY the key centre y at the time of the tap
-     * @property x the raw tap x
-     * @property y the raw tap y
-     * @property weight the weight [OffsetModel.record] returned, or [OffsetModel.NOT_RECORDED_WEIGHT]
-     * @property size the contact area of the tap
+     * @property learned what [OffsetModel.record] returned for the tap, or null when it was not learned
      */
-    data class Tap(
-        val id: String,
-        val centerX: Float,
-        val centerY: Float,
-        val x: Float,
-        val y: Float,
-        val weight: Double,
-        val size: Float
-    )
+    data class Tap(val id: String, val learned: OffsetModel.LearnedTap?)
 
     private var pressNumber = 0L
     private var candidate: Tap? = null

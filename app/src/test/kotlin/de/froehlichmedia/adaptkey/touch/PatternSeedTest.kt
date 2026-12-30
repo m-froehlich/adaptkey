@@ -4,9 +4,9 @@
 package de.froehlichmedia.adaptkey.touch
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import kotlin.math.sqrt
 
 /**
  * Unit tests for the pure D-68 pattern-based touch-zone seeding.
@@ -22,9 +22,7 @@ class PatternSeedTest {
         )
     }
     
-    private fun stdDevX(stat: OffsetModel.Stat?): Double {
-        return sqrt(stat!!.m2Dx / (stat.count - 1))
-    }
+    private fun stdDevX(seed: OffsetModel.Seed?): Double = seed!!.stdDevX
     
     @Test
     fun `unknown pattern seeds nothing`() {
@@ -85,8 +83,8 @@ class PatternSeedTest {
         
         val seed = PatternSeed.seed(TypingPattern.LEFT_THUMB, geometry)
         
-        val topStd = sqrt(seed["c:t"]!!.m2Dy / (seed["c:t"]!!.count - 1))
-        val bottomStd = sqrt(seed["c:b"]!!.m2Dy / (seed["c:b"]!!.count - 1))
+        val topStd = seed["c:t"]!!.stdDevY
+        val bottomStd = seed["c:b"]!!.stdDevY
         assertTrue(topStd > bottomStd, "the top-row key ($topStd) must be wider than the bottom-row key ($bottomStd)")
     }
     
@@ -98,7 +96,7 @@ class PatternSeedTest {
         
         val seed = PatternSeed.seed(TypingPattern.LEFT_INDEX_FINGER, geometry)
         
-        assertEquals(seed["c:t"]!!.m2Dy, seed["c:b"]!!.m2Dy, 1e-9)
+        assertEquals(seed["c:t"]!!.stdDevY, seed["c:b"]!!.stdDevY, 1e-9)
     }
     
     @Test
@@ -172,13 +170,6 @@ class PatternSeedTest {
         assertEquals(0.0, seed["c:b"]!!.meanDy, 1e-9)
     }
     
-    @Test
-    fun `the seed count exceeds the model's warmup threshold`() {
-        val seed = PatternSeed.seed(TypingPattern.LEFT_INDEX_FINGER, row())
-        
-        assertTrue(seed.values.first().count > OffsetModel.DEFAULT_WARMUP_SAMPLES)
-    }
-
     // D-656: the letters surface's Backspace and Enter join the seeded set; the reference statistics
     // (keyboard width, row span, median half-width) stay computed over the CHAR subset, so the
     // extension is provably inert for every existing key.
@@ -210,9 +201,8 @@ class PatternSeedTest {
 
         val seed = PatternSeed.seed(TypingPattern.LEFT_INDEX_FINGER, extended, reference)
 
-        // Present and seed-sized (SEED_COUNT 25, clearing the warmup threshold on their own).
         for (id in listOf("SHIFT", "DELETE", "SYMBOL", "EMOJI", "ENTER")) {
-            assertEquals(25L, seed[id]?.count, "the function key \"$id\" must carry a seed")
+            assertNotNull(seed[id], "the function key \"$id\" must carry a seed")
         }
         // The row-end action keys are far-reach keys for a left-hand pattern: the reach model widens
         // them exactly like the far letter key and biases their strike point back towards home.

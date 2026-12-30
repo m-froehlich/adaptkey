@@ -141,27 +141,24 @@ class CalibrationActivity : SettingsScreenActivity() {
     /** Loads the real persisted model onto the live keyboard and highlights the actually-selected style. */
     private fun showActualModel() {
         val model = OffsetStore.load(this)
-        // D-649: the pattern rides along so the view installs the model's seed anchors (return spring
-        // + T-06 seed marker) against its live geometry.
-        keyboard.typingPattern = OffsetStore.loadDetectedPattern(this)
+        val pattern = OffsetStore.loadDetectedPattern(this)
+        // The view derives the seeds from the pattern and its live geometry.
+        keyboard.typingPattern = pattern
         keyboard.offsetModel = model
-        emptyText.visibility = if (model.totalSamples == 0L) View.VISIBLE else View.GONE
-        highlightButtonFor(OffsetStore.loadDetectedPattern(this))
+        emptyText.visibility = if (pattern == TypingPattern.UNKNOWN && model.totalSamples == 0L) View.VISIBLE else View.GONE
+        highlightButtonFor(pattern)
         keyboard.invalidate()
     }
     
     /**
      * D-73: moving on without a choice is not "do nothing" - by far the most common pattern (both thumbs) is applied
      * quietly, so an undecided user still ends up with sensible touch zones. D-485: never over an existing choice, and what was
-     * learned while typing without one stays as well - only the keys without any data are filled.
+     * learned while typing without one stays as well.
      */
     override fun onWizardNext() {
         if (OffsetStore.loadDetectedPattern(this) != TypingPattern.UNKNOWN) {
             return
         }
-        val model = OffsetStore.load(this)
-        model.fillMissingSeedStats(TypingPattern.TWO_THUMBS, keyboard.seedGeometry(), keyboard.charKeyGeometry())
-        OffsetStore.save(this, model)
         OffsetStore.saveDetectedPattern(this, TypingPattern.TWO_THUMBS)
     }
     
@@ -178,14 +175,9 @@ class CalibrationActivity : SettingsScreenActivity() {
      * the preview back to the actually persisted model - see [showActualModel].
      */
     private fun previewAndConfirm(pattern: TypingPattern) {
-        val preview = OffsetModel()
-        // D-656 (M1): the seed now covers the extended geometry (char keys + Backspace + Enter) with
-        // the reference statistics kept at the CHAR subset.
-        preview.restore(PatternSeed.seed(pattern, keyboard.seedGeometry(), keyboard.charKeyGeometry()))
-        // D-649: the previewed pattern rides along - the fresh seed's own strike points become the
-        // seed markers, so the preview shows exactly what the calibration is about to install.
+        // A model that has learned nothing shows exactly the seed of the pattern.
         keyboard.typingPattern = pattern
-        keyboard.offsetModel = preview
+        keyboard.offsetModel = OffsetModel()
         emptyText.visibility = View.GONE
         highlightButtonFor(pattern)
         keyboard.invalidate()
@@ -207,17 +199,12 @@ class CalibrationActivity : SettingsScreenActivity() {
      * geometry, so old data would only fight the new one. Also presets the D-16 key-enlargement default.
      */
     private fun persistPattern(pattern: TypingPattern) {
-        // D-656 (M1): the whole-model seed snapshot now includes Backspace and Enter (with the CHAR
-        // subset as the reference statistics), so a fresh calibration no longer leaves the two action
-        // keys seedless.
         val model = OffsetModel()
-        model.restore(PatternSeed.seed(pattern, keyboard.seedGeometry(), keyboard.charKeyGeometry()))
         OffsetStore.save(this, model)
         OffsetStore.saveDetectedPattern(this, pattern)
         // D-16: preset the default key enlargement from the chosen hand (backspace for a left typist, shift
         // for a right typist); the user can still adjust it in the settings.
         SettingsStore.applyPatternEnlargement(this, pattern)
-        // D-649: the pattern rides along so the view installs the fresh model's seed anchors.
         keyboard.typingPattern = pattern
         keyboard.offsetModel = model
         highlightButtonFor(pattern)
@@ -245,11 +232,7 @@ class CalibrationActivity : SettingsScreenActivity() {
             .setTitle(R.string.reset_learning_confirm2_title)
             .setMessage(R.string.reset_learning_confirm2_message)
             .setPositiveButton(android.R.string.ok) { _, _ ->
-                val pattern = OffsetStore.loadDetectedPattern(this)
-                // D-656 (M1): the reset rebuilds over the extended seed geometry, same as persistPattern.
-                val model = OffsetModel()
-                model.restore(PatternSeed.seed(pattern, keyboard.seedGeometry(), keyboard.charKeyGeometry()))
-                OffsetStore.save(this, model)
+                OffsetStore.save(this, OffsetModel())
                 Toast.makeText(this, R.string.reset_learning_done, Toast.LENGTH_SHORT).show()
                 showActualModel()
             }

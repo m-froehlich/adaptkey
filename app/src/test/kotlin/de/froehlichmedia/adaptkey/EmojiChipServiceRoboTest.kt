@@ -113,7 +113,7 @@ class EmojiChipServiceRoboTest {
     private fun type(text: String) {
         for (char in text) {
             val key = if (char == ' ') Key(" ", KeyCode.SPACE) else Key(char.toString(), KeyCode.CHAR, char)
-            call("handleKey", key, 0f, 0f, AmbiguityResult(TapAmbiguity.NONE), 1.0)
+            call("handleKey", key, 0f, 0f, AmbiguityResult(TapAmbiguity.NONE), null)
             val caret = Selection.getSelectionEnd(connection.editable)
             service.onUpdateSelection(0, 0, caret, caret, -1, -1)
         }
@@ -164,7 +164,7 @@ class EmojiChipServiceRoboTest {
     
     private fun backspace(after: Long) {
         SystemClock.sleep(after)
-        call("handleKey", Key("", KeyCode.DELETE), 0f, 0f, AmbiguityResult(TapAmbiguity.NONE), 1.0)
+        call("handleKey", Key("", KeyCode.DELETE), 0f, 0f, AmbiguityResult(TapAmbiguity.NONE), null)
     }
     
     private fun undoByDoubleTap(on: Boolean) {

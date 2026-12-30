@@ -93,7 +93,7 @@ class SelectionShiftRoboTest {
         owner.getDeclaredField(name).apply { isAccessible = true }.set(service, value)
     }
     
-    private fun call(name: String, vararg args: Any) {
+    private fun call(name: String, vararg args: Any?) {
         AdaptKeyService::class.java.declaredMethods.single { it.name == name && it.parameterCount == args.size }
             .apply { isAccessible = true }
             .invoke(service, *args)
@@ -127,7 +127,7 @@ class SelectionShiftRoboTest {
     }
     
     private fun press(code: KeyCode, char: Char? = null) {
-        call("handleKey", Key(char?.toString() ?: "", code, char), 0f, 0f, AmbiguityResult(TapAmbiguity.NONE), 1.0)
+        call("handleKey", Key(char?.toString() ?: "", code, char), 0f, 0f, AmbiguityResult(TapAmbiguity.NONE), null)
     }
     
     private fun type(text: String) {

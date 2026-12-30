@@ -50,22 +50,15 @@ class CalibrationActivityRoboTest {
         button.performClick()
         
         // Previewed live on the same keyboard view - but not yet the actually stored pattern.
-        assertNotNull("the preview must be shown immediately, before any confirmation", keyboard.offsetModel?.spreadFor("c:1"))
+        assertNotNull("the preview must be shown immediately, before any confirmation", keyboard.offsetModel?.seedFor("c:1"))
         assertEquals(TypingPattern.UNKNOWN, OffsetStore.loadDetectedPattern(calibration))
         
         confirmDialog()
         
         assertEquals(TypingPattern.TWO_THUMBS, OffsetStore.loadDetectedPattern(calibration))
-        val seeded = OffsetStore.load(calibration)
-        assertEquals(
-            "TWO_THUMBS must have seeded every char key, including the number row (D-72)",
-            true,
-            seeded.totalSamples > 0L
-        )
-        assertNotNull("the number row must be seeded too (D-72)", seeded.spreadFor("c:1"))
         // The same activity's keyboard must reflect the now-persisted model directly - no second
         // activity/screen needed any more.
-        assertEquals(0.0, keyboard.offsetModel!!.spreadFor("c:1")!!.meanDx, 1e-9)
+        assertEquals("the number row must be seeded too (D-72)", 0.0, keyboard.offsetModel!!.seedFor("c:1")!!.meanDx, 1e-9)
     }
     
     @Test
@@ -78,14 +71,14 @@ class CalibrationActivityRoboTest {
         
         // Nothing was ever persisted, so the actual model is still empty.
         assertEquals(TypingPattern.UNKNOWN, OffsetStore.loadDetectedPattern(calibration))
-        assertNull("the preview must be reverted once the switch is cancelled", keyboard.offsetModel?.spreadFor("c:1"))
+        assertNull("the preview must be reverted once the switch is cancelled", keyboard.offsetModel?.seedFor("c:1"))
     }
     
     @Test
     fun `OK closes the screen without touching an existing style or its learned zones`() {
         val context = RuntimeEnvironment.getApplication()
         val learned = OffsetModel()
-        learned.restore(mapOf("c:a" to OffsetModel.Stat(count = 50L, meanDx = 3.0)))
+        learned.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:a" to OffsetModel.Stat(50L, offsetX = 0.3, offsetY = 0.0))))
         OffsetStore.save(context, learned)
         OffsetStore.saveDetectedPattern(context, TypingPattern.RIGHT_THUMB)
         val calibration = Robolectric.buildActivity(CalibrationActivity::class.java).setup().get()
@@ -94,7 +87,7 @@ class CalibrationActivityRoboTest {
         
         assertTrue(calibration.isFinishing)
         assertEquals(TypingPattern.RIGHT_THUMB, OffsetStore.loadDetectedPattern(calibration))
-        assertEquals(3.0, OffsetStore.load(calibration).spreadFor("c:a")!!.meanDx, 1e-9)
+        assertEquals(0.3, OffsetStore.load(calibration).statFor("c:a")!!.offsetX, 1e-9)
     }
     
     @Test
@@ -116,7 +109,6 @@ class CalibrationActivityRoboTest {
         
         assertTrue(calibration.isFinishing)
         assertEquals(TypingPattern.TWO_THUMBS, OffsetStore.loadDetectedPattern(calibration))
-        assertTrue(OffsetStore.load(calibration).totalSamples > 0L)
     }
     
     @Test
@@ -133,15 +125,13 @@ class CalibrationActivityRoboTest {
     fun `moving on in the wizard keeps touch zones learned without a style`() {
         val context = RuntimeEnvironment.getApplication()
         val learned = OffsetModel()
-        learned.restore(mapOf("c:a" to OffsetModel.Stat(count = 50L, meanDx = 3.0)))
+        learned.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:a" to OffsetModel.Stat(50L, offsetX = 0.3, offsetY = 0.0))))
         OffsetStore.save(context, learned)
         val calibration = Robolectric.buildActivity(CalibrationActivity::class.java, wizardIntent()).setup().get()
         
         calibration.findViewById<Button>(R.id.wizard_next).performClick()
         
-        val model = OffsetStore.load(context)
-        assertEquals(3.0, model.spreadFor("c:a")!!.meanDx, 1e-9)
-        assertNotNull("a key without data is filled", model.spreadFor("c:b"))
+        assertEquals(0.3, OffsetStore.load(context).statFor("c:a")!!.offsetX, 1e-9)
     }
     
     @Test

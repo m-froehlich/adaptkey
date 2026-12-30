@@ -8,7 +8,6 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import de.froehlichmedia.adaptkey.touch.OffsetModel
-import de.froehlichmedia.adaptkey.touch.PatternSeed
 import de.froehlichmedia.adaptkey.touch.TypingPattern
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -42,7 +41,6 @@ class StickyBackspaceRoboTest {
         )
         view.layout(0, 0, 1080, view.measuredHeight)
         model = OffsetModel()
-        model.restore(PatternSeed.seed(TypingPattern.LEFT_INDEX_FINGER, view.seedGeometry(), view.charKeyGeometry()))
         view.typingPattern = TypingPattern.LEFT_INDEX_FINGER
         view.offsetModel = model
         view.onKeyListener = AdaptKeyboardView.OnKeyListener { key, _, _, _, _ -> typed.add(key.id) }
@@ -68,7 +66,7 @@ class StickyBackspaceRoboTest {
         shadowOf(Looper.getMainLooper()).idle()
     }
 
-    private fun count(id: String): Long = model.statFor(id)!!.count
+    private fun count(id: String): Long = model.statFor(id)?.count ?: 0L
 
     @Test
     fun `the reported sequence types the l instead of deleting once more`() {

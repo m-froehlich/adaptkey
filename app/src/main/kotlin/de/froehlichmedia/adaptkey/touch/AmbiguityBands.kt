@@ -143,7 +143,7 @@ class AmbiguityBands(private val bandFraction: Float = DEFAULT_BAND_FRACTION) {
             return 0f
         }
         val cap = box.halfWidth.toDouble()
-        return model.cappedMeanOffset(box.id, cap, cap).first.toFloat()
+        return model.offsetFor(box.id, box.halfWidth, box.height / 2f).first.coerceIn(-cap, cap).toFloat()
     }
     
     private fun verticalShift(model: OffsetModel?, box: KeyBox, band: Float): Float {
@@ -151,7 +151,7 @@ class AmbiguityBands(private val bandFraction: Float = DEFAULT_BAND_FRACTION) {
             return 0f
         }
         val cap = band.toDouble()
-        return model.cappedMeanOffset(box.id, cap, cap).second.toFloat()
+        return model.offsetFor(box.id, box.halfWidth, box.height / 2f).second.coerceIn(-cap, cap).toFloat()
     }
     
     companion object {

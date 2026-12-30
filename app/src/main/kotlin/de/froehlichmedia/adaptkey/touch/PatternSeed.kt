@@ -45,7 +45,7 @@ import kotlin.math.abs
 object PatternSeed {
     
     /**
-     * Seeds initial per-key statistics for [pattern] from [geometry] (typically
+     * Derives the initial touch zone of every key for [pattern] from [geometry] (typically
      * `AdaptKeyboardView.charKeyGeometry()`). [TypingPattern.UNKNOWN] seeds nothing, so an explicit
      * "not chosen" state leaves any existing model untouched.
      *
@@ -55,14 +55,13 @@ object PatternSeed {
      * @param referenceGeometry the geometry the reference statistics (keyboard width, row span, median
      *   half-width, D-235) derive from - the CHAR subset, so the D-656 action keys cannot skew them;
      *   defaults to [geometry] itself, the pre-D-656 behaviour every existing caller and test keeps
-     * @return per-key seed statistics, ready for [OffsetModel.restore]; empty for [TypingPattern.UNKNOWN]
-     *   or empty [geometry]
+     * @return the seed per key id; empty for [TypingPattern.UNKNOWN] or empty [geometry]
      */
     fun seed(
         pattern: TypingPattern,
         geometry: List<OffsetModel.Candidate>,
         referenceGeometry: List<OffsetModel.Candidate> = geometry
-    ): Map<String, OffsetModel.Stat> {
+    ): Map<String, OffsetModel.Seed> {
         if (pattern == TypingPattern.UNKNOWN || geometry.isEmpty() || referenceGeometry.isEmpty()) {
             return emptyMap()
         }
@@ -73,36 +72,25 @@ object PatternSeed {
         val minY = referenceGeometry.minOf { it.centerY }
         val maxY = referenceGeometry.maxOf { it.centerY }
         val referenceHalfWidth = referenceGeometry.map { it.halfWidth }.sorted().let { it[it.size / 2] }.toDouble()
-        val result = HashMap<String, OffsetModel.Stat>()
+        val result = HashMap<String, OffsetModel.Seed>()
         for (c in geometry) {
             val rowFraction = if (maxY > minY) ((c.centerY - minY) / (maxY - minY)).toDouble() else 0.0
-            val shape = shapeFor(pattern, c, keyboardWidth, rowFraction, referenceHalfWidth)
-            result[c.id] = OffsetModel.Stat(
-                count = SEED_COUNT,
-                meanDx = shape.meanDx,
-                meanDy = shape.meanDy,
-                m2Dx = shape.stdDevX * shape.stdDevX * (SEED_COUNT - 1L),
-                m2Dy = shape.stdDevY * shape.stdDevY * (SEED_COUNT - 1L)
-            )
+            result[c.id] = shapeFor(pattern, c, keyboardWidth, rowFraction, referenceHalfWidth)
         }
         return result
     }
-    
-    /** The seeded shape for one key: symmetric spread ([stdDevX] / [stdDevY]) plus a directional bias
-     * ([meanDx] / [meanDy], D-71) shifting the expected strike point away from the key's own centre. */
-    private data class Shape(val stdDevX: Double, val stdDevY: Double, val meanDx: Double, val meanDy: Double)
     
     /**
      * D-702: the apostrophe key is aimed at deliberately instead of being hit in the flow of typing, so neither the
      * spread nor the shift that grow with the reach apply to it. Seeded like a letter it took taps far inside `l`.
      */
-    private fun apostropheShape(pattern: TypingPattern, c: OffsetModel.Candidate, referenceHalfWidth: Double): Shape {
+    private fun apostropheShape(pattern: TypingPattern, c: OffsetModel.Candidate, referenceHalfWidth: Double): OffsetModel.Seed {
         val stdDevYFactor = when (pattern) {
             TypingPattern.TWO_THUMBS -> TWO_THUMBS_STD_Y
             TypingPattern.LEFT_THUMB, TypingPattern.RIGHT_THUMB -> THUMB_BASE_VERT_STD
             else -> INDEX_BASE_VERT_STD
         }
-        return Shape(APOSTROPHE_STD_X * referenceHalfWidth, stdDevYFactor * c.halfHeight, 0.0, 0.0)
+        return OffsetModel.Seed(0.0, 0.0, APOSTROPHE_STD_X * referenceHalfWidth, stdDevYFactor * c.halfHeight)
     }
     
     private fun shapeFor(
@@ -111,13 +99,13 @@ object PatternSeed {
         keyboardWidth: Double,
         rowFraction: Double,
         referenceHalfWidth: Double
-    ): Shape {
+    ): OffsetModel.Seed {
         if (c.id == APOSTROPHE_KEY_ID) {
             return apostropheShape(pattern, c, referenceHalfWidth)
         }
         if (pattern == TypingPattern.TWO_THUMBS) {
             // No positional skew at all - flat spread, no directional bias.
-            return Shape(TWO_THUMBS_STD_X * referenceHalfWidth, TWO_THUMBS_STD_Y * c.halfHeight, 0.0, 0.0)
+            return OffsetModel.Seed(0.0, 0.0, TWO_THUMBS_STD_X * referenceHalfWidth, TWO_THUMBS_STD_Y * c.halfHeight)
         }
         val isThumb = pattern == TypingPattern.LEFT_THUMB || pattern == TypingPattern.RIGHT_THUMB
         val homeFraction = when (pattern) {
@@ -149,13 +137,8 @@ object PatternSeed {
             meanDy = THUMB_TOP_ROW_SHIFT_GAIN * topRowPenalty * c.halfHeight
         }
         val meanDx = if (awayFromHome > 0.0) -shiftXFactor * referenceHalfWidth else if (awayFromHome < 0.0) shiftXFactor * referenceHalfWidth else 0.0
-        return Shape(stdDevXFactor * referenceHalfWidth, stdDevYFactor * c.halfHeight, meanDx, meanDy)
+        return OffsetModel.Seed(meanDx, meanDy, stdDevXFactor * referenceHalfWidth, stdDevYFactor * c.halfHeight)
     }
-    
-    // Seed sample count - just above OffsetModel.DEFAULT_WARMUP_SAMPLES (20), so resolve() uses the seeded
-    // likelihood immediately, but a user's first few dozen real taps can still meaningfully pull it towards
-    // their own behaviour.
-    private const val SEED_COUNT = 25L
     
     // Normalised home position (fraction of keyboard width) for a left-hand pattern; the right-hand pattern
     // mirrors it as (1 - fraction).

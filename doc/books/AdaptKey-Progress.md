@@ -791,6 +791,10 @@ its note lives under Older Rounds). Never read this section in full - locate per
   (100, 1.6.35) was device-confirmed 2026-12-29. Watch for first names and slang being corrected.
   Plan `plain-noun-noise-purge.md`.
 
+- **D-712 [Touch Learning Core] - IMPLEMENTED (1.6.52), device test pending:** the touch zones only learn where a key is hit; their size always
+  comes from the seed. All learned zones start again from the seed once, which belongs into the next release notes. Open: after some days of typing
+  switch on "Tippzonen" with the diagnostic log running and decide from the raw values whether the general cap goes from 0.3 to 0.5 (M6 of
+  `touch-learning-core.md`). Full record in History §734.
 - **D-713 [Extra Row Cleanup] - RESOLVED (1.6.51), device-confirmed 2026-12-30:** `FieldModeButton` is the login and the web address switch at the
   left of the suggestion bar, `showFieldModeButtons` in `AdaptKeyService` the one place that shows them. `ExtraRowMenuView` is the menu behind the
   three dots, a layer in the keyboard's own window. The extra row no longer opens by itself in login and URL fields, gaps 7 dp. 6 new strings x 33
@@ -1403,7 +1407,8 @@ Docs-only - kein Code, kein Bump; Push fährt der Nutzer.
   Thumbs, whose seed is flat/unbiased, and adds little for the other four styles). Needs data before
   deciding: a JVM replay harness is cheap since `OffsetModel` is pure, fed with real taps from the opt-in D-09
   raw-tap recording or the D-243 `rawTap` diagnostic lines. Until then D-474's switch is the on-device A/B
-  tool (Reset calibration, then switch learning off).
+  tool (Reset calibration, then switch learning off). **Since D-712 (1.6.52) (b), (c) and (d) are settled; only (a), learning
+  from finished words, is left, to be judged once D-712 has proven itself.**
 
 - **D-476 [Drum-to-drum Tag] - FIXED and device-confirmed (§500, v1.2.60; confirmed 2026-09-24).** Full record in History §500.
 - **D-477 [Fusion Metric: Word Model] - FIXED and device-tested by the user (§498 v1.2.58 + §499 v1.2.59; confirmed 2026-09-20).** Full record in History §498/§499.

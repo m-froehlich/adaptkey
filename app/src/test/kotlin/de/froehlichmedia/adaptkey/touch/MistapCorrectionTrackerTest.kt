@@ -13,7 +13,7 @@ class MistapCorrectionTrackerTest {
     private val tracker = MistapCorrectionTracker()
     private var now = 1_000L
 
-    private fun tap(id: String) = MistapCorrectionTracker.Tap(id, 10f, 20f, 11f, 22f, 0.5, 0.1f)
+    private fun tap(id: String) = MistapCorrectionTracker.Tap(id, OffsetModel.LearnedTap(OffsetModel.Orientation.PORTRAIT, id, 0.02, 0.1, 0.2))
 
     private fun type(id: String): MistapCorrectionTracker.Tap? {
         now += 200L

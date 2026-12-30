@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.touch
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -19,29 +20,46 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class OffsetStoreRoboTest {
     
+    private val context = RuntimeEnvironment.getApplication()
+    private val key = OffsetModel.Candidate("c:a", centerX = 50f, centerY = 50f, halfWidth = 20f, halfHeight = 20f)
+    
     @Test
     fun `switching pattern fully replaces previously learned data`() {
-        val context = RuntimeEnvironment.getApplication()
-        
-        // Simulate real prior usage under an old pattern: many actual recorded taps, not just a seed.
         val learned = OffsetModel()
-        repeat(500) { learned.record("c:a", centerX = 50f, centerY = 50f, x = 70f, y = 65f) }
+        repeat(500) { learned.record(key, x = 70f, y = 65f) }
         OffsetStore.save(context, learned)
         OffsetStore.saveDetectedPattern(context, TypingPattern.LEFT_INDEX_FINGER)
         
         // CalibrationActivity.persistPattern()'s exact sequence for a newly chosen pattern.
-        val geometry = listOf(OffsetModel.Candidate("c:a", centerX = 50f, centerY = 50f, halfWidth = 20f, halfHeight = 20f))
-        val fresh = OffsetModel()
-        fresh.restore(PatternSeed.seed(TypingPattern.TWO_THUMBS, geometry))
-        OffsetStore.save(context, fresh)
+        OffsetStore.save(context, OffsetModel())
         OffsetStore.saveDetectedPattern(context, TypingPattern.TWO_THUMBS)
         
-        // TouchModelActivity.onCreate()'s exact load, via a freshly obtained context reference.
-        val reloaded = OffsetStore.load(RuntimeEnvironment.getApplication())
-        val spread = reloaded.spreadFor("c:a")
-        
         assertEquals(TypingPattern.TWO_THUMBS, OffsetStore.loadDetectedPattern(context))
-        assertEquals("the old 500-sample learned data must be gone", 25L, spread!!.count)
-        assertEquals("TWO_THUMBS seeds no directional bias", 0.0, spread.meanDx, 1e-9)
+        assertEquals("the old 500-sample learned data must be gone", 0L, OffsetStore.load(context).totalSamples)
+    }
+    
+    @Test
+    fun `what was learned survives per orientation`() {
+        val model = OffsetModel()
+        model.record(key, x = 60f, y = 45f)
+        model.activate(OffsetModel.Orientation.LANDSCAPE, TypingPattern.UNKNOWN, listOf(key))
+        repeat(2) { model.record(key, x = 40f, y = 55f) }
+        
+        OffsetStore.save(context, model)
+        
+        assertEquals(model.snapshot(), OffsetStore.load(context).snapshot())
+    }
+    
+    @Test
+    fun `data of the old format is ignored and removed, the pattern stays (D-712)`() {
+        OffsetStore.saveDetectedPattern(context, TypingPattern.LEFT_INDEX_FINGER)
+        OffsetStore.prefs(context).edit().putString("stats", """{"c:a":[500,-9.5,1.0,900.0,800.0,0,0,480.0]}""").commit()
+        
+        val model = OffsetStore.load(context)
+        assertEquals(0L, model.totalSamples)
+        OffsetStore.save(context, model)
+        
+        assertFalse(OffsetStore.prefs(context).contains("stats"))
+        assertEquals(TypingPattern.LEFT_INDEX_FINGER, OffsetStore.loadDetectedPattern(context))
     }
 }

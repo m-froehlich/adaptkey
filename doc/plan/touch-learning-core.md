@@ -1,6 +1,6 @@
 # AdaptKey — Plan: Lernkern der Touch-Zonen vereinfachen
 
-**Status: OFFEN (2026-12-30), vom Nutzer freigegeben. M1 ist in 1.6.50 enthalten; der Umbau beginnt nach der Vorher-Messung.**
+**Status: UMGESETZT in 1.6.52 (M1 in 1.6.50), Abnahme am Gerät offen. Danach Entscheidung über M6.**
 
 Thema: D-712 (Touch Learning Core). Löst die Lernregel aus D-649 (Touch Zone Learning Rethink), D-159 (Robust Zone
 Weighting) und die Streuungs-Obergrenze aus D-656 (Touch-Zone Seed Gaps) ab. Lässt aus D-475 (Clean Learning Fix) nur das
@@ -53,9 +53,9 @@ Tastenfläche an Nachbarn geht:
 | `c` | 19 % an `v`, 1 % an `x` | 8 % an `v` |
 | `e` | 6 % an `3`, 6 % an `r` | 7 % an `r` |
 
-**Zweite Beobachtung:** Ab der Tastaturmitte liegen die Punkte fast aller Buchstaben- und Zifferntasten genau auf dem
-Deckel von 0,3. Der Seed verlangt dort bis zu 0,5. Ob der Nutzer wirklich so weit links trifft, zeigt das Bild nicht, denn
-der Deckel verdeckt den gelernten Wert. Dafür ist M1 da.
+**Rohwerte aus dem Log (M1, 2026-12-30, rund 6.000 Taps):** `e` 0,285 nach 669 Taps, `n` 0,527 nach 355, `i` 0,494 nach 412; `3` 0,516 nach 26.
+Ab der Tastaturmitte liegen die gelernten Versätze der Buchstaben zwischen -0,34 und -0,56 und damit jenseits des Deckels von 0,3. Sie sind
+aber noch von der Rückfeder zum Seed (-0,4 bis -0,5) hin verzerrt; über M6 entscheiden deshalb erst die Werte nach dem Umbau.
 
 ### 1.2 Ursachen im Code (`OffsetModel`)
 
@@ -121,7 +121,7 @@ Persönliche Streuung brachte kaum etwas und wurde nicht übernommen. Es zählen
 - `weightFor`, `MIN_SAMPLE_WEIGHT`, `applySeedSpring`, `CENTER_GATE_FRACTION` und `SEED_SPRING_GAIN` entfallen.
 - **Zurücknehmen:** `record` gibt den angewandten Schritt zurück, `unrecord` rechnet damit den Tap heraus:
   `alt = (neu - schritt * abweichung) / (1 - schritt)`. Direkt danach ist das exakt, nach weiteren Taps eine gute Näherung.
-  `NOT_RECORDED_WEIGHT` (0) behält seine Bedeutung.
+  Umgesetzt mit einem Objekt `LearnedTap` statt eines Gewichts; für nicht gelernte Taps ist es `null`.
 - **Unverändert:** Mehrdeutige Taps an der Leertaste, umgedeutete Backspace-Taps und Inkognito-Felder lernen nicht; ein
   sofort korrigierter Fehltreffer wird verlernt; der Schalter „Lernen“ bleibt.
 
@@ -195,7 +195,7 @@ Ganz ohne Deckel schnitt die Simulation bei ungenauen Tippern schlechter ab. Ein
 - **Fälle aus früheren Meldungen:** Der `l`-Tap aus D-702 ergibt weiter `l`; die Tests der Deckel bleiben grün.
 - **Simulation als fester Test:** kleiner Lauf mit festem Zufallswert und Laufzeit von wenigen Sekunden. Prüft für jeden
   Tippstil: Trifft der Tipper wie der Seed, ist das Lernen höchstens 0,3 Prozentpunkte schlechter als der reine Seed; bei
-  deutlichem Versatz ist es klar besser. Damit fällt ein Rückschritt künftig sofort auf.
+  deutlichem Versatz ist es klar besser. Jeder zweite Fehltreffer wird dabei sofort korrigiert und verlernt. Damit fällt ein Rückschritt künftig sofort auf.
 
 ---
 

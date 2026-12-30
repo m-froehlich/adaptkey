@@ -674,21 +674,24 @@ touch model, not merely informational - it materially shapes T-03's starting sta
 T-03 here for that reason.
 
 ### T-03 - Personal Offset Model
-All tap events are persisted as tuples `(touch_x, touch_y, confirmed_key)`, seeded initially by T-04's chosen
-typing style. A 2D Gaussian offset kernel is computed per key to compensate for each user's individual
-systematic deviation, using a Huber-style robust weighted update: a tap far from the currently-learned
-expected point contributes less to the mean (weight floored at 0.1, so a sustained pattern of similar
-off-taps still eventually moves the zone, just more gradually than an ordinary running mean). The isotropic
-offset is capped (`maxOffsetFactor = 0.5` of key size); the bottom row (`c v b n m`) additionally has a
-tighter, direction-specific downward cap (0.25) so a key's zone can never drift down into the space bar's
-territory. D-397 (§43) adds a further, generic 0.3 cap on any letter or digit key's drift toward whichever
-row genuinely sits above or below it on the active layout, wherever no tighter hand-confirmed override
-(the space-bar case above, or Enter/Backspace's own D-231/D-233 pair) already applies. A tap flagged as
-T-05-ambiguous is never used as training data. The model exposes an exact
-algebraic inverse (`unrecord()`) of a single weighted update, used narrowly by A-07's undo to reverse one
-specific raw-coordinate correction. The model makes no assumption about handedness or finger beyond its
-T-04 seed and continues to adapt from every confirmed word - unless the user has switched learning off
-(D-474, §48), in which case nothing new is recorded and the zones stay exactly where they are.
+The model learns, per key, **where** the user strikes it, and gives a tap to the key that explains it best: a 2D Gaussian per key
+around the expected strike point. Its starting point is the seed of T-04's typing style. (D-712)
+
+- **The size of a zone is never learned.** It always comes from the seed. A learned size made the most typed keys shrink, while
+  their rarely typed neighbours stayed large and took their taps.
+- **Learning step:** every tap counts the same and moves the strike point by `1 / (min(n, 300) + 25)` of its distance, `n` being
+  the key's taps plus the 25 the seed counts as. A few stray taps hardly move a zone, a habit wins over the seed, and old taps
+  fade after about 300 newer ones.
+- **Stored as fractions** of the key's half-width and half-height, separately for portrait and landscape, so the offsets hold for
+  every keyboard height and key size.
+- **Only the letters page learns** (URL and email mode included). The symbol pages resolve taps by the key areas alone; their keys
+  share ids with the number row and the punctuation keys, but lie elsewhere.
+- **Caps** bound the offset that is used, not the learned one: 0.5 of the key's half-size in general, 0.3 toward a neighbouring key
+  or row (§43, D-649), 0.25 from the bottom letter row toward the space bar, between Enter and Backspace, and between `m` and
+  Backspace.
+- **Not learned:** T-05-ambiguous taps, taps redirected to Backspace, everything in an incognito field, and everything while the
+  user has switched learning off (D-474, §48). A learned tap can be taken back (`unrecord()`): by A-07's undo of a raw-coordinate
+  correction, by a claimed glide, and by a mistap corrected at once.
 
 **D-702:** The apostrophe key right of `l`/`m` is seeded narrow (0.35 of a key's half-width) and without a sideways shift in
 every typing style, because it is aimed at deliberately; seeded like a letter it took taps inside `l`. A tap redirected to
@@ -3368,7 +3371,7 @@ ordinary case relies on, which would otherwise still report the clip as fresh fo
 
 ### T-06 - Touch-Zone Overlay
 A settings screen and a live, on-keyboard toggle draw a coloured circle at each key's currently-learned
-expected strike point (radius proportional to variance), sourced directly from T-03's model. Doubles as the
+expected strike point, sourced directly from T-03's model; the circle's size and the hollow ring show the seed. Doubles as the
 result view after a typing-style (re-)selection (K-01).
 
 ---
@@ -4658,24 +4661,20 @@ the zones eventually bleed far enough into adjacent keys to *cause* further mist
 already a good starting point, so for most typing styles further learning may not help at all - it may only
 be worthwhile for Both Thumbs, whose seed is flat and unbiased. The existing caps (D-109/D-133/D-231/D-233/
 D-397) bound only the learned mean offset; see `AdaptKey-Progress.md`'s backlog item D-475 for why that is
-not the whole story and for the candidate root-cause fixes.
+not the whole story and for the candidate root-cause fixes. Since D-712 zones no longer grow or shrink by learning.
 
 **The setting** (`d474_touch_learning`, C-26): a switch in the Calibration category directly below the typing
 style entry, default **on** - a keyboard called AdaptKey does not ship its core feature disabled.
 Switched off, `AdaptKeyboardView` simply does not call `OffsetModel.record()` at `ACTION_DOWN`:
 
 - **Nothing is discarded.** The model keeps the seed plus everything learned so far and key resolution
-  (T-01/T-03) uses it exactly as before; the touch-zone overview (§17, T-06) still renders it. The contact-area
-  statistic is recorded through the same call and freezes with it.
+  (T-01/T-03) uses it exactly as before; the touch-zone overview (§17, T-06) still renders it.
 - Choosing a typing style (D-68) still re-seeds, and "Reset calibration" (D-237) still resets to the current
   style's seed - both are independent of this switch. Freezing an already-bled state keeps it bled, so the
   recommended way to test the seed alone is Reset calibration first, then switch learning off.
 - **A-07's undo of a raw-coordinate correction (D-140)** reverses one recorded sample through
-  `OffsetModel.unrecord()`. A tap that was never recorded (learning off, or a T-05-ambiguous tap, which has
-  never been recorded either) now carries `OffsetModel.NOT_RECORDED_WEIGHT`, and `unrecord()` treats that as
-  a no-op - subtracting a sample that was never added would corrupt the mean/variance (and could drop a
-  key's entire entry). Switching the setting mid-word is safe in both directions: a tap keeps the weight it
-  was actually recorded with.
+  `OffsetModel.unrecord()`. A tap that was never recorded (learning off, or a T-05-ambiguous tap) carries no
+  `LearnedTap`, so there is nothing to take back. Switching the setting mid-word is safe in both directions.
 
 ---
 

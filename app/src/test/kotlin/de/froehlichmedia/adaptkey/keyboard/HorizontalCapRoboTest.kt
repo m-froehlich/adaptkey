@@ -5,7 +5,6 @@ package de.froehlichmedia.adaptkey.keyboard
 
 import android.view.View
 import de.froehlichmedia.adaptkey.touch.OffsetModel
-import de.froehlichmedia.adaptkey.touch.PatternSeed
 import de.froehlichmedia.adaptkey.touch.TypingPattern
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -19,7 +18,7 @@ import org.robolectric.annotation.Config
  * generalization - the resolve-time factor functions are private, but
  * [AdaptKeyboardView.glideKeyGeometry] applies the very same per-direction bounds
  * ([AdaptKeyboardView.rightwardOffsetFactorFor] / [AdaptKeyboardView.leftwardOffsetFactorFor] via
- * [OffsetModel.cappedMeanOffset]) to its personal strike points, so the caps are pinned here through
+ * [OffsetModel.cappedOffsetFor]) to its personal strike points, so the caps are pinned here through
  * that public seam: an interior letter's learned sideways drift clamps at the generic 0.3 (D-649's
  * mirror of D-397's vertical generic cap), `m`'s own D-233 pair stays tighter at 0.25, and a row-end
  * key without a neighbour keeps the isotropic 0.5 on the neighbourless side.
@@ -54,7 +53,7 @@ class HorizontalCapRoboTest {
         val halfWidth = halfWidthOf(view, ":g")
 
         val model = OffsetModel()
-        model.restore(mapOf("c:g" to OffsetModel.Stat(count = 50L, weightSum = 50.0, meanDx = 100.0)))
+        model.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:g" to OffsetModel.Stat(50L, offsetX = 2.0, offsetY = 0.0))))
         view.offsetModel = model
 
         val adjusted = view.glideKeyGeometry().centerOf('g')!!
@@ -69,7 +68,7 @@ class HorizontalCapRoboTest {
         val halfWidth = halfWidthOf(view, ":m")
 
         val model = OffsetModel()
-        model.restore(mapOf("c:m" to OffsetModel.Stat(count = 50L, weightSum = 50.0, meanDx = 100.0)))
+        model.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:m" to OffsetModel.Stat(50L, offsetX = 2.0, offsetY = 0.0))))
         view.offsetModel = model
 
         val adjusted = view.glideKeyGeometry().centerOf('m')!!
@@ -84,7 +83,7 @@ class HorizontalCapRoboTest {
         val halfWidth = halfWidthOf(view, ":q")
 
         val model = OffsetModel()
-        model.restore(mapOf("c:q" to OffsetModel.Stat(count = 50L, weightSum = 50.0, meanDx = -100.0)))
+        model.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:q" to OffsetModel.Stat(50L, offsetX = -2.0, offsetY = 0.0))))
         view.offsetModel = model
 
         val adjusted = view.glideKeyGeometry().centerOf('q')!!
@@ -96,7 +95,6 @@ class HorizontalCapRoboTest {
         val view = newView()
         layout(view)
         val model = OffsetModel()
-        model.restore(PatternSeed.seed(TypingPattern.LEFT_INDEX_FINGER, view.seedGeometry(), view.charKeyGeometry()))
         view.typingPattern = TypingPattern.LEFT_INDEX_FINGER
         view.offsetModel = model
         val i = view.charKeyGeometry().first { it.id == "c:i" }

@@ -69,10 +69,8 @@ class AmbiguityBandsTest {
     @Test
     fun `the offset model shifts nearest-letter inference toward the learned mean`() {
         // n learns a systematic leftward offset; its compensated centre moves from 350 toward 300.
-        // D-649: built via restore - a recorded mean is asymptotic under the seed anchor, and this
-        // test pins the inference's use of the learned mean, not the learning curve itself.
         val model = OffsetModel()
-        model.restore(mapOf("c:n" to OffsetModel.Stat(count = 50L, weightSum = 50.0, meanDx = -80.0)))
+        model.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:n" to OffsetModel.Stat(50L, offsetX = -1.6, offsetY = 0.0))))
 
         assertEquals('b', bands.nearestLetter(290f, letters, null))
         assertEquals('n', bands.nearestLetter(290f, letters, model))
@@ -82,9 +80,8 @@ class AmbiguityBandsTest {
     fun `the offset model shifts the lower band by the learned vertical mean`() {
         // b learns a downward offset; the lower-band threshold moves from 237.5 toward 250, so a tap
         // at y = 240 that was space-ambiguous without the model becomes unambiguous with it.
-        // D-649: built via restore for the same reason as the nearest-letter test above.
         val model = OffsetModel()
-        model.restore(mapOf("c:b" to OffsetModel.Stat(count = 50L, weightSum = 50.0, meanDy = 30.0)))
+        model.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:b" to OffsetModel.Stat(50L, offsetX = 0.0, offsetY = 0.6))))
 
         assertEquals(TapAmbiguity.SPACE_AMBIGUOUS, bands.classify("c:b", 250f, 240f, letters, space, null).kind)
         assertEquals(TapAmbiguity.NONE, bands.classify("c:b", 250f, 240f, letters, space, model).kind)

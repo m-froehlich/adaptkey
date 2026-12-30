@@ -132,7 +132,7 @@ class CasusServiceRoboTest {
         owner.getDeclaredField(name).apply { isAccessible = true }.set(service, value)
     }
     
-    private fun call(name: String, vararg args: Any): Any? {
+    private fun call(name: String, vararg args: Any?): Any? {
         return AdaptKeyService::class.java.declaredMethods.single { it.name == name && it.parameterCount == args.size }
             .apply { isAccessible = true }
             .invoke(service, *args)
@@ -150,7 +150,7 @@ class CasusServiceRoboTest {
     private fun type(text: String) {
         for (char in text) {
             val key = if (char == ' ') Key(" ", KeyCode.SPACE) else Key(char.toString(), KeyCode.CHAR, char)
-            call("handleKey", key, 0f, 0f, AmbiguityResult(TapAmbiguity.NONE), 1.0)
+            call("handleKey", key, 0f, 0f, AmbiguityResult(TapAmbiguity.NONE), null)
             // The editor reports every caret position back, also those of our own commits.
             val caret = connection.editable!!.length
             service.onUpdateSelection(0, 0, caret, caret, -1, -1)

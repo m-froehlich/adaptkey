@@ -7,6 +7,7 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
@@ -31,7 +32,6 @@ import android.view.View
 import android.view.ViewConfiguration
 import androidx.annotation.VisibleForTesting
 import kotlin.math.abs
-import kotlin.math.sqrt
 import java.util.Locale
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.diagnostics.DiagnosticLog
@@ -98,14 +98,12 @@ class AdaptKeyboardView @JvmOverloads constructor(
     /**
      * Callback invoked once per resolved tap, on release (carrying the ACTION_DOWN coordinates).
      * 
-     * @param weight D-159: the weight [OffsetModel.record] applied to this tap at ACTION_DOWN time (`1.0`
-     *        when no model was recorded into at all, e.g. an ambiguous T-05 tap) - the caller must retain
-     *        this alongside the coordinates if it may ever need to [OffsetModel.unrecord] this exact
-     *        sample later (D-140), since the weight cannot be re-derived afterwards.
+     * @param learned what [OffsetModel.record] returned for this tap at ACTION_DOWN time, to be kept by a caller that may have
+     *        to [OffsetModel.unrecord] it later (D-140); null when the tap was not learned, e.g. an ambiguous T-05 tap
      */
     fun interface OnKeyListener {
         
-        fun onKey(key: Key, downX: Float, downY: Float, ambiguity: AmbiguityResult, weight: Double)
+        fun onKey(key: Key, downX: Float, downY: Float, ambiguity: AmbiguityResult, learned: OffsetModel.LearnedTap?)
     }
     
     /**
@@ -436,53 +434,38 @@ class AdaptKeyboardView @JvmOverloads constructor(
     /**
      * Personal offset model (T-03); when null the view resolves taps purely geometrically.
      *
-     * D-649: setting it (re-)installs the model's seed anchors from [typingPattern] and the live
-     * geometry - the anchor dilution and the return spring read them from the model itself.
+     * Setting it prepares the model for [typingPattern] and the keys currently shown.
      */
     var offsetModel: OffsetModel? = null
         set(value) {
             field = value
             // D-702: a tap recorded into the previous model must not be taken out of the new one.
             mistapTracker.reset()
-            installSeedAnchors()
+            activateOffsetModel()
         }
 
     /**
-     * D-649: the typing pattern the attached [offsetModel]'s seed anchors are derived from - pushed
-     * by the service (and the calibration screen) alongside the model, since [PatternSeed] is
-     * deterministic from the pattern plus the live key geometry. Changing it (re-)installs the
-     * anchors; the default leaves the spring working against the geometric centre.
+     * D-649: the typing pattern the attached [offsetModel]'s seeds are derived from - pushed by the service (and the
+     * calibration screen) alongside the model, since [PatternSeed] is deterministic from the pattern plus the live key geometry.
      */
     var typingPattern: TypingPattern = TypingPattern.UNKNOWN
         set(value) {
             field = value
-            installSeedAnchors()
+            activateOffsetModel()
         }
 
     /**
-     * D-649: re-derives [offsetModel]'s per-key seed anchors via [OffsetModel.installSeeds]. An empty
-     * geometry (the view is not laid out yet) is a no-op inside the model, so a model attached before
-     * the first layout simply keeps its state until [layoutKeys] re-runs this after building the rects.
+     * Prepares [offsetModel] for the keys currently shown. Only the letters surface (incl. URL and email) learns and has
+     * seeds: the keys of the symbol pages share their ids with the number row and the punctuation keys, but lie elsewhere and
+     * have other sizes (D-712). The seeds cover every key a user deliberately aims for, with the char keys as reference (D-656).
      */
-    private fun installSeedAnchors() {
-        val model = offsetModel ?: return
-        if (surface == InputSurface.LETTERS) {
-            // D-656: on the letters surface (incl. URL/email modes) the seed covers the extended
-            // geometry - every char key plus Backspace and Enter, the keys the likelihood contest
-            // actually runs over that a user deliberately aims for. The reference statistics stay
-            // computed over the CHAR subset, so every existing key's seed is unchanged (M1).
-            model.installSeeds(typingPattern, seedGeometry(), charKeyGeometry())
-            // D-656 M3: a key the persisted model has no stats for (Backspace/Enter on pre-D-656
-            // installs, the apostrophe whose calibration snapshot missed it) gets its pattern seed
-            // retro-filled here - learned keys are never touched, and the fill is what persists
-            // through the service's own save points.
-            model.fillMissingSeedStats(typingPattern, seedGeometry(), charKeyGeometry())
-        } else {
-            // Every other surface keeps the pre-D-656 behaviour exactly: char-key anchors only, no
-            // seed stats - an all-unseeded page contests fairly on equal terms, and nobody has
-            // reported it otherwise.
-            model.installSeeds(typingPattern, charKeyGeometry())
+    private fun activateOffsetModel() {
+        val orientation = when {
+            surface != InputSurface.LETTERS -> null
+            resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE -> OffsetModel.Orientation.LANDSCAPE
+            else -> OffsetModel.Orientation.PORTRAIT
         }
+        offsetModel?.activate(orientation, typingPattern, seedGeometry(), charKeyGeometry())
     }
     
     var shifted: Boolean = false
@@ -977,16 +960,10 @@ class AdaptKeyboardView @JvmOverloads constructor(
     private val ambiguityBands = AmbiguityBands()
     private var pendingAmbiguity = AmbiguityResult(TapAmbiguity.NONE)
     
-    // D-159: the weight OffsetModel.record() applied for this tap at ACTION_DOWN, carried to the listener
-    // on release exactly like pendingAmbiguity above - OffsetModel.NOT_RECORDED_WEIGHT when nothing was
-    // recorded (T-05 ambiguity, learning switched off (D-474), or no model attached), so a later
-    // unrecord() for this tap is a no-op instead of subtracting a sample that was never added.
-    private var pendingRecordWeight = OffsetModel.NOT_RECORDED_WEIGHT
-    
-    // D-516/G-09: the contact area recorded with this tap at ACTION_DOWN (event.size), retained so a
-    // claimed glide stroke can unrecord the exact sample (T-03: a glide is never tap training data) -
-    // unrecord() needs every argument the original record() call used, size included.
-    private var pendingRecordSize = 0f
+    // What OffsetModel.record() returned for this tap at ACTION_DOWN, carried to the listener on release exactly like
+    // pendingAmbiguity above - null when nothing was learned (T-05 ambiguity, learning switched off (D-474), a page that does
+    // not learn, or no model attached), so a later unrecord() for this tap is a no-op.
+    private var pendingLearnedTap: OffsetModel.LearnedTap? = null
     
     private val longPressHandler = Handler(Looper.getMainLooper())
     private var longPressRunnable: Runnable? = null
@@ -1080,8 +1057,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
         val downX: Float,
         val downY: Float,
         val ambiguity: AmbiguityResult,
-        val recordWeight: Double,
-        val recordSize: Float,
+        val learned: OffsetModel.LearnedTap?,
         val downAtMs: Long
     )
     
@@ -1134,8 +1110,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * false for an incognito-effective field (the user's 2026-12-21 call: the wide reading of "no
      * personalized learning" freezes the calibration there too), true everywhere else. Write-only, in
      * the same sense [touchLearningEnabled] is: what the model already holds still drives key resolution
-     * and the raw-coordinate correction (a frozen model is still a usable model), and an unrecorded tap
-     * carries [OffsetModel.NOT_RECORDED_WEIGHT] exactly like a learning-switched-off one already does.
+     * and the raw-coordinate correction (a frozen model is still a usable model).
      */
     var touchLearningFieldAllowed: Boolean = true
     
@@ -1643,10 +1618,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 top += dp(extraSpaceBelowNumberRowDp.toFloat())
             }
         }
-        // D-649: the geometry just changed - re-derive the seed anchors so the return spring and the
-        // T-06 seed marker always work against the current live layout (key-enlargement sliders and
-        // page switches included).
-        installSeedAnchors()
+        // The geometry just changed (page switches and the key-enlargement sliders included), and the seeds depend on it.
+        activateOffsetModel()
     }
     
     /** D-55: total extra vertical spacing added by the number-row / space-row gaps, in pixels. */
@@ -1873,71 +1846,30 @@ class AdaptKeyboardView @JvmOverloads constructor(
     }
     
     /**
-     * D-24: draws the learned touch model over the keys - for every key that has ever recorded a tap
-     * ([OffsetModel.record] runs for any resolved key, not only [KeyCode.CHAR] ones), a translucent ellipse
-     * of the tap spread (per-axis std deviation) centred on the expected strike point (key centre plus the
-     * learned mean offset), with a solid dot at that point.
-     * 
-     * D-109: the centre uses [OffsetModel.cappedMeanOffset], the same bound [OffsetModel]'s own key
-     * resolution applies internally - not the raw, uncapped [OffsetModel.Spread.meanDx]/`meanDy] - so the
-     * visualisation never shows a drift more extreme than what the model will actually do when resolving
-     * a real tap. D-133/D-231/D-233: every one of the four directional bounds is included, for the same
-     * reason.
-     * 
-     * D-236: previously filtered to `key.code == KeyCode.CHAR` only - silently hid Shift/Backspace/Enter/
-     * Space (and the calculator page's `sin`/`deg` [KeyCode.TEXT] keys) even though they are trained exactly
-     * like any other key, which made D-231's/D-233's own Enter/Backspace/`m` drift impossible to actually
-     * see. Removed entirely - [OffsetModel.spreadFor] already returns null for a genuinely untrained (or
-     * unreachable/hidden) key, so no separate filter is needed.
-     *
-     * D-649: where a seed anchor is installed (a pattern was calibrated), a hollow ring marks the seed
-     * strike point, and a tension line connects it to the learned dot while the learned centre sits
-     * beyond [OffsetModel.CENTER_GATE_FRACTION] of the half-size away - the return spring's "Feder",
-     * visible as it pulls a frayed dot back onto its ring.
+     * D-24 / T-06: draws the touch zone of every key: a translucent ellipse of its size, which always comes from the seed
+     * (D-712), around a dot at the expected strike point, and a hollow ring at the seed's strike point (D-649). Both show what
+     * the resolution works with, i.e. with the caps applied (D-109, D-236). Function keys are included. Nothing is drawn
+     * for a key without a seed that has learned nothing yet, nor on pages that do not learn.
      */
     private fun drawTouchModel(canvas: Canvas) {
         val model = offsetModel ?: return
         val minRadius = dp(3f)
         for ((key, rect) in keyRects) {
-            // The untrained guard stays exactly as it was: a key with no stats at all draws nothing.
-            // D-656: seeded keys (now including Backspace/Enter) carry seed stats, so their ellipses
-            // and seed rings appear from the first paint.
-            if (model.spreadFor(key.id) == null) continue
-            val capXLeft = (rect.width() / 2f).toDouble() * (leftwardOffsetFactorFor(key) ?: model.maxOffsetFactor)
-            val capYUp = (rect.height() / 2f).toDouble() * (upwardOffsetFactorFor(key) ?: model.maxOffsetFactor)
-            val capYDown = (rect.height() / 2f).toDouble() * (downwardOffsetFactorFor(key) ?: model.maxOffsetFactor)
-            val capXRight = (rect.width() / 2f).toDouble() * (rightwardOffsetFactorFor(key) ?: model.maxOffsetFactor)
-            val (cappedDx, cappedDy) = model.cappedMeanOffset(key.id, capXLeft, capYUp, capYDown, capXRight)
+            val seed = model.seedFor(key.id)
+            if (seed == null && model.statFor(key.id) == null) continue
+            val (cappedDx, cappedDy) = model.cappedOffsetFor(resolveCandidateFor(key, rect))
             val cx = rect.centerX() + cappedDx.toFloat()
             val cy = rect.centerY() + cappedDy.toFloat()
-            // D-656: the ellipse draws the variance the likelihood actually scores with - floor and
-            // ceiling applied ([OffsetModel.effectiveVariances]) - not the raw m2 state, which an
-            // absorbing neighbour could inflate far beyond anything resolve ever uses.
-            val (varX, varY) = model.effectiveVariances(key.id, rect.width() / 2f, rect.height() / 2f)
-            val rx = maxOf(kotlin.math.sqrt(varX).toFloat(), minRadius)
-            val ry = maxOf(kotlin.math.sqrt(varY).toFloat(), minRadius)
+            val (spreadX, spreadY) = model.spreadFor(key.id, rect.width() / 2f, rect.height() / 2f)
+            val rx = maxOf(spreadX.toFloat(), minRadius)
+            val ry = maxOf(spreadY.toFloat(), minRadius)
             val oval = scratchRect
             oval.set(cx - rx, cy - ry, cx + rx, cy + ry)
             canvas.drawOval(oval, touchModelFillPaint)
             canvas.drawOval(oval, touchModelStrokePaint)
             canvas.drawCircle(cx, cy, dp2_5Px, touchModelDotPaint)
-            // D-649: the seed marker - a hollow ring at the seed strike point (centre + the seed's own
-            // mean), drawn only where a seed is actually installed (a pattern was calibrated; an
-            // UNKNOWN pattern has no prior to compare against). While the learned centre sits beyond
-            // the spring gate away from the seed, a tension line connects the dot to the ring - the
-            // Feder drawn literally - so the device round can watch a frayed zone's dot travel back
-            // onto its ring as the return spring heals it.
-            val seed = model.seedFor(key.id)
             if (seed != null) {
-                val sx = rect.centerX() + seed.meanDx.toFloat()
-                val sy = rect.centerY() + seed.meanDy.toFloat()
-                val tensionX = (cappedDx - seed.meanDx) / (rect.width() / 2f).toDouble()
-                val tensionY = (cappedDy - seed.meanDy) / (rect.height() / 2f).toDouble()
-                val tension = kotlin.math.sqrt(tensionX * tensionX + tensionY * tensionY)
-                if (tension > OffsetModel.CENTER_GATE_FRACTION) {
-                    canvas.drawLine(cx, cy, sx, sy, touchModelSeedPaint)
-                }
-                canvas.drawCircle(sx, sy, dp(4f), touchModelSeedPaint)
+                canvas.drawCircle(rect.centerX() + seed.meanDx.toFloat(), rect.centerY() + seed.meanDy.toFloat(), dp(4f), touchModelSeedPaint)
             }
         }
     }
@@ -2138,8 +2070,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 beginPress(
                     event.getPointerId(event.actionIndex),
                     event.x,
-                    event.y,
-                    event.size
+                    event.y
                 )
                 // D-540: THE fix for the broken-build round (§549-§552) - §546's beginPress extraction
                 // dropped the explicit `return true` the inline DOWN body always ended with, so this
@@ -2199,24 +2130,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
                         logGlide("claimed: ${glideController.strokeSummary()}")
                         // T-03: the ACTION_DOWN tap this stroke began as was recorded into the offset
                         // model - a claimed glide is not a tap and must never train it (plan §3).
-                        // unrecord() is the exact algebraic inverse and needs the original record()
-                        // arguments, all of which this view still holds; it no-ops on the
-                        // NOT_RECORDED sentinel (ambiguous taps, D-474-off).
-                        pressedKey?.let { key ->
-                            val rect = pressedKeyRect
-                            if (rect != null && pendingRecordWeight != OffsetModel.NOT_RECORDED_WEIGHT) {
-                                offsetModel?.unrecord(
-                                    key.id,
-                                    rect.centerX(),
-                                    rect.centerY(),
-                                    downX,
-                                    downY,
-                                    pendingRecordWeight,
-                                    pendingRecordSize
-                                )
-                            }
-                        }
-                        pendingRecordWeight = OffsetModel.NOT_RECORDED_WEIGHT
+                        offsetModel?.unrecord(pendingLearnedTap)
+                        pendingLearnedTap = null
                         pressedKey = null
                         pressedKeyRect = null
                         onGlideListener?.onGlideStrokeStarted()
@@ -2357,8 +2272,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
                         beginPress(
                             event.getPointerId(event.actionIndex),
                             event.getX(event.actionIndex),
-                            event.getY(event.actionIndex),
-                            event.getSize(event.actionIndex)
+                            event.getY(event.actionIndex)
                         )
                     } else {
                         logTouch(
@@ -2420,9 +2334,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
                         val tapX = downX
                         val tapY = downY
                         val ambiguity = pendingAmbiguity
-                        val weight = pendingRecordWeight
+                        val learned = pendingLearnedTap
                         forgetCorrectedMistap(key)
-                        longPressHandler.post { onKeyListener?.onKey(key, tapX, tapY, ambiguity, weight) }
+                        longPressHandler.post { onKeyListener?.onKey(key, tapX, tapY, ambiguity, learned) }
                     } else if (key != null) {
                         logTouch(
                             "dropTap: reason=pointer_up_over_stream key=${key.id} " +
@@ -2547,14 +2461,14 @@ class AdaptKeyboardView @JvmOverloads constructor(
                         // Handler message posted afterwards (including this one), so the flashed frame is
                         // always drawn first regardless of how long handleKey() takes downstream. Everything
                         // the listener needs is captured into locals now, before posting - downX/downY/
-                        // pendingAmbiguity/pendingRecordWeight are view fields the very next ACTION_DOWN
+                        // pendingAmbiguity/pendingLearnedTap are view fields the very next ACTION_DOWN
                         // could already have overwritten by the time this runs.
                         val tapX = downX
                         val tapY = downY
                         val ambiguity = pendingAmbiguity
-                        val weight = pendingRecordWeight
+                        val learned = pendingLearnedTap
                         forgetCorrectedMistap(key)
-                        longPressHandler.post { onKeyListener?.onKey(key, tapX, tapY, ambiguity, weight) }
+                        longPressHandler.post { onKeyListener?.onKey(key, tapX, tapY, ambiguity, learned) }
                     } else {
                         // D-07 restored (D-631): a release whose press repeated acts on nothing beyond the
                         // ticks' own deletions - the exact suppression the gate's dead backspaceRepeated
@@ -2600,14 +2514,13 @@ class AdaptKeyboardView @JvmOverloads constructor(
             mistapTracker.onBackspaceTap()
             return
         }
-        val rect = keyRects.firstOrNull { it.first.id == key.id }?.second
-        if (key.code != KeyCode.CHAR || rect == null) {
+        if (key.code != KeyCode.CHAR) {
             return
         }
-        val tap = MistapCorrectionTracker.Tap(key.id, rect.centerX(), rect.centerY(), downX, downY, pendingRecordWeight, pendingRecordSize)
+        val tap = MistapCorrectionTracker.Tap(key.id, pendingLearnedTap)
         val mistap = mistapTracker.onCharTap(tap, pressDownAtMs, ::areNeighbours) ?: return
-        offsetModel?.unrecord(mistap.id, mistap.centerX, mistap.centerY, mistap.x, mistap.y, mistap.weight, mistap.size)
-        logTouch("mistapForgotten: key=${mistap.id} correctedTo=${key.id} weight=${mistap.weight}")
+        offsetModel?.unrecord(mistap.learned)
+        logTouch("mistapForgotten: key=${mistap.id} correctedTo=${key.id} wasLearned=${mistap.learned != null}")
     }
     
     /** Whether the keys with the ids [first] and [second] touch each other, diagonally included. */
@@ -2662,9 +2575,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
             val tapX = downX
             val tapY = downY
             val ambiguity = pendingAmbiguity
-            val weight = pendingRecordWeight
+            val learned = pendingLearnedTap
             forgetCorrectedMistap(key)
-            longPressHandler.post { onKeyListener?.onKey(key, tapX, tapY, ambiguity, weight) }
+            longPressHandler.post { onKeyListener?.onKey(key, tapX, tapY, ambiguity, learned) }
         }
     }
     
@@ -2715,9 +2628,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * @param pointerId the touch stream this press belongs to
      * @param x the initial contact point (T-01: the authoritative tap coordinate)
      * @param y the initial contact point
-     * @param contactSize the contact area (T-04), fed to the personal offset model
      */
-    private fun beginPress(pointerId: Int, x: Float, y: Float, contactSize: Float) {
+    private fun beginPress(pointerId: Int, x: Float, y: Float) {
         // D-495: the stream is tracked before anything else, so even an unclaimed DOWN (no key
         // resolved below) can never leave the previous stream's identity behind.
         touchTracker.onDown(pointerId)
@@ -2765,7 +2677,6 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // before recording (D-109) so an ambiguous tap never trains the resolved key's model below.
         pendingAmbiguity = ambiguityBands.classify(key.id, x, y, bottomLetterBoxes(), spaceBox(), offsetModel)
         // T-03: feed the confirmed tap back into the personal offset model.
-        // contactSize (T-04) lets the model track contact area for typing-pattern detection.
         // D-109: never for an ambiguous tap (T-05) - it might genuinely have meant the *other* key
         // (space vs. a bottom-row letter, or vice versa), so training the resolved key on it risks
         // reinforcing exactly the wrong lesson; this is what drove the reported bottom-row-into-space
@@ -2773,21 +2684,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // D-474: nor while the user has switched touch-zone learning off.
         // D-669: nor while the focused field is incognito-effective (the per-field freeze).
         // D-702: nor for a tap the sticky zone took from a neighbour key.
-        pendingRecordSize = contactSize
-        pendingRecordWeight = if (touchLearningEnabled && touchLearningFieldAllowed && pendingAmbiguity.kind == TapAmbiguity.NONE && resolved.redirectedFrom == null) {
-            offsetModel?.record(
-                key.id,
-                rect.centerX(),
-                rect.centerY(),
-                x,
-                y,
-                contactSize,
-                rect.width() / 2f,
-                rect.height() / 2f
-            ) ?: OffsetModel.NOT_RECORDED_WEIGHT
-        } else {
-            OffsetModel.NOT_RECORDED_WEIGHT
-        }
+        val mayLearn = touchLearningEnabled && touchLearningFieldAllowed && pendingAmbiguity.kind == TapAmbiguity.NONE && resolved.redirectedFrom == null
+        pendingLearnedTap = if (mayLearn) offsetModel?.record(resolveCandidateFor(key, rect), x, y) else null
         // D-243: every raw ACTION_DOWN, resolved or ambiguous alike - lets the user see exactly
         // where a tap actually landed relative to the key it resolved to (e.g. a chronically missed
         // space bar) directly from the in-app log (Settings -> Diagnostics), no PC/`adb` needed.
@@ -2840,8 +2738,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 downX = downX,
                 downY = downY,
                 ambiguity = pendingAmbiguity,
-                recordWeight = pendingRecordWeight,
-                recordSize = pendingRecordSize,
+                learned = pendingLearnedTap,
                 downAtMs = pressDownAtMs
             )
         }
@@ -2865,7 +2762,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
         parkedPress = null
         flash(parked.key)
         longPressHandler.post {
-            onKeyListener?.onKey(parked.key, parked.downX, parked.downY, parked.ambiguity, parked.recordWeight)
+            onKeyListener?.onKey(parked.key, parked.downX, parked.downY, parked.ambiguity, parked.learned)
         }
     }
     
@@ -3077,7 +2974,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 // gesture entry and excluded via cursorControlArmingTouchActive). Such a touch was a
                 // slow tap the arm deadline stole from under it - it commits the ordinary Space the
                 // user meant and ends the mode, instead of leaving a stolen, silently swallowed space
-                // behind. pendingAmbiguity/pendingRecordWeight belong to exactly this arming touch's
+                // behind. pendingAmbiguity/pendingLearnedTap belong to exactly this arming touch's
                 // ACTION_DOWN, so the commit carries the same data an ordinary space tap would.
                 if (cursorControlStage == CursorControlGesture.Stage.CURSOR &&
                     cursorControlArmingTouchActive &&
@@ -3090,8 +2987,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
                         val tapX = downX
                         val tapY = downY
                         val ambiguity = pendingAmbiguity
-                        val weight = pendingRecordWeight
-                        longPressHandler.post { onKeyListener?.onKey(spaceKey, tapX, tapY, ambiguity, weight) }
+                        val learned = pendingLearnedTap
+                        longPressHandler.post { onKeyListener?.onKey(spaceKey, tapX, tapY, ambiguity, learned) }
                     }
                     return true
                 }
@@ -3671,28 +3568,24 @@ class AdaptKeyboardView @JvmOverloads constructor(
         if (!DiagnosticLog.active) {
             return
         }
-        logTouch("touchModel: pattern=$typingPattern surface=$surface width=$width height=$height")
+        logTouch("touchModel: pattern=$typingPattern surface=$surface orientation=${model.orientation} width=$width height=$height")
         for ((key, rect) in keyRects) {
-            val stat = model.statFor(key.id) ?: continue
-            val halfWidth = rect.width() / 2.0
-            val halfHeight = rect.height() / 2.0
-            val candidate = resolveCandidateFor(key, rect)
-            val usedX = stat.meanDx.coerceIn(
-                -halfWidth * (candidate.maxLeftwardOffsetFactor ?: model.maxOffsetFactor),
-                halfWidth * (candidate.maxRightwardOffsetFactor ?: model.maxOffsetFactor)
-            )
-            val usedY = stat.meanDy.coerceIn(
-                -halfHeight * (candidate.maxUpwardOffsetFactor ?: model.maxOffsetFactor),
-                halfHeight * (candidate.maxDownwardOffsetFactor ?: model.maxOffsetFactor)
-            )
             val seed = model.seedFor(key.id)
-            val (varX, varY) = model.effectiveVariances(key.id, rect.width() / 2f, rect.height() / 2f)
+            val stat = model.statFor(key.id)
+            if (seed == null && stat == null) {
+                continue
+            }
+            val halfWidth = rect.width() / 2f
+            val halfHeight = rect.height() / 2f
+            val (rawX, rawY) = model.offsetFor(key.id, halfWidth, halfHeight)
+            val (usedX, usedY) = model.cappedOffsetFor(resolveCandidateFor(key, rect))
+            val (spreadX, spreadY) = model.spreadFor(key.id, halfWidth, halfHeight)
             logTouch(
-                "touchModel: key=${key.id} taps=${stat.count} " +
-                    "raw=${fractions(stat.meanDx / halfWidth, stat.meanDy / halfHeight)} " +
+                "touchModel: key=${key.id} taps=${stat?.count ?: 0} " +
+                    "raw=${fractions(rawX / halfWidth, rawY / halfHeight)} " +
                     "used=${fractions(usedX / halfWidth, usedY / halfHeight)} " +
                     "seed=${seed?.let { fractions(it.meanDx / halfWidth, it.meanDy / halfHeight) } ?: "none"} " +
-                    "spread=${fractions(sqrt(varX) / halfWidth, sqrt(varY) / halfHeight)}"
+                    "spread=${fractions(spreadX / halfWidth, spreadY / halfHeight)}"
             )
         }
     }
@@ -3996,7 +3889,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
      *
      * D-542 (the R3-calibration finding): the centres are the PERSONAL strike points - the
      * geometric centre plus the learned T-03 mean offset, capped by the exact same bounds the tap
-     * resolution and the touch-zone visualisation use ([OffsetModel.cappedMeanOffset] with the
+     * resolution and the touch-zone visualisation use ([OffsetModel.cappedOffsetFor] with the
      * per-direction offset factors). A real thumb strikes keys consistently OFF their geometric
      * centres (the user's own ~50 px up-right bias made every point of a 415 px stroke miss the
      * 46.75 px passing radius - `distinctKeys=0`, no claim, nothing typed), so the stroke must be
@@ -4015,11 +3908,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 val cy = rect.centerY().toDouble()
                 geometric[c] = GlidePoint(cx, cy)
                 if (model != null) {
-                    val capXLeft = (rect.width() / 2f).toDouble() * (leftwardOffsetFactorFor(key) ?: model.maxOffsetFactor)
-                    val capYUp = (rect.height() / 2f).toDouble() * (upwardOffsetFactorFor(key) ?: model.maxOffsetFactor)
-                    val capYDown = (rect.height() / 2f).toDouble() * (downwardOffsetFactorFor(key) ?: model.maxOffsetFactor)
-                    val capXRight = (rect.width() / 2f).toDouble() * (rightwardOffsetFactorFor(key) ?: model.maxOffsetFactor)
-                    val (dx, dy) = model.cappedMeanOffset(key.id, capXLeft, capYUp, capYDown, capXRight)
+                    val (dx, dy) = model.cappedOffsetFor(resolveCandidateFor(key, rect))
                     adjusted[c] = GlidePoint(cx + dx, cy + dy)
                 } else {
                     adjusted[c] = GlidePoint(cx, cy)

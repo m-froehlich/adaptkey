@@ -6,7 +6,6 @@ package de.froehlichmedia.adaptkey.keyboard
 import android.view.View
 import de.froehlichmedia.adaptkey.diagnostics.DiagnosticLog
 import de.froehlichmedia.adaptkey.touch.OffsetModel
-import de.froehlichmedia.adaptkey.touch.PatternSeed
 import de.froehlichmedia.adaptkey.touch.TypingPattern
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -32,11 +31,10 @@ class TouchModelLogRoboTest {
             View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
         )
         view.layout(0, 0, 1080, view.measuredHeight)
-        val g = view.charKeyGeometry().first { it.id == "c:g" }
-        val stats = PatternSeed.seed(TypingPattern.LEFT_INDEX_FINGER, view.seedGeometry(), view.charKeyGeometry()).toMutableMap()
-        stats["c:g"] = OffsetModel.Stat(count = 50L, meanDx = -0.8 * g.halfWidth, meanDy = 0.1 * g.halfHeight)
         view.typingPattern = TypingPattern.LEFT_INDEX_FINGER
-        view.offsetModel = OffsetModel().apply { restore(stats) }
+        view.offsetModel = OffsetModel().apply {
+            restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:g" to OffsetModel.Stat(50L, offsetX = -0.8, offsetY = 0.1))))
+        }
         DiagnosticLog.enabled = true
     }
 
@@ -54,7 +52,8 @@ class TouchModelLogRoboTest {
         val line = lines().single { "key=c:g " in it }
         assertTrue(line, "taps=50 raw=-0.800/0.100 used=-0.300/0.100 " in line)
         assertTrue(line, "seed=none" !in line)
-        assertTrue(lines().first().contains("pattern=LEFT_INDEX_FINGER surface=LETTERS"))
+        assertTrue("a key that learned nothing stands on its seed", lines().any { "key=c:h taps=0 " in it })
+        assertTrue(lines().first().contains("pattern=LEFT_INDEX_FINGER surface=LETTERS orientation=PORTRAIT"))
     }
 
     @Test
