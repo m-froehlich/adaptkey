@@ -16,6 +16,8 @@
     ],
     "calibrate": {
         "wordfreq": "sh",
+        "layout": "qwertz",
+        "safe_from": 15,
         "max_raise": 10
     },
     "unspecified": [

@@ -1119,10 +1119,11 @@ class LanguageRulesTest {
     fun `the mini-LLM brakes autocorrect only where it has been measured to help`() {
         fun with(lead: Float?): Set<Language> = Language.entries.filter { LanguageRulesRegistry.rulesFor(it).llmBrakeLead() == lead }.toSet()
         assertEquals(setOf(Language.DANISH, Language.SLOVAK, Language.SERBIAN, Language.LATVIAN, Language.LITHUANIAN, Language.SLOVENIAN), with(2f))
+        assertEquals(setOf(Language.CROATIAN), with(3f))
         assertEquals(
             setOf(Language.ESTONIAN, Language.UZBEK, Language.TAGALOG, Language.SWAHILI, Language.MALAY, Language.BOSNIAN, Language.UNKNOWN),
             with(null)
         )
-        assertEquals(Language.entries.size - 13, with(4f).size)
+        assertEquals(Language.entries.size - 14, with(4f).size)
     }
 }

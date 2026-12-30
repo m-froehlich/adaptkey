@@ -47,6 +47,7 @@ object LayoutRegistry {
     private val KINDS: Map<Language, LayoutKind> = mapOf(
         Language.GERMAN to LayoutKind.LATIN_QWERTZ,
         Language.SLOVENIAN to LayoutKind.LATIN_QWERTZ,
+        Language.CROATIAN to LayoutKind.LATIN_QWERTZ,
         Language.FRENCH to LayoutKind.LATIN_AZERTY,
         Language.AZERBAIJANI to LayoutKind.LATIN_AZERBAIJANI,
         Language.GREEK to LayoutKind.GREEK,

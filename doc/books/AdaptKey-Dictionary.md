@@ -275,3 +275,13 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
 - **Lesson:** a gap in the vocabulary shows in the number of right words that autocorrect changes. It stood in the table of D-697 (99 for Croatian), but was only
   taken for a sign of a small dictionary.
 - **Not checked by a speaker.**
+
+### 2026-12-30 — Croatian adjusted to QWERTZ, version 77 (D-706)
+- **Why:** the app now shows Croatian on QWERTZ. There `z` lies beside `t`, `g`, `h` and `u`, and autocorrect would have silently turned "koza" (goat) into "koja".
+- **Changed:** the frequencies of 511 words; no word came or went. `calibrate` in `hr/forms_config.json` has the layout and, as for Slovenian, `safe_from` 15:
+  words from that frequency on are no longer replaced by a more frequent neighbour. Pairs at risk from frequency 15 on: 701 before, 200 now (names and very short words).
+- **Measured on QWERTZ,** two samples, the same slips: corrected rightly 469 and 444 before, 469 and 445 now; wrongly 85 and 73 before, 85 and 74 now. Known words
+  autocorrect changes: 7 and 9 before, 4 and 6 now.
+- **Mini-LLM:** the brake was measured again on QWERTZ, since the slips are different ones there. With lead 4 it lost 11, 20, 19 and 19 of 400 good corrections,
+  together 4.3 % (limit 4 %), with lead 3 only 2.8 %. So Croatian now has lead 3; it still keeps 30 of 47 right words instead of 35. Glide with lead 6: 25/17 and
+  23/14, still off. The case question does not depend on the layout.

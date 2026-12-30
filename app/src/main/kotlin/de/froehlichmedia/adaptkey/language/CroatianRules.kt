@@ -46,5 +46,5 @@ object CroatianRules : LanguageRules {
     
     private val CASE_PROBE = CaseProbe(nouns = listOf("prijatelj", "knjiga"), adjective = "nov", keepsOtherForms = true)
     
-    override fun llmBrakeLead(): Float = 4f
+    override fun llmBrakeLead(): Float = 3f
 }

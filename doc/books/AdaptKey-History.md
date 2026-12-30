@@ -36971,3 +36971,13 @@ und keine Prüfung schlug an, weil jedes Bruchstück wie ein Wort aussah.
 
 **Umsetzung:** Beide Wörterbücher sind nach dem Verfahren des slowenischen neu gebaut. Dadurch kommen auch viele andere fehlende Wörter hinzu; die Autokorrektur
 verändert nur noch ein Viertel bis gut ein Drittel so viele richtige Wörter wie vorher. Zahlen stehen in `AdaptKey-Dictionary.md`.
+
+## §727 - D-706: Kroatisch auf QWERTZ (1.6.40)
+
+**Anlass:** Nutzerwunsch vom 2026-12-30. In Kroatien ist QWERTZ üblich, die App zeigte bisher QWERTY.
+
+**Umsetzung:** Ein Eintrag in `LayoutRegistry`. Nachbartasten, Glide und `TokenRepair` leiten sich daraus ab. Weil das Wörterbuch auf die Nachbarn von QWERTY
+abgestimmt war, sind die Häufigkeiten von 511 Wörtern angepasst (Paket 77), und die Bremse des Mini-LLM hat Vorsprung 3 statt 4. Messwerte stehen in
+`AdaptKey-Dictionary.md`.
+
+**Unverändert:** Ohne ausdrücklichen Sprachwechsel bestimmt weiter die Systemsprache das Layout (D-400, D-615).

@@ -845,4 +845,6 @@ Conventions:
 
 | D-705 | Croatian and Bosnian Words with C | the script that counted the words of the Croatian and Bosnian Wikipedia skipped the letter "c", so both packs lacked nearly all words with it and had fragments such as "rkva"; both dictionaries are rebuilt from a lexicon with corpus counts, as for Slovenian | ← Found while building the Slovenian pack, 2026-12-29 |
 
-**Next free number: D-706.** (Highest assigned: D-705.)
+| D-706 | Croatian on QWERTZ | Croatian gets the QWERTZ layout, the standard of the country; the frequencies of its dictionary are adjusted to the new neighbours of `z`, so that words such as "koza" are not silently replaced | ← User request 2026-12-30 |
+
+**Next free number: D-707.** (Highest assigned: D-706.)

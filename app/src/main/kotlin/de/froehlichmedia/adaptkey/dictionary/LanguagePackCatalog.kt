@@ -2659,7 +2659,8 @@ object LanguagePackCatalog {
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-705: rebuilt, since nearly all words with "c" were missing, see `AdaptKey-Dictionary.md`.
-            version = 76,
+            // D-706: frequencies adjusted to the QWERTZ neighbours, see `AdaptKey-Dictionary.md`.
+            version = 77,
             quality = 30,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),

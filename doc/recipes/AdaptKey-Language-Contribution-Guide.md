@@ -37,7 +37,8 @@ This split matters for how much work adding your language actually is:
   like Turkish may warrant one too. Do not assume QWERTY is good enough for these without checking what
   users of that language actually expect; building a new *geometry* (still Latin letters, different physical
   arrangement) is real work but the same *kind* of work as English/German's existing QWERTY/QWERTZ split -
-  see §5.
+  see §5. If an existing layout fits (German, Slovenian and Croatian use QWERTZ), one line in `LayoutRegistry` is enough, but set the same
+  `layout` under `calibrate` in `<code>/forms_config.json`: the frequencies depend on the neighbouring keys (D-706).
 - If your language uses a **genuinely different alphabet** (Cyrillic, Arabic, Han, ...), you additionally
   need a new compiled layout, mirroring `GreekLayout.kt` - see §5. This is real work and needs an app
   release; skip straight to §3 if this does not apply to you.
