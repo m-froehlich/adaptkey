@@ -37026,3 +37026,18 @@ der Einstellungen bekommt einen eigenen, ausführlicheren Text.
 
 **Zusage nur über AdaptKey:** Die Download-App kann eine fremde sein. Statt "holt nur die gewünschte Datei" steht dort deshalb, was AdaptKey
 weitergibt: nur die Adresse der Datei.
+
+## §732 - D-711: Kernmerkmale in allen Sprachpaketen (1.6.47)
+
+**Anlass (Nutzer, 2026-12-30):** Trotz neuer Zählweise standen alle Pakete außer Deutsch weiter auf "Basis". Grund: Neun Kernmerkmale waren nie
+geprüft, und eines davon, die Pflege, kann ein neues Paket gar nicht haben.
+
+**Entscheidung des Nutzers:** Pflege ist Feinschliff und entscheidet nie über "Basis". Alles andere wird in allen Sprachen geprüft und nachgeholt.
+
+**Umsetzung:** Ein Werkzeug für alle Sprachen (`core_round.py`) statt Handarbeit je Paket. Rund 343.000 Fremdwörter und Bruchstücke sind weg, rund 650.000 Wörter
+haben jetzt die richtige Wortart, dazu kommen Alltagswörter und Chat-Wortpaare für 31 Sprachen. Alle 31 Pakete und das eingebaute Englisch haben
+neue Versionen. Damit zeigt kein Paket mehr "Basis"; der Hinweis kommt wieder, sobald Deutsch ein neues Kernmerkmal bekommt. Zahlen und Grenzen in
+`AdaptKey-Dictionary.md`.
+
+**Verworfen:** seltene Wörter in jedem Fall vor der Autokorrektur zu schützen wie im Deutschen. Ist das Nachbarwort über 2.000-mal so häufig, ist es fast immer
+ein Vertipper.

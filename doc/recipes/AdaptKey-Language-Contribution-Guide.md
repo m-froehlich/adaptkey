@@ -411,7 +411,8 @@ tracker and audits that every round booked what it shipped.
    the yield differences (native edition vs fallback, paradigm caps) live in each class's
    documentation below, not in the cells. Ties between differently-improved packs are accepted by
    design.
-5. **The `core` column and the base-notice calibration (D-600).** The `core` column (`y`/`-`,
+5. **The `core` column and the base-notice calibration (D-600).** Maintenance (Q07) is no core class since D-711: it only comes with
+   time, so it must not keep a good pack at "basic". The `core` column (`y`/`-`,
    behind `weight`) marks the classes that define **typing behaviour** - the base-notice
    expectation of plan `pack-quality-tier.md`. A language shows the base-quality notice while it
    lacks a core class that **German (the reference) has booked**; German itself can never show the
@@ -438,6 +439,12 @@ Each class below is the "how" its ledger row deliberately omits: what the class 
 to a language, what review/gate discipline is mandatory, and the round(s) that serve as the
 reference implementation. Run `python dictionaries/quality_score.py` after every booking.
 
+**Core classes with one tool (D-711):** `core_sources.py <code>` collects what every source knows about each word, `core_round.py <code>`
+brings a dictionary to the level of Q01, Q02, Q08, Q10, Q11, Q12, Q14 and Q17, and `core_round.py <code> --check` measures them; all
+numbers have to be 0 (Q17: at most 0.1 %). `--review` shows what would go. By hand you write two files: `core_words.tsv` (everyday words
+with a band, and decisions about single words) and `core_pairs.tsv` (what follows a word in a chat). `language_round.py` runs the round at
+its end. What went as noise is in `core_removed.tsv`; the gate refuses it. The sections below say what the classes mean.
+
 #### Q01 — Wikipedia/extraction noise sweep (weight 3)
 Post-build cleanup of extraction noise that survived the initial build: tokeniser artefacts
 (mojibake, entity fragments like `nbsp`/`amp` when not covered by Q09's denylist, LaTeX-command
@@ -448,6 +455,10 @@ candidate individually with real linguistic judgement before removing, log `git 
 round. Reference implementations: de (D-306, D-402, D-504's `clean_dict.py`), el (D-425/D-426),
 en (D-568/D-569/D-570/D-576). A pack that has none of this noise books it after a check of the same classes.
 
+D-711 for all other languages: noise is a word that no source knows, that has no name tag, and that is ten times more frequent in English,
+German, French, Spanish or Italian than in the language itself, has a letter the language does not use, or is a scrap of up to three
+letters. Foreign names get their tag instead.
+
 #### Q02 — POS/homograph retagging campaign (weight 3)
 Systematic re-tagging of *existing* rows: noun/verb homographs (D-368's weak-verb-infinitive
 hypothesis scan, worked band by band down to the noise floor, ~1.4-2.2% hit rate), verb-in-OTHER
@@ -457,6 +468,9 @@ Method: mechanical candidate scan -> per-candidate review -> retag -> pin the ta
 in the gate/evaluation tests. The scan hypothesis must be verified against real data before writing
 anything (D-368 round 3's 10,013 mechanical hits were mostly dative plurals - a grammar property,
 not frequency-dependent).
+
+D-711 for all other languages: a word with the tag OTHER only gets the categories the sources give it, and noun, verb and adjective tags no
+source confirms go. Then `repair_links.py` ties the words to their families.
 
 #### Q03 — Lemma linking + real POS foundation (weight 4)
 The pack's first real grammatical foundation: native Wiktionary edition (kaikki.org, the mandatory
@@ -525,6 +539,8 @@ as a word character (D-544) to be meaningful; chip-first expectation (INDEL cost
 bar high - §575), pin a representative contraction in the evaluation test, gate gains a
 contraction-coverage floor.
 
+Most languages write no contractions; there the cell is "n". Romanian has them with a hyphen ("s-a", "m-am"), and they count (D-711).
+
 #### Q09 — Markup-artifact sweep + typeability + gate denylist (weight 3)
 `quality_gate.py`'s language-neutral hardening plus the sweep it enables: denylist the markup
 class (`nbsp`, entity fragments, GT/Lt/ndash/mdash/amp), add the typeability check (no spaces or
@@ -544,6 +560,9 @@ pairs, keep only the curated blacklist; invariant: zero silent autocorrect pairs
 blacklist, pinned in the evaluation test. Reference: en's D-573 (780 raises, 134 removals); de's
 D-586 (521 raises, 112 removals, the invariant lives in the gate's de cut with the curated set
 mirrored literally and pinned as exact equality on the Kotlin side).
+
+D-711 for all other languages: words are lifted to 1/75 of their neighbour as well, except where the neighbour is more than 2,000 times as
+frequent, or the word has one or two letters. There a slip of the finger is much more likely than the word, so the correction is right.
 
 #### Q11 — Bigram hygiene/revision (weight 3)
 Post-build bigram repair: orphaned rows (prev/next word absent from dict.tsv - split the genuine
@@ -598,6 +617,9 @@ Reference implementation - D-584 (de, en; the numbers below are de's, en ran the
    sibling `bigram.tsv` sits next to the dict under review (orphan rows 0, non-alpha keys 0,
    foreign-leakage 0) - see the gate header's D-584 paragraph.
 
+D-711 for all other languages: `core_pairs.tsv` has the everyday pairs. `build_pack.py` puts them among the first 12 continuations, in turn
+with the most frequent ones of the corpus, and stops if one would not be shown.
+
 #### Q12 — Colloquial register floors round (weight 5)
 The messaging-register round: a curated floors catalogue (~300-600 entries, documented rank list
 per D-571's pattern) for greetings/particles/colloquialisms the encyclopedic corpus starves
@@ -618,6 +640,9 @@ rank 0 (junk-chip fallback) -> rank 1, `thx` 2 -> 1 ahead of the fuzzy giant `th
 `realy` silent flip healed `real` -> `really` - the lift itself fixed a wrong-word silent
 correction; the promoted gate floors are COLLOQUIAL_FLOORS in the en cut).
 
+D-711 for all other languages: about 220 to 320 words per language in `core_words.tsv`. The bands follow the language's own frequencies: A is
+at least the frequency of the word of rank 300, B 1,000, C 3,000, D 8,000. The lists were written without native speakers.
+
 #### Q13 — Hints refinement (weight 1)
 `hints.tsv` post-build refinement: the D-513 union-merge delta (drop stale German-derived symbols,
 keep every language's own letters verbatim), D-497's multi-variant hints (a letter's second real
@@ -632,6 +657,9 @@ genuine blocker rows on both sides (D-567's `mut`/`Dur`/`muts`, `Dur` 501 -> 100
 legitimate rare-word remainder (`dictionaries/en/veto_victims_whitelist.txt`), and let the
 code-side frequency threshold (D-587) handle what data cannot. Both sides book (de and en booked
 the same round).
+
+D-711: since the threshold of D-587 rare English words do no harm any more. What was left in the English dictionary were pieces of cut
+contractions ("didn") and formula code ("sqrt"); they are removed, and `core_round.py --check` names new ones for each language.
 
 #### Q15 / Q16 — Language-specific narrow-scope rows (weights as booked)
 The ledger allows rows that apply to exactly one language (pt's rule-based plural generator
@@ -662,6 +690,8 @@ failure. (6) A language with no minted tail (less than 0.1 % of all words) books
 freq-1 remainder, 649 of them ADJECTIVE - a different, D-568..D-576-pruned class, not this one).
 Reference: de's D-589 (5,363 rows out, 9 keepers lifted, 189,586 -> 184,223 rows; paired with
 D-590).
+
+D-711: what counts is the tail nobody knows. Rare verb forms that a source or a text confirms stay, German has them back since D-688.
 
 #### Q18 — Plain-NOUN proper-name/brand purge (weight 4)
 The residue class D-504 could not see: capitalized rows tagged plain NOUN (no PROPER_NOUN tag). de's

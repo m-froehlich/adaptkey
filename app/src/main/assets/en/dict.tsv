@@ -610,7 +610,6 @@ head	5106	NOUN,VERB
 elements	5084	NOUN,VERB	element
 education	5083	NOUN,OTHER
 Royal	5077	NOUN,OTHER
-frac	5060	NOUN,VERB
 followed	5041	VERB	follow
 computer	5040	NOUN,VERB
 clear	5025	NOUN,VERB,ADJECTIVE
@@ -3228,7 +3227,6 @@ keeps	957	NOUN,VERB	keep
 aspect	956	NOUN,VERB
 siege	956	NOUN,VERB
 salt	955	NOUN,VERB
-sqrt	954	OTHER
 consistent	954	NOUN,OTHER
 plate	954	NOUN,VERB
 mainland	953	NOUN,OTHER
@@ -5219,7 +5217,6 @@ Stuart	515	NOUN,PROPER_NOUN,OTHER
 Commissioner	515	NOUN,OTHER
 aligned	515	VERB	align
 relativity	515	NOUN,OTHER
-rangle	515	OTHER
 Fi	515	OTHER
 convince	515	VERB
 bathroom	515	NOUN,VERB
@@ -5529,7 +5526,6 @@ Wells	480	OTHER
 grandson	480	NOUN,OTHER
 DVD	480	NOUN,PROPER_NOUN,OTHER
 raids	480	NOUN,VERB	raid
-didn	480	OTHER
 honey	480	NOUN,VERB,ADJECTIVE
 Mosque	480	OTHER
 warrant	480	NOUN,VERB
@@ -5683,7 +5679,6 @@ dust	464	NOUN,VERB
 underwent	464	VERB	undergo
 regulatory	464	OTHER
 Lisbon	464	PROPER_NOUN
-neq	464	OTHER
 decent	464	OTHER
 developers	463	NOUN,OTHER	developer
 defeating	463	VERB	defeat
@@ -7414,7 +7409,6 @@ pirates	318	NOUN,VERB	pirate
 incomplete	318	NOUN,OTHER
 archive	318	NOUN,VERB
 FDA	318	NOUN,PROPER_NOUN,OTHER
-leq	318	OTHER
 subscription	318	NOUN,OTHER
 advise	318	VERB
 Wi	318	OTHER
@@ -8368,7 +8362,6 @@ occupying	265	VERB	occupy
 additions	265	NOUN,OTHER	addition
 inertial	265	OTHER
 homogeneous	265	OTHER
-doesn	265	OTHER
 equator	265	NOUN,OTHER
 lattice	265	NOUN,VERB
 Jakarta	265	PROPER_NOUN
@@ -8700,7 +8693,6 @@ advancement	252	NOUN,OTHER
 loading	252	NOUN,VERB	load
 progressed	252	VERB	progress
 Canadians	252	NOUN,PROPER_NOUN	Canadian
-wasn	252	OTHER
 cleaned	252	VERB	clean
 semester	252	NOUN,OTHER
 modeling	251	NOUN,VERB	model
@@ -11491,7 +11483,6 @@ moderately	159	OTHER
 entrusted	159	VERB	entrust
 plausible	159	OTHER
 dinosaur	159	NOUN,OTHER
-couldn	159	OTHER
 transmitting	159	VERB	transmit
 clown	159	NOUN,VERB
 strokes	159	NOUN,VERB	stroke
@@ -11832,7 +11823,6 @@ Airbus	152	NOUN,PROPER_NOUN,OTHER
 midst	152	NOUN,OTHER
 lone	152	VERB
 Scrolls	152	OTHER
-isn	152	OTHER
 incentives	152	NOUN,OTHER	incentive
 liberated	152	VERB	liberate
 fleets	152	NOUN,VERB	fleet
@@ -12773,7 +12763,6 @@ punched	135	VERB	punch
 GUI	135	NOUN,PROPER_NOUN,OTHER
 shrines	135	NOUN,VERB	shrine
 guarded	135	OTHER
-wouldn	135	OTHER
 overline	135	NOUN,VERB
 contend	135	VERB
 deepest	135	ADJECTIVE	deep
@@ -12898,7 +12887,6 @@ vein	133	NOUN,VERB
 sleeves	133	NOUN,VERB	sleeve
 Xerox	133	NOUN,VERB,PROPER_NOUN
 Frankenstein	133	NOUN,VERB,PROPER_NOUN
-geq	133	OTHER
 Rockefeller	133	NOUN,PROPER_NOUN,OTHER
 infinitesimal	133	NOUN,OTHER
 lever	133	NOUN,VERB
@@ -19244,7 +19232,6 @@ NIL	65	OTHER
 puzzles	65	NOUN,VERB	puzzle
 pendulum	65	NOUN,OTHER
 sages	65	NOUN,VERB	sage
-aren	65	OTHER
 attendants	65	NOUN,OTHER	attendant
 Nicks	65	OTHER
 Chancery	65	OTHER
@@ -19757,7 +19744,6 @@ exegesis	62	NOUN,OTHER
 perturbation	62	NOUN,OTHER
 prefectures	62	OTHER
 magnate	62	NOUN,OTHER
-qui	62	OTHER
 tankers	62	NOUN,VERB	tanker
 offending	62	NOUN,VERB	offend
 mun	62	NOUN,OTHER
@@ -22098,7 +22084,6 @@ mayoral	50	NOUN,OTHER
 reconstituted	50	VERB	reconstitute
 shillings	50	NOUN,OTHER	shilling
 farmhouse	50	NOUN,OTHER
-weren	50	OTHER
 spraying	50	NOUN,VERB	spray
 suffice	50	VERB
 rigidity	50	NOUN,OTHER
@@ -25174,7 +25159,6 @@ linearity	39	NOUN,OTHER
 temptations	39	NOUN,OTHER	temptation
 malice	39	NOUN,VERB
 steamboat	39	NOUN,VERB
-hadn	39	OTHER
 necked	39	VERB	neck
 kinetics	39	OTHER
 cutters	39	NOUN,OTHER	cutter
@@ -30000,7 +29984,6 @@ webs	27	NOUN,VERB	web
 trigonal	27	OTHER
 hydrate	27	NOUN,VERB
 slurry	27	NOUN,VERB,ADJECTIVE
-shouldn	27	OTHER
 glossary	27	NOUN,OTHER
 utensils	27	OTHER
 disenchanted	27	OTHER
@@ -31813,7 +31796,6 @@ intervenes	24	VERB	intervene
 treasured	24	VERB	treasure
 gamemaster	24	NOUN,VERB
 telepathic	24	OTHER
-hasn	24	OTHER
 smelt	24	NOUN,VERB
 embed	24	NOUN,VERB
 carboxylate	24	NOUN,VERB
@@ -34410,6 +34392,8 @@ winked	21	VERB	Wink
 woohoo	21	NOUN,VERB,OTHER
 wook	21	NOUN,OTHER
 yelping	21	NOUN,VERB,OTHER	yelp
+qui	20	OTHER
+frac	20	NOUN,VERB
 chloroplasts	20	NOUN,OTHER	chloroplast
 howitzers	20	NOUN,VERB	howitzer
 twinned	20	VERB	twin

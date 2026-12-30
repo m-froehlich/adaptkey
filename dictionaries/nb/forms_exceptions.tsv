@@ -1,3 +1,5 @@
 # Words whose lemma link deliberately deviates from forms.tsv (word, lemma or nothing, reason).
 værens		keeps "vær" linked to "være" (D-696)
 bygga		keeps "bygg" linked to "bygge" (D-696)
+bare		a word of its own (D-711)
+når		a word of its own (D-711)

@@ -1,0 +1,5 @@
+# Names of everyday life on a phone, for all languages in Latin letters; format of <code>/core_words.tsv, see core_round.py.
+Instagram WhatsApp Facebook YouTube Google TikTok Netflix Spotify Telegram Twitter iPhone Android Bluetooth PayPal	D	PROPER_NOUN
+hey	D	OTHER
+sqrt langle rangle geq leq neq	drop
+pdf usb gps sms sim dvd cd tv pc wifi	keep

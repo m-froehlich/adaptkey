@@ -1,0 +1,2033 @@
+# Words core_round.py took out as noise (word, frequency, reason). The gate refuses them.
+abajo	18	foreign word
+abenteuer	16	foreign word
+abierto	16	foreign word
+abril	32	foreign word
+abs	117	foreign word
+abt	18	foreign word
+aca	22	foreign word
+accademia	18	foreign word
+acero	16	foreign word
+actes	21	foreign word
+actualidad	18	foreign word
+afp	21	foreign word
+africain	16	foreign word
+africana	25	foreign word
+agence	22	foreign word
+agencia	18	foreign word
+agi	22	foreign word
+agostino	22	foreign word
+agosto	31	foreign word
+agua	25	foreign word
+aguas	22	foreign word
+aise	94	foreign word
+ait	73	foreign word
+ajedrez	16	foreign word
+akademie	26	foreign word
+akku	19	foreign word
+alegre	56	foreign word
+alianza	22	foreign word
+alimentar	26	foreign word
+alimentos	22	foreign word
+allende	38	foreign word
+aller	21	foreign word
+alles	19	foreign word
+allo	26	foreign word
+almirante	25	foreign word
+alpen	26	foreign word
+alpes	24	foreign word
+alpi	31	foreign word
+als	202	foreign word
+alten	38	foreign word
+altes	31	foreign word
+amada	18	foreign word
+amado	18	foreign word
+americana	103	foreign word
+amistad	22	foreign word
+amore	20	foreign word
+amour	54	foreign word
+ampel	22	foreign word
+amt	19	foreign word
+andere	22	foreign word
+anders	248	foreign word
+ando	44	foreign word
+ange	18	foreign word
+angeli	37	foreign word
+angers	34	foreign word
+ans	192	foreign word
+antique	37	foreign word
+apparel	16	foreign word
+appel	22	foreign word
+arabe	30	foreign word
+arabo	22	foreign word
+archiv	18	foreign word
+arco	30	foreign word
+argentino	36	foreign word
+argentinos	30	foreign word
+armut	18	foreign word
+arnaud	19	foreign word
+arriba	33	foreign word
+arriva	16	foreign word
+arroz	41	foreign word
+artes	28	foreign word
+asleep	22	foreign word
+assassin	18	foreign word
+assunta	22	foreign word
+atlantique	16	foreign word
+atto	24	foreign word
+attori	18	foreign word
+auberge	18	foreign word
+auf	181	foreign word
+auflage	25	foreign word
+augustin	25	foreign word
+aun	19	foreign word
+aus	204	foreign word
+autism	32	foreign word
+automobili	18	foreign word
+autres	19	foreign word
+aux	88	foreign word
+avec	74	foreign word
+avenida	24	foreign word
+aves	30	foreign word
+avril	50	foreign word
+awe	17	foreign word
+aye	17	foreign word
+ayer	45	foreign word
+azul	128	foreign word
+bac	72	foreign word
+bagni	17	foreign word
+bahnhof	22	foreign word
+baia	23	foreign word
+bain	93	foreign word
+bajo	151	foreign word
+balcony	16	foreign word
+ballon	47	foreign word
+balloon	26	foreign word
+banc	25	foreign word
+banca	17	foreign word
+banque	23	foreign word
+barca	22	foreign word
+barco	18	foreign word
+barrera	26	foreign word
+barrio	53	foreign word
+barrios	47	foreign word
+barro	28	foreign word
+basics	18	foreign word
+bassa	18	foreign word
+bassi	113	foreign word
+basso	23	foreign word
+basti	31	foreign word
+bataille	21	foreign word
+batalla	16	foreign word
+bayerische	50	foreign word
+bbk	32	scrap
+bcg	33	scrap
+bcs	17	scrap
+beau	42	foreign word
+beh	26	foreign word
+bein	22	foreign word
+belgique	43	foreign word
+belles	55	foreign word
+belli	41	foreign word
+benedetto	59	foreign word
+benvenuto	32	foreign word
+berge	46	foreign word
+berliner	93	foreign word
+berne	21	foreign word
+bf	307	scrap
+bfk	43	scrap
+bg	154	scrap
+bhd	26	scrap
+bianco	34	foreign word
+biblioteca	56	foreign word
+bild	222	foreign word
+bist	25	foreign word
+bitch	22	foreign word
+bj	241	scrap
+bjp	37	scrap
+bk	210	scrap
+bkp	43	scrap
+bl	245	scrap
+blanc	130	foreign word
+blanche	169	foreign word
+blanco	144	foreign word
+blatt	18	foreign word
+blau	31	foreign word
+blaue	24	foreign word
+bless	44	foreign word
+bleu	41	foreign word
+blick	27	foreign word
+blume	26	foreign word
+bmb	19	scrap
+bmc	66	scrap
+bmd	35	scrap
+bmg	31	scrap
+bmj	19	scrap
+bmp	48	scrap
+bmx	29	scrap
+bnf	25	scrap
+boca	172	foreign word
+boda	22	foreign word
+boh	27	foreign word
+bolsa	19	foreign word
+bonheur	18	foreign word
+bonita	29	foreign word
+bonne	23	foreign word
+borgo	37	foreign word
+bosco	42	foreign word
+bosque	25	foreign word
+bosse	20	foreign word
+botschaft	31	foreign word
+boucle	37	foreign word
+bounce	22	foreign word
+bout	21	foreign word
+bpm	22	scrap
+bq	24	scrap
+branco	27	foreign word
+brandenburger	20	foreign word
+bras	29	foreign word
+brasil	123	foreign word
+breathe	18	foreign word
+bremer	47	foreign word
+brindisi	43	foreign word
+brm	28	scrap
+brt	18	scrap
+brute	18	foreign word
+bsc	147	scrap
+bsd	29	scrap
+bsk	42	scrap
+bsl	21	scrap
+btr	87	scrap
+bts	99	scrap
+buch	52	foreign word
+buena	64	foreign word
+bueno	49	foreign word
+bully	19	foreign word
+bunch	18	foreign word
+busto	27	foreign word
+bv	95	scrap
+bw	60	scrap
+bwh	25	scrap
+bx	41	scrap
+bxc	29	scrap
+bxf	20	scrap
+bz	24	scrap
+caballero	24	foreign word
+cabello	32	foreign word
+cabeza	18	foreign word
+cabezas	25	foreign word
+cabo	21	foreign word
+cahiers	18	foreign word
+cala	18	foreign word
+calais	22	foreign word
+calcio	204	foreign word
+calle	41	foreign word
+cama	19	foreign word
+camino	51	foreign word
+campeones	22	foreign word
+campi	18	foreign word
+campionato	18	foreign word
+campo	155	foreign word
+campos	133	foreign word
+canale	30	foreign word
+canta	22	foreign word
+capitaine	22	foreign word
+carne	18	foreign word
+caro	33	foreign word
+carrefour	17	foreign word
+carreras	45	foreign word
+carri	26	foreign word
+carrillo	20	foreign word
+carton	23	foreign word
+casado	21	foreign word
+casale	21	foreign word
+casas	48	foreign word
+caso	31	foreign word
+castellano	22	foreign word
+castelli	17	foreign word
+castello	61	foreign word
+cavaliere	26	foreign word
+cb	83	scrap
+cbc	68	scrap
+cbd	25	scrap
+cbf	16	scrap
+cbr	22	scrap
+ccb	18	scrap
+cch	23	scrap
+ccr	25	scrap
+cdn	126	scrap
+cdp	26	scrap
+celeste	23	foreign word
+centro	112	foreign word
+cercle	23	foreign word
+cesar	33	foreign word
+cest	40	foreign word
+cfb	20	scrap
+cfc	42	scrap
+cfd	20	scrap
+cfl	49	scrap
+cfm	27	scrap
+cfr	38	scrap
+cg	46	scrap
+cgs	20	scrap
+chambre	29	foreign word
+champ	39	foreign word
+championnat	81	foreign word
+champs	28	foreign word
+chapa	16	foreign word
+chapelle	19	foreign word
+chasing	22	foreign word
+che	747	foreign word
+cheeks	18	foreign word
+chemin	26	foreign word
+chevalier	46	foreign word
+chez	39	foreign word
+chf	40	scrap
+chiara	31	foreign word
+chick	23	foreign word
+chico	37	foreign word
+chien	27	foreign word
+chiesa	62	foreign word
+chine	20	foreign word
+chl	56	scrap
+chn	18	scrap
+chp	111	scrap
+chr	79	scrap
+christen	17	foreign word
+christophe	25	foreign word
+christus	18	foreign word
+ciclismo	23	foreign word
+cielo	32	foreign word
+cifras	77	foreign word
+cigarettes	17	foreign word
+cinco	18	foreign word
+cine	259	foreign word
+cirque	19	foreign word
+cit	46	foreign word
+ciudad	99	foreign word
+cj	79	scrap
+ck	269	scrap
+ckd	25	scrap
+clair	95	foreign word
+classique	19	foreign word
+clef	33	foreign word
+clemente	18	foreign word
+clk	23	scrap
+cmg	26	scrap
+cmp	17	scrap
+cms	27	scrap
+cmt	18	scrap
+cnc	26	scrap
+cnh	22	scrap
+cns	30	scrap
+cod	22	foreign word
+coeur	21	foreign word
+colegio	34	foreign word
+colle	35	foreign word
+colombo	26	foreign word
+colonia	32	foreign word
+comercio	16	foreign word
+comme	23	foreign word
+communes	108	foreign word
+como	395	foreign word
+compagnie	34	foreign word
+comte	43	foreign word
+comune	21	foreign word
+comunidad	34	foreign word
+concha	17	foreign word
+condado	17	foreign word
+conde	40	foreign word
+confusa	19	foreign word
+conseil	18	foreign word
+consejo	21	foreign word
+constable	20	foreign word
+consultants	18	foreign word
+conte	62	foreign word
+conti	53	foreign word
+contre	19	foreign word
+coop	18	foreign word
+coppa	44	foreign word
+cops	22	foreign word
+corda	18	foreign word
+cordero	22	foreign word
+cordillera	17	foreign word
+cori	28	foreign word
+coronel	34	foreign word
+correa	22	foreign word
+corrientes	38	foreign word
+corte	26	foreign word
+cortes	26	foreign word
+cosa	22	foreign word
+cou	43	foreign word
+cour	34	foreign word
+courtois	18	foreign word
+cph	17	scrap
+cpl	18	scrap
+cpp	20	scrap
+crc	115	scrap
+cree	29	foreign word
+cri	24	foreign word
+cristal	29	foreign word
+cristo	28	foreign word
+crj	24	scrap
+crm	35	scrap
+croce	45	foreign word
+croix	38	foreign word
+crs	106	scrap
+cruces	22	foreign word
+crying	25	foreign word
+csc	18	scrap
+csf	23	scrap
+csk	33	scrap
+csl	39	scrap
+csp	18	scrap
+css	101	scrap
+cst	19	scrap
+ctg	46	scrap
+ctr	27	scrap
+cuando	19	foreign word
+cui	34	foreign word
+cul	16	foreign word
+cultura	60	foreign word
+cumbre	18	foreign word
+cuoco	20	foreign word
+cuore	16	foreign word
+cvs	16	scrap
+cw	171	scrap
+cz	121	scrap
+cʼ	17	scrap
+daba	22	foreign word
+daddy	56	foreign word
+dall	19	foreign word
+dalla	34	foreign word
+dames	28	foreign word
+damm	23	foreign word
+damned	17	foreign word
+dann	55	foreign word
+danse	18	foreign word
+darin	22	foreign word
+dass	32	foreign word
+datos	238	foreign word
+dava	24	foreign word
+dbs	47	scrap
+dea	29	foreign word
+debiti	20	foreign word
+dedicada	21	foreign word
+defensa	33	foreign word
+degli	100	foreign word
+dejan	32	foreign word
+delicious	17	foreign word
+delle	107	foreign word
+dello	38	foreign word
+denkmal	18	foreign word
+deportes	67	foreign word
+deportiva	32	foreign word
+depuis	28	foreign word
+dernier	18	foreign word
+desarrollo	22	foreign word
+desde	34	foreign word
+destin	18	foreign word
+deutsch	75	foreign word
+deutschen	63	foreign word
+deutscher	127	foreign word
+deutsches	52	foreign word
+deutschland	107	foreign word
+deux	54	foreign word
+dfb	115	scrap
+dfc	22	scrap
+dff	38	scrap
+dfl	18	scrap
+dfm	22	scrap
+dg	38	scrap
+dh	86	scrap
+dhl	38	scrap
+diario	42	foreign word
+diccionario	27	foreign word
+dich	16	foreign word
+dico	21	foreign word
+dictionnaire	17	foreign word
+dieter	45	foreign word
+dieu	21	foreign word
+diez	20	foreign word
+difficile	18	foreign word
+ding	148	foreign word
+dios	46	foreign word
+dire	32	foreign word
+dispatch	18	foreign word
+distrito	19	foreign word
+divisione	22	foreign word
+diy	22	foreign word
+dk	100	scrap
+dkk	19	scrap
+dmr	20	scrap
+dmz	17	scrap
+dn	51	scrap
+dnb	18	scrap
+doch	18	foreign word
+docteur	21	foreign word
+documental	84	foreign word
+dois	24	foreign word
+domani	22	foreign word
+domestica	27	foreign word
+domingos	20	foreign word
+donne	16	foreign word
+donner	19	foreign word
+dorf	28	foreign word
+dove	51	foreign word
+dpp	20	scrap
+dq	54	scrap
+drapeau	17	foreign word
+dreaming	22	foreign word
+drei	37	foreign word
+droit	26	foreign word
+druck	18	foreign word
+drucker	17	foreign word
+dsc	289	scrap
+dsk	65	scrap
+dsp	68	scrap
+dss	19	scrap
+dst	68	scrap
+dtm	16	scrap
+dulce	22	foreign word
+dumb	19	foreign word
+duomo	43	foreign word
+duque	31	foreign word
+durant	93	foreign word
+durante	18	foreign word
+duras	18	foreign word
+durch	35	foreign word
+dvs	27	scrap
+dw	61	scrap
+dxr	34	scrap
+dz	95	scrap
+dʼ	109	scrap
+eau	18	foreign word
+ecco	16	foreign word
+echt	46	foreign word
+ecole	47	foreign word
+ediciones	47	foreign word
+editore	32	foreign word
+eglise	24	foreign word
+ehre	35	foreign word
+ehrlich	19	foreign word
+ein	201	foreign word
+eine	114	foreign word
+einem	28	foreign word
+einen	18	foreign word
+einer	63	foreign word
+eines	29	foreign word
+eje	25	foreign word
+emanuele	30	foreign word
+embajada	34	foreign word
+encore	38	foreign word
+enfant	26	foreign word
+enfants	24	foreign word
+engel	64	foreign word
+englisch	24	foreign word
+entidades	48	foreign word
+eran	26	foreign word
+erde	61	foreign word
+erden	21	foreign word
+erlangen	23	foreign word
+erste	38	foreign word
+escuela	34	foreign word
+esperanza	47	foreign word
+esprit	18	foreign word
+essa	16	foreign word
+essen	74	foreign word
+esso	43	foreign word
+esta	27	foreign word
+estado	52	foreign word
+estes	18	foreign word
+estrella	28	foreign word
+estudiantes	76	foreign word
+estudios	34	foreign word
+eternity	18	foreign word
+etienne	26	foreign word
+evita	20	foreign word
+exilio	17	foreign word
+fabrice	16	foreign word
+fabulous	22	foreign word
+fac	16	foreign word
+fai	69	foreign word
+faire	22	foreign word
+familie	22	foreign word
+famille	22	foreign word
+farben	18	foreign word
+faune	26	foreign word
+fb	131	scrap
+fcf	28	scrap
+fcm	16	scrap
+fcr	22	scrap
+fd	103	scrap
+fdg	27	scrap
+feather	16	foreign word
+fede	18	foreign word
+felice	49	foreign word
+fellows	23	foreign word
+femenina	42	foreign word
+femenino	27	foreign word
+femme	74	foreign word
+femmes	34	foreign word
+feo	20	foreign word
+feria	20	foreign word
+fermo	79	foreign word
+ferrara	79	foreign word
+ferro	30	foreign word
+feu	17	foreign word
+ffc	108	scrap
+ffd	18	scrap
+fff	47	scrap
+ffffff	18	scrap
+fg	44	scrap
+fh	30	scrap
+fhm	26	scrap
+fiera	22	foreign word
+fierro	18	foreign word
+fiestas	38	foreign word
+fille	31	foreign word
+fils	61	foreign word
+fiore	18	foreign word
+fiori	16	foreign word
+fj	30	scrap
+flavio	18	foreign word
+fleur	22	foreign word
+fleurs	16	foreign word
+flyer	17	foreign word
+fn	46	foreign word
+fnl	44	scrap
+foi	20	foreign word
+fondation	35	foreign word
+fondazione	18	foreign word
+fontaine	45	foreign word
+fonte	40	foreign word
+fools	16	foreign word
+forman	42	foreign word
+foro	132	foreign word
+forst	28	foreign word
+fortes	18	foreign word
+forti	23	foreign word
+forza	25	foreign word
+fosse	24	foreign word
+fp	30	scrap
+fps	66	scrap
+fqb	107	scrap
+frankfurter	36	foreign word
+franziska	20	foreign word
+fratelli	22	foreign word
+frau	107	foreign word
+frauen	100	foreign word
+frei	34	foreign word
+freiheit	16	foreign word
+frente	21	foreign word
+frisch	52	foreign word
+friuli	41	foreign word
+frontera	63	foreign word
+frs	38	scrap
+fs	55	scrap
+fsb	63	scrap
+fsm	20	scrap
+fsv	80	scrap
+ftp	25	scrap
+fuego	38	foreign word
+fuente	63	foreign word
+fv	30	scrap
+fw	46	scrap
+fwww	201	scrap
+fx	71	scrap
+fʼ	36	scrap
+gab	17	foreign word
+gabe	17	foreign word
+gaetano	42	foreign word
+gallegos	17	foreign word
+galleria	31	foreign word
+gar	115	foreign word
+garten	17	foreign word
+gauche	22	foreign word
+gazzetta	19	foreign word
+gc	54	scrap
+gcl	23	scrap
+gd	75	scrap
+gdf	26	scrap
+gegen	62	foreign word
+gegenwart	20	foreign word
+geheimnis	22	foreign word
+gemeinde	31	foreign word
+generale	26	foreign word
+generales	26	foreign word
+genie	22	foreign word
+genovese	23	foreign word
+gente	17	foreign word
+gentili	16	foreign word
+gentlemen	23	foreign word
+gering	18	foreign word
+germain	35	foreign word
+geschichte	136	foreign word
+gesellschaft	46	foreign word
+gfr	147	scrap
+gg	195	scrap
+gh	112	scrap
+gia	86	foreign word
+gigante	30	foreign word
+gilles	63	foreign word
+gimnasia	18	foreign word
+giri	52	foreign word
+giuliano	37	foreign word
+gj	45	scrap
+gk	42	scrap
+gks	22	scrap
+gl	329	scrap
+gli	45	foreign word
+gmc	36	scrap
+gmg	21	scrap
+gmr	26	scrap
+gms	24	scrap
+gmt	87	scrap
+gn	30	scrap
+gnk	16	scrap
+gonna	42	foreign word
+goodbye	62	foreign word
+gordo	16	foreign word
+gott	30	foreign word
+gpl	18	scrap
+gpn	31	scrap
+gpp	25	scrap
+gpt	42	scrap
+gq	93	scrap
+gqd	19	scrap
+grabar	17	foreign word
+gracia	23	foreign word
+grandi	44	foreign word
+grandma	18	foreign word
+grasse	24	foreign word
+grau	57	foreign word
+griechischen	37	foreign word
+grito	19	foreign word
+grosse	21	foreign word
+groupe	53	foreign word
+grp	118	scrap
+grupo	59	foreign word
+gs	172	scrap
+gsh	18	scrap
+gsk	26	scrap
+gtb	18	scrap
+gtl	20	scrap
+gtr	34	scrap
+gts	65	scrap
+guarda	18	foreign word
+guardianes	16	foreign word
+guerra	67	foreign word
+guerre	36	foreign word
+guess	46	foreign word
+guise	19	foreign word
+guter	24	foreign word
+guys	32	foreign word
+gv	25	scrap
+gvt	73	scrap
+gw	28	scrap
+gx	34	scrap
+haar	18	foreign word
+haber	39	foreign word
+hack	32	foreign word
+haga	26	foreign word
+hagen	44	foreign word
+halla	22	foreign word
+handbuch	22	foreign word
+hannes	22	foreign word
+happier	31	foreign word
+harz	22	foreign word
+hase	22	foreign word
+hasse	57	foreign word
+haus	74	foreign word
+haut	16	foreign word
+haute	37	foreign word
+hautes	27	foreign word
+haz	26	foreign word
+hb	127	scrap
+hbr	18	scrap
+hbs	18	scrap
+hc	273	scrap
+hcl	78	scrap
+hdd	24	scrap
+hdp	22	foreign word
+hdr	78	scrap
+heel	16	foreign word
+heer	29	foreign word
+heide	18	foreign word
+heil	16	foreign word
+hein	29	foreign word
+helle	24	foreign word
+helm	35	foreign word
+herd	22	foreign word
+hermosa	16	foreign word
+hermoso	27	foreign word
+herr	55	foreign word
+herz	20	foreign word
+herzog	39	foreign word
+hf	114	scrap
+hg	134	scrap
+hh	51	scrap
+hierro	16	foreign word
+hijo	37	foreign word
+hijos	20	foreign word
+himno	42	foreign word
+histoire	239	foreign word
+hj	51	scrap
+hjk	30	scrap
+hkt	26	scrap
+hl	137	scrap
+hmk	25	scrap
+hn	59	scrap
+hnk	96	scrap
+hnl	69	scrap
+hochschule	40	foreign word
+hof	54	foreign word
+hohen	20	foreign word
+hoja	43	foreign word
+hollande	24	foreign word
+holstein	67	foreign word
+hombre	35	foreign word
+homepage	57	foreign word
+homme	28	foreign word
+hommes	23	foreign word
+horizonte	22	foreign word
+horst	97	foreign word
+hoy	56	foreign word
+hpm	22	scrap
+hq	46	scrap
+hr	152	scrap
+hrh	34	scrap
+hrsg	70	foreign word
+hrt	32	scrap
+hs	91	scrap
+hsc	38	scrap
+hsm	18	scrap
+hst	23	scrap
+hsv	19	foreign word
+ht	81	scrap
+htc	51	scrap
+htm	173	scrap
+hug	38	foreign word
+huh	30	foreign word
+hund	24	foreign word
+hungry	20	foreign word
+hurts	18	foreign word
+hut	79	foreign word
+hv	75	scrap
+ideali	38	foreign word
+iglesia	47	foreign word
+ihr	22	foreign word
+ihre	20	foreign word
+illuminati	16	foreign word
+ils	48	foreign word
+imagen	21	foreign word
+imperio	27	foreign word
+incredible	30	foreign word
+independiente	139	foreign word
+informer	16	foreign word
+innen	42	foreign word
+innning	22	scrap
+instituto	317	foreign word
+integra	20	foreign word
+inteligencia	25	foreign word
+internacional	114	foreign word
+internationale	95	foreign word
+internationaux	25	foreign word
+internazionale	48	foreign word
+interno	18	foreign word
+inversiones	18	foreign word
+ioannning	18	scrap
+irs	16	foreign word
+isla	83	foreign word
+islamica	18	foreign word
+isola	29	foreign word
+ist	136	foreign word
+istituto	21	foreign word
+italiana	83	foreign word
+italiani	38	foreign word
+italiano	63	foreign word
+ive	34	foreign word
+jahr	77	foreign word
+jahre	34	foreign word
+janvier	19	foreign word
+jardin	50	foreign word
+jb	49	scrap
+jc	79	scrap
+jch	386	scrap
+jd	67	scrap
+jeter	52	foreign word
+jette	19	foreign word
+jeu	26	foreign word
+jeune	17	foreign word
+jeunesse	19	foreign word
+jf	29	scrap
+jfk	87	scrap
+jg	26	foreign word
+jgp	141	scrap
+jh	34	scrap
+jj	101	scrap
+jk	142	scrap
+jl	51	scrap
+jm	46	scrap
+jn	22	scrap
+joli	57	foreign word
+jolie	38	foreign word
+jour	36	foreign word
+jours	26	foreign word
+joven	19	foreign word
+jp	248	scrap
+jpk	42	scrap
+jpn	32	scrap
+js	226	scrap
+jst	76	scrap
+jt	42	scrap
+jugend	18	foreign word
+julio	285	foreign word
+junge	34	foreign word
+juntos	16	foreign word
+justicia	35	foreign word
+juventud	21	foreign word
+jv	23	scrap
+jvm	32	scrap
+jw	22	scrap
+kampf	31	foreign word
+kann	269	foreign word
+karte	32	foreign word
+kaufmann	33	foreign word
+kbs	154	scrap
+kd	99	scrap
+kdp	26	scrap
+kds	22	scrap
+keeper	32	foreign word
+keine	20	foreign word
+kf	229	scrap
+kfc	81	scrap
+kfk	30	scrap
+kgf	45	scrap
+kgk	18	scrap
+kgs	32	scrap
+kgz	21	scrap
+kh	265	scrap
+khl	173	scrap
+kinda	43	foreign word
+kinder	53	foreign word
+kirche	32	foreign word
+kisses	18	foreign word
+kj	95	scrap
+kk	170	scrap
+kkp	68	scrap
+klang	29	foreign word
+kleine	46	foreign word
+kleiner	22	foreign word
+kloster	16	foreign word
+kmk	22	scrap
+kn	227	scrap
+knapp	23	foreign word
+konstanz	33	foreign word
+kp	394	scrap
+kq	18	scrap
+krass	17	foreign word
+krc	29	scrap
+krebs	34	foreign word
+kreis	70	foreign word
+krieger	23	foreign word
+ks	197	scrap
+ksc	30	scrap
+ksv	17	scrap
+kt	367	scrap
+ktm	37	scrap
+ktr	55	scrap
+kunst	50	foreign word
+kurz	44	foreign word
+kvn	22	scrap
+kvt	390	scrap
+kw	29	foreign word
+kx	44	scrap
+kxd	31	scrap
+kz	268	scrap
+lac	108	foreign word
+lacs	22	foreign word
+lado	40	foreign word
+lahm	26	foreign word
+lanciano	17	foreign word
+langen	26	foreign word
+langer	33	foreign word
+langue	21	foreign word
+lapin	26	foreign word
+laufen	16	foreign word
+laughing	33	foreign word
+laughter	25	foreign word
+laut	34	foreign word
+lb	123	scrap
+ldb	16	scrap
+ldh	19	scrap
+ldp	51	scrap
+leben	66	foreign word
+leiden	152	foreign word
+leiter	17	foreign word
+lesson	40	foreign word
+lettres	40	foreign word
+letzte	26	foreign word
+ley	103	foreign word
+lf	77	scrap
+lfc	29	scrap
+lfp	21	scrap
+lgʻ	33	scrap
+lh	30	scrap
+libertad	89	foreign word
+libri	38	foreign word
+libro	28	foreign word
+licht	19	foreign word
+lick	16	foreign word
+liebe	81	foreign word
+liege	20	foreign word
+lieu	17	foreign word
+ligue	190	foreign word
+limiti	26	foreign word
+livre	57	foreign word
+lj	57	scrap
+lk	143	scrap
+lkh	30	scrap
+llb	20	scrap
+llp	37	scrap
+lms	16	scrap
+lnb	30	scrap
+lng	38	scrap
+lobos	30	foreign word
+locales	48	foreign word
+localidad	22	foreign word
+loi	33	foreign word
+lombardo	30	foreign word
+lotta	29	foreign word
+lovely	53	foreign word
+lpg	23	scrap
+lq	26	scrap
+lrl	18	scrap
+lrt	34	scrap
+ls	131	scrap
+lsk	25	scrap
+ltl	30	scrap
+luca	148	foreign word
+luce	16	foreign word
+lucio	26	foreign word
+lui	709	foreign word
+lust	21	foreign word
+luz	106	foreign word
+lw	30	scrap
+lz	31	scrap
+lʼ	247	scrap
+lʼh	25	scrap
+maas	26	foreign word
+macht	22	foreign word
+macron	71	foreign word
+madera	32	foreign word
+madre	61	foreign word
+maduro	26	foreign word
+maggio	29	foreign word
+maggiore	41	foreign word
+magnifica	17	foreign word
+maison	88	foreign word
+maman	22	foreign word
+mancha	43	foreign word
+manda	39	foreign word
+mande	22	foreign word
+marais	26	foreign word
+marcha	22	foreign word
+marchand	23	foreign word
+marche	226	foreign word
+marcia	51	foreign word
+mardi	31	foreign word
+marge	22	foreign word
+margherita	41	foreign word
+mariscal	23	foreign word
+markt	53	foreign word
+maroc	24	foreign word
+marques	35	foreign word
+massimiliano	22	foreign word
+matto	34	foreign word
+mauer	17	foreign word
+maus	22	foreign word
+maxime	34	foreign word
+mbc	128	scrap
+mbk	17	scrap
+mbs	16	scrap
+medicare	22	foreign word
+medio	63	foreign word
+meer	34	foreign word
+mehr	394	foreign word
+mein	145	foreign word
+meine	28	foreign word
+meister	34	foreign word
+mengen	16	foreign word
+mensch	17	foreign word
+menschen	26	foreign word
+mercado	44	foreign word
+merced	18	foreign word
+merito	23	foreign word
+mesi	22	foreign word
+messa	26	foreign word
+metri	25	foreign word
+mexicana	35	foreign word
+mf	71	scrap
+mfc	23	scrap
+mfk	18	scrap
+mgb	21	scrap
+mgr	29	scrap
+mh	67	scrap
+mhc	21	scrap
+mhp	54	scrap
+mich	39	foreign word
+migliore	19	foreign word
+milagros	26	foreign word
+minden	18	foreign word
+minuit	20	foreign word
+miran	31	foreign word
+misiones	46	foreign word
+miti	19	foreign word
+mitte	17	foreign word
+mj	89	scrap
+mkg	115	scrap
+mkk	67	scrap
+mkm	249	scrap
+mkp	16	scrap
+mlp	18	scrap
+mmr	17	scrap
+mms	82	scrap
+mn	400	scrap
+modesto	26	foreign word
+modo	19	foreign word
+moin	16	foreign word
+mois	32	foreign word
+mom	60	foreign word
+mondial	18	foreign word
+mondo	29	foreign word
+monkeys	20	foreign word
+montag	51	foreign word
+montage	22	foreign word
+montagne	22	foreign word
+monts	21	foreign word
+monumento	20	foreign word
+morali	18	foreign word
+morte	39	foreign word
+moschee	33	foreign word
+motivi	59	foreign word
+motori	31	foreign word
+moulin	17	foreign word
+mouton	18	foreign word
+mpc	41	scrap
+mph	44	scrap
+mpq	42	scrap
+mpv	19	scrap
+mq	184	scrap
+mrt	180	scrap
+msc	59	scrap
+msg	16	scrap
+msk	59	scrap
+msm	34	scrap
+msn	51	scrap
+msp	25	scrap
+mss	18	scrap
+msv	87	scrap
+mtk	27	scrap
+mtn	18	scrap
+mtp	84	scrap
+mtr	17	scrap
+mts	149	scrap
+mtz	30	scrap
+muerte	34	foreign word
+mujer	70	foreign word
+mujeres	38	foreign word
+mundial	28	foreign word
+mundo	63	foreign word
+municipio	126	foreign word
+muri	27	foreign word
+muro	24	foreign word
+museo	162	foreign word
+musica	26	foreign word
+musique	21	foreign word
+muster	22	foreign word
+mvt	418	scrap
+mxr	17	scrap
+mz	17	scrap
+mʼ	41	scrap
+mʼs	16	scrap
+nach	101	foreign word
+nachrichten	17	foreign word
+nacht	60	foreign word
+nagel	24	foreign word
+nail	36	foreign word
+napolitano	26	foreign word
+naso	80	foreign word
+nass	18	foreign word
+nasty	18	foreign word
+natale	61	foreign word
+nate	32	foreign word
+nationale	98	foreign word
+nazionale	66	foreign word
+nb	136	scrap
+nbl	68	scrap
+nc	296	scrap
+ncl	16	scrap
+ndb	21	scrap
+nds	18	scrap
+necklace	23	foreign word
+nee	58	foreign word
+negra	30	foreign word
+negros	22	foreign word
+nei	31	foreign word
+neid	17	foreign word
+nel	75	foreign word
+nell	34	foreign word
+nen	237	foreign word
+ner	73	foreign word
+neta	18	foreign word
+neu	59	foreign word
+neue	120	foreign word
+neuer	19	foreign word
+neues	22	foreign word
+nff	32	scrap
+nft	44	scrap
+ngh	34	scrap
+ngl	28	scrap
+nhk	116	scrap
+nhs	59	scrap
+nicht	47	foreign word
+nid	21	foreign word
+nido	30	foreign word
+nieder	17	foreign word
+niedersachsen	25	foreign word
+nieto	52	foreign word
+nightmare	34	foreign word
+nj	172	scrap
+nk	439	scrap
+nlm	22	scrap
+nmr	32	scrap
+nn	136	scrap
+nnt	80	scrap
+nobile	43	foreign word
+noch	48	foreign word
+noche	34	foreign word
+noi	39	foreign word
+noire	22	foreign word
+nome	34	foreign word
+nonna	20	foreign word
+norden	22	foreign word
+norte	462	foreign word
+nostra	27	foreign word
+noticias	57	foreign word
+noto	17	foreign word
+notte	16	foreign word
+nous	58	foreign word
+nouveau	80	foreign word
+nouvelle	42	foreign word
+nouvelles	23	foreign word
+npr	82	scrap
+nr	128	foreign word
+nrw	29	foreign word
+ns	183	scrap
+nsf	27	scrap
+nsh	21	scrap
+nsk	36	scrap
+nss	26	scrap
+nsw	64	scrap
+nsx	53	scrap
+ntl	18	scrap
+ntr	25	scrap
+ntt	16	scrap
+ntv	95	scrap
+nuestra	59	foreign word
+nueva	66	foreign word
+nuevo	55	foreign word
+nuit	58	foreign word
+nuova	38	foreign word
+nuovo	33	foreign word
+nv	63	scrap
+nw	54	scrap
+nx	59	scrap
+nxd	30	scrap
+nxt	21	scrap
+nz	115	scrap
+nʼ	67	scrap
+oberliga	31	foreign word
+odia	19	foreign word
+oeste	46	foreign word
+oficial	462	foreign word
+ohne	43	foreign word
+ojos	20	foreign word
+olimpico	22	foreign word
+olympiques	22	foreign word
+onion	17	foreign word
+onore	16	foreign word
+onze	22	foreign word
+oper	26	foreign word
+ordena	16	foreign word
+ordine	20	foreign word
+ordre	18	foreign word
+orf	49	foreign word
+orientale	35	foreign word
+oriente	29	foreign word
+orto	49	foreign word
+osten	59	foreign word
+otra	18	foreign word
+ove	16	foreign word
+oye	22	foreign word
+oʻyinnning	32	scrap
+paar	22	foreign word
+pacifica	17	foreign word
+pag	19	foreign word
+pagano	28	foreign word
+pago	16	foreign word
+pais	18	foreign word
+paix	35	foreign word
+palacio	41	foreign word
+palais	102	foreign word
+palazzo	123	foreign word
+panini	18	foreign word
+paquet	19	foreign word
+parc	83	foreign word
+paredes	23	foreign word
+pariser	32	foreign word
+parle	25	foreign word
+parque	79	foreign word
+partido	17	foreign word
+pasar	19	foreign word
+paseo	22	foreign word
+paso	79	foreign word
+pasquale	27	foreign word
+passano	22	foreign word
+passions	18	foreign word
+pastore	26	foreign word
+pastori	18	foreign word
+patience	18	foreign word
+patrimonio	30	foreign word
+pavillon	19	foreign word
+paz	119	foreign word
+pb	119	scrap
+pcl	16	scrap
+pcn	18	scrap
+pcr	47	scrap
+pdb	16	scrap
+pdx	18	scrap
+pelle	24	foreign word
+pellegrino	18	foreign word
+pelos	24	foreign word
+pennning	21	scrap
+penso	22	foreign word
+perdue	19	foreign word
+perro	18	foreign word
+petite	34	foreign word
+petits	18	foreign word
+peuple	22	foreign word
+pf	212	scrap
+pfalz	27	foreign word
+pfc	138	scrap
+pfk	178	scrap
+pfl	148	scrap
+pg	110	scrap
+php	200	scrap
+physik	16	foreign word
+piazza	63	foreign word
+piccoli	18	foreign word
+picnic	19	foreign word
+pied	18	foreign word
+piedad	16	foreign word
+piedra	18	foreign word
+piedras	17	foreign word
+piel	55	foreign word
+pietra	20	foreign word
+pill	18	foreign word
+pio	44	foreign word
+pires	28	foreign word
+pj	36	scrap
+pjm	23	scrap
+pk	115	scrap
+pkk	56	scrap
+plateaux	16	foreign word
+platz	26	foreign word
+plc	138	scrap
+plume	17	foreign word
+pmc	33	scrap
+pn	190	scrap
+poco	26	foreign word
+politico	26	foreign word
+politique	28	foreign word
+pont	136	foreign word
+ponte	110	foreign word
+ponts	18	foreign word
+popolo	18	foreign word
+posti	136	foreign word
+ppg	26	scrap
+pph	45	scrap
+ppv	26	scrap
+pq	229	scrap
+prag	19	foreign word
+prato	30	foreign word
+premi	29	foreign word
+premio	38	foreign word
+premios	22	foreign word
+prensa	18	foreign word
+prep	22	foreign word
+preview	22	foreign word
+preziosi	36	foreign word
+prieto	19	foreign word
+primavera	93	foreign word
+primera	298	foreign word
+primero	18	foreign word
+princesse	18	foreign word
+printemps	21	foreign word
+prinz	58	foreign word
+problemi	101	foreign word
+providencia	16	foreign word
+provincia	204	foreign word
+prt	22	scrap
+psd	22	scrap
+psg	66	scrap
+psj	101	scrap
+psl	37	scrap
+psm	18	scrap
+psp	24	scrap
+psr	27	scrap
+pss	21	scrap
+psv	350	scrap
+psy	16	foreign word
+pts	63	scrap
+ptt	26	scrap
+ptv	18	scrap
+publica	16	foreign word
+publique	56	foreign word
+pueblo	148	foreign word
+pueblos	36	foreign word
+puente	52	foreign word
+puerta	24	foreign word
+puglia	18	foreign word
+pullman	26	foreign word
+pussy	22	foreign word
+pv	67	scrap
+pvt	38	scrap
+pvx	29	scrap
+pw	22	scrap
+pz	17	scrap
+pzr	16	scrap
+pʼ	20	scrap
+qb	57	scrap
+qc	64	scrap
+qd	75	scrap
+qf	128	scrap
+qg	33	scrap
+qh	44	scrap
+qk	41	scrap
+ql	27	scrap
+qm	23	scrap
+qpr	55	scrap
+qq	38	scrap
+qqs	22	scrap
+qr	98	scrap
+qs	161	scrap
+qt	55	scrap
+quand	17	foreign word
+quart	20	foreign word
+quatre	16	foreign word
+quattro	27	foreign word
+que	298	foreign word
+quebrada	18	foreign word
+quer	22	foreign word
+qui	98	foreign word
+quinto	18	foreign word
+qvz	17	scrap
+rabia	46	foreign word
+rache	16	foreign word
+racine	18	foreign word
+ramo	24	foreign word
+rapide	18	foreign word
+rasch	17	foreign word
+rathaus	30	foreign word
+raza	41	foreign word
+rb	348	scrap
+rbc	63	scrap
+rbk	18	scrap
+rc	277	scrap
+rcd	119	scrap
+rch	76	scrap
+rcp	22	scrap
+rcs	55	scrap
+rds	20	scrap
+realizada	56	foreign word
+recherche	18	foreign word
+recherches	23	foreign word
+recursos	18	foreign word
+redondo	22	foreign word
+refs	16	foreign word
+regen	30	foreign word
+regia	19	foreign word
+registri	29	foreign word
+registro	52	foreign word
+reicher	23	foreign word
+reims	45	foreign word
+reina	120	foreign word
+reise	21	foreign word
+reiter	37	foreign word
+remarque	30	foreign word
+remedios	25	foreign word
+remembering	19	foreign word
+rend	55	foreign word
+rendi	40	foreign word
+replay	17	foreign word
+repubblica	42	foreign word
+revista	44	foreign word
+rey	577	foreign word
+reyes	118	foreign word
+rfb	16	scrap
+rfk	18	scrap
+rfs	26	scrap
+rg	379	scrap
+rhc	25	scrap
+rhein	38	foreign word
+rhm	18	scrap
+richelieu	18	foreign word
+ridere	22	foreign word
+rien	26	foreign word
+rip	22	foreign word
+rj	57	scrap
+rkc	36	scrap
+rkp	106	scrap
+rkr	17	scrap
+rl	209	scrap
+rmb	20	scrap
+rms	59	scrap
+rn	293	scrap
+roca	29	foreign word
+rocher	23	foreign word
+roi	35	foreign word
+roja	106	foreign word
+rojas	78	foreign word
+rojo	71	foreign word
+rollo	28	foreign word
+romain	56	foreign word
+romaine	42	foreign word
+romanos	44	foreign word
+rossa	22	foreign word
+rotonda	31	foreign word
+roux	22	foreign word
+rp	141	scrap
+rpg	123	scrap
+rpm	67	scrap
+rq	53	scrap
+rr	196	scrap
+rsc	63	scrap
+rsl	27	scrap
+rsm	16	scrap
+rss	36	scrap
+rst	39	scrap
+rsx	16	scrap
+rt	338	scrap
+rtf	18	scrap
+rtg	16	scrap
+rth	99	scrap
+rtl	47	foreign word
+rts	22	scrap
+rueda	21	foreign word
+ruf	55	foreign word
+rumbo	18	foreign word
+rundfunk	23	foreign word
+russa	17	foreign word
+rv	111	scrap
+rw	18	scrap
+rwd	22	scrap
+rx	64	scrap
+rxd	20	scrap
+rxf	16	scrap
+rz	66	scrap
+rzr	28	scrap
+rʼ	180	scrap
+saal	17	foreign word
+saale	16	foreign word
+saber	30	foreign word
+sable	20	foreign word
+sachsen	30	foreign word
+salad	22	foreign word
+salida	19	foreign word
+salle	60	foreign word
+salute	19	foreign word
+sangre	24	foreign word
+sapienza	38	foreign word
+sapone	27	foreign word
+sarai	37	foreign word
+sarmiento	20	foreign word
+sasso	18	foreign word
+sau	44	foreign word
+sauber	27	foreign word
+saut	22	foreign word
+sbb	343	scrap
+sbd	35	scrap
+sbm	55	scrap
+sbs	136	scrap
+sbt	16	scrap
+sbv	19	scrap
+scared	17	foreign word
+scd	60	scrap
+schatten	18	foreign word
+schenk	22	foreign word
+schiff	16	foreign word
+schloss	90	foreign word
+schule	24	foreign word
+schwaben	38	foreign word
+schwarze	21	foreign word
+schweiz	35	foreign word
+scr	24	scrap
+scuola	32	foreign word
+sdg	68	scrap
+sdk	33	scrap
+sdn	25	scrap
+sdp	42	scrap
+sdr	21	scrap
+seconda	16	foreign word
+segunda	585	foreign word
+segundo	19	foreign word
+segura	46	foreign word
+seh	24	foreign word
+seine	42	foreign word
+semana	17	foreign word
+sempre	17	foreign word
+sensi	17	foreign word
+senta	16	foreign word
+sepa	18	foreign word
+serge	60	foreign word
+serre	21	foreign word
+sert	24	foreign word
+sesto	17	foreign word
+seuil	44	foreign word
+severo	32	foreign word
+sfc	25	scrap
+sfk	22	scrap
+sfondo	30	foreign word
+sg	162	scrap
+sgr	22	scrap
+sgs	87	scrap
+sgt	16	scrap
+shg	18	scrap
+shine	53	foreign word
+shk	43	scrap
+shl	35	scrap
+shout	16	foreign word
+shq	57	scrap
+shr	32	scrap
+sht	25	scrap
+shy	18	foreign word
+sich	45	foreign word
+siete	17	foreign word
+sig	75	foreign word
+signe	22	foreign word
+signora	17	foreign word
+silla	81	foreign word
+sind	305	foreign word
+sings	19	foreign word
+sinn	17	foreign word
+sistemi	30	foreign word
+sitio	46	foreign word
+sj	174	scrap
+skd	19	scrap
+sl	260	scrap
+slc	21	scrap
+slk	42	scrap
+slr	23	scrap
+sls	34	scrap
+smells	25	foreign word
+smile	64	foreign word
+smiling	40	foreign word
+smk	17	scrap
+smm	22	scrap
+smr	18	scrap
+smt	22	scrap
+sn	302	scrap
+sng	28	scrap
+snp	38	scrap
+sociedad	127	foreign word
+sog	63	foreign word
+sohn	36	foreign word
+solari	18	foreign word
+soleil	43	foreign word
+somebody	26	foreign word
+somit	16	foreign word
+somma	22	foreign word
+sommer	94	foreign word
+sonne	30	foreign word
+sonora	42	foreign word
+sopra	28	foreign word
+sorbonne	18	foreign word
+sotto	30	foreign word
+spectre	32	foreign word
+speranza	112	foreign word
+spg	29	scrap
+spie	16	foreign word
+spiegel	63	foreign word
+spit	18	foreign word
+splash	22	foreign word
+spm	21	scrap
+spn	31	scrap
+sportif	17	foreign word
+sportivo	26	foreign word
+spp	212	scrap
+spr	24	scrap
+spur	19	foreign word
+sq	115	scrap
+sqb	18	scrap
+sql	48	scrap
+sqn	18	scrap
+sra	22	foreign word
+ssc	90	scrap
+ssd	55	scrap
+ssl	26	scrap
+ssp	39	scrap
+sss	17	scrap
+sssrdagi	115	scrap
+sssrdan	55	scrap
+sssrga	198	scrap
+sssrni	43	scrap
+ssv	30	scrap
+stade	244	foreign word
+stadio	37	foreign word
+stadt	43	foreign word
+stairs	19	foreign word
+starke	16	foreign word
+stati	28	foreign word
+stb	71	scrap
+stc	34	scrap
+std	38	scrap
+ste	46	foreign word
+sti	46	foreign word
+stir	18	foreign word
+stl	22	scrap
+stolz	22	foreign word
+storia	33	foreign word
+stp	46	scrap
+str	409	scrap
+strada	30	foreign word
+strana	20	foreign word
+streit	36	foreign word
+striker	17	foreign word
+strom	22	foreign word
+studi	25	foreign word
+studien	16	foreign word
+stv	37	scrap
+sueur	21	foreign word
+sui	107	foreign word
+suisse	59	foreign word
+sujet	63	foreign word
+sulla	63	foreign word
+suman	30	foreign word
+suo	18	foreign word
+superiore	58	foreign word
+svt	42	scrap
+sw	65	scrap
+swamp	16	foreign word
+sweat	24	foreign word
+sx	55	scrap
+sylvain	18	foreign word
+sz	432	scrap
+szl	140	scrap
+sʼ	18	scrap
+taf	22	foreign word
+tanja	26	foreign word
+tapar	18	foreign word
+targa	25	foreign word
+taschen	16	foreign word
+tasso	18	foreign word
+tatort	17	foreign word
+taza	23	foreign word
+tbc	46	scrap
+tbs	36	scrap
+tc	101	scrap
+tcl	21	scrap
+td	87	scrap
+tdv	144	scrap
+teatro	73	foreign word
+technische	45	foreign word
+teil	29	foreign word
+telles	23	foreign word
+temer	22	foreign word
+temper	18	foreign word
+temps	38	foreign word
+temptation	17	foreign word
+tercera	105	foreign word
+terre	43	foreign word
+territoire	173	foreign word
+terzi	16	foreign word
+tf	172	scrap
+tfc	18	scrap
+tff	132	scrap
+tft	26	scrap
+tg	86	scrap
+tgv	16	foreign word
+thank	37	foreign word
+thee	37	foreign word
+tho	50	foreign word
+tick	16	foreign word
+tiempo	33	foreign word
+tierra	59	foreign word
+tiers	22	foreign word
+tisch	24	foreign word
+tj	85	scrap
+tjk	20	scrap
+tk	91	scrap
+tkm	21	scrap
+tl	238	scrap
+tlc	18	scrap
+tls	55	scrap
+tm	245	scrap
+tmk	18	scrap
+tms	18	scrap
+tn	127	scrap
+tnt	100	scrap
+tochter	18	foreign word
+tod	75	foreign word
+todo	25	foreign word
+todos	23	foreign word
+toile	27	foreign word
+tono	25	foreign word
+torneo	52	foreign word
+toscana	17	foreign word
+toscano	16	foreign word
+tot	79	foreign word
+tournoi	23	foreign word
+tous	38	foreign word
+tout	24	foreign word
+tp	52	scrap
+tpb	22	scrap
+tps	19	scrap
+trad	19	foreign word
+travail	29	foreign word
+travers	51	foreign word
+traverse	21	foreign word
+tribunali	39	foreign word
+triomphe	18	foreign word
+trois	58	foreign word
+trt	167	scrap
+tsg	117	scrap
+tsk	18	scrap
+tsn	22	scrap
+tsv	71	scrap
+ttc	26	scrap
+ttg	21	scrap
+ttk	17	scrap
+ttl	46	scrap
+ttt	21	scrap
+ttz	22	scrap
+tutta	28	foreign word
+tvb	25	scrap
+tvn	42	scrap
+tvp	16	scrap
+tvt	31	scrap
+tw	26	scrap
+tx	103	scrap
+txt	50	scrap
+tz	92	scrap
+tʼ	30	scrap
+ue	46	foreign word
+ueber	22	foreign word
+undercover	17	foreign word
+une	127	foreign word
+unido	27	foreign word
+unidos	19	foreign word
+unita	30	foreign word
+uniti	16	foreign word
+universidad	260	foreign word
+universitaire	16	foreign word
+universitaires	18	foreign word
+universitario	42	foreign word
+universum	17	foreign word
+unser	16	foreign word
+unter	71	foreign word
+urbain	16	foreign word
+usi	26	foreign word
+uu	18	foreign word
+uwe	45	foreign word
+valls	18	foreign word
+vanilla	19	foreign word
+vaux	20	foreign word
+vb	42	scrap
+vea	21	foreign word
+vecchio	30	foreign word
+vecinos	18	foreign word
+veneta	22	foreign word
+vent	18	foreign word
+verano	18	foreign word
+vero	16	foreign word
+vert	97	foreign word
+vetter	16	foreign word
+vf	26	foreign word
+vfb	220	scrap
+vfl	280	scrap
+vfr	16	scrap
+vg	43	scrap
+vh	64	scrap
+vhf	20	scrap
+vieille	37	foreign word
+viejas	16	foreign word
+viejo	48	foreign word
+viera	22	foreign word
+vieux	22	foreign word
+vince	68	foreign word
+vins	24	foreign word
+vio	21	foreign word
+violeta	16	foreign word
+virgen	25	foreign word
+vitale	25	foreign word
+vitali	22	foreign word
+vitesse	72	foreign word
+vittoria	30	foreign word
+vize	26	foreign word
+vj	26	scrap
+vk	111	scrap
+vkp	119	scrap
+vmq	18	scrap
+vms	17	scrap
+vn	34	scrap
+vnd	28	scrap
+vogel	55	foreign word
+voisin	16	foreign word
+volk	30	foreign word
+vols	55	foreign word
+vom	94	foreign word
+vous	22	foreign word
+vp	72	scrap
+vpn	61	scrap
+vr	160	scrap
+vt	208	scrap
+vtb	61	scrap
+vtv	43	scrap
+vu	422	foreign word
+vue	77	foreign word
+vuelta	26	foreign word
+vvs	22	scrap
+vw	48	foreign word
+vʼ	26	scrap
+waking	17	foreign word
+wald	40	foreign word
+wallet	27	foreign word
+walmart	31	foreign word
+wand	29	foreign word
+wandering	18	foreign word
+wanna	75	foreign word
+wasted	16	foreign word
+wb	57	scrap
+wbc	127	scrap
+wcc	26	scrap
+wcf	28	scrap
+wd	82	scrap
+wdl	29	scrap
+weg	21	foreign word
+weil	27	foreign word
+welch	38	foreign word
+welle	38	foreign word
+welt	75	foreign word
+wen	59	foreign word
+wende	22	foreign word
+wenn	23	foreign word
+wer	18	foreign word
+werk	21	foreign word
+werke	56	foreign word
+wey	19	foreign word
+wfc	50	scrap
+wfm	19	scrap
+wfp	21	scrap
+wg	16	foreign word
+wgm	200	scrap
+wh	20	scrap
+whisper	20	foreign word
+whl	53	scrap
+wie	51	foreign word
+wiener	119	foreign word
+wir	21	foreign word
+wird	22	foreign word
+wissenschaft	17	foreign word
+wissenschaften	16	foreign word
+wk	16	scrap
+wl	26	scrap
+wm	97	foreign word
+wnl	16	scrap
+wnt	18	scrap
+wo	55	foreign word
+worden	17	foreign word
+wp	28	scrap
+wps	225	scrap
+wr	34	scrap
+ws	39	scrap
+wsj	23	scrap
+wsl	269	scrap
+wt	77	scrap
+wtc	30	scrap
+wtf	18	foreign word
+ww	55	scrap
+wwd	16	scrap
+wwf	47	scrap
+www	200	scrap
+xb	23	scrap
+xdp	54	scrap
+xf	18	scrap
+xj	30	scrap
+xk	33	scrap
+xkp	99	scrap
+xks	154	scrap
+xmk	27	scrap
+xmt	42	scrap
+xn	22	scrap
+xpk	18	scrap
+xpq	118	scrap
+xqp	46	scrap
+xr	38	scrap
+xs	60	scrap
+xsr	46	scrap
+xt	53	scrap
+xvf	42	scrap
+xvj	53	scrap
+xxr	252	scrap
+xxxtentacion	26	scrap
+xz	17	scrap
+xʼ	30	scrap
+yeah	40	foreign word
+yesterday	40	foreign word
+yilllarda	16	scrap
+yours	39	foreign word
+yt	22	foreign word
+yyyy	73	scrap
+zapata	18	foreign word
+zapatero	17	foreign word
+zb	91	scrap
+zd	45	scrap
+zdf	70	foreign word
+zeit	57	foreign word
+zeitschrift	46	foreign word
+zeitung	46	foreign word
+zg	74	scrap
+zh	111	scrap
+zia	37	foreign word
+zimmer	34	foreign word
+zk	58	scrap
+zl	333	scrap
+zm	26	scrap
+zn	140	scrap
+znd	27	scrap
+zns	21	scrap
+zog	18	foreign word
+zr	67	scrap
+zs	45	scrap
+zt	56	scrap
+zu	228	foreign word
+zucker	21	foreign word
+zur	177	foreign word
+zv	30	scrap
+zw	18	scrap
+zwei	21	foreign word
+zweig	16	foreign word
+zwischen	30	foreign word
+zx	41	scrap
+zz	38	scrap
+ʼbʼ	16	scrap
+ʼl	30	scrap
+ʼn	53	scrap
+ʼnʼ	30	scrap
+ʼs	111	scrap
+ʼt	26	scrap
+ʼw	18	scrap
+ʼz	32	scrap
+ʼʼ	34	scrap

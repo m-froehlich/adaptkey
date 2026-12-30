@@ -16,7 +16,8 @@
 #     a language shows the base-quality notice while it lacks a core class that German (the
 #     reference; it can never show the notice itself) has booked. Core classes German has not
 #     booked yet are dormant (e.g. Q10 until the D-586 round; Q11/Q12 went live with D-584/D-583)
-#     and create no expectation until German books them.
+#     and create no expectation until German books them. Maintenance (Q07) is no core class since
+#     D-711: no pack can have it from the start, so it must not keep a good one at "basic".
 #   - ids are unique and Q-prefixed; weights are positive integers and NEVER re-weighted after landing.
 #   - Rows are only ever added; applying an existing class to a further language only extends that
 #     row's "x" marks. Higher-value follow-up work gets a NEW row (e.g. an accumulation stage),
@@ -33,23 +34,23 @@
 # hosted pack (D-580 lesson). The M12 audit (plan `dictionary-quality-next-level.md`) re-checks
 # that every blueprint round actually did this.
 id	weight	core	title	source	doc	az	bs	cs	da	de	el	en	es	et	fi	fr	hr	hu	id	it	lt	lv	ms	nb	nl	pl	pt	ro	ru	sk	sr	sv	sw	tl	tr	uk	uz	sl
-Q01	3	y	wikipedia/extraction noise sweep (post-build cleanup)	D-306 D-402 D-504 (de) / D-425 D-426 (el) / D-568 D-569 D-570 D-576 (en)	Q01	-	-	-	-	x	x	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q02	3	y	POS/homograph retagging campaign	D-368 r1-r8 + s306-s315 + D-461 (de) / D-574 D-576 (en)	Q02	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q01	3	y	wikipedia/extraction noise sweep (post-build cleanup)	D-306 D-402 D-504 (de) / D-425 D-426 (el) / D-568 D-569 D-570 D-576 (en) / D-711 (all others, core_round.py)	Q01	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
+Q02	3	y	POS/homograph retagging campaign	D-368 r1-r8 + s306-s315 + D-461 (de) / D-574 D-576 (en) / D-711 (all others, core_round.py)	Q02	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
 Q03	4	-	lemma linking + real POS foundation	s320-s321 (de) / D-424 (el) / D-441+D-444 (fr) / D-443+D-444 (es) / D-445 (pt) / D-446 (it) / D-447 (nl) / D-448 (pl) / D-449 (tr) / D-450 + D-450-followup (all remaining)	Q03	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
 Q04	5	-	paradigm completion (Wortfamilien)	s322 + adjective round + D-462 (de) / D-424 (el) / D-444 (fr/es) / D-446 D-447 D-448 D-449 / D-450 + D-450-followup (all remaining); pt verbs-only scope books Q16 instead	Q04	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x
 Q05	2	-	bare-noun capitalisation safety fix	D-444 (el, en) / D-707 (measured 0 in all others)	Q05	x	x	x	x	n	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
 Q06	2	-	lemma-column repair (cycles + chain flattening)	D-467 (de) / D-468 (all other packs) / D-707 (sl built without chains)	Q06	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
-Q07	1	y	maintenance, stage 1: a first round of fixes from real use	D-327 D-329 D-330 D-402 D-466 D-469 D-473 D-476 D-480 D-545 (de)	Q07	-	-	-	-	x	-	n	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q08	3	y	contraction round (apostrophe floors)	D-571 (en) / D-583 (de)	Q08	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q07	1	-	maintenance, stage 1: a first round of fixes from real use	D-327 D-329 D-330 D-402 D-466 D-469 D-473 D-476 D-480 D-545 (de)	Q07	-	-	-	-	x	-	n	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q08	3	y	contraction round (apostrophe floors)	D-571 (en) / D-583 (de) / D-711 (da, el, fr, it, nl, ro, tl, uk; the others write no contractions)	Q08	n	n	n	x	x	x	x	n	n	n	x	n	n	n	x	n	n	n	n	x	n	n	x	n	n	n	n	n	x	n	x	n	n
 Q09	3	y	markup-artifact sweep + typeability + gate denylist	D-581 (de, en) / blueprint rollout rest = D-592 / D-707 D-708 (relics.py, all)	Q09	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
-Q10	3	y	confusables audit (zero silent pairs outside the blacklist)	D-573 (en) / D-586 (de)	Q10	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q11	3	y	bigram hygiene/revision (post-build repair; initial real-corpus bigrams do not book)	D-584 (de, en)	Q11	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q12	5	y	colloquial register floors round	D-583 (de) / D-591 (en)	Q12	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q10	3	y	confusables audit (zero silent pairs outside the blacklist)	D-573 (en) / D-586 (de) / D-711 (all others; accepted are pairs in which the neighbour is 2,000 times as frequent)	Q10	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
+Q11	3	y	bigram hygiene/revision (post-build repair; initial real-corpus bigrams do not book)	D-584 (de, en) / D-711 (all others, core_pairs.tsv)	Q11	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
+Q12	5	y	colloquial register floors round	D-583 (de) / D-591 (en) / D-711 (all others, core_words.tsv)	Q12	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
 Q13	1	-	hints refinement (D-497 multi-variant + D-513 union-merge delta)	D-513 (+ D-497 follow-ups); az built reform-conform after the fact (nothing to apply); el/sr/ru/uk have no hints.tsv; en booked retrospectively by the D-592 audit (D-513 phase E applied the delta to the bundled asset itself) / D-707 (sl, az built after the reform)	Q13	x	x	x	x	x	n	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	n	x	n	x	x	x	x	n	x	x
-Q14	1	y	veto-blocker data fix	D-567 (de, en)	Q14	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q14	1	y	veto-blocker data fix	D-567 (de, en) / D-711 (all others; en without cut contractions and formula code)	Q14	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
 Q15	2	-	pt plural generator (rule-based, curated skips)	D-445-followup (pt)	Q15	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-
 Q16	4	-	pt verb paradigm completion (source-limited scope; nouns/adjectives stay open)	D-445 (pt)	Q16	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-
-Q17	3	y	verb-tail purge (unattested minted freq-1 verb forms removed; real rare forms inherit via the lemma family, M10)	D-589 (de) / blueprint rest = D-592 / D-707 (measured without a tail)	Q17	-	-	-	-	x	x	x	-	x	-	-	-	-	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	x	-
+Q17	3	y	verb-tail purge (unattested minted freq-1 verb forms removed; real rare forms inherit via the lemma family, M10)	D-589 (de) / blueprint rest = D-592 / D-707 (measured without a tail) / D-711 (all others, measured or removed)	Q17	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
 Q18	4	y	plain-NOUN proper-name/brand purge (the D-504 residue class; every unshielded plain NOUN row is proven or leaves the class)	D-610 D-611 (de) / D-616 (en) / D-611 (el, tr, sr; all others measured clean, booked as n) / D-707 (all others measured clean)	Q18	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
 Q19	3	-	lemma-link repair against a source with grammatical features	D-688 / D-707 (en: no link left to repair)	Q19	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
 Q20	5	-	form layer: word families with case, number, gender, person and tense	D-688	Q20	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x

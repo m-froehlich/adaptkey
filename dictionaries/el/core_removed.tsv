@@ -1,0 +1,577 @@
+# Words core_round.py took out as noise (word, frequency, reason). The gate refuses them.
+άις	5	scrap
+άλε	5	scrap
+άλλ	6	scrap
+άπο	8	scrap
+άρ	18	scrap
+άσα	4	scrap
+άχ	5	scrap
+ένω	6	scrap
+έξ	14	scrap
+έρε	17	scrap
+έφ	5	scrap
+έχη	5	scrap
+ήμι	8	scrap
+ήν	14	scrap
+αί	5	scrap
+αας	4	scrap
+αβί	5	scrap
+αδα	8	scrap
+αθε	4	scrap
+αιγ	4	scrap
+αιδ	7	scrap
+αιν	9	scrap
+αιω	9	scrap
+αλβ	11	scrap
+αλο	5	scrap
+αλς	7	scrap
+αμχ	11	scrap
+ανί	9	scrap
+ανθ	4	scrap
+αργ	5	scrap
+αρθ	6	scrap
+ατρ	8	scrap
+αἰ	14	foreign letter
+αἰώνων	5	foreign letter
+αἵ	6	foreign letter
+αἵματος	5	foreign letter
+αὐλῶν	5	foreign letter
+αὐτήν	10	foreign letter
+αὐταῖς	5	foreign letter
+αὐτούς	4	foreign letter
+αὐτοὶ	6	foreign letter
+αὐτοὺς	20	foreign letter
+αὐτοῖς	23	foreign letter
+αὐτοῦ	55	foreign letter
+αὐτό	6	foreign letter
+αὐτόν	9	foreign letter
+αὐτός	11	foreign letter
+αὐτὰ	8	foreign letter
+αὐτὴ	9	foreign letter
+αὐτὴν	15	foreign letter
+αὐτὸ	13	foreign letter
+αὐτὸν	38	foreign letter
+αὐτὸς	8	foreign letter
+αὐτῆς	31	foreign letter
+αὐτῇ	7	foreign letter
+αὐτῶν	32	foreign letter
+αὐτῷ	31	foreign letter
+αὕτη	11	foreign letter
+αὖ	5	foreign letter
+βʹ	4	foreign letter
+βάρ	16	scrap
+βαζ	18	scrap
+βαθ	5	scrap
+βασιλεὺς	14	foreign letter
+βεν	11	scrap
+βη	8	scrap
+βκ	7	scrap
+βολ	5	scrap
+γέν	8	scrap
+γαλ	23	scrap
+γεννῶ	4	foreign letter
+γερ	11	scrap
+γεω	6	scrap
+γην	19	scrap
+γιὰ	35	foreign letter
+γκα	12	scrap
+γκό	10	scrap
+γλῶσσα	6	foreign letter
+γλῶσσαν	11	foreign letter
+γρί	6	scrap
+γυναικῶν	8	foreign letter
+γυναῖκας	4	foreign letter
+γυναῖκες	6	foreign letter
+γὰρ	95	foreign letter
+γᾶν	6	foreign letter
+γῆν	8	foreign letter
+γῆς	27	foreign letter
+δή	5	scrap
+δί	6	scrap
+δαρ	4	scrap
+δεῖ	8	foreign letter
+δηλαδὴ	6	foreign letter
+διὰ	110	foreign letter
+διὸ	7	foreign letter
+δμ	9	scrap
+δοκεῖ	4	foreign letter
+δουμᾶ	5	foreign letter
+δφ	14	scrap
+δὲ	365	foreign letter
+δὲν	57	foreign letter
+δὴ	23	foreign letter
+δὸς	4	foreign letter
+δῆλον	4	foreign letter
+εαρ	6	scrap
+εβο	5	scrap
+εβρ	27	scrap
+εζ	4	scrap
+εης	4	scrap
+εια	7	scrap
+εμε	9	scrap
+εμφ	13	scrap
+ενν	28	scrap
+επτ	7	scrap
+ερς	10	scrap
+ετή	24	scrap
+εφά	5	scrap
+εχ	7	scrap
+εώα	4	scrap
+εἰ	21	foreign letter
+εἰδέναι	4	foreign letter
+εἰμι	7	foreign letter
+εἰπεῖν	4	foreign letter
+εἰς	218	foreign letter
+εἰσι	5	foreign letter
+εἰσὶν	7	foreign letter
+εἴ	6	foreign letter
+εἴη	7	foreign letter
+εἴτε	8	foreign letter
+εἶ	8	foreign letter
+εἶναι	97	foreign letter
+εἶνε	6	foreign letter
+εἶπεν	8	foreign letter
+εἶχε	7	foreign letter
+εἶχον	7	foreign letter
+εἷς	9	foreign letter
+εὖ	5	foreign letter
+ζέε	4	scrap
+ζωὴν	8	foreign letter
+ζωῆς	4	foreign letter
+ημί	9	scrap
+θέω	5	scrap
+θεοῦ	45	foreign letter
+θεὸν	12	foreign letter
+θεὸς	11	foreign letter
+θεῶν	9	foreign letter
+θεῷ	12	foreign letter
+θὰ	41	foreign letter
+ιάχ	4	scrap
+ιαπ	5	scrap
+ιδή	5	scrap
+ιερ	5	scrap
+ικυ	4	scrap
+ιλλ	6	scrap
+ινα	7	scrap
+ιππ	5	scrap
+ιρλ	42	scrap
+ισλ	21	scrap
+ισπ	27	scrap
+ιωβ	5	scrap
+κάτ	24	scrap
+κής	6	scrap
+καζ	7	scrap
+καθὼς	4	foreign letter
+κακὰ	6	foreign letter
+κατὰ	86	foreign letter
+καὶ	1181	foreign letter
+κελ	11	scrap
+κεφαλὴ	5	foreign letter
+κεῖται	5	foreign letter
+κζ	5	scrap
+κης	18	scrap
+κθ	4	scrap
+κικ	13	scrap
+κν	13	scrap
+κοινῆς	6	foreign letter
+κπ	5	scrap
+κρκ	7	scrap
+κσι	8	scrap
+κυρίῳ	5	foreign letter
+κυό	4	scrap
+λαοῦ	5	foreign letter
+λβ	5	scrap
+λια	9	scrap
+λιθ	15	scrap
+λοιπὸν	8	foreign letter
+λπ	56	scrap
+λόγ	5	scrap
+λόγῳ	4	foreign letter
+μ²	6	foreign letter
+μέσῳ	4	foreign letter
+μεταξὺ	7	foreign letter
+μετὰ	22	foreign letter
+μικρὸν	4	foreign letter
+μιὰ	7	foreign letter
+μιᾷ	4	foreign letter
+μλ	7	scrap
+μμα	8	scrap
+μν	4	scrap
+μομ	8	scrap
+μουσικῆς	5	foreign letter
+μοῦ	7	foreign letter
+μπορεῖ	6	foreign letter
+μρ	8	scrap
+μτ	18	scrap
+μτγ	4	scrap
+μφ	8	scrap
+μωρ	7	scrap
+μό	4	scrap
+μόε	4	scrap
+μὰ	7	foreign letter
+μὲ	56	foreign letter
+μὲν	147	foreign letter
+μὴ	60	foreign letter
+μὴν	10	foreign letter
+μᾶλλον	10	foreign letter
+νέυ	6	scrap
+νεκρῶν	9	foreign letter
+νμ	11	scrap
+νομ	6	scrap
+νοτ	5	scrap
+νοῦν	6	foreign letter
+νση	11	scrap
+νυμφῶν	5	foreign letter
+νύν	6	scrap
+νὰ	134	foreign letter
+νῆσον	7	foreign letter
+νῦν	31	foreign letter
+οβ	8	scrap
+οθ	5	scrap
+οις	6	scrap
+ολλ	28	scrap
+ομπ	19	scrap
+οντ	7	scrap
+ορο	5	scrap
+ορχ	6	scrap
+ουά	5	scrap
+ουλ	16	scrap
+ουπ	7	scrap
+ουχ	5	scrap
+οφς	8	scrap
+ούτ	5	scrap
+οἰκουμένης	4	foreign letter
+οἳ	4	foreign letter
+οἴκου	5	foreign letter
+οἵτινες	5	foreign letter
+οἶδα	4	foreign letter
+οἶκον	4	foreign letter
+οἶκος	4	foreign letter
+οἷον	5	foreign letter
+οἷς	11	foreign letter
+οὐ	53	foreign letter
+οὐδ	8	foreign letter
+οὐδέποτε	4	foreign letter
+οὐδεὶς	4	foreign letter
+οὐδὲ	22	foreign letter
+οὐδὲν	11	foreign letter
+οὐκ	60	foreign letter
+οὐρανοῦ	8	foreign letter
+οὐρανῶν	7	foreign letter
+οὐρανῷ	5	foreign letter
+οὐσία	4	foreign letter
+οὐχ	4	foreign letter
+οὐχὶ	5	foreign letter
+οὓς	13	foreign letter
+οὔθ	6	foreign letter
+οὔσης	4	foreign letter
+οὔτε	26	foreign letter
+οὕτω	10	foreign letter
+οὕτως	12	foreign letter
+οὖν	33	foreign letter
+οὗ	18	foreign letter
+οὗτοι	6	foreign letter
+πέθ	4	scrap
+πέν	10	scrap
+παντὶ	4	foreign letter
+παντὸς	4	foreign letter
+παρὰ	42	foreign letter
+πασῶν	5	foreign letter
+πατρὸς	9	foreign letter
+πεθ	24	scrap
+περὶ	110	foreign letter
+πετ	6	scrap
+πιθ	6	scrap
+πλὴν	8	foreign letter
+πλῆθος	12	foreign letter
+πνεῦμα	13	foreign letter
+ποιεῖν	5	foreign letter
+πολλοὺς	11	foreign letter
+πολλοῖς	5	foreign letter
+πολλὰ	13	foreign letter
+πολλῶν	6	foreign letter
+πολὺ	6	foreign letter
+ποτὲ	7	foreign letter
+ποὺ	28	foreign letter
+ποῦ	23	foreign letter
+πρφ	24	scrap
+πρὶν	13	foreign letter
+πρὸ	16	foreign letter
+πρὸς	103	foreign letter
+πρῶτον	11	foreign letter
+πρῶτος	6	foreign letter
+πᾶν	6	foreign letter
+πᾶς	6	foreign letter
+πᾶσα	7	foreign letter
+πᾶσαν	12	foreign letter
+πᾶσι	4	foreign letter
+πῦρ	5	foreign letter
+πῶς	8	foreign letter
+ρί	4	scrap
+ρακ	7	scrap
+ρβ	6	scrap
+ργ	6	scrap
+ρδ	4	scrap
+ριμ	5	scrap
+ριξ	4	scrap
+ρκ	13	scrap
+ρρ	4	scrap
+ρωσ	24	scrap
+ρός	6	scrap
+σαζ	9	scrap
+σημεῖον	4	foreign letter
+σιξ	8	scrap
+σις	15	scrap
+σμα	5	scrap
+σομ	29	scrap
+σοὶ	8	foreign letter
+σρ	5	scrap
+στοιχεῖα	8	foreign letter
+στὴ	5	foreign letter
+στὴν	34	foreign letter
+στὸ	23	foreign letter
+συζ	5	scrap
+σχο	5	scrap
+σύζ	5	scrap
+σὰν	5	foreign letter
+σὲ	33	foreign letter
+σὺ	13	foreign letter
+σὺν	23	foreign letter
+σῶμα	6	foreign letter
+τάς	15	scrap
+τίμ	4	scrap
+ταχ	8	scrap
+ταύτῃ	5	foreign letter
+ταῦτά	4	foreign letter
+ταῦτα	27	foreign letter
+τιέ	5	scrap
+τινὰ	4	foreign letter
+τινὲς	4	foreign letter
+τινῶν	4	foreign letter
+τιπ	6	scrap
+τοΰ	7	foreign letter
+τούτῳ	6	foreign letter
+τοῦτο	30	foreign letter
+τοῦτον	11	foreign letter
+τρα	6	scrap
+τρε	6	scrap
+τρεῖς	18	foreign letter
+τυπ	5	scrap
+τχ	23	scrap
+τὰν	19	foreign letter
+τὴ	13	foreign letter
+τὶς	22	foreign letter
+τᾶν	5	foreign letter
+τᾶς	10	foreign letter
+τῶ	12	foreign letter
+υης	4	scrap
+υκ	8	scrap
+υψ	18	scrap
+υἱοὺς	5	foreign letter
+υἱόν	4	foreign letter
+υἱὸν	13	foreign letter
+υἱὸς	10	foreign letter
+φατ	4	scrap
+φησὶ	4	foreign letter
+φλ	7	scrap
+φομ	8	scrap
+φσφ	4	scrap
+φφ	5	scrap
+φωνὴ	5	foreign letter
+φωνὴν	4	foreign letter
+φῶς	9	foreign letter
+χαῖρε	13	foreign letter
+χερ	5	scrap
+χεῖρας	5	foreign letter
+χη	7	scrap
+χλμ²	231	foreign letter
+χμ²	68	foreign letter
+χριστὸς	7	foreign letter
+χρω	12	scrap
+χχχχ	4	scrap
+χωρὶς	13	foreign letter
+ψεῦδος	6	foreign letter
+ψυχῶν	6	foreign letter
+ωρη	26	scrap
+ωρο	23	scrap
+όβο	8	scrap
+όλω	18	scrap
+ότε	13	scrap
+ώρ	14	scrap
+ἀγῶνα	5	foreign letter
+ἀεὶ	9	foreign letter
+ἀθῆναι	5	foreign letter
+ἀλλ	31	scrap
+ἀλλὰ	42	foreign letter
+ἀνδρῶν	7	foreign letter
+ἀντὶ	5	foreign letter
+ἀνὰ	6	foreign letter
+ἀνὴρ	8	foreign letter
+ἀπ	12	scrap
+ἀπό	12	scrap
+ἀπὸ	96	foreign letter
+ἀρετῆς	4	foreign letter
+ἀφ	7	scrap
+ἀφοῦ	5	foreign letter
+ἁγίου	9	foreign letter
+ἁμαρτίας	4	foreign letter
+ἁμαρτιῶν	5	foreign letter
+ἂν	53	foreign letter
+ἄγγελος	9	foreign letter
+ἄλλως	6	foreign letter
+ἄνδρα	7	foreign letter
+ἄνδρας	8	foreign letter
+ἄνδρες	7	foreign letter
+ἄνευ	10	foreign letter
+ἄνθρωπος	7	foreign letter
+ἄξιον	5	foreign letter
+ἄπειρος	4	foreign letter
+ἄρ	5	foreign letter
+ἄρα	18	foreign letter
+ἄρχων	4	foreign letter
+ἄστρων	4	foreign letter
+ἄφεσιν	6	foreign letter
+ἅγιον	8	foreign letter
+ἐγώ	10	scrap
+ἐγὼ	15	foreign letter
+ἐδῶ	6	foreign letter
+ἐθνῶν	5	foreign letter
+ἐκεῖ	9	foreign letter
+ἐκκλησίᾳ	7	foreign letter
+ἐκτὸς	7	foreign letter
+ἐμοὶ	5	foreign letter
+ἐμοῦ	7	foreign letter
+ἐνταῦθα	6	foreign letter
+ἐντὸς	4	foreign letter
+ἐξ	38	scrap
+ἐπ	17	scrap
+ἐπί	5	scrap
+ἐπειδὴ	13	foreign letter
+ἐπεὶ	11	foreign letter
+ἐπὶ	91	foreign letter
+ἐστὶ	17	foreign letter
+ἐστὶν	15	foreign letter
+ἐφ	6	scrap
+ἐὰν	10	foreign letter
+ἑαυτοῖς	4	foreign letter
+ἑαυτοῦ	5	foreign letter
+ἑαυτόν	7	foreign letter
+ἑαυτὸν	8	foreign letter
+ἑλένη	4	foreign letter
+ἑλληνικοῦ	6	foreign letter
+ἑλληνικὴ	6	foreign letter
+ἑλληνικὴν	4	foreign letter
+ἑλληνικῆς	7	foreign letter
+ἑνὸς	7	foreign letter
+ἑπτὰ	7	foreign letter
+ἓν	16	foreign letter
+ἔδει	5	foreign letter
+ἔθνος	9	foreign letter
+ἔθνους	4	foreign letter
+ἔλεγεν	5	foreign letter
+ἔπειτα	5	foreign letter
+ἔργον	6	foreign letter
+ἔς	4	foreign letter
+ἔσται	11	foreign letter
+ἔστι	17	foreign letter
+ἔστιν	8	foreign letter
+ἔτη	5	foreign letter
+ἔτι	15	foreign letter
+ἔτος	5	foreign letter
+ἔχει	26	foreign letter
+ἔχειν	11	foreign letter
+ἔχουν	6	foreign letter
+ἔχω	12	foreign letter
+ἔχων	8	foreign letter
+ἕκαστος	5	foreign letter
+ἕνα	25	foreign letter
+ἕναν	4	foreign letter
+ἕνεκα	4	foreign letter
+ἕτερον	6	foreign letter
+ἕω	5	foreign letter
+ἕως	7	foreign letter
+ἡμέρα	4	foreign letter
+ἡμέρας	8	foreign letter
+ἡμέρᾳ	8	foreign letter
+ἡμετέραν	6	foreign letter
+ἡμεῖς	5	foreign letter
+ἡμᾶς	8	foreign letter
+ἡμῖν	15	foreign letter
+ἡμῶν	32	foreign letter
+ἣν	10	foreign letter
+ἤδη	7	foreign letter
+ἤμην	4	foreign letter
+ἤτοι	5	foreign letter
+ἥλιον	6	foreign letter
+ἥτις	4	foreign letter
+ἦμαρ	4	foreign letter
+ἦν	38	foreign letter
+ἦναι	6	foreign letter
+ἦσαν	5	foreign letter
+ἦταν	7	foreign letter
+ἦτο	11	foreign letter
+ἧς	8	foreign letter
+ἰδέαν	5	foreign letter
+ἰδίας	4	foreign letter
+ἰδοὺ	6	foreign letter
+ἰν	8	foreign letter
+ἱερὸν	6	foreign letter
+ἱστοριῶν	4	foreign letter
+ἴδιον	11	foreign letter
+ἴσα	4	foreign letter
+ἴση	5	foreign letter
+ἴσον	11	foreign letter
+ἵνα	27	foreign letter
+ἵππος	4	foreign letter
+ὀνόματι	5	foreign letter
+ὀρθὴν	6	foreign letter
+ὁδὸς	4	foreign letter
+ὁμοίως	10	foreign letter
+ὁποία	4	foreign letter
+ὁποίαν	5	foreign letter
+ὁποίου	6	foreign letter
+ὂν	5	foreign letter
+ὃν	13	foreign letter
+ὃς	9	foreign letter
+ὄνομα	22	foreign letter
+ὄντα	6	foreign letter
+ὄρος	10	foreign letter
+ὄχι	9	foreign letter
+ὅθεν	6	foreign letter
+ὅλα	7	foreign letter
+ὅλη	4	foreign letter
+ὅλοι	8	foreign letter
+ὅλον	6	foreign letter
+ὅμηρος	4	foreign letter
+ὅμως	17	foreign letter
+ὅπερ	7	foreign letter
+ὅπου	6	foreign letter
+ὅπως	21	foreign letter
+ὅς	6	foreign letter
+ὅσα	8	foreign letter
+ὅσοι	8	foreign letter
+ὅσους	5	foreign letter
+ὅστις	6	foreign letter
+ὅταν	18	foreign letter
+ὅτε	12	foreign letter
+ὅτι	93	foreign letter
+ὑμᾶς	9	foreign letter
+ὑμῖν	8	foreign letter
+ὑμῶν	12	foreign letter
+ὑπ	9	foreign letter
+ὑπέρ	8	foreign letter
+ὑπό	4	foreign letter
+ὑπὲρ	34	foreign letter
+ὑπὸ	45	foreign letter
+ὑφ	4	foreign letter
+ὕδωρ	14	foreign letter
+ὕμνοι	4	foreign letter
+ὕστερον	8	foreign letter
+ὕφος	4	foreign letter
+ὠς	4	foreign letter
+ὡς	115	foreign letter
+ὣς	8	foreign letter
+ὤν	8	foreign letter
+ὥσπερ	6	foreign letter
+ὥστε	14	foreign letter
+ὧν	15	foreign letter

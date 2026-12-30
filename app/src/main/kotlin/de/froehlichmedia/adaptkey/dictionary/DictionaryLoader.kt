@@ -84,7 +84,7 @@ object DictionaryLoader {
      * D-696: bumped again - English got common words it lacked ("tonight", "oops").
      * D-708: bumped again - English lost 72 words of page code ("colspan", "mathbf").
      */
-    const val BUNDLED_DICTIONARY_VERSION = 10
+    const val BUNDLED_DICTIONARY_VERSION = 11
     
     /**
      * D-186: bump to force a one-time [SqliteDictionaryStore.purgeBundledDuplicatesFromLearned] on every

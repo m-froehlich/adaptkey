@@ -118,6 +118,8 @@ KNOWN_ARTEFACTS = {
     # D-569 German leakage headlines
     "Eine", "ist", "Sich", "nach", "bei", "durch", "nicht", "dir", "Stadt", "sein", "Zeit",
     "Ende", "Dort", "wie", "aber", "alle",
+    # D-711: pieces of cut contractions ("didn't") and formula code; they kept typing errors of every language from being corrected
+    "sqrt", "rangle", "geq", "leq", "neq", "didn", "doesn", "wasn", "couldn", "wouldn", "aren", "weren", "hadn", "shouldn", "hasn", "isn",
     # D-570 force-cap-only class and person tops
     "United", "Gulf", "Bureau", "Testament", "Marvel", "Trinity", "Enigma", "Commons", "Isle",
     "Isles", "Milky", "John", "York", "Los", "Angeles", "Jr", "Sr", "Inc", "Ltd", "Bros",
@@ -267,7 +269,12 @@ def relic_rows(path, rows, lang_en):
     """D-708: words of page code and pieces of cut words, see relics.py. The language is the folder of the dictionary."""
     import relics
     code = "en" if lang_en else os.path.basename(os.path.dirname(os.path.abspath(path)))
-    refused = relics.relics(code)
+    refused = set(relics.relics(code))
+    # D-711: what core_round.py took out as noise.
+    removed = os.path.join(os.path.dirname(os.path.abspath(path)), "core_removed.tsv")
+    if os.path.exists(removed) and not lang_en:
+        with open(removed, encoding="utf-8") as lines:
+            refused |= {line.split("\t", 1)[0] for line in lines if not line.startswith("#")}
     return [row[0] for row in rows if row[0].lower() in refused], relics.kept_words(code)
 
 
@@ -410,11 +417,17 @@ def main(path, capitalises_nouns=False, lang_en=False):
         if f_contradictions:
             print("  sample:", f_contradictions[:10])
 
+    # D-711: most languages keep their raw pairs in the repository, build_pack.py leaves these rows out of the pack.
+    import relics
+    raw_pairs = not lang_en and os.path.basename(os.path.dirname(os.path.abspath(path))) not in relics.CLEAN_PAIRS
+    if raw_pairs:
+        print("Raw word pairs: the bigram rows above do not count here, build_pack.py removes them")
+
     ok = (not dupes and not non_positive and not orphaned_lemma and not bare_noun
           and not artefacts and not contraction_holes and not colloquial_holes
           and not markup_artefacts and not nontypable and not relics_found
           and not german_artefacts and not lowercase_bare_noun
-          and not b_orphans and not b_non_alpha and not b_leakage
+          and (raw_pairs or not b_orphans and not b_non_alpha and not b_leakage)
           and not c_residual and forms_ok)
     print("QUALITY GATE:", "PASS" if ok else "FAIL")
     return 0 if ok else 1

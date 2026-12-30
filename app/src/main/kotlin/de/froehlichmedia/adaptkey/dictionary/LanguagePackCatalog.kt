@@ -50,10 +50,9 @@ object LanguagePackCatalog {
      *           [BUNDLED_ENGLISH_CORE_MISSING]. Drives the base-quality notice: the packs screen's
      *           dezent per-row label and the fresh-install toast, both non-empty ⇔ notice. Derived
      *           from the ledger by `dictionaries/quality_score.py` in every data round and pinned by
-     *           `PackQualityLedgerTest` against the TSV derivation for EVERY entry - so
-     *           [DEFAULT_CORE_MISSING] only saves typing for the common all-of-reference-missing
-     *           case; a pack that deviates (partially caught up) MUST set the argument explicitly or
-     *           the pin fails in the same commit.
+     *           `PackQualityLedgerTest` against the TSV derivation for EVERY entry. Since D-711 every
+     *           pack has all of them, so the default is empty; a pack that lacks some MUST name them
+     *           or the pin fails in the same commit.
      * @property dataLevel D-688: which kinds of data the hosted pack contains, see [LanguagePackDataLevel]. Like
      *           [version] a compiled-in hint, equal to the third line of the pack's `version.txt`.
      */
@@ -61,28 +60,12 @@ object LanguagePackCatalog {
         val language: Language,
         val version: Int,
         val quality: Int,
-        val coreMissing: Set<String> = DEFAULT_CORE_MISSING,
+        val coreMissing: Set<String> = emptySet(),
         val dataLevel: Int = LanguagePackDataLevel.BASIC
     ) {
         /** D-680: where the zipped pack is, and its checksum. */
         val download: DownloadSources.Download get() = DownloadSources.PACKS.getValue(language)
     }
-    
-    // D-600: the default [Entry.coreMissing] for every pack that has booked NONE of the German
-    // reference's core classes (the typing-behaviour expectation, see the ledger's `core` column
-    // and plan `pack-quality-tier.md`) - today 28 of the 31 entries. Declared BEFORE [ENTRIES]:
-    // the list's own Entry construction reads this default, so a declaration below the list would
-    // read it still-uninitialised (companion properties init in declaration order). D-584: German
-    // booked Q11 (bigram hygiene), widening every pack's reference by that class. D-583: German
-    // booked Q08 (contractions) and Q12 (register floors), widening it again. D-586: German
-    // booked Q10 (the confusables audit - zero silent pairs outside the curated blacklist),
-    // widening it once more. D-589: German booked Q17 (the verb-tail purge), widening it again.
-    // D-610: German booked Q18 (the plain-NOUN proper-name/brand purge), widening it again.
-    // D-611: Q18 is gone again, every other language has it booked or was measured clean.
-    // D-707: a pack that was measured to be on the level of a class has it booked, so some packs lack fewer classes.
-    // D-708: Q09 is gone, the remains of Wikipedia pages are removed in every language.
-    val DEFAULT_CORE_MISSING: Set<String> =
-        setOf("Q01", "Q02", "Q07", "Q08", "Q10", "Q11", "Q12", "Q14", "Q17")
     
     /**
      * D-600: the bundled English dictionary's [Entry.coreMissing] analogue - English has no [Entry]
@@ -718,11 +701,7 @@ object LanguagePackCatalog {
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
             version = 84,
             quality = 73,
-            dataLevel = LanguagePackDataLevel.EMOJI,
-            // D-600: German is the base-notice reference - it has every German-booked core class by
-            // definition, so its missing set is always empty (the TSV derivation says the same; the
-            // explicit emptySet() documents the intent and keeps the pin's German assertion honest).
-            coreMissing = emptySet()
+            dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
             Language.GREEK,
@@ -858,17 +837,10 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-611: version 76 removes 8,795 rare names that no source knows. Numbers: `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 47,
-            dataLevel = LanguagePackDataLevel.EMOJI,
-            // D-600: Greek has the Q01 noise sweep (D-425/D-426) but none of the other German-booked
-            // core classes - its notice set is the reference minus Q01 (the default would overstate
-            // the gap by Q01). D-584: the reference widened by Q11 (bigram hygiene), Greek has not
-            // booked it. D-586: the reference widened by Q10 (the confusables audit), ditto.
-            // D-589: the reference widened by Q17 (the verb-tail purge), ditto.
-            // D-610: the reference widened by Q18 (the plain-NOUN proper-name/brand purge), ditto.
-            // D-611: Greek has booked Q18.
-            coreMissing = setOf("Q02", "Q07", "Q08", "Q10", "Q11", "Q12", "Q14")
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 65,
+            dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
             Language.FRENCH,
@@ -988,8 +960,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 66,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -1128,8 +1101,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 63,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -1259,8 +1233,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 40,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 61,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -1348,8 +1323,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 66,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -1455,8 +1431,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 66,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -1559,8 +1536,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 63,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -1706,8 +1684,9 @@ object LanguagePackCatalog {
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-611: version 76 removes 775 rare names that no source knows, and ten words no longer get a capital. Numbers: `AdaptKey-Dictionary.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 78,
-            quality = 39,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 79,
+            quality = 60,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -1814,8 +1793,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 63,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -1909,8 +1889,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 63,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -1996,8 +1977,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 66,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -2118,8 +2100,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 39,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 60,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -2217,8 +2200,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 63,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -2330,8 +2314,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 39,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 60,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -2456,8 +2441,9 @@ object LanguagePackCatalog {
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 76,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 77,
+            quality = 63,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -2553,8 +2539,9 @@ object LanguagePackCatalog {
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 76,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 77,
+            quality = 66,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -2679,8 +2666,9 @@ object LanguagePackCatalog {
             // D-705: rebuilt, since nearly all words with "c" were missing, see `AdaptKey-Dictionary.md`.
             // D-706: frequencies adjusted to the QWERTZ neighbours, see `AdaptKey-Dictionary.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 78,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 79,
+            quality = 63,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -2774,8 +2762,9 @@ object LanguagePackCatalog {
             // D-705: rebuilt, since nearly all words with "c" were missing, see `AdaptKey-Dictionary.md`.
             // D-706: frequencies adjusted to the QWERTZ neighbours, see `AdaptKey-Dictionary.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 78,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 79,
+            quality = 63,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -2856,9 +2845,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 34,
-            coreMissing = setOf("Q01", "Q02", "Q07", "Q08", "Q10", "Q11", "Q12", "Q14"),
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 52,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -2939,8 +2928,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 39,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 60,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -3029,8 +3019,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 39,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 60,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -3125,9 +3116,9 @@ object LanguagePackCatalog {
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 76,
-            quality = 43,
-            coreMissing = setOf("Q01", "Q02", "Q07", "Q08", "Q10", "Q11", "Q12", "Q14"),
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 77,
+            quality = 61,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -3236,8 +3227,9 @@ object LanguagePackCatalog {
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 76,
-            quality = 37,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 77,
+            quality = 58,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -3333,8 +3325,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 29,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 50,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -3429,8 +3422,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 37,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 61,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -3559,8 +3553,9 @@ object LanguagePackCatalog {
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-611: version 75 lets 59 words such as "свобода" that were taken for names keep their small letter. Numbers: `AdaptKey-Dictionary.md`.
-            version = 76,
-            quality = 41,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 77,
+            quality = 62,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -3671,8 +3666,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 41,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 62,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -3759,8 +3755,9 @@ object LanguagePackCatalog {
             // D-688: word families (`forms.tsv`, data level 2), repaired base-form links and revised frequencies; the word pairs are
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
-            version = 76,
-            quality = 38,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 77,
+            quality = 62,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -3873,8 +3870,9 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 29,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 50,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
@@ -3998,16 +3996,17 @@ object LanguagePackCatalog {
             // cleaned. All packs were published together as version 74, above every test pack. Numbers: `dictionary-word-forms.md`.
             // D-696: common words that were missing, see `dictionary-gaps-languages.md`.
             // D-708: remains of Wikipedia pages removed, see `AdaptKey-Dictionary.md`.
-            version = 77,
-            quality = 32,
-            coreMissing = setOf("Q01", "Q02", "Q07", "Q08", "Q10", "Q11", "Q12", "Q14"),
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 78,
+            quality = 50,
             dataLevel = LanguagePackDataLevel.EMOJI
         ),
         Entry(
             Language.SLOVENIAN,
             // D-704: words, forms and frequencies from the reference lexicon Sloleks 3.1, pairs from Wikipedia, see `dictionaries/sl/`.
-            version = 1,
-            quality = 42,
+            // D-711: noise, categories, confusables, word pairs and everyday words, see `AdaptKey-Dictionary.md`.
+            version = 2,
+            quality = 63,
             dataLevel = LanguagePackDataLevel.EMOJI
         )
     )

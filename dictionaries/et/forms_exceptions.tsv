@@ -1,3 +1,11 @@
 # Words whose lemma link deliberately deviates from forms.tsv (word, lemma or nothing, reason).
 kallit		keeps "kalli" linked to "kallis" (D-696)
 mõnusale		keeps "mõnus" linked to "mõnu" (D-696)
+anna		a word of its own (D-711)
+appi		a word of its own (D-711)
+haha		a word of its own (D-711)
+koju		a word of its own (D-711)
+pead		a word of its own (D-711)
+seal		a word of its own (D-711)
+veel		a word of its own (D-711)
+tunduvalt		no form of "tunduma", a word much rarer in use (D-711)

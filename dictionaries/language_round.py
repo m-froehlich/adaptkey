@@ -16,7 +16,7 @@
 #   4. vocabulary: words frequent in wordfreq that are missing, if the source has them; no names
 #   4b. apostrophe_words.tsv, if the language has one (see apostrophes.py)
 #   5. readings: names tagged as ordinary words and ordinary words tagged as names only (those would always get a capital)
-#   6. build_forms again (its order depends on the frequencies), repair_links, quality_gate
+#   6. build_forms again (its order depends on the frequencies), repair_links, core_round (D-711), quality_gate
 #
 # `<code>/round_exceptions.tsv` (word, "keep" or "drop" or "new-drop" (only not added) or "name" or "word" or "frequency:<n>", reason) overrules steps 2, 4 and 5.
 # `<code>/extra_words.tsv` (word, part of speech as in TAGS) names common words the source has no entry for.
@@ -319,6 +319,8 @@ def main(code):
     report += [run("build_forms.py", code)]
     if config.get("repair_links", True):
         report.append(run("repair_links.py", code, "--write"))
+    if (path.with_name("core_words.tsv")).exists():
+        report += [run("core_sources.py", code), run("core_round.py", code)]
     with ThreadPoolExecutor() as pool:
         report += pool.map(lambda arguments: run(*arguments), [
             ("quality_gate.py", str(path), *config.get("gate", [])), ("lemma_check.py", str(path)), ("forms_coverage.py", code)])

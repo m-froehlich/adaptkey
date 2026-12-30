@@ -855,4 +855,6 @@ Conventions:
 
 | D-710 | Compact Pack Rows | the pages for language packs and the mini-LLM show one small round button per row, mint to install and blue to update, and hide importing a file and removing behind three dots; languages are grouped into installed and available | ← User request 2026-12-30 |
 
-**Next free number: D-711.** (Highest assigned: D-710.)
+| D-711 | Core Round of All Packs | noise, categories, confusables, word pairs, everyday words and contractions of every language pack brought to the level of the core classes and measured with one tool; maintenance no longer decides about "basic" | ← User decision 2026-12-30 |
+
+**Next free number: D-712.** (Highest assigned: D-711.)

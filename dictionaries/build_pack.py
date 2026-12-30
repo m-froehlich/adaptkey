@@ -11,12 +11,14 @@
 # A test pack may keep the hosted version: its higher data level makes it an update, and the final pack is still newer.
 #
 # The word pairs are cleaned on the way (the checks of quality_gate.py: a word that is not in the dictionary, no letters, foreign
-# pairs), so the large bigram.tsv files need not be committed again. A test pack needs a higher version than the installed one.
+# pairs), so the large bigram.tsv files need not be committed again. Then the everyday
+# pairs of core_pairs.tsv come in (D-711, core_round.py). A test pack needs a higher version than the installed one.
 
 import shutil
 import sys
 import zipfile
 
+import core_round
 import word_forms
 
 OPTIONAL = ["hints.tsv", "abbreviations.tsv", "diacritics.tsv", "forms.tsv"]
@@ -25,16 +27,20 @@ MIN_CHIP_WORDS = 150  # as in EmojiDatasetAssetTest
 HOSTED = word_forms.BASE.parent / "language-packs"
 
 
+def clean_pairs_of(lines, words):
+    kept = []
+    for line in lines:
+        first, second = line.split("\t")[:2]
+        if first in words and second in words and first.isalpha() and second.isalpha() or \
+                "'" in first + second and first in words and second in words:
+            kept.append(line)
+    return kept
+
+
 def clean_pairs(path, words):
-    kept, seen = [], 0
     with open(path, encoding="utf-8") as pairs:
-        for line in pairs:
-            seen += 1
-            first, second = line.split("\t")[:2]
-            if first in words and second in words and first.isalpha() and second.isalpha() or \
-                    "'" in first + second and first in words and second in words:
-                kept.append(line)
-    return kept, seen
+        lines = list(pairs)
+    return clean_pairs_of(lines, words), len(lines)
 
 
 def emoji_file(code):
@@ -59,6 +65,11 @@ def main(code, version, target):
         more, _ = clean_pairs(elided, words)
         given = {tuple(line.split("\t")[:2]) for line in more}
         pairs = more + [line for line in pairs if tuple(line.split("\t")[:2]) not in given]
+    if (folder / "core_pairs.tsv").exists():
+        pairs = core_round.merged_pairs(code, pairs)
+        late = core_round.shown(code, clean_pairs_of(pairs, words))
+        if late:
+            sys.exit(f"{code}: continuations of core_pairs.tsv that would not be shown: {late}")
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as pack:
         pack.writestr("dict.tsv", dictionary)
         pack.writestr("bigram.tsv", "".join(pairs))

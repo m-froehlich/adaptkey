@@ -318,3 +318,28 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
 - **Decision (user):** regular maintenance is a merit of its own that a pack cannot have from the start. Stages at 1, 5, 15 and 40 rounds, 1 + 2 + 3 + 4 points.
 - **Log:** `dictionaries/maintenance.tsv`. German has 23 rounds and with them 73 points. The other packs had only rounds over many languages so far, hence none.
 - **Scores now:** Slovenian, Croatian, Bosnian and most others 42, Malay 43, Greek 47, English 64; the lowest are Azerbaijani and Swahili with 29.
+
+### 2026-12-30 — Core round of all packs (D-711)
+
+The packs showed "basic" as long as one core class of German was missing, among them maintenance (Q07), which a new pack cannot have. The user
+decided that maintenance no longer counts there, and that every other class is measured and mended in all languages but German.
+
+New tools: `core_sources.py` (what every source knows about a word), `core_round.py` (applies and measures), the files `core_words.tsv`,
+`core_pairs.tsv` and `core_removed.tsv` per language. How to use them: Language Contribution Guide, section 7c.
+
+- **Noise (Q01):** 342,993 words removed, most of them foreign words from titles in Wikipedia ("nightmare", "gmbh", "universidad"). Most in Italian
+  (54,810), Dutch (41,035), Portuguese (39,897) and Polish (35,582); Slovenian had 6. Ukrainian wrote part of its words twice, with a
+  typographic and a plain apostrophe; now only with the plain one.
+- **Categories (Q02):** about 650,000 words had no category or a wrong one. Even Russian "человека" and Slovak "skupiny" were no nouns. With the
+  categories about 220,000 words found the way to their family.
+- **Confusables (Q10):** about 98,000 real words lifted, so that a neighbouring key does not silently turn them into another word. Not lifted: words whose
+  neighbour is more than 2,000 times as frequent.
+- **Everyday words and pairs (Q11, Q12):** 220 to 320 words and 40 to 135 pairs per language. Of the 4,660 more frequent ones, 55 % instead
+  of 44 % are now among the first three completions once half of the word is typed.
+- **Contractions (Q08):** "n" where a language writes none.
+- **English (Q14):** pieces such as "didn" and formula code such as "sqrt" removed; they kept typing errors in every language from being corrected.
+- **Verb forms nobody knows (Q17):** only Indonesian (1,766) and Tagalog (109) had them.
+
+All packs now have every core class. **What this does not say:** the everyday words and pairs were written without native speakers. The sources for
+Swahili, Uzbek, Azerbaijani and Estonian are thin, and for these four there is no independent word list to check the frequencies with. Their scores (50 to 52)
+show the distance to the others (58 to 66).
