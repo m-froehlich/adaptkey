@@ -4,8 +4,6 @@
 package de.froehlichmedia.adaptkey.keyboard
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.graphics.drawable.GradientDrawable
 import android.text.TextUtils
 import android.util.TypedValue
@@ -44,8 +42,6 @@ class ExtraRowMenuView(context: Context) : FrameLayout(context) {
         setOnClickListener { dismiss() }
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }
-    
-    private var isPrepared = false
     
     val isOpen: Boolean
         get() = visibility == View.VISIBLE
@@ -111,26 +107,6 @@ class ExtraRowMenuView(context: Context) : FrameLayout(context) {
     }
     
     /**
-     * Draws the menu once without showing it, so that its signs and classes are loaded before the first tap on the three dots.
-     *
-     * @param items the lines of the menu
-     * @param skin the colours
-     */
-    fun prepare(items: List<Item>, skin: Skin) {
-        if (isPrepared || isOpen) {
-            return
-        }
-        isPrepared = true
-        val card = cardOf(items, skin)
-        val unlimited = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
-        card.measure(unlimited, unlimited)
-        card.layout(0, 0, card.measuredWidth, card.measuredHeight)
-        val bitmap = Bitmap.createBitmap(card.width, card.height, Bitmap.Config.ARGB_8888)
-        card.draw(Canvas(bitmap))
-        bitmap.recycle()
-    }
-    
-    /**
      * Opens the menu at the right edge, or moves it up where the keyboard is too low for it.
      *
      * @param items the lines from top to bottom
@@ -139,11 +115,12 @@ class ExtraRowMenuView(context: Context) : FrameLayout(context) {
      */
     fun show(items: List<Item>, anchorBottom: Int, skin: Skin) {
         removeAllViews()
-        isPrepared = true
         val card = cardOf(items, skin)
         val margin = dp(MARGIN_DP)
         val params = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END)
-        params.topMargin = anchorBottom.coerceAtMost(height - margin - items.size * dp(ITEM_HEIGHT_DP)).coerceAtLeast(0)
+        // Not this view's own height: hidden views are not laid out, so it is 0 before the menu opens for the first time.
+        val available = (parent as? View)?.height ?: height
+        params.topMargin = anchorBottom.coerceAtMost(available - margin - items.size * dp(ITEM_HEIGHT_DP)).coerceAtLeast(0)
         params.marginStart = margin
         params.marginEnd = margin
         addView(card, params)

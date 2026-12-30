@@ -18,6 +18,7 @@ import android.content.res.Configuration
 import android.provider.ContactsContract
 import android.os.Build
 import android.graphics.drawable.GradientDrawable
+import android.graphics.Rect
 import android.inputmethodservice.InputMethodService
 import android.os.Bundle
 import android.os.Handler
@@ -7050,10 +7051,6 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun openExtraRow() {
         extraRow?.open()
-        // D-713: after the slide, so that the first tap on the three dots does not have to wait for the menu.
-        handler.postDelayed(
-            { extraRowMenu?.prepare(extraRowMenuItems(), SkinResolver.resolve(settings.keyboardSkin, this)) }, EXTRA_ROW_MENU_PREPARE_DELAY_MS
-        )
     }
     
     /**
@@ -7217,11 +7214,11 @@ class AdaptKeyService : InputMethodService() {
     private fun openExtraRowMenu() {
         val menu = extraRowMenu ?: return
         val row = extraRow ?: return
+        val wrapper = inputWrapper ?: return
         val start = SystemClock.uptimeMillis()
-        menu.getLocationInWindow(insetsLocation)
-        val menuTop = insetsLocation[1]
-        row.getLocationInWindow(insetsLocation)
-        menu.show(extraRowMenuItems(), insetsLocation[1] + row.height - menuTop, SkinResolver.resolve(settings.keyboardSkin, this))
+        val bounds = Rect(0, 0, row.width, row.height)
+        wrapper.offsetDescendantRectToMyCoords(row, bounds)
+        menu.show(extraRowMenuItems(), bounds.bottom, SkinResolver.resolve(settings.keyboardSkin, this))
         diag("AdaptKey") { "openExtraRowMenu: tookMs=${SystemClock.uptimeMillis() - start}" }
     }
     
@@ -13858,7 +13855,6 @@ class AdaptKeyService : InputMethodService() {
         // un-pressed background to register before the 180 ms slide-away starts (one and a half of the
         // D-142 flash's 220 ms beats), short enough to still feel immediate.
         private const val INCOGNITO_ROW_CLOSE_DELAY_MS = 350L
-        private const val EXTRA_ROW_MENU_PREPARE_DELAY_MS = 200L
         
         private const val MAX_CONTEXT_LOOKBACK = 80
         

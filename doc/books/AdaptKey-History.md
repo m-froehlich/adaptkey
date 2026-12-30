@@ -37054,4 +37054,7 @@ mehr von selbst auf. Der Abstand der Buttons sinkt von 8 auf 7 dp.
 sichtbar wäre. Der LLM-Schalter bleibt vorerst neben Glide, weil ein Umzug nur eines der beiden nicht erklärbar wäre.
 
 **Nachbesserung in 1.6.49 (Nutzer):** Das Menü war zu breit und brach den längsten Text trotzdem um. Jetzt heißen die Einträge kurz "Settings", "Tippzonen" und
-"Anmeldedaten", und die Breite folgt dem Inhalt. Beim ersten Öffnen zögerte es; es wird nun nach dem Hochwischen der Row einmal unsichtbar gezeichnet.
+"Anmeldedaten", und die Breite folgt dem Inhalt. Beim ersten Öffnen zögerte es scheinbar.
+
+**Fehler, behoben in 1.6.51:** Beim ersten Öffnen nach dem Start der Tastatur erschien das Menü ganz oben am Bildschirm, weil eine ausgeblendete View noch
+keine Höhe hat und die Position daraus berechnet wurde. Das war auch das scheinbare Zögern; das unsichtbare Vorzeichnen aus 1.6.49 ist wieder entfernt.

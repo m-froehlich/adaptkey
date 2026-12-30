@@ -57,6 +57,13 @@ class ExtraRowMenuRoboTest {
             .invoke(service, *args)
     }
     
+    /** Lays the input view out like the full-height window does, with the keyboard at its lower edge. */
+    private fun layOutWindow(height: Int) {
+        val wrapper = field("inputWrapper") as View
+        wrapper.measure(View.MeasureSpec.makeMeasureSpec(411, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
+        wrapper.layout(0, 0, 411, height)
+    }
+    
     private val login get() = field("credentialModeButton") as FieldModeButton
     private val url get() = field("urlModeButton") as FieldModeButton
     private val menu get() = field("extraRowMenu") as ExtraRowMenuView
@@ -174,18 +181,26 @@ class ExtraRowMenuRoboTest {
     }
     
     @Test
-    fun `preparing the menu does not show it`() {
-        menu.prepare(listOf(ExtraRowMenuView.Item("⚙", "Settings", null) { }), SkinResolver.original(service))
-        assertFalse(menu.isOpen)
-        assertEquals(0, menu.childCount)
+    fun `the menu is below the row from the first time it opens`() {
+        layOutWindow(800)
+        val row = field("extraRow") as ExtraRowView
+        val anchor = (field("inputRoot") as View).top + row.bottom
+        assertTrue("the keyboard is at the lower edge", anchor > 300)
+        for (time in 1..2) {
+            lines()
+            layOutWindow(800)
+            assertEquals("time $time", anchor, menu.getChildAt(0).top)
+            menu.dismiss()
+        }
     }
     
     @Test
     fun `the menu fits a keyboard that is lower than the menu needs`() {
-        menu.layout(0, 0, 411, 200)
-        lines()
-        menu.measure(View.MeasureSpec.makeMeasureSpec(411, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(200, View.MeasureSpec.EXACTLY))
-        menu.layout(0, 0, 411, 200)
-        assertTrue(menu.getChildAt(0).top >= 0 && menu.getChildAt(0).bottom <= 200)
+        layOutWindow(800)
+        val lineHeight = 48
+        menu.show(List(3) { ExtraRowMenuView.Item("⚙", "Settings", null) { } }, 790, SkinResolver.original(service))
+        layOutWindow(800)
+        assertEquals(800 - 4 - 3 * lineHeight, menu.getChildAt(0).top)
+        assertTrue(menu.getChildAt(0).bottom <= 800)
     }
 }
