@@ -574,13 +574,15 @@
     <string name="d679_retry">Proovi uuesti</string>
     <string name="d679_browser">Kasuta brauserit</string>
     <string name="d679_choose">Milline rakendus peaks alla laadima?</string>
-    <string name="d679_hint_title">Allalaadimine ühe puudutusega</string>
-    <string name="d679_hint">Valikuline rakendus Fetchling laadib AdaptKey jaoks alla keelepakette ja mini-LLM-i. AdaptKeyl endal pole endiselt internetiühendust.</string>
+    <string name="d679_hint_title">Kas laadid parema meelega ilma brauserita?</string>
+    <string name="d679_hint">Seda saab teha allalaadimisrakendusega, mis annab failid otse AdaptKeyle edasi. Fetchling on üks selline rakendus.</string>
     <string name="d679_hint_view">Vaata</string>
     <string name="d679_hint_decline">Ei, aitäh</string>
+    <string name="d679_info_title">Otse allalaadimine</string>
+    <string name="d679_info">Sobiva allalaadimisrakendusega saad keelepaketid ja mini-LLM-i ilma brauseri kaudu minemata. Vaata näiteks rakendust Fetchling.</string>
     <string name="d701_update">Uuenda</string>
-    <string name="d701_info_title">AdaptKey jääb võrguühenduseta</string>
-    <string name="d701_info">%1$s toob ainult soovitud faili ja annab selle edasi. Mida sa kirjutad, ei saa see kunagi teada.</string>
+    <string name="d701_info_title">Otse allalaadimine rakendusega %1$s</string>
+    <string name="d701_info">AdaptKey annab edasi ainult soovitud faili aadressi, mitte kunagi seda, mida sa kirjutad. <b>AdaptKey jääb võrguühenduseta.</b></string>
     <string name="d710_installed">Installitud</string>
     <string name="d710_available">Saadaval</string>
 </resources>

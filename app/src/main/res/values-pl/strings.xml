@@ -574,13 +574,15 @@
     <string name="d679_retry">Spróbuj ponownie</string>
     <string name="d679_browser">Użyj przeglądarki</string>
     <string name="d679_choose">Która aplikacja ma pobierać?</string>
-    <string name="d679_hint_title">Pobieranie jednym dotknięciem</string>
-    <string name="d679_hint">Opcjonalna aplikacja Fetchling pobiera pakiety językowe i mini-LLM dla AdaptKey. Sam AdaptKey nadal nie ma dostępu do internetu.</string>
+    <string name="d679_hint_title">Wolisz pobierać bez przeglądarki?</string>
+    <string name="d679_hint">Umożliwia to aplikacja do pobierania, która przekazuje pliki bezpośrednio do AdaptKey. Fetchling jest jedną z takich aplikacji.</string>
     <string name="d679_hint_view">Zobacz</string>
     <string name="d679_hint_decline">Nie, dziękuję</string>
+    <string name="d679_info_title">Bezpośrednie pobieranie</string>
+    <string name="d679_info">Dzięki odpowiedniej aplikacji do pobierania pobierzesz pakiety językowe i mini-LLM z pominięciem przeglądarki. Zobacz na przykład Fetchling.</string>
     <string name="d701_update">Aktualizuj</string>
-    <string name="d701_info_title">AdaptKey pozostaje offline</string>
-    <string name="d701_info">%1$s pobiera tylko żądany plik i przekazuje go dalej. Nigdy nie dowiaduje się, co piszesz.</string>
+    <string name="d701_info_title">Bezpośrednie pobieranie przez %1$s</string>
+    <string name="d701_info">AdaptKey przekazuje tylko adres żądanego pliku, nigdy to, co piszesz. <b>AdaptKey pozostaje offline.</b></string>
     <string name="d710_installed">Zainstalowane</string>
     <string name="d710_available">Dostępne</string>
 </resources>

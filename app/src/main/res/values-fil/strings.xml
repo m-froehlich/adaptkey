@@ -574,13 +574,15 @@
     <string name="d679_retry">Subukan muli</string>
     <string name="d679_browser">Gamitin ang browser</string>
     <string name="d679_choose">Aling app ang dapat mag-download?</string>
-    <string name="d679_hint_title">Pag-download sa isang tap</string>
-    <string name="d679_hint">Ang opsyonal na app na Fetchling ang nagda-download ng mga language pack at ng mini-LLM para sa AdaptKey. Wala pa ring access sa internet ang AdaptKey mismo.</string>
+    <string name="d679_hint_title">Mas gusto mo bang mag-download nang walang browser?</string>
+    <string name="d679_hint">Magagawa iyan ng isang download app na direktang nagpapasa ng mga file sa AdaptKey. Isa sa mga ganitong app ang Fetchling.</string>
     <string name="d679_hint_view">Tingnan</string>
     <string name="d679_hint_decline">Hindi, salamat</string>
+    <string name="d679_info_title">Direktang pag-download</string>
+    <string name="d679_info">Sa tulong ng angkop na download app, makukuha mo ang mga language pack at ang mini-LLM nang hindi na dumadaan sa browser. Subukang tingnan ang Fetchling, halimbawa.</string>
     <string name="d701_update">I-update</string>
-    <string name="d701_info_title">Nananatiling offline ang AdaptKey</string>
-    <string name="d701_info">Kinukuha lang ng %1$s ang hiniling na file at ipinapasa ito. Hindi nito kailanman nalalaman ang tina-type mo.</string>
+    <string name="d701_info_title">Direktang pag-download gamit ang %1$s</string>
+    <string name="d701_info">Ang address lang ng hiniling na file ang ipinapasa ng AdaptKey, hindi kailanman ang tina-type mo. <b>Nananatiling offline ang AdaptKey.</b></string>
     <string name="d710_installed">Naka-install</string>
     <string name="d710_available">Available</string>
 </resources>

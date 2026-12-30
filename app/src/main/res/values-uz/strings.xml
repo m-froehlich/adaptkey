@@ -574,13 +574,15 @@
     <string name="d679_retry">Qayta urinish</string>
     <string name="d679_browser">Brauzerdan foydalanish</string>
     <string name="d679_choose">Qaysi ilova yuklab olsin?</string>
-    <string name="d679_hint_title">Bir teginish bilan yuklab olish</string>
-    <string name="d679_hint">Ixtiyoriy Fetchling ilovasi AdaptKey uchun til paketlari va mini-LLMni yuklab oladi. AdaptKeyning oʻzida hamon internetga kirish imkoni yoʻq.</string>
+    <string name="d679_hint_title">Brauzersiz yuklab olishni xohlaysizmi?</string>
+    <string name="d679_hint">Buni fayllarni bevosita AdaptKeyga uzatadigan yuklab olish ilovasi bilan qilish mumkin. Fetchling shunday ilovalardan biridir.</string>
     <string name="d679_hint_view">Koʻrish</string>
     <string name="d679_hint_decline">Yoʻq, rahmat</string>
+    <string name="d679_info_title">Toʻgʻridan-toʻgʻri yuklab olish</string>
+    <string name="d679_info">Mos yuklab olish ilovasi bilan til paketlari va mini-LLMni brauzerga kirmasdan olasiz. Masalan, Fetchlingni koʻrib chiqing.</string>
     <string name="d701_update">Yangilash</string>
-    <string name="d701_info_title">AdaptKey oflayn qoladi</string>
-    <string name="d701_info">%1$s faqat soʻralgan faylni olib keladi va uzatadi. Nima yozayotganingizni hech qachon bilmaydi.</string>
+    <string name="d701_info_title">%1$s bilan toʻgʻridan-toʻgʻri yuklab olish</string>
+    <string name="d701_info">AdaptKey faqat soʻralgan faylning manzilini uzatadi, yozayotganlaringizni esa hech qachon. <b>AdaptKey oflayn qoladi.</b></string>
     <string name="d710_installed">O‘rnatilgan</string>
     <string name="d710_available">Mavjud</string>
 </resources>

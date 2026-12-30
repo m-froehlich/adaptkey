@@ -574,13 +574,15 @@
     <string name="d679_retry">Повторить</string>
     <string name="d679_browser">Использовать браузер</string>
     <string name="d679_choose">Какое приложение должно загружать?</string>
-    <string name="d679_hint_title">Загрузка одним касанием</string>
-    <string name="d679_hint">Необязательное приложение Fetchling загружает языковые пакеты и мини-LLM для AdaptKey. У самого AdaptKey по-прежнему нет доступа в интернет.</string>
+    <string name="d679_hint_title">Хотите загружать без браузера?</string>
+    <string name="d679_hint">Это возможно с приложением для загрузки, которое передаёт файлы прямо в AdaptKey. Fetchling — одно из таких приложений.</string>
     <string name="d679_hint_view">Посмотреть</string>
     <string name="d679_hint_decline">Нет, спасибо</string>
+    <string name="d679_info_title">Прямая загрузка</string>
+    <string name="d679_info">С подходящим приложением для загрузки вы получите языковые пакеты и мини-LLM, минуя браузер. Обратите внимание, например, на Fetchling.</string>
     <string name="d701_update">Обновить</string>
-    <string name="d701_info_title">AdaptKey остаётся офлайн</string>
-    <string name="d701_info">%1$s только загружает нужный файл и передаёт его. Что вы печатаете, оно никогда не узнаёт.</string>
+    <string name="d701_info_title">Прямая загрузка через %1$s</string>
+    <string name="d701_info">AdaptKey передаёт только адрес нужного файла и никогда — то, что вы печатаете. <b>AdaptKey остаётся офлайн.</b></string>
     <string name="d710_installed">Установленные</string>
     <string name="d710_available">Доступные</string>
 </resources>

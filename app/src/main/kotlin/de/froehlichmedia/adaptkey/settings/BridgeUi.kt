@@ -54,7 +54,7 @@ internal object BridgeUi {
     fun updateCards(activity: AppCompatActivity, bridgeName: String?) {
         activity.findViewById<View>(R.id.bridge_info).isVisible = bridgeName != null
         if (bridgeName != null) {
-            activity.findViewById<TextView>(R.id.bridge_info_text).text = activity.getString(R.string.d701_info, bridgeName)
+            activity.findViewById<TextView>(R.id.bridge_info_title).text = activity.getString(R.string.d701_info_title, bridgeName)
         }
         val hint = activity.findViewById<View>(R.id.bridge_hint)
         hint.isVisible = bridgeName == null && !prefs(activity).getBoolean(KEY_HINT_DECLINED, false)

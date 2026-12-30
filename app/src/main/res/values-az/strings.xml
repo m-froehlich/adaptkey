@@ -574,13 +574,15 @@
     <string name="d679_retry">Yenidən cəhd et</string>
     <string name="d679_browser">Brauzerdən istifadə et</string>
     <string name="d679_choose">Hansı tətbiq yükləsin?</string>
-    <string name="d679_hint_title">Bir toxunuşla yükləmə</string>
-    <string name="d679_hint">İstəyə bağlı Fetchling tətbiqi AdaptKey üçün dil paketlərini və mini-LLM-i yükləyir. AdaptKey-in özünün yenə də internetə çıxışı yoxdur.</string>
+    <string name="d679_hint_title">Brauzersiz yükləmək istəyirsiniz?</string>
+    <string name="d679_hint">Bunu faylları birbaşa AdaptKey-ə ötürən yükləmə tətbiqi ilə etmək olar. Fetchling belə tətbiqlərdən biridir.</string>
     <string name="d679_hint_view">Bax</string>
     <string name="d679_hint_decline">Xeyr, sağ olun</string>
+    <string name="d679_info_title">Birbaşa yükləmə</string>
+    <string name="d679_info">Uyğun yükləmə tətbiqi ilə dil paketlərini və mini-LLM-i brauzerə keçmədən yükləyirsiniz. Məsələn, Fetchling tətbiqinə baxın.</string>
     <string name="d701_update">Yenilə</string>
-    <string name="d701_info_title">AdaptKey oflayn qalır</string>
-    <string name="d701_info">%1$s yalnız istənilən faylı gətirir və ötürür. Nə yazdığınızı heç vaxt bilmir.</string>
+    <string name="d701_info_title">%1$s ilə birbaşa yükləmə</string>
+    <string name="d701_info">AdaptKey yalnız istənilən faylın ünvanını ötürür, yazdıqlarınızı isə heç vaxt. <b>AdaptKey oflayn qalır.</b></string>
     <string name="d710_installed">Quraşdırılanlar</string>
     <string name="d710_available">Mövcud olanlar</string>
 </resources>

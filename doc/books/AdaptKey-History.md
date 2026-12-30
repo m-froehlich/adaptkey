@@ -37014,3 +37014,15 @@ Menü eine Datei mit Plus für den Import, Entfernen ganz in Rot.
 und alles liegt untereinander. Ohne Fetchling waren noch die alten, "klobigen" Buttons da. Nun gibt es auch dort nur einen runden, der nach dem
 Herunterladen im Browser zum Import wird (`BrowserDownloads`). Seit 1.6.45 trägt er
 dort auch bei einem Update den Download-Pfeil des Menüs statt des Kreispfeils, weil ein Tipp nur den Browser öffnet (Wunsch des Nutzers).
+
+## §731 - D-679, D-701: Neue Texte der Karten zur Download-App (1.6.46)
+
+**Anlass (Nutzer, 2026-12-30):** "Laden mit einem Tipp" war doppeldeutig, und der Text ließ Fetchling wie den ausgelagerten Internetzugang von
+AdaptKey aussehen. Außerdem griff die Überschrift "AdaptKey bleibt offline" ihrem Text vor.
+
+**Entscheidungen des Nutzers, nach Mocks:** Ohne Download-App fragt die Karte "Lieber ohne Browser laden?" und nennt Fetchling als eine von mehreren
+möglichen Apps. Mit einer steht deren ausgelesener Name in der Überschrift, und "AdaptKey bleibt offline" ist fett der Schluss. Die Info-Seite
+der Einstellungen bekommt einen eigenen, ausführlicheren Text.
+
+**Zusage nur über AdaptKey:** Die Download-App kann eine fremde sein. Statt "holt nur die gewünschte Datei" steht dort deshalb, was AdaptKey
+weitergibt: nur die Adresse der Datei.

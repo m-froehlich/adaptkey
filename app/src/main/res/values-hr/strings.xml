@@ -574,13 +574,15 @@
     <string name="d679_retry">Pokušaj ponovno</string>
     <string name="d679_browser">Koristi preglednik</string>
     <string name="d679_choose">Koja aplikacija treba preuzeti?</string>
-    <string name="d679_hint_title">Preuzimanje jednim dodirom</string>
-    <string name="d679_hint">Neobavezna aplikacija Fetchling preuzima jezične pakete i mini-LLM za AdaptKey. Sam AdaptKey i dalje nema pristup internetu.</string>
+    <string name="d679_hint_title">Radije preuzimaš bez preglednika?</string>
+    <string name="d679_hint">To je moguće uz aplikaciju za preuzimanje koja datoteke prosljeđuje izravno AdaptKeyu. Fetchling je jedna takva aplikacija.</string>
     <string name="d679_hint_view">Prikaži</string>
     <string name="d679_hint_decline">Ne, hvala</string>
+    <string name="d679_info_title">Izravno preuzimanje</string>
+    <string name="d679_info">Uz odgovarajuću aplikaciju za preuzimanje jezične pakete i mini-LLM preuzimaš bez zaobilaženja preko preglednika. Pogledaj, na primjer, Fetchling.</string>
     <string name="d701_update">Ažuriraj</string>
-    <string name="d701_info_title">AdaptKey ostaje izvan mreže</string>
-    <string name="d701_info">%1$s samo preuzima traženu datoteku i prosljeđuje je. Nikada ne saznaje što tipkaš.</string>
+    <string name="d701_info_title">Izravno preuzimanje putem %1$s</string>
+    <string name="d701_info">AdaptKey prosljeđuje samo adresu tražene datoteke, nikada ono što tipkaš. <b>AdaptKey ostaje izvan mreže.</b></string>
     <string name="d710_installed">Instalirano</string>
     <string name="d710_available">Dostupno</string>
 </resources>

@@ -574,13 +574,15 @@
     <string name="d679_retry">Tentar novamente</string>
     <string name="d679_browser">Usar o navegador</string>
     <string name="d679_choose">Que aplicação deve transferir?</string>
-    <string name="d679_hint_title">Transferências com um toque</string>
-    <string name="d679_hint">A aplicação opcional Fetchling transfere pacotes de idioma e o mini-LLM para o AdaptKey. O próprio AdaptKey continua sem acesso à internet.</string>
+    <string name="d679_hint_title">Prefere baixar sem o navegador?</string>
+    <string name="d679_hint">Isso é possível com um aplicativo de download que entrega os arquivos diretamente ao AdaptKey. O Fetchling é um deles.</string>
     <string name="d679_hint_view">Ver</string>
     <string name="d679_hint_decline">Não, obrigado</string>
+    <string name="d679_info_title">Download direto</string>
+    <string name="d679_info">Com um aplicativo de download adequado, você obtém os pacotes de idioma e o mini-LLM sem passar pelo navegador. Dê uma olhada no Fetchling, por exemplo.</string>
     <string name="d701_update">Atualizar</string>
-    <string name="d701_info_title">O AdaptKey continua off-line</string>
-    <string name="d701_info">%1$s apenas busca o arquivo solicitado e o entrega. Nunca fica sabendo o que você digita.</string>
+    <string name="d701_info_title">Download direto com %1$s</string>
+    <string name="d701_info">O AdaptKey transmite apenas o endereço do arquivo solicitado, nunca o que você digita. <b>O AdaptKey continua off-line.</b></string>
     <string name="d710_installed">Instalados</string>
     <string name="d710_available">Disponíveis</string>
 </resources>

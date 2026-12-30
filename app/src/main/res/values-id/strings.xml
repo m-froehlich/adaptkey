@@ -574,13 +574,15 @@
     <string name="d679_retry">Coba lagi</string>
     <string name="d679_browser">Gunakan browser</string>
     <string name="d679_choose">Aplikasi mana yang harus mengunduh?</string>
-    <string name="d679_hint_title">Unduh dengan satu ketukan</string>
-    <string name="d679_hint">Aplikasi opsional Fetchling mengunduh paket bahasa dan mini-LLM untuk AdaptKey. AdaptKey sendiri tetap tidak memiliki akses internet.</string>
+    <string name="d679_hint_title">Lebih suka mengunduh tanpa peramban?</string>
+    <string name="d679_hint">Itu bisa dilakukan dengan aplikasi pengunduh yang meneruskan file langsung ke AdaptKey. Fetchling adalah salah satunya.</string>
     <string name="d679_hint_view">Lihat</string>
     <string name="d679_hint_decline">Tidak, terima kasih</string>
+    <string name="d679_info_title">Unduhan langsung</string>
+    <string name="d679_info">Dengan aplikasi pengunduh yang sesuai, Anda mendapatkan paket bahasa dan mini-LLM tanpa harus melalui peramban. Coba lihat Fetchling, misalnya.</string>
     <string name="d701_update">Perbarui</string>
-    <string name="d701_info_title">AdaptKey tetap luring</string>
-    <string name="d701_info">%1$s hanya mengambil file yang diminta dan meneruskannya. Aplikasi itu tidak pernah tahu apa yang Anda ketik.</string>
+    <string name="d701_info_title">Unduhan langsung dengan %1$s</string>
+    <string name="d701_info">AdaptKey hanya meneruskan alamat file yang diminta, tidak pernah apa yang Anda ketik. <b>AdaptKey tetap luring.</b></string>
     <string name="d710_installed">Terpasang</string>
     <string name="d710_available">Tersedia</string>
 </resources>

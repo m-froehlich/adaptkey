@@ -574,13 +574,15 @@
     <string name="d679_retry">Zkusit znovu</string>
     <string name="d679_browser">Použít prohlížeč</string>
     <string name="d679_choose">Která aplikace má stahovat?</string>
-    <string name="d679_hint_title">Stahování jedním klepnutím</string>
-    <string name="d679_hint">Volitelná aplikace Fetchling stahuje jazykové balíčky a mini-LLM pro AdaptKey. Samotný AdaptKey stále nemá přístup k internetu.</string>
+    <string name="d679_hint_title">Raději stahovat bez prohlížeče?</string>
+    <string name="d679_hint">Jde to s aplikací pro stahování, která soubory předává přímo AdaptKey. Fetchling je jednou z nich.</string>
     <string name="d679_hint_view">Zobrazit</string>
     <string name="d679_hint_decline">Ne, děkuji</string>
+    <string name="d679_info_title">Přímé stahování</string>
+    <string name="d679_info">S vhodnou aplikací pro stahování získáš jazykové balíčky a mini-LLM bez okliky přes prohlížeč. Podívej se třeba na Fetchling.</string>
     <string name="d701_update">Aktualizovat</string>
-    <string name="d701_info_title">AdaptKey zůstává offline</string>
-    <string name="d701_info">%1$s jen stáhne požadovaný soubor a předá ho dál. Co píšeš, se nikdy nedozví.</string>
+    <string name="d701_info_title">Přímé stahování přes %1$s</string>
+    <string name="d701_info">AdaptKey předává jen adresu požadovaného souboru, nikdy to, co píšeš. <b>AdaptKey zůstává offline.</b></string>
     <string name="d710_installed">Nainstalováno</string>
     <string name="d710_available">K dispozici</string>
 </resources>

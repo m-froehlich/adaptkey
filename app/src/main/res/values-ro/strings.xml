@@ -574,13 +574,15 @@
     <string name="d679_retry">Încearcă din nou</string>
     <string name="d679_browser">Folosește browserul</string>
     <string name="d679_choose">Ce aplicație să descarce?</string>
-    <string name="d679_hint_title">Descărcare cu o singură atingere</string>
-    <string name="d679_hint">Aplicația opțională Fetchling descarcă pachete lingvistice și mini-LLM-ul pentru AdaptKey. AdaptKey însuși nu are în continuare acces la internet.</string>
+    <string name="d679_hint_title">Preferi să descarci fără browser?</string>
+    <string name="d679_hint">Se poate cu o aplicație de descărcare care predă fișierele direct către AdaptKey. Fetchling este o astfel de aplicație.</string>
     <string name="d679_hint_view">Vezi</string>
     <string name="d679_hint_decline">Nu, mulțumesc</string>
+    <string name="d679_info_title">Descărcare directă</string>
+    <string name="d679_info">Cu o aplicație de descărcare potrivită obții pachetele lingvistice și mini-LLM-ul fără ocolul prin browser. Aruncă o privire, de exemplu, la Fetchling.</string>
     <string name="d701_update">Actualizează</string>
-    <string name="d701_info_title">AdaptKey rămâne offline</string>
-    <string name="d701_info">%1$s doar descarcă fișierul cerut și îl predă. Nu află niciodată ce scrii.</string>
+    <string name="d701_info_title">Descărcare directă cu %1$s</string>
+    <string name="d701_info">AdaptKey transmite doar adresa fișierului cerut, niciodată ce scrii. <b>AdaptKey rămâne offline.</b></string>
     <string name="d710_installed">Instalate</string>
     <string name="d710_available">Disponibile</string>
 </resources>

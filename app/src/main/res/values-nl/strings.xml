@@ -574,13 +574,15 @@
     <string name="d679_retry">Opnieuw proberen</string>
     <string name="d679_browser">Browser gebruiken</string>
     <string name="d679_choose">Welke app moet downloaden?</string>
-    <string name="d679_hint_title">Downloaden met één tik</string>
-    <string name="d679_hint">De optionele app Fetchling downloadt taalpakketten en het mini-LLM voor AdaptKey. AdaptKey zelf heeft nog steeds geen internettoegang.</string>
+    <string name="d679_hint_title">Liever zonder browser downloaden?</string>
+    <string name="d679_hint">Dat kan met een download-app die bestanden direct aan AdaptKey doorgeeft. Fetchling is zo\'n app.</string>
     <string name="d679_hint_view">Bekijken</string>
     <string name="d679_hint_decline">Nee, bedankt</string>
+    <string name="d679_info_title">Direct downloaden</string>
+    <string name="d679_info">Met een geschikte download-app haal je taalpakketten en het mini-LLM op zonder omweg via de browser. Bekijk bijvoorbeeld Fetchling eens.</string>
     <string name="d701_update">Bijwerken</string>
-    <string name="d701_info_title">AdaptKey blijft offline</string>
-    <string name="d701_info">%1$s haalt alleen het gevraagde bestand op en geeft het door. Wat je typt, komt het nooit te weten.</string>
+    <string name="d701_info_title">Direct downloaden met %1$s</string>
+    <string name="d701_info">AdaptKey geeft alleen het adres van het gevraagde bestand door, nooit wat je typt. <b>AdaptKey blijft offline.</b></string>
     <string name="d710_installed">Geïnstalleerd</string>
     <string name="d710_available">Beschikbaar</string>
 </resources>

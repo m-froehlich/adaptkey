@@ -574,13 +574,15 @@
     <string name="d679_retry">Újra</string>
     <string name="d679_browser">Böngésző használata</string>
     <string name="d679_choose">Melyik alkalmazás töltse le?</string>
-    <string name="d679_hint_title">Letöltés egy koppintással</string>
-    <string name="d679_hint">A nem kötelező Fetchling alkalmazás letölti a nyelvcsomagokat és a mini-LLM-et az AdaptKey számára. Magának az AdaptKeynek továbbra sincs internet-hozzáférése.</string>
+    <string name="d679_hint_title">Inkább böngésző nélkül töltenéd le?</string>
+    <string name="d679_hint">Ez egy olyan letöltőalkalmazással lehetséges, amely a fájlokat közvetlenül az AdaptKeynek adja át. A Fetchling egy ilyen alkalmazás.</string>
     <string name="d679_hint_view">Megtekintés</string>
     <string name="d679_hint_decline">Nem, köszönöm</string>
+    <string name="d679_info_title">Közvetlen letöltés</string>
+    <string name="d679_info">Egy megfelelő letöltőalkalmazással a böngésző kerülőútja nélkül töltheted le a nyelvcsomagokat és a mini-LLM-et. Nézd meg például a Fetchlinget.</string>
     <string name="d701_update">Frissítés</string>
-    <string name="d701_info_title">Az AdaptKey offline marad</string>
-    <string name="d701_info">A(z) %1$s csak a kért fájlt tölti le, és továbbadja. Soha nem tudja meg, mit gépelsz.</string>
+    <string name="d701_info_title">Közvetlen letöltés ezzel: %1$s</string>
+    <string name="d701_info">Az AdaptKey csak a kért fájl címét adja tovább, azt soha, amit gépelsz. <b>Az AdaptKey offline marad.</b></string>
     <string name="d710_installed">Telepítve</string>
     <string name="d710_available">Elérhető</string>
 </resources>

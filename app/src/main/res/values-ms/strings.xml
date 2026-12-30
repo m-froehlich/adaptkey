@@ -574,13 +574,15 @@
     <string name="d679_retry">Cuba lagi</string>
     <string name="d679_browser">Guna pelayar</string>
     <string name="d679_choose">Aplikasi mana yang patut memuat turun?</string>
-    <string name="d679_hint_title">Muat turun dengan satu ketikan</string>
-    <string name="d679_hint">Aplikasi pilihan Fetchling memuat turun pakej bahasa dan mini-LLM untuk AdaptKey. AdaptKey sendiri masih tiada akses internet.</string>
+    <string name="d679_hint_title">Lebih suka memuat turun tanpa pelayar?</string>
+    <string name="d679_hint">Ini boleh dilakukan dengan aplikasi muat turun yang menyerahkan fail terus kepada AdaptKey. Fetchling ialah salah satu daripadanya.</string>
     <string name="d679_hint_view">Lihat</string>
     <string name="d679_hint_decline">Tidak, terima kasih</string>
+    <string name="d679_info_title">Muat turun terus</string>
+    <string name="d679_info">Dengan aplikasi muat turun yang sesuai, anda mendapat pakej bahasa dan mini-LLM tanpa perlu melalui pelayar. Cuba lihat Fetchling, contohnya.</string>
     <string name="d701_update">Kemas kini</string>
-    <string name="d701_info_title">AdaptKey kekal luar talian</string>
-    <string name="d701_info">%1$s hanya mengambil fail yang diminta dan menyerahkannya. Aplikasi itu tidak pernah tahu apa yang anda taip.</string>
+    <string name="d701_info_title">Muat turun terus dengan %1$s</string>
+    <string name="d701_info">AdaptKey hanya menyerahkan alamat fail yang diminta, tidak sekali-kali apa yang anda taip. <b>AdaptKey kekal luar talian.</b></string>
     <string name="d710_installed">Dipasang</string>
     <string name="d710_available">Tersedia</string>
 </resources>

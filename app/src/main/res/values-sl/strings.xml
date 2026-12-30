@@ -564,13 +564,15 @@
     <string name="d679_retry">Poskusi znova</string>
     <string name="d679_browser">Uporabi brskalnik</string>
     <string name="d679_choose">Katera aplikacija naj prenese datoteko?</string>
-    <string name="d679_hint_title">Prenosi z enim dotikom</string>
-    <string name="d679_hint">Neobvezna aplikacija Fetchling za AdaptKey prenese jezikovne pakete in mini LLM. AdaptKey sam še vedno nima dostopa do interneta.</string>
+    <string name="d679_hint_title">Bi raje prenašali brez brskalnika?</string>
+    <string name="d679_hint">To omogoča aplikacija za prenos, ki datoteke preda neposredno AdaptKeyu. Fetchling je ena takih aplikacij.</string>
     <string name="d679_hint_view">Oglej si</string>
     <string name="d679_hint_decline">Ne, hvala</string>
+    <string name="d679_info_title">Neposredni prenos</string>
+    <string name="d679_info">Z ustrezno aplikacijo za prenos dobite jezikovne pakete in mini LLM brez ovinka prek brskalnika. Oglejte si na primer Fetchling.</string>
     <string name="d701_update">Posodobi</string>
-    <string name="d701_info_title">AdaptKey ostane brez povezave</string>
-    <string name="d701_info">%1$s samo prenese zahtevano datoteko in jo preda naprej. Nikoli ne izve, kaj tipkate.</string>
+    <string name="d701_info_title">Neposredni prenos z aplikacijo %1$s</string>
+    <string name="d701_info">AdaptKey posreduje samo naslov zahtevane datoteke, nikoli tega, kar tipkate. <b>AdaptKey ostane brez povezave.</b></string>
     <string name="d710_installed">Nameščeno</string>
     <string name="d710_available">Na voljo</string>
 </resources>

@@ -574,13 +574,15 @@
     <string name="d679_retry">Покушај поново</string>
     <string name="d679_browser">Користи прегледач</string>
     <string name="d679_choose">Која апликација треба да преузме?</string>
-    <string name="d679_hint_title">Преузимање једним додиром</string>
-    <string name="d679_hint">Необавезна апликација Fetchling преузима језичке пакете и мини-LLM за AdaptKey. Сам AdaptKey и даље нема приступ интернету.</string>
+    <string name="d679_hint_title">Радије преузимаш без прегледача?</string>
+    <string name="d679_hint">То је могуће уз апликацију за преузимање која датотеке прослеђује директно AdaptKey-у. Fetchling је једна таква апликација.</string>
     <string name="d679_hint_view">Погледај</string>
     <string name="d679_hint_decline">Не, хвала</string>
+    <string name="d679_info_title">Директно преузимање</string>
+    <string name="d679_info">Уз одговарајућу апликацију за преузимање језичке пакете и мини-LLM преузимаш без заобилажења преко прегледача. Погледај, на пример, Fetchling.</string>
     <string name="d701_update">Ажурирај</string>
-    <string name="d701_info_title">AdaptKey остаје ван мреже</string>
-    <string name="d701_info">%1$s само преузима тражену датотеку и прослеђује је. Никада не сазнаје шта куцаш.</string>
+    <string name="d701_info_title">Директно преузимање преко %1$s</string>
+    <string name="d701_info">AdaptKey прослеђује само адресу тражене датотеке, никада оно што куцаш. <b>AdaptKey остаје ван мреже.</b></string>
     <string name="d710_installed">Инсталирано</string>
     <string name="d710_available">Доступно</string>
 </resources>

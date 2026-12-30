@@ -574,13 +574,15 @@
     <string name="d679_retry">Jaribu tena</string>
     <string name="d679_browser">Tumia kivinjari</string>
     <string name="d679_choose">Programu gani ipakue?</string>
-    <string name="d679_hint_title">Pakua kwa mguso mmoja</string>
-    <string name="d679_hint">Programu ya hiari ya Fetchling hupakua vifurushi vya lugha na mini-LLM kwa ajili ya AdaptKey. AdaptKey yenyewe bado haina ufikiaji wa intaneti.</string>
+    <string name="d679_hint_title">Ungependa kupakua bila kivinjari?</string>
+    <string name="d679_hint">Hilo linawezekana kwa programu ya kupakua inayokabidhi faili moja kwa moja kwa AdaptKey. Fetchling ni mojawapo ya programu hizo.</string>
     <string name="d679_hint_view">Tazama</string>
     <string name="d679_hint_decline">Hapana, asante</string>
+    <string name="d679_info_title">Upakuaji wa moja kwa moja</string>
+    <string name="d679_info">Kwa programu inayofaa ya kupakua, unapata vifurushi vya lugha na mini-LLM bila kupitia kivinjari. Kwa mfano, angalia Fetchling.</string>
     <string name="d701_update">Sasisha</string>
-    <string name="d701_info_title">AdaptKey hubaki nje ya mtandao</string>
-    <string name="d701_info">%1$s huleta tu faili iliyoombwa na kuikabidhi. Haijui kamwe unachoandika.</string>
+    <string name="d701_info_title">Upakuaji wa moja kwa moja kwa %1$s</string>
+    <string name="d701_info">AdaptKey hukabidhi tu anwani ya faili iliyoombwa, kamwe si unachoandika. <b>AdaptKey hubaki nje ya mtandao.</b></string>
     <string name="d710_installed">Zilizosakinishwa</string>
     <string name="d710_available">Zinazopatikana</string>
 </resources>

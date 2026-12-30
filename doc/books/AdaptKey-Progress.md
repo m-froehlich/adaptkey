@@ -801,6 +801,8 @@ its note lives under Older Rounds). Never read this section in full - locate per
   with an installed bridge, `BridgeUi.updateCards` chooses between it and `view_bridge_hint.xml`. `ButtonRole` gives the buttons of
   `LanguagePacksActivity` and `Tier3ModelActivity` their look. "Get" is now "Get with <app>", an update "Update". Removing the model asks first.
   `d679_note` and `c06_model_remove` are gone, 3 new strings x 32 locales. Tests: `BridgeRoboTest`, `Tier3ModelStatusRoboTest`. Spec §30.
+  New wording of both cards in 1.6.46, not yet device-confirmed: the name of the bridge is in the title (`d701_info_title`), the settings' info
+  page has its own texts (`d679_info_title`, `d679_info`).
 
 - **D-702 [Apostrophe Seed and Growing Sticky Zone] - RESOLVED (1.6.34), device impression good 2026-12-29, start values to be tuned if longer use asks for it:** `PatternSeed` gives `c:'` a
   narrow seed without a shift, which also caps an already learned zone. `StickyBackspaceZone` holds the growing zone of Backspace,

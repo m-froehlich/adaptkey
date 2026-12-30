@@ -574,13 +574,15 @@
     <string name="d679_retry">Mēģināt vēlreiz</string>
     <string name="d679_browser">Izmantot pārlūku</string>
     <string name="d679_choose">Kurai lietotnei lejupielādēt?</string>
-    <string name="d679_hint_title">Lejupielāde ar vienu pieskārienu</string>
-    <string name="d679_hint">Neobligātā lietotne Fetchling lejupielādē valodu pakotnes un mini-LLM lietotnei AdaptKey. Pašam AdaptKey joprojām nav piekļuves internetam.</string>
+    <string name="d679_hint_title">Vai labāk lejupielādēt bez pārlūka?</string>
+    <string name="d679_hint">To var izdarīt ar lejupielādes lietotni, kas failus nodod tieši lietotnei AdaptKey. Fetchling ir viena no šādām lietotnēm.</string>
     <string name="d679_hint_view">Skatīt</string>
     <string name="d679_hint_decline">Nē, paldies</string>
+    <string name="d679_info_title">Tieša lejupielāde</string>
+    <string name="d679_info">Ar piemērotu lejupielādes lietotni valodu pakotnes un mini-LLM varat iegūt bez pārlūka starpniecības. Apskatiet, piemēram, Fetchling.</string>
     <string name="d701_update">Atjaunināt</string>
-    <string name="d701_info_title">AdaptKey paliek bezsaistē</string>
-    <string name="d701_info">%1$s tikai lejupielādē pieprasīto failu un nodod to tālāk. Ko jūs rakstāt, tā nekad neuzzina.</string>
+    <string name="d701_info_title">Tieša lejupielāde ar %1$s</string>
+    <string name="d701_info">AdaptKey nodod tikai pieprasītā faila adresi, nekad to, ko jūs rakstāt. <b>AdaptKey paliek bezsaistē.</b></string>
     <string name="d710_installed">Instalētas</string>
     <string name="d710_available">Pieejamas</string>
 </resources>

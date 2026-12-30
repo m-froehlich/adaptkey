@@ -574,13 +574,15 @@
     <string name="d679_retry">Prøv igjen</string>
     <string name="d679_browser">Bruk nettleseren</string>
     <string name="d679_choose">Hvilken app skal laste ned?</string>
-    <string name="d679_hint_title">Last ned med ett trykk</string>
-    <string name="d679_hint">Den valgfrie appen Fetchling laster ned språkpakker og mini-LLM-en for AdaptKey. AdaptKey selv har fortsatt ingen internettilgang.</string>
+    <string name="d679_hint_title">Vil du heller laste ned uten nettleser?</string>
+    <string name="d679_hint">Det går med en nedlastingsapp som gir filer direkte videre til AdaptKey. Fetchling er en slik app.</string>
     <string name="d679_hint_view">Vis</string>
     <string name="d679_hint_decline">Nei takk</string>
+    <string name="d679_info_title">Direkte nedlasting</string>
+    <string name="d679_info">Med en passende nedlastingsapp henter du språkpakker og mini-LLM-en uten omveien om nettleseren. Ta for eksempel en titt på Fetchling.</string>
     <string name="d701_update">Oppdater</string>
-    <string name="d701_info_title">AdaptKey forblir frakoblet</string>
-    <string name="d701_info">%1$s henter bare den ønskede filen og gir den videre. Den får aldri vite hva du skriver.</string>
+    <string name="d701_info_title">Direkte nedlasting med %1$s</string>
+    <string name="d701_info">AdaptKey gir bare adressen til den ønskede filen videre, aldri det du skriver. <b>AdaptKey forblir frakoblet.</b></string>
     <string name="d710_installed">Installert</string>
     <string name="d710_available">Tilgjengelig</string>
 </resources>

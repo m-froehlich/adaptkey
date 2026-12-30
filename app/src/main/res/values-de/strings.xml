@@ -636,13 +636,15 @@
     <string name="d679_retry">Erneut versuchen</string>
     <string name="d679_browser">Browser verwenden</string>
     <string name="d679_choose">Welche App soll herunterladen?</string>
-    <string name="d679_hint_title">Laden mit einem Tipp</string>
-    <string name="d679_hint">Die optionale App Fetchling holt Sprachpakete und das Mini-LLM für AdaptKey. AdaptKey selbst bleibt ohne Internetzugriff.</string>
+    <string name="d679_hint_title">Lieber ohne Browser laden?</string>
+    <string name="d679_hint">Das geht mit einer Download-App, die Dateien direkt an AdaptKey weiterreicht. Fetchling ist so eine App.</string>
     <string name="d679_hint_view">Ansehen</string>
     <string name="d679_hint_decline">Nein, danke</string>
+    <string name="d679_info_title">Direktes Laden</string>
+    <string name="d679_info">Mit einer passenden Download-App lädst du Sprachpakete und das Mini-LLM ohne Umweg über den Browser. Schau dir zum Beispiel Fetchling an.</string>
     <string name="d701_update">Aktualisieren</string>
-    <string name="d701_info_title">AdaptKey bleibt offline</string>
-    <string name="d701_info">%1$s holt nur die gewünschte Datei und reicht sie weiter. Was du tippst, erfährt es nie.</string>
+    <string name="d701_info_title">Direktes Laden mit %1$s</string>
+    <string name="d701_info">AdaptKey gibt nur die Adresse der gewünschten Datei weiter, nie, was du tippst. <b>AdaptKey bleibt offline.</b></string>
     <string name="d710_installed">Installiert</string>
     <string name="d710_available">Verfügbar</string>
 </resources>

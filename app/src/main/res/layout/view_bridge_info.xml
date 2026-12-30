@@ -18,16 +18,16 @@
         android:paddingVertical="12dp">
 
         <TextView
+            android:id="@+id/bridge_info_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/d701_info_title"
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/bridge_info_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp" />
+            android:layout_marginTop="4dp"
+            android:text="@string/d701_info" />
 
     </LinearLayout>
 

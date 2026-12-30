@@ -278,8 +278,8 @@ class BridgeRoboTest {
         for (activity in listOf(open(), openModelPage())) {
             assertEquals(View.GONE, hint(activity).visibility)
             assertEquals(View.VISIBLE, info(activity).visibility)
-            val text = activity.findViewById<TextView>(R.id.bridge_info_text).text.toString()
-            assertEquals(app.getString(R.string.d701_info, component.packageName), text)
+            val title = activity.findViewById<TextView>(R.id.bridge_info_title).text.toString()
+            assertEquals(app.getString(R.string.d701_info_title, component.packageName), title)
         }
         // These speak of the browser.
         assertEquals(View.GONE, open().findViewById<View>(R.id.language_packs_intro).visibility)

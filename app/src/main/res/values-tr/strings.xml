@@ -574,13 +574,15 @@
     <string name="d679_retry">Yeniden dene</string>
     <string name="d679_browser">Tarayıcıyı kullan</string>
     <string name="d679_choose">Hangi uygulama indirsin?</string>
-    <string name="d679_hint_title">Tek dokunuşla indirme</string>
-    <string name="d679_hint">İsteğe bağlı Fetchling uygulaması, AdaptKey için dil paketlerini ve mini-LLM\'i indirir. AdaptKey\'in kendisinin hâlâ internet erişimi yok.</string>
+    <string name="d679_hint_title">Tarayıcı olmadan indirmek ister misin?</string>
+    <string name="d679_hint">Bu, dosyaları doğrudan AdaptKey\'e ileten bir indirme uygulamasıyla mümkün. Fetchling böyle bir uygulama.</string>
     <string name="d679_hint_view">Görüntüle</string>
     <string name="d679_hint_decline">Hayır, teşekkürler</string>
+    <string name="d679_info_title">Doğrudan indirme</string>
+    <string name="d679_info">Uygun bir indirme uygulamasıyla dil paketlerini ve mini-LLM\'i tarayıcıya uğramadan indirirsin. Örneğin Fetchling\'e bir göz at.</string>
     <string name="d701_update">Güncelle</string>
-    <string name="d701_info_title">AdaptKey çevrimdışı kalır</string>
-    <string name="d701_info">%1$s yalnızca istenen dosyayı getirir ve iletir. Ne yazdığını asla öğrenmez.</string>
+    <string name="d701_info_title">%1$s ile doğrudan indirme</string>
+    <string name="d701_info">AdaptKey yalnızca istenen dosyanın adresini iletir, yazdıklarını asla. <b>AdaptKey çevrimdışı kalır.</b></string>
     <string name="d710_installed">Yüklü</string>
     <string name="d710_available">Kullanılabilir</string>
 </resources>

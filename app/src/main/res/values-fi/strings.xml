@@ -574,13 +574,15 @@
     <string name="d679_retry">Yritä uudelleen</string>
     <string name="d679_browser">Käytä selainta</string>
     <string name="d679_choose">Minkä sovelluksen pitäisi ladata?</string>
-    <string name="d679_hint_title">Lataus yhdellä napautuksella</string>
-    <string name="d679_hint">Valinnainen Fetchling-sovellus lataa kielipaketit ja mini-LLM:n AdaptKeylle. AdaptKeylla itsellään ei edelleenkään ole pääsyä internetiin.</string>
+    <string name="d679_hint_title">Lataatko mieluummin ilman selainta?</string>
+    <string name="d679_hint">Se onnistuu lataussovelluksella, joka välittää tiedostot suoraan AdaptKeylle. Fetchling on yksi tällainen sovellus.</string>
     <string name="d679_hint_view">Näytä</string>
     <string name="d679_hint_decline">Ei kiitos</string>
+    <string name="d679_info_title">Suora lataus</string>
+    <string name="d679_info">Sopivalla lataussovelluksella saat kielipaketit ja mini-LLM:n ilman kiertotietä selaimen kautta. Tutustu esimerkiksi Fetchlingiin.</string>
     <string name="d701_update">Päivitä</string>
-    <string name="d701_info_title">AdaptKey pysyy offline-tilassa</string>
-    <string name="d701_info">%1$s hakee vain pyydetyn tiedoston ja välittää sen eteenpäin. Se ei koskaan saa tietää, mitä kirjoitat.</string>
+    <string name="d701_info_title">Suora lataus sovelluksella %1$s</string>
+    <string name="d701_info">AdaptKey välittää vain pyydetyn tiedoston osoitteen, ei koskaan sitä, mitä kirjoitat. <b>AdaptKey pysyy offline-tilassa.</b></string>
     <string name="d710_installed">Asennetut</string>
     <string name="d710_available">Saatavilla</string>
 </resources>
