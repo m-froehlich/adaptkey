@@ -3404,6 +3404,9 @@ A settings-gated (default off) ring buffer logs composing/selection/commit state
 retained for a short rolling window, viewable/copyable/exportable entirely on-device without a PC or `adb`.
 Unconditionally excludes any content typed into a password field, regardless of the toggle state.
 
+D-712: Switching on the touch-zone overlay (T-06) writes one line per key with the learned offset before and after the caps,
+the seed and the spread, as fractions of the key's half-size.
+
 ---
 
 ## 20. Configurable Parameters

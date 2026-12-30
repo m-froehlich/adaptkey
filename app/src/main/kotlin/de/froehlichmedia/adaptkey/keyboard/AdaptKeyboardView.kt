@@ -31,6 +31,7 @@ import android.view.View
 import android.view.ViewConfiguration
 import androidx.annotation.VisibleForTesting
 import kotlin.math.abs
+import kotlin.math.sqrt
 import java.util.Locale
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.diagnostics.DiagnosticLog
@@ -790,9 +791,15 @@ class AdaptKeyboardView @JvmOverloads constructor(
             rebuildRows()
         }
     
-    /** D-24: draws the learned touch model (expected strike point + spread per key) as an overlay. */
+    /**
+     * D-24: draws the learned touch model (expected strike point + spread per key) as an overlay. D-712: switching it on
+     * also writes the model to the diagnostic log.
+     */
     var showTouchModel: Boolean = false
         set(value) {
+            if (value && !field) {
+                logTouchModel()
+            }
             field = value
             invalidate()
         }
@@ -3653,6 +3660,44 @@ class AdaptKeyboardView @JvmOverloads constructor(
         Log.d("AdaptKeyTouch", message)
         DiagnosticLog.record("[AdaptKeyTouch] $message")
     }
+    
+    /**
+     * D-712 (Touch Learning Core): writes one line per key with the learned offset before (`raw`) and after (`used`) the
+     * caps, the seed's offset and the spread the resolution works with. The overlay cannot show an offset beyond a cap.
+     * All values are fractions of the key's half-width (x) and half-height (y).
+     */
+    private fun logTouchModel() {
+        val model = offsetModel ?: return
+        if (!DiagnosticLog.active) {
+            return
+        }
+        logTouch("touchModel: pattern=$typingPattern surface=$surface width=$width height=$height")
+        for ((key, rect) in keyRects) {
+            val stat = model.statFor(key.id) ?: continue
+            val halfWidth = rect.width() / 2.0
+            val halfHeight = rect.height() / 2.0
+            val candidate = resolveCandidateFor(key, rect)
+            val usedX = stat.meanDx.coerceIn(
+                -halfWidth * (candidate.maxLeftwardOffsetFactor ?: model.maxOffsetFactor),
+                halfWidth * (candidate.maxRightwardOffsetFactor ?: model.maxOffsetFactor)
+            )
+            val usedY = stat.meanDy.coerceIn(
+                -halfHeight * (candidate.maxUpwardOffsetFactor ?: model.maxOffsetFactor),
+                halfHeight * (candidate.maxDownwardOffsetFactor ?: model.maxOffsetFactor)
+            )
+            val seed = model.seedFor(key.id)
+            val (varX, varY) = model.effectiveVariances(key.id, rect.width() / 2f, rect.height() / 2f)
+            logTouch(
+                "touchModel: key=${key.id} taps=${stat.count} " +
+                    "raw=${fractions(stat.meanDx / halfWidth, stat.meanDy / halfHeight)} " +
+                    "used=${fractions(usedX / halfWidth, usedY / halfHeight)} " +
+                    "seed=${seed?.let { fractions(it.meanDx / halfWidth, it.meanDy / halfHeight) } ?: "none"} " +
+                    "spread=${fractions(sqrt(varX) / halfWidth, sqrt(varY) / halfHeight)}"
+            )
+        }
+    }
+    
+    private fun fractions(x: Double, y: Double): String = String.format(Locale.ROOT, "%.3f/%.3f", x, y)
     
     /**
      * D-534: the glide-stroke diagnostic - the same dual-output shape (logcat tag `AdaptKeyGlide` plus

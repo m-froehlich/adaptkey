@@ -1,6 +1,6 @@
 # AdaptKey — Plan: Lernkern der Touch-Zonen vereinfachen
 
-**Status: OFFEN (2026-12-30). Noch kein Code.**
+**Status: OFFEN (2026-12-30), vom Nutzer freigegeben. M1 ist in 1.6.50 enthalten; der Umbau beginnt nach der Vorher-Messung.**
 
 Thema: D-712 (Touch Learning Core). Löst die Lernregel aus D-649 (Touch Zone Learning Rethink), D-159 (Robust Zone
 Weighting) und die Streuungs-Obergrenze aus D-656 (Touch-Zone Seed Gaps) ab. Lässt aus D-475 (Clean Learning Fix) nur das
