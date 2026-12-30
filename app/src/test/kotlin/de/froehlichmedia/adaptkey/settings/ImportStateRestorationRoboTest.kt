@@ -7,7 +7,6 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.view.View
 import android.widget.Button
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.language.Language
@@ -40,7 +39,7 @@ class ImportStateRestorationRoboTest {
     @Test
     fun pendingImportLanguageSurvivesSaveInstanceState() {
         val controller = Robolectric.buildActivity(LanguagePacksActivity::class.java).setup()
-        importButtonForRomanian(controller.get()).performClick()
+        romanianMenu(controller.get()).choose(controller.get().getString(R.string.d679_import_file))
 
         val outState = Bundle()
         controller.saveInstanceState(outState)
@@ -56,7 +55,7 @@ class ImportStateRestorationRoboTest {
     @Test
     fun recreatedActivityStartsTheImportWhenThePickerResultArrives() {
         val first = Robolectric.buildActivity(LanguagePacksActivity::class.java).setup()
-        importButtonForRomanian(first.get()).performClick()
+        romanianMenu(first.get()).choose(first.get().getString(R.string.d679_import_file))
         val started = checkNotNull(shadowOf(first.get()).peekNextStartedActivityForResult())
         val requestCode = started.requestCode
         val outState = Bundle()
@@ -72,7 +71,7 @@ class ImportStateRestorationRoboTest {
         )
         // The restored entry let the callback start the import: the recreated instance is busy
         // (every button disabled - the first observable step of the import the old code never reached).
-        assertFalse(importButtonForRomanian(second.get()).isEnabled)
+        assertFalse(romanianMenu(second.get()).isEnabled)
     }
 
     /**
@@ -83,7 +82,7 @@ class ImportStateRestorationRoboTest {
     @Test
     fun recreatedWithoutSavedStateThePickerResultStaysANoOp() {
         val first = Robolectric.buildActivity(LanguagePacksActivity::class.java).setup()
-        importButtonForRomanian(first.get()).performClick()
+        romanianMenu(first.get()).choose(first.get().getString(R.string.d679_import_file))
         val started = checkNotNull(shadowOf(first.get()).peekNextStartedActivityForResult())
         val requestCode = started.requestCode
         first.destroy()
@@ -94,23 +93,9 @@ class ImportStateRestorationRoboTest {
             Activity.RESULT_OK,
             Intent().apply { data = Uri.parse("content://downloads/document/1") },
         )
-        assertTrue(firstImportButton(second.get()).isEnabled)
+        assertTrue(romanianMenu(second.get()).isEnabled)
     }
 
-    /**
-     * The Romanian pack row's Import button (the row's last button), located by the heading's endonym so the pinned language code is exact.
-     */
-    private fun importButtonForRomanian(activity: LanguagePacksActivity): Button {
-        val importText = activity.getString(R.string.d280_import)
-        return packRow(activity, Language.ROMANIAN).buttons().last { it.text.toString() == importText }
-    }
-
-    /**
-     * The first pack row's Import button (the row's last button; the built-in English row has none and is skipped by the text match) - used where the
-     * pinned language itself is irrelevant.
-     */
-    private fun firstImportButton(activity: LanguagePacksActivity): Button {
-        val importText = activity.getString(R.string.d280_import)
-        return activity.findViewById<View>(R.id.language_packs_container).buttons().first { it.text.toString() == importText && it.isEnabled }
-    }
+    /** The Romanian pack row's menu, located by the heading's endonym so the pinned language code is exact. */
+    private fun romanianMenu(activity: LanguagePacksActivity): Button = packRow(activity, Language.ROMANIAN).menuButton()!!
 }

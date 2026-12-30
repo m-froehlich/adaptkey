@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Мини-LLM третьего уровня (C-06) необязателен. Модель (~378 МБ, Qwen3 GGUF) не входит в приложение. Скачайте её один раз и импортируйте - после этого приложение продолжает полностью работать офлайн. Модель занимает около 0,5 ГБ памяти, пока клавиатура работает.</string>
     <string name="c06_model_present">Модель установлена.</string>
     <string name="c06_model_absent">Модель не установлена. Уровень 3 неактивен; клавиатура работает как обычно.</string>
-    <string name="c06_model_download">1. Скачать модель (в браузере)</string>
-    <string name="c06_model_import">2. Импортировать скачанный файл</string>
     <string name="c06_model_importing">Импорт модели …</string>
     <string name="c06_model_imported">Модель импортирована.</string>
     <string name="c06_model_import_failed">Не удалось импортировать.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Языковые пакеты</string>
     <string name="d280_intro">Дополнительные языки — необязательная загрузка (словарь каждого не входит в приложение, чтобы оно оставалось небольшим): скачайте файл один раз в браузере, затем импортируйте его здесь. После этого он работает полностью автономно, как и всё остальное в этом приложении.</string>
     <string name="d280_status_installed">Установлен: %1$d</string>
-    <string name="d280_status_update_available">Доступно обновление: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Обновление: %1$d → %2$d</string>
     <string name="d594_space_update_label">Доступно обновление</string>
-    <string name="d280_status_not_installed">Не установлен.</string>
-    <string name="d280_download">1. Скачать (в браузере)</string>
-    <string name="d280_import">2. Импортировать скачанный файл</string>
+    <string name="d280_download">Скачать (в браузере)</string>
+    <string name="d280_import">Импортировать скачанный файл</string>
     <string name="d280_remove">Удалить</string>
     <string name="d280_builtin">Встроенный</string>
     <string name="d280_remove_confirm_title">Удалить %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Обновить</string>
     <string name="d701_info_title">AdaptKey остаётся офлайн</string>
     <string name="d701_info">%1$s только загружает нужный файл и передаёт его. Что вы печатаете, оно никогда не узнаёт.</string>
+    <string name="d710_installed">Установленные</string>
+    <string name="d710_available">Доступные</string>
 </resources>
 

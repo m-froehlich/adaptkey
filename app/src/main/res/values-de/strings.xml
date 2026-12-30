@@ -246,8 +246,6 @@
     <string name="c06_model_intro">Das Tier-3-Mini-LLM (C-06) ist optional. Das Modell (~378 MB, Qwen3-GGUF) ist nicht in der App enthalten. Lade es einmalig herunter und importiere es anschließend - danach arbeitet die App weiterhin vollständig offline. Das Modell belegt während des Tippens rund 0,5 GB Arbeitsspeicher.</string>
     <string name="c06_model_present">Modell installiert.</string>
     <string name="c06_model_absent">Kein Modell installiert. Tier 3 ist inaktiv, die Tastatur arbeitet wie gewohnt.</string>
-    <string name="c06_model_download">1. Modell herunterladen (im Browser)</string>
-    <string name="c06_model_import">2. Heruntergeladene Datei importieren</string>
     <string name="c06_model_importing">Modell wird importiert …</string>
     <string name="c06_model_imported">Modell importiert.</string>
     <string name="c06_model_import_failed">Import fehlgeschlagen.</string>
@@ -274,11 +272,10 @@
     <string name="d280_title">Sprachpakete</string>
     <string name="d280_intro">Englisch ist immer verfügbar. Jede weitere Sprache ist ein optionaler Download (ihr Wörterbuch liegt nicht in der App, damit sie klein bleibt) - einmalig im Browser herunterladen, dann die Datei importieren. Danach funktioniert es vollständig offline, wie alles andere hier auch.</string>
     <string name="d280_status_installed">Installiert: %1$d</string>
-    <string name="d280_status_update_available">Update verfügbar: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Update: %1$d → %2$d</string>
     <string name="d594_space_update_label">Update verfügbar</string>
-    <string name="d280_status_not_installed">Nicht installiert.</string>
-    <string name="d280_download">1. Herunterladen (im Browser)</string>
-    <string name="d280_import">2. Heruntergeladene Datei importieren</string>
+    <string name="d280_download">Herunterladen (im Browser)</string>
+    <string name="d280_import">Heruntergeladene Datei importieren</string>
     <string name="d280_remove">Entfernen</string>
     <!-- D-454: Englisch hat eine eigene Zeile - eine deaktivierte Schaltfläche statt der üblichen Status-/Aktionsknöpfe, da es immer eingebaut ist und weder installiert noch entfernt werden kann. -->
     <string name="d280_builtin">Integriert</string>
@@ -646,5 +643,7 @@
     <string name="d701_update">Aktualisieren</string>
     <string name="d701_info_title">AdaptKey bleibt offline</string>
     <string name="d701_info">%1$s holt nur die gewünschte Datei und reicht sie weiter. Was du tippst, erfährt es nie.</string>
+    <string name="d710_installed">Installiert</string>
+    <string name="d710_available">Verfügbar</string>
 </resources>
 

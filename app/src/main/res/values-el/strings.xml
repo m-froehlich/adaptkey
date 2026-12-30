@@ -246,8 +246,6 @@
     <string name="c06_model_intro">Το Tier-3 mini-LLM (C-06) είναι προαιρετικό. Το μοντέλο (~378 MB, Qwen3 GGUF) δεν περιλαμβάνεται στην εφαρμογή. Κατέβασέ το μία φορά και εισήγαγε το στη συνέχεια - μετά η εφαρμογή συνεχίζει να λειτουργεί πλήρως εκτός σύνδεσης. Το μοντέλο καταλαμβάνει περίπου 0,5 GB μνήμης όσο το πληκτρολόγιο εκτελείται.</string>
     <string name="c06_model_present">Το μοντέλο εγκαταστάθηκε.</string>
     <string name="c06_model_absent">Δεν έχει εγκατασταθεί μοντέλο. Η βαθμίδα 3 είναι ανενεργή· το πληκτρολόγιο λειτουργεί κανονικά.</string>
-    <string name="c06_model_download">1. Λήψη του μοντέλου (στον περιηγητή)</string>
-    <string name="c06_model_import">2. Εισαγωγή του αρχείου που κατέβηκε</string>
     <string name="c06_model_importing">Εισαγωγή μοντέλου …</string>
     <string name="c06_model_imported">Το μοντέλο εισήχθη.</string>
     <string name="c06_model_import_failed">Η εισαγωγή απέτυχε.</string>
@@ -274,11 +272,10 @@
     <string name="d280_title">Γλωσσικά πακέτα</string>
     <string name="d280_intro">Τα Αγγλικά είναι πάντα διαθέσιμα. Κάθε άλλη γλώσσα είναι προαιρετική λήψη (το λεξικό της δεν περιλαμβάνεται στην εφαρμογή, ώστε να παραμένει μικρή) - κατέβασέ το μία φορά στον περιηγητή, μετά εισήγαγε το αρχείο. Στη συνέχεια λειτουργεί πλήρως εκτός σύνδεσης, όπως όλα τα υπόλοιπα εδώ.</string>
     <string name="d280_status_installed">Εγκαταστάθηκε: %1$d</string>
-    <string name="d280_status_update_available">Διαθέσιμη ενημέρωση: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Ενημέρωση: %1$d → %2$d</string>
     <string name="d594_space_update_label">Διαθέσιμη ενημέρωση</string>
-    <string name="d280_status_not_installed">Δεν έχει εγκατασταθεί.</string>
-    <string name="d280_download">1. Λήψη (στον περιηγητή)</string>
-    <string name="d280_import">2. Εισαγωγή του αρχείου που κατέβηκε</string>
+    <string name="d280_download">Λήψη (στον περιηγητή)</string>
+    <string name="d280_import">Εισαγωγή του αρχείου που κατέβηκε</string>
     <string name="d280_remove">Αφαίρεση</string>
     <!-- D-454: η γραμμή της αγγλικής - ένα απενεργοποιημένο κουμπί στη θέση των συνηθισμένων κουμπιών κατάστασης/ενέργειας, αφού είναι πάντα ενσωματωμένη και δεν μπορεί ούτε να εγκατασταθεί ούτε να αφαιρεθεί. -->
     <string name="d280_builtin">Ενσωματωμένο</string>
@@ -643,5 +640,7 @@
     <string name="d701_update">Ενημέρωση</string>
     <string name="d701_info_title">Το AdaptKey μένει εκτός σύνδεσης</string>
     <string name="d701_info">Το %1$s κατεβάζει μόνο το ζητούμενο αρχείο και το παραδίδει. Δεν μαθαίνει ποτέ τι πληκτρολογείς.</string>
+    <string name="d710_installed">Εγκατεστημένες</string>
+    <string name="d710_available">Διαθέσιμες</string>
 </resources>
 

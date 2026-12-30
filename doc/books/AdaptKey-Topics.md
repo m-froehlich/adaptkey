@@ -853,4 +853,6 @@ Conventions:
 
 | D-709 | Maintenance Counts in the Quality Ledger | regular fixes from real use give up to 10 points in four stages (1, 5, 15, 40 rounds), counted in a log per language | ← User decision 2026-12-30 |
 
-**Next free number: D-710.** (Highest assigned: D-709.)
+| D-710 | Compact Pack Rows | the pages for language packs and the mini-LLM show one small round button per row, mint to install and blue to update, and hide importing a file and removing behind three dots; languages are grouped into installed and available | ← User request 2026-12-30 |
+
+**Next free number: D-711.** (Highest assigned: D-710.)

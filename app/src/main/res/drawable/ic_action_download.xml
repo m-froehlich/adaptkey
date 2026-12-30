@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material "download" icon, tinted where it is used. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M12,16l-5,-5 1.4,-1.45 2.6,2.6V4h2v8.15l2.6,-2.6L17,11l-5,5zM6,20c-0.55,0 -1.02,-0.2 -1.41,-0.59C4.2,19.02 4,18.55 4,18v-3h2v3h12v-3h2v3c0,0.55 -0.2,1.02 -0.59,1.41C19.02,19.8 18.55,20 18,20H6z" />
+</vector>

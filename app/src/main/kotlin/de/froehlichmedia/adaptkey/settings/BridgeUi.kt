@@ -7,9 +7,11 @@ import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.text.format.Formatter
 import android.view.View
+import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -116,6 +118,23 @@ internal object BridgeUi {
         BridgeDownload.Phase.LOADING -> {
             val size = Formatter.formatFileSize(activity, job.size)
             if (job.totalSize > 0) "$size / ${Formatter.formatFileSize(activity, job.totalSize)}" else size
+        }
+    }
+    
+    /**
+     * Shows the progress of the running download in a bar, without an end while it is unknown.
+     *
+     * @param bar the bar below the words of [progress]
+     * @param job the running download
+     */
+    fun showProgress(bar: ProgressBar, job: BridgeDownload.Job) {
+        val color = ColorStateList.valueOf(bar.context.getColor(R.color.install_icon))
+        bar.progressTintList = color
+        bar.indeterminateTintList = color
+        bar.isIndeterminate = job.phase != BridgeDownload.Phase.LOADING || job.totalSize <= 0
+        if (!bar.isIndeterminate) {
+            bar.max = 1000
+            bar.progress = (job.size * 1000 / job.totalSize).toInt()
         }
     }
     

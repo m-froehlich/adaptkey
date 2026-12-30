@@ -301,8 +301,6 @@
     <string name="c06_model_intro">The tier-3 mini-LLM (C-06) is optional. The model (~378 MB, Qwen3 GGUF) is not bundled in the app. Download it once and then import it - afterwards the app keeps working fully offline. The model occupies roughly 0.5 GB of memory while the keyboard runs.</string>
     <string name="c06_model_present">Model installed.</string>
     <string name="c06_model_absent">No model installed. Tier 3 is inactive; the keyboard works as usual.</string>
-    <string name="c06_model_download">1. Download the model (in the browser)</string>
-    <string name="c06_model_import">2. Import the downloaded file</string>
     <string name="c06_model_importing">Importing model …</string>
     <string name="c06_model_imported">Model imported.</string>
     <string name="c06_model_import_failed">Import failed.</string>
@@ -334,14 +332,13 @@
          D-599 will rework the 32 locale files onto these placeholders - until then a locale that still
          holds the old no-placeholder string shows it unchanged. -->
     <string name="d280_status_installed">Installed: %1$d</string>
-    <string name="d280_status_update_available">Update available: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Update: %1$d → %2$d</string>
     <!-- D-594: the space-bar update marker's own second line - the settings screen's hint above, minus
          its "installed -" prefix and full stop: on the key the language endonym already says installed,
          and a key label carries no sentence punctuation. -->
     <string name="d594_space_update_label">Update available</string>
-    <string name="d280_status_not_installed">Not installed.</string>
-    <string name="d280_download">1. Download (in the browser)</string>
-    <string name="d280_import">2. Import the downloaded file</string>
+    <string name="d280_download">Download (in the browser)</string>
+    <string name="d280_import">Import the downloaded file</string>
     <string name="d280_remove">Remove</string>
     <!-- D-454: English's own row - a disabled button standing in for the usual status/action buttons, since
          it is always built into the app and can be neither installed nor removed. -->
@@ -702,5 +699,7 @@
     <string name="d701_update">Update</string>
     <string name="d701_info_title">AdaptKey stays offline</string>
     <string name="d701_info">%1$s only fetches the requested file and passes it on. It never learns what you type.</string>
+    <string name="d710_installed">Installed</string>
+    <string name="d710_available">Available</string>
 </resources>
 

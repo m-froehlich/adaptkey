@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Tier-3 mini-LLM (C-06) je opcionalan. Model (~378 MB, Qwen3 GGUF) nije uključen u aplikaciju. Preuzmite ga jednom i zatim ga uvezite - nakon toga aplikacija nastavlja raditi potpuno offline. Model zauzima oko 0.5 GB memorije dok tastatura radi.</string>
     <string name="c06_model_present">Model instaliran.</string>
     <string name="c06_model_absent">Nema instaliranog modela. Nivo 3 je neaktivan; tastatura radi kao i obično.</string>
-    <string name="c06_model_download">1. Preuzmi model (u pregledniku)</string>
-    <string name="c06_model_import">2. Uvezi preuzetu datoteku</string>
     <string name="c06_model_importing">Uvoz modela …</string>
     <string name="c06_model_imported">Model uvezen.</string>
     <string name="c06_model_import_failed">Uvoz nije uspio.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Jezički paketi</string>
     <string name="d280_intro">Dodatni jezici neobavezna su preuzimanja (rječnik svakog od njih nije uključen u aplikaciju da bi ostala mala) - preuzmite datoteku jednom u pregledniku, a zatim je ovdje uvezite. Poslije radi potpuno van mreže, kao i sve ostalo u ovoj aplikaciji.</string>
     <string name="d280_status_installed">Instalirano: %1$d</string>
-    <string name="d280_status_update_available">Dostupno je ažuriranje: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Ažuriranje: %1$d → %2$d</string>
     <string name="d594_space_update_label">Dostupno je ažuriranje</string>
-    <string name="d280_status_not_installed">Nije instalirano.</string>
-    <string name="d280_download">1. Preuzmi (u pregledniku)</string>
-    <string name="d280_import">2. Uvezi preuzetu datoteku</string>
+    <string name="d280_download">Preuzmi (u pregledniku)</string>
+    <string name="d280_import">Uvezi preuzetu datoteku</string>
     <string name="d280_remove">Ukloni</string>
     <string name="d280_builtin">Ugrađeno</string>
     <string name="d280_remove_confirm_title">Ukloniti %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Ažuriraj</string>
     <string name="d701_info_title">AdaptKey ostaje offline</string>
     <string name="d701_info">%1$s samo preuzima traženu datoteku i prosljeđuje je. Nikada ne saznaje šta kucaš.</string>
+    <string name="d710_installed">Instalirano</string>
+    <string name="d710_available">Dostupno</string>
 </resources>
 

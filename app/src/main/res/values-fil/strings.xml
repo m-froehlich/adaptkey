@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Ang tier-3 mini-LLM (C-06) ay opsyonal. Ang model (~378 MB, Qwen3 GGUF) ay hindi kasama sa app. I-download ito nang isang beses at pagkatapos ay i-import - pagkatapos, gumagana pa rin ang app nang buong offline. Aabot sa ~0.5 GB ng memory ang model habang gumagana ang keyboard.</string>
     <string name="c06_model_present">Naka-install ang model.</string>
     <string name="c06_model_absent">Walang naka-install na model. Hindi aktibo ang tier 3; gumagana ang keyboard gaya ng dati.</string>
-    <string name="c06_model_download">1. I-download ang model (sa browser)</string>
-    <string name="c06_model_import">2. I-import ang na-download na file</string>
     <string name="c06_model_importing">Ini-import ang model …</string>
     <string name="c06_model_imported">Na-import ang model.</string>
     <string name="c06_model_import_failed">Nabigo ang pag-import.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Mga language pack</string>
     <string name="d280_intro">Ang karagdagang mga wika ay opsyonal na download (ang diksyunaryo ng bawat isa ay hindi kasama sa app, para manatili itong maliit) - i-download ang file nang isang beses sa browser, saka i-import dito. Pagkatapos nito ay gumagana ito nang ganap na offline, tulad ng lahat ng iba pa sa app na ito.</string>
     <string name="d280_status_installed">Naka-install: %1$d</string>
-    <string name="d280_status_update_available">May available na update: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Update: %1$d → %2$d</string>
     <string name="d594_space_update_label">May available na update</string>
-    <string name="d280_status_not_installed">Hindi naka-install.</string>
-    <string name="d280_download">1. I-download (sa browser)</string>
-    <string name="d280_import">2. I-import ang na-download na file</string>
+    <string name="d280_download">I-download (sa browser)</string>
+    <string name="d280_import">I-import ang na-download na file</string>
     <string name="d280_remove">Alisin</string>
     <string name="d280_builtin">Built-in</string>
     <string name="d280_remove_confirm_title">Alisin ang %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">I-update</string>
     <string name="d701_info_title">Nananatiling offline ang AdaptKey</string>
     <string name="d701_info">Kinukuha lang ng %1$s ang hiniling na file at ipinapasa ito. Hindi nito kailanman nalalaman ang tina-type mo.</string>
+    <string name="d710_installed">Naka-install</string>
+    <string name="d710_available">Available</string>
 </resources>
 

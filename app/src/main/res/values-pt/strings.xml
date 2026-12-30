@@ -222,8 +222,6 @@
     <string name="c06_model_intro">O mini-LLM de nível 3 (C-06) é opcional. O modelo (~378 MB, GGUF Qwen3) não vem incluído na app. Descarrega-o uma vez e depois importa-o - a app continua a funcionar totalmente offline. O modelo ocupa cerca de 0,5 GB de memória enquanto o teclado está a funcionar.</string>
     <string name="c06_model_present">Modelo instalado.</string>
     <string name="c06_model_absent">Nenhum modelo instalado. O nível 3 está inativo; o teclado funciona normalmente.</string>
-    <string name="c06_model_download">1. Baixar o modelo (no navegador)</string>
-    <string name="c06_model_import">2. Importar o arquivo baixado</string>
     <string name="c06_model_importing">Importando o modelo …</string>
     <string name="c06_model_imported">Modelo importado.</string>
     <string name="c06_model_import_failed">Falha na importação.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Pacotes de idioma</string>
     <string name="d280_intro">Os idiomas adicionais são downloads opcionais (o dicionário de cada um não vem no aplicativo, para mantê-lo pequeno) - baixe o arquivo uma vez no navegador e importe-o aqui. Depois funciona totalmente off-line, como todo o resto deste aplicativo.</string>
     <string name="d280_status_installed">Instalado: %1$d</string>
-    <string name="d280_status_update_available">Atualização disponível: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Atualização: %1$d → %2$d</string>
     <string name="d594_space_update_label">Atualização disponível</string>
-    <string name="d280_status_not_installed">Não instalado.</string>
-    <string name="d280_download">1. Baixar (no navegador)</string>
-    <string name="d280_import">2. Importar o arquivo baixado</string>
+    <string name="d280_download">Baixar (no navegador)</string>
+    <string name="d280_import">Importar o arquivo baixado</string>
     <string name="d280_remove">Remover</string>
     <string name="d280_builtin">Integrado</string>
     <string name="d280_remove_confirm_title">Remover %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Atualizar</string>
     <string name="d701_info_title">O AdaptKey continua off-line</string>
     <string name="d701_info">%1$s apenas busca o arquivo solicitado e o entrega. Nunca fica sabendo o que você digita.</string>
+    <string name="d710_installed">Instalados</string>
+    <string name="d710_available">Disponíveis</string>
 </resources>
 

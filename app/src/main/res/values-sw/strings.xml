@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Mini-LLM ya tier-3 (C-06) ni ya hiari. Modeli (~378 MB, Qwen3 GGUF) haijajumuishwa katika programu. Pakua mara moja kisha iingize - baadaye programu inaendelea kufanya kazi bila mtandao kabisa. Modeli inatumia takriban GB 0.5 ya kumbukumbu wakati kibodi inafanya kazi.</string>
     <string name="c06_model_present">Modeli imesakinishwa.</string>
     <string name="c06_model_absent">Hakuna modeli iliyosakinishwa. Kiwango cha 3 hakitumiki; kibodi hufanya kazi kama kawaida.</string>
-    <string name="c06_model_download">1. Pakua modeli (kwenye kivinjari)</string>
-    <string name="c06_model_import">2. Ingiza faili iliyopakuliwa</string>
     <string name="c06_model_importing">Inaingiza modeli …</string>
     <string name="c06_model_imported">Modeli imeingizwa.</string>
     <string name="c06_model_import_failed">Kuingiza kumeshindwa.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Vifurushi vya lugha</string>
     <string name="d280_intro">Lugha za ziada ni upakuaji wa hiari (kamusi ya kila moja haijajumuishwa kwenye programu, ili iwe ndogo) - pakua faili mara moja kwenye kivinjari, kisha iingize hapa. Baada ya hapo hufanya kazi kabisa bila mtandao, kama kila kitu kingine katika programu hii.</string>
     <string name="d280_status_installed">Imesakinishwa: %1$d</string>
-    <string name="d280_status_update_available">Sasisho linapatikana: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Sasisho: %1$d → %2$d</string>
     <string name="d594_space_update_label">Sasisho linapatikana</string>
-    <string name="d280_status_not_installed">Haijasakinishwa.</string>
-    <string name="d280_download">1. Pakua (kwenye kivinjari)</string>
-    <string name="d280_import">2. Ingiza faili iliyopakuliwa</string>
+    <string name="d280_download">Pakua (kwenye kivinjari)</string>
+    <string name="d280_import">Ingiza faili iliyopakuliwa</string>
     <string name="d280_remove">Ondoa</string>
     <string name="d280_builtin">Imejengewa ndani</string>
     <string name="d280_remove_confirm_title">Ondoa %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Sasisha</string>
     <string name="d701_info_title">AdaptKey hubaki nje ya mtandao</string>
     <string name="d701_info">%1$s huleta tu faili iliyoombwa na kuikabidhi. Haijui kamwe unachoandika.</string>
+    <string name="d710_installed">Zilizosakinishwa</string>
+    <string name="d710_available">Zinazopatikana</string>
 </resources>
 

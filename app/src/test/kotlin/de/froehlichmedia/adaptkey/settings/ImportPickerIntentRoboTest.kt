@@ -5,9 +5,9 @@ package de.froehlichmedia.adaptkey.settings
 
 import android.content.Intent
 import android.provider.DocumentsContract
-import android.view.View
 import android.widget.Button
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.language.Language
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -37,7 +37,7 @@ class ImportPickerIntentRoboTest {
     @Test
     fun languagePackImportIntentIsBareOpenDocument() {
         val activity = Robolectric.buildActivity(LanguagePacksActivity::class.java).setup().get()
-        firstImportButton(activity).performClick()
+        packRow(activity, Language.ROMANIAN).menuButton()!!.choose(activity.getString(R.string.d679_import_file))
 
         val intent = shadowOf(activity).nextStartedActivity
         assertEquals(Intent.ACTION_OPEN_DOCUMENT, intent.action)
@@ -53,7 +53,7 @@ class ImportPickerIntentRoboTest {
     @Test
     fun tier3ModelImportIntentIsBareOpenDocument() {
         val activity = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()
-        activity.findViewById<Button>(R.id.tier3_import).performClick()
+        activity.findViewById<Button>(R.id.tier3_menu).choose(activity.getString(R.string.d679_import_file))
 
         val intent = shadowOf(activity).nextStartedActivity
         assertEquals(Intent.ACTION_OPEN_DOCUMENT, intent.action)
@@ -62,13 +62,5 @@ class ImportPickerIntentRoboTest {
         assertTrue(intent.flags and Intent.FLAG_GRANT_WRITE_URI_PERMISSION != 0)
         assertNull(intent.extras)
         assertFalse(intent.hasExtra(DocumentsContract.EXTRA_INITIAL_URI))
-    }
-
-    /**
-     * The first pack row's Import button (the row's last button; the built-in English row has none and is skipped by the text match).
-     */
-    private fun firstImportButton(activity: LanguagePacksActivity): Button {
-        val importText = activity.getString(R.string.d280_import)
-        return activity.findViewById<View>(R.id.language_packs_container).buttons().first { it.text.toString() == importText && it.isEnabled }
     }
 }

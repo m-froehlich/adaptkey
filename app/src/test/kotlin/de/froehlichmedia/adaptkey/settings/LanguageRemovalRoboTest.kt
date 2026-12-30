@@ -82,7 +82,7 @@ class LanguageRemovalRoboTest {
     }
     
     private fun askToRemove(activity: LanguagePacksActivity): AlertDialog {
-        packRow(activity, Language.GERMAN).buttons().first { it.text.toString() == context.getString(R.string.d280_remove) }.performClick()
+        packRow(activity, Language.GERMAN).menuButton()!!.choose(context.getString(R.string.d280_remove))
         return awaitDialog()
     }
     

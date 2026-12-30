@@ -82,6 +82,10 @@
          pending" signal, D-594; this one is an information, not an action). Darker and quieter
          than the marker amber so the two never read as the same statement. -->
     <color name="pack_base_label">#B26B00</color>
+    <!-- D-710: the round button that installs a language pack or the mini-LLM. A pale mint, as it is an offer and no task, and
+         deliberately not the green of space_installed_flash, which says "done". -->
+    <color name="install_background">#DDF1DE</color>
+    <color name="install_icon">#1B5E20</color>
     <!-- D-564: the feature-tip chip's pair - violet, the suggestion bar's first free chip semantics
          ("look what the app can do", a discovery, not a state and not a decision). Text: a kräftiges
          Material Deep Purple A200-class violet, clearly apart from verbatim's blue (keep as typed),

@@ -3,12 +3,17 @@
     android:id="@+id/language_packs_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:paddingHorizontal="4dp"
+    android:paddingVertical="16dp">
 
+    <!-- D-710: the tint of the suggested language reaches 12dp beyond the other rows, into the padding. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp">
 
         <include layout="@layout/view_bridge_hint" />
 
@@ -32,6 +37,7 @@
             android:id="@+id/language_packs_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:clipChildren="false"
             android:orientation="vertical" />
 
     </LinearLayout>

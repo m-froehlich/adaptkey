@@ -7,6 +7,7 @@ import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.BatteryManager
@@ -18,6 +19,7 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.view.View
+import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -67,9 +69,11 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     
     private lateinit var statusView: TextView
     private lateinit var statisticsView: TextView
-    private lateinit var downloadButton: MaterialButton
-    private lateinit var importButton: MaterialButton
-    private lateinit var removeButton: MaterialButton
+    private lateinit var statusColors: ColorStateList
+    private lateinit var progressBar: ProgressBar
+    private lateinit var getButton: MaterialButton
+    private lateinit var menuButton: MaterialButton
+    private lateinit var modelView: TextView
     private var busy = false
     private var bridgeName: String? = null
     private val bridgeObserver = { onBridgeChanged() }
@@ -107,14 +111,15 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         
         statusView = findViewById(R.id.tier3_status)
         statisticsView = findViewById(R.id.tier3_statistics)
-        downloadButton = findViewById(R.id.tier3_download)
-        importButton = findViewById(R.id.tier3_import)
-        removeButton = findViewById(R.id.tier3_remove)
+        statusColors = statusView.textColors
+        modelView = findViewById(R.id.tier3_model)
+        progressBar = findViewById(R.id.tier3_progress)
+        getButton = findViewById(R.id.tier3_get)
+        menuButton = findViewById(R.id.tier3_menu)
         
-        downloadButton.setOnClickListener { download() }
-        importButton.setOnClickListener { startImport() }
-        removeButton.setOnClickListener { confirmRemove() }
-        ButtonRole.REMOVE.applyTo(removeButton)
+        getButton.setOnClickListener { if (isDownloaded()) startImport() else download() }
+        menuButton.setOnClickListener { showMenu() }
+        ButtonRole.MENU.applyTo(menuButton, getString(androidx.appcompat.R.string.abc_action_menu_overflow_description))
         
         refresh()
     }
@@ -127,6 +132,9 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             else -> openDownloadPage(DownloadSources.MODEL.url)
         }
     }
+    
+    /** D-710: whether the browser has the file, so that importing it is the next step. */
+    private fun isDownloaded(): Boolean = bridgeName == null && BrowserDownloads.contains(this, DownloadSources.MODEL.url)
     
     private fun modelJob(): BridgeDownload.Job? = BridgeDownload.job?.takeIf { it.language == null }
     
@@ -146,6 +154,8 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
         try {
             startActivity(intent)
+            BrowserDownloads.add(this, url)
+            refreshButtons()
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(this, R.string.c06_model_no_browser, Toast.LENGTH_LONG).show()
         }
@@ -236,6 +246,7 @@ class Tier3ModelActivity : SettingsScreenActivity() {
     private fun installModel(uri: Uri, staged: Result<*>) {
         val result = staged.mapCatching { Tier3ModelImport.install(this, Tier3ModelInstaller.stagedFile(Tier3ModelStorage.modelDir(this))) }
         if (result.isSuccess) {
+            BrowserDownloads.remove(this, DownloadSources.MODEL.url)
             DownloadFileSupport.deleteIfRecentlyCreated(this, uri, DownloadFileSupport.DELETE_MAX_AGE_MILLIS)
         }
         runOnUiThread {
@@ -303,8 +314,15 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             .show()
     }
     
+    private fun showMenu() {
+        val download = ::download
+        val remove = ::confirmRemove
+        ActionMenu.show(menuButton, download.takeIf { bridgeName == null }, ::startImport, remove.takeIf { Tier3ModelStorage.isModelInstalled(this) })
+    }
+    
     private fun removeModel() {
         Tier3ModelInstaller.clear(Tier3ModelStorage.modelDir(this))
+        BrowserDownloads.remove(this, DownloadSources.MODEL.url)
         Toast.makeText(this, R.string.c06_model_removed, Toast.LENGTH_SHORT).show()
         refresh()
     }
@@ -390,29 +408,43 @@ class Tier3ModelActivity : SettingsScreenActivity() {
             statusView.setText(R.string.c06_model_importing)
         } else if (job != null) {
             statusView.text = BridgeUi.progress(this, job)
+            BridgeUi.showProgress(progressBar, job)
         }
         val installed = Tier3ModelStorage.isModelInstalled(this)
-        val bridge = bridgeName != null
-        val needed = !installed || Tier3RuntimeState.failure(this) != null
-        downloadButton.text = when {
-            job != null -> getString(android.R.string.cancel)
-            bridge -> getString(R.string.d679_get, bridgeName)
-            else -> getString(R.string.c06_model_download)
+        val failed = installed && Tier3RuntimeState.failure(this) != null
+        if (failed && !busy && job == null) {
+            statusView.setTextColor(getColor(R.color.suggestion_blacklist_confirm_text))
+        } else {
+            statusView.setTextColor(statusColors)
         }
-        (if (job != null) ButtonRole.CANCEL else if (needed) ButtonRole.PRIMARY else ButtonRole.QUIET).applyTo(downloadButton)
-        downloadButton.isEnabled = !busy && job?.phase != BridgeDownload.Phase.INSTALLING
+        progressBar.isVisible = job != null
+        modelView.isVisible = job == null
+        val bridge = bridgeName != null
         // The bridge would only bring the same file again, unless the installed one does not work.
-        downloadButton.isVisible = job != null || !bridge || needed
-        importButton.setText(if (bridge) R.string.d679_import_file else R.string.c06_model_import)
-        (if (needed && !bridge) ButtonRole.SECONDARY else ButtonRole.QUIET).applyTo(importButton)
-        importButton.isEnabled = !busy && job == null
-        removeButton.isVisible = installed
-        removeButton.isEnabled = !busy && job == null
+        val needed = !installed || failed
+        val replaces = failed || Tier3ModelFiles.isLegacyModelPresent(Tier3ModelStorage.modelDir(this))
+        val role = if (replaces) ButtonRole.UPDATE else ButtonRole.INSTALL
+        val downloaded = needed && isDownloaded()
+        getButton.isVisible = job != null || needed
+        when {
+            job != null -> ButtonRole.CANCEL.applyTo(getButton, getString(android.R.string.cancel))
+            downloaded -> role.applyTo(getButton, getString(R.string.d280_import), R.drawable.ic_action_import)
+            bridge -> role.applyTo(getButton, getString(R.string.d679_get, bridgeName))
+            else -> role.applyTo(getButton, getString(R.string.d280_download), R.drawable.ic_action_download)
+        }
+        getButton.isEnabled = !busy && job?.phase != BridgeDownload.Phase.INSTALLING
+        modelView.text = if (downloaded) getString(R.string.d280_import) else MODEL_LABEL
+        if (downloaded) modelView.setTextColor(getColor(R.color.link_text)) else modelView.setTextColor(statusColors)
+        menuButton.isVisible = job == null
+        menuButton.isEnabled = !busy
         // It speaks of the browser; with a bridge the card at the top tells what applies.
         findViewById<View>(R.id.tier3_privacy).isVisible = !bridge
     }
     
     companion object {
+        
+        /** D-710: name and size of the model, the same in every language. */
+        private const val MODEL_LABEL = "Qwen3 · 378 MB"
         
         /**
          * @param context any valid context

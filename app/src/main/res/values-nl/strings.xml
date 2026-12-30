@@ -222,8 +222,6 @@
     <string name="c06_model_intro">De tier-3 mini-LLM (C-06) is optioneel. Het model (~378 MB, Qwen3 GGUF) zit niet in de app. Download het één keer en importeer het daarna - daarna blijft de app volledig offline werken. Het model gebruikt zo\'n 0,5 GB geheugen terwijl het toetsenbord draait.</string>
     <string name="c06_model_present">Model geïnstalleerd.</string>
     <string name="c06_model_absent">Geen model geïnstalleerd. Niveau 3 is inactief; het toetsenbord werkt zoals gewoonlijk.</string>
-    <string name="c06_model_download">1. Het model downloaden (in de browser)</string>
-    <string name="c06_model_import">2. Het gedownloade bestand importeren</string>
     <string name="c06_model_importing">Model importeren …</string>
     <string name="c06_model_imported">Model geïmporteerd.</string>
     <string name="c06_model_import_failed">Importeren mislukt.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Taalpakketten</string>
     <string name="d280_intro">Extra talen zijn optionele downloads (het woordenboek van elk ervan zit niet in de app, om die klein te houden) - download het bestand eenmalig in de browser en importeer het hier. Daarna werkt het volledig offline, zoals al het andere in deze app.</string>
     <string name="d280_status_installed">Geïnstalleerd: %1$d</string>
-    <string name="d280_status_update_available">Update beschikbaar: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Update: %1$d → %2$d</string>
     <string name="d594_space_update_label">Update beschikbaar</string>
-    <string name="d280_status_not_installed">Niet geïnstalleerd.</string>
-    <string name="d280_download">1. Downloaden (in de browser)</string>
-    <string name="d280_import">2. Het gedownloade bestand importeren</string>
+    <string name="d280_download">Downloaden (in de browser)</string>
+    <string name="d280_import">Het gedownloade bestand importeren</string>
     <string name="d280_remove">Verwijderen</string>
     <string name="d280_builtin">Ingebouwd</string>
     <string name="d280_remove_confirm_title">%1$s verwijderen?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Bijwerken</string>
     <string name="d701_info_title">AdaptKey blijft offline</string>
     <string name="d701_info">%1$s haalt alleen het gevraagde bestand op en geeft het door. Wat je typt, komt het nooit te weten.</string>
+    <string name="d710_installed">Geïnstalleerd</string>
+    <string name="d710_available">Beschikbaar</string>
 </resources>
 

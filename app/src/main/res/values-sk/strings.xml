@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Tier-3 mini-LLM (C-06) je voliteľný. Model (~378 MB, Qwen3 GGUF) nie je v aplikácii obsiahnutý. Raz si ho stiahnite a potom importujte - potom aplikacia ďalej funguje úplne offline. Model zaberá, keď klávesnica beží, približne 0,5 GB pamäte.</string>
     <string name="c06_model_present">Model nainštalovaný.</string>
     <string name="c06_model_absent">Nie je nainštalovaný žiadny model. Úroveň 3 je neaktívna; klávesnica funguje ako zvyčajne.</string>
-    <string name="c06_model_download">1. Stiahnuť model (v prehliadači)</string>
-    <string name="c06_model_import">2. Importovať stiahnutý súbor</string>
     <string name="c06_model_importing">Importuje sa model …</string>
     <string name="c06_model_imported">Model importovaný.</string>
     <string name="c06_model_import_failed">Import zlyhal.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Jazykové balíčky</string>
     <string name="d280_intro">Ďalšie jazyky sú voliteľné stiahnutia (slovník každého z nich nie je súčasťou aplikácie, aby zostala malá) - stiahnite súbor raz v prehliadači a potom ho importujte tu. Potom funguje úplne offline ako všetko ostatné v tejto aplikácii.</string>
     <string name="d280_status_installed">Nainštalované: %1$d</string>
-    <string name="d280_status_update_available">Je dostupná aktualizácia: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Aktualizácia: %1$d → %2$d</string>
     <string name="d594_space_update_label">Je dostupná aktualizácia</string>
-    <string name="d280_status_not_installed">Nenainštalované.</string>
-    <string name="d280_download">1. Stiahnuť (v prehliadači)</string>
-    <string name="d280_import">2. Importovať stiahnutý súbor</string>
+    <string name="d280_download">Stiahnuť (v prehliadači)</string>
+    <string name="d280_import">Importovať stiahnutý súbor</string>
     <string name="d280_remove">Odstrániť</string>
     <string name="d280_builtin">Vstavané</string>
     <string name="d280_remove_confirm_title">Odstrániť %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Aktualizovať</string>
     <string name="d701_info_title">AdaptKey zostáva offline</string>
     <string name="d701_info">%1$s len stiahne požadovaný súbor a odovzdá ho ďalej. Čo píšeš, sa nikdy nedozvie.</string>
+    <string name="d710_installed">Nainštalované</string>
+    <string name="d710_available">Dostupné</string>
 </resources>
 

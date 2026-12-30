@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Tier-3 mini-LLM (C-06) je volitelné. Model (~378 MB, Qwen3 GGUF) není v aplikaci obsažen. Jednou si jej stáhněte a poté importujte - poté aplikace dál funguje plně offline. Model zabírá, když klávesnice běží, zhruba 0,5 GB paměti.</string>
     <string name="c06_model_present">Model nainstalován.</string>
     <string name="c06_model_absent">Není nainstalován žádný model. Úroveň 3 je neaktivní; klávesnice funguje jako obvykle.</string>
-    <string name="c06_model_download">1. Stáhnout model (v prohlížeči)</string>
-    <string name="c06_model_import">2. Importovat stažený soubor</string>
     <string name="c06_model_importing">Importuje se model …</string>
     <string name="c06_model_imported">Model importován.</string>
     <string name="c06_model_import_failed">Import se nezdařil.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Jazykové balíčky</string>
     <string name="d280_intro">Další jazyky jsou volitelná stažení (slovník každého z nich není součástí aplikace, aby zůstala malá) - stáhněte soubor jednou v prohlížeči a pak ho importujte zde. Poté funguje zcela offline jako všechno ostatní v této aplikaci.</string>
     <string name="d280_status_installed">Nainstalováno: %1$d</string>
-    <string name="d280_status_update_available">Je dostupná aktualizace: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Aktualizace: %1$d → %2$d</string>
     <string name="d594_space_update_label">Je dostupná aktualizace</string>
-    <string name="d280_status_not_installed">Nenainstalováno.</string>
-    <string name="d280_download">1. Stáhnout (v prohlížeči)</string>
-    <string name="d280_import">2. Importovat stažený soubor</string>
+    <string name="d280_download">Stáhnout (v prohlížeči)</string>
+    <string name="d280_import">Importovat stažený soubor</string>
     <string name="d280_remove">Odebrat</string>
     <string name="d280_builtin">Vestavěný</string>
     <string name="d280_remove_confirm_title">Odebrat %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Aktualizovat</string>
     <string name="d701_info_title">AdaptKey zůstává offline</string>
     <string name="d701_info">%1$s jen stáhne požadovaný soubor a předá ho dál. Co píšeš, se nikdy nedozví.</string>
+    <string name="d710_installed">Nainstalováno</string>
+    <string name="d710_available">K dispozici</string>
 </resources>
 

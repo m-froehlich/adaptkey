@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Mini-LLM-ul de nivel 3 (C-06) este opțional. Modelul (~378 MB, Qwen3 GGUF) nu este inclus în aplicație. Descarcă-l o dată, apoi importă-l - după aceea aplicația continuă să funcționeze complet offline. Modelul ocupă circa 0,5 GB de memorie cât timp tastatura rulează.</string>
     <string name="c06_model_present">Model instalat.</string>
     <string name="c06_model_absent">Niciun model instalat. Nivelul 3 este inactiv; tastatura funcționează ca de obicei.</string>
-    <string name="c06_model_download">1. Descarcă modelul (în browser)</string>
-    <string name="c06_model_import">2. Importă fișierul descărcat</string>
     <string name="c06_model_importing">Se importă modelul …</string>
     <string name="c06_model_imported">Model importat.</string>
     <string name="c06_model_import_failed">Importul a eșuat.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Pachete de limbă</string>
     <string name="d280_intro">Limbile suplimentare sunt descărcări opționale (dicționarul fiecăreia nu este inclus în aplicație, ca aceasta să rămână mică) - descarcă fișierul o dată în browser, apoi importă-l aici. După aceea funcționează complet offline, ca tot restul acestei aplicații.</string>
     <string name="d280_status_installed">Instalat: %1$d</string>
-    <string name="d280_status_update_available">Actualizare disponibilă: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Actualizare: %1$d → %2$d</string>
     <string name="d594_space_update_label">Actualizare disponibilă</string>
-    <string name="d280_status_not_installed">Neinstalat.</string>
-    <string name="d280_download">1. Descarcă (în browser)</string>
-    <string name="d280_import">2. Importă fișierul descărcat</string>
+    <string name="d280_download">Descarcă (în browser)</string>
+    <string name="d280_import">Importă fișierul descărcat</string>
     <string name="d280_remove">Elimină</string>
     <string name="d280_builtin">Încorporat</string>
     <string name="d280_remove_confirm_title">Elimini %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Actualizează</string>
     <string name="d701_info_title">AdaptKey rămâne offline</string>
     <string name="d701_info">%1$s doar descarcă fișierul cerut și îl predă. Nu află niciodată ce scrii.</string>
+    <string name="d710_installed">Instalate</string>
+    <string name="d710_available">Disponibile</string>
 </resources>
 

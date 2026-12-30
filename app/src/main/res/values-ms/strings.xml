@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Mini-LLM tier-3 (C-06) adalah pilihan. Model (~378 MB, Qwen3 GGUF) tidak dibundulkan dalam aplikasi. Muat turunnya sekali kemudian import - selepas itu aplikasi terus berfungsi sepenuhnya luar talian. Model mengambil kira-kira 0.5 GB memori sementara papan kekunci berjalan.</string>
     <string name="c06_model_present">Model dipasang.</string>
     <string name="c06_model_absent">Tiada model dipasang. Peringkat 3 tidak aktif; papan kekunci berfungsi seperti biasa.</string>
-    <string name="c06_model_download">1. Muat turun model (dalam pelayar)</string>
-    <string name="c06_model_import">2. Import fail yang dimuat turun</string>
     <string name="c06_model_importing">Mengimport model …</string>
     <string name="c06_model_imported">Model diimport.</string>
     <string name="c06_model_import_failed">Import gagal.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Pek bahasa</string>
     <string name="d280_intro">Bahasa tambahan ialah muat turun pilihan (kamus setiap satunya tidak disertakan dalam aplikasi, supaya kekal kecil) - muat turun fail sekali dalam pelayar, kemudian import di sini. Selepas itu ia berfungsi sepenuhnya luar talian, seperti segala yang lain dalam aplikasi ini.</string>
     <string name="d280_status_installed">Dipasang: %1$d</string>
-    <string name="d280_status_update_available">Kemas kini tersedia: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Kemas kini: %1$d → %2$d</string>
     <string name="d594_space_update_label">Kemas kini tersedia</string>
-    <string name="d280_status_not_installed">Belum dipasang.</string>
-    <string name="d280_download">1. Muat turun (dalam pelayar)</string>
-    <string name="d280_import">2. Import fail yang dimuat turun</string>
+    <string name="d280_download">Muat turun (dalam pelayar)</string>
+    <string name="d280_import">Import fail yang dimuat turun</string>
     <string name="d280_remove">Alih keluar</string>
     <string name="d280_builtin">Terbina dalam</string>
     <string name="d280_remove_confirm_title">Alih keluar %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Kemas kini</string>
     <string name="d701_info_title">AdaptKey kekal luar talian</string>
     <string name="d701_info">%1$s hanya mengambil fail yang diminta dan menyerahkannya. Aplikasi itu tidak pernah tahu apa yang anda taip.</string>
+    <string name="d710_installed">Dipasang</string>
+    <string name="d710_available">Tersedia</string>
 </resources>
 

@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Tier-3 mini-LLM (C-06) isteğe bağlıdır. Model (~378 MB, Qwen3 GGUF) uygulamaya dahil değildir. Bir kez indirin ve sonra içe aktarın - bundan sonra uygulama tamamen çevrimdışı çalışmaya devam eder. Model, klavye çalışırken yaklaşık 0,5 GB bellek tutar.</string>
     <string name="c06_model_present">Model yüklü.</string>
     <string name="c06_model_absent">Yüklü model yok. 3. katman etkin değil; klavye her zamanki gibi çalışır.</string>
-    <string name="c06_model_download">1. Modeli indir (tarayıcıda)</string>
-    <string name="c06_model_import">2. İndirilen dosyayı içe aktar</string>
     <string name="c06_model_importing">Model içe aktarılıyor …</string>
     <string name="c06_model_imported">Model içe aktarıldı.</string>
     <string name="c06_model_import_failed">İçe aktarma başarısız.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Dil paketleri</string>
     <string name="d280_intro">Ek diller isteğe bağlı indirmelerdir (her birinin sözlüğü uygulamayı küçük tutmak için uygulamada yer almaz) - dosyayı tarayıcıda bir kez indir, sonra buraya içe aktar. Ardından, bu uygulamadaki her şey gibi tamamen çevrimdışı çalışır.</string>
     <string name="d280_status_installed">Yüklü: %1$d</string>
-    <string name="d280_status_update_available">Güncelleme var: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Güncelleme: %1$d → %2$d</string>
     <string name="d594_space_update_label">Güncelleme var</string>
-    <string name="d280_status_not_installed">Yüklü değil.</string>
-    <string name="d280_download">1. İndir (tarayıcıda)</string>
-    <string name="d280_import">2. İndirilen dosyayı içe aktar</string>
+    <string name="d280_download">İndir (tarayıcıda)</string>
+    <string name="d280_import">İndirilen dosyayı içe aktar</string>
     <string name="d280_remove">Kaldır</string>
     <string name="d280_builtin">Yerleşik</string>
     <string name="d280_remove_confirm_title">%1$s kaldırılsın mı?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Güncelle</string>
     <string name="d701_info_title">AdaptKey çevrimdışı kalır</string>
     <string name="d701_info">%1$s yalnızca istenen dosyayı getirir ve iletir. Ne yazdığını asla öğrenmez.</string>
+    <string name="d710_installed">Yüklü</string>
+    <string name="d710_available">Kullanılabilir</string>
 </resources>
 

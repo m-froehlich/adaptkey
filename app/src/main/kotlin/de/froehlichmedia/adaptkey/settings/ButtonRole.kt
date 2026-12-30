@@ -5,62 +5,58 @@ package de.froehlichmedia.adaptkey.settings
 
 import android.content.res.ColorStateList
 import android.graphics.Color
+import androidx.appcompat.widget.TooltipCompat
 import androidx.core.graphics.ColorUtils
 import com.google.android.material.R as MaterialR
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.color.MaterialColors
 import de.froehlichmedia.adaptkey.R
 
-/** D-701: what a button on the pages for language packs and the mini-LLM does, told by its look. */
-internal enum class ButtonRole {
+/** D-701, D-710: what a button on the pages for language packs and the mini-LLM does, told by its look. */
+internal enum class ButtonRole(private val usualIcon: Int) {
     
-    /** The step to take now, filled in the blue of the space bar's update marker. */
-    PRIMARY,
+    /** Gets something new, which is an offer: filled in a pale mint. */
+    INSTALL(R.drawable.ic_action_download),
     
-    /** A further necessary step, with a blue outline. */
-    SECONDARY,
+    /** Gets something newer, the step to take now: filled in the blue of the space bar's update marker. */
+    UPDATE(R.drawable.ic_action_update),
     
-    /** Possible, but nothing that needs to be done: blue text only. */
-    QUIET,
+    /** Ends something that is running, neutral. */
+    CANCEL(R.drawable.ic_action_cancel),
     
-    /** Ends something that is running, with a neutral outline. */
-    CANCEL,
-    
-    /** Deletes something: small red text. */
-    REMOVE;
+    /** Opens the menu with the less important actions, neutral. */
+    MENU(R.drawable.ic_action_more);
     
     /**
-     * Gives a button the look of this role. It may be called again with another role.
+     * Gives a round button the look and the icon of this role. It may be called again with another role.
      *
-     * @param button a button with the outlined style, which has no shadow
+     * @param button a button with one of the icon button styles
+     * @param description what it does, for screen readers and as a tooltip
+     * @param icon the icon if it is not the usual one of this role
      */
-    fun applyTo(button: MaterialButton) {
-        val context = button.context
-        val onSurface = MaterialColors.getColor(button, MaterialR.attr.colorOnSurface)
-        val text = when (this) {
-            PRIMARY -> context.getColor(R.color.space_update_text)
-            SECONDARY, QUIET -> context.getColor(R.color.link_text)
-            CANCEL -> onSurface
-            REMOVE -> context.getColor(R.color.suggestion_blacklist_confirm_text)
+    fun applyTo(button: MaterialButton, description: String, icon: Int = usualIcon) {
+        val content = contentColor(button)
+        val fill = when (this) {
+            INSTALL -> button.context.getColor(R.color.install_background)
+            UPDATE -> button.context.getColor(R.color.space_update_background)
+            CANCEL, MENU -> Color.TRANSPARENT
         }
-        val fill = if (this == PRIMARY) context.getColor(R.color.space_update_background) else Color.TRANSPARENT
-        val disabledFill = if (this == PRIMARY) withAlpha(onSurface, 0.12f) else Color.TRANSPARENT
-        val outlined = this == SECONDARY || this == CANCEL
-        button.setTextColor(states(text, withAlpha(onSurface, 0.38f)))
+        val disabledFill = if (fill == Color.TRANSPARENT) fill else withAlpha(onSurface(button), 0.12f)
+        button.setIconResource(icon)
+        button.iconTint = states(content, withAlpha(onSurface(button), 0.38f))
         button.backgroundTintList = states(fill, disabledFill)
-        button.strokeColor = states(text, withAlpha(onSurface, 0.12f))
-        button.strokeWidth = if (outlined) maxOf(1, button.resources.displayMetrics.density.toInt()) else 0
-        button.rippleColor = ColorStateList.valueOf(withAlpha(text, 0.16f))
-        val padding = ((if (this == PRIMARY || outlined) 16 else 12) * button.resources.displayMetrics.density).toInt()
-        // The red text ends where the lines below it end.
-        button.setPaddingRelative(padding, button.paddingTop, if (this == REMOVE) 0 else padding, button.paddingBottom)
-        if (this == REMOVE) {
-            button.textSize = 13f
-            val touchSize = (48 * button.resources.displayMetrics.density).toInt()
-            button.minWidth = touchSize
-            button.minimumWidth = touchSize
-        }
+        button.rippleColor = ColorStateList.valueOf(withAlpha(content, 0.16f))
+        button.contentDescription = description
+        TooltipCompat.setTooltipText(button, description)
     }
+    
+    private fun contentColor(button: MaterialButton): Int = when (this) {
+        INSTALL -> button.context.getColor(R.color.install_icon)
+        UPDATE -> button.context.getColor(R.color.space_update_text)
+        CANCEL, MENU -> MaterialColors.getColor(button, MaterialR.attr.colorOnSurfaceVariant)
+    }
+    
+    private fun onSurface(button: MaterialButton): Int = MaterialColors.getColor(button, MaterialR.attr.colorOnSurface)
     
     private fun withAlpha(color: Int, alpha: Float): Int = ColorUtils.setAlphaComponent(color, (alpha * 255).toInt())
     

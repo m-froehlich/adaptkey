@@ -791,6 +791,12 @@ its note lives under Older Rounds). Never read this section in full - locate per
   (100, 1.6.35) was device-confirmed 2026-12-29. Watch for first names and slang being corrected.
   Plan `plain-noun-noise-purge.md`.
 
+- **D-710 [Compact Pack Rows] - IMPLEMENTED (1.6.45), not yet device-confirmed:** `ButtonRole` has INSTALL and UPDATE instead of PRIMARY and
+  styles the round buttons, `ActionMenu` is the menu behind the three dots, `BridgeUi.showProgress` fills the bar,
+  `BrowserDownloads` turns the button into the import after a download without a bridge. `LanguagePacksActivity`
+  groups its rows, `activity_tier3_model.xml` follows the same pattern. 2 new strings x 33 locales; `d280_status_not_installed`, `c06_model_download` and `c06_model_import` are gone. Tests:
+  `BridgeRoboTest`, `LanguageRemovalRoboTest`, `Tier3ModelStatusRoboTest`, helpers in `PackRows.kt`. Spec §30.
+
 - **D-701 [Download Card and Button Roles] - RESOLVED (1.6.33), device-confirmed 2026-12-29:** `view_bridge_info.xml` is the card shown
   with an installed bridge, `BridgeUi.updateCards` chooses between it and `view_bridge_hint.xml`. `ButtonRole` gives the buttons of
   `LanguagePacksActivity` and `Tier3ModelActivity` their look. "Get" is now "Get with <app>", an update "Update". Removing the model asks first.

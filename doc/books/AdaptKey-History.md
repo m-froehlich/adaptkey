@@ -36999,3 +36999,18 @@ die regelmäßige Pflege als eigenes Merkmal im Ledger.
 **Umsetzung:** Rund 31.700 Wörter sind entfernt: Seitencode und vor allem abgeschnittene Fremdwörter wie "rgensen". 28 Pakete und das eingebaute Englisch haben
 neue Versionen. Pflegerunden stehen in `maintenance.tsv`, daraus folgen vier Stufen im Ledger; ein Test hält beides zusammen. Einzelheiten in
 `AdaptKey-Dictionary.md`.
+
+## §730 - D-710: Kompakte Zeilen für Sprachpakete und Mini-LLM (1.6.43 bis 1.6.45)
+
+**Anlass (Nutzer, 2026-12-30):** Die gefüllten Buttons "Mit Fetchling laden" waren "viel zu dominant", in jeder Zeile einer.
+
+**Entscheidungen des Nutzers, nach Mocks:** Runde Symbole statt Buttons mit Text, Nebenaktionen hinter drei Punkten, Gruppen "Installiert" und
+"Verfügbar". Blau für Update wie auf der Leertaste, blasses Mint für Installieren; das Grün der Leertaste für "installiert" wäre dafür falsch. Im
+Menü eine Datei mit Plus für den Import, Entfernen ganz in Rot.
+
+**Ersetzt aus D-701:** die Rollen PRIMARY und REMOVE. Entfernen steht nicht mehr in der Zeile, sondern im Menü.
+
+**Nachbesserung nach dem Gerätetest (1.6.44):** Die getönte Zeile der vorgeschlagenen Sprache rückte ihre Buttons ein; jetzt steht die Tönung über
+und alles liegt untereinander. Ohne Fetchling waren noch die alten, "klobigen" Buttons da. Nun gibt es auch dort nur einen runden, der nach dem
+Herunterladen im Browser zum Import wird (`BrowserDownloads`). Seit 1.6.45 trägt er
+dort auch bei einem Update den Download-Pfeil des Menüs statt des Kreispfeils, weil ein Tipp nur den Browser öffnet (Wunsch des Nutzers).

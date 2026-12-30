@@ -222,8 +222,6 @@
     <string name="c06_model_intro">3-ojo lygio mini-LLM (C-06) yra pasirinktinis. Modelis (~378 MB, Qwen3 GGUF) nėra įtrauktas į programą. Atsisiųskite jį vieną kartą ir importuokite - po to programa ir toliau veikia visiškai be interneto. Modelis užima apie 0,5 GB atminties, kol klaviatūra veikia.</string>
     <string name="c06_model_present">Modelis įdiegtas.</string>
     <string name="c06_model_absent">Modelis neįdiegtas. 3 lygis neaktyvus; klaviatūra veikia kaip įprasta.</string>
-    <string name="c06_model_download">1. Atsisiųsti modelį (naršyklėje)</string>
-    <string name="c06_model_import">2. Importuoti atsisiųstą failą</string>
     <string name="c06_model_importing">Importuojamas modelis …</string>
     <string name="c06_model_imported">Modelis importuotas.</string>
     <string name="c06_model_import_failed">Importuoti nepavyko.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Kalbų paketai</string>
     <string name="d280_intro">Papildomos kalbos yra neprivalomi atsisiuntimai (kiekvienos žodynas neįtrauktas į programą, kad ji išliktų maža) - atsisiųskite failą vieną kartą naršyklėje, o tada importuokite čia. Po to jis veikia visiškai neprisijungęs, kaip ir viskas kita šioje programoje.</string>
     <string name="d280_status_installed">Įdiegta: %1$d</string>
-    <string name="d280_status_update_available">Yra naujinys: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Naujinys: %1$d → %2$d</string>
     <string name="d594_space_update_label">Yra naujinys</string>
-    <string name="d280_status_not_installed">Neįdiegta.</string>
-    <string name="d280_download">1. Atsisiųsti (naršyklėje)</string>
-    <string name="d280_import">2. Importuoti atsisiųstą failą</string>
+    <string name="d280_download">Atsisiųsti (naršyklėje)</string>
+    <string name="d280_import">Importuoti atsisiųstą failą</string>
     <string name="d280_remove">Pašalinti</string>
     <string name="d280_builtin">Integruota</string>
     <string name="d280_remove_confirm_title">Pašalinti %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Atnaujinti</string>
     <string name="d701_info_title">„AdaptKey“ lieka neprisijungusi</string>
     <string name="d701_info">„%1$s“ tik atsiunčia prašomą failą ir jį perduoda. Ką rašote, ji niekada nesužino.</string>
+    <string name="d710_installed">Įdiegtos</string>
+    <string name="d710_available">Galimos</string>
 </resources>
 

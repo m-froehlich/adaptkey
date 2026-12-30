@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Tier-3 mini-LLM (C-06) istəyə bağlıdır. Model (~378 MB, Qwen3 GGUF) tətbiqə daxil deyil. Bir dəfə yükləyin və sonra idxal edin - bundan sonra tətbiq tam oflayn işləyir. Model klaviatura işləyən zaman təxminən 0.5 GB yaddaş tutur.</string>
     <string name="c06_model_present">Model quraşdırılıb.</string>
     <string name="c06_model_absent">Model quraşdırılmayıb. Səviyyə 3 qeyri-aktivdir; klaviatura həmişəki kimi işləyir.</string>
-    <string name="c06_model_download">1. Modeli yüklə (brauzerdə)</string>
-    <string name="c06_model_import">2. Yüklənmiş faylı idxal et</string>
     <string name="c06_model_importing">Model idxal olunur …</string>
     <string name="c06_model_imported">Model idxal olundu.</string>
     <string name="c06_model_import_failed">İdxal alınmadı.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Dil paketləri</string>
     <string name="d280_intro">Əlavə dillər könüllü yükləmədir (hər birinin lüğəti tətbiqə daxil deyil, ona görə tətbiq kiçik qalır) - faylı brauzerdə bir dəfə yükləyin, sonra burada idxal edin. Bundan sonra bu tətbiqdəki hər şey kimi tamamilə oflayn işləyir.</string>
     <string name="d280_status_installed">Quraşdırılıb: %1$d</string>
-    <string name="d280_status_update_available">Yeniləmə mövcuddur: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Yeniləmə: %1$d → %2$d</string>
     <string name="d594_space_update_label">Yeniləmə mövcuddur</string>
-    <string name="d280_status_not_installed">Quraşdırılmayıb.</string>
-    <string name="d280_download">1. Yüklə (brauzerdə)</string>
-    <string name="d280_import">2. Yüklənmiş faylı idxal et</string>
+    <string name="d280_download">Yüklə (brauzerdə)</string>
+    <string name="d280_import">Yüklənmiş faylı idxal et</string>
     <string name="d280_remove">Sil</string>
     <string name="d280_builtin">Daxili</string>
     <string name="d280_remove_confirm_title">%1$s silinsin?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Yenilə</string>
     <string name="d701_info_title">AdaptKey oflayn qalır</string>
     <string name="d701_info">%1$s yalnız istənilən faylı gətirir və ötürür. Nə yazdığınızı heç vaxt bilmir.</string>
+    <string name="d710_installed">Quraşdırılanlar</string>
+    <string name="d710_available">Mövcud olanlar</string>
 </resources>
 

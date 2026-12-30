@@ -248,8 +248,6 @@
     <string name="c06_model_intro">Mini LLM stopnje 3 (C-06) je neobvezen. Model (približno 378 MB, Qwen3 GGUF) ni priložen aplikaciji. Enkrat ga prenesite in nato uvozite; aplikacija potem še naprej deluje povsem brez povezave. Model med delovanjem tipkovnice zasede približno 0,5 GB pomnilnika.</string>
     <string name="c06_model_present">Model je nameščen.</string>
     <string name="c06_model_absent">Model ni nameščen. Stopnja 3 ni dejavna; tipkovnica deluje kot običajno.</string>
-    <string name="c06_model_download">1. Prenesi model (v brskalniku)</string>
-    <string name="c06_model_import">2. Uvozi preneseno datoteko</string>
     <string name="c06_model_importing">Uvažanje modela …</string>
     <string name="c06_model_imported">Model je uvožen.</string>
     <string name="c06_model_import_failed">Uvoz ni uspel.</string>
@@ -273,11 +271,10 @@
     <string name="d280_title">Jezikovni paketi</string>
     <string name="d280_intro">Dodatni jeziki so neobvezni prenosi (njihovi slovarji niso priloženi, da aplikacija ostane majhna). Datoteko enkrat prenesite v brskalniku in jo nato uvozite tukaj. Potem vse deluje povsem brez povezave, kot vse drugo v tej aplikaciji.</string>
     <string name="d280_status_installed">Nameščeno: %1$d</string>
-    <string name="d280_status_update_available">Na voljo je posodobitev: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Posodobitev: %1$d → %2$d</string>
     <string name="d594_space_update_label">Na voljo je posodobitev</string>
-    <string name="d280_status_not_installed">Ni nameščeno.</string>
-    <string name="d280_download">1. Prenesi (v brskalniku)</string>
-    <string name="d280_import">2. Uvozi preneseno datoteko</string>
+    <string name="d280_download">Prenesi (v brskalniku)</string>
+    <string name="d280_import">Uvozi preneseno datoteko</string>
     <string name="d280_remove">Odstrani</string>
     <string name="d280_builtin">Vgrajeno</string>
     <string name="d280_remove_confirm_title">Odstranim %1$s?</string>
@@ -574,4 +571,6 @@
     <string name="d701_update">Posodobi</string>
     <string name="d701_info_title">AdaptKey ostane brez povezave</string>
     <string name="d701_info">%1$s samo prenese zahtevano datoteko in jo preda naprej. Nikoli ne izve, kaj tipkate.</string>
+    <string name="d710_installed">Nameščeno</string>
+    <string name="d710_available">Na voljo</string>
 </resources>

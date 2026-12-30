@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Tier-3 мини-ЛЛМ (C-06) није обавезан. Модел (~378 MB, Qwen3 GGUF) није укључен у апликацију. Преузмите га једном и затим га увезите - после тога апликација и даље ради потпуно офлајн. Модел заузима око 0,5 GB меморије док тастатура ради.</string>
     <string name="c06_model_present">Модел инсталиран.</string>
     <string name="c06_model_absent">Нема инсталираног модела. Ниво 3 је неактиван; тастатура ради као и обично.</string>
-    <string name="c06_model_download">1. Преузми модел (у прегледачу)</string>
-    <string name="c06_model_import">2. Увези преузету датотеку</string>
     <string name="c06_model_importing">Увоз модела …</string>
     <string name="c06_model_imported">Модел увезен.</string>
     <string name="c06_model_import_failed">Увоз није успео.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Језички пакети</string>
     <string name="d280_intro">Додатни језици необавезна су преузимања (речник сваког од њих није укључен у апликацију да би остала мала) - преузмите датотеку једном у прегледачу, а затим је овде увезите. После ради потпуно ван мреже, као и све остало у овој апликацији.</string>
     <string name="d280_status_installed">Инсталирано: %1$d</string>
-    <string name="d280_status_update_available">Доступно је ажурирање: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Ажурирање: %1$d → %2$d</string>
     <string name="d594_space_update_label">Доступно је ажурирање</string>
-    <string name="d280_status_not_installed">Није инсталирано.</string>
-    <string name="d280_download">1. Преузми (у прегледачу)</string>
-    <string name="d280_import">2. Увези преузету датотеку</string>
+    <string name="d280_download">Преузми (у прегледачу)</string>
+    <string name="d280_import">Увези преузету датотеку</string>
     <string name="d280_remove">Уклони</string>
     <string name="d280_builtin">Уграђено</string>
     <string name="d280_remove_confirm_title">Уклонити %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Ажурирај</string>
     <string name="d701_info_title">AdaptKey остаје ван мреже</string>
     <string name="d701_info">%1$s само преузима тражену датотеку и прослеђује је. Никада не сазнаје шта куцаш.</string>
+    <string name="d710_installed">Инсталирано</string>
+    <string name="d710_available">Доступно</string>
 </resources>
 

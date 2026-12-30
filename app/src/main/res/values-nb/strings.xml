@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Tier-3 mini-LLM (C-06) er valgfritt. Modellen (~378 MB, Qwen3 GGUF) følger ikke med i appen. Last den ned én gang og importer den etterpå - da fungerer appen fortsatt helt frakoblet. Modellen bruker rundt 0,5 GB minne mens tastaturet kjører.</string>
     <string name="c06_model_present">Modell installert.</string>
     <string name="c06_model_absent">Ingen modell installert. Nivå 3 er inaktivt; tastaturet fungerer som vanlig.</string>
-    <string name="c06_model_download">1. Last ned modellen (i nettleseren)</string>
-    <string name="c06_model_import">2. Importer den nedlastede filen</string>
     <string name="c06_model_importing">Importerer modellen …</string>
     <string name="c06_model_imported">Modell importert.</string>
     <string name="c06_model_import_failed">Importen mislyktes.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Språkpakker</string>
     <string name="d280_intro">Flere språk er valgfrie nedlastinger (hvert språks ordliste følger ikke med appen, for å holde den liten) - last ned filen én gang i nettleseren, og importer den deretter her. Etterpå fungerer den helt frakoblet, som alt annet i denne appen.</string>
     <string name="d280_status_installed">Installert: %1$d</string>
-    <string name="d280_status_update_available">Oppdatering tilgjengelig: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Oppdatering: %1$d → %2$d</string>
     <string name="d594_space_update_label">Oppdatering tilgjengelig</string>
-    <string name="d280_status_not_installed">Ikke installert.</string>
-    <string name="d280_download">1. Last ned (i nettleseren)</string>
-    <string name="d280_import">2. Importer den nedlastede filen</string>
+    <string name="d280_download">Last ned (i nettleseren)</string>
+    <string name="d280_import">Importer den nedlastede filen</string>
     <string name="d280_remove">Fjern</string>
     <string name="d280_builtin">Innebygd</string>
     <string name="d280_remove_confirm_title">Fjerne %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Oppdater</string>
     <string name="d701_info_title">AdaptKey forblir frakoblet</string>
     <string name="d701_info">%1$s henter bare den ønskede filen og gir den videre. Den får aldri vite hva du skriver.</string>
+    <string name="d710_installed">Installert</string>
+    <string name="d710_available">Tilgjengelig</string>
 </resources>
 

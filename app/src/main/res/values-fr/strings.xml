@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Le mini-LLM de niveau 3 (C-06) est facultatif. Le modèle (~378 MB, GGUF Qwen3) n\'est pas intégré à l\'application. Télécharge-le une fois puis importe-le : ensuite, l\'application continue de fonctionner entièrement hors ligne. Le modèle occupe environ 0,5 Go de mémoire pendant que le clavier fonctionne.</string>
     <string name="c06_model_present">Modèle installé.</string>
     <string name="c06_model_absent">Aucun modèle installé. Le niveau 3 est inactif ; le clavier fonctionne comme d\'habitude.</string>
-    <string name="c06_model_download">1. Télécharger le modèle (dans le navigateur)</string>
-    <string name="c06_model_import">2. Importer le fichier téléchargé</string>
     <string name="c06_model_importing">Importation du modèle …</string>
     <string name="c06_model_imported">Modèle importé.</string>
     <string name="c06_model_import_failed">Échec de l\'importation.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Packs de langue</string>
     <string name="d280_intro">Les langues supplémentaires sont des téléchargements facultatifs (le dictionnaire de chacune n\'est pas inclus dans l\'application, pour la garder légère) - téléchargez le fichier une fois dans le navigateur, puis importez-le ici. Ensuite, tout fonctionne entièrement hors ligne, comme le reste de cette application.</string>
     <string name="d280_status_installed">Installée : %1$d</string>
-    <string name="d280_status_update_available">Mise à jour disponible : %1$d → %2$d</string>
+    <string name="d280_status_update_available">Mise à jour : %1$d → %2$d</string>
     <string name="d594_space_update_label">Mise à jour disponible</string>
-    <string name="d280_status_not_installed">Non installée.</string>
-    <string name="d280_download">1. Télécharger (dans le navigateur)</string>
-    <string name="d280_import">2. Importer le fichier téléchargé</string>
+    <string name="d280_download">Télécharger (dans le navigateur)</string>
+    <string name="d280_import">Importer le fichier téléchargé</string>
     <string name="d280_remove">Supprimer</string>
     <string name="d280_builtin">Intégrée</string>
     <string name="d280_remove_confirm_title">Supprimer %1$s ?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Mettre à jour</string>
     <string name="d701_info_title">AdaptKey reste hors ligne</string>
     <string name="d701_info">%1$s récupère uniquement le fichier demandé et le transmet. Ce que vous tapez ne lui parvient jamais.</string>
+    <string name="d710_installed">Installées</string>
+    <string name="d710_available">Disponibles</string>
 </resources>
 

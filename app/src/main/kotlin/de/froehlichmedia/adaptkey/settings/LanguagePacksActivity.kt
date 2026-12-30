@@ -14,6 +14,7 @@ import android.text.style.ForegroundColorSpan
 import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
@@ -25,7 +26,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.chip.ChipGroup
+import com.google.android.material.color.MaterialColors
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.backup.BackupExporter
 import de.froehlichmedia.adaptkey.backup.BackupJsonCodec
@@ -80,9 +81,10 @@ class LanguagePacksActivity : SettingsScreenActivity() {
     private var bridgeName: String? = null
     private val bridgeObserver = { onBridgeChanged() }
     
-    /** The state of the bridge the rows were built for, and the view in them that shows the progress. */
+    /** The state of the bridge the rows were built for, and the views in them that show the progress. */
     private var shownState: Pair<BridgeDownload.Job?, BridgeDownload.Phase?> = null to null
     private var progressView: TextView? = null
+    private var progressBar: ProgressBar? = null
     
     /**
      * D-385-followup: the language named by [EXTRA_HIGHLIGHT_LANGUAGE_CODE] on the launching [Intent], if
@@ -127,9 +129,9 @@ class LanguagePacksActivity : SettingsScreenActivity() {
             val navBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
             val gestures = insets.getInsets(WindowInsetsCompat.Type.systemGestures())
             v.setPadding(
+                v.paddingLeft,
                 basePadding,
-                basePadding,
-                basePadding,
+                v.paddingRight,
                 basePadding + maxOf(navBars.bottom, gestures.bottom)
             )
             insets
@@ -167,26 +169,50 @@ class LanguagePacksActivity : SettingsScreenActivity() {
     /**
      * D-454: English (always built-in, never in [LanguagePackCatalog.ENTRIES]) is folded into the same
      * sorted list as every downloadable pack rather than described separately above it - see
-     * [buildBuiltInRow]. Sort order: available-for-typing-right-now (English, or an installed pack) before
-     * everything else, each half then alphabetical by [Language.endonym] via a locale-independent
-     * [Collator] (this list mixes many languages/scripts at once, so no single language's own collation
-     * rules would be more "correct" here than any other's).
+     * [buildBuiltInRow].
+     *
+     * D-710: the languages available for typing right now (English, or an installed pack) stand below a heading
+     * of their own, those with an update first, all others below a second one. Within that the order is
+     * alphabetical by [Language.endonym] via a locale-independent [Collator] (this list mixes many
+     * languages/scripts at once, so no single language's own collation rules would be more "correct" here than
+     * any other's).
      */
     private fun rebuild() {
         container.removeAllViews()
         progressView = null
+        progressBar = null
         val installed = InstalledLanguagesStore.load(this)
-        val collator = Collator.getInstance()
         val entries = (LanguagePackCatalog.ENTRIES.map { it.language to it } + (Language.ENGLISH to null))
             .sortedWith(
                 compareByDescending<Pair<Language, LanguagePackCatalog.Entry?>> { (language, entry) ->
-                    entry == null || language in installed
-                }.thenBy(collator) { (language, _) -> language.endonym }
+                    entry != null && language in installed && isBehind(entry)
+                }.thenBy(Collator.getInstance()) { (language, _) -> language.endonym }
             )
+        val (present, others) = entries.partition { (language, entry) -> entry == null || language in installed }
+        addSection(R.string.d710_installed, present, true)
+        addSection(R.string.d710_available, others, false)
+    }
+    
+    private fun addSection(title: Int, entries: List<Pair<Language, LanguagePackCatalog.Entry?>>, installed: Boolean) {
+        if (entries.isEmpty()) {
+            return
+        }
+        container.addView(TextView(this).apply {
+            setText(title)
+            setTypeface(typeface, Typeface.BOLD)
+            setTextColor(MaterialColors.getColor(container, com.google.android.material.R.attr.colorOnSurfaceVariant))
+            setPadding(0, dp(24), 0, 0)
+            ViewCompat.setAccessibilityHeading(this, true)
+        })
         for ((language, entry) in entries) {
-            container.addView(if (entry == null) buildBuiltInRow(language) else buildRow(entry, language in installed))
+            container.addView(if (entry == null) buildBuiltInRow(language) else buildRow(entry, installed))
         }
     }
+    
+    /** D-679: whether the download would bring something newer than the installed pack. */
+    private fun isBehind(entry: LanguagePackCatalog.Entry): Boolean =
+        InstalledLanguagesStore.installedVersion(this, entry.language) < entry.version ||
+            InstalledLanguagesStore.installedDataLevel(this, entry.language) < entry.dataLevel
     
     /**
      * D-598: the UI locale the row labels localize into - the app's own resolved locale (this app is
@@ -196,98 +222,51 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         resources.configuration.locales.get(0) ?: Locale.getDefault()
     
     /**
-     * D-454: the built-in English row - same heading + status-line treatment as [buildRow], and
-     * since the device round's user call (2026-11-28: "beides müsste trotzdem verfügbar sein")
-     * also the same right-aligned availability view as every pack row: the bundled English
-     * dictionary's own content version
-     * (`de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION`) and its
-     * ledger quality ([LanguagePackCatalog.BUNDLED_ENGLISH_QUALITY]). The version is NOT an update
+     * D-454: the built-in English row - the same heading and status line as [buildRow], with the bundled
+     * dictionary's ledger quality ([LanguagePackCatalog.BUNDLED_ENGLISH_QUALITY]). The version is
+     * `de.froehlichmedia.adaptkey.dictionary.DictionaryLoader.BUNDLED_DICTIONARY_VERSION`; it is NOT an update
      * offer - English ships inside the APK and its content version moves with app releases only.
-     * D-701: the former disabled "built-in" button is gone; it only repeated the status line.
+     * There is nothing to do for it, so it has neither a button nor a menu (D-701, D-710).
      */
-    private fun buildBuiltInRow(language: Language): View {
-        val row = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
-                topMargin = dp(16)
-            }
-        }
-        row.addView(TextView(this).apply {
-            text = "${flagFor(language)} ${LanguagePackRowLabels.headingText(language, displayLocale())}"
-            setTypeface(typeface, Typeface.BOLD)
-        })
-        row.addView(buildStatusRow(
-            getString(R.string.d280_builtin),
-            rightText = LanguagePackRowLabels.availabilityText(
-                DictionaryLoader.BUNDLED_DICTIONARY_VERSION,
-                LanguagePackCatalog.BUNDLED_ENGLISH_QUALITY
-            ),
-            // D-600: English's base-notice state lives in the constant (never an install, never a
-            // toast) - the dezent label renders exactly like every pack row's.
-            baseLabel = if (LanguagePackCatalog.BUNDLED_ENGLISH_CORE_MISSING.isNotEmpty()) {
-                getString(R.string.d602_pack_base_label)
-            } else null
-        ))
-        return row
+    private fun buildBuiltInRow(language: Language): View = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER_VERTICAL
+        minimumHeight = dp(48)
+        layoutParams = rowParams()
+        addView(buildHeading(language))
+        val availability = LanguagePackRowLabels.availabilityText(DictionaryLoader.BUNDLED_DICTIONARY_VERSION, LanguagePackCatalog.BUNDLED_ENGLISH_QUALITY)
+        addView(buildStatusLine("${getString(R.string.d280_builtin)} · $availability", 0, LanguagePackCatalog.BUNDLED_ENGLISH_CORE_MISSING.isNotEmpty()))
+    }
+    
+    private fun rowParams() = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+        topMargin = dp(8)
+    }
+    
+    private fun buildHeading(language: Language) = TextView(this).apply {
+        text = "${flagFor(language)} ${LanguagePackRowLabels.headingText(language, displayLocale())}"
+        setTypeface(typeface, Typeface.BOLD)
     }
     
     /**
-     * D-598: the two-part status line shared by both row kinds - the install state on the left
-     * (weight 1, the update info lives here per the user call), the availability view
-     * ([LanguagePackRowLabels.availabilityText]: available version + quality of the *available*
-     * pack, straight from the catalog, shown for every catalog language regardless of install
-     * state) on the right. [rightText] null drops the right column (English's row).
+     * The status line of a row, a single one since D-710.
      *
-     * D-600: [baseLabel] non-null renders the dezent base-quality rating as a coloured SUFFIX of
-     * the availability view itself - `v56 · Q12 (Basis)`, one TextView whose availability text
-     * keeps the plain colour while the parenthesized localized short word takes the muted
-     * bronze-amber [R.color.pack_base_label] via a [ForegroundColorSpan]. Device call (2026-11-28,
-     * §589): the original placement between the two columns read "Basis v3 · Q12", and the rating
-     * groups better with the Q value it explains. Deliberately a coloured TEXT, never a full fill
-     * (the full fill, now blue, stays the space-update-marker's own "update pending" signal, D-594).
-     * The caller decides from the catalog's coreMissing data whether the label belongs; this
-     * helper only renders.
+     * @param status the text
+     * @param updateLength how many characters at its start tell of an update and are blue like the button for it
+     * @param base D-600: whether to append the dezent base-quality label, because the pack still misses a core
+     *        class the German reference has booked. It takes the muted bronze-amber [R.color.pack_base_label],
+     *        deliberately as a coloured text and never as a fill: it is an information, not an action.
      */
-    private fun buildStatusRow(leftText: String, rightText: String?, baseLabel: String? = null): View {
-        val row = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            )
+    private fun buildStatusLine(status: String, updateLength: Int, base: Boolean) = TextView(this).apply {
+        val styled = SpannableStringBuilder(status)
+        if (updateLength > 0) {
+            styled.setSpan(ForegroundColorSpan(getColor(R.color.link_text)), 0, updateLength, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
         }
-        row.addView(TextView(this).apply {
-            text = leftText
-            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-        })
-        if (rightText != null || baseLabel != null) {
-            row.addView(TextView(this).apply {
-                val styled = SpannableStringBuilder()
-                if (rightText != null) {
-                    styled.append(rightText)
-                }
-                if (baseLabel != null) {
-                    val start = styled.length
-                    styled.append(" (")
-                    styled.append(baseLabel)
-                    styled.append(")")
-                    styled.setSpan(
-                        ForegroundColorSpan(
-                            ContextCompat.getColor(this@LanguagePacksActivity, R.color.pack_base_label)
-                        ),
-                        start,
-                        styled.length,
-                        Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-                    )
-                }
-                text = styled
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-            })
+        if (base) {
+            val start = styled.length
+            styled.append(" (").append(getString(R.string.d602_pack_base_label)).append(")")
+            styled.setSpan(ForegroundColorSpan(getColor(R.color.pack_base_label)), start, styled.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
         }
-        return row
+        text = styled
     }
     
     /**
@@ -299,108 +278,117 @@ class LanguagePacksActivity : SettingsScreenActivity() {
      */
     private fun flagFor(language: Language): String = LANGUAGE_FLAGS[language].orEmpty()
     
-    private fun button(label: String, role: ButtonRole, enabled: Boolean, onClick: () -> Unit) =
-        MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-            text = label
+    private fun iconButton(role: ButtonRole, description: String, enabled: Boolean, icon: Int? = null, onClick: (View) -> Unit) =
+        MaterialButton(this, null, com.google.android.material.R.attr.materialIconButtonStyle).apply {
+            if (icon == null) role.applyTo(this, description) else role.applyTo(this, description, icon)
             isEnabled = enabled
-            role.applyTo(this)
-            setOnClickListener { onClick() }
+            setOnClickListener(onClick)
         }
     
     /**
-     * D-307/D-308: a language pack row shows three status texts - not installed, installed and current, or
-     * installed with a newer [LanguagePackCatalog.Entry.version] than what
-     * [InstalledLanguagesStore.installedVersion] recorded (a lightweight, no-download-needed hint; only
-     * moves when this app itself is updated, see that property's own KDoc). Download+Import are always
-     * shown regardless of that hint - D-308's own point is that the *authoritative* version lives inside
-     * the archive itself, not in this app's compiled-in catalog, so a manual re-check must always be
-     * possible even when the hint says "current" (e.g. a community contributor revised the hosted pack
-     * without a matching app release).
+     * D-307/D-308: the row of a language pack tells whether it is installed and current, or installed with a
+     * newer [LanguagePackCatalog.Entry.version] than what [InstalledLanguagesStore.installedVersion] recorded
+     * (a lightweight, no-download-needed hint; only moves when this app itself is updated, see that property's
+     * own KDoc). Importing a file is always possible regardless of that hint - D-308's own point is that the
+     * *authoritative* version lives inside the archive itself, not in this app's compiled-in catalog, so a
+     * manual re-check must always be possible even when the hint says "current" (e.g. a community contributor
+     * revised the hosted pack without a matching app release).
      * 
      * D-334: the hint is additionally suppressed when [InstalledLanguagesStore.suppressedCatalogVersion]
      * matches or exceeds the catalog's own version - the user already attempted an import that turned out
      * to be already current (the hosted archive was stale), and the hint must not reappear until a future
      * app release raises the catalog version past what was dismissed.
+     *
+     * D-710: on the right, a round button installs or updates, and the three dots hide what is needed less
+     * often. Without a bridge, that button opens the download in the browser, and afterwards it imports the
+     * file, which the status line then names as the next step. The menu always has both steps.
      */
     private fun buildRow(entry: LanguagePackCatalog.Entry, installed: Boolean): View {
-        val updateAvailable = installed && InstalledLanguagesStore.updateAvailable(this, entry.language)
+        val language = entry.language
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
-                topMargin = dp(16)
-            }
+            layoutParams = rowParams()
             // D-385-followup: the one row named by highlightLanguage (the setup wizard's own top device-locale
             // suggestion, see EXTRA_HIGHLIGHT_LANGUAGE_CODE) gets its own background tint and inner padding
             // so it visually stands out from the plain alphabetical list around it, plus is captured for the
             // caller's own post-layout scroll-to.
-            if (entry.language == highlightLanguage) {
+            if (language == highlightLanguage) {
                 setBackgroundColor(ContextCompat.getColor(this@LanguagePacksActivity, R.color.language_pack_suggested_background))
                 setPadding(dp(12), dp(8), dp(12), dp(8))
+                // D-710: the tint reaches beyond the other rows, so that the contents stay in line with theirs.
+                (layoutParams as LinearLayout.LayoutParams).setMargins(-dp(12), dp(8), -dp(12), 0)
                 highlightedRow = this
             }
         }
-        val job = BridgeDownload.job?.takeIf { it.language == entry.language }
-        val heading = TextView(this).apply {
-            text = "${flagFor(entry.language)} ${LanguagePackRowLabels.headingText(entry.language, displayLocale())}"
-            setTypeface(typeface, Typeface.BOLD)
-        }
-        // D-701: away from the other buttons, so that nobody hits it by accident.
-        row.addView(LinearLayout(this).apply {
-            gravity = Gravity.CENTER_VERTICAL
-            addView(heading, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-            if (installed) {
-                addView(button(getString(R.string.d280_remove), ButtonRole.REMOVE, !busy && job == null) { confirmRemove(entry.language) })
-            }
-        })
-        // D-598: the status line is two-part now - the install state (with the version in it, and the
-        // update info per the user call) on the left, the catalog's available version + quality right-aligned.
-        val status = LanguagePackRowLabels.statusFor(
-            language = entry.language,
-            isInstalled = installed,
-            installedVersion = InstalledLanguagesStore.installedVersion(this, entry.language),
-            updateAvailable = updateAvailable,
-            catalogVersion = entry.version
-        )
-        row.addView(
-            buildStatusRow(
-                getString(status.resId, *status.args.toTypedArray()),
-                rightText = LanguagePackRowLabels.availabilityText(entry.version, entry.quality),
-                // D-600: the dezent base-quality label whenever the pack still misses a core class
-                // the German reference has booked - data straight from the catalog's coreMissing.
-                baseLabel = if (entry.coreMissing.isNotEmpty()) {
-                    getString(R.string.d602_pack_base_label)
-                } else null
-            )
-        )
+        val job = BridgeDownload.job?.takeIf { it.language == language }
         // D-679: nothing gets through a bridge without a checksum, so such a pack keeps the way through the browser.
         val bridge = bridgeName != null && entry.download.sha256 != null
         // D-701: only a row with something to do has a filled button.
         val needed = !installed || isBehind(entry)
-        val buttons = ChipGroup(this)
-        if (job != null) {
-            row.addView(TextView(this).apply {
-                text = BridgeUi.progress(this@LanguagePacksActivity, job)
-                progressView = this
+        val downloaded = !bridge && needed && BrowserDownloads.contains(this, entry.download.url)
+        val texts = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(buildHeading(language))
+            addView(when {
+                job != null -> buildProgress(job)
+                downloaded -> getString(R.string.d280_import).let { buildStatusLine(it, it.length, false) }
+                else -> buildStatus(entry, installed)
             })
-            buttons.addView(button(getString(android.R.string.cancel), ButtonRole.CANCEL, job.phase != BridgeDownload.Phase.INSTALLING) { BridgeDownload.cancel() })
-        } else if (!bridge) {
-            val role = if (needed) ButtonRole.PRIMARY else ButtonRole.QUIET
-            buttons.addView(button(getString(R.string.d280_download), role, !busy) { openDownloadPage(entry.download.url) })
-        } else if (needed) {
-            val label = if (installed) getString(R.string.d701_update) else getString(R.string.d679_get, bridgeName)
-            buttons.addView(button(label, ButtonRole.PRIMARY, !busy) { get(entry) })
         }
-        val importLabel = getString(if (bridge) R.string.d679_import_file else R.string.d280_import)
-        val importRole = if (needed && !bridge) ButtonRole.SECONDARY else ButtonRole.QUIET
-        buttons.addView(button(importLabel, importRole, !busy && job == null) { startImport(entry) })
-        row.addView(buttons)
+        val line = LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(48)
+            addView(texts, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        }
+        row.addView(line)
+        fun describe(action: String) = "$action: ${language.endonym}"
+        if (job != null) {
+            val cancel = describe(getString(android.R.string.cancel))
+            line.addView(iconButton(ButtonRole.CANCEL, cancel, job.phase != BridgeDownload.Phase.INSTALLING) { BridgeDownload.cancel() })
+            return row
+        }
+        val download = { openDownloadPage(entry.download.url) }
+        val import = { startImport(entry) }
+        if (needed) {
+            val role = if (installed) ButtonRole.UPDATE else ButtonRole.INSTALL
+            line.addView(when {
+                downloaded -> iconButton(role, describe(getString(R.string.d280_import)), !busy, R.drawable.ic_action_import) { import() }
+                !bridge -> iconButton(role, describe(getString(R.string.d280_download)), !busy, R.drawable.ic_action_download) { download() }
+                installed -> iconButton(role, describe(getString(R.string.d701_update)), !busy) { get(entry) }
+                else -> iconButton(role, describe(getString(R.string.d679_get, bridgeName)), !busy) { get(entry) }
+            })
+        }
+        val more = describe(getString(androidx.appcompat.R.string.abc_action_menu_overflow_description))
+        line.addView(iconButton(ButtonRole.MENU, more, !busy) { anchor ->
+            val remove = { confirmRemove(language) }
+            ActionMenu.show(anchor, download.takeUnless { bridge }, import, remove.takeIf { installed })
+        })
         return row
     }
     
-    /** D-679: whether the bridge would bring something newer than the installed pack. */
-    private fun isBehind(entry: LanguagePackCatalog.Entry): Boolean =
-        InstalledLanguagesStore.installedVersion(this, entry.language) < entry.version ||
-            InstalledLanguagesStore.installedDataLevel(this, entry.language) < entry.dataLevel
+    private fun buildStatus(entry: LanguagePackCatalog.Entry, installed: Boolean): View {
+        val base = entry.coreMissing.isNotEmpty()
+        if (!installed) {
+            return buildStatusLine(LanguagePackRowLabels.availabilityText(entry.version, entry.quality), 0, base)
+        }
+        val updateAvailable = InstalledLanguagesStore.updateAvailable(this, entry.language)
+        val installedVersion = InstalledLanguagesStore.installedVersion(this, entry.language)
+        val status = LanguagePackRowLabels.statusFor(entry.language, installedVersion, updateAvailable, entry.version)
+        val text = getString(status.resId, *status.args.toTypedArray())
+        return buildStatusLine("$text · ${LanguagePackRowLabels.qualityText(entry.quality)}", if (updateAvailable) text.length else 0, base)
+    }
+    
+    private fun buildProgress(job: BridgeDownload.Job) = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        addView(TextView(context).apply {
+            text = BridgeUi.progress(this@LanguagePacksActivity, job)
+            progressView = this
+        })
+        addView(ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal).apply {
+            BridgeUi.showProgress(this, job)
+            progressBar = this
+        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+    }
     
     private fun get(entry: LanguagePackCatalog.Entry) = BridgeUi.get(this, entry.language) { openDownloadPage(entry.download.url) }
     
@@ -423,6 +411,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         } else if (job != null) {
             // Rebuilding the rows here would swallow taps, as this happens several times a second.
             progressView?.text = BridgeUi.progress(this, job)
+            progressBar?.let { BridgeUi.showProgress(it, job) }
         }
     }
     
@@ -453,6 +442,8 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
         try {
             startActivity(intent)
+            BrowserDownloads.add(this, url)
+            rebuild()
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(this, R.string.d280_no_browser, Toast.LENGTH_LONG).show()
         }
@@ -548,6 +539,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         // D-505: the staged cache copy has served its purpose on every outcome - success, skip, or failure.
         staged.delete()
         if (!result.isFailure) {
+            BrowserDownloads.remove(this, entry.download.url)
             DownloadFileSupport.deleteIfRecentlyCreated(this, uri, DownloadFileSupport.DELETE_MAX_AGE_MILLIS)
         }
         runOnUiThread {
@@ -671,6 +663,7 @@ class LanguagePacksActivity : SettingsScreenActivity() {
         LanguagePackInstaller.clear(LanguagePackStorage.packDir(this), language)
         deleteDatabase(DictionaryLoader.databaseName(language))
         InstalledLanguagesStore.remove(this, language)
+        LanguagePackCatalog.entryFor(language)?.let { BrowserDownloads.remove(this, it.download.url) }
         Toast.makeText(this, R.string.d280_removed, Toast.LENGTH_SHORT).show()
         rebuild()
     }

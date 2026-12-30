@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Tier-3 mini-LLM (C-06) är valfri. Modellen (~378 MB, Qwen3 GGUF) följer inte med i appen. Ladda ner den en gång och importera den därefter - efter det fortsätter appen fungera helt offline. Modellen tar cirka 0,5 GB minne medan tangentbordet kör.</string>
     <string name="c06_model_present">Modell installerad.</string>
     <string name="c06_model_absent">Ingen modell installerad. Nivå 3 är inaktiv; tangentbordet fungerar som vanligt.</string>
-    <string name="c06_model_download">1. Ladda ner modellen (i webbläsaren)</string>
-    <string name="c06_model_import">2. Importera den nedladdade filen</string>
     <string name="c06_model_importing">Importerar modellen …</string>
     <string name="c06_model_imported">Modell importerad.</string>
     <string name="c06_model_import_failed">Importen misslyckades.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Språkpaket</string>
     <string name="d280_intro">Ytterligare språk är valfria nedladdningar (varje språks ordlista ingår inte i appen, för att hålla den liten) - ladda ner filen en gång i webbläsaren och importera den sedan här. Därefter fungerar den helt offline, som allt annat i den här appen.</string>
     <string name="d280_status_installed">Installerat: %1$d</string>
-    <string name="d280_status_update_available">Uppdatering tillgänglig: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Uppdatering: %1$d → %2$d</string>
     <string name="d594_space_update_label">Uppdatering tillgänglig</string>
-    <string name="d280_status_not_installed">Inte installerat.</string>
-    <string name="d280_download">1. Ladda ner (i webbläsaren)</string>
-    <string name="d280_import">2. Importera den nedladdade filen</string>
+    <string name="d280_download">Ladda ner (i webbläsaren)</string>
+    <string name="d280_import">Importera den nedladdade filen</string>
     <string name="d280_remove">Ta bort</string>
     <string name="d280_builtin">Inbyggt</string>
     <string name="d280_remove_confirm_title">Ta bort %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Uppdatera</string>
     <string name="d701_info_title">AdaptKey förblir offline</string>
     <string name="d701_info">%1$s hämtar bara den begärda filen och lämnar den vidare. Den får aldrig veta vad du skriver.</string>
+    <string name="d710_installed">Installerade</string>
+    <string name="d710_available">Tillgängliga</string>
 </resources>
 

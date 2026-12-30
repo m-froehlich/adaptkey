@@ -222,8 +222,6 @@
     <string name="c06_model_intro">El mini-LLM de nivel 3 (C-06) es opcional. El modelo (~378 MB, Qwen3 GGUF) no viene incluido en la app. Descárgalo una vez e impórtalo después: la app sigue funcionando totalmente sin conexión. El modelo ocupa unos 0,5 GB de memoria mientras el teclado está en ejecución.</string>
     <string name="c06_model_present">Modelo instalado.</string>
     <string name="c06_model_absent">No hay ningún modelo instalado. El nivel 3 está inactivo; el teclado funciona como de costumbre.</string>
-    <string name="c06_model_download">1. Descargar el modelo (en el navegador)</string>
-    <string name="c06_model_import">2. Importar el archivo descargado</string>
     <string name="c06_model_importing">Importando el modelo …</string>
     <string name="c06_model_imported">Modelo importado.</string>
     <string name="c06_model_import_failed">Error al importar.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Paquetes de idioma</string>
     <string name="d280_intro">Los idiomas adicionales son descargas opcionales (el diccionario de cada uno no viene incluido en la aplicación, para mantenerla pequeña) - descarga el archivo una vez en el navegador y luego impórtalo aquí. Después funciona totalmente sin conexión, como todo lo demás en esta aplicación.</string>
     <string name="d280_status_installed">Instalado: %1$d</string>
-    <string name="d280_status_update_available">Actualización disponible: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Actualización: %1$d → %2$d</string>
     <string name="d594_space_update_label">Actualización disponible</string>
-    <string name="d280_status_not_installed">No instalado.</string>
-    <string name="d280_download">1. Descargar (en el navegador)</string>
-    <string name="d280_import">2. Importar el archivo descargado</string>
+    <string name="d280_download">Descargar (en el navegador)</string>
+    <string name="d280_import">Importar el archivo descargado</string>
     <string name="d280_remove">Eliminar</string>
     <string name="d280_builtin">Integrado</string>
     <string name="d280_remove_confirm_title">¿Eliminar %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Actualizar</string>
     <string name="d701_info_title">AdaptKey sigue sin conexión</string>
     <string name="d701_info">%1$s solo descarga el archivo solicitado y lo entrega. Nunca sabe lo que escribes.</string>
+    <string name="d710_installed">Instalados</string>
+    <string name="d710_available">Disponibles</string>
 </resources>
 

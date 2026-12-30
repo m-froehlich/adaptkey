@@ -12,6 +12,7 @@ import android.os.Looper
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.dictionary.LanguagePackCatalog
 import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
 import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
@@ -23,6 +24,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowDialog
@@ -55,15 +57,16 @@ class ChecksumWarningRoboTest {
         shadowOf(Looper.getMainLooper()).idle()
         assertFalse(Language.ROMANIAN in InstalledLanguagesStore.load(activity))
         assertFalse(activity.cacheDir.resolve("pack-import.zip").exists())
-        assertTrue(romanianImportButton(activity).isEnabled)
+        assertTrue(romanianMenu(activity).isEnabled)
     }
     
     @Test
     fun aConfirmedPackIsInstalled() {
         val activity = pickPack()
         confirm(waitForDialog())
-        waitUntil { romanianImportButton(activity).isEnabled }
+        waitUntil { romanianMenu(activity).isEnabled }
         assertTrue(Language.ROMANIAN in InstalledLanguagesStore.load(activity))
+        assertFalse(BrowserDownloads.contains(activity, LanguagePackCatalog.entryFor(Language.ROMANIAN)!!.download.url))
         assertEquals(1000, InstalledLanguagesStore.installedVersion(activity, Language.ROMANIAN))
     }
     
@@ -73,21 +76,21 @@ class ChecksumWarningRoboTest {
         waitForDialog().cancel()
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals(emptyList<String>(), Tier3ModelStorage.modelDir(activity).list().orEmpty().toList())
-        assertTrue(activity.findViewById<Button>(R.id.tier3_import).isEnabled)
+        assertTrue(activity.findViewById<Button>(R.id.tier3_menu).isEnabled)
     }
     
     @Test
     fun aConfirmedModelIsInstalled() {
         val activity = pickModel()
         confirm(waitForDialog())
-        waitUntil { activity.findViewById<Button>(R.id.tier3_import).isEnabled }
+        waitUntil { activity.findViewById<Button>(R.id.tier3_menu).isEnabled }
         assertArrayEquals(model, Tier3ModelStorage.modelDir(activity).resolve("model.gguf").readBytes())
     }
     
     @Test
     fun anUnansweredQuestionLeavesNoModelBehind() {
         val controller = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup()
-        pick(controller.get(), controller.get().findViewById(R.id.tier3_import), model)
+        pick(controller.get(), controller.get().findViewById(R.id.tier3_menu), model)
         waitForDialog()
         controller.pause().stop().destroy()
         shadowOf(Looper.getMainLooper()).idle()
@@ -95,27 +98,28 @@ class ChecksumWarningRoboTest {
     }
     
     private fun pickPack(): LanguagePacksActivity {
+        BrowserDownloads.add(RuntimeEnvironment.getApplication(), LanguagePackCatalog.entryFor(Language.ROMANIAN)!!.download.url)
         val activity = Robolectric.buildActivity(LanguagePacksActivity::class.java).setup().get()
-        pick(activity, romanianImportButton(activity), pack)
+        pick(activity, romanianMenu(activity), pack)
         return activity
     }
     
     private fun pickModel(): Tier3ModelActivity {
         val activity = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()
-        pick(activity, activity.findViewById(R.id.tier3_import), model)
+        pick(activity, activity.findViewById(R.id.tier3_menu), model)
         return activity
     }
     
-    private fun pick(activity: AppCompatActivity, button: Button, contents: ByteArray) {
+    private fun pick(activity: AppCompatActivity, menu: Button, contents: ByteArray) {
         val uri = Uri.parse("content://downloads/document/1")
         shadowOf(activity.contentResolver).registerInputStreamSupplier(uri) { ByteArrayInputStream(contents) }
-        button.performClick()
+        menu.choose(activity.getString(R.string.d679_import_file))
         val request = checkNotNull(shadowOf(activity).nextStartedActivityForResult)
         activity.activityResultRegistry.dispatchResult(request.requestCode, Activity.RESULT_OK, Intent().setData(uri))
     }
     
-    private fun romanianImportButton(activity: Activity): Button {
-        return packRow(activity, Language.ROMANIAN).buttons().last()
+    private fun romanianMenu(activity: Activity): Button {
+        return packRow(activity, Language.ROMANIAN).menuButton()!!
     }
     
     private fun waitForDialog(): Dialog {

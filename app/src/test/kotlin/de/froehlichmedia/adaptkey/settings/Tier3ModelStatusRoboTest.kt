@@ -9,7 +9,7 @@ import android.content.res.Configuration
 import android.os.Looper
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
-import android.view.View
+import android.widget.Button
 import android.widget.TextView
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.prediction.LlmStatistics
@@ -101,13 +101,13 @@ class Tier3ModelStatusRoboTest {
         installFakeModel()
         val app = RuntimeEnvironment.getApplication()
         val activity = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()
-        val remove = activity.findViewById<View>(R.id.tier3_remove)
-        remove.performClick()
+        val menu = activity.findViewById<Button>(R.id.tier3_menu)
+        menu.choose(app.getString(R.string.d280_remove))
         assertTrue(Tier3ModelStorage.isModelInstalled(app))
         (ShadowDialog.getLatestDialog() as AlertDialog).getButton(DialogInterface.BUTTON_POSITIVE).performClick()
         shadowOf(Looper.getMainLooper()).idle()
         assertFalse(Tier3ModelStorage.isModelInstalled(app))
-        assertEquals(View.GONE, remove.visibility)
+        assertFalse(app.getString(R.string.d280_remove) in menu.menuTitles())
     }
     
     @Test

@@ -222,8 +222,6 @@
     <string name="c06_model_intro">3. taseme mini-LLM (C-06) on valikuline. Mudel (~378 MB, Qwen3 GGUF) ei ole rakenduses kaasas. Lae see ühe korra alla ja impordi see seejärel - pärast töötab rakendus ikka täielikult võrguühenduseta. Mudel hoiab klaviatuuri töötamisel umbes 0,5 GB mälu.</string>
     <string name="c06_model_present">Mudel installitud.</string>
     <string name="c06_model_absent">Mudelit pole installitud. Tase 3 on passiivne; klaviatuur töötab nagu tavaliselt.</string>
-    <string name="c06_model_download">1. Laadi mudel alla (brauseris)</string>
-    <string name="c06_model_import">2. Impordi allalaaditud fail</string>
     <string name="c06_model_importing">Mudelit imporditakse …</string>
     <string name="c06_model_imported">Mudel imporditud.</string>
     <string name="c06_model_import_failed">Import ebaõnnestus.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Keelepaketid</string>
     <string name="d280_intro">Täiendavad keeled on valikulised allalaadimised (igaühe sõnastik ei ole rakenduses kaasas, et see väiksena püsiks) - laadi fail üks kord brauseris alla ja impordi siin. Pärast seda töötab see täiesti võrguühenduseta, nagu kõik muugi selles rakenduses.</string>
     <string name="d280_status_installed">Installitud: %1$d</string>
-    <string name="d280_status_update_available">Värskendus saadaval: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Värskendus: %1$d → %2$d</string>
     <string name="d594_space_update_label">Värskendus saadaval</string>
-    <string name="d280_status_not_installed">Pole installitud.</string>
-    <string name="d280_download">1. Laadi alla (brauseris)</string>
-    <string name="d280_import">2. Impordi allalaaditud fail</string>
+    <string name="d280_download">Laadi alla (brauseris)</string>
+    <string name="d280_import">Impordi allalaaditud fail</string>
     <string name="d280_remove">Eemalda</string>
     <string name="d280_builtin">Sisseehitatud</string>
     <string name="d280_remove_confirm_title">Kas eemaldada %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Uuenda</string>
     <string name="d701_info_title">AdaptKey jääb võrguühenduseta</string>
     <string name="d701_info">%1$s toob ainult soovitud faili ja annab selle edasi. Mida sa kirjutad, ei saa see kunagi teada.</string>
+    <string name="d710_installed">Installitud</string>
+    <string name="d710_available">Saadaval</string>
 </resources>
 

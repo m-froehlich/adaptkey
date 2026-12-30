@@ -13,11 +13,14 @@ import android.content.pm.ServiceInfo
 import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.children
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import com.google.android.material.button.MaterialButton
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.dictionary.LanguagePackCatalog
 import de.froehlichmedia.adaptkey.download.DownloadSources
@@ -108,7 +111,8 @@ class BridgeRoboTest {
         assertFalse(part.exists())
         // It is up to date now, so there is nothing to get.
         assertNull(button(activity, R.string.d679_get))
-        assertNotNull(button(activity, R.string.d679_import_file))
+        assertNull(button(activity, R.string.d701_update))
+        assertEquals(listOf(R.string.d679_import_file, R.string.d280_remove).map(app::getString), menu(activity)!!.menuTitles())
     }
     
     @Test
@@ -219,28 +223,29 @@ class BridgeRoboTest {
     @Test
     fun theModelPageAsksForTheModel() {
         val activity = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()
-        val button = activity.findViewById<Button>(R.id.tier3_download)
-        assertEquals(label(R.string.d679_get), button.text)
+        val button = activity.findViewById<Button>(R.id.tier3_get)
+        assertEquals(label(R.string.d679_get), button.contentDescription)
         button.performClick()
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals(listOf(DownloadSources.MODEL.url to 0L), bridge.requests)
-        assertEquals(app.getString(android.R.string.cancel), button.text)
-        assertFalse(activity.findViewById<Button>(R.id.tier3_import).isEnabled)
+        assertEquals(app.getString(android.R.string.cancel), button.contentDescription)
+        assertEquals(View.VISIBLE, activity.findViewById<View>(R.id.tier3_progress).visibility)
+        assertEquals(View.GONE, activity.findViewById<View>(R.id.tier3_menu).visibility)
         button.performClick()
-        assertEquals(label(R.string.d679_get), button.text)
+        assertEquals(label(R.string.d679_get), button.contentDescription)
+        assertEquals(listOf(app.getString(R.string.d679_import_file)), activity.findViewById<Button>(R.id.tier3_menu).menuTitles())
     }
     
     @Test
-    fun withoutABridgeEverythingIsAsBefore() {
+    fun withoutABridgeTheBrowserDownloads() {
         shadowOf(app.packageManager).removeService(component)
         val activity = open()
         assertNotNull(button(activity, R.string.d280_download))
-        assertNotNull(button(activity, R.string.d280_import))
+        assertEquals(listOf(R.string.d280_download, R.string.d679_import_file).map(app::getString), menu(activity)!!.menuTitles())
         assertNull(button(activity, R.string.d679_get))
         assertEquals(View.GONE, info(activity).visibility)
         val model = Robolectric.buildActivity(Tier3ModelActivity::class.java).setup().get()
-        assertEquals(app.getString(R.string.c06_model_download), model.findViewById<Button>(R.id.tier3_download).text)
-        assertEquals(View.VISIBLE, model.findViewById<Button>(R.id.tier3_download).visibility)
+        assertEquals(app.getString(R.string.d280_download), model.findViewById<Button>(R.id.tier3_get).contentDescription)
     }
     
     @Test
@@ -290,6 +295,60 @@ class BridgeRoboTest {
         assertEquals(listOf(swahili.url to 0L), bridge.requests)
     }
     
+    /** D-710. */
+    @Test
+    fun installedLanguagesComeFirstAndThoseWithAnUpdateAtTheTop() {
+        InstalledLanguagesStore.add(app, Language.GERMAN, LanguagePackCatalog.entryFor(Language.GERMAN)!!.version, Int.MAX_VALUE)
+        InstalledLanguagesStore.add(app, Language.SWAHILI, 0)
+        val activity = open()
+        val container = activity.findViewById<ViewGroup>(R.id.language_packs_container)
+        val expected = listOf(Language.SWAHILI, Language.GERMAN, Language.ENGLISH).map { packRow(activity, it) }
+        assertEquals(expected, container.children.toList().subList(1, 4))
+        val headings = listOf(0, 4).map { (container.getChildAt(it) as TextView).text.toString() }
+        assertEquals(listOf(R.string.d710_installed, R.string.d710_available).map(app::getString), headings)
+        assertTrue(packRow(activity, Language.ENGLISH).buttons().isEmpty())
+    }
+    
+    @Test
+    fun afterTheBrowserTheButtonImports() {
+        shadowOf(app.packageManager).removeService(component)
+        tap(open(), R.string.d280_download)
+        val activity = open()
+        assertNull(button(activity, R.string.d280_download))
+        tap(activity, R.string.d280_import)
+        assertEquals(Intent.ACTION_OPEN_DOCUMENT, shadowOf(activity).nextStartedActivity.action)
+        assertFalse(BrowserDownloads.contains(app, DownloadSources.MODEL.url))
+        openModelPage().findViewById<Button>(R.id.tier3_get).performClick()
+        val model = openModelPage()
+        val button = model.findViewById<Button>(R.id.tier3_get)
+        assertEquals(app.getString(R.string.d280_import), button.contentDescription)
+        button.performClick()
+        assertEquals(Intent.ACTION_OPEN_DOCUMENT, shadowOf(model).nextStartedActivity.action)
+        // With a bridge, the button takes the short way again.
+        installBridge()
+        assertNotNull(button(open(), R.string.d679_get))
+    }
+    
+    /** The icon tells what the button does: without a bridge, an update begins with a mere download. */
+    @Test
+    fun theIconOfAnUpdateTellsTheNextStep() {
+        InstalledLanguagesStore.add(app, Language.SWAHILI, 0)
+        assertEquals(R.drawable.ic_action_update, icon(button(open(), R.string.d701_update)))
+        shadowOf(app.packageManager).removeService(component)
+        assertEquals(R.drawable.ic_action_download, icon(button(open(), R.string.d280_download)))
+        BrowserDownloads.add(app, swahili.url)
+        assertEquals(R.drawable.ic_action_import, icon(button(open(), R.string.d280_import)))
+    }
+    
+    private fun icon(button: Button?): Int = shadowOf((button as MaterialButton).icon).createdFromResId
+    
+    @Test
+    fun aFileIsImportedFromTheMenu() {
+        val activity = open()
+        menu(activity)!!.choose(app.getString(R.string.d679_import_file))
+        assertEquals(Intent.ACTION_OPEN_DOCUMENT, shadowOf(activity).nextStartedActivity.action)
+    }
+    
     @Test
     fun installingABridgeRemovesTheCard() {
         shadowOf(app.packageManager).removeService(component)
@@ -332,8 +391,11 @@ class BridgeRoboTest {
     
     /** The button with this text in the row for Swahili. */
     private fun button(activity: Activity, text: Int): Button? {
-        return packRow(activity, Language.SWAHILI).buttons().find { it.text.toString() == label(text) }
+        return packRow(activity, Language.SWAHILI).buttons().find { it.does(label(text)) }
     }
+    
+    /** The button with the three dots in the row for Swahili. */
+    private fun menu(activity: Activity): Button? = packRow(activity, Language.SWAHILI).menuButton()
     
     private fun tap(activity: Activity, text: Int) {
         assertTrue(button(activity, text)!!.performClick())

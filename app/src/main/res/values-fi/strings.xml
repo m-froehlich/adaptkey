@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Tason 3 mini-LLM (C-06) on valinnainen. Mallia (~378 MB, Qwen3 GGUF) ei ole pakettina sovelluksessa. Lataa se kerran ja tuo se sen jälkeen - sen jälkeen sovellus toimii täysin offline-tilassa. Malli vie noin 0,5 GB muistia näppäimistön ollessa käynnissä.</string>
     <string name="c06_model_present">Malli asennettu.</string>
     <string name="c06_model_absent">Mallia ei ole asennettu. Taso 3 on ei-aktiivinen; näppäimistö toimii kuten aina.</string>
-    <string name="c06_model_download">1. Lataa malli (selaimessa)</string>
-    <string name="c06_model_import">2. Tuo ladattu tiedosto</string>
     <string name="c06_model_importing">Tuodaan mallia …</string>
     <string name="c06_model_imported">Malli tuotu.</string>
     <string name="c06_model_import_failed">Tuonti epäonnistui.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Kielipaketit</string>
     <string name="d280_intro">Lisäkielet ovat valinnaisia latauksia (kunkin sanakirja ei ole sovelluksen mukana, jotta se pysyy pienenä) - lataa tiedosto kerran selaimessa ja tuo se sitten tänne. Sen jälkeen se toimii täysin offline, kuten kaikki muukin tässä sovelluksessa.</string>
     <string name="d280_status_installed">Asennettu: %1$d</string>
-    <string name="d280_status_update_available">Päivitys saatavilla: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Päivitys: %1$d → %2$d</string>
     <string name="d594_space_update_label">Päivitys saatavilla</string>
-    <string name="d280_status_not_installed">Ei asennettu.</string>
-    <string name="d280_download">1. Lataa (selaimessa)</string>
-    <string name="d280_import">2. Tuo ladattu tiedosto</string>
+    <string name="d280_download">Lataa (selaimessa)</string>
+    <string name="d280_import">Tuo ladattu tiedosto</string>
     <string name="d280_remove">Poista</string>
     <string name="d280_builtin">Sisäänrakennettu</string>
     <string name="d280_remove_confirm_title">Poistetaanko %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Päivitä</string>
     <string name="d701_info_title">AdaptKey pysyy offline-tilassa</string>
     <string name="d701_info">%1$s hakee vain pyydetyn tiedoston ja välittää sen eteenpäin. Se ei koskaan saa tietää, mitä kirjoitat.</string>
+    <string name="d710_installed">Asennetut</string>
+    <string name="d710_available">Saatavilla</string>
 </resources>
 

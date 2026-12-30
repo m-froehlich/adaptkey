@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Il mini-LLM di livello 3 (C-06) è facoltativo. Il modello (~378 MB, GGUF Qwen3) non è incluso nell\'app. Scaricalo una volta e poi importalo: dopo l\'app continua a funzionare completamente offline. Il modello occupa circa 0,5 GB di memoria mentre la tastiera è in esecuzione.</string>
     <string name="c06_model_present">Modello installato.</string>
     <string name="c06_model_absent">Nessun modello installato. Il livello 3 è inattivo; la tastiera funziona come al solito.</string>
-    <string name="c06_model_download">1. Scarica il modello (nel browser)</string>
-    <string name="c06_model_import">2. Importa il file scaricato</string>
     <string name="c06_model_importing">Importazione del modello …</string>
     <string name="c06_model_imported">Modello importato.</string>
     <string name="c06_model_import_failed">Importazione non riuscita.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Pacchetti lingua</string>
     <string name="d280_intro">Le lingue aggiuntive sono download facoltativi (il dizionario di ciascuna non è incluso nell\'app, per mantenerla leggera) - scarica il file una volta nel browser, poi importalo qui. Dopo funziona completamente offline, come tutto il resto in questa app.</string>
     <string name="d280_status_installed">Installata: %1$d</string>
-    <string name="d280_status_update_available">Aggiornamento disponibile: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Aggiornamento: %1$d → %2$d</string>
     <string name="d594_space_update_label">Aggiornamento disponibile</string>
-    <string name="d280_status_not_installed">Non installata.</string>
-    <string name="d280_download">1. Scarica (nel browser)</string>
-    <string name="d280_import">2. Importa il file scaricato</string>
+    <string name="d280_download">Scarica (nel browser)</string>
+    <string name="d280_import">Importa il file scaricato</string>
     <string name="d280_remove">Rimuovi</string>
     <string name="d280_builtin">Integrata</string>
     <string name="d280_remove_confirm_title">Rimuovere %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Aggiorna</string>
     <string name="d701_info_title">AdaptKey resta offline</string>
     <string name="d701_info">%1$s recupera solo il file richiesto e lo consegna. Non viene mai a sapere cosa scrivi.</string>
+    <string name="d710_installed">Installate</string>
+    <string name="d710_available">Disponibili</string>
 </resources>
 

@@ -3702,14 +3702,23 @@ such an app everything is as described above.
 - **What may be opened:** only addresses from `DownloadSources`: the downloads, the form for sharing words (D-693) and the page of
   Fetchling. Typed words are never part of a link.
 
-**D-701 (what the buttons look like).** On both pages, `ButtonRole` tells by the look of a button what it does:
-- **Filled in the blue of the space bar's update marker:** the step to take now, "Get with ...", "Update" or the browser download. A row
-  without anything to do has no filled button.
-- **Blue outline:** the import as the second necessary step after a browser download.
-- **Blue text only:** what is possible but not needed, such as the import with a bridge, or both steps for an up-to-date pack.
-- **Neutral outline:** cancelling a download.
-- **Small red text:** removing, at the end of the line with the language or the model's state, away from the other buttons. Both ask first.
-The built-in English has no button; its status line says "Built-in".
+**D-701, D-710 (what the buttons look like).** On both pages, `ButtonRole` tells by the look of a button what it does:
+- **Pale mint, arrow down:** gets a pack or the model that is not there yet. It is an offer, so it stays quiet, and it is deliberately not
+  the green with which the space bar says "installed".
+- **The blue of the space bar's update marker, circular arrow:** the step to take now, for an outdated pack, an old model file or a model that
+  does not start. The status line begins with "Update: 76 → 77" in blue; the failed start is written in red.
+- **Three dots:** the menu (`ActionMenu`) with importing a file and, for what is installed, "Remove" in red. Removing asks first.
+- **Cross:** cancels a download, next to its progress bar.
+All are round buttons without a label at the end of the line; screen readers and tooltips name them. A row without anything to do has only
+the three dots, the built-in English not even those.
+
+**Without a bridge**, the way through the browser takes two steps with the same button: it opens the download, with the arrow down also for an
+update, as the colour tells what it is about and the icon what a tap does, and then becomes "Import the
+downloaded file" with a sheet and a plus, which the status line names in blue, too. `BrowserDownloads` remembers the opened address until the
+file is imported or the language or model is removed, also when the app ends meanwhile. The menu always offers both steps.
+
+**D-710 (order of the languages).** "Installed" comes first, with outdated packs at the top, then "Available", each by the language's own name.
+A row has one status line: "Installed: 84 · Q73", or "v77 · Q29" for a pack that is not there.
 
 **D-663 (the import survives the picker's process death).** The language a pack row's Import button was
 tapped for (`LanguagePacksActivity.pendingImportEntry`) rides the saved instance state and is restored in

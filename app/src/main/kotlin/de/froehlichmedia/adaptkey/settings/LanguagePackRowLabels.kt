@@ -23,15 +23,14 @@ import java.util.Locale
  *   equality, a shared prefix of [PREFIX_MIN_SIMILAR] characters, or a Damerau-Levenshtein
  *    similarity of at least [SIMILARITY_THRESHOLD]. Borderline cases keep the parentheses - a
  *    shown pair is information, a wrongly suppressed one is the gag.
- * 2. [statusFor] - the left half of the status line as a (string resource, format args) pair:
- *    built-in (English), not installed, `Installed: <version>`, or `Update available:
- *    <installed> -> <available>` (user call: the update info lives on the LEFT, where the install
- *    state is; the right side stays the constant availability view). The update-vs-current
- *    decision itself stays with the caller (the `buildRow()` predicate incl. D-334 suppression) -
- *    this object only formats.
- * 3. [availabilityText] - the right-aligned half, language-neutral by construction:
- *    `v<availableVersion> · Q<quality>` (available version + quality indicator of the available
- *    pack, both from the catalog entry; no translation needed, so no 32-locale pass either).
+ * 2. [statusFor] - the first part of the status line of a language that is there, as a (string resource,
+ *    format args) pair: built-in (English), `Installed: <version>`, or `Update: <installed> -> <available>`.
+ *    The update-vs-current decision itself stays with the caller (the `buildRow()` predicate incl. D-334
+ *    suppression) - this object only formats. D-710: a language that is not installed has no such part, as
+ *    it stands below the heading "Available".
+ * 3. [qualityText] and [availabilityText] - the rest of it, language-neutral by construction: `Q<quality>`,
+ *    for a language that is not there with the version in front, `v<availableVersion> · Q<quality>` (both from
+ *    the catalog entry; no translation needed, so no 32-locale pass either).
  *
  * The localized display names come from the platform's own CLDR data
  * (`Locale.getDisplayLanguage`) - offline, no new data. Android's and the desktop JVM's CLDR
@@ -47,7 +46,7 @@ object LanguagePackRowLabels {
     /** Minimum Damerau-Levenshtein similarity (1 - distance/max length) for "so similar". */
     private const val SIMILARITY_THRESHOLD = 0.7
     
-    /** The left status line: which string resource to inflate with which format arguments. */
+    /** The first part of the status line: which string resource to inflate with which format arguments. */
     data class Status(val resId: Int, val args: List<Any>)
     
     /**
@@ -74,42 +73,42 @@ object LanguagePackRowLabels {
     }
     
     /**
-     * The left half of the status line. Exactly one of the four shapes:
-     * built-in (English's own line, [Language.ENGLISH] only), not installed, `Installed: <v>`
-     * (also the D-334-suppressed case - the caller simply reports `updateAvailable = false` then),
-     * or `Update available: <installed> -> <catalog>`.
+     * The first part of the status line of a language that is there: built-in (English's own line,
+     * [Language.ENGLISH] only), `Installed: <v>` (also the D-334-suppressed case - the caller simply reports
+     * `updateAvailable = false` then), or `Update: <installed> -> <catalog>`.
      *
      * @param language the row's language (only [Language.ENGLISH] is built-in)
-     * @param isInstalled whether the pack is installed at all
      * @param installedVersion the version recorded by [de.froehlichmedia.adaptkey.language.
-     *        InstalledLanguagesStore.installedVersion] - shown for the installed and the
-     *        update-available shapes, never for the others
-     * @param updateAvailable the caller's update predicate (catalog newer + not D-334-suppressed);
-     *        only consulted when [isInstalled]
+     *        InstalledLanguagesStore.installedVersion]
+     * @param updateAvailable the caller's update predicate (catalog newer + not D-334-suppressed)
+     * @param catalogVersion the version in the catalog
+     *
+     * @return the string resource and its arguments
      */
-    fun statusFor(
-        language: Language,
-        isInstalled: Boolean,
-        installedVersion: Int,
-        updateAvailable: Boolean,
-        catalogVersion: Int
-    ): Status = when {
+    fun statusFor(language: Language, installedVersion: Int, updateAvailable: Boolean, catalogVersion: Int): Status = when {
         language == Language.ENGLISH -> Status(R.string.d280_builtin, emptyList())
-        !isInstalled -> Status(R.string.d280_status_not_installed, emptyList())
-        updateAvailable -> Status(
-            R.string.d280_status_update_available,
-            listOf(installedVersion, catalogVersion)
-        )
+        updateAvailable -> Status(R.string.d280_status_update_available, listOf(installedVersion, catalogVersion))
         else -> Status(R.string.d280_status_installed, listOf(installedVersion))
     }
     
     /**
-     * The right-aligned half: `v<version> · Q<quality>` - the catalog entry's available version and
-     * its quality indicator. Deliberately language-neutral plain interpolation (no locale-dependent
-     * formatting): the tokens are identifiers, not prose, and the deterministic shape is what the
-     * unit test pins.
+     * `Q<quality>`, deliberately without locale-dependent formatting: it is an identifier, not prose.
+     *
+     * @param quality the quality in the catalog
+     *
+     * @return the text
      */
-    fun availabilityText(version: Int, quality: Int): String = "v$version · Q$quality"
+    fun qualityText(quality: Int): String = "Q$quality"
+    
+    /**
+     * `v<version> · Q<quality>` for a pack that is not installed, see [qualityText].
+     *
+     * @param version the version in the catalog
+     * @param quality the quality in the catalog
+     *
+     * @return the text
+     */
+    fun availabilityText(version: Int, quality: Int): String = "v$version · ${qualityText(quality)}"
     
     /**
      * "So similar it stops informing": exact match, a shared prefix of at least [PREFIX_MIN_SIMILAR]

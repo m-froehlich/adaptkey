@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Tier-3 mini-LLM (C-06) er valgfri. Modellen (~378 MB, Qwen3 GGUF) følger ikke med i appen. Hent den én gang og importér den derefter - bagefter fungerer appen stadig fuldt offline. Modellen bruger omkring 0,5 GB hukommelse, mens tastaturet kører.</string>
     <string name="c06_model_present">Model installeret.</string>
     <string name="c06_model_absent">Ingen model installeret. Niveau 3 er inaktivt; tastaturet fungerer som normalt.</string>
-    <string name="c06_model_download">1. Hent modellen (i browseren)</string>
-    <string name="c06_model_import">2. Importér den hentede fil</string>
     <string name="c06_model_importing">Importerer modellen …</string>
     <string name="c06_model_imported">Model importeret.</string>
     <string name="c06_model_import_failed">Importen mislykkedes.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Sprogpakker</string>
     <string name="d280_intro">Flere sprog er valgfrie downloads (hvert sprogs ordbog følger ikke med appen, for at holde den lille) - hent filen én gang i browseren, og importér den derefter her. Bagefter fungerer den helt offline, som alt andet i denne app.</string>
     <string name="d280_status_installed">Installeret: %1$d</string>
-    <string name="d280_status_update_available">Opdatering tilgængelig: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Opdatering: %1$d → %2$d</string>
     <string name="d594_space_update_label">Opdatering tilgængelig</string>
-    <string name="d280_status_not_installed">Ikke installeret.</string>
-    <string name="d280_download">1. Hent (i browseren)</string>
-    <string name="d280_import">2. Importér den hentede fil</string>
+    <string name="d280_download">Hent (i browseren)</string>
+    <string name="d280_import">Importér den hentede fil</string>
     <string name="d280_remove">Fjern</string>
     <string name="d280_builtin">Indbygget</string>
     <string name="d280_remove_confirm_title">Fjerne %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Opdater</string>
     <string name="d701_info_title">AdaptKey forbliver offline</string>
     <string name="d701_info">%1$s henter kun den ønskede fil og giver den videre. Den får aldrig at vide, hvad du skriver.</string>
+    <string name="d710_installed">Installerede</string>
+    <string name="d710_available">Tilgængelige</string>
 </resources>
 

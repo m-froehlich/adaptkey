@@ -222,8 +222,6 @@
     <string name="c06_model_intro">Mini-LLM tier-3 (C-06) bersifat opsional. Model (~378 MB, Qwen3 GGUF) tidak dibundelkan dalam aplikasi. Unduh sekali lalu impor - setelah itu aplikasi tetap berfungsi sepenuhnya offline. Model memakai sekitar 0,5 GB memori selagi papan tombol berjalan.</string>
     <string name="c06_model_present">Model terpasang.</string>
     <string name="c06_model_absent">Tidak ada model terpasang. Tingkat 3 tidak aktif; papan ketik berfungsi seperti biasa.</string>
-    <string name="c06_model_download">1. Unduh model (di peramban)</string>
-    <string name="c06_model_import">2. Impor berkas yang diunduh</string>
     <string name="c06_model_importing">Mengimpor model …</string>
     <string name="c06_model_imported">Model diimpor.</string>
     <string name="c06_model_import_failed">Impor gagal.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Paket bahasa</string>
     <string name="d280_intro">Bahasa tambahan adalah unduhan opsional (kamus masing-masing tidak disertakan dalam aplikasi, agar tetap kecil) - unduh berkas sekali di peramban, lalu impor di sini. Setelah itu berfungsi sepenuhnya luring, seperti semua yang lain di aplikasi ini.</string>
     <string name="d280_status_installed">Terpasang: %1$d</string>
-    <string name="d280_status_update_available">Pembaruan tersedia: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Pembaruan: %1$d → %2$d</string>
     <string name="d594_space_update_label">Pembaruan tersedia</string>
-    <string name="d280_status_not_installed">Belum terpasang.</string>
-    <string name="d280_download">1. Unduh (di peramban)</string>
-    <string name="d280_import">2. Impor berkas yang diunduh</string>
+    <string name="d280_download">Unduh (di peramban)</string>
+    <string name="d280_import">Impor berkas yang diunduh</string>
     <string name="d280_remove">Hapus</string>
     <string name="d280_builtin">Bawaan</string>
     <string name="d280_remove_confirm_title">Hapus %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Perbarui</string>
     <string name="d701_info_title">AdaptKey tetap luring</string>
     <string name="d701_info">%1$s hanya mengambil file yang diminta dan meneruskannya. Aplikasi itu tidak pernah tahu apa yang Anda ketik.</string>
+    <string name="d710_installed">Terpasang</string>
+    <string name="d710_available">Tersedia</string>
 </resources>
 

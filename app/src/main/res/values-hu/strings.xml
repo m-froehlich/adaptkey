@@ -222,8 +222,6 @@
     <string name="c06_model_intro">A tier-3 mini-LLM (C-06) opcionális. A modell (~378 MB, Qwen3 GGUF) nem része az alkalmazásnak. Töltsd le egyszer, majd importáld - utána az alkalmazás teljesen offline működik tovább. A modell körülbelül 0,5 GB memóriát foglal, amíg a billentyűzet fut.</string>
     <string name="c06_model_present">Modell telepítve.</string>
     <string name="c06_model_absent">Nincs telepített modell. A 3. szint inaktív; a billentyűzet a megszokott módon működik.</string>
-    <string name="c06_model_download">1. A modell letöltése (a böngészőben)</string>
-    <string name="c06_model_import">2. A letöltött fájl importálása</string>
     <string name="c06_model_importing">Modell importálása …</string>
     <string name="c06_model_imported">Modell importálva.</string>
     <string name="c06_model_import_failed">Az importálás sikertelen.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Nyelvi csomagok</string>
     <string name="d280_intro">A további nyelvek opcionális letöltések (mindegyik szótára nincs benne az alkalmazásban, hogy kicsi maradjon) - töltsd le a fájlt egyszer a böngészőben, majd importáld itt. Utána teljesen offline működik, mint minden más ebben az alkalmazásban.</string>
     <string name="d280_status_installed">Telepítve: %1$d</string>
-    <string name="d280_status_update_available">Frissítés érhető el: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Frissítés: %1$d → %2$d</string>
     <string name="d594_space_update_label">Frissítés érhető el</string>
-    <string name="d280_status_not_installed">Nincs telepítve.</string>
-    <string name="d280_download">1. Letöltés (a böngészőben)</string>
-    <string name="d280_import">2. A letöltött fájl importálása</string>
+    <string name="d280_download">Letöltés (a böngészőben)</string>
+    <string name="d280_import">A letöltött fájl importálása</string>
     <string name="d280_remove">Eltávolítás</string>
     <string name="d280_builtin">Beépített</string>
     <string name="d280_remove_confirm_title">Eltávolítod: %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Frissítés</string>
     <string name="d701_info_title">Az AdaptKey offline marad</string>
     <string name="d701_info">A(z) %1$s csak a kért fájlt tölti le, és továbbadja. Soha nem tudja meg, mit gépelsz.</string>
+    <string name="d710_installed">Telepítve</string>
+    <string name="d710_available">Elérhető</string>
 </resources>
 

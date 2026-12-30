@@ -222,8 +222,6 @@
     <string name="c06_model_intro">3. līmeņa mini-LLM (C-06) ir izvēles iespēja. Modelis (~378 MB, Qwen3 GGUF) nav iekļauts lietotnē. Lejupielādē to vienreiz un pēc tam importē - pēc tam lietotnē turpina strādāt pilnībā bezsaistē. Modelis aizņem apmēram 0,5 GB atmiņas, kamēr tastatūra darbojas.</string>
     <string name="c06_model_present">Modelis instalēts.</string>
     <string name="c06_model_absent">Nav instalēts neviens modelis. 3. līmenis ir neaktīvs; tastatūra darbojas kā parasti.</string>
-    <string name="c06_model_download">1. Lejupielādēt modeli (pārlūkā)</string>
-    <string name="c06_model_import">2. Importēt lejupielādēto failu</string>
     <string name="c06_model_importing">Modelis tiek importēts …</string>
     <string name="c06_model_imported">Modelis importēts.</string>
     <string name="c06_model_import_failed">Imports neizdevās.</string>
@@ -247,11 +245,10 @@
     <string name="d280_title">Valodu pakotnes</string>
     <string name="d280_intro">Papildu valodas ir neobligātas lejupielādes (katras vārdnīca nav iekļauta lietotnē, lai tā paliktu maza) - lejupielādējiet failu vienreiz pārlūkā, pēc tam importējiet to šeit. Pēc tam tas darbojas pilnībā bezsaistē, tāpat kā viss pārējais šajā lietotnē.</string>
     <string name="d280_status_installed">Instalēta: %1$d</string>
-    <string name="d280_status_update_available">Pieejams atjauninājums: %1$d → %2$d</string>
+    <string name="d280_status_update_available">Atjauninājums: %1$d → %2$d</string>
     <string name="d594_space_update_label">Pieejams atjauninājums</string>
-    <string name="d280_status_not_installed">Neinstalēta.</string>
-    <string name="d280_download">1. Lejupielādēt (pārlūkā)</string>
-    <string name="d280_import">2. Importēt lejupielādēto failu</string>
+    <string name="d280_download">Lejupielādēt (pārlūkā)</string>
+    <string name="d280_import">Importēt lejupielādēto failu</string>
     <string name="d280_remove">Noņemt</string>
     <string name="d280_builtin">Iebūvēta</string>
     <string name="d280_remove_confirm_title">Noņemt %1$s?</string>
@@ -584,5 +581,7 @@
     <string name="d701_update">Atjaunināt</string>
     <string name="d701_info_title">AdaptKey paliek bezsaistē</string>
     <string name="d701_info">%1$s tikai lejupielādē pieprasīto failu un nodod to tālāk. Ko jūs rakstāt, tā nekad neuzzina.</string>
+    <string name="d710_installed">Instalētas</string>
+    <string name="d710_available">Pieejamas</string>
 </resources>
 

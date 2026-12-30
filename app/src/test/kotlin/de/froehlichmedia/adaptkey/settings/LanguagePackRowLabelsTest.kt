@@ -130,27 +130,22 @@ class LanguagePackRowLabelsTest {
     }
     
     @Test
-    fun `D-598 status shapes - builtin, not installed, installed with version, update with arrow`() {
+    fun `D-598 status shapes - builtin, installed with version, update with arrow`() {
         // English's own line, no args.
         assertEquals(
             LanguagePackRowLabels.Status(R.string.d280_builtin, emptyList()),
-            LanguagePackRowLabels.statusFor(Language.ENGLISH, isInstalled = false, installedVersion = 0, updateAvailable = false, catalogVersion = 0)
-        )
-        // Not installed: no version leak (the store's DEFAULT_VERSION must not show as if installed).
-        assertEquals(
-            LanguagePackRowLabels.Status(R.string.d280_status_not_installed, emptyList()),
-            LanguagePackRowLabels.statusFor(Language.GERMAN, isInstalled = false, installedVersion = 1, updateAvailable = false, catalogVersion = 55)
+            LanguagePackRowLabels.statusFor(Language.ENGLISH, installedVersion = 0, updateAvailable = false, catalogVersion = 0)
         )
         // Installed and current: the installed version, the D-334-suppressed case included (the caller
         // reports updateAvailable = false then).
         assertEquals(
             LanguagePackRowLabels.Status(R.string.d280_status_installed, listOf(55)),
-            LanguagePackRowLabels.statusFor(Language.GERMAN, isInstalled = true, installedVersion = 55, updateAvailable = false, catalogVersion = 56)
+            LanguagePackRowLabels.statusFor(Language.GERMAN, installedVersion = 55, updateAvailable = false, catalogVersion = 56)
         )
-        // Update available: installed -> catalog on the LEFT (user call).
+        // Update available: installed -> catalog.
         assertEquals(
             LanguagePackRowLabels.Status(R.string.d280_status_update_available, listOf(54, 56)),
-            LanguagePackRowLabels.statusFor(Language.GERMAN, isInstalled = true, installedVersion = 54, updateAvailable = true, catalogVersion = 56)
+            LanguagePackRowLabels.statusFor(Language.GERMAN, installedVersion = 54, updateAvailable = true, catalogVersion = 56)
         )
     }
     
@@ -158,6 +153,7 @@ class LanguagePackRowLabelsTest {
     fun `D-598 availability text - language-neutral v-dot-Q shape`() {
         assertEquals("v55 · Q23", LanguagePackRowLabels.availabilityText(55, 23))
         assertEquals("v1 · Q11", LanguagePackRowLabels.availabilityText(1, 11))
+        assertEquals("Q68", LanguagePackRowLabels.qualityText(68))
     }
     
     @Test
