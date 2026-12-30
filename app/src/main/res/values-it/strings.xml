@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Opzionale: email e nomi dai tuoi contatti</string>
     <string name="d89_f20_desc">Un\'impostazione opzionale offre inoltre indirizzi email e nomi dalla tua rubrica — il permesso viene chiesto esattamente lì, nelle impostazioni, mai in background.</string>
     <string name="d89_f21_title">Tastiera dedicata ai campi URL ed e-mail</string>
-    <string name="d89_f21_desc">Un campo per indirizzi web o e-mail riceve automaticamente una propria riga di tasti (https://, www., una @ o una barra dedicate) — si può tornare alla tastiera normale dalla riga extra se vuoi solo cercare o scrivere normalmente.</string>
+    <string name="d89_f21_desc">Un campo per indirizzi web o e-mail riceve automaticamente una propria riga di tasti (https://, www., una @ o una barra dedicate) — si può tornare alla tastiera normale dalla barra dei suggerimenti se vuoi solo cercare o scrivere normalmente.</string>
     <string name="d89_f22_title">Rivedere ciò che la tastiera ha imparato</string>
     <string name="d89_f22_desc">Vedi ogni parola che AdaptKey ha imparato da ciò che scrivi, tenuta del tutto separata dal dizionario integrato, e rimuovile una per una.</string>
     <string name="d89_f23_title">Suggerimenti del gestore di password</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Suggerisce lo spazio mancante nelle parole attaccate</string>
     <string name="d89_f25_desc">Due parole scritte senza spazio in mezzo vengono riproposte separate, come un normale tocco sulla barra dei suggerimenti.</string>
     <string name="d89_f26_title">Scorrere in alto per la riga extra</string>
-    <string name="d89_f26_desc">Uno scorrimento verso l\'alto sulla tastiera mostra una riga di azioni extra — il pannello delle emoji, una scorciatoia alle impostazioni, un pulsante on/off della scrittura gestuale, una vista in tempo reale del tuo modello personale delle zone di tocco e interruttori manuali per la modalità credenziali e URL/e-mail quando servono — e, con la riga dei numeri disattivata, lo stesso scorrimento riporta anche le cifre.</string>
+    <string name="d89_f26_desc">Uno scorrimento verso l\'alto sulla tastiera mostra una riga di azioni extra — il pannello delle emoji, la correzione del testo, la modalità incognito, i pulsanti per la scrittura gestuale e il mini-LLM e un menu a tre puntini con le impostazioni, la vista delle tue zone di tocco e i suggerimenti di accesso. Con la riga dei numeri disattivata, lo stesso scorrimento riporta anche le cifre.</string>
     <string name="d89_f27_title">Backup e ripristino delle impostazioni</string>
     <string name="d89_f27_desc">Esporta le impostazioni, i nomi utente/e-mail salvati e tutto ciò che la tastiera ha imparato in un unico file e importalo di nuovo su un altro dispositivo — le password non sono mai incluse, perché non vengono mai salvate.</string>
     <string name="d89_f28_title">Installare lingue aggiuntive</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">La pagina delle lettere offre direttamente praticamente tutti i caratteri rilevanti — tasti a doppio angolo, fila delle cifre con i suoi simboli e popup della pressione lunga compresi — nella vita quotidiana non serve passare per le pagine dei caratteri speciali.</string>
     <string name="d666_favorite_confirm_delete">Conferma eliminazione</string>
     <string name="d669_extra_row_incognito">Modalità incognito</string>
+    <string name="d713_menu">Altre funzioni</string>
+    <string name="d713_settings">Impostazioni</string>
+    <string name="d713_touch_zones">Zone di tocco</string>
+    <string name="d713_login_data">Dati di accesso</string>
+    <string name="d713_url_keyboard">Tastiera per indirizzi web</string>
+    <string name="d713_back_to_keyboard">Torna alla tastiera</string>
     <string name="d89_f50_title">I campi incognito non imparano nulla</string>
     <string name="d89_f50_desc">In un campo che un\'app contrassegna come privato - o in uno che contrassegni tu stesso con l\'interruttore incognito della riga extra - non viene imparato nulla di nuovo e non viene mostrato nulla di personale: i suggerimenti arrivano solo dai dizionari integrati, il tuo profilo di digitazione e le zone apprese funzionano come al solito (si mette in pausa solo il loro apprendimento), mentre le correzioni del dizionario e la mini-AI offline continuano a funzionare. Nulla di personale entra, nulla di personale esce.</string>
     <string name="d89_f51_title">Correzione del testo, completamente offline</string>

@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Valgfrit: e-mails og navne fra dine kontakter</string>
     <string name="d89_f20_desc">En valgfri indstilling tilbyder desuden e-mailadresser og navne fra din adressebog — tilladelsen bedes om præcis der, i indstillingerne, aldrig i baggrunden.</string>
     <string name="d89_f21_title">Eget tastatur til URL- og e-mailfelter</string>
-    <string name="d89_f21_desc">Et felt til webadresse eller e-mail får automatisk sin egen tasterække (https://, www., et eget @ eller skråstreg) — kan skiftes tilbage til det almindelige tastatur fra ekstrarækken, hvis du bare vil søge eller skrive som normalt.</string>
+    <string name="d89_f21_desc">Et felt til webadresse eller e-mail får automatisk sin egen tasterække (https://, www., et eget @ eller skråstreg) — kan skiftes tilbage til det almindelige tastatur i forslagslinjen, hvis du bare vil søge eller skrive som normalt.</string>
     <string name="d89_f22_title">Se, hvad tastaturet har lært</string>
     <string name="d89_f22_desc">Se hvert ord, AdaptKey har lært sig selv ud fra din egen skrivning, helt adskilt fra den indbyggede ordbog, og fjern dem ét ad gangen.</string>
     <string name="d89_f23_title">Forslag fra adgangskodeadministratoren</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Foreslår det manglende mellemrum i sammenskrevne ord</string>
     <string name="d89_f25_desc">To ord skrevet uden mellemrum tilbydes tilbage adskilt, som et almindeligt tryk i forslagslinjen.</string>
     <string name="d89_f26_title">Stryg opad for ekstrarækken</string>
-    <string name="d89_f26_desc">Et stryg opad på tastaturet viser en række ekstra handlinger — emojipanelet, en genvej til indstillingerne, en til/fra-knap for glide-indtastning, en live-visning af din personlige model for berøringszoner og manuelle skiftere til loginoplysnings- og URL/e-mail-tilstand, når de er relevante — og med talrækken slået fra henter det samme stryg også cifrene tilbage.</string>
+    <string name="d89_f26_desc">Et stryg opad på tastaturet viser en række ekstra handlinger — emojipanelet, korrekturlæsning, inkognitotilstand, knapper til glide-indtastning og mini-LLM samt en menu med tre prikker med indstillingerne, visningen af dine berøringszoner og loginforslag. Med talrækken slået fra henter det samme stryg også cifrene tilbage.</string>
     <string name="d89_f27_title">Sikkerhedskopiér og gendan indstillinger</string>
     <string name="d89_f27_desc">Eksportér dine indstillinger, gemte brugernavne/e-mailadresser og alt, hvad tastaturet har lært, til én enkelt fil, og importér den igen på en anden enhed — adgangskoder er aldrig med, da de aldrig gemmes.</string>
     <string name="d89_f28_title">Installér flere sprog</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Bogstavsiden tilbyder direkte praktisk tager alle relevante tegn — dobbelte hjørnetaster, talrækken med egne symboler og langttryks-popups medregnet — i hverdagen er der ikke behov for en omvej til specialtegnssiderne.</string>
     <string name="d666_favorite_confirm_delete">Bekræft sletning</string>
     <string name="d669_extra_row_incognito">Incognito-tilstand</string>
+    <string name="d713_menu">Flere funktioner</string>
+    <string name="d713_settings">Indstillinger</string>
+    <string name="d713_touch_zones">Berøringszoner</string>
+    <string name="d713_login_data">Loginoplysninger</string>
+    <string name="d713_url_keyboard">Tastatur til webadresser</string>
+    <string name="d713_back_to_keyboard">Tilbage til tastaturet</string>
     <string name="d89_f50_title">Incognito-felter lærer ingenting</string>
     <string name="d89_f50_desc">I et felt, som en app markerer som privat - eller et du selv markerer med inkognito-kontakten i ekstra-rækken - læres der ikke nyt, og intet personligt vises: forslag kommer udelukkende fra de indbyggede ordbøger, din skriveprofil og de lærte taster fungerer som sædvanlig (kun deres indlæring sættes på pause), mens ordbogskorrekturer og den offline mini-AI fortsætter med at virke. Intet personligt går ind, intet personligt kommer ud.</string>
     <string name="d89_f51_title">Korrekturlæsning, helt offline</string>

@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Hiari: barua pepe na majina kutoka kwa anwani zako</string>
     <string name="d89_f20_desc">Mpangilio wa hiari pia unatoa anwani za barua pepe na majina kutoka kwa kitabu chako cha anwani — ruhusa inaombwa pale pale, katika mipangilio, si nyuma ya pazia kamwe.</string>
     <string name="d89_f21_title">Kibodi maalum kwa sehemu za URL na barua pepe</string>
-    <string name="d89_f21_desc">Sehemu ya anwani ya wavuti au barua pepe hupata safu yake ya vitufe kiotomatiki (https://, www., @ au mkwaju maalum) — inaweza kurudishwa kwenye kibodi ya kawaida kutoka safu ya ziada ukitaka tu kutafuta au kuandika kawaida.</string>
+    <string name="d89_f21_desc">Sehemu ya anwani ya wavuti au barua pepe hupata safu yake ya vitufe kiotomatiki (https://, www., @ au mkwaju maalum) — inaweza kurudishwa kwenye kibodi ya kawaida kutoka upau wa mapendekezo ukitaka tu kutafuta au kuandika kawaida.</string>
     <string name="d89_f22_title">Kagua kibodi imejifunza nini</string>
     <string name="d89_f22_desc">Ona kila neno ambalo AdaptKey imejifunza yenyewe kutokana na uandishi wako, likiwa limetenganishwa kabisa na kamusi iliyojengewa ndani, na uliondoe moja moja.</string>
     <string name="d89_f23_title">Mapendekezo ya kidhibiti cha manenosiri</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Hupendekeza nafasi inayokosekana katika maneno yaliyoungana</string>
     <string name="d89_f25_desc">Maneno mawili yaliyoandikwa bila nafasi kati yake hutolewa tena yakiwa yametenganishwa, kama mguso wa kawaida kwenye upau wa mapendekezo.</string>
     <string name="d89_f26_title">Telezesha juu kwa safu ya ziada</string>
-    <string name="d89_f26_desc">Kutelezesha juu kwenye kibodi hufichua safu ya vitendo vya ziada — paneli ya emoji, njia ya mkato ya mipangilio, kitufe cha kuwasha/kuzima kuchapisha kwa kusogeza, mwonekano wa moja kwa moja wa modeli yako binafsi ya maeneo ya mguso, na swichi za mkono kwa hali ya vitambulisho na URL/barua pepe inapohusika — na safu ya nambari ikiwa imezimwa, kusogeza huko kunarejesha pia nambari.</string>
+    <string name="d89_f26_desc">Kutelezesha juu kwenye kibodi hufichua safu ya vitendo vya ziada — paneli ya emoji, ukaguzi wa maandishi, hali fiche, vitufe vya kuchapisha kwa kusogeza na mini-LLM, na menyu ya nukta tatu yenye mipangilio, mwonekano wa maeneo yako ya mguso na mapendekezo ya kuingia. Safu ya nambari ikiwa imezimwa, kutelezesha huko kunarejesha pia nambari.</string>
     <string name="d89_f27_title">Hifadhi nakala na urejeshe mipangilio yako</string>
     <string name="d89_f27_desc">Hamisha mipangilio yako, majina ya mtumiaji/barua pepe zilizohifadhiwa, na kila kitu ambacho kibodi imejifunza kwenye faili moja, kisha liingize tena kwenye kifaa kingine — manenosiri hayajumuishwi kamwe, kwa sababu hayahifadhiwi kamwe.</string>
     <string name="d89_f28_title">Sakinisha lugha za ziada</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Ukurasa wa herufi unatoa karibu herufi zote muhimu moja kwa moja — vitufe vya kona-maradufu, safu ya tarakimu pamoja na alama zake, na madirisha ya kubonyeza muda mrefu vimejumuishwa — katika kuandika ya kila siku hakuna haja ya kwenda kwenye kurasa za herufi maalum.</string>
     <string name="d666_favorite_confirm_delete">Thibita kufuta</string>
     <string name="d669_extra_row_incognito">Hali ya Uttambuzi</string>
+    <string name="d713_menu">Vitendaji zaidi</string>
+    <string name="d713_settings">Mipangilio</string>
+    <string name="d713_touch_zones">Maeneo ya mguso</string>
+    <string name="d713_login_data">Data ya kuingia</string>
+    <string name="d713_url_keyboard">Kibodi ya anwani za wavuti</string>
+    <string name="d713_back_to_keyboard">Rudi kwenye kibodi</string>
     <string name="d89_f50_title">Uga wa Uttambuzi haujifunzi kitu</string>
     <string name="d89_f50_desc">Katika uga unaowekwa alama ya faragha na programu - au ujiweke alama mwenyewe kwa swichi ya Uttambuzi katika mstari wa ziada - hakuna kitu kipya kinachojifunza na hakuna kitu cha kibinafsi kinachoonyeshwa: mapendekezo yanatokana na kamusi zilizojumlishwa tu, wasifu wako wa kuandika na maeneo yaliyojifunzwa yanaendelea kufanya kazi kwa kawaida (ujifunzaji tu unapumzishwa), wakati marekebisho ya kamusi na mini-AI isiyo ya mtandao endelea kufanya kazi. Hakuna kitu cha kibinafsi kinachoingia, hakuna kitu cha kibinafsi kinachotoka.</string>
     <string name="d89_f51_title">Usahihishaji wa maandishi, nje ya mtandao kabisa</string>

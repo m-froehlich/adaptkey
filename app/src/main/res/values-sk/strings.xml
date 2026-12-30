@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Voliteľne: e-maily a mená z kontaktov</string>
     <string name="d89_f20_desc">Voliteľné nastavenie navyše ponúka e-mailové adresy a mená z vášho adresára — povolenie sa pýta presne tam, v nastaveniach, nikdy na pozadí.</string>
     <string name="d89_f21_title">Vlastná klávesnica pre polia URL a e-mailu</string>
-    <string name="d89_f21_desc">Pole webovej adresy alebo e-mailu automaticky dostane vlastný rad kláves (https://, www., vlastné @ alebo lomka) — z ďalšieho radu možno prepnúť späť na bežnú klávesnicu, ak chcete len hľadať alebo písať normálne.</string>
+    <string name="d89_f21_desc">Pole webovej adresy alebo e-mailu automaticky dostane vlastný rad kláves (https://, www., vlastné @ alebo lomka) — v lište návrhov možno prepnúť späť na bežnú klávesnicu, ak chcete len hľadať alebo písať normálne.</string>
     <string name="d89_f22_title">Prehľad toho, čo sa klávesnica naučila</string>
     <string name="d89_f22_desc">Prezrite si každé slovo, ktoré sa AdaptKey naučil z vášho písania, úplne oddelene od vstavaného slovníka, a jednotlivo ich odstráňte.</string>
     <string name="d89_f23_title">Návrhy zo správcu hesiel</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Navrhne chýbajúcu medzeru v zlepených slovách</string>
     <string name="d89_f25_desc">Dve slová napísané bez medzery sa ponúknu späť oddelene ako bežné klepnutie na lište návrhov.</string>
     <string name="d89_f26_title">Prejdenie nahor pre ďalší rad</string>
-    <string name="d89_f26_desc">Prejdenie nahor po klávesnici odkryje rad ďalších akcií — panel emoji, skratku do nastavení, tlačidlo zapnuté/vypnuté ťahania prstom, živý pohľad na váš osobný model zón dotyku a ručné prepínače režimu prihlasovacích údajov a URL/e-mailu, keď sú relevantné — a pri vypnutej rade číslic prinesie to isté prejdenie aj číslice späť.</string>
+    <string name="d89_f26_desc">Prejdenie nahor po klávesnici odkryje rad ďalších akcií — panel emoji, kontrolu textu, režim inkognito, tlačidlá na ťahanie prstom a mini-LLM a ponuku s tromi bodkami, kde sú nastavenia, zobrazenie zón dotyku a návrhy prihlasovacích údajov. Pri vypnutom rade číslic vráti to isté prejdenie aj číslice.</string>
     <string name="d89_f27_title">Záloha a obnovenie nastavení</string>
     <string name="d89_f27_desc">Exportujte nastavenia, uložené používateľské mená/e-maily a všetko, čo sa klávesnica naučila, do jediného súboru a znova ho importujte na inom zariadení — heslá nie sú nikdy zahrnuté, pretože sa nikdy neukladajú.</string>
     <string name="d89_f28_title">Inštalácia ďalších jazykov</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Stránka písmen ponúka priamo prakticky všetky relevantné znaky — dvojité rohové klávesy, rad číslic s vlastnými symbolmi aj vyskakovacie ponuky dlhého podržania vrátane — v každodennom písaní nie je potrebná odbočka na stránky špeciálnych znakov.</string>
     <string name="d666_favorite_confirm_delete">Potvrdiť vymazanie</string>
     <string name="d669_extra_row_incognito">Režim inkognito</string>
+    <string name="d713_menu">Ďalšie funkcie</string>
+    <string name="d713_settings">Nastavenia</string>
+    <string name="d713_touch_zones">Zóny dotyku</string>
+    <string name="d713_login_data">Prihlasovacie údaje</string>
+    <string name="d713_url_keyboard">Klávesnica pre webové adresy</string>
+    <string name="d713_back_to_keyboard">Späť na klávesnicu</string>
     <string name="d89_f50_title">Polia inkognito sa nič nenaučia</string>
     <string name="d89_f50_desc">V poli, ktoré aplikácia označí ako súkromné - alebo v tom, ktoré si sami označíte prepínačom inkognito v doplnkovom riadku - nič nové sa neučí a nič osobné sa nezobrazuje: návrhy prichádzajú iba z vstavaných slovníkov, váš profil písania a naučené zóny fungujú ako zvyčajne (pauzuje sa len ich učenie), zatiaľ čo opravy zo slovníka a offline mini-AI naďalej fungujú. Nič osobné nevstúpi, nič osobné nevyjde.</string>
     <string name="d89_f51_title">Korektúra, úplne offline</string>

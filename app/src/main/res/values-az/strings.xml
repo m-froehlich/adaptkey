@@ -67,7 +67,7 @@
     <string name="d89_f20_title">İstəyə bağlı: kontaktlardan e-poçt və adlar</string>
     <string name="d89_f20_desc">İstəyə bağlı tənzimləmə əlavə olaraq ünvan kitabınızdan e-poçt ünvanlarını və adları təklif edir — icazə tam orada, tənzimləmələrdə soruşulur, heç vaxt fonda deyil.</string>
     <string name="d89_f21_title">URL və e-poçt sahələri üçün xüsusi klaviatura</string>
-    <string name="d89_f21_desc">Veb ünvan və ya e-poçt sahəsi avtomatik olaraq öz düymə cərgəsini alır (https://, www., xüsusi @ və ya kəsr xətti) — sadəcə axtarmaq və ya adi yazmaq istəsəniz, əlavə cərgədən adi klaviaturaya qayıtmaq olar.</string>
+    <string name="d89_f21_desc">Veb ünvan və ya e-poçt sahəsi avtomatik olaraq öz düymə cərgəsini alır (https://, www., xüsusi @ və ya kəsr xətti) — sadəcə axtarmaq və ya adi yazmaq istəsəniz, təklif panelindən adi klaviaturaya qayıtmaq olar.</string>
     <string name="d89_f22_title">Klaviaturanın nə öyrəndiyini yoxlayın</string>
     <string name="d89_f22_desc">AdaptKey-in yazınızdan özü öyrəndiyi hər sözü daxili lüğətdən tamamilə ayrı görün və bir-bir silin.</string>
     <string name="d89_f23_title">Parol meneceri təklifləri</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Birləşmiş sözlərdə çatışmayan boşluğu təklif edir</string>
     <string name="d89_f25_desc">Arasında boşluq olmadan yazılmış iki söz, təklif çubuğunda adi toxunuş kimi yenidən ayrı-ayrılıqda təklif olunur.</string>
     <string name="d89_f26_title">Əlavə cərgə üçün yuxarı sürüşdürmə</string>
-    <string name="d89_f26_desc">Klaviaturada yuxarı sürüşdürmək əlavə əməliyyatlar cərgəsini açır — emoji paneli, parametrlərə qısa yol, sürüşərək yazmanın aç/bağla düyməsi, şəxsi toxunuş zonası modelinizin canlı görünüşü və aidiyyəti olduqda etibarnamə və URL/e-poçt rejimləri üçün əl açarları — və rəqəm cərgəsi bağlı ikən eyni sürüşdürmə rəqəmləri də geri qaytarır.</string>
+    <string name="d89_f26_desc">Klaviaturada yuxarı sürüşdürmək əlavə əməliyyatlar cərgəsini açır — emoji paneli, mətn yoxlaması, inkoqnito rejimi, sürüşərək yazma və mini-LLM düymələri, həmçinin parametrlər, toxunuş zonalarının görünüşü və giriş məlumatı təklifləri olan üç nöqtəli menyu. Rəqəm cərgəsi bağlı ikən eyni sürüşdürmə rəqəmləri də geri qaytarır.</string>
     <string name="d89_f27_title">Parametrlərinizi ehtiyat nüsxəyə alın və bərpa edin</string>
     <string name="d89_f27_desc">Parametrlərinizi, saxlanmış istifadəçi adlarını/e-poçtları və klaviaturanın öyrəndiyi hər şeyi bir fayla ixrac edin və başqa cihaza idxal edin — parollar heç vaxt daxil edilmir, çünki heç vaxt saxlanmır.</string>
     <string name="d89_f28_title">Əlavə dillər quraşdırın</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Hərf səhifəsi praktiki olaraq bütün lazımi simvolları birbaşa təklif edir — cüt künc düymələri, öz simvolları ilə rəqəm cərgəsi və uzun basma pəncərələri daxil olmaqla — gündəlik yazışmada xüsusi simvol səhifələrinə getmək lazım deyil.</string>
     <string name="d666_favorite_confirm_delete">Silmeği təsdiqlə</string>
     <string name="d669_extra_row_incognito">Inkognito rejimi</string>
+    <string name="d713_menu">Digər funksiyalar</string>
+    <string name="d713_settings">Parametrlər</string>
+    <string name="d713_touch_zones">Toxunuş zonaları</string>
+    <string name="d713_login_data">Giriş məlumatları</string>
+    <string name="d713_url_keyboard">Veb ünvanlar üçün klaviatura</string>
+    <string name="d713_back_to_keyboard">Klaviaturaya qayıt</string>
     <string name="d89_f50_title">İnkognito sahələri heç nə öyrənmir</string>
     <string name="d89_f50_desc">Bir tətbiqin şəxsi olaraq işarələdiyi sahədə - və ya əlavə sətirdəki inkognito açarı ilə özünüz işarələdiyinizdə - heç nə yeni öyrənilmir və şəxsi heç nə göstərilmir: təkliflər yalnız daxil olan lüğətlərdən gəlir, yazma profiliniz və öyrənilmiş toxunma zonalarınız adi kimi işləyir (yalnız öyrənmə pasivləşir), oflayn mini-AI isə işləməyə davam edir. Şəxsi heç nə daxil olmur, şəxsi heç nə çıxmır.</string>
     <string name="d89_f51_title">Mətn yoxlaması, tamamilə oflayn</string>

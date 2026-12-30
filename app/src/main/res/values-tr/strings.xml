@@ -67,7 +67,7 @@
     <string name="d89_f20_title">İsteğe bağlı: kişilerden e-postalar ve adlar</string>
     <string name="d89_f20_desc">İsteğe bağlı bir ayar ayrıca rehberindeki e-posta adreslerini ve adları sunar — izin tam orada, ayarlar içinde sorulur, asla arka planda değil.</string>
     <string name="d89_f21_title">URL ve e-posta alanları için özel klavye</string>
-    <string name="d89_f21_desc">Bir web adresi veya e-posta alanı otomatik olarak kendi tuş satırını alır (https://, www., özel bir @ veya eğik çizgi) — sadece arama yapmak ya da normal yazmak istersen ek satırdan normal klavyeye dönülebilir.</string>
+    <string name="d89_f21_desc">Bir web adresi veya e-posta alanı otomatik olarak kendi tuş satırını alır (https://, www., özel bir @ veya eğik çizgi) — sadece arama yapmak ya da normal yazmak istersen öneri çubuğundan normal klavyeye dönülebilir.</string>
     <string name="d89_f22_title">Klavyenin ne öğrendiğini incele</string>
     <string name="d89_f22_desc">AdaptKey\'in yazdıklarından kendine öğrettiği her sözcüğü, yerleşik sözlükten tamamen ayrı olarak gör ve tek tek kaldır.</string>
     <string name="d89_f23_title">Parola yöneticisi önerileri</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Bitişik yazılmış sözcüklerdeki eksik boşluğu önerir</string>
     <string name="d89_f25_desc">Aralarında boşluk olmadan yazılmış iki sözcük, normal bir öneri çubuğu dokunuşu olarak yeniden ayrı sunulur.</string>
     <string name="d89_f26_title">Ek satır için yukarı kaydırma</string>
-    <string name="d89_f26_desc">Klavyede yukarı kaydırmak bir ek eylemler satırı açar — emoji paneli, ayarlara bir kısayol, kaydırarak yazma aç/kapa düğmesi, kişisel dokunma bölgesi modelinin canlı görünümü ve ilgili olduklarında kimlik bilgisi ile URL/e-posta modu için elle açma düğmeleri — ve sayı satırı kapalıyken aynı kaydırma rakamları da geri getirir.</string>
+    <string name="d89_f26_desc">Klavyede yukarı kaydırmak bir ek eylemler satırı açar — emoji paneli, metin denetimi, gizli mod, kaydırarak yazma ve mini-LLM düğmeleri ile ayarları, dokunma bölgelerinin görünümünü ve giriş bilgisi önerilerini içeren üç nokta menüsü. Sayı satırı kapalıyken aynı kaydırma rakamları da geri getirir.</string>
     <string name="d89_f27_title">Ayarları yedekleme ve geri yükleme</string>
     <string name="d89_f27_desc">Ayarlarını, kayıtlı kullanıcı adlarını/e-postalarını ve klavyenin öğrendiği her şeyi tek bir dosyaya aktar ve başka bir cihazda yeniden içe aktar — parolalar asla dahil edilmez, çünkü hiçbir zaman saklanmaz.</string>
     <string name="d89_f28_title">Ek diller yükleme</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Harf sayfası neredeyse tüm ilgili karakterleri doğrudan sunuyor — çift köşe tuşları, kendi sembolleriyle rakam satırı ve uzun basma pencereleri dahil — günlük yazışmada özel karakter sayfalarına uğramak gerekmiyor.</string>
     <string name="d666_favorite_confirm_delete">Silmeyi onayla</string>
     <string name="d669_extra_row_incognito">Gizli mod</string>
+    <string name="d713_menu">Diğer işlevler</string>
+    <string name="d713_settings">Ayarlar</string>
+    <string name="d713_touch_zones">Dokunma bölgeleri</string>
+    <string name="d713_login_data">Giriş bilgileri</string>
+    <string name="d713_url_keyboard">Web adresleri için klavye</string>
+    <string name="d713_back_to_keyboard">Klavyeye dön</string>
     <string name="d89_f50_title">Gizli alanlar hiçbir şey öğrenmez</string>
     <string name="d89_f50_desc">Bir uygulamanın özel olarak işaretlediği bir alanda - veya ekstra satırdaki gizli anahtarıyla kendinizin işaretlediği bir alanda - yeni bir şey öğrenilmez ve kişisel hiçbir şey gösterilmez: öneriler yalnızca yerleşik sözlüklerden gelir, yazma profiliniz ve öğrenilmiş bölgeleriniz her zamanki gibi çalışır (yalnızca öğrenmeleri duraklatılır), sözlük düzeltmeleri ve çevrimdışı mini-YZ çalışmaya devam eder. Kişisel hiçbir şey girmez, kişisel hiçbir şey çıkmaz.</string>
     <string name="d89_f51_title">Metin düzeltme, tamamen çevrimdışı</string>

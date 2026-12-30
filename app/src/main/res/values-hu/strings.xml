@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Opcionális: e-mailek és nevek a névjegyekből</string>
     <string name="d89_f20_desc">Egy opcionális beállítás továbbá e-mail címeket és neveket kínál a cíjegyzékedből — az engedélyt pontosan ott kérik el, a beállításokban, soha a háttérben.</string>
     <string name="d89_f21_title">Külön billentyűzet URL- és e-mail-mezőkhöz</string>
-    <string name="d89_f21_desc">A webcím- vagy e-mail-mező automatikusan saját billentyűsort kap (https://, www., külön @ vagy perjel) — a kiegészítő sorból bármikor visszaválthatsz a szokásos billentyűzetre, ha csak keresni vagy normálisan gépelni akarsz.</string>
+    <string name="d89_f21_desc">A webcím- vagy e-mail-mező automatikusan saját billentyűsort kap (https://, www., külön @ vagy perjel) — a javaslatsávban bármikor visszaválthatsz a szokásos billentyűzetre, ha csak keresni vagy normálisan gépelni akarsz.</string>
     <string name="d89_f22_title">Nézd meg, mit tanult a billentyűzet</string>
     <string name="d89_f22_desc">Nézd meg minden szót, amelyet az AdaptKey a saját gépelésedből tanult meg, a beépített szótártól teljesen elkülönítve, és távolítsd el őket egyenként.</string>
     <string name="d89_f23_title">Jelszókezelő javaslatai</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Javasolja a hiányzó szóközt az összeragadt szavakban</string>
     <string name="d89_f25_desc">A szóköz nélkül begépelt két szót újra szétválasztva kínálja fel, egy hagyományos javaslatsáv-érintésként.</string>
     <string name="d89_f26_title">Felfelé söprés a kiegészítő sorért</string>
-    <string name="d89_f26_desc">A billentyűzeten felfelé söprés további műveletek sorát tárja fel — az emojipanelt, egy beállítási gyorsparancsot, a csúszó gépelés be/ki gombját, személyes érintési zónamodelled élő nézetét, valamint a hitelesítési adatok és az URL/e-mail mód kézi kapcsolóit, ha aktuálisak — és, ha a számsor ki van kapcsolva, ugyanaz a söprés a számjegyeket is visszahozza.</string>
+    <string name="d89_f26_desc">A billentyűzeten felfelé söprés további műveletek sorát tárja fel — az emojipanelt, a szövegellenőrzést, az inkognitó módot, a csúszó gépelés és a mini-LLM gombját, valamint egy hárompontos menüt a beállításokkal, az érintési zónák nézetével és a bejelentkezési javaslatokkal. Ha a számsor ki van kapcsolva, ugyanaz a söprés a számjegyeket is visszahozza.</string>
     <string name="d89_f27_title">Beállítások mentése és visszaállítása</string>
     <string name="d89_f27_desc">Exportáld a beállításaidat, a mentett felhasználóneveket/e-mail-címeket és mindent, amit a billentyűzet megtanult, egyetlen fájlba, és importáld újra egy másik eszközön — jelszavak soha nem kerülnek bele, mert soha nem tárolódnak.</string>
     <string name="d89_f28_title">További nyelvek telepítése</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">A betűoldal közvetlenül gyakorlatilag minden releváns karaktert kínál — dupla sarkú billentyűk, a számjegysor saját szimbólumokkal és a hosszú nyomás felugrói is — a mindennapi gépeléshez nem kell kiteérni a speciális karakterek oldalaira.</string>
     <string name="d666_favorite_confirm_delete">Törlés megerősítése</string>
     <string name="d669_extra_row_incognito">Inkognitó mód</string>
+    <string name="d713_menu">További funkciók</string>
+    <string name="d713_settings">Beállítások</string>
+    <string name="d713_touch_zones">Érintési zónák</string>
+    <string name="d713_login_data">Bejelentkezési adatok</string>
+    <string name="d713_url_keyboard">Billentyűzet webcímekhez</string>
+    <string name="d713_back_to_keyboard">Vissza a billentyűzethez</string>
     <string name="d89_f50_title">Az inkognitó mezők nem tanulnak semmit</string>
     <string name="d89_f50_desc">Egy olyan mezőben, amelyet az alkalmazás privátnak jelöl - vagy amelyet a plusz sor inkognito kapcsolójával magad jelölsz meg - semmi új nem tanulódik, és semmi személyes nem jelenik meg: a javaslatok kizárólag a beépített szótárakból érkeznek, a gépelési profilod és a megtanult zónák a szokásos módon működnek (csak a tanulásuk szünetel), miközben a szótári javítások és az offline mini-AI tovább működik. Semmi személyes nem megy be, semmi személyes nem jön ki.</string>
     <string name="d89_f51_title">Korrektúra, teljesen offline</string>

@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Pilihan: emel dan nama daripada kenalan Anda</string>
     <string name="d89_f20_desc">Tetapan pilihan turut menawarkan alamat emel dan nama daripada buku alamat Anda — kebenaran diminta tepat di sana, dalam tetapan, tidak pernah di latar belakang.</string>
     <string name="d89_f21_title">Papan kekunci khusus untuk medan URL dan e-mel</string>
-    <string name="d89_f21_desc">Medan alamat web atau e-mel secara automatik mendapat baris kekuncinya sendiri (https://, www., @ atau garis condong khusus) — boleh ditukar kembali kepada papan kekunci biasa daripada baris tambahan jika anda hanya mahu mencari atau menaip seperti biasa.</string>
+    <string name="d89_f21_desc">Medan alamat web atau e-mel secara automatik mendapat baris kekuncinya sendiri (https://, www., @ atau garis condong khusus) — boleh ditukar kembali kepada papan kekunci biasa daripada bar cadangan jika anda hanya mahu mencari atau menaip seperti biasa.</string>
     <string name="d89_f22_title">Semak apa yang telah dipelajari papan kekunci</string>
     <string name="d89_f22_desc">Lihat setiap perkataan yang AdaptKey pelajari sendiri daripada penaipan anda, sepenuhnya berasingan daripada kamus terbina dalam, dan alih keluar satu demi satu.</string>
     <string name="d89_f23_title">Cadangan pengurus kata laluan</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Mencadangkan ruang yang hilang dalam perkataan yang bercantum</string>
     <string name="d89_f25_desc">Dua perkataan yang ditaip tanpa ruang di antaranya ditawarkan kembali secara berasingan, sebagai ketikan biasa pada bar cadangan.</string>
     <string name="d89_f26_title">Leret ke atas untuk baris tambahan</string>
-    <string name="d89_f26_desc">Leretan ke atas pada papan kekunci mendedahkan baris tindakan tambahan — panel emoji, pintasan tetapan, butang hidup/mati taipan luncur, paparan langsung model zon sentuh peribadi anda, dan suis manual untuk mod bukti kelayakan serta URL/e-mel apabila berkaitan — dan dengan baris angka dimatikan, leretan yang sama turut mengembalikan angka.</string>
+    <string name="d89_f26_desc">Leretan ke atas pada papan kekunci mendedahkan baris tindakan tambahan — panel emoji, semakan teks, mod inkognito, butang untuk taipan luncur dan mini-LLM, serta menu tiga titik dengan tetapan, paparan zon sentuh anda dan cadangan log masuk. Apabila baris angka dimatikan, leretan yang sama turut mengembalikan angka.</string>
     <string name="d89_f27_title">Sandaran dan pulihkan tetapan anda</string>
     <string name="d89_f27_desc">Eksport tetapan anda, nama pengguna/e-mel yang disimpan, dan segala yang telah dipelajari papan kekunci ke satu fail, kemudian import semula pada peranti lain — kata laluan tidak pernah disertakan, kerana ia tidak pernah disimpan.</string>
     <string name="d89_f28_title">Pasang bahasa tambahan</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Halaman huruf menawarkan hampir semua aksara berkaitan secara terus — kekunci sudut berganda, baris digit dengan simbolnya sendiri dan popup tekan lama termasuk — dalam kegunaan harian tidak perlu ke halaman aksara khas.</string>
     <string name="d666_favorite_confirm_delete">Sahkan padaman</string>
     <string name="d669_extra_row_incognito">Mod Inkognito</string>
+    <string name="d713_menu">Lagi fungsi</string>
+    <string name="d713_settings">Tetapan</string>
+    <string name="d713_touch_zones">Zon sentuh</string>
+    <string name="d713_login_data">Data log masuk</string>
+    <string name="d713_url_keyboard">Papan kekunci untuk alamat web</string>
+    <string name="d713_back_to_keyboard">Kembali ke papan kekunci</string>
     <string name="d89_f50_title">Medan incognito tidak mempelajari apa-apa</string>
     <string name="d89_f50_desc">Dalam medan yang ditanda peribadi oleh aplikasi - atau yang anda tandakan sendiri dengan suis incognito di baris tambahan - tiada yang baru dipelajari dan tiada yang peribadi ditunjukkan: cadangan datang hanya dari kamus terbina dalam, profil taipan anda dan zon yang dipelajari berfungsi seperti biasa (hanya pembelajarannya dijeda), manakala pembetulan kamus dan mini-AI luar talian terus berfungsi. Tiada yang peribadi masuk, tiada yang peribadi keluar.</string>
     <string name="d89_f51_title">Semakan teks, sepenuhnya luar talian</string>

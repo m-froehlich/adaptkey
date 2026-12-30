@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Opsyonal: mga email at pangalan mula sa mga contact mo</string>
     <string name="d89_f20_desc">Ang opsyonal na setting ay nag-aalok din ng mga email address at pangalan mula sa address book mo — ang pahintulot ay hinihingi mismo doon, sa mga setting, hindi kailanman sa likod.</string>
     <string name="d89_f21_title">Nakalaang keyboard para sa mga URL at email field</string>
-    <string name="d89_f21_desc">Ang field ng web address o email ay awtomatikong nakakakuha ng sariling hanay ng mga key (https://, www., nakalaang @ o slash) — maaaring ibalik sa karaniwang keyboard mula sa dagdag na hanay kung gusto mo lang maghanap o mag-type nang normal.</string>
+    <string name="d89_f21_desc">Ang field ng web address o email ay awtomatikong nakakakuha ng sariling hanay ng mga key (https://, www., nakalaang @ o slash) — maaaring ibalik sa karaniwang keyboard sa suggestion bar kung gusto mo lang maghanap o mag-type nang normal.</string>
     <string name="d89_f22_title">Suriin ang natutunan ng keyboard</string>
     <string name="d89_f22_desc">Tingnan ang bawat salitang itinuro ng AdaptKey sa sarili nito mula sa pagta-type mo, ganap na hiwalay sa built-in na diksyunaryo, at alisin ang mga ito nang isa-isa.</string>
     <string name="d89_f23_title">Mga mungkahi ng password manager</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Nagmumungkahi ng nawawalang espasyo sa magkakadikit na salita</string>
     <string name="d89_f25_desc">Ang dalawang salitang na-type nang walang espasyo sa pagitan ay iniaalok muli nang magkahiwalay, bilang karaniwang tap sa suggestion bar.</string>
     <string name="d89_f26_title">Mag-swipe pataas para sa dagdag na hanay</string>
-    <string name="d89_f26_desc">Ang pag-swipe pataas sa keyboard ay naglalabas ng hanay ng mga karagdagang aksyon — ang emoji panel, isang shortcut sa mga setting, isang on/off na button para sa pag-slide sa pag-type, isang live na tanaw ng personal mong touch-zone model, at mga manwal na toggle para sa credential at URL/email mode kapag kaugnay — at kapag naka-off ang number row, ibinabalik din ng parehong swipe ang mga numero.</string>
+    <string name="d89_f26_desc">Ang pag-swipe pataas sa keyboard ay naglalabas ng hanay ng mga karagdagang aksyon — ang emoji panel, pagsusuri ng teksto, mode na incognito, mga button para sa pag-slide sa pag-type at sa mini-LLM, at isang menu na may tatlong tuldok para sa mga setting, tanaw ng iyong mga touch zone at mga mungkahi sa pag-login. Kapag naka-off ang number row, ibinabalik din ng parehong swipe ang mga numero.</string>
     <string name="d89_f27_title">I-back up at ibalik ang mga setting mo</string>
     <string name="d89_f27_desc">I-export ang mga setting mo, mga naka-save na username/email, at lahat ng natutunan ng keyboard sa isang file, at i-import ito muli sa ibang device — hindi kailanman isinasama ang mga password, dahil hindi kailanman iniimbak ang mga ito.</string>
     <string name="d89_f28_title">Mag-install ng karagdagang wika</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Ang pahina ng mga letra ay direktang nag-aalok ng halos lahat ng kaugnay na karakter — dobleng-sulok na mga key, ang hanay ng mga digit na may sariling simbolo, at mga popup ng mahabang pagpindot kasama — sa pang-araw-araw na pagta-type hindi na kailangang pumunta sa mga pahina ng espesyal na karakter.</string>
     <string name="d666_favorite_confirm_delete">Kumpirmahin ang pag-delete</string>
     <string name="d669_extra_row_incognito">Mode na incognito</string>
+    <string name="d713_menu">Higit pang function</string>
+    <string name="d713_settings">Mga setting</string>
+    <string name="d713_touch_zones">Mga touch zone</string>
+    <string name="d713_login_data">Data sa pag-login</string>
+    <string name="d713_url_keyboard">Keyboard para sa mga web address</string>
+    <string name="d713_back_to_keyboard">Bumalik sa keyboard</string>
     <string name="d89_f50_title">Ang mga incognito field ay walang natututunan</string>
     <string name="d89_f50_desc">Sa field na minamarkahan ng app bilang pribado - o sa markahan mo mismo gamit ang incognito switch sa extra row - walang bagong natutunan at walang personal na ipinapakita: ang mga suhestiyon ay galing lang sa mga kasamang diksyunaryo, ang iyong typing profile at mga natutunang zone ay gumagana gaya ng dati (ang pagkatuto lamang ang humihinto), habang ang mga pagwawasto mula sa diksyunaryo at ang offline mini-AI ay nagpapatuloy. Walang personal na pumapasok, walang personal na lumalabas.</string>
     <string name="d89_f51_title">Pagwawasto ng teksto, ganap na offline</string>

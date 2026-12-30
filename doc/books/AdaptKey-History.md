@@ -37041,3 +37041,17 @@ neue Versionen. Damit zeigt kein Paket mehr "Basis"; der Hinweis kommt wieder, s
 
 **Verworfen:** seltene Wörter in jedem Fall vor der Autokorrektur zu schützen wie im Deutschen. Ist das Nachbarwort über 2.000-mal so häufig, ist es fast immer
 ein Vertipper.
+
+## §733 - D-713: Extra-Row aufgeräumt (1.6.48 und 1.6.49)
+
+**Anlass (Nutzer, 2026-12-30):** In der Row waren mit der Zeit bis zu acht Buttons gelandet, und der Clipboard-Verlauf (D-676) bringt den nächsten.
+
+**Entscheidungen des Nutzers:** In die Row kommt, was man beim Schreiben braucht. Schlüssel und URL-Button stehen links in der Vorschlagsleiste, nur in
+ihren Feldern. Settings, Touch-Zonen und die Anmeldevorschläge für nicht erkannte Felder liegen im ⋮-Menü. Die Row geht in Login- und URL-Feldern nicht
+mehr von selbst auf. Der Abstand der Buttons sinkt von 8 auf 7 dp.
+
+**Verworfen:** den Schlüssel durch Wischen in der Vorschlagsleiste hervorzuholen, weil die Leiste schon vier Gesten hat und der Hinweis darauf immer
+sichtbar wäre. Der LLM-Schalter bleibt vorerst neben Glide, weil ein Umzug nur eines der beiden nicht erklärbar wäre.
+
+**Nachbesserung in 1.6.49 (Nutzer):** Das Menü war zu breit und brach den längsten Text trotzdem um. Jetzt heißen die Einträge kurz "Settings", "Tippzonen" und
+"Anmeldedaten", und die Breite folgt dem Inhalt. Beim ersten Öffnen zögerte es; es wird nun nach dem Hochwischen der Row einmal unsichtbar gezeichnet.

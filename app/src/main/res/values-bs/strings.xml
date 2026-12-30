@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Po izboru: adrese i imena iz kontakata</string>
     <string name="d89_f20_desc">Po izboru postavka dodatno nudi adrese e-pošte i imena iz vašeg adresara — dozvola se traži upravo tamo, u postavkama, nikad u pozadini.</string>
     <string name="d89_f21_title">Posebna tastatura za polja URL-a i e-pošte</string>
-    <string name="d89_f21_desc">Polje za web-adresu ili e-poštu automatski dobiva vlastiti red tipki (https://, www., poseban @ ili kosa crta) — iz dodatnog reda može se vratiti na običnu tastaturu ako samo želite pretraživati ili kucati normalno.</string>
+    <string name="d89_f21_desc">Polje za web-adresu ili e-poštu automatski dobiva vlastiti red tipki (https://, www., poseban @ ili kosa crta) — u traci s prijedlozima može se vratiti na običnu tastaturu ako samo želite pretraživati ili kucati normalno.</string>
     <string name="d89_f22_title">Pregled onoga što je tastatura naučila</string>
     <string name="d89_f22_desc">Pogledajte svaku riječ koju je AdaptKey naučio iz vašeg kucanja, potpuno odvojeno od ugrađenog rječnika, i uklonite ih pojedinačno.</string>
     <string name="d89_f23_title">Prijedlozi upravitelja lozinki</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Predlaže razmak koji nedostaje u slijepljenim riječima</string>
     <string name="d89_f25_desc">Dvije riječi ukucane bez razmaka nude se nazad odvojeno, kao običan dodir na traci prijedloga.</string>
     <string name="d89_f26_title">Prevlačenje prema gore za dodatni red</string>
-    <string name="d89_f26_desc">Prevlačenje prema gore po tastaturi otkriva red dodatnih radnji — ploču s emotikonima, prečicu do postavki, dugme za uključivanje/isključivanje kliznog kucanja, prikaz uživo vašeg ličnog modela zona dodira i ručne prekidače za način unosa vjerodajnica te URL-a/e-pošte kad su važni — a kad je red brojeva isključen, isti potez vraća i brojke.</string>
+    <string name="d89_f26_desc">Prevlačenje prema gore po tastaturi otkriva red dodatnih radnji — ploču s emotikonima, provjeru teksta, incognito režim, dugmad za klizno kucanje i mini-LLM te meni s tri tačke u kojem su postavke, prikaz zona dodira i prijedlozi podataka za prijavu. Kad je red brojeva isključen, isti potez vraća i brojke.</string>
     <string name="d89_f27_title">Sigurnosna kopija i vraćanje postavki</string>
     <string name="d89_f27_desc">Izvezite postavke, sačuvana korisnička imena/e-adrese i sve što je tastatura naučila u jednu datoteku i ponovo je uvezite na drugom uređaju — lozinke nikad nisu uključene jer se nikad ne pohranjuju.</string>
     <string name="d89_f28_title">Instaliranje dodatnih jezika</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Stranica slova nudi izravno praktički sve relevantne znakove — dvostruki ugaoni tasteri, red cifara sa svojim simbolima i iskačući meniji dugog pritiska uključivo — u svakodnevnom kucanju nije potrebno odlaziti na stranice posebnih znakova.</string>
     <string name="d666_favorite_confirm_delete">Potvrdi brisanje</string>
     <string name="d669_extra_row_incognito">Incognito režim</string>
+    <string name="d713_menu">Više funkcija</string>
+    <string name="d713_settings">Postavke</string>
+    <string name="d713_touch_zones">Zone dodira</string>
+    <string name="d713_login_data">Podaci za prijavu</string>
+    <string name="d713_url_keyboard">Tastatura za web-adrese</string>
+    <string name="d713_back_to_keyboard">Nazad na tastaturu</string>
     <string name="d89_f50_title">Incognito polja ništa ne uče</string>
     <string name="d89_f50_desc">U polju koje aplikacija označi kao privatno - ili u onom koje sami označite incognito prekidačem u dodatnom redu - ništa novo se ne uči i ništa lično se ne prikazuje: prijedlozi dolaze samo iz ugrađenih rječnika, vaš profil kucanja i naučene zone rade kao i obično (pauzira samo njihovo učenje), dok ispravke iz rječnika i offline mini-AI nastavljaju raditi. Ništa lično ne ulazi, ništa lično ne izlazi.</string>
     <string name="d89_f51_title">Lektura, potpuno offline</string>

@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Option : e-mails et noms depuis vos contacts</string>
     <string name="d89_f20_desc">Un réglage optionnel propose en plus des adresses e-mail et des noms de votre carnet d\'adresses — l\'autorisation correspondante est demandée exactement là, dans les réglages, jamais en arrière-plan.</string>
     <string name="d89_f21_title">Clavier dédié aux champs d\'URL et d\'e-mail</string>
-    <string name="d89_f21_desc">Un champ d\'adresse web ou d\'e-mail reçoit automatiquement sa propre rangée de touches (https://, www., un @ ou une barre oblique dédiés) — on peut revenir au clavier normal depuis la rangée supplémentaire si l\'on veut simplement chercher ou écrire normalement.</string>
+    <string name="d89_f21_desc">Un champ d\'adresse web ou d\'e-mail reçoit automatiquement sa propre rangée de touches (https://, www., un @ ou une barre oblique dédiés) — on peut revenir au clavier normal depuis la barre de suggestions si l\'on veut simplement chercher ou écrire normalement.</string>
     <string name="d89_f22_title">Voir ce que le clavier a appris</string>
     <string name="d89_f22_desc">Consultez chaque mot qu\'AdaptKey a appris de votre propre saisie, totalement séparé du dictionnaire intégré, et supprimez-les un par un.</string>
     <string name="d89_f23_title">Suggestions du gestionnaire de mots de passe</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Suggère l\'espace manquant dans les mots collés</string>
     <string name="d89_f25_desc">Deux mots saisis sans espace entre eux sont proposés séparés, comme une suggestion normale de la barre à toucher.</string>
     <string name="d89_f26_title">Balayer vers le haut pour la rangée supplémentaire</string>
-    <string name="d89_f26_desc">Un balayage vers le haut sur le clavier révèle une rangée d\'actions supplémentaires — le panneau d\'émojis, un raccourci vers les paramètres, un bouton marche/arrêt de la saisie gestuelle, une vue en direct de votre modèle personnel de zones de frappe, et des bascules manuelles pour les modes identifiants et URL/e-mail lorsqu\'ils sont pertinents — et, la rangée de chiffres désactivée, le même balayage ramène aussi les chiffres.</string>
+    <string name="d89_f26_desc">Un balayage vers le haut sur le clavier révèle une rangée d\'actions supplémentaires — le panneau d\'émojis, la relecture, le mode incognito, des boutons pour la saisie gestuelle et le mini-LLM, et un menu à trois points avec les paramètres, la vue de vos zones de frappe et les suggestions d\'identifiants. Si la rangée de chiffres est désactivée, le même balayage ramène aussi les chiffres.</string>
     <string name="d89_f27_title">Sauvegarder et restaurer vos paramètres</string>
     <string name="d89_f27_desc">Exportez vos paramètres, vos identifiants et e-mails enregistrés et tout ce que le clavier a appris dans un seul fichier, puis importez-le sur un autre appareil — les mots de passe n\'y figurent jamais, puisqu\'ils ne sont jamais enregistrés.</string>
     <string name="d89_f28_title">Installer des langues supplémentaires</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">La page des lettres propose directement pratiquement tous les caractères utiles — touches à double coin, rangée de chiffres avec ses propres symboles et popups d\'appui long compris — au quotidien, aucun détour par les pages de caractères spéciaux n\'est nécessaire.</string>
     <string name="d666_favorite_confirm_delete">Confirmer la suppression</string>
     <string name="d669_extra_row_incognito">Mode incognito</string>
+    <string name="d713_menu">Plus de fonctions</string>
+    <string name="d713_settings">Paramètres</string>
+    <string name="d713_touch_zones">Zones de frappe</string>
+    <string name="d713_login_data">Identifiants</string>
+    <string name="d713_url_keyboard">Clavier pour adresses web</string>
+    <string name="d713_back_to_keyboard">Retour au clavier</string>
     <string name="d89_f50_title">Les champs incognito n\'apprennent rien</string>
     <string name="d89_f50_desc">Dans un champ qu\'une app marque comme privé - ou dans celui que vous marquez vous-même avec le bouton incognito de la rangée supplémentaire - rien de nouveau n\'est appris et rien de personnel n\'est affiché : les suggestions viennent uniquement des dictionnaires intégrés, votre profil de frappe et les zones apprises fonctionnent comme d\'habitude (seul leur apprentissage est suspendu), tandis que les corrections du dictionnaire et la mini-IA hors ligne continuent de fonctionner. Rien de personnel n\'entre, rien de personnel ne sort.</string>
     <string name="d89_f51_title">Relecture, entièrement hors ligne</string>

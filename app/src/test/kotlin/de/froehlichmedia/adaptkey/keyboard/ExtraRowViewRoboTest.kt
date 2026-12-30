@@ -24,10 +24,10 @@ import org.robolectric.shadows.ShadowLooper
 @Config(sdk = [34], qualifiers = "mdpi")
 class ExtraRowViewRoboTest {
     
-    private fun buttons(widthDp: Int, urlField: Boolean): List<TextView> {
+    private fun buttons(widthDp: Int, canProofread: Boolean): List<TextView> {
         val row = ExtraRowView(RuntimeEnvironment.getApplication())
         row.visibility = View.VISIBLE
-        row.urlModeButtonVisible = urlField
+        row.proofreadButtonVisible = canProofread
         repeat(2) {
             row.forceLayout()
             row.measure(
@@ -42,8 +42,15 @@ class ExtraRowViewRoboTest {
     }
     
     @Test
-    fun fromTheRightSettingsTouchZonesLlmGlide() {
-        assertEquals(listOf("⚙", "🎯", "LLM", ExtraRowView.GLIDE_ICON), buttons(411, false).reversed().take(4).map { it.text.toString() })
+    fun theButtonsAreInTheirOrder() {
+        val expected = listOf("😊", ExtraRowView.INCOGNITO_ICON, "📝", ExtraRowView.GLIDE_ICON, "LLM", "⋮")
+        assertEquals(expected, buttons(411, true).map { it.text.toString() })
+        assertEquals(expected - "📝", buttons(411, false).map { it.text.toString() })
+    }
+    
+    @Test
+    fun everyButtonIsDescribed() {
+        assertTrue(buttons(411, true).none { it.contentDescription.isNullOrBlank() })
     }
     
     @Test
@@ -68,11 +75,11 @@ class ExtraRowViewRoboTest {
     @Test
     fun theButtonsNeverOverlap() {
         for (width in listOf(320, 360, 411)) {
-            for (urlField in listOf(false, true)) {
-                val buttons = buttons(width, urlField)
-                assertEquals(if (urlField) 8 else 7, buttons.size)
-                assertTrue("$width $urlField", buttons.first().left >= 0 && buttons.last().right <= width)
-                assertTrue("$width $urlField", buttons.zipWithNext().all { (a, b) -> a.right <= b.left })
+            for (canProofread in listOf(false, true)) {
+                val buttons = buttons(width, canProofread)
+                assertEquals(if (canProofread) 6 else 5, buttons.size)
+                assertTrue("$width $canProofread", buttons.first().left >= 0 && buttons.last().right <= width)
+                assertTrue("$width $canProofread", buttons.zipWithNext().all { (a, b) -> a.right <= b.left })
             }
         }
     }

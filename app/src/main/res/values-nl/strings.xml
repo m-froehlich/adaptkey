@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Optioneel: e-mails en namen uit je contacten</string>
     <string name="d89_f20_desc">Een optionele instelling biedt daarnaast e-mailadressen en namen uit je adresboek aan — de toestemming wordt exact daar gevraagd, in de instellingen, nooit op de achtergrond.</string>
     <string name="d89_f21_title">Eigen toetsenbord voor URL- en e-mailvelden</string>
-    <string name="d89_f21_desc">Een veld voor een webadres of e-mailadres krijgt automatisch een eigen toetsenrij (https://, www., een aparte @ of schuine streep) — via de extra rij terug te schakelen naar het gewone toetsenbord als je gewoon wilt zoeken of normaal typen.</string>
+    <string name="d89_f21_desc">Een veld voor een webadres of e-mailadres krijgt automatisch een eigen toetsenrij (https://, www., een aparte @ of schuine streep) — in de suggestiebalk terug te schakelen naar het gewone toetsenbord als je gewoon wilt zoeken of normaal typen.</string>
     <string name="d89_f22_title">Bekijk wat het toetsenbord heeft geleerd</string>
     <string name="d89_f22_desc">Zie elk woord dat AdaptKey zichzelf uit je eigen typen heeft aangeleerd, volledig los van het ingebouwde woordenboek, en verwijder ze stuk voor stuk.</string>
     <string name="d89_f23_title">Suggesties van de wachtwoordmanager</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Stelt de ontbrekende spatie voor in aaneengeschreven woorden</string>
     <string name="d89_f25_desc">Twee woorden die zonder spatie zijn getypt worden weer los aangeboden, als een gewone tik in de suggestiebalk.</string>
     <string name="d89_f26_title">Omhoog vegen voor de extra rij</string>
-    <string name="d89_f26_desc">Een veeg omhoog op het toetsenbord toont een rij extra acties — het emojipaneel, een snelkoppeling naar de instellingen, een aan/uit-knop voor glide-typen, een live weergave van je persoonlijke aanraakzonemodel en handmatige schakelaars voor de modus voor inloggegevens en URL/e-mail wanneer die relevant zijn — en, met de cijferrij uit, haalt dezelfde veeg ook de cijfers terug.</string>
+    <string name="d89_f26_desc">Een veeg omhoog op het toetsenbord toont een rij extra acties — het emojipaneel, tekstcontrole, de incognitomodus, knoppen voor glide-typen en de mini-LLM, en een menu met drie puntjes met de instellingen, de weergave van je aanraakzones en inlogsuggesties. Met de cijferrij uit haalt dezelfde veeg ook de cijfers terug.</string>
     <string name="d89_f27_title">Instellingen back-uppen en herstellen</string>
     <string name="d89_f27_desc">Exporteer je instellingen, opgeslagen gebruikersnamen/e-mailadressen en alles wat het toetsenbord heeft geleerd naar één bestand en importeer het op een ander apparaat weer — wachtwoorden zitten er nooit bij, omdat ze nooit worden opgeslagen.</string>
     <string name="d89_f28_title">Extra talen installeren</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">De letterpagina biedt vrijwel elk relevant teken direct aan — dubbele hoektoetsen, de cijferrij met eigen symbolen en de langetik-popups inbegrepen — in het dagelijkse gebruik is een omweg naar de leestekenpagina\'s niet nodig.</string>
     <string name="d666_favorite_confirm_delete">Verwijderen bevestigen</string>
     <string name="d669_extra_row_incognito">Incognitomodus</string>
+    <string name="d713_menu">Meer functies</string>
+    <string name="d713_settings">Instellingen</string>
+    <string name="d713_touch_zones">Aanraakzones</string>
+    <string name="d713_login_data">Inloggegevens</string>
+    <string name="d713_url_keyboard">Toetsenbord voor webadressen</string>
+    <string name="d713_back_to_keyboard">Terug naar het toetsenbord</string>
     <string name="d89_f50_title">Incognitovelden leren niets</string>
     <string name="d89_f50_desc">In een veld dat een app als privé markeert - of een veld dat je zelf markeert met de incognito-schakelaar in de extra rij - wordt niets nieuws geleerd en wordt niets persoonlijks getoond: suggesties komen uitsluitend uit de ingebouwde woordenboeken, je typprofiel en geleerde zones werken gewoon door (alleen hun leren wordt gepauzeerd), terwijl woordenboekcorrecties en de offline mini-AI gewoon blijven werken. Niets persoonlijks gaat erin, niets persoonlijks komt eruit.</string>
     <string name="d89_f51_title">Proeflezen, volledig offline</string>

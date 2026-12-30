@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Opsional: email dan nama dari kontak Anda</string>
     <string name="d89_f20_desc">Pengaturan opsional juga menawarkan alamat email dan nama dari buku alamat Anda — izin diminta tepat di sana, di pengaturan, tidak pernah di latar belakang.</string>
     <string name="d89_f21_title">Papan ketik khusus untuk kolom URL dan email</string>
-    <string name="d89_f21_desc">Kolom alamat web atau email otomatis mendapat baris tombolnya sendiri (https://, www., @ atau garis miring khusus) — dapat dialihkan kembali ke papan ketik biasa dari baris tambahan jika Anda hanya ingin mencari atau mengetik seperti biasa.</string>
+    <string name="d89_f21_desc">Kolom alamat web atau email otomatis mendapat baris tombolnya sendiri (https://, www., @ atau garis miring khusus) — dapat dialihkan kembali ke papan ketik biasa dari bilah saran jika Anda hanya ingin mencari atau mengetik seperti biasa.</string>
     <string name="d89_f22_title">Tinjau apa yang telah dipelajari papan ketik</string>
     <string name="d89_f22_desc">Lihat setiap kata yang dipelajari AdaptKey sendiri dari pengetikan Anda, sepenuhnya terpisah dari kamus bawaan, dan hapus satu per satu.</string>
     <string name="d89_f23_title">Saran pengelola kata sandi</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Menyarankan spasi yang hilang pada kata yang menyatu</string>
     <string name="d89_f25_desc">Dua kata yang diketik tanpa spasi ditawarkan kembali terpisah, sebagai ketukan biasa di bilah saran.</string>
     <string name="d89_f26_title">Geser ke atas untuk baris tambahan</string>
-    <string name="d89_f26_desc">Geseran ke atas pada papan ketik memperlihatkan baris tindakan tambahan — panel emoji, pintasan pengaturan, tombol aktif/nonaktif mengetik geser, tampilan langsung model zona sentuh pribadi Anda, dan sakelar manual untuk mode kredensial serta URL/email bila relevan — dan dengan baris angina mati, geseran yang sama juga mengembalikan angka.</string>
+    <string name="d89_f26_desc">Geseran ke atas pada papan ketik memperlihatkan baris tindakan tambahan — panel emoji, pemeriksaan teks, mode incognito, tombol untuk mengetik geser dan mini-LLM, serta menu tiga titik berisi pengaturan, tampilan zona sentuh Anda, dan saran data masuk. Jika baris angka dimatikan, geseran yang sama juga mengembalikan angka.</string>
     <string name="d89_f27_title">Cadangkan dan pulihkan pengaturan Anda</string>
     <string name="d89_f27_desc">Ekspor pengaturan, nama pengguna/email tersimpan, dan semua yang telah dipelajari papan ketik ke satu berkas, lalu impor lagi di perangkat lain — kata sandi tidak pernah disertakan, karena tidak pernah disimpan.</string>
     <string name="d89_f28_title">Pasang bahasa tambahan</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Halaman huruf menawarkan hampir semua karakter yang relevan secara langsung — tombol sudut ganda, baris angka dengan simbolnya sendiri, dan popup tekan lama termasuk — dalam penggunaan sehari-hari tidak perlu mampir ke halaman karakter khusus.</string>
     <string name="d666_favorite_confirm_delete">Konfirmasi hapus</string>
     <string name="d669_extra_row_incognito">Mode Incognito</string>
+    <string name="d713_menu">Fungsi lainnya</string>
+    <string name="d713_settings">Pengaturan</string>
+    <string name="d713_touch_zones">Zona sentuh</string>
+    <string name="d713_login_data">Data masuk</string>
+    <string name="d713_url_keyboard">Papan ketik untuk alamat web</string>
+    <string name="d713_back_to_keyboard">Kembali ke papan ketik</string>
     <string name="d89_f50_title">Kolom incognito tidak mempelajari apa pun</string>
     <string name="d89_f50_desc">Di kolom yang ditandai privat oleh aplikasi - atau yang Anda tandai sendiri dengan sakelar incognito di baris ekstra - tidak ada yang baru dipelajari dan tidak ada yang pribadi ditampilkan: saran hanya berasal dari kamus bawaan, profil mengetik Anda dan zona yang dipelajari tetap berfungsi seperti biasa (hanya proses belajarnya dijeda), sementara koreksi kamus dan mini-AI offline tetap berjalan. Tidak ada yang pribadi masuk, tidak ada yang pribadi keluar.</string>
     <string name="d89_f51_title">Koreksi teks, sepenuhnya luring</string>

@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Volitelně: e-maily a jména z kontaktů</string>
     <string name="d89_f20_desc">Volitelné nastavení navíc nabízí e-mailové adresy a jména z vašeho adresáře — oprávnění se ptá přesně tam, v nastavení, nikdy na pozadí.</string>
     <string name="d89_f21_title">Vlastní klávesnice pro pole URL a e-mailu</string>
-    <string name="d89_f21_desc">Pole webové adresy nebo e-mailu automaticky dostane vlastní řadu kláves (https://, www., vlastní @ nebo lomítko) — z další řady lze přepnout zpět na běžnou klávesnici, pokud chcete jen hledat nebo psát normálně.</string>
+    <string name="d89_f21_desc">Pole webové adresy nebo e-mailu automaticky dostane vlastní řadu kláves (https://, www., vlastní @ nebo lomítko) — v liště návrhů lze přepnout zpět na běžnou klávesnici, pokud chcete jen hledat nebo psát normálně.</string>
     <string name="d89_f22_title">Přehled toho, co se klávesnice naučila</string>
     <string name="d89_f22_desc">Prohlédněte si každé slovo, které se AdaptKey naučil z vašeho psaní, zcela odděleně od vestavěného slovníku, a jednotlivě je odeberte.</string>
     <string name="d89_f23_title">Návrhy ze správce hesel</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Navrhne chybějící mezeru ve slepených slovech</string>
     <string name="d89_f25_desc">Dvě slova napsaná bez mezery se nabídnou zpět odděleně jako běžné klepnutí na liště návrhů.</string>
     <string name="d89_f26_title">Přejetí nahoru pro další řadu</string>
-    <string name="d89_f26_desc">Přejetí nahoru po klávesnici odkryje řadu dalších akcí — panel emoji, zkratku do nastavení, tlačítko zapnuto/vypnuto tažení prstem, živý pohled na váš osobní model zón dotyku a ruční přepínače režimu přihlašovacích údajů a URL/e-mailu, když jsou relevantní — a při vypnuté řadě číslic přinese stejné přejetí i číslice zpět.</string>
+    <string name="d89_f26_desc">Přejetí nahoru po klávesnici odkryje řadu dalších akcí — panel emoji, kontrolu textu, režim inkognito, tlačítka pro tažení prstem a mini-LLM a nabídku se třemi tečkami, kde jsou nastavení, zobrazení zón dotyku a návrhy přihlašovacích údajů. Při vypnuté řadě číslic vrátí stejné přejetí i číslice.</string>
     <string name="d89_f27_title">Záloha a obnovení nastavení</string>
     <string name="d89_f27_desc">Exportujte nastavení, uložená uživatelská jména/e-maily a vše, co se klávesnice naučila, do jediného souboru a znovu ho importujte na jiném zařízení — hesla nejsou nikdy zahrnuta, protože se nikdy neukládají.</string>
     <string name="d89_f28_title">Instalace dalších jazyků</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Stránka písmen nabízí přímo prakticky všechny relevantní znaky — dvojité rohové klávesy, řadu číslic s vlastními symboly i vyskakovací nabídky dlouhého podržení včetně — v každodenním psaní není nutná odbočka na stránky speciálních znaků.</string>
     <string name="d666_favorite_confirm_delete">Potvrdit smazání</string>
     <string name="d669_extra_row_incognito">Režim inkognito</string>
+    <string name="d713_menu">Další funkce</string>
+    <string name="d713_settings">Nastavení</string>
+    <string name="d713_touch_zones">Zóny dotyku</string>
+    <string name="d713_login_data">Přihlašovací údaje</string>
+    <string name="d713_url_keyboard">Klávesnice pro webové adresy</string>
+    <string name="d713_back_to_keyboard">Zpět na klávesnici</string>
     <string name="d89_f50_title">Pola inkognito se nic neučí</string>
     <string name="d89_f50_desc">V poli, které aplikace označí jako soukromé - nebo v tom, které si sami označíte přepínačem inkognito v přídavném řádku - se nic nového neučí a nic osobního se nezobrazuje: návrhy přicházejí pouze z vestavěných slovníků, váš profil psaní a naučené zóny fungují jako obvykle (pauzuje jen jejich učení), zatímco opravy ze slovníku i offline mini-AI dál fungují. Nic osobního nevstoupí, nic osobního nevyjde.</string>
     <string name="d89_f51_title">Korektura, zcela offline</string>

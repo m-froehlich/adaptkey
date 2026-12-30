@@ -791,6 +791,11 @@ its note lives under Older Rounds). Never read this section in full - locate per
   (100, 1.6.35) was device-confirmed 2026-12-29. Watch for first names and slang being corrected.
   Plan `plain-noun-noise-purge.md`.
 
+- **D-713 [Extra Row Cleanup] - RESOLVED (1.6.49), device-confirmed 2026-12-30:** `FieldModeButton` is the login and the web address switch at the
+  left of the suggestion bar, `showFieldModeButtons` in `AdaptKeyService` the one place that shows them. `ExtraRowMenuView` is the menu behind the
+  three dots, a layer in the keyboard's own window. The extra row no longer opens by itself in login and URL fields, gaps 7 dp. 6 new strings x 33
+  locales, `d89_f21_desc` and `d89_f26_desc` reworded. Tests: `ExtraRowMenuRoboTest`, `ExtraRowViewRoboTest`. Plan `extra-row-cleanup.md`, Spec §14.
+
 - **D-710 [Compact Pack Rows] - IMPLEMENTED (1.6.45), not yet device-confirmed:** `ButtonRole` has INSTALL and UPDATE instead of PRIMARY and
   styles the round buttons, `ActionMenu` is the menu behind the three dots, `BridgeUi.showProgress` fills the bar,
   `BrowserDownloads` turns the button into the import after a download without a bridge. `LanguagePacksActivity`

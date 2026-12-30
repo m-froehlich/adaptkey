@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Pasirinktinai: el. paštai ir vardai iš kontaktų</string>
     <string name="d89_f20_desc">Pasirinktinas nustatymas papildomai siūlo el. pašto adresus ir vardus iš jūsų adresatų knygos — leidimas prašomas būtent ten, nustatymuose, niekada fone.</string>
     <string name="d89_f21_title">Speciali klaviatūra URL ir el. pašto laukams</string>
-    <string name="d89_f21_desc">Interneto adreso ar el. pašto laukas automatiškai gauna savo klavišų eilutę (https://, www., atskiras @ ar pasvirasis brūkšnys) — iš papildomos eilutės galima grįžti prie įprastos klaviatūros, jei tik norite ieškoti ar rašyti įprastai.</string>
+    <string name="d89_f21_desc">Interneto adreso ar el. pašto laukas automatiškai gauna savo klavišų eilutę (https://, www., atskiras @ ar pasvirasis brūkšnys) — pasiūlymų juostoje galima grįžti prie įprastos klaviatūros, jei tik norite ieškoti ar rašyti įprastai.</string>
     <string name="d89_f22_title">Peržiūrėkite, ko klaviatūra išmoko</string>
     <string name="d89_f22_desc">Peržiūrėkite kiekvieną žodį, kurį „AdaptKey“ išmoko iš jūsų rašymo, visiškai atskirai nuo integruoto žodyno, ir pašalinkite juos po vieną.</string>
     <string name="d89_f23_title">Slaptažodžių tvarkytuvo pasiūlymai</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Siūlo trūkstamą tarpą sulipusiuose žodžiuose</string>
     <string name="d89_f25_desc">Du be tarpo įvesti žodžiai siūlomi atgal atskirai, kaip įprastas palietimas pasiūlymų juostoje.</string>
     <string name="d89_f26_title">Braukimas aukštyn papildomai eilutei</string>
-    <string name="d89_f26_desc">Braukimas aukštyn per klaviatūrą atskleidžia papildomų veiksmų eilutę — jaustukų skydelį, nuorodą į nustatymus, slankiojo rašymo įjungimo/išjungimo mygtuką, jūsų asmeninio prisilietimo zonų modelio tiesioginį vaizdą ir rankinius jungiklius prisijungimo duomenų bei URL/el. pašto režimui, kai jie aktualūs — o skaitmenų eilutei išjungai ta pati braukimas grąžina ir skaitmenis.</string>
+    <string name="d89_f26_desc">Braukimas aukštyn per klaviatūrą atskleidžia papildomų veiksmų eilutę — jaustukų skydelį, teksto tikrinimą, incognito režimą, slydančio rašymo ir mini-LLM mygtukus bei trijų taškų meniu su nustatymais, prisilietimo zonų vaizdu ir prisijungimo duomenų pasiūlymais. Kai skaičių eilutė išjungta, tas pats braukimas grąžina ir skaitmenis.</string>
     <string name="d89_f27_title">Nustatymų atsarginė kopija ir atkūrimas</string>
     <string name="d89_f27_desc">Eksportuokite nustatymus, išsaugotus naudotojų vardus/el. pašto adresus ir viską, ką klaviatūra išmoko, į vieną failą ir vėl importuokite jį kitame įrenginyje — slaptažodžiai niekada neįtraukiami, nes jie niekada nesaugomi.</string>
     <string name="d89_f28_title">Papildomų kalbų diegimas</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Raidžių puslapis siūlo tiesiogiai praktiškai visus svarbius simbolius — dvigubi kampiniai klavišai, skaitmenų eilutė su savais simboliais ir ilgo paspaudimo iškylantieji meniu įskaičiuoti — kasdien rašant nereikia užsukti į specialiųjų simbolių puslapius.</string>
     <string name="d666_favorite_confirm_delete">Patvirtinti trynimą</string>
     <string name="d669_extra_row_incognito">Incognito režimas</string>
+    <string name="d713_menu">Daugiau funkcijų</string>
+    <string name="d713_settings">Nustatymai</string>
+    <string name="d713_touch_zones">Prisilietimo zonos</string>
+    <string name="d713_login_data">Prisijungimo duomenys</string>
+    <string name="d713_url_keyboard">Klaviatūra interneto adresams</string>
+    <string name="d713_back_to_keyboard">Grįžti į klaviatūrą</string>
     <string name="d89_f50_title">Incognito laukai nieko nesimoko</string>
     <string name="d89_f50_desc">Lauke, kurį programėlė pažymi kaip privatų - arba tame, kurį pats pažymite inkognito perjungikliu papildomoje eilutėje - nieko naujo nesimokoma ir nieko asmeniško nerodoma: pasiūlymai ateina tik iš integruotų žodynų, jūsų rašymo profilis ir išmoktos zonos veikia kaip įprasta (pristabdomas tik jų mokymasis), o žodyno pataisymai ir neprisijungęs mini-AI toliau veikia. Nieko asmeniško neįeina, nieko asmeniško neišeina.</string>
     <string name="d89_f51_title">Teksto tikrinimas, visiškai be interneto</string>

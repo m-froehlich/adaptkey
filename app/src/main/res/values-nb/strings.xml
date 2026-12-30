@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Valgfritt: e-poster og navn fra kontaktene dine</string>
     <string name="d89_f20_desc">En valgfri innstilling tilbyr i tillegg e-postadresser og navn fra adresseboken din — tillatelsen spørres om akkurat der, i innstillingene, aldri i bakgrunnen.</string>
     <string name="d89_f21_title">Eget tastatur for URL- og e-postfelt</string>
-    <string name="d89_f21_desc">Et felt for nettadresse eller e-post får automatisk sin egen tasterad (https://, www., en egen @ eller skråstrek) — kan byttes tilbake til det vanlige tastaturet fra ekstraraden hvis du bare vil søke eller skrive som vanlig.</string>
+    <string name="d89_f21_desc">Et felt for nettadresse eller e-post får automatisk sin egen tasterad (https://, www., en egen @ eller skråstrek) — kan byttes tilbake til det vanlige tastaturet i forslagslinjen hvis du bare vil søke eller skrive som vanlig.</string>
     <string name="d89_f22_title">Se hva tastaturet har lært</string>
     <string name="d89_f22_desc">Se hvert ord AdaptKey har lært seg av din egen skriving, helt adskilt fra den innebygde ordlisten, og fjern dem ett og ett.</string>
     <string name="d89_f23_title">Forslag fra passordbehandleren</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Foreslår det manglende mellomrommet i sammenskrevne ord</string>
     <string name="d89_f25_desc">To ord skrevet uten mellomrom tilbys tilbake fra hverandre, som et vanlig trykk i forslagslinjen.</string>
     <string name="d89_f26_title">Sveip opp for ekstraraden</string>
-    <string name="d89_f26_desc">Et sveip opp på tastaturet viser en rad med ekstra handlinger — emojipanelet, en snarvei til innstillingene, en på/av-knapp for glide-tasting, en direktevisning av din personlige modell for berøringssoner og manuelle vippebrytere for legitimasjons- og URL/e-postmodus når de er relevante — og med tallraden avslått henter det samme sveivet også sifrene tilbake.</string>
+    <string name="d89_f26_desc">Et sveip opp på tastaturet viser en rad med ekstra handlinger — emojipanelet, korrekturlesing, inkognitomodus, knapper for glide-tasting og mini-LLM samt en meny med tre prikker med innstillingene, visningen av berøringssonene dine og påloggingsforslag. Med tallraden avslått henter det samme sveipet også sifrene tilbake.</string>
     <string name="d89_f27_title">Sikkerhetskopier og gjenopprett innstillinger</string>
     <string name="d89_f27_desc">Eksporter innstillingene, lagrede brukernavn/e-postadresser og alt tastaturet har lært til én enkelt fil, og importer den igjen på en annen enhet — passord er aldri med, siden de aldri lagres.</string>
     <string name="d89_f28_title">Installer flere språk</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Bokstavsiden tilbyr direkte praktisk talt alle relevante tegn — dobbelthjørnetaster, tallraden med egne symboler og langttrykk-popups inkludert — i hverdagen er det ikke nødvendig å ta turen til spesialtegn-sidene.</string>
     <string name="d666_favorite_confirm_delete">Bekreft sletting</string>
     <string name="d669_extra_row_incognito">Inkognitomodus</string>
+    <string name="d713_menu">Flere funksjoner</string>
+    <string name="d713_settings">Innstillinger</string>
+    <string name="d713_touch_zones">Berøringssoner</string>
+    <string name="d713_login_data">Påloggingsdata</string>
+    <string name="d713_url_keyboard">Tastatur for nettadresser</string>
+    <string name="d713_back_to_keyboard">Tilbake til tastaturet</string>
     <string name="d89_f50_title">Inkognito-felt lærer ingenting</string>
     <string name="d89_f50_desc">I et felt en app merker som privat - eller et du selv merker med inkognito-bryteren i ekstra-raden - læres ingenting nytt, og ingenting personlig vises: forslag kommer utelukkende fra de innebygde ordbøkene, skriveprofilen din og lærte soner fungerer som vanlig (bare læringen settes på pause), mens ordbokskorreksjoner og offline mini-AI fortsatt virker. Ingenting personlig går inn, ingenting personlig kommer ut.</string>
     <string name="d89_f51_title">Korrekturlesing, helt frakoblet</string>

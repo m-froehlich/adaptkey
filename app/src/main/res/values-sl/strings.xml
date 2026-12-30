@@ -71,7 +71,7 @@
     <string name="d89_f20_title">Neobvezno: e-naslovi in imena iz stikov</string>
     <string name="d89_f20_desc">Neobvezna nastavitev ponudi še e-naslove in imena iz vašega imenika. Za dovoljenje vas vpraša kar tam v nastavitvah, nikoli v ozadju.</string>
     <string name="d89_f21_title">Posebna tipkovnica za spletne in e-poštne naslove</string>
-    <string name="d89_f21_desc">Polje za spletni ali e-poštni naslov samodejno dobi svojo vrstico tipk (https://, www., lastno tipko @ ali poševnico). Če želite samo iskati ali navadno tipkati, lahko v dodatni vrstici preklopite nazaj na običajno tipkovnico.</string>
+    <string name="d89_f21_desc">Polje za spletni ali e-poštni naslov samodejno dobi svojo vrstico tipk (https://, www., lastno tipko @ ali poševnico). Če želite samo iskati ali navadno tipkati, lahko v vrstici s predlogi preklopite nazaj na običajno tipkovnico.</string>
     <string name="d89_f22_title">Preglejte, kaj se je tipkovnica naučila</string>
     <string name="d89_f22_desc">Oglejte si vse besede, ki se jih je AdaptKey naučil iz vašega tipkanja. Shranjene so povsem ločeno od vgrajenega slovarja in vsako lahko posebej odstranite.</string>
     <string name="d89_f23_title">Predlogi upravitelja gesel</string>
@@ -81,7 +81,7 @@
     <string name="d89_f25_title">Predlaga manjkajoči presledek med besedama</string>
     <string name="d89_f25_desc">Besedi, natipkani brez presledka, sta ponujeni ločeno kot običajen predlog v vrstici.</string>
     <string name="d89_f26_title">Poteg navzgor za dodatno vrstico</string>
-    <string name="d89_f26_desc">Poteg navzgor po tipkovnici odpre vrstico z dodatnimi dejanji: plošča z emodžiji, bližnjica do nastavitev, vklop in izklop tipkanja z drsenjem, živ prikaz vašega osebnega modela dotikov ter ročna stikala za način prijave in način spletnega ali e-poštnega naslova, kadar so smiselna. Če je vrstica s številkami izklopljena, prikliče nazaj tudi njo.</string>
+    <string name="d89_f26_desc">Poteg navzgor po tipkovnici odpre vrstico z dodatnimi dejanji: plošča z emodžiji, pregled besedila, način brez beleženja, gumba za tipkanje z drsenjem in mini-LLM ter meni s tremi pikami, v katerem so nastavitve, prikaz območij dotika in predlogi podatkov za prijavo. Če je vrstica s številkami izklopljena, prikliče nazaj tudi njo.</string>
     <string name="d89_f27_title">Varnostna kopija in obnovitev nastavitev</string>
     <string name="d89_f27_desc">Nastavitve, shranjena uporabniška imena in e-naslove ter vse, kar se je tipkovnica naučila, izvozite v eno datoteko in jo uvozite v drugi napravi. Gesla niso nikoli vključena, ker se sploh ne shranjujejo.</string>
     <string name="d89_f28_title">Namestitev dodatnih jezikov</string>
@@ -516,6 +516,12 @@
     <string name="c06_model_legacy_hint">Nameščena je stara datoteka modela, nova različica pa potrebuje Qwen3 GGUF. Prenesite ga (približno 378 MB) in uvozite; stara datoteka bo samodejno odstranjena in njen prostor sproščen.</string>
     <string name="d666_favorite_confirm_delete">Potrdi brisanje</string>
     <string name="d669_extra_row_incognito">Način brez beleženja</string>
+    <string name="d713_menu">Več funkcij</string>
+    <string name="d713_settings">Nastavitve</string>
+    <string name="d713_touch_zones">Območja dotika</string>
+    <string name="d713_login_data">Podatki za prijavo</string>
+    <string name="d713_url_keyboard">Tipkovnica za spletne naslove</string>
+    <string name="d713_back_to_keyboard">Nazaj na tipkovnico</string>
     <string name="d89_f50_title">Način brez beleženja</string>
     <string name="d89_f50_desc">V polju, ki ga aplikacija označi kot zasebno ali ga tako označite sami s stikalom v dodatni vrstici, se nič novega ne nauči in nič osebnega ne prikaže: predlogi so samo iz vgrajenih slovarjev, vaš profil tipkanja in naučena območja tipk delujejo kot običajno (ustavi se le njihovo učenje), mini UI brez povezave pa deluje naprej. Nič osebnega noter, nič osebnega ven.</string>
     <string name="d89_f51_title">Pregled besedila, povsem brez povezave</string>

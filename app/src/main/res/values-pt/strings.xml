@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Opcional: e-mails e nomes dos seus contatos</string>
     <string name="d89_f20_desc">Um ajuste opcional oferece também endereços de e-mail e nomes do seu catálogo de endereços — a permissão é pedida exatamente ali, nos ajustes, nunca em segundo plano.</string>
     <string name="d89_f21_title">Teclado próprio para campos de URL e e-mail</string>
-    <string name="d89_f21_desc">Um campo de endereço da web ou de e-mail ganha automaticamente a sua própria fileira de teclas (https://, www., um @ ou uma barra dedicados) — dá para voltar ao teclado normal pela fileira extra se você só quiser pesquisar ou digitar normalmente.</string>
+    <string name="d89_f21_desc">Um campo de endereço da web ou de e-mail ganha automaticamente a sua própria fileira de teclas (https://, www., um @ ou uma barra dedicados) — dá para voltar ao teclado normal pela barra de sugestões se você só quiser pesquisar ou digitar normalmente.</string>
     <string name="d89_f22_title">Ver o que o teclado aprendeu</string>
     <string name="d89_f22_desc">Veja cada palavra que o AdaptKey aprendeu com o que você digita, totalmente separada do dicionário integrado, e remova-as uma a uma.</string>
     <string name="d89_f23_title">Sugestões do gerenciador de senhas</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Sugere o espaço que falta em palavras coladas</string>
     <string name="d89_f25_desc">Duas palavras digitadas sem espaço entre elas são oferecidas separadas, como um toque normal na barra de sugestões.</string>
     <string name="d89_f26_title">Deslizar para cima para a fileira extra</string>
-    <string name="d89_f26_desc">Um deslize para cima no teclado revela uma fileira de ações extras — o painel de emojis, um atalho para as configurações, um botão liga/desliga da escrita por gestos, uma visão ao vivo do seu modelo pessoal de zonas de toque e alternadores manuais para o modo de credenciais e de URL/e-mail quando forem relevantes — e, com a fileira de números desativada, o mesmo deslize traz também os dígitos de volta.</string>
+    <string name="d89_f26_desc">Um deslize para cima no teclado revela uma fileira de ações extras — o painel de emojis, a revisão de texto, o modo incógnito, botões para a escrita por gestos e o mini-LLM, e um menu de três pontos com as configurações, a visão das suas zonas de toque e as sugestões de login. Com a fileira de números desativada, o mesmo deslize traz também os dígitos de volta.</string>
     <string name="d89_f27_title">Backup e restauração das configurações</string>
     <string name="d89_f27_desc">Exporte suas configurações, os nomes de usuário/e-mails salvos e tudo o que o teclado aprendeu para um único arquivo, e importe-o de novo em outro dispositivo — as senhas nunca são incluídas, já que nunca são armazenadas.</string>
     <string name="d89_f28_title">Instalar idiomas adicionais</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">A página de letras oferece diretamente praticamente todos os caracteres relevantes — teclas de canto duplo, a fileira de dígitos com seus próprios símbolos e os popups de pressão longa incluídos — no dia a dia não é preciso passar pelas páginas de caracteres especiais.</string>
     <string name="d666_favorite_confirm_delete">Confirmar exclusão</string>
     <string name="d669_extra_row_incognito">Modo incógnito</string>
+    <string name="d713_menu">Mais funções</string>
+    <string name="d713_settings">Configurações</string>
+    <string name="d713_touch_zones">Zonas de toque</string>
+    <string name="d713_login_data">Dados de login</string>
+    <string name="d713_url_keyboard">Teclado para endereços da web</string>
+    <string name="d713_back_to_keyboard">Voltar ao teclado</string>
     <string name="d89_f50_title">Campos incógnito não aprendem nada</string>
     <string name="d89_f50_desc">Num campo que uma app marca como privado - ou num que você marca com o interruptor de incógnito da linha extra - nada de novo é aprendido e nada pessoal é mostrado: as sugestões vêm apenas dos dicionários incluídos, o seu perfil de escrita e as zonas aprendidas continuam a funcionar como sempre (só a aprendizagem fica em pausa), enquanto as correções do dicionário e a mini-IA offline continuam a funcionar. Nada pessoal entra, nada pessoal sai.</string>
     <string name="d89_f51_title">Revisão de texto, totalmente off-line</string>

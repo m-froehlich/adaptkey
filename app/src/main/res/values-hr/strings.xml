@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Po izboru: adrese i imena iz kontakata</string>
     <string name="d89_f20_desc">Po izboru postavka dodatno nudi e-adrese i imena iz vašeg adresara — dopuštenje se traži upravo tamo, u postavkama, nikad u pozadini.</string>
     <string name="d89_f21_title">Posebna tipkovnica za polja URL-a i e-pošte</string>
-    <string name="d89_f21_desc">Polje za web-adresu ili e-poštu automatski dobiva vlastiti redak tipki (https://, www., poseban @ ili kosa crta) — iz dodatnog retka može se vratiti na običnu tipkovnicu ako samo želite pretraživati ili tipkati normalno.</string>
+    <string name="d89_f21_desc">Polje za web-adresu ili e-poštu automatski dobiva vlastiti redak tipki (https://, www., poseban @ ili kosa crta) — u traci s prijedlozima može se vratiti na običnu tipkovnicu ako samo želite pretraživati ili tipkati normalno.</string>
     <string name="d89_f22_title">Pregled onoga što je tipkovnica naučila</string>
     <string name="d89_f22_desc">Pogledajte svaku riječ koju je AdaptKey naučio iz vašeg tipkanja, potpuno odvojeno od ugrađenog rječnika, i uklonite ih pojedinačno.</string>
     <string name="d89_f23_title">Prijedlozi upravitelja lozinki</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Predlaže razmak koji nedostaje u slijepljenim riječima</string>
     <string name="d89_f25_desc">Dvije riječi utipkane bez razmaka nude se natrag odvojeno, kao običan dodir na traci prijedloga.</string>
     <string name="d89_f26_title">Povlačenje prema gore za dodatni redak</string>
-    <string name="d89_f26_desc">Povlačenje prema gore po tipkovnici otkriva redak dodatnih radnji — ploču s emotikonima, prečac do postavki, gumb za uključivanje/isključivanje kliznog tipkanja, prikaz uživo vašeg osobnog modela zona dodira i ručne prekidače za način unosa vjerodajnica te URL-a/e-pošte kad su važni — a kad je red brojeva isključen, isti potez vraća i brojke.</string>
+    <string name="d89_f26_desc">Povlačenje prema gore po tipkovnici otkriva redak dodatnih radnji — ploču s emotikonima, provjeru teksta, incognito način rada, gumbe za klizno tipkanje i mini-LLM te izbornik s tri točke u kojem su postavke, prikaz zona dodira i prijedlozi podataka za prijavu. Kad je red brojeva isključen, isti potez vraća i brojke.</string>
     <string name="d89_f27_title">Sigurnosna kopija i vraćanje postavki</string>
     <string name="d89_f27_desc">Izvezite postavke, spremljena korisnička imena/e-adrese i sve što je tipkovnica naučila u jednu datoteku i ponovno je uvezite na drugom uređaju — lozinke nikad nisu uključene jer se nikad ne pohranjuju.</string>
     <string name="d89_f28_title">Instaliranje dodatnih jezika</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Stranica slova nudi izravno praktički sve relevantne znakove — dvostruke kutne tipke, red brojki sa svojim simbolima i skočni meniji dugog pritiska uključeni — u svakodnevnom tipkanju nije potrebno odlaziti na stranice posebnih znakova.</string>
     <string name="d666_favorite_confirm_delete">Potvrdi brisanje</string>
     <string name="d669_extra_row_incognito">Incognito način rada</string>
+    <string name="d713_menu">Više funkcija</string>
+    <string name="d713_settings">Postavke</string>
+    <string name="d713_touch_zones">Zone dodira</string>
+    <string name="d713_login_data">Podaci za prijavu</string>
+    <string name="d713_url_keyboard">Tipkovnica za web-adrese</string>
+    <string name="d713_back_to_keyboard">Natrag na tipkovnicu</string>
     <string name="d89_f50_title">Incognito polja ništa ne uče</string>
     <string name="d89_f50_desc">U polju koje aplikacija označi kao privatno - ili u onom koje sami označite incognito prekidačem u dodatnom retku - ništa novo se ne uči i ništa osobno se ne prikazuje: prijedlozi dolaze samo iz ugrađenih rječnika, vaš profil tipkanja i naučene zone rade kao i obično (pauzira samo njihovo učenje), dok ispravke iz rječnika i offline mini-AI nastavljaju raditi. Ništa osobno ne ulazi, ništa osobno ne izlazi.</string>
     <string name="d89_f51_title">Lektura, potpuno offline</string>

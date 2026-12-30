@@ -25,7 +25,7 @@ import de.froehlichmedia.adaptkey.theme.Skin
 import de.froehlichmedia.adaptkey.theme.SkinResolver
 
 /**
- * §48 / §51: the swipe-up extra row - the emoji button (left edge) and a settings gear (right edge),
+ * §48 / §51: the swipe-up extra row - the buttons needed while writing, and a three-dot menu (right edge),
  * revealed above the suggestion bar (the topmost row while open) by an upward swipe anywhere on the
  * keyboard (mirroring G-03's downward-dismiss-anywhere).
  * 
@@ -37,10 +37,8 @@ import de.froehlichmedia.adaptkey.theme.SkinResolver
  * (emoji/clear-clipboard/touch-zone/credential-mode/URL-mode buttons all followed), and "settings" as the
  * name kept reading as narrower than what the row actually does, by direct request.
  * 
- * D-532: the glide-typing toggle joins the right-edge pair - the glide icon directly left of the
- * settings gear (second from right, the user's own placement), flipping the `d516_glide_typing`
- * setting directly as a shortcut (persisted, so the settings screen's own switch always agrees).
- * The touch-zone toggle shifted one slot further left to make room.
+ * D-713: buttons that belong to the focused field (login suggestions, keyboard for web addresses) sit in the suggestion bar's row, see
+ * [de.froehlichmedia.adaptkey.suggestion.FieldModeButton]; what is rarely needed (settings, touch zones) sits in the three-dot menu.
  * 
  * D-132 (second pass - the first attempt below didn't fix the reported "pops in" complaint): the row sits
  * in the same parent [android.widget.LinearLayout] as the suggestion bar and keyboard *below* it, so the
@@ -77,28 +75,10 @@ class ExtraRowView @JvmOverloads constructor(
         fun onEmojiClick()
     }
     
-    /** Invoked when the settings gear is tapped. */
-    fun interface OnSettingsClickListener {
+    /** D-713: invoked when the three-dot button is tapped. */
+    fun interface OnMenuClickListener {
         
-        fun onSettingsClick()
-    }
-    
-    /** D-142: invoked when the credential-mode button is tapped. */
-    fun interface OnCredentialModeClickListener {
-        
-        fun onCredentialModeClick()
-    }
-    
-    /** D-156: invoked when the touch-zone-visualisation toggle button is tapped. */
-    fun interface OnTouchZoneToggleClickListener {
-        
-        fun onTouchZoneToggleClick()
-    }
-    
-    /** D-185: invoked when the URL-keyboard toggle button is tapped. */
-    fun interface OnUrlModeToggleClickListener {
-        
-        fun onUrlModeToggleClick()
+        fun onMenuClick()
     }
     
     /** D-532: invoked when the glide-typing toggle button is tapped. */
@@ -133,13 +113,7 @@ class ExtraRowView @JvmOverloads constructor(
     
     var onEmojiClick: OnEmojiClickListener? = null
     
-    var onSettingsClick: OnSettingsClickListener? = null
-    
-    var onCredentialModeClick: OnCredentialModeClickListener? = null
-    
-    var onTouchZoneToggleClick: OnTouchZoneToggleClickListener? = null
-    
-    var onUrlModeToggleClick: OnUrlModeToggleClickListener? = null
+    var onMenuClick: OnMenuClickListener? = null
     
     var onGlideToggleClick: OnGlideToggleClickListener? = null
     
@@ -158,57 +132,33 @@ class ExtraRowView @JvmOverloads constructor(
     private var skin: Skin = SkinResolver.original(context)
     
     /**
-     * D-142: reflects whether credential mode is currently active for the focused field, so the button's
-     * own background shows the state - reliably-detected email/password fields set this without the
-     * button ever being tapped; a weak-signal or undetected field only sets it once the user actually taps.
-     */
-    var credentialModeActive: Boolean = false
-        set(value) {
-            field = value
-            credentialModeButton.background = credentialModeBackground(value)
-        }
-    
-    /**
-     * D-156: reflects whether the live D-24 touch-zone overlay is currently showing on the keyboard itself
-     * (as opposed to [de.froehlichmedia.adaptkey.settings.TouchModelActivity]'s own, separate preview
-     * keyboard) - the button's background mirrors [credentialModeButton]'s own active/inactive styling.
+     * D-156: reflects whether the live D-24 touch-zone overlay is currently showing on the keyboard itself (as opposed to
+     * [de.froehlichmedia.adaptkey.settings.TouchModelActivity]'s own, separate preview keyboard). D-713: its switch is in the menu, so
+     * the three-dot button shows the state.
      */
     var touchZoneVisible: Boolean = false
         set(value) {
             field = value
-            touchZoneToggleButton.background = credentialModeBackground(value)
-        }
-    
-    /**
-     * D-185: reflects whether the URL keyboard is currently active for the focused field (vs. toggled off
-     * to the ordinary letter keyboard while still inside the same URL field) - the button's background
-     * mirrors [credentialModeButton]'s own active/inactive styling. Independent of [urlModeButtonVisible]:
-     * a URL field always starts with this true (D-185's own "defaults to on" rule), so it only actually
-     * matters once the row has been opened and the user can see it.
-     */
-    var urlModeActive: Boolean = false
-        set(value) {
-            field = value
-            urlModeToggleButton.background = credentialModeBackground(value)
+            menuButton.background = buttonBackground(value)
         }
     
     /**
      * D-532: reflects whether glide typing is currently enabled (the `d516_glide_typing` setting) -
-     * the button's background mirrors [credentialModeButton]'s own active/inactive styling. The
+     * the button's background shows it. The
      * service sets this from its settings reload and again directly on a tap, so the button always
      * agrees with the setting itself (which the tap writes straight to the preferences).
      */
     var glideTypingActive: Boolean = false
         set(value) {
             field = value
-            glideToggleButton.background = credentialModeBackground(value)
+            glideToggleButton.background = buttonBackground(value)
         }
     
     /** D-694: reflects whether the mini-LLM is switched on and has a model; the button's background shows it. */
     var llmActive: Boolean = false
         set(value) {
             field = value
-            llmToggleButton.background = credentialModeBackground(value)
+            llmToggleButton.background = buttonBackground(value)
             llmToggleButton.setTextColor(llmTextColor(value))
         }
     
@@ -220,7 +170,7 @@ class ExtraRowView @JvmOverloads constructor(
     var incognitoActive: Boolean = false
         set(value) {
             field = value
-            incognitoToggleButton.background = credentialModeBackground(value)
+            incognitoToggleButton.background = buttonBackground(value)
         }
     
     /**
@@ -231,24 +181,6 @@ class ExtraRowView @JvmOverloads constructor(
      * close gesture.
      */
     var swipeDownSuspended: Boolean = false
-    
-    /**
-     * D-185: whether the URL-keyboard toggle button is shown at all - only while the focused field is
-     * itself a URL-variation field (reserving no space in the row otherwise, unlike every other button
-     * here which is always present). Tracks the field's own type, not the live toggle state
-     * ([urlModeActive]) - the button must stay reachable after being toggled off, so the user can toggle
-     * it back on without leaving the field. Since [content] is a [FrameLayout] (fixed per-child margins,
-     * not a flow layout), [urlModeToggleButton] permanently occupies [emojiButton]'s original slot
-     * (immediately after the D-669 incognito toggle, per D-185's original mechanic); [emojiButton] itself
-     * is shifted one slot further right for as long as this is visible, and restored to its original slot
-     * when it is not.
-     */
-    var urlModeButtonVisible: Boolean = false
-        set(value) {
-            field = value
-            urlModeToggleButton.visibility = if (value) View.VISIBLE else View.GONE
-            placeButtons(placedWidth)
-        }
     
     /** D-673: whether the text of this field can be proofread; without it the button takes no room. */
     var proofreadButtonVisible: Boolean = false
@@ -270,6 +202,7 @@ class ExtraRowView @JvmOverloads constructor(
         set(value) {
             field = value
             emojiButton.text = if (value) BACK_TO_KEYBOARD_ICON else EMOJI_ICON
+            emojiButton.contentDescription = if (value) context.getString(R.string.d713_back_to_keyboard) else EMOJI_DESCRIPTION
         }
     
     private val buttonSizePx = dp(BUTTON_SIZE_DP)
@@ -277,16 +210,14 @@ class ExtraRowView @JvmOverloads constructor(
     /** The row width the buttons are placed for, 0 before the first layout. */
     private var placedWidth = 0
     
-    private val credentialModeButton = buttonFor("🔑") { onCredentialModeClick?.onCredentialModeClick() }
-    private val emojiButton = buttonFor(EMOJI_ICON) { onEmojiClick?.onEmojiClick() }
-    private val settingsButton = buttonFor("⚙") { onSettingsClick?.onSettingsClick() }
-    private val touchZoneToggleButton = buttonFor("🎯") { onTouchZoneToggleClick?.onTouchZoneToggleClick() }
+    private val emojiButton = buttonFor(EMOJI_ICON) { onEmojiClick?.onEmojiClick() }.apply {
+        contentDescription = EMOJI_DESCRIPTION
+    }
+    private val menuButton = buttonFor(MENU_ICON, R.string.d713_menu) { onMenuClick?.onMenuClick() }
     
-    // D-532: the glide-typing toggle - second from the right, directly left of the settings gear (the
-    // user's own placement), sharing the gear's edge pair; the touch-zone toggle moved one slot further
-    // left to make room. Same glyph as the settings screen's own glide switch icon ([GLIDE_ICON]), so
-    // the shortcut and the setting read as one function.
-    private val glideToggleButton = buttonFor(GLIDE_ICON) { onGlideToggleClick?.onGlideToggleClick() }
+    // D-532: the glide-typing toggle. Same glyph as the settings screen's own glide switch icon ([GLIDE_ICON]), so the shortcut and
+    // the setting read as one function.
+    private val glideToggleButton = buttonFor(GLIDE_ICON, R.string.d516_glide_typing_title) { onGlideToggleClick?.onGlideToggleClick() }
     
     // D-694: the mini-LLM's switch, labelled in letters because no glyph says it, and in the amber of the words it changes.
     private val llmToggleButton = buttonFor(LLM_LABEL, R.string.c06_model_title) { onLlmToggleClick?.onLlmToggleClick() }.apply {
@@ -295,9 +226,7 @@ class ExtraRowView @JvmOverloads constructor(
         setTextColor(llmTextColor(false))
     }
     
-    // D-669: the incognito toggle - second from the left, directly next to the credential-mode button
-    // (the user's own placement, 2026-12-21). The row's other left-cluster buttons shift one slot right
-    // (see the init block and [urlModeButtonVisible]). Glyph per the same precedent as GLIDE_ICON: a
+    // D-669: the incognito toggle. Glyph per the same precedent as GLIDE_ICON: a
     // deliberate Unicode glyph instead of a bundled asset (no asset pipeline, no extra licence) - the
     // dark sunglasses, the one incognito-shaped glyph every user already knows from the browsers that
     // SEND this very flag. The device check confirms the rendering; a vector drawable is the fallback
@@ -305,25 +234,18 @@ class ExtraRowView @JvmOverloads constructor(
     private val incognitoToggleButton =
         buttonFor(INCOGNITO_ICON, R.string.d669_extra_row_incognito) { onIncognitoToggleClick?.onIncognitoToggleClick() }
     
-    // D-185: sits between credentialModeButton and emojiButton (see [urlModeButtonVisible]) - GONE by
-    // default, since it must not appear at all outside a URL field.
-    private val urlModeToggleButton = buttonFor("🌐") { onUrlModeToggleClick?.onUrlModeToggleClick() }.apply {
-        visibility = View.GONE
-    }
-    
     private val proofreadButton = buttonFor(PROOFREAD_ICON, R.string.d673_title) { onProofreadClick?.onProofreadClick() }.apply {
         visibility = View.GONE
     }
     
     /** From the left edge inwards. */
-    private val startButtons = listOf(credentialModeButton, incognitoToggleButton, urlModeToggleButton, emojiButton, proofreadButton)
+    private val startButtons = listOf(emojiButton, incognitoToggleButton, proofreadButton)
     
     /** From the right edge inwards. */
-    private val endButtons = listOf(settingsButton, touchZoneToggleButton, llmToggleButton, glideToggleButton)
+    private val endButtons = listOf(menuButton, llmToggleButton, glideToggleButton)
     
     private val content = FrameLayout(context)
     private var heightAnimator: ValueAnimator? = null
-    private var credentialFlashAnimator: ValueAnimator? = null
     
     // D-144: downward-swipe-to-dismiss state, mirroring SuggestionBarView's own D-144 handling and
     // AdaptKeyboardView's resolveSwipe() two-stage claim-early/confirm-late pattern.
@@ -342,9 +264,6 @@ class ExtraRowView @JvmOverloads constructor(
     
     init {
         content.setBackgroundColor(skin.extraRowBackground)
-        // Left edge: D-142 credential mode, D-669 incognito (always present: every field can reach the mode, and its pressed state
-        // shows it), D-185 URL keyboard (only in a URL field), emoji, D-673 proofreading (not there). Right edge, from the right (D-694):
-        // settings, touch zones, mini-LLM, glide typing.
         for (button in startButtons + endButtons) {
             content.addView(button, LayoutParams(buttonSizePx, buttonSizePx, Gravity.CENTER_VERTICAL))
         }
@@ -495,18 +414,14 @@ class ExtraRowView @JvmOverloads constructor(
     /**
      * Reveals the row: animates its reserved layout height from 0 up to [ROW_HEIGHT_DP], so the suggestion
      * bar/keyboard below it shift down in the same motion as the row's own content becoming visible.
-     * [onOpened] runs once fully expanded (also invoked synchronously when already open) - D-189: needed so
-     * a caller-triggered effect on one of the row's own buttons (e.g. [flashCredentialModeButton]) can wait
-     * until the row is actually visible, instead of running while it is still sliding into place.
      */
-    fun open(onOpened: () -> Unit = {}) {
+    fun open() {
         if (isOpen) {
-            onOpened()
             return
         }
         isOpen = true
         visibility = View.VISIBLE
-        animateHeight(from = 0, to = dp(ROW_HEIGHT_DP), onOpened)
+        animateHeight(from = 0, to = dp(ROW_HEIGHT_DP)) {}
     }
     
     /**
@@ -585,31 +500,7 @@ class ExtraRowView @JvmOverloads constructor(
         animator.start()
     }
     
-    /**
-     * D-142: briefly pulses the credential-mode button's opacity a few times - used when a weak signal
-     * suggests the focused field might be a username field, but the signal is not reliable enough to
-     * switch suggestion behaviour automatically; this nudges the user toward the manual toggle instead of
-     * silently guessing. Independent of [credentialModeActive]'s own background state.
-     */
-    fun flashCredentialModeButton() {
-        credentialFlashAnimator?.cancel()
-        val animator = ValueAnimator.ofFloat(1f, 0.3f)
-        animator.duration = FLASH_DURATION_MS
-        animator.repeatMode = ValueAnimator.REVERSE
-        animator.repeatCount = FLASH_REPEAT_COUNT
-        animator.addUpdateListener { credentialModeButton.alpha = it.animatedValue as Float }
-        animator.addListener(object : AnimatorListenerAdapter() {
-            
-            override fun onAnimationEnd(animation: Animator) {
-                credentialModeButton.alpha = 1f
-                credentialFlashAnimator = null
-            }
-        })
-        credentialFlashAnimator = animator
-        animator.start()
-    }
-    
-    private fun credentialModeBackground(active: Boolean): GradientDrawable {
+    private fun buttonBackground(active: Boolean): GradientDrawable {
         return GradientDrawable().apply {
             setColor(if (active) skin.extraRowButtonActive else skin.extraRowButton)
             cornerRadius = dp(skin.buttonCornerRadiusDp.toInt()).toFloat()
@@ -628,16 +519,14 @@ class ExtraRowView @JvmOverloads constructor(
             gravity = Gravity.CENTER
             setTextColor(skin.extraRowButtonText)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
-            background = credentialModeBackground(false)
+            background = buttonBackground(false)
             isClickable = true
             setOnClickListener { onClick() }
         }
     }
     
     /**
-     * D-669: [buttonFor] with a TalkBack content description - the incognito toggle is the row's first
-     * described button (the row's own TalkBack support is the separate accessibility round), so its
-     * a11y label ships with the button itself. The glyph is the sole visual, same as every sibling.
+     * D-669: [buttonFor] with a TalkBack content description, as the glyph is the sole visual.
      */
     private fun buttonFor(glyph: String, descriptionRes: Int, onClick: () -> Unit): TextView {
         return buttonFor(glyph, onClick).apply {
@@ -653,25 +542,22 @@ class ExtraRowView @JvmOverloads constructor(
     fun applySkin(newSkin: Skin) {
         skin = newSkin
         content.setBackgroundColor(newSkin.extraRowBackground)
-        for (button in listOf(emojiButton, settingsButton, proofreadButton)) {
+        for (button in listOf(emojiButton, proofreadButton)) {
             button.setTextColor(newSkin.extraRowButtonText)
-            button.background = credentialModeBackground(false)
+            button.background = buttonBackground(false)
         }
-        credentialModeButton.background = credentialModeBackground(credentialModeActive)
-        touchZoneToggleButton.background = credentialModeBackground(touchZoneVisible)
-        urlModeToggleButton.background = credentialModeBackground(urlModeActive)
-        glideToggleButton.background = credentialModeBackground(glideTypingActive)
-        llmToggleButton.background = credentialModeBackground(llmActive)
-        incognitoToggleButton.background = credentialModeBackground(incognitoActive)
-        for (button in listOf(credentialModeButton, touchZoneToggleButton, urlModeToggleButton, glideToggleButton, incognitoToggleButton)) {
+        menuButton.background = buttonBackground(touchZoneVisible)
+        glideToggleButton.background = buttonBackground(glideTypingActive)
+        llmToggleButton.background = buttonBackground(llmActive)
+        incognitoToggleButton.background = buttonBackground(incognitoActive)
+        for (button in listOf(menuButton, glideToggleButton, incognitoToggleButton)) {
             button.setTextColor(newSkin.extraRowButtonText)
         }
         llmToggleButton.setTextColor(llmTextColor(llmActive))
     }
     
     /**
-     * Places the visible buttons at both edges of the row. The gaps shrink where the row is too narrow for all of them: in a URL
-     * field eight buttons need 360 dp.
+     * Places the visible buttons at both edges of the row. The gaps shrink where the row is too narrow for all of them.
      *
      * @param rowWidth the row's width in pixels, 0 before the first layout
      */
@@ -705,12 +591,16 @@ class ExtraRowView @JvmOverloads constructor(
         const val ROW_HEIGHT_DP = 44
         
         private const val BUTTON_SIZE_DP = 36
-        private const val BUTTON_MARGIN_DP = 8
+        private const val BUTTON_MARGIN_DP = 7
         // D-472: matches EmojiPanelView's own former back-button glyph, so the relocated button reads as
         // "the same button, moved" rather than a new, different action. Shared with AdaptKeyboardView's
         // D-507 bottom-row emoji slot, so the two entry points can never drift apart glyph-wise.
         internal const val EMOJI_ICON = "😊"
         private const val BACK_TO_KEYBOARD_ICON = "⌨"
+        private const val MENU_ICON = "⋮"
+        
+        /** The same in every language. */
+        private const val EMOJI_DESCRIPTION = "Emoji"
         // D-532: the glide-typing icon - the wavy dash (U+3030), the one continuous stroke drawn across
         // the letters, standing in for Gboard-style gesture typing. A deliberate Unicode glyph rather
         // than a bundled image asset (the D-361-followup precedent: no asset pipeline, no extra
@@ -736,9 +626,6 @@ class ExtraRowView @JvmOverloads constructor(
         // same block and part of the D-664 RGI set, so the rendering is a known quantity on device.
         // D-669's vector-fallback note carries over unchanged.
         internal const val INCOGNITO_ICON = "🕵️"
-        // D-142: three reverse-repeats of a 220ms fade reads as a clear, brief pulse without lingering.
-        private const val FLASH_DURATION_MS = 220L
-        private const val FLASH_REPEAT_COUNT = 3
         
         // D-58 precedent (AdaptKeyboardView's own page-slide): quick enough to stay snappy, slow enough
         // to actually be seen.

@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Valfritt: e-post och namn från dina kontakter</string>
     <string name="d89_f20_desc">En valfri inställning erbjuder dessutom e-postadresser och namn från din adressbok — tillståndet frågas om exakt där, i inställningarna, aldrig i bakgrunden.</string>
     <string name="d89_f21_title">Eget tangentbord för URL- och e-postfält</string>
-    <string name="d89_f21_desc">Ett fält för webbadress eller e-post får automatiskt en egen tangentrad (https://, www., ett eget @ eller snedstreck) — går att byta tillbaka till det vanliga tangentbordet från extraraden om du bara vill söka eller skriva som vanligt.</string>
+    <string name="d89_f21_desc">Ett fält för webbadress eller e-post får automatiskt en egen tangentrad (https://, www., ett eget @ eller snedstreck) — går att byta tillbaka till det vanliga tangentbordet i förslagsfältet om du bara vill söka eller skriva som vanligt.</string>
     <string name="d89_f22_title">Granska vad tangentbordet har lärt sig</string>
     <string name="d89_f22_desc">Se varje ord AdaptKey har lärt sig av ditt eget skrivande, helt skilt från den inbyggda ordlistan, och ta bort dem ett i taget.</string>
     <string name="d89_f23_title">Förslag från lösenordshanteraren</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Föreslår det saknade mellanslaget i ihopskrivna ord</string>
     <string name="d89_f25_desc">Två ord som skrivits utan mellanslag erbjuds tillbaka isär, som ett vanligt tryck i förslagsfältet.</string>
     <string name="d89_f26_title">Svep uppåt för extraraden</string>
-    <string name="d89_f26_desc">Ett svep uppåt på tangentbordet visar en rad med extra åtgärder — emojipanelen, en genväg till inställningarna, en på/av-knapp för glide-typing, en live-vy av din personliga modell för beröringszoner och manuella växlare för inloggnings- och URL/e-postläge när de är relevanta — och med siffer-raden avstängd hämtar samma svep också siffrorna tillbaka.</string>
+    <string name="d89_f26_desc">Ett svep uppåt på tangentbordet visar en rad med extra åtgärder — emojipanelen, korrekturläsning, inkognitoläge, knappar för glide-typing och mini-LLM samt en meny med tre punkter med inställningarna, vyn över dina beröringszoner och inloggningsförslag. Med sifferraden avstängd hämtar samma svep också siffrorna tillbaka.</string>
     <string name="d89_f27_title">Säkerhetskopiera och återställ inställningar</string>
     <string name="d89_f27_desc">Exportera dina inställningar, sparade användarnamn/e-postadresser och allt tangentbordet lärt sig till en enda fil och importera den igen på en annan enhet — lösenord ingår aldrig, eftersom de aldrig sparas.</string>
     <string name="d89_f28_title">Installera ytterligare språk</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Bokstavssidan erbjuder direkt praktiskt taget alla relevanta tecken — dubbelhörntangenter, sifferraden med egna symboler och långtryckspopups inräknade — i vardagen behövs ingen omväg till specialteckensidorna.</string>
     <string name="d666_favorite_confirm_delete">Bekräfta radering</string>
     <string name="d669_extra_row_incognito">Inkognito-läge</string>
+    <string name="d713_menu">Fler funktioner</string>
+    <string name="d713_settings">Inställningar</string>
+    <string name="d713_touch_zones">Beröringszoner</string>
+    <string name="d713_login_data">Inloggningsuppgifter</string>
+    <string name="d713_url_keyboard">Tangentbord för webbadresser</string>
+    <string name="d713_back_to_keyboard">Tillbaka till tangentbordet</string>
     <string name="d89_f50_title">Inkognito-fält lär ingenting</string>
     <string name="d89_f50_desc">I ett fält som en app markerar som privat - eller ett du själv markerar med inkognito-brytaren i extra-raden - lärs ingenting nytt och ingenting personligt visas: förslag kommer enbart från de inbyggda ordbockerna, din skrivprofil och lärda zoner fungerar som vanligt (endast deras inlärning pausas), medan ordbokskorrigeringar och offline-mini-AI fortsätter att fungera. Ingenting personligt går in, ingenting personligt kommer ut.</string>
     <string name="d89_f51_title">Korrekturläsning, helt offline</string>

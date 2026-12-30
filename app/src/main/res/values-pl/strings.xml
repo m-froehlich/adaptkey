@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Opcjonalnie: e-maile i imiona z kontaktów</string>
     <string name="d89_f20_desc">Opcjonalne ustawienie oferuje dodatkowo adresy e-mail i imiona z Twojej książki adresowej — uprawnienie jest proszone dokładnie tam, w ustawieniach, nigdy w tle.</string>
     <string name="d89_f21_title">Osobna klawiatura dla pól URL i e-mail</string>
-    <string name="d89_f21_desc">Pole adresu internetowego lub e-mail automatycznie dostaje własny rząd klawiszy (https://, www., osobny @ lub ukośnik) — z dodatkowego rzędu można wrócić do zwykłej klawiatury, jeśli chcesz po prostu szukać lub pisać normalnie.</string>
+    <string name="d89_f21_desc">Pole adresu internetowego lub e-mail automatycznie dostaje własny rząd klawiszy (https://, www., osobny @ lub ukośnik) — na pasku podpowiedzi można wrócić do zwykłej klawiatury, jeśli chcesz po prostu szukać lub pisać normalnie.</string>
     <string name="d89_f22_title">Przegląd tego, czego nauczyła się klawiatura</string>
     <string name="d89_f22_desc">Zobacz każdy wyraz, którego AdaptKey nauczył się z Twojego pisania, całkowicie oddzielony od wbudowanego słownika, i usuwaj je pojedynczo.</string>
     <string name="d89_f23_title">Sugestie menedżera haseł</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Podpowiada brakującą spację w sklejonych wyrazach</string>
     <string name="d89_f25_desc">Dwa wyrazy wpisane bez spacji są proponowane z powrotem osobno, jako zwykłe dotknięcie na pasku sugestii.</string>
     <string name="d89_f26_title">Przesunięcie w górę dla dodatkowego rzędu</string>
-    <string name="d89_f26_desc">Przesunięcie w górę po klawiaturze odsłania rząd dodatkowych akcji — panel emoji, skrót do ustawień, przycisk włącz/wyłącz pisania gestami, podgląd na żywo Twojego osobistego modelu stref dotyku oraz ręczne przełączniki trybu danych logowania i URL/e-mail, gdy są potrzebne — a przy wyłączonej klawiaturze numerycznej to samo przesunięcie przywraca też cyfry.</string>
+    <string name="d89_f26_desc">Przesunięcie w górę po klawiaturze odsłania rząd dodatkowych akcji — panel emoji, sprawdzanie tekstu, tryb incognito, przyciski pisania gestami i mini-LLM oraz menu z trzema kropkami, w którym są ustawienia, podgląd stref dotyku i podpowiedzi danych logowania. Przy wyłączonym rzędzie cyfr to samo przesunięcie przywraca też cyfry.</string>
     <string name="d89_f27_title">Kopia zapasowa i przywracanie ustawień</string>
     <string name="d89_f27_desc">Wyeksportuj ustawienia, zapisane nazwy użytkownika/e-maile i wszystko, czego nauczyła się klawiatura, do jednego pliku i zaimportuj go ponownie na innym urządzeniu — haseł nigdy w nim nie ma, bo nigdy nie są zapisywane.</string>
     <string name="d89_f28_title">Instalowanie dodatkowych języków</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Strona liter oferuje bezpośrednio praktycznie wszystkie istotne znaki — podwójne klawisze narożne, rząd cyfr z własnymi symbolami i wyskakujące okna długiego przytrzymania włącznie — na co dzień nie trzeba zaglądać na strony znaków specjalnych.</string>
     <string name="d666_favorite_confirm_delete">Potwierdź usunięcie</string>
     <string name="d669_extra_row_incognito">Tryb incognito</string>
+    <string name="d713_menu">Więcej funkcji</string>
+    <string name="d713_settings">Ustawienia</string>
+    <string name="d713_touch_zones">Strefy dotyku</string>
+    <string name="d713_login_data">Dane logowania</string>
+    <string name="d713_url_keyboard">Klawiatura do adresów internetowych</string>
+    <string name="d713_back_to_keyboard">Wróć do klawiatury</string>
     <string name="d89_f50_title">Pola incognito niczego się nie uczą</string>
     <string name="d89_f50_desc">W polu oznaczonym przez aplikację jako prywatne - lub w takim, które sam oznaczysz przełącznikiem incognito w dodatkowym rzędzie - niczego nowego się nie uczono i nic osobistego nie jest pokazywane: sugestie pochodzą wyłącznie z wbudowanych słowników, twój profil pisania i nauczane strefy działają jak zwykle (pauzuje tylko ich nauka), a poprawki słownikowe i offline\'owa mini-AI dalej działają. Nic osobistego nie wchodzi, nic osobistego nie wychodzi.</string>
     <string name="d89_f51_title">Korekta, całkowicie offline</string>

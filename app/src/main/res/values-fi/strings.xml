@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Valinnainen: sähköpostit ja nimet yhteystiedoista</string>
     <string name="d89_f20_desc">Valinnainen asetus tarjoaa lisäksi sähköpostiosoitteita ja nimiä osoitekirjastasi — lupaa kysytään täsmälleen siellä, asetuksissa, ei koskaan taustalla.</string>
     <string name="d89_f21_title">Oma näppäimistö URL- ja sähköpostikentille</string>
-    <string name="d89_f21_desc">Verkko-osoite- tai sähköpostikenttä saa automaattisesti oman näppäinrivinsä (https://, www., oma @ tai vinoviiva) — lisärivistä voi vaihtaa takaisin tavalliseen näppäimistöön, jos haluat vain hakea tai kirjoittaa normaalisti.</string>
+    <string name="d89_f21_desc">Verkko-osoite- tai sähköpostikenttä saa automaattisesti oman näppäinrivinsä (https://, www., oma @ tai vinoviiva) — ehdotuspalkista voi vaihtaa takaisin tavalliseen näppäimistöön, jos haluat vain hakea tai kirjoittaa normaalisti.</string>
     <string name="d89_f22_title">Katso, mitä näppäimistö on oppinut</string>
     <string name="d89_f22_desc">Katso jokainen sana, jonka AdaptKey on opettanut itselleen kirjoittamisestasi, täysin erillään sisäänrakennetusta sanakirjasta, ja poista ne yksitellen.</string>
     <string name="d89_f23_title">Salasanahallinnan ehdotukset</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Ehdottaa puuttuvan välilyönnin yhteenkirjoitetuissa sanoissa</string>
     <string name="d89_f25_desc">Kaksi ilman välilyöntiä kirjoitettua sanaa tarjotaan takaisin erillään, tavallisena ehdotuspalkin napautuksena.</string>
     <string name="d89_f26_title">Ylöspäin pyyhkäisy lisärivin esiin</string>
-    <string name="d89_f26_desc">Ylöspäin pyyhkäisy näppäimistöllä paljastaa lisätoimintojen rivin — emojipaneelin, asetuspikakuvakkeen, liukukirjoituksen päälle/pois-painikkeen, reaaliaikaisen näkymän henkilökohtaiseen kosketusvyöhykemalliisi sekä käsikäyttöiset kytkimet tunnistautumistietojen ja URL/sähköposti-tilan käyttöön, kun ne ovat olennaisia — ja numerorivin ollessa pois päältä sama pyyhkäisy tuo myös numerot takaisin.</string>
+    <string name="d89_f26_desc">Ylöspäin pyyhkäisy näppäimistöllä paljastaa lisätoimintojen rivin — emojipaneelin, oikoluvun, incognito-tilan, liukukirjoituksen ja mini-LLM:n painikkeet sekä kolmen pisteen valikon, jossa ovat asetukset, kosketusvyöhykkeiden näkymä ja kirjautumistietojen ehdotukset. Numerorivin ollessa pois päältä sama pyyhkäisy tuo myös numerot takaisin.</string>
     <string name="d89_f27_title">Asetusten varmuuskopiointi ja palautus</string>
     <string name="d89_f27_desc">Vie asetuksesi, tallennetut käyttäjätunnukset/sähköpostiosoitteet ja kaikki, mitä näppäimistö on oppinut, yhteen tiedostoon ja tuo se uudelleen toisella laitteella — salasanoja ei koskaan sisällytetä, koska niitä ei koskaan tallenneta.</string>
     <string name="d89_f28_title">Lisäkielien asentaminen</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Kirjainsivu tarjoaa suoraan lähes kaikki olennaiset merkit — kaksikulmaiset näppäimet, numerorivin omine symboleineen ja pitkän painalluksen ponnahdukset mukaan lukien — arjen kirjoittamisessa ei tarvita poikkeamaa erikoismerkkien sivuille.</string>
     <string name="d666_favorite_confirm_delete">Vahvista poisto</string>
     <string name="d669_extra_row_incognito">Incognito-tila</string>
+    <string name="d713_menu">Lisää toimintoja</string>
+    <string name="d713_settings">Asetukset</string>
+    <string name="d713_touch_zones">Kosketusvyöhykkeet</string>
+    <string name="d713_login_data">Kirjautumistiedot</string>
+    <string name="d713_url_keyboard">Näppäimistö verkko-osoitteille</string>
+    <string name="d713_back_to_keyboard">Takaisin näppäimistöön</string>
     <string name="d89_f50_title">Incognito-kentät eivät opi mitään</string>
     <string name="d89_f50_desc">Kentässä, jonka sovellus merkitsee yksityiseksi - tai jonka merkitset itse lisärivin incognito-kytkimellä - mitään uutta ei opita eikä mitään henkilökohtaista näytetä: ehdotukset tulevat vain mukana tulevista sanakirjoista, kirjoitusprofiilisi ja opitut alueet toimivat tavalliseen tapaan (vain niiden oppiminen pysähtyy), kun taas sanakirjakorjaukset ja offline-miniäly jatkavat toimintaan. Mitään henkilökohtaista ei mene sisään, mitään henkilökohtaista ei tule ulos.</string>
     <string name="d89_f51_title">Oikoluku, täysin offline</string>

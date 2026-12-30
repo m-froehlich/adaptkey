@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Ixtiyoriy: kontaktlardan elektron pochta va ismlar</string>
     <string name="d89_f20_desc">Ixtiyoriy sozlama qo\'shimcha ravishda manzillar kitobingizdan elektron pochta manzillari va ismlarni taklif qiladi — ruxsat aynan shu yerda, sozlamalarda so\'raladi, hech qachon fonda emas.</string>
     <string name="d89_f21_title">URL va e-pochta maydonlari uchun maxsus klaviatura</string>
-    <string name="d89_f21_desc">Veb-manzil yoki e-pochta maydoni avtomatik ravishda o‘z tugmalar qatorini oladi (https://, www., alohida @ yoki qiya chiziq) — faqat qidirmoqchi yoki odatdagidek yozmoqchi bo‘lsangiz, qo‘shimcha qatordan oddiy klaviaturaga qaytish mumkin.</string>
+    <string name="d89_f21_desc">Veb-manzil yoki e-pochta maydoni avtomatik ravishda o‘z tugmalar qatorini oladi (https://, www., alohida @ yoki qiya chiziq) — faqat qidirmoqchi yoki odatdagidek yozmoqchi bo‘lsangiz, takliflar panelidan oddiy klaviaturaga qaytish mumkin.</string>
     <string name="d89_f22_title">Klaviatura nimalarni o‘rganganini ko‘ring</string>
     <string name="d89_f22_desc">AdaptKey yozishingizdan o‘zi o‘rgangan har bir so‘zni o‘rnatilgan lug‘atdan butunlay alohida ko‘ring va birma-bir o‘chiring.</string>
     <string name="d89_f23_title">Parol menejeri takliflari</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Yopishib qolgan so‘zlarda yetishmayotgan probelni taklif qiladi</string>
     <string name="d89_f25_desc">Orasida probel yo‘q holda yozilgan ikki so‘z takliflar panelidagi oddiy bosish sifatida qayta alohida taklif qilinadi.</string>
     <string name="d89_f26_title">Qo‘shimcha qator uchun yuqoriga surish</string>
-    <string name="d89_f26_desc">Klaviaturada yuqoriga surish qo‘shimcha amallar qatorini ochadi — emoji paneli, sozlamalarga tezkor yo‘l, sirtmaslab yozishni yoqish/o‘chirish tugmasi, shaxsiy bosish zonalari modelingizning jonli ko‘rinishi va tegishli bo‘lganda hisob ma’lumotlari hamda URL/e-pochta rejimlari uchun qo‘lda almashtirgichlar — va raqamlar qatori o‘chirilgan bo‘lsa, xuddi shu surish raqamlarni ham qaytaradi.</string>
+    <string name="d89_f26_desc">Klaviaturada yuqoriga surish qo‘shimcha amallar qatorini ochadi — emoji paneli, matnni tekshirish, inkognito rejimi, sirg‘antirib yozish va mini-LLM tugmalari hamda sozlamalar, bosish zonalari ko‘rinishi va kirish ma’lumotlari takliflari joylashgan uch nuqtali menyu. Raqamlar qatori o‘chirilgan bo‘lsa, xuddi shu surish raqamlarni ham qaytaradi.</string>
     <string name="d89_f27_title">Sozlamalaringizni zaxiralash va tiklash</string>
     <string name="d89_f27_desc">Sozlamalaringizni, saqlangan foydalanuvchi nomlari/e-pochtalarni va klaviatura o‘rgangan hamma narsani bitta faylga eksport qiling va boshqa qurilmaga import qiling — parollar hech qachon kiritilmaydi, chunki hech qachon saqlanmaydi.</string>
     <string name="d89_f28_title">Qo‘shimcha tillarni o‘rnatish</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Harflar sahifasi deyarli barcha kerakli belgilarni to\'g\'ridan-to\'g\'ri taklif qiladi — juft burchakli tugmalar, o\'z belgilari bilan raqamlar qatori va uzoq bosish oynalari ham — kundalik yozishda maxsus belgilar sahifalariga borish kerak emas.</string>
     <string name="d666_favorite_confirm_delete">O\'chirishni tasdiqlash</string>
     <string name="d669_extra_row_incognito">Incognito rejimi</string>
+    <string name="d713_menu">Boshqa funksiyalar</string>
+    <string name="d713_settings">Sozlamalar</string>
+    <string name="d713_touch_zones">Bosish zonalari</string>
+    <string name="d713_login_data">Kirish ma’lumotlari</string>
+    <string name="d713_url_keyboard">Veb-manzillar uchun klaviatura</string>
+    <string name="d713_back_to_keyboard">Klaviaturaga qaytish</string>
     <string name="d89_f50_title">Incognito maydonlari hech narsa o\'rganmaydi</string>
     <string name="d89_f50_desc">Ilova xususiy deb belgilagan maydonda - yoki qo\'shimcha qatordagi incognito tugmasi bilan o\'zingiz belgilagan maydonda - yangi hech narsa o\'rganilmaydi va shaxsiy hech narsa ko\'rsatilmaydi: takliflar faqat o\'rnatilgan lug\'atlardan keladi, yozish profilingiz va o\'rganilgan zonalar odatdagidek ishlaydi (faqat ularning o\'rganishi to\'xtatiladi), lug\'at tuzatishlari va oflayn mini-AI esa ishlashda davom etadi. Shaxsiy hech narsa kirmaydi, shaxsiy hech narsa chiqmaydi.</string>
     <string name="d89_f51_title">Matnni tekshirish, butunlay oflayn</string>

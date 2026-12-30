@@ -74,7 +74,7 @@
     <string name="d89_f20_title">Optional: E-Mails und Namen aus Kontakten</string>
     <string name="d89_f20_desc">Eine optionale Einstellung bietet zusätzlich E-Mail-Adressen und Namen aus deinem Adressbuch an - die Berechtigung dafür wird genau dort in den Einstellungen angefragt, nie im Hintergrund.</string>
     <string name="d89_f21_title">Eigene Tastatur für URL- und E-Mail-Felder</string>
-    <string name="d89_f21_desc">Ein Webadress- oder E-Mail-Feld bekommt automatisch eine eigene Tastenzeile (https://, www., ein eigenes @ oder Schrägstrich) - über die Extra-Zeile jederzeit zurückschaltbar auf die normale Tastatur, wenn du lieber suchen oder normal tippen willst.</string>
+    <string name="d89_f21_desc">Ein Webadress- oder E-Mail-Feld bekommt automatisch eine eigene Tastenzeile (https://, www., ein eigenes @ oder Schrägstrich) - in der Vorschlagsleiste jederzeit zurückschaltbar auf die normale Tastatur, wenn du lieber suchen oder normal tippen willst.</string>
     <string name="d89_f22_title">Zeigt, was die Tastatur gelernt hat</string>
     <string name="d89_f22_desc">Zeigt jedes Wort, das AdaptKey sich selbst aus deinem Tippen beigebracht hat, komplett getrennt vom eingebauten Wörterbuch, und lässt jedes davon einzeln wieder entfernen.</string>
     <string name="d89_f23_title">Vorschläge aus dem Passwort-Manager</string>
@@ -84,7 +84,7 @@
     <string name="d89_f25_title">Schlägt das fehlende Leerzeichen vor</string>
     <string name="d89_f25_desc">Zwei ohne Leerzeichen zusammengetippte Wörter werden als normaler Vorschlag wieder getrennt angeboten.</string>
     <string name="d89_f26_title">Nach oben wischen für die Extra-Zeile</string>
-    <string name="d89_f26_desc">Ein Wisch nach oben auf der Tastatur öffnet eine Zeile mit zusätzlichen Aktionen - Emoji-Auswahl, ein Einstellungen-Kurzbefehl, ein Glide-Typing-An/Aus-Knopf, eine Live-Ansicht deines persönlichen Tipp-Zonen-Modells und manuelle Umschalter für Anmelde- und URL/E-Mail-Modus, wenn diese relevant sind - und bei ausgeschalteter Zahlenreihe holt derselbe Wisch auch die Ziffern zurück.</string>
+    <string name="d89_f26_desc">Ein Wisch nach oben auf der Tastatur öffnet eine Zeile mit zusätzlichen Aktionen - Emoji-Auswahl, Korrekturlesen, Inkognito-Modus, Knöpfe für Glide-Typing und das Mini-LLM sowie ein Drei-Punkte-Menü mit den Einstellungen, der Ansicht deiner Tippzonen und den Anmeldevorschlägen. Bei ausgeschalteter Zahlenreihe holt derselbe Wisch auch die Ziffern zurück.</string>
     <string name="d89_f27_title">Einstellungen sichern und wiederherstellen</string>
     <string name="d89_f27_desc">Exportiere deine Einstellungen, gespeicherten Benutzernamen/E-Mails und alles, was die Tastatur gelernt hat, in eine einzige Datei, und importiere sie auf einem anderen Gerät wieder - Passwörter sind nie enthalten, da sie ohnehin nie gespeichert werden.</string>
     <string name="d89_f28_title">Weitere Sprachen installieren</string>
@@ -588,6 +588,12 @@
     <string name="d89_f49_desc">Die Buchstabenseite bietet praktisch jedes relevante Zeichen direkt an - Doppel-Ecken-Tasten, die Ziffernleiste samt ihrer Symbole und die Langdruck-Popups eingeschlossen - so dass der Alltag keinen Wechsel auf die Sonderzeichen-Seiten braucht.</string>
     <string name="d666_favorite_confirm_delete">Löschen bestätigen</string>
     <string name="d669_extra_row_incognito">Inkognito-Modus</string>
+    <string name="d713_menu">Weitere Funktionen</string>
+    <string name="d713_settings">Settings</string>
+    <string name="d713_touch_zones">Tippzonen</string>
+    <string name="d713_login_data">Anmeldedaten</string>
+    <string name="d713_url_keyboard">Tastatur für Webadressen</string>
+    <string name="d713_back_to_keyboard">Zurück zur Tastatur</string>
     <string name="d89_f50_title">Inkognito-Felder lernen nichts</string>
     <string name="d89_f50_desc">In einem Feld, das eine App als privat markiert - oder das du selbst über den Inkognito-Umschalter in der Extra-Reihe markierst - wird nichts Neues gelernt und nichts Persönliches gezeigt: Vorschläge kommen nur aus den mitgelieferten Wörterbüchern, dein Tipp-Profil und die gelernten Tastenzonen wirken wie gewohnt (nur ihr Lernen pausiert), und die Offline-Mini-KI arbeitet weiter. Nichts Persönliches geht rein, nichts Persönliches kommt raus.</string>
     <string name="d89_f51_title">Korrekturlesen, komplett offline</string>

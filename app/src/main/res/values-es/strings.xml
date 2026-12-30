@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Opcional: correos y nombres de tus contactos</string>
     <string name="d89_f20_desc">Un ajuste opcional ofrece además direcciones de correo y nombres de tu libreta de direcciones — el permiso se pide justo ahí, en los ajustes, nunca en segundo plano.</string>
     <string name="d89_f21_title">Teclado propio para campos de URL y correo</string>
-    <string name="d89_f21_desc">Un campo de dirección web o de correo recibe automáticamente su propia fila de teclas (https://, www., una @ o una barra propias) — se puede volver al teclado normal desde la fila extra si solo quieres buscar o escribir con normalidad.</string>
+    <string name="d89_f21_desc">Un campo de dirección web o de correo recibe automáticamente su propia fila de teclas (https://, www., una @ o una barra propias) — se puede volver al teclado normal desde la barra de sugerencias si solo quieres buscar o escribir con normalidad.</string>
     <string name="d89_f22_title">Revisar lo que ha aprendido el teclado</string>
     <string name="d89_f22_desc">Consulta cada palabra que AdaptKey se ha enseñado a partir de lo que escribes, totalmente separada del diccionario integrado, y elimínalas una por una.</string>
     <string name="d89_f23_title">Sugerencias del gestor de contraseñas</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Sugiere el espacio que falta en palabras pegadas</string>
     <string name="d89_f25_desc">Dos palabras escritas sin espacio entre ellas se ofrecen separadas, como una sugerencia normal de la barra que se toca.</string>
     <string name="d89_f26_title">Deslizar hacia arriba para la fila extra</string>
-    <string name="d89_f26_desc">Un deslizamiento hacia arriba en el teclado muestra una fila de acciones extra — el panel de emojis, un acceso directo a los ajustes, un botón de activar/desactivar la escritura gestual, una vista en directo de tu modelo personal de zonas táctiles e interruptores manuales para el modo de credenciales y de URL/correo cuando son relevantes — y, con la fila de números desactivada, el mismo deslizamiento trae también los dígitos de vuelta.</string>
+    <string name="d89_f26_desc">Un deslizamiento hacia arriba en el teclado muestra una fila de acciones extra — el panel de emojis, la revisión de texto, el modo incógnito, botones para la escritura gestual y el mini-LLM, y un menú de tres puntos con los ajustes, la vista de tus zonas táctiles y las sugerencias de inicio de sesión. Con la fila de números desactivada, el mismo deslizamiento trae también los dígitos de vuelta.</string>
     <string name="d89_f27_title">Copia de seguridad y restauración de los ajustes</string>
     <string name="d89_f27_desc">Exporta tus ajustes, los usuarios y correos guardados y todo lo que el teclado ha aprendido a un solo archivo, e impórtalo de nuevo en otro dispositivo — las contraseñas nunca se incluyen, porque nunca se guardan.</string>
     <string name="d89_f28_title">Instalar idiomas adicionales</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">La página de letras ofrece directamente prácticamente todos los caracteres relevantes — teclas de doble esquina, la fila de dígitos con sus propios símbolos y las ventanas emergentes de pulsación larga incluidas — para el día a día no hace falta pasar por las páginas de caracteres especiales.</string>
     <string name="d666_favorite_confirm_delete">Confirmar eliminación</string>
     <string name="d669_extra_row_incognito">Modo incógnito</string>
+    <string name="d713_menu">Más funciones</string>
+    <string name="d713_settings">Ajustes</string>
+    <string name="d713_touch_zones">Zonas táctiles</string>
+    <string name="d713_login_data">Datos de acceso</string>
+    <string name="d713_url_keyboard">Teclado para direcciones web</string>
+    <string name="d713_back_to_keyboard">Volver al teclado</string>
     <string name="d89_f50_title">Los campos incógnito no aprenden nada</string>
     <string name="d89_f50_desc">En un campo que una app marca como privado - o uno que tú marcas con el interruptor de incógnito de la fila extra - no se aprende nada nuevo y no se muestra nada personal: las sugerencias vienen solo de los diccionarios incluidos, tu perfil de escritura y las zonas aprendidas funcionan como siempre (solo se pausa su aprendizaje), mientras las correcciones del diccionario y la mini-IA sin conexión siguen funcionando. Nada personal entra, nada personal sale.</string>
     <string name="d89_f51_title">Corrección de textos, totalmente sin conexión</string>

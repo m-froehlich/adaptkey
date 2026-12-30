@@ -1410,8 +1410,7 @@ answer, and a later one changes the preview only if that has not changed yet, ot
 **D-532 addendum - the glide icon and the extra-row shortcut.** The feature has its own icon now: the
 wavy dash `〰` (U+3030) - the one continuous stroke drawn across the letters - used both as the
 settings switch's icon (`GlyphIconDrawable`, no bundled asset, the D-361-followup precedent; no
-standard Unicode glide icon exists) and on a new extra-row toggle button, second from the right,
-directly left of the settings gear (the user's own placement). The button flips the same
+standard Unicode glide icon exists) and on an extra-row toggle button (§14, R-01 for its place). The button flips the same
 `d516_glide_typing` boolean directly as a shortcut (persisted via the ordinary preferences write, so
 the settings screen's own switch always agrees), styled like the row's other toggles (pressed
 background while on).
@@ -2937,7 +2936,7 @@ work step by step is planned (`llm-integration.md`, M5).
 A dedicated bottom row (`?123`, `@`, `-`, a narrow space, `.`, Enter) replaces the ordinary bottom row for a
 field detected as an email address. Detection is reliable for a field whose `InputType` variation declares
 `TYPE_TEXT_VARIATION_EMAIL_ADDRESS`/`WEB_EMAIL_ADDRESS`; for an ambiguous field, a weak hint-text keyword
-signal (checked across supported UI languages) nudges the extra row open and flashes a manual toggle rather
+signal (checked across supported UI languages) shows and flashes a manual toggle in the suggestion bar (§14, R-01) rather
 than auto-activating. `@` takes the comma key's primary slot (comma is demoted to its own popup); the dash
 key is funded from the space key's own width, not by growing the row, and carries `_` as its single
 alternative. The period key's long-press popup is a locale-resolved TLD list (`.com`, the device country's
@@ -2969,10 +2968,10 @@ letter, a digit or one of `._%+-` therefore starts an address, at any position i
 ### U-01 - URL-Mode Keyboard
 A dedicated bottom row (`?123`, `https://`, `www.`, `/`, a narrow space, `.`, Enter) replaces the ordinary
 bottom row for a field detected via `TYPE_TEXT_VARIATION_URI`, sharing the same locale-resolved TLD popup
-mechanism as email mode (E-01). A manual toggle lets the user switch back to the ordinary letter keyboard
+mechanism as email mode (E-01). A manual toggle in the suggestion bar (§14, R-01) lets the user switch back to the ordinary letter keyboard
 while still inside a URL field (e.g. to type a search query in a browser's address bar); it defaults on
 whenever a URL field is entered and resets per field visit. Autocorrect and suggestions are fully suppressed
-(the bar stays empty), but the clipboard-paste chip (§16, V-01) is not suppressed.
+(the bar holds nothing but that toggle), but the clipboard-paste chip (§16, V-01) is not suppressed.
 
 ---
 
@@ -2981,7 +2980,7 @@ whenever a URL field is entered and resets per field visit. Autocorrect and sugg
 ### P-01 - Login-Field Detection
 A focused field is classified as one of: none, username, email, or password. Email and password variants
 are detected reliably from `InputType`; username has no reliable field-level signal and relies on a weak
-hint-text keyword match or a manual extra-row toggle (§14, R-01).
+hint-text keyword match or a manual toggle in the suggestion bar or the extra row's menu (§14, R-01).
 
 ### P-02 - Separate Credential Learning & Storage
 Username/email values typed into a detected login field are learned immediately (no threshold) into a
@@ -3248,23 +3247,36 @@ all (the common case) is simply a family of one, expiring exactly as it would wi
 ## 14. Extra Row (Swipe-Up Panel)
 
 ### R-01 - Extra Row
-An upward swipe anywhere on the keyboard reveals a row sitting above the suggestion bar, hosting: an
-always-visible emoji-panel button (no setting gates it - opening the emoji panel is described under L-03),
-a settings-app shortcut, a session-only touch-zone-visualisation toggle (§17, T-06), a manual credential-mode
-toggle (also flashes on a weak login-field signal, §12), and a manual URL-mode toggle (visible only while a
-URL field is focused, §11). **D-532:** a glide-typing toggle joins the right edge - second from the right,
-see D-694 below for the order - flipping the persisted `d516_glide_typing` setting directly as a shortcut, its icon the
-same wavy-dash glyph the settings switch shows (G-09's D-532 addendum). **D-669:** an incognito toggle
-joins the left edge - second from the left, directly next to the credential-mode button - as control and
-indicator of the incognito mode (§12, P-07): pressed whenever the mode is effective, whatever its origin
-(the platform flag auto-presses it and auto-opens the row), with the row pinned open while effective (the
-swipe-down close steps out of its way; except in the app's own try-it-out field, §57) and the deactivation tap closing it after a short visible beat so
-the un-pressed button registers. **D-694:** a button labelled "LLM" switches the mini-LLM (C-06); without an installed
-model a tap opens the model screen. The right edge reads, from the right: settings, touch zones, LLM, glide typing. Where the
-row is too narrow for all buttons (a URL field needs 360 dp), the gaps shrink. A downward swipe closes the row first, and a second downward swipe (with the row
-already closed) dismisses the keyboard (G-03). Activating a button in the row does not auto-close it. The
-clear-clipboard button that used to live here now sits in the suggestion bar itself instead (§16, V-03) - as
-does the manual Reclaim chip that used to live here too (D-414/D-414-followup, §5, S-10).
+An upward swipe anywhere on the keyboard reveals a row above the suggestion bar with the functions needed while writing. A downward
+swipe closes the row first, and a second one (with the row already closed) dismisses the keyboard (G-03). Activating a button does not
+close the row.
+
+**Buttons (D-713).** From the left: the emoji panel (no setting gates it - opening the panel is described under L-03), incognito, and
+proofreading where the text can be proofread (D-673). From the right: the three-dot menu, the mini-LLM and glide typing. Where the row is too
+narrow for all buttons, the gaps shrink.
+
+- **Incognito (D-669)** is control and indicator of the incognito mode (§12, P-07): pressed whenever the mode is effective, whatever its
+  origin (the platform flag auto-presses it and auto-opens the row), with the row pinned open while effective (the swipe-down close steps
+  out of its way; except in the app's own try-it-out field, §57) and the deactivation tap closing it after a short visible beat so the
+  un-pressed button registers.
+- **LLM (D-694)** switches the mini-LLM (C-06); without an installed model a tap opens the model screen.
+- **Glide typing (D-532)** flips the persisted `d516_glide_typing` setting, its icon the same wavy dash the settings switch shows (G-09).
+- **Three-dot menu (D-713)**, for what is rarely needed. It opens downwards over the keys and moves up where the keyboard is too low for
+  it; a tap beside it closes it without typing, and it is as wide as its longest entry. Its entries: the settings app; the session-only touch-zone visualisation (§17, T-06), and
+  while that is on, the three dots look pressed; and "Login data", the manual credential mode (§12, P-01) for fields that are not
+  recognised. The last one is left out where it has no effect: in recognised login fields, in incognito, in URL mode and in fields without
+  suggestions.
+
+**Switches of the focused field (D-713)** sit at the left of the suggestion bar instead of in the row, only in the fields they belong to:
+
+- **Login data (key):** pressed in a recognised login field; in a suspected one it flashes, and a tap switches the credential mode on and
+  off. It also appears once the mode was switched on in the menu. Hidden in incognito. The platform's autofill suggestions (P-06) replace
+  the whole bar, including the key.
+- **Web address (globe):** in every URL field, pressed while the URL keyboard is on (§11, U-01). It stays after switching to the ordinary
+  keyboard; the suggestions then have less room by its width.
+
+Both are hidden while the emoji search or the cursor control uses the bar. The extra row no longer opens by itself in login and URL
+fields. The clear-clipboard button also sits in the suggestion bar (§16, V-03), as does the manual Reclaim chip (D-414, §5, S-10).
 
 **D-472: the emoji-panel button doubles as its own return button.** While the emoji panel is showing, the
 same slot's glyph swaps from the emoji icon to a keyboard icon, and a tap now returns to the letter keyboard
@@ -3284,7 +3296,7 @@ keeps the D-472 return-button role for exactly as long as the panel shows.
 with one gesture, and every extra-row close (the downward-swipe chain above, and the fresh-field reset that
 never carries an open row into a new field) closes the revealed digits with it: the reveal never outlives
 the row it opened alongside, so the row-first downward-swipe order above stays unambiguous. The reveal is
-gesture-only - the row's automatic openings (the credential/URL field reveals and the emoji panel's forced
+gesture-only - the row's automatic openings (incognito and the emoji panel's forced
 row) never grow the keyboard by a row on their own - and a swipe up from a symbol page opens only the row
 (those pages carry their digit rows anyway; once revealed, the letters surface's row survives an emoji
 round-trip, since only a close clears it). The revealed row is transient state, not a settings change: it
@@ -5006,8 +5018,8 @@ user-initiated). Device-confirmed shipped as 1.5.61.
 
 The settings app consists of two tabs. **"Try it out"** is the start tab, **"Set up"** holds the settings
 hierarchy with its sub-screens and search; the four long sub-screens are divided by headings (D-672), which the search
-results name in their path. The keyboard's gear button and every deep link
-into a settings screen open "Set up"; the gear button leaves a sub-screen that is open there as it is.
+results name in their path. The settings entry in the extra row's menu and every deep link
+into a settings screen open "Set up"; the menu entry leaves a sub-screen that is open there as it is.
 
 **The field** is an outlined box that fills the tab and scrolls its text. It brings up the real keyboard with
 every current setting: opening the app or switching to the tab focuses it and opens the keyboard, and so does

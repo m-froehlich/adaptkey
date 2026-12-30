@@ -74,13 +74,10 @@ became the incognito plan).
    live in pure, JVM-tested decision classes. The capture gate joins them as one more pure class, not
    scattered ifs. Both keep the last field's value after the field is left (`onFinishInput` does not reset
    them), so capture needs its own "a field is active" fact (§4).
-6. **The extra row is crowded on purpose.** R-01 (`doc/books/AdaptKey-Spec.md`, §14) hosts emoji,
-   settings, touch-zone toggle, credential 🔑, the D-669 incognito toggle 🕶 beside it, the
-   conditional URL toggle, the glide toggle, the mini-LLM toggle (D-694) and the conditional
-   `proofread-panel.md` button. `ExtraRowView.placeButtons()` places the visible buttons from both edges and
-   shrinks the gaps where the row is narrow. An ordinary field with proofreading shows 8 buttons today, and
-   so does a URL field (which never shows the proofreading button). The history button is the ninth: at 360 dp
-   that leaves gaps of about 3 dp instead of 8 (9 × 36 dp buttons, 10 gaps), at 404 dp and more the full 8.
+6. **Room in the extra row.** `extra-row-cleanup.md` (D-713, Extra Row Cleanup) moved settings, touch zones, credential and URL switches
+   out of the row. R-01 (`doc/books/AdaptKey-Spec.md`, §14) now hosts emoji, incognito and the conditional proofreading button on the
+   left, the three-dot menu, the mini-LLM and glide typing on the right. The history button is the seventh and keeps the full gap of 7 dp
+   at 360 dp.
 7. **Store precedent.** `FavoriteEmojiStore.kt` (D-665, Emoji Favorites) is the house pattern: a small JSON
    store with move-to-front, dedupe, cap. The history store mirrors its shape, but not its location: shared
    preferences are part of Android's own backup (§10), so the history gets its own file in `noBackupFilesDir`
@@ -212,9 +209,8 @@ never contains content — the line names the event and sizes only.
 
 - One **extra-row button** (icon, no string beyond its content description — the `proofread-panel.md`
   precedent), visible **while the feature is enabled and the store is non-empty** (the conditional-visibility
-  precedent is the URL toggle). When hidden, no slot is reserved. It joins the left group (`startButtons`),
-  after the emoji button; the exact place and the narrow gaps at 360 dp (§1.6) are confirmed in device round
-  B.
+  precedent is the proofreading button). When hidden, no slot is reserved. It joins the left group (`startButtons`),
+  after proofreading.
 - While the panel shows, the same slot's glyph swaps to the return glyph and the tap returns to
   the keyboard (D-472; the row is never auto-closed by this, D-187's rule).
 - The emoji-panel button keeps its own role; opening the emoji panel from the history panel simply

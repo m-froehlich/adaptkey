@@ -148,8 +148,8 @@ calibration noise); the Robolectric suite pins this.
 
 ### 3.5 Extra row and inline autofill bar
 
-- `ExtraRowView` buttons already carry content descriptions (verified pattern) — a completeness
-  audit only (glyph buttons without a `descriptionRes`), no redesign.
+- All buttons of `ExtraRowView`, its menu (`ExtraRowMenuView`) and the switches in the suggestion bar (`FieldModeButton`) carry content
+  descriptions since D-713 (Extra Row Cleanup) — a completeness audit only, no redesign.
 - `InlineSuggestionsBarView` (P-06 autofill chips; canvas-drawn per its own KDoc): v1 sends ONE
   exploration-gated display announcement per refresh (few, short-lived items); full virtual
   views are deliberately not built for v1.

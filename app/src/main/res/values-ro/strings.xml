@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Opțional: e-mailuri și nume din contactele tale</string>
     <string name="d89_f20_desc">O setare opțională oferă în plus adrese de e-mail și nume din agenda ta — permisiunea se cere chiar acolo, în setări, niciodată pe ascuns în fundal.</string>
     <string name="d89_f21_title">Tastatură dedicată câmpurilor URL și e-mail</string>
-    <string name="d89_f21_desc">Un câmp de adresă web sau de e-mail primește automat propriul rând de taste (https://, www., un @ sau o bară oblică dedicate) — se poate reveni la tastatura obișnuită din rândul suplimentar dacă vrei doar să cauți sau să scrii normal.</string>
+    <string name="d89_f21_desc">Un câmp de adresă web sau de e-mail primește automat propriul rând de taste (https://, www., un @ sau o bară oblică dedicate) — se poate reveni la tastatura obișnuită din bara de sugestii dacă vrei doar să cauți sau să scrii normal.</string>
     <string name="d89_f22_title">Vezi ce a învățat tastatura</string>
     <string name="d89_f22_desc">Vezi fiecare cuvânt pe care AdaptKey și l-a însușit din scrisul tău, complet separat de dicționarul încorporat, și șterge-le pe rând.</string>
     <string name="d89_f23_title">Sugestii din managerul de parole</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Sugerează spațiul lipsă în cuvintele lipite</string>
     <string name="d89_f25_desc">Două cuvinte scrise fără spațiu între ele sunt oferite înapoi separate, ca o atingere obișnuită pe bara de sugestii.</string>
     <string name="d89_f26_title">Glisare în sus pentru rândul suplimentar</string>
-    <string name="d89_f26_desc">O glisare în sus pe tastatură dezvăluie un rând de acțiuni suplimentare — panoul de emoji, o scurtătură spre setări, un butonor pornit/oprit pentru tastarea prin glisare, o vedere în direct a modelului tău personal al zonelor de atingere și comutatoare manuale pentru modul de credențiale și URL/e-mail când sunt relevante — și, cu rândul de cifre oprit, aceeași glisare aduce și cifrele înapoi.</string>
+    <string name="d89_f26_desc">O glisare în sus pe tastatură dezvăluie un rând de acțiuni suplimentare — panoul de emoji, verificarea textului, modul incognito, butoane pentru tastarea prin glisare și mini-LLM și un meniu cu trei puncte cu setările, vederea zonelor de atingere și sugestiile de autentificare. Cu rândul de cifre oprit, aceeași glisare aduce și cifrele înapoi.</string>
     <string name="d89_f27_title">Copie de rezervă și restaurare a setărilor</string>
     <string name="d89_f27_desc">Exportă setările, numele de utilizator/e-mailurile salvate și tot ce a învățat tastatura într-un singur fișier și importă-l din nou pe alt dispozitiv — parolele nu sunt niciodată incluse, fiindcă nu sunt stocate niciodată.</string>
     <string name="d89_f28_title">Instalarea de limbi suplimentare</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Pagina literelor oferă direct practic toate caracterele relevante — taste cu colț dublu, rândul de cifre cu simbolurile lui proprii și ferestrele pop-up ale apăsării lungi incluse — în tastarea de zi cu zi nu e nevoie de o vizită la paginile de caractere speciale.</string>
     <string name="d666_favorite_confirm_delete">Confirmați ștergerea</string>
     <string name="d669_extra_row_incognito">Mod incognito</string>
+    <string name="d713_menu">Mai multe funcții</string>
+    <string name="d713_settings">Setări</string>
+    <string name="d713_touch_zones">Zone de atingere</string>
+    <string name="d713_login_data">Date de autentificare</string>
+    <string name="d713_url_keyboard">Tastatură pentru adrese web</string>
+    <string name="d713_back_to_keyboard">Înapoi la tastatură</string>
     <string name="d89_f50_title">Câmpurile incognito nu învață nimic</string>
     <string name="d89_f50_desc">Într-un câmp pe care o aplicație îl marchează ca privat - sau unul pe care îl marchezi tu cu comutatorul incognito din rândul suplimentar - nu se învață nimic nou și nu se afișează nimic personal: sugestii vin doar din dicționarele incluse, profilul tău de tastare și zonele învățate funcționează ca de obicei (doar învățarea lor se pune pe pauză), în timp ce corecțiile din dicționar și mini-AI offline continuă să funcționeze. Nimic personal nu intră, nimic personal nu iese.</string>
     <string name="d89_f51_title">Corectură, complet offline</string>

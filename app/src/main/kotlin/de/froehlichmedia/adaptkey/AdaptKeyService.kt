@@ -139,6 +139,7 @@ import de.froehlichmedia.adaptkey.keyboard.LayoutKind
 import de.froehlichmedia.adaptkey.keyboard.LayoutRegistry
 import de.froehlichmedia.adaptkey.keyboard.NavigationModeReader
 import de.froehlichmedia.adaptkey.keyboard.PanelNavigation
+import de.froehlichmedia.adaptkey.keyboard.ExtraRowMenuView
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
 import de.froehlichmedia.adaptkey.keyboard.HapticTier
 import de.froehlichmedia.adaptkey.keyboard.CalculatorLocale
@@ -211,6 +212,7 @@ import de.froehlichmedia.adaptkey.suggestion.KeyboardProximityRegistry
 import de.froehlichmedia.adaptkey.suggestion.MissedBackspaceRecovery
 import de.froehlichmedia.adaptkey.suggestion.PendingPreview
 import de.froehlichmedia.adaptkey.suggestion.RawCoordinateCorrection
+import de.froehlichmedia.adaptkey.suggestion.FieldModeButton
 import de.froehlichmedia.adaptkey.suggestion.SuggestionBarView
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
 import de.froehlichmedia.adaptkey.suggestion.SecondLanguageChip
@@ -327,6 +329,11 @@ class AdaptKeyService : InputMethodService() {
     private var clipboardPeekAvailable = false
     private var emojiPanel: EmojiPanelView? = null
     private var extraRow: ExtraRowView? = null
+    private var extraRowMenu: ExtraRowMenuView? = null
+    
+    // D-713: to the left of suggestionBar, only in fields they belong to - see showFieldModeButtons().
+    private var credentialModeButton: FieldModeButton? = null
+    private var urlModeButton: FieldModeButton? = null
     private var proofreadPanel: ProofreadPanelView? = null
     
     /** The letters, the symbols and the emoji panel. */
@@ -547,6 +554,9 @@ class AdaptKeyService : InputMethodService() {
     // capitalisation/suggestions exactly like a recognised login field (see finalizeAndCommit/
     // refreshSuggestions) - a domain/path is not natural-language prose either.
     private var urlMode = false
+    
+    // D-185: whether the focused field is a web address field, no matter whether [urlMode] has been switched off in it.
+    private var isUrlVariationField = false
     
     // D-516/G-09: whether the currently-focused field allows glide strokes at all - re-derived
     // per field in onStartInput and refreshed at the two mid-field toggles that change the field's
@@ -880,12 +890,12 @@ class AdaptKeyService : InputMethodService() {
     private var credentialCaptured = false
     
     // D-142: what LoginFieldDetector.weakSignalKind() found for the current field (only ever computed when
-    // loginFieldKind is still NONE) - drives the extra-row auto-open + button flash nudge in
-    // onStartInputView(), never suggestion behaviour by itself; also what toggleCredentialModeFromExtraRow()
+    // loginFieldKind is still NONE) - drives the button and its flash nudge in the suggestion bar's row
+    // (onStartInputView()), never suggestion behaviour by itself; also what toggleCredentialMode()
     // activates into when the user actually taps the nudged button.
     private var weakSignalKind = LoginFieldKind.NONE
     
-    // D-142: whether the current loginFieldKind was switched on via the extra-row button rather than
+    // D-142: whether the current loginFieldKind was switched on by hand rather than
     // reliably detected from InputType - only a manually-activated mode can be toggled back off again by
     // the same button (a reliably-detected EMAIL/PASSWORD field is never user-toggleable).
     private var credentialModeManuallyActivated = false
@@ -2157,6 +2167,16 @@ class AdaptKeyService : InputMethodService() {
         val suggestionRow = LinearLayout(this)
         suggestionRow.orientation = LinearLayout.HORIZONTAL
         this.suggestionRow = suggestionRow
+        // D-713: the switches of the focused field's own mode.
+        val credentialMode = FieldModeButton(this, "🔑", getString(R.string.d713_login_data))
+        credentialMode.setOnClickListener { toggleCredentialMode() }
+        credentialModeButton = credentialMode
+        val urlKeyboard = FieldModeButton(this, "🌐", getString(R.string.d713_url_keyboard))
+        urlKeyboard.setOnClickListener { toggleUrlMode() }
+        urlModeButton = urlKeyboard
+        for (button in listOf(credentialMode, urlKeyboard)) {
+            suggestionRow.addView(button, LinearLayout.LayoutParams(SUGGESTION_BAR_HEIGHT_DP.dpToPx(), LinearLayout.LayoutParams.MATCH_PARENT))
+        }
         suggestionRow.addView(bar, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
         suggestionRow.addView(clearClipboard, LinearLayout.LayoutParams(SUGGESTION_BAR_HEIGHT_DP.dpToPx(), LinearLayout.LayoutParams.MATCH_PARENT))
         suggestionRow.addView(clipboardPeek, LinearLayout.LayoutParams(SUGGESTION_BAR_HEIGHT_DP.dpToPx(), LinearLayout.LayoutParams.MATCH_PARENT))
@@ -2172,10 +2192,7 @@ class AdaptKeyService : InputMethodService() {
         // open), reserved at zero height and hidden until an upward swipe opens it.
         val row = ExtraRowView(this)
         row.onEmojiClick = ExtraRowView.OnEmojiClickListener { toggleEmojiPanelFromExtraRow() }
-        row.onSettingsClick = ExtraRowView.OnSettingsClickListener { openSettingsAppFromExtraRow() }
-        row.onCredentialModeClick = ExtraRowView.OnCredentialModeClickListener { toggleCredentialModeFromExtraRow() }
-        row.onTouchZoneToggleClick = ExtraRowView.OnTouchZoneToggleClickListener { toggleTouchZoneVisualizationFromExtraRow() }
-        row.onUrlModeToggleClick = ExtraRowView.OnUrlModeToggleClickListener { toggleUrlModeFromExtraRow() }
+        row.onMenuClick = ExtraRowView.OnMenuClickListener { openExtraRowMenu() }
         // D-532: the glide-typing shortcut - flips the persisted setting directly.
         row.onGlideToggleClick = ExtraRowView.OnGlideToggleClickListener { toggleGlideTypingFromExtraRow() }
         // D-694: the mini-LLM's switch.
@@ -2225,6 +2242,9 @@ class AdaptKeyService : InputMethodService() {
         wrapper.addView(root, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM
         ))
+        val menu = ExtraRowMenuView(this)
+        wrapper.addView(menu, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        extraRowMenu = menu
         inputWrapper = wrapper
         return wrapper
     }
@@ -2580,6 +2600,8 @@ class AdaptKeyService : InputMethodService() {
         keyboardView?.applySkin(skin)
         suggestionBar?.applySkin(skin)
         extraRow?.applySkin(skin)
+        credentialModeButton?.applySkin(skin)
+        urlModeButton?.applySkin(skin)
         emojiPanel?.applySkin(skin)
         proofreadPanel?.applySkin(skin)
         for (button in listOfNotNull(clearClipboardButtonView, cancelEmojiSearchButtonView, clipboardPeekButtonView)) {
@@ -3135,7 +3157,8 @@ class AdaptKeyService : InputMethodService() {
         // D-143 / D-158: recognised fresh per field, mirroring surface below - pushed to the view before
         // setSurface() so its own rebuildRows() (triggered by the surface/symbolPage property setters
         // inside switchPage()) already reads the correct value.
-        urlMode = isUrlField(info)
+        isUrlVariationField = isUrlField(info)
+        urlMode = isUrlVariationField
         keyboardView?.urlMode = urlMode
         // D-293/D-303: one of THIS APP's OWN fields (e.g. the Learned Words casing-edit field) explicitly
         // declaring TYPE_TEXT_FLAG_NO_SUGGESTIONS is treated the same as a login/URL field for every §6/
@@ -3156,7 +3179,7 @@ class AdaptKeyService : InputMethodService() {
         // EMAIL/PASSWORD are reliably signalled by InputType; USERNAME has no such signal at all (verified
         // against the real SDK, see LoginFieldDetector's own KDoc), and not even EMAIL is always set on a
         // field that is visibly labelled as one (confirmed on device) - both are only ever reached via the
-        // extra row's manual toggle, optionally nudged by the weak weakSignalKind() below.
+        // manual toggle, optionally nudged by the weak weakSignalKind() below.
         loginFieldKind = LoginFieldDetector.classify((info?.inputType ?: 0) and InputType.TYPE_MASK_VARIATION)
         // D-650: the one common password-field notion, beside urlMode/emailMode above - from the same
         // raw InputType, through the detector's own isPasswordField (all three password variation
@@ -3203,7 +3226,6 @@ class AdaptKeyService : InputMethodService() {
         credentialCaptured = false
         credentialModeManuallyActivated = false
         credentialSnapshot.setLength(0)
-        extraRow?.credentialModeActive = loginFieldKind != LoginFieldKind.NONE
         weakSignalKind = if (loginFieldKind == LoginFieldKind.NONE) {
             LoginFieldDetector.weakSignalKind(info?.hintText, info?.fieldName)
         } else {
@@ -3841,11 +3863,11 @@ class AdaptKeyService : InputMethodService() {
         if (!showedSpecialInitialChip && info != null && info.initialSelStart >= 0 && info.initialSelStart == info.initialSelEnd) {
             scheduleReclaimAndChipRefresh()
         }
+        extraRowMenu?.dismiss()
         // §48: never carry an open extra row over into a fresh keyboard presentation - with the D-669
         // pinning exception: an incognito-effective field KEEPS the row open (the mode's toggle is its
         // only off-switch, so the pressed indicator must stay reachable; a flagged field's row
-        // auto-opens here, the credential/URL auto-opens below then no-op), everything else closes
-        // exactly as before.
+        // auto-opens here), everything else closes exactly as before.
         if (incognitoEffective) {
             extraRow?.open()
         } else {
@@ -3853,32 +3875,15 @@ class AdaptKeyService : InputMethodService() {
         }
         // D-554: the number row rides the extra row's whole lifecycle - the swipe-open reveal closes
         // with the row here too (plan decision §7.1: a fresh field closes the swipe-open pair), so the
-        // invariant "revealed ⇒ extra row open" holds across field changes as well. The auto-opens
-        // below (credential/URL) re-open only the row, never the reveal.
+        // invariant "revealed ⇒ extra row open" holds across field changes as well.
         keyboardView?.numberRowRevealed = false
-        // D-142 / D-189: reflect credential-mode state on the toggle button, and reveal the row for BOTH a
-        // reliable EMAIL/PASSWORD classification and a weak (unreliable) email/username signal - the
-        // reliable case used to only update the button's background silently, leaving the user with no way
-        // to actually see that credential mode had switched on; the weak-signal case already opened the row
-        // to nudge a manual confirmation. loginFieldKind and weakSignalKind are mutually exclusive
-        // (weakSignalKind is only ever computed while loginFieldKind is still NONE), so this never
-        // double-opens or double-flashes. The flash itself only runs once open() actually finishes - see
-        // that function's own KDoc for why an immediate flash would run while the row is still sliding in.
-        extraRow?.credentialModeActive = loginFieldKind != LoginFieldKind.NONE
-        if (loginFieldKind != LoginFieldKind.NONE || weakSignalKind != LoginFieldKind.NONE) {
-            extraRow?.open { extraRow?.flashCredentialModeButton() }
+        // D-713: the login and web address switches show up in the suggestion bar's row, so the extra row stays closed for them.
+        showFieldModeButtons()
+        // D-142: an uncertain signal only points at the button, the user decides.
+        if (weakSignalKind != LoginFieldKind.NONE) {
+            credentialModeButton?.flash()
         }
-        // D-185: the toggle button is reachable only in a real URL-variation field - tracks the field's
-        // own type ([isUrlField]), not the live [urlMode] toggle, so it stays visible after being switched
-        // off. Unlike the reliable-login-classification case above, a URL field always reveals the row (not
-        // only on a weak/uncertain signal) since the button would otherwise be undiscoverable.
-        val urlVariationField = isUrlField(info)
-        extraRow?.urlModeButtonVisible = urlVariationField
-        extraRow?.urlModeActive = urlMode
         showProofreadButton()
-        if (urlVariationField) {
-            extraRow?.open()
-        }
         // D-135: never carry a previous field's autofill suggestions over into a fresh one - a new
         // onCreateInlineSuggestionsRequest()/onInlineSuggestionsResponse() round-trip supplies fresh ones
         // (or none) for whatever field is now focused.
@@ -4767,6 +4772,22 @@ class AdaptKeyService : InputMethodService() {
         // suppressed trigger already gated elsewhere for this gesture.
         clipboardPeekButtonView?.visibility =
             if (!cursorControlSessionActive && !showsClipboard && clipboardPeekAvailable) View.VISIBLE else View.GONE
+        showFieldModeButtons()
+    }
+    
+    /**
+     * D-713: shows the login and the web address switch at the left of the suggestion bar in the fields they belong to. The login
+     * switch is there once the field is known or suspected to be a login field, or the user has switched the mode on; in incognito it
+     * could do nothing. While the emoji search or the cursor control owns the bar, both are hidden.
+     */
+    private fun showFieldModeButtons() {
+        val isBarTaken = emojiSearchActive || cursorControlSessionActive
+        val isLoginField = loginFieldKind != LoginFieldKind.NONE
+        credentialModeButton?.active = isLoginField
+        credentialModeButton?.visibility =
+            if (!isBarTaken && !incognitoEffective && (isLoginField || weakSignalKind != LoginFieldKind.NONE)) View.VISIBLE else View.GONE
+        urlModeButton?.active = urlMode
+        urlModeButton?.visibility = if (!isBarTaken && isUrlVariationField) View.VISIBLE else View.GONE
     }
     
     /**
@@ -6552,6 +6573,7 @@ class AdaptKeyService : InputMethodService() {
         setSurface(InputSurface.LETTERS)
         captureKeys(::handleEmojiSearchKey)
         cancelEmojiSearchButtonView?.visibility = View.VISIBLE
+        showFieldModeButtons()
         updateEmojiSearchResults()
     }
     
@@ -6617,6 +6639,7 @@ class AdaptKeyService : InputMethodService() {
         emojiSearcher.release()
         releaseKeys()
         cancelEmojiSearchButtonView?.visibility = View.GONE
+        showFieldModeButtons()
         clearSuggestions()
     }
     
@@ -6700,6 +6723,7 @@ class AdaptKeyService : InputMethodService() {
     
     private fun setSurfaceNow(next: InputSurface, forward: Boolean, targetSymbolPage: Int) {
         surface = next
+        extraRowMenu?.dismiss()
         val page = if (next == InputSurface.SYMBOLS) targetSymbolPage else 1
         if (next != InputSurface.EMOJI) {
             keyboardView?.switchPage(next, page, forward)
@@ -7026,6 +7050,10 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun openExtraRow() {
         extraRow?.open()
+        // D-713: after the slide, so that the first tap on the three dots does not have to wait for the menu.
+        handler.postDelayed(
+            { extraRowMenu?.prepare(extraRowMenuItems(), SkinResolver.resolve(settings.keyboardSkin, this)) }, EXTRA_ROW_MENU_PREPARE_DELAY_MS
+        )
     }
     
     /**
@@ -7033,7 +7061,7 @@ class AdaptKeyService : InputMethodService() {
      * [dismissKeyboardOrCloseExtraRow]), or the fresh-field reset in `onStartInputView`. [onClosed] runs
      * once the close animation has finished collapsing the reserved space. D-187: every individual row
      * button used to call this on tap too (§48's original design) - dropped by direct request, reported as
-     * generally wrong and confirmed at least for the toggle buttons (touch-zone/credential-mode/URL-mode),
+     * generally wrong and confirmed at least for the toggle buttons,
      * where it also fought the toggle's own purpose (e.g. hiding the touch-zone overlay behind the row it
      * was meant to reveal). Left in place only for the swipe-down gesture and the field-reset path; a
      * specific action button (emoji/settings/clear-clipboard) auto-closing again is a possible future
@@ -7093,12 +7121,12 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * §48: the extra row's gear button - launches [SettingsActivity], the same `launchFromKeyboard`
+     * §48: the extra row menu's settings entry - launches [SettingsActivity], the same `launchFromKeyboard`
      * mechanism already used for the model-import screen. D-187: no longer closes
      * the row - see [closeExtraRow]'s own KDoc. D-671: opens the setup tab; single-top, so a tap while typing
      * in the settings app's own try-it-out field switches the running screen instead of stacking a second one.
      */
-    private fun openSettingsAppFromExtraRow() {
+    private fun openSettingsApp() {
         launchFromKeyboard(SettingsActivity::class.java) {
             addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
             putExtra(SettingsActivity.EXTRA_SHOW_SETUP, true)
@@ -7125,13 +7153,13 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * D-156: the extra row's touch-zone-visualisation toggle - flips [AdaptKeyboardView.showTouchModel]
+     * D-156: the extra row menu's touch-zone-visualisation toggle - flips [AdaptKeyboardView.showTouchModel]
      * live, unlike its only prior use (D-24) which was confined to a separate, non-live preview keyboard in
      * [de.froehlichmedia.adaptkey.settings.TouchModelActivity]. Session-only, like
      * [credentialModeManuallyActivated] - resets on the next keyboard presentation. D-187: no longer closes
      * the row - see [closeExtraRow]'s own KDoc.
      */
-    private fun toggleTouchZoneVisualizationFromExtraRow() {
+    private fun toggleTouchZoneVisualization() {
         val visible = !(keyboardView?.showTouchModel ?: false)
         keyboardView?.showTouchModel = visible
         extraRow?.touchZoneVisible = visible
@@ -7142,23 +7170,22 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * D-142: the extra row's credential-mode button - manually switches the currently focused field
+     * D-142: the credential-mode switch (D-713: in the suggestion bar's row and in the extra row's menu) - manually switches the currently focused field
      * into credential mode (the saved-username/email suggestion list, immediate learning on submit) when
      * it could not be auto-detected (see [LoginFieldDetector] - `InputType` has no signal for a plain
      * username field at all, and real apps do not always set it even for an email field). Activates as
      * [weakSignalKind] when that nudge is what prompted the tap (so domain completion still works for a
      * weak-signal *email* field, not just a generic username fallback), or plain [LoginFieldKind.USERNAME]
      * when tapped with no signal at all. A no-op for a field already reliably classified as EMAIL/PASSWORD -
-     * those are not user-toggleable. Tapping again while manually active switches back off. D-187: no
-     * longer closes the row - see [closeExtraRow]'s own KDoc.
+     * those are not user-toggleable. Tapping again while manually active switches back off.
      */
-    private fun toggleCredentialModeFromExtraRow() {
+    private fun toggleCredentialMode() {
         // D-669: the flag wins absolutely - a manual credential activation in an incognito-effective
         // field would read the saved credential store straight into the bar (the one suggestion source
         // that bypasses the bundled-only provider gate), so the tap no-ops there. The confirmed 2026-12-21
         // call; the button stays reachable but changes nothing in this mode.
         if (incognitoEffective) {
-            diag("AdaptKey") { "toggleCredentialModeFromExtraRow: no-op - incognito effective" }
+            diag("AdaptKey") { "toggleCredentialMode: no-op - incognito effective" }
             return
         }
         if (credentialModeManuallyActivated) {
@@ -7168,9 +7195,34 @@ class AdaptKeyService : InputMethodService() {
             loginFieldKind = weakSignalKind.takeIf { it != LoginFieldKind.NONE } ?: LoginFieldKind.USERNAME
             credentialModeManuallyActivated = true
         }
-        extraRow?.credentialModeActive = loginFieldKind != LoginFieldKind.NONE
+        showFieldModeButtons()
         refreshGlideFieldAllowed()
         refreshSuggestions()
+    }
+    
+    /** D-713: the lines of the menu behind the extra row's three dots. The login entry is only there where it has an effect. */
+    private fun extraRowMenuItems(): List<ExtraRowMenuView.Item> {
+        val items = mutableListOf(
+            ExtraRowMenuView.Item("⚙", getString(R.string.d713_settings), null) { openSettingsApp() },
+            ExtraRowMenuView.Item("🎯", getString(R.string.d713_touch_zones), keyboardView?.showTouchModel == true) { toggleTouchZoneVisualization() }
+        )
+        val canSwitchLogin = loginFieldKind == LoginFieldKind.NONE || credentialModeManuallyActivated
+        if (canSwitchLogin && !isPasswordField && !incognitoEffective && !urlMode && !noSuggestionsField) {
+            items += ExtraRowMenuView.Item("🔑", getString(R.string.d713_login_data), credentialModeManuallyActivated) { toggleCredentialMode() }
+        }
+        return items
+    }
+    
+    /** D-713: opens the menu of the extra row's three dots. */
+    private fun openExtraRowMenu() {
+        val menu = extraRowMenu ?: return
+        val row = extraRow ?: return
+        val start = SystemClock.uptimeMillis()
+        menu.getLocationInWindow(insetsLocation)
+        val menuTop = insetsLocation[1]
+        row.getLocationInWindow(insetsLocation)
+        menu.show(extraRowMenuItems(), insetsLocation[1] + row.height - menuTop, SkinResolver.resolve(settings.keyboardSkin, this))
+        diag("AdaptKey") { "openExtraRowMenu: tookMs=${SystemClock.uptimeMillis() - start}" }
     }
     
     /**
@@ -7214,6 +7266,7 @@ class AdaptKeyService : InputMethodService() {
         } else {
             scheduleIncognitoRowClose()
         }
+        showFieldModeButtons()
         refreshSuggestions()
     }
     
@@ -7240,18 +7293,17 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * D-185: the extra row's URL-keyboard toggle - flips [urlMode] itself (the same flag
+     * D-185: the URL-keyboard toggle (D-713: in the suggestion bar's row) - flips [urlMode] itself (the same flag
      * [isUrlField] seeds it with on field entry), so every consumer that already reads it
      * (the view's own D-143 bottom row, [finalizeAndCommit]'s verbatim-commit branch, [refreshSuggestions]'
      * empty-bar branch) picks up the change with no separate state to keep in sync. Only reachable while
-     * [ExtraRowView.urlModeButtonVisible] is showing the button, i.e. only in a real URL-variation
-     * field - [urlMode] reverts to the field's own default (on) the next time any field is focused. D-187:
-     * no longer closes the row - see [closeExtraRow]'s own KDoc.
+     * [showFieldModeButtons] is showing the button, i.e. only in a real URL-variation
+     * field - [urlMode] reverts to the field's own default (on) the next time any field is focused.
      */
-    private fun toggleUrlModeFromExtraRow() {
+    private fun toggleUrlMode() {
         urlMode = !urlMode
         keyboardView?.urlMode = urlMode
-        extraRow?.urlModeActive = urlMode
+        showFieldModeButtons()
         refreshGlideFieldAllowed()
         refreshSuggestions()
     }
@@ -7350,7 +7402,7 @@ class AdaptKeyService : InputMethodService() {
     
     /** The button is there where the text can be proofread, with or without a model: the tap explains how to get one. */
     private fun showProofreadButton() {
-        extraRow?.proofreadButtonVisible = !isPasswordField && !urlMode && extraRow?.urlModeButtonVisible != true && proofreadLanguage() != null
+        extraRow?.proofreadButtonVisible = !isPasswordField && !urlMode && !isUrlVariationField && proofreadLanguage() != null
     }
     
     /**
@@ -13806,6 +13858,7 @@ class AdaptKeyService : InputMethodService() {
         // un-pressed background to register before the 180 ms slide-away starts (one and a half of the
         // D-142 flash's 220 ms beats), short enough to still feel immediate.
         private const val INCOGNITO_ROW_CLOSE_DELAY_MS = 350L
+        private const val EXTRA_ROW_MENU_PREPARE_DELAY_MS = 200L
         
         private const val MAX_CONTEXT_LOOKBACK = 80
         

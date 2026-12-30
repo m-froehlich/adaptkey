@@ -67,7 +67,7 @@
     <string name="d89_f20_title">Valikuline: e-postid ja nimed kontaktidest</string>
     <string name="d89_f20_desc">Valikuline seadistus pakub lisaks e-posti aadresse ja nimesid sinu aadressiraamatust — luba küsitakse täpselt seal, seadetes, mitte kunagi taustal.</string>
     <string name="d89_f21_title">Eraldi klaviatuur URL-i ja e-posti väljadele</string>
-    <string name="d89_f21_desc">Veebiaadressi või e-posti väli saab automaatselt oma klahviderea (https://, www., eraldi @ või kaldkriips) — lisareast saab igal ajal tagasi lülituda tavaklaviatuurile, kui tahad lihtsalt otsida või tavaliselt kirjutada.</string>
+    <string name="d89_f21_desc">Veebiaadressi või e-posti väli saab automaatselt oma klahviderea (https://, www., eraldi @ või kaldkriips) — soovitusteribalt saab igal ajal tagasi lülituda tavaklaviatuurile, kui tahad lihtsalt otsida või tavaliselt kirjutada.</string>
     <string name="d89_f22_title">Vaata, mida klaviatuur on õppinud</string>
     <string name="d89_f22_desc">Vaata iga sõna, mille AdaptKey on sinu kirjutamisest omandanud, sisseehitatud sõnastikust täielikult eraldi, ja eemalda neid ükshaaval.</string>
     <string name="d89_f23_title">Paroolihalduri soovitused</string>
@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Soovitab puuduvat tühikut kokkukirjutatud sõnades</string>
     <string name="d89_f25_desc">Kaks ilma tühikuta kirjutatud sõna pakutakse tagasi lahus, tavalise soovitusriba puudutusena.</string>
     <string name="d89_f26_title">Ülespühkimine lisarea jaoks</string>
-    <string name="d89_f26_desc">Klaviatuuril ülespoole pühkimine toob nähtavale lisatoimingute rea — emojipaneeli, seadete otsetee, libiseva kirjutamise sisse/välja nupu, sinu isikliku puutetsoonimudeli reaalajavaate ning mandaatide ja URL-i/e-posti režiimi käsitsilülitid, kui need on asjakohased — ja numbrirea välja olles toob sama pühkimine ka numbrid tagasi.</string>
+    <string name="d89_f26_desc">Klaviatuuril ülespoole pühkimine toob nähtavale lisatoimingute rea — emojipaneeli, teksti kontrolli, privaatse režiimi, libiseva kirjutamise ja mini-LLM-i nupud ning kolme punktiga menüü, kus on seaded, puutetsoonide vaade ja sisselogimisandmete soovitused. Kui numbririda on välja lülitatud, toob sama pühkimine ka numbrid tagasi.</string>
     <string name="d89_f27_title">Seadete varundamine ja taastamine</string>
     <string name="d89_f27_desc">Ekspordi oma seaded, salvestatud kasutajanimed/e-posti aadressid ja kõik, mida klaviatuur on õppinud, ühte faili ning impordi see uuesti teises seadmes — paroole ei lisata kunagi, sest neid ei salvestata kunagi.</string>
     <string name="d89_f28_title">Lisakeelte installimine</string>
@@ -526,6 +526,12 @@
     <string name="d89_f49_desc">Tähtede leht pakub otse praktiliselt kõiki olulisi tähemärke — kahekordsed nurgaklahvid, numbririda oma sümbolitega ja pikka vajutust hüpikaknad kaasa arvatud — igapäevases kirjutamises pole vaja pöörduda erimärkide lehtede poole.</string>
     <string name="d666_favorite_confirm_delete">Kustutamise kinnitamine</string>
     <string name="d669_extra_row_incognito">Privaatne režiim</string>
+    <string name="d713_menu">Rohkem funktsioone</string>
+    <string name="d713_settings">Seaded</string>
+    <string name="d713_touch_zones">Puutetsoonid</string>
+    <string name="d713_login_data">Sisselogimisandmed</string>
+    <string name="d713_url_keyboard">Klaviatuur veebiaadresside jaoks</string>
+    <string name="d713_back_to_keyboard">Tagasi klaviatuurile</string>
     <string name="d89_f50_title">Privaatsed väljad ei õpi midagi</string>
     <string name="d89_f50_desc">Väljal, mille rakendus märgib privaatsena - või mis märgid ise lisarea inkognito lülitiga - ei õpetata midagi uut ega näidata midagi isiklikku: soovitused tulevad ainult kaasasolevatest sõnaraamatutest, sinu kirjutamisprofiil ja õpitud tsoonid töötavad nagu tavaliselt (peatub ainult nende õppimine), samas kui sõnaraamatu parandused ja võrguühenduseta mini-AI töötavad edasi. Isiklikku ei satu sisse, isiklikku ei tule välja.</string>
     <string name="d89_f51_title">Korrektuur, täielikult võrguühenduseta</string>

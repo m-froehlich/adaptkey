@@ -88,7 +88,7 @@
     <string name="d89_f20_title">Optional: emails and names from your contacts</string>
     <string name="d89_f20_desc">An optional setting additionally offers email addresses and names from your address book - the permission for it is asked right there in the settings, never in the background.</string>
     <string name="d89_f21_title">Dedicated keyboard for URL and email fields</string>
-    <string name="d89_f21_desc">A web address or email field automatically gets its own keyboard row (https://, www., a dedicated @ or slash) — switchable back to the ordinary keyboard from the extra row if you just want to search or type normally.</string>
+    <string name="d89_f21_desc">A web address or email field automatically gets its own keyboard row (https://, www., a dedicated @ or slash) — switchable back to the ordinary keyboard in the suggestion bar if you just want to search or type normally.</string>
     <string name="d89_f22_title">Review what the keyboard has learned</string>
     <string name="d89_f22_desc">See every word AdaptKey has taught itself from your own typing, kept completely separate from the built-in dictionary, and remove any of them individually.</string>
     <string name="d89_f23_title">Password manager suggestions</string>
@@ -98,7 +98,7 @@
     <string name="d89_f25_title">Suggests the missing space in run-together words</string>
     <string name="d89_f25_desc">Two words typed without a space in between are offered back apart, as a normal suggestion-bar tap.</string>
     <string name="d89_f26_title">Swipe up for the extra row</string>
-    <string name="d89_f26_desc">An upward swipe on the keyboard reveals a row of extra actions — the emoji panel, a settings shortcut, a glide-typing on/off button, a live view of your personal touch-zone model, and manual toggles for credential and URL/email mode when they\'re relevant — and, with the number row switched off, it brings the digits row back as well.</string>
+    <string name="d89_f26_desc">An upward swipe on the keyboard reveals a row of extra actions — the emoji panel, proofreading, incognito mode, buttons for glide typing and the mini-LLM, and a three-dot menu with the settings, the view of your touch zones and login suggestions. With the number row switched off, it brings the digits row back as well.</string>
     <string name="d89_f27_title">Back up and restore your settings</string>
     <string name="d89_f27_desc">Export your settings, saved usernames/emails, and everything the keyboard has learned to a single file, and import it again on another device — passwords are never included, since they\'re never stored in the first place.</string>
     <string name="d89_f28_title">Install additional languages</string>
@@ -641,6 +641,12 @@
     <string name="c06_model_legacy_hint">A legacy model file is installed, but the new runtime needs the Qwen3 GGUF. Download it (~378 MB) and import it - the old file is removed automatically and its storage freed.</string>
     <string name="d666_favorite_confirm_delete">Confirm delete</string>
     <string name="d669_extra_row_incognito">Incognito mode</string>
+    <string name="d713_menu">More functions</string>
+    <string name="d713_settings">Settings</string>
+    <string name="d713_touch_zones">Touch zones</string>
+    <string name="d713_login_data">Login data</string>
+    <string name="d713_url_keyboard">Keyboard for web addresses</string>
+    <string name="d713_back_to_keyboard">Back to the keyboard</string>
     <string name="d89_f50_title">Incognito mode</string>
     <string name="d89_f50_desc">In a field an app marks private - or one you mark yourself with the extra row\'s incognito toggle - nothing new is learned and nothing personal is shown: suggestions come from the built-in dictionaries alone, your typing profile and learned key zones keep working as usual (only their learning pauses), and the offline mini-AI keeps working. Nothing personal goes in, nothing personal comes out.</string>
     <string name="d89_f51_title">Proofreading, completely offline</string>
