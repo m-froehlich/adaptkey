@@ -12761,7 +12761,6 @@ veto	76	NOUN,VERB
 iu	76	PROPER_NOUN
 desventaja	76	NOUN,VERB
 audiovisual	76	NOUN,ADJECTIVE
-text-align	76	OTHER
 jurisprudencia	76	NOUN,OTHER
 fechado	76	VERB,ADJECTIVE	fechar
 ulloa	76	PROPER_NOUN
@@ -23267,7 +23266,6 @@ suzanne	31	OTHER
 solari	31	PROPER_NOUN
 lanús	31	PROPER_NOUN
 quillota	31	PROPER_NOUN
-stroke-width	31	OTHER
 vierte	31	VERB	verter
 profesa	31	VERB	profesar
 drástica	31	ADJECTIVE	drástico
@@ -31868,7 +31866,6 @@ marge	19	OTHER
 deliberaciones	19	NOUN,OTHER	deliberación
 kitsch	19	NOUN,ADJECTIVE
 fln	19	OTHER
-fill-opacity	19	OTHER
 mecanización	19	NOUN,OTHER
 hispanas	19	ADJECTIVE	hispano
 censores	19	NOUN,ADJECTIVE	censor
@@ -33677,7 +33674,6 @@ metodológico	17	ADJECTIVE
 confundidos	17	VERB,ADJECTIVE	confundir
 excesivos	17	ADJECTIVE	excesivo
 hidratación	17	NOUN,OTHER
-background-color	17	OTHER
 cit	17	OTHER
 jansen	17	OTHER
 axilar	17	ADJECTIVE
@@ -35601,7 +35597,6 @@ guna	16	NOUN,ADJECTIVE
 tod	16	OTHER
 eyzaguirre	16	PROPER_NOUN
 notificó	16	VERB	notificar
-font-size	16	OTHER
 addis	16	OTHER
 rosarino	16	NOUN,ADJECTIVE
 invitadas	16	NOUN,VERB,ADJECTIVE	invitar
@@ -43966,7 +43961,6 @@ riel	11	NOUN,OTHER
 entablaron	11	VERB	entablar
 geforce	11	OTHER
 fabre	11	OTHER
-re-lachaise	11	OTHER
 lisis	11	NOUN,OTHER
 secunda	11	VERB,ADJECTIVE	secundar
 calzados	11	NOUN,VERB,ADJECTIVE	calzar
@@ -44012,7 +44006,6 @@ reconcilió	11	VERB	reconciliar
 hipo	11	NOUN,VERB
 geek	11	NOUN,OTHER
 superpoderes	11	NOUN,OTHER	superpoder
-stroke-opacity	11	OTHER
 georgi	11	OTHER
 ensamblar	11	VERB
 ukiyo-e	11	OTHER
@@ -47386,7 +47379,6 @@ construyeran	10	VERB	construir
 canterano	10	NOUN,OTHER
 hmong	10	NOUN,ADJECTIVE
 nablus	10	PROPER_NOUN
-marker-symbol	10	OTHER
 brasa	10	NOUN,OTHER
 anuladas	10	VERB,ADJECTIVE	anular
 msnm	10	NOUN,OTHER
@@ -47616,7 +47608,6 @@ izcalli	10	OTHER
 alojarse	10	VERB
 sixers	10	OTHER
 manacor	10	OTHER
-marker-color	10	OTHER
 fimosis	10	NOUN,OTHER
 aix-en-provence	10	PROPER_NOUN
 reproduciendo	10	VERB	reproducir
@@ -47866,7 +47857,6 @@ two-face	10	OTHER
 dax	10	OTHER
 ducas	10	OTHER
 fastos	10	NOUN,ADJECTIVE	fasto
-inline	10	OTHER
 tomaso	10	OTHER
 aho	10	OTHER
 dac	10	OTHER
@@ -50625,7 +50615,6 @@ reclasificación	9	NOUN,OTHER
 rajá	9	NOUN,VERB	rajar
 correntino	9	NOUN,ADJECTIVE
 bengalíes	9	NOUN,ADJECTIVE	bengalí
-heidelberg-k	9	OTHER
 gomorra	9	OTHER
 tés	9	NOUN,OTHER	tar
 sulla	9	OTHER
@@ -58828,7 +58817,6 @@ malba	7	PROPER_NOUN
 dali	7	OTHER
 arados	7	NOUN,VERB	arar
 domesticada	7	VERB,ADJECTIVE	domesticar
-border-collapse	7	OTHER
 sugerente	7	ADJECTIVE
 divulgativo	7	ADJECTIVE
 surgirá	7	VERB	surgir
@@ -64461,7 +64449,6 @@ onomatopeyas	6	NOUN,OTHER	onomatopeya
 villamarín	6	OTHER
 consiguientemente	6	OTHER
 condenaban	6	VERB	condenar
-vertical-align	6	OTHER
 hayashi	6	OTHER
 sont	6	OTHER
 encrucijadas	6	NOUN,OTHER	encrucijada
@@ -71322,7 +71309,6 @@ trasbordo	5	NOUN,VERB
 cantonesa	5	NOUN,ADJECTIVE	cantonés
 titiriteros	5	NOUN,OTHER	titiritero
 reconstruirla	5	VERB	reconstruir
-marie-thér	5	OTHER
 ensombrecida	5	VERB	ensombrecer
 barret	5	OTHER
 decantación	5	NOUN,OTHER
@@ -76226,7 +76212,6 @@ posicionadas	4	VERB	posicionar
 aloysius	4	OTHER
 xalisco	4	OTHER
 bajíos	4	NOUN,ADJECTIVE	bajío
-anhalt-k	4	OTHER
 deportividad	4	NOUN,OTHER
 despidiéndose	4	VERB	despedirse
 seiko	4	OTHER
@@ -77961,7 +77946,6 @@ antar	4	PROPER_NOUN
 layne	4	OTHER
 asbury	4	OTHER
 iskra	4	OTHER
-t-boigny	4	OTHER
 mossi	4	OTHER
 ruso-ucraniana	4	OTHER
 encarcelaron	4	VERB	encarcelar
@@ -80001,7 +79985,6 @@ vigorosas	4	ADJECTIVE	vigoroso
 cordova	4	OTHER
 mln-t	4	OTHER
 trucco	4	OTHER
-chalon-sur-sa	4	OTHER
 vallenar	4	PROPER_NOUN
 dispensarios	4	NOUN,OTHER	dispensario
 baklava	4	NOUN,OTHER
@@ -80546,7 +80529,6 @@ pecos	4	PROPER_NOUN
 incontrolados	4	ADJECTIVE	incontrolado
 cebuano	4	NOUN,ADJECTIVE
 analecta	4	OTHER
-le-de-france	4	OTHER
 chovinismo	4	NOUN,OTHER
 jonatán	4	PROPER_NOUN
 contrarrestando	4	VERB	contrarrestar
@@ -85275,7 +85257,6 @@ induráin	3	PROPER_NOUN
 electronegatividad	3	NOUN,OTHER
 subcampeonatos	3	NOUN,OTHER	subcampeonato
 artajerjes	3	OTHER
-panoramio	3	OTHER
 germanio	3	NOUN,OTHER
 minkowski	3	OTHER
 nicomedia	3	PROPER_NOUN
@@ -87907,7 +87888,6 @@ découverte	3	OTHER
 bullicioso	3	ADJECTIVE
 dermatólogos	3	NOUN,OTHER	dermatólogo
 gogol	3	OTHER
-trois-rivi	3	OTHER
 président	3	OTHER
 langlois	3	OTHER
 perrot	3	OTHER
@@ -88416,7 +88396,6 @@ fugaron	3	VERB	fugar
 divorciadas	3	NOUN,VERB,ADJECTIVE	divorciar
 hinojos	3	NOUN,OTHER	hinojo
 cofidis	3	OTHER
-s-midi	3	OTHER
 enviudado	3	VERB	enviudar
 abrumar	3	VERB
 esca	3	NOUN,OTHER
@@ -91329,7 +91308,6 @@ eurofighter	3	OTHER
 thiele	3	OTHER
 proyectándose	3	VERB	proyectarse
 waring	3	OTHER
-puy-de-d	3	OTHER
 deauville	3	OTHER
 dañaría	3	VERB	dañar
 espuria	3	ADJECTIVE	espurio
@@ -93298,7 +93276,6 @@ indianas	3	NOUN,ADJECTIVE	indiano
 dispensador	3	NOUN,ADJECTIVE
 brotaron	3	VERB	brotar
 nob	3	OTHER
-barad-d	3	OTHER
 calabrese	3	OTHER
 moir	3	OTHER
 emplearlos	3	VERB	emplear
@@ -93938,7 +93915,6 @@ eliminatorios	3	ADJECTIVE	eliminatorio
 licenciatario	3	NOUN,OTHER
 vallecaucana	3	NOUN,ADJECTIVE	vallecaucano
 caleño	3	NOUN,ADJECTIVE
-margin-bottom	3	OTHER
 recobrada	3	VERB	recobrar
 cachar	3	VERB
 fulp	3	OTHER
@@ -98982,10 +98958,8 @@ zambada	3	NOUN,OTHER
 ábreme	3	VERB	abrir
 échele	3	VERB	echar
 úsala	3	VERB
-mathbf	2	OTHER
 oncidium	2	NOUN,OTHER
 jrushchov	2	PROPER_NOUN
-eug	2	OTHER
 ophrys	2	OTHER
 dvo	2	OTHER
 grasses	2	NOUN,OTHER	grass
@@ -99053,7 +99027,6 @@ futuna	2	OTHER
 erb	2	OTHER
 odoacro	2	OTHER
 majoris	2	OTHER
-monogr	2	OTHER
 ptolemaica	2	ADJECTIVE	ptolemaico
 órficos	2	ADJECTIVE	órfico
 supercontinente	2	NOUN,OTHER
@@ -99646,7 +99619,6 @@ gliales	2	ADJECTIVE	glial
 exotérmica	2	ADJECTIVE	exotérmico
 dímeros	2	NOUN,OTHER	dímero
 coenzimas	2	NOUN,OTHER	coenzima
-printf	2	OTHER
 superclase	2	NOUN,OTHER
 cognado	2	NOUN,ADJECTIVE
 mesopotámicas	2	ADJECTIVE	mesopotámico
@@ -100192,7 +100164,6 @@ langerhans	2	OTHER
 chabrol	2	OTHER
 esteparia	2	ADJECTIVE	estepario
 galaicos	2	NOUN,ADJECTIVE	galaico
-urn	2	OTHER
 bilabial	2	NOUN,ADJECTIVE
 cultismos	2	NOUN,OTHER	cultismo
 salarrué	2	OTHER
@@ -102242,7 +102213,6 @@ namib	2	OTHER
 siegmund	2	OTHER
 ster	2	OTHER
 métis	2	OTHER
-shtml	2	OTHER
 macrobio	2	OTHER
 hedonistas	2	NOUN,ADJECTIVE	hedonista
 pedunculadas	2	ADJECTIVE	pedunculado
@@ -102368,7 +102338,6 @@ chalaca	2	NOUN,ADJECTIVE
 nigrum	2	OTHER
 dgc	2	OTHER
 nellis	2	OTHER
-param	2	OTHER
 nahariya	2	OTHER
 mitsui	2	OTHER
 alier	2	OTHER
@@ -118944,72 +118913,38 @@ zurditos	2	ADJECTIVE	zurdito
 ódiame	2	VERB	odiar
 úsalos	2	VERB
 úsela	2	VERB
-mathrm	1	OTHER
-mathbb	1	OTHER
-mathcal	1	OTHER
-operatorname	1	OTHER
 mbox	1	OTHER
-colspan	1	OTHER
-scriptstyle	1	OTHER
-ppen	1	OTHER
-bgcolor	1	OTHER
-cfrac	1	OTHER
 odontoglossum	1	OTHER
-cdots	1	OTHER
-seiy	1	OTHER
-qquad	1	OTHER
 poáceas	1	NOUN,OTHER	poácea
-forall	1	OTHER
 schr	1	OTHER
 citro	1	OTHER
-mathit	1	OTHER
 prejuliano	1	ADJECTIVE
 ák	1	OTHER
-ldots	1	OTHER
 orchids	1	OTHER
 theoi	1	OTHER
 grassbase	1	OTHER
-longrightarrow	1	OTHER
-wikitable	1	OTHER
-boldsymbol	1	OTHER
 remacle	1	OTHER
 urlencode	1	OTHER
-plotdata	1	OTHER
 davidse	1	OTHER
 miltonia	1	OTHER
 balonmanista	1	NOUN,OTHER
 cochlioda	1	OTHER
-mathfrak	1	OTHER
 eponimia	1	OTHER
-imagesize	1	OTHER
-timeaxis	1	OTHER
-plotarea	1	OTHER
-nigsberg	1	OTHER
-scalemajor	1	OTHER
-textstyle	1	OTHER
 huseín	1	OTHER
-hline	1	OTHER
 valenci	1	OTHER
 cuarks	1	NOUN,OTHER	cuark
 abasí	1	NOUN,ADJECTIVE
 brassia	1	OTHER
-rowspan	1	OTHER
 bóeres	1	NOUN,ADJECTIVE	bóer
-dateformat	1	OTHER
 soreng	1	OTHER
 ndel	1	OTHER
-alignbars	1	OTHER
-dfrac	1	OTHER
 rongo	1	OTHER
 úlster	1	PROPER_NOUN
 paphiopedilum	1	OTHER
 funtor	1	NOUN,OTHER
-textcolor	1	OTHER
 ceropegia	1	OTHER
 schltr	1	OTHER
-bardata	1	OTHER
 hermanamientos	1	NOUN,OTHER	hermanamiento
-hler	1	OTHER
 stapf	1	OTHER
 catasetum	1	OTHER
 filgueiras	1	OTHER
@@ -119017,29 +118952,21 @@ ikk	1	OTHER
 clayface	1	OTHER
 laelia	1	NOUN,OTHER
 wéstern	1	NOUN,OTHER
-scaleminor	1	OTHER
 bulfinch	1	OTHER
 judziewicz	1	OTHER
 kib	1	OTHER
 coelogyne	1	OTHER
-otimes	1	OTHER
 daimy	1	OTHER
 raión	1	NOUN,OTHER
 cronquist	1	OTHER
-bigl	1	OTHER
-bigr	1	OTHER
 cixi	1	OTHER
-nberg	1	OTHER
 fatimíes	1	NOUN,ADJECTIVE	fatimí
 subcomarca	1	NOUN,OTHER
-teau	1	OTHER
 lagrangiano	1	NOUN,ADJECTIVE
-underset	1	OTHER
 mizoram	1	OTHER
 rugbista	1	NOUN,OTHER
 homomorfismo	1	NOUN,OTHER
 allosaurus	1	OTHER
-leftrightarrow	1	OTHER
 muscipula	1	OTHER
 esclerófilo	1	NOUN,ADJECTIVE
 sophronitis	1	OTHER
@@ -119048,14 +118975,12 @@ subgigante	1	NOUN,OTHER
 stresemann	1	OTHER
 alamanes	1	NOUN,ADJECTIVE	alamán
 illeg	1	OTHER
-oplus	1	OTHER
 meghalaya	1	OTHER
 niccol	1	OTHER
 monofilético	1	ADJECTIVE
 sugarcubes	1	OTHER
 nder	1	OTHER
 bius	1	OTHER
-encyclop	1	OTHER
 deinonychus	1	OTHER
 morfismos	1	NOUN,OTHER	morfismo
 semidesintegración	1	NOUN,OTHER
@@ -119065,39 +118990,31 @@ voivodato	1	NOUN,OTHER
 parafilético	1	ADJECTIVE
 schwarzschild	1	OTHER
 kronecker	1	OTHER
-externaldata	1	OTHER
 protour	1	OTHER
 ducentésimo	1	NOUN,ADJECTIVE
 swallen	1	OTHER
 rajmáninov	1	OTHER
 delanda	1	OTHER
 pseudobulbos	1	NOUN,OTHER	pseudobulbo
-displaystyle	1	OTHER
 cfb	1	OTHER
 abeliano	1	ADJECTIVE
 covariante	1	ADJECTIVE
 miquelón	1	OTHER
 brassavola	1	OTHER
 actínidos	1	NOUN,ADJECTIVE	actínido
-overrightarrow	1	OTHER
-kkinen	1	OTHER
 multiplexación	1	NOUN,OTHER
 tetrápodos	1	NOUN,ADJECTIVE	tetrápodo
 pmid	1	OTHER
 eclipsante	1	ADJECTIVE
 cladograma	1	NOUN,OTHER
-hokkaid	1	OTHER
 breslavia	1	PROPER_NOUN
-ttingen	1	OTHER
 cymbidium	1	OTHER
 kárpov	1	OTHER
 parisot	1	OTHER
 steud	1	OTHER
 pridgeon	1	OTHER
 sóviets	1	NOUN,OTHER	sóviet
-therav	1	OTHER
 prohibitorum	1	OTHER
-gridcolor	1	OTHER
 apatosaurus	1	OTHER
 cygni	1	OTHER
 paparizou	1	OTHER
@@ -119123,18 +119040,15 @@ hoppus	1	OTHER
 arsínoe	1	OTHER
 nech	1	OTHER
 arnr	1	PROPER_NOUN
-ceau	1	OTHER
 endosimbiosis	1	NOUN,OTHER
 coemperador	1	NOUN,OTHER
 dígrafo	1	NOUN,OTHER
-varnothing	1	OTHER
 jalabert	1	OTHER
 schoser	1	OTHER
 polimerasas	1	NOUN,OTHER	polimerasa
 sinh	1	OTHER
 stanis	1	OTHER
 vres	1	OTHER
-pmod	1	OTHER
 thorgal	1	OTHER
 cariopsis	1	OTHER
 selyúcida	1	NOUN,ADJECTIVE
@@ -119154,7 +119068,6 @@ protoindoeuropeo	1	NOUN,ADJECTIVE
 reichenau	1	OTHER
 miniaturadeimagen	1	OTHER
 primalidad	1	NOUN,OTHER
-textbf	1	OTHER
 ursae	1	OTHER
 lyx	1	OTHER
 noldor	1	OTHER
@@ -119187,7 +119100,6 @@ exclave	1	NOUN,OTHER
 cyclamen	1	OTHER
 debye	1	OTHER
 fisicalismo	1	NOUN,OTHER
-ukasiewicz	1	OTHER
 saarbrücken	1	OTHER
 olivegreen	1	OTHER
 salisb	1	OTHER
@@ -119202,11 +119114,9 @@ coprotagonizó	1	VERB	coprotagonizar
 mesoamer	1	OTHER
 évreux	1	OTHER
 wettin	1	OTHER
-backgroundcolors	1	OTHER
 ardacher	1	OTHER
 yevgueni	1	OTHER
 óder	1	PROPER_NOUN
-stic	1	OTHER
 dijkstra	1	OTHER
 coescribió	1	VERB	coescribir
 lagrangiana	1	ADJECTIVE	lagrangiano
@@ -119220,7 +119130,6 @@ lenglen	1	OTHER
 cribb	1	OTHER
 transposones	1	NOUN,OTHER	transposón
 gunnera	1	OTHER
-neuch	1	OTHER
 drizzt	1	OTHER
 bobrov	1	OTHER
 operabase	1	OTHER
@@ -119237,7 +119146,6 @@ serbocroata	1	NOUN,ADJECTIVE
 devanagari	1	NOUN,ADJECTIVE
 delonge	1	OTHER
 bvocals	1	OTHER
-barset	1	OTHER
 lithrea	1	OTHER
 melikian	1	OTHER
 citt	1	OTHER
@@ -119245,9 +119153,7 @@ coelophysis	1	OTHER
 rimski	1	OTHER
 sdsu	1	OTHER
 wga	1	OTHER
-vdots	1	OTHER
 terópodo	1	NOUN,OTHER
-hél	1	OTHER
 ghirlandaio	1	OTHER
 opteron	1	OTHER
 qam	1	OTHER
@@ -119267,8 +119173,6 @@ telurio	1	NOUN,OTHER
 chaosium	1	OTHER
 encyclia	1	OTHER
 éireann	1	OTHER
-lnot	1	OTHER
-biblioth	1	OTHER
 ebla	1	PROPER_NOUN
 yagán	1	NOUN,ADJECTIVE
 mendeléyev	1	OTHER
@@ -119310,9 +119214,7 @@ túrquicas	1	ADJECTIVE	túrquico
 télefo	1	PROPER_NOUN
 centrómero	1	NOUN,OTHER
 miklós	1	OTHER
-furtw	1	OTHER
 schuschnigg	1	OTHER
-println	1	OTHER
 tubulina	1	NOUN,OTHER
 juglans	1	OTHER
 pódcast	1	NOUN,OTHER
@@ -119322,7 +119224,6 @@ fabulae	1	OTHER
 canum	1	OTHER
 qasi	1	OTHER
 cuaterniones	1	NOUN,OTHER	cuaternión
-societ	1	OTHER
 gouges	1	OTHER
 égica	1	OTHER
 renaixen	1	OTHER
@@ -119330,9 +119231,7 @@ coprotagonizada	1	VERB	coprotagonizar
 wordstar	1	OTHER
 schl	1	OTHER
 plastos	1	NOUN,OTHER	plasto
-odot	1	OTHER
 codificantes	1	ADJECTIVE	codificante
-rgy	1	OTHER
 bicatenario	1	ADJECTIVE
 analito	1	NOUN,OTHER
 childerico	1	OTHER
@@ -119380,8 +119279,6 @@ cnwg	1	OTHER
 espécies	1	OTHER
 ergaster	1	OTHER
 gallica	1	OTHER
-overset	1	OTHER
-ngler	1	OTHER
 klebold	1	OTHER
 cassiopeiae	1	OTHER
 asparagales	1	OTHER
@@ -119393,12 +119290,10 @@ eleusinos	1	ADJECTIVE	eleusino
 diofanto	1	OTHER
 shevardnadze	1	OTHER
 utzon	1	OTHER
-linedata	1	OTHER
 jorasán	1	PROPER_NOUN
 pasífae	1	PROPER_NOUN
 mégara	1	OTHER
 cedrus	1	OTHER
-guimar	1	OTHER
 déj	1	OTHER
 bytecode	1	OTHER
 tetrarquía	1	NOUN,OTHER
@@ -119414,7 +119309,6 @@ sigmatostalix	1	OTHER
 netbsd	1	OTHER
 iterbio	1	NOUN,OTHER
 érebo	1	NOUN,PROPER_NOUN
-rhead	1	OTHER
 herriman	1	OTHER
 semirregular	1	ADJECTIVE
 persei	1	OTHER
@@ -119422,7 +119316,6 @@ lguitar	1	OTHER
 rguitar	1	OTHER
 koror	1	PROPER_NOUN
 hualañé	1	PROPER_NOUN
-cellpadding	1	OTHER
 chandrasekhar	1	OTHER
 monofiléticos	1	ADJECTIVE	monofilético
 simbiogénesis	1	NOUN,OTHER
@@ -119430,7 +119323,6 @@ jordaens	1	OTHER
 voivodina	1	OTHER
 hoku	1	OTHER
 interlingua	1	NOUN,OTHER
-jér	1	OTHER
 epidendrum	1	OTHER
 adys	1	OTHER
 carlomán	1	OTHER
@@ -119439,7 +119331,6 @@ cyperaceae	1	OTHER
 oint	1	OTHER
 lojban	1	NOUN,OTHER
 manetón	1	PROPER_NOUN
-efefef	1	OTHER
 velorum	1	OTHER
 aibo	1	OTHER
 schwyz	1	OTHER
@@ -119448,13 +119339,11 @@ orgánulo	1	NOUN,OTHER
 superorden	1	NOUN,OTHER
 lodículas	1	NOUN,OTHER	lodícula
 protista	1	NOUN,OTHER
-ntgen	1	OTHER
 gigantomaquia	1	NOUN,OTHER
 élide	1	OTHER
 xaver	1	OTHER
 criptoanálisis	1	NOUN,OTHER
 yongle	1	OTHER
-lightgrey	1	OTHER
 molise	1	OTHER
 euwe	1	OTHER
 grytviken	1	OTHER
@@ -119486,7 +119375,6 @@ struct	1	OTHER
 refundada	1	VERB	refundar
 freguesia	1	NOUN,OTHER
 bront	1	OTHER
-lderlin	1	OTHER
 eurodance	1	NOUN,OTHER
 codificante	1	ADJECTIVE
 óblasts	1	NOUN,OTHER
@@ -119497,7 +119385,6 @@ amphiprion	1	OTHER
 ehrharta	1	OTHER
 ornitholestes	1	OTHER
 fibrados	1	NOUN,OTHER	fibrado
-honsh	1	OTHER
 pilg	1	OTHER
 adrianópolis	1	OTHER
 diádocos	1	NOUN,OTHER	diádoco
@@ -119512,8 +119399,6 @@ gnss	1	OTHER
 kankkunen	1	OTHER
 rnai	1	OTHER
 octetos	1	NOUN,OTHER	octeto
-valign	1	OTHER
-maranh	1	OTHER
 webelements	1	OTHER
 encke	1	OTHER
 amniotas	1	NOUN,OTHER	amniota
@@ -119539,7 +119424,6 @@ majabhárata	1	OTHER
 burkert	1	OTHER
 austracistas	1	NOUN,ADJECTIVE	austracista
 cromátidas	1	NOUN,OTHER	cromátida
-louren	1	OTHER
 kangxi	1	OTHER
 jinshi	1	OTHER
 usúrbil	1	OTHER
@@ -119566,7 +119450,6 @@ genevi	1	OTHER
 astato	1	NOUN,OTHER
 macotera	1	PROPER_NOUN
 wozzeck	1	OTHER
-rsssf	1	OTHER
 kitán	1	NOUN,ADJECTIVE
 defaults	1	NOUN,OTHER	default
 pársecs	1	NOUN,OTHER	pársec
@@ -119578,7 +119461,6 @@ biyectiva	1	ADJECTIVE	biyectivo
 dodona	1	OTHER
 riemanniana	1	ADJECTIVE	riemanniano
 ilirio	1	NOUN,ADJECTIVE
-nbrunn	1	OTHER
 awk	1	OTHER
 fagotes	1	NOUN,OTHER	fagot
 austracista	1	NOUN,ADJECTIVE
@@ -119610,7 +119492,6 @@ ládoga	1	OTHER
 hermíone	1	OTHER
 transhumanistas	1	NOUN,OTHER	transhumanista
 ansset	1	OTHER
-cellspacing	1	OTHER
 interferometría	1	NOUN,OTHER
 physik	1	OTHER
 tindáreo	1	PROPER_NOUN
@@ -119628,7 +119509,6 @@ contrafagot	1	NOUN,OTHER
 chagos	1	OTHER
 agatocles	1	OTHER
 gioachino	1	OTHER
-barincrement	1	OTHER
 trántor	1	OTHER
 snmpv	1	OTHER
 cohomología	1	NOUN,OTHER
@@ -119636,7 +119516,6 @@ secam	1	OTHER
 mayenses	1	ADJECTIVE	mayense
 cespitosas	1	ADJECTIVE	cespitoso
 bronzino	1	OTHER
-matth	1	OTHER
 equisetum	1	OTHER
 narsés	1	OTHER
 parlophone	1	OTHER
@@ -119715,7 +119594,6 @@ mantinea	1	OTHER
 boccanegra	1	OTHER
 EJB	1	PROPER_NOUN
 raistlin	1	OTHER
-textsf	1	OTHER
 digamma	1	NOUN,OTHER
 vasey	1	OTHER
 poliploide	1	ADJECTIVE
@@ -119727,7 +119605,6 @@ cuark	1	NOUN,OTHER
 octal	1	ADJECTIVE
 booleana	1	ADJECTIVE	booleano
 homomorfismos	1	NOUN,OTHER	homomorfismo
-ystok	1	OTHER
 hco	1	OTHER
 rosicler	1	NOUN,ADJECTIVE
 tupla	1	NOUN,OTHER
@@ -119757,14 +119634,12 @@ bayesiana	1	ADJECTIVE	bayesiano
 otakar	1	OTHER
 vajrayana	1	OTHER
 gigantochloa	1	OTHER
-montju	1	OTHER
 mérite	1	OTHER
 xenakis	1	OTHER
 pávlov	1	OTHER
 africadas	1	NOUN,ADJECTIVE	africado
 smilodon	1	OTHER
 polinómicas	1	ADJECTIVE	polinómico
-darkgrey	1	OTHER
 speke	1	OTHER
 balákirev	1	OTHER
 clavecinista	1	NOUN,OTHER
@@ -119798,12 +119673,10 @@ cianobacteria	1	NOUN,OTHER
 camelopardalis	1	PROPER_NOUN
 karlheinz	1	OTHER
 doweld	1	OTHER
-paveli	1	OTHER
 intertoto	1	OTHER
 polydor	1	OTHER
 quizquiz	1	OTHER
 pseudobulbo	1	NOUN,OTHER
-resund	1	OTHER
 codominio	1	NOUN,OTHER
 actinio	1	NOUN,OTHER
 fallecerá	1	VERB	fallecer
@@ -119832,14 +119705,12 @@ saucelle	1	OTHER
 hérulos	1	NOUN,ADJECTIVE	hérulo
 afroasiáticas	1	ADJECTIVE	afroasiático
 multicast	1	OTHER
-jaur	1	OTHER
 kerrang	1	OTHER
 alcalinotérreos	1	NOUN,ADJECTIVE	alcalinotérreo
 boluarte	1	PROPER_NOUN
 orcómeno	1	PROPER_NOUN
 antisimétrica	1	ADJECTIVE	antisimétrico
 bombadil	1	OTHER
-ehzade	1	OTHER
 guesclin	1	OTHER
 nucleosomas	1	NOUN,OTHER	nucleosoma
 nazg	1	OTHER
@@ -119862,7 +119733,6 @@ stijl	1	OTHER
 donau	1	OTHER
 éaco	1	PROPER_NOUN
 sutta	1	OTHER
-rner	1	OTHER
 gfdl	1	OTHER
 hafsún	1	OTHER
 volapük	1	NOUN,OTHER
@@ -119892,7 +119762,6 @@ glissando	1	OTHER
 aeonium	1	OTHER
 nitruro	1	NOUN,OTHER
 environmentalchemistry	1	OTHER
-downarrow	1	OTHER
 ulam	1	OTHER
 lemán	1	OTHER
 hattusa	1	OTHER
@@ -119966,8 +119835,6 @@ nicotinamida	1	NOUN,OTHER
 berkelio	1	NOUN,OTHER
 póntico	1	ADJECTIVE
 adrastea	1	OTHER
-ichir	1	OTHER
-bushid	1	OTHER
 virginianus	1	OTHER
 multiplicativa	1	ADJECTIVE	multiplicativo
 blaverismo	1	NOUN,OTHER
@@ -119980,11 +119847,9 @@ uematsu	1	OTHER
 respighi	1	OTHER
 mstislav	1	OTHER
 maderno	1	OTHER
-nigstuhl	1	OTHER
 ftalato	1	NOUN,OTHER
 ctesias	1	OTHER
 pictus	1	OTHER
-bdfutbol	1	OTHER
 medalleros	1	NOUN,OTHER	medallero
 dxc	1	OTHER
 bemani	1	OTHER
@@ -120003,7 +119868,6 @@ worldcon	1	OTHER
 alófono	1	NOUN,ADJECTIVE
 jmb	1	OTHER
 noroccidentales	1	ADJECTIVE	noroccidental
-tley	1	OTHER
 tange	1	VERB	tangir
 anfitrite	1	OTHER
 proterozoico	1	ADJECTIVE
@@ -120029,10 +119893,8 @@ praenomen	1	OTHER
 occitanos	1	NOUN,ADJECTIVE	occitano
 magacine	1	OTHER
 eonaviego	1	NOUN,ADJECTIVE
-mathsf	1	OTHER
 montferrato	1	OTHER
 odocoileus	1	OTHER
-textrm	1	OTHER
 euskotren	1	OTHER
 beleriand	1	OTHER
 vespertine	1	OTHER
@@ -120041,8 +119903,6 @@ blotta	1	OTHER
 borodín	1	OTHER
 sogdiana	1	NOUN,ADJECTIVE
 heidfeld	1	OTHER
-vingti	1	OTHER
-widehat	1	OTHER
 exguitarrista	1	NOUN,OTHER
 cinetocoro	1	NOUN,OTHER
 sirnas	1	OTHER
@@ -120063,7 +119923,6 @@ flamsteed	1	OTHER
 neopaganismo	1	NOUN,OTHER
 infraespecíficos	1	ADJECTIVE	infraespecífico
 polímatas	1	NOUN,OTHER	polímata
-setminus	1	OTHER
 setzer	1	OTHER
 helenísticas	1	ADJECTIVE	helenístico
 ontology	1	OTHER
@@ -120087,11 +119946,9 @@ esmalcalda	1	PROPER_NOUN
 bohí	1	OTHER
 bilibio	1	OTHER
 boito	1	OTHER
-underbrace	1	OTHER
 cockade	1	OTHER
 nemorino	1	OTHER
 disprosio	1	NOUN,OTHER
-elebi	1	OTHER
 capricorni	1	OTHER
 dravida	1	OTHER
 pooideae	1	OTHER
@@ -120104,12 +119961,10 @@ asterismo	1	NOUN,OTHER
 machaut	1	OTHER
 homininos	1	NOUN,OTHER	hominino
 qianlong	1	OTHER
-bigcup	1	OTHER
 alquinos	1	NOUN,OTHER	alquino
 sedentarización	1	NOUN,OTHER
 austronesios	1	NOUN,ADJECTIVE	austronesio
 transhumanista	1	NOUN,OTHER
-bokm	1	OTHER
 noether	1	OTHER
 celtis	1	OTHER
 inervado	1	VERB	inervar
@@ -120140,8 +119995,6 @@ scheele	1	OTHER
 hanóver	1	PROPER_NOUN
 erecteo	1	OTHER
 alimoche	1	NOUN,OTHER
-lfloor	1	OTHER
-rfloor	1	OTHER
 peregrinus	1	OTHER
 iberorromances	1	ADJECTIVE	iberorromance
 intersecan	1	VERB	intersecar
@@ -120177,7 +120030,6 @@ sabiote	1	OTHER
 romanizan	1	VERB	romanizar
 licantén	1	PROPER_NOUN
 miltoniopsis	1	OTHER
-rgensen	1	OTHER
 thunb	1	OTHER
 divergieron	1	VERB	divergir
 epiménides	1	OTHER
@@ -120194,7 +120046,6 @@ macropus	1	PROPER_NOUN
 ortonormal	1	ADJECTIVE
 pupusa	1	NOUN,OTHER
 romandía	1	OTHER
-tannh	1	OTHER
 datagrama	1	NOUN,OTHER
 epífanes	1	PROPER_NOUN
 galoitálicas	1	OTHER
@@ -120312,7 +120163,6 @@ drakensberg	1	OTHER
 karakórum	1	OTHER
 tervingios	1	NOUN,ADJECTIVE	tervingio
 remensas	1	OTHER
-vmatrix	1	OTHER
 liaodong	1	OTHER
 connacht	1	OTHER
 pravastatina	1	NOUN,OTHER
@@ -120337,7 +120187,6 @@ germanización	1	NOUN,OTHER
 alizée	1	OTHER
 menceyato	1	NOUN,OTHER
 collasuyo	1	OTHER
-mathop	1	OTHER
 langmuir	1	OTHER
 cavatina	1	NOUN,OTHER
 almaviva	1	OTHER
@@ -120352,7 +120201,6 @@ steinman	1	OTHER
 kufa	1	OTHER
 cefeidas	1	NOUN,ADJECTIVE	cefeida
 deledda	1	OTHER
-rgen	1	OTHER
 soddy	1	OTHER
 aruj	1	OTHER
 falkenhayn	1	OTHER
@@ -120379,7 +120227,6 @@ disjuntos	1	ADJECTIVE	disjunto
 teutoburgo	1	OTHER
 renano	1	NOUN,ADJECTIVE
 mohács	1	OTHER
-tter	1	OTHER
 arakawa	1	OTHER
 serialismo	1	NOUN,OTHER
 espectroscópicas	1	ADJECTIVE	espectroscópico
@@ -120402,7 +120249,6 @@ figlar	1	OTHER
 duisburgo	1	PROPER_NOUN
 enneapogon	1	OTHER
 anexionadas	1	VERB	anexionar
-doppelg	1	OTHER
 jordison	1	OTHER
 supergigantes	1	NOUN,ADJECTIVE	supergigante
 yoshimoto	1	OTHER
@@ -120415,7 +120261,6 @@ bactria	1	OTHER
 knutzen	1	OTHER
 latíno	1	OTHER
 valinor	1	OTHER
-iaid	1	OTHER
 sintoístas	1	NOUN,ADJECTIVE	sintoísta
 yeniséi	1	OTHER
 finitamente	1	OTHER
@@ -120524,7 +120369,6 @@ stralsund	1	OTHER
 handshake	1	OTHER
 calagurris	1	PROPER_NOUN
 novoselic	1	OTHER
-tillon	1	OTHER
 librae	1	OTHER
 akureyri	1	OTHER
 espoo	1	OTHER
@@ -120565,7 +120409,6 @@ deuterocanónicos	1	ADJECTIVE	deuterocanónico
 willibald	1	OTHER
 computabilidad	1	NOUN,OTHER
 blastómeros	1	NOUN,OTHER	blastómero
-longleftrightarrow	1	OTHER
 cenchrus	1	OTHER
 pardela	1	NOUN,OTHER
 caristios	1	NOUN,ADJECTIVE	caristio
@@ -120585,7 +120428,6 @@ epidendroideae	1	OTHER
 bromelia	1	NOUN,OTHER
 malévich	1	OTHER
 aktion	1	OTHER
-thér	1	OTHER
 metaloides	1	NOUN,OTHER	metaloide
 eax	1	OTHER
 caracal	1	NOUN,OTHER
@@ -120629,7 +120471,6 @@ macrocarpa	1	OTHER
 culombio	1	NOUN,OTHER
 ciliada	1	ADJECTIVE	ciliado
 vollard	1	OTHER
-nchengladbach	1	OTHER
 babenberg	1	OTHER
 akkad	1	OTHER
 morihei	1	OTHER
@@ -120647,7 +120488,6 @@ arseniuro	1	NOUN,OTHER
 hadamard	1	OTHER
 schellenberg	1	OTHER
 eurocuerpo	1	OTHER
-ddots	1	OTHER
 comarcalización	1	NOUN,OTHER
 fermio	1	NOUN,OTHER
 covalentemente	1	OTHER
@@ -120657,7 +120497,6 @@ aguilafuente	1	OTHER
 hurrita	1	NOUN,ADJECTIVE
 ballade	1	OTHER
 caretta	1	OTHER
-hbox	1	OTHER
 monopodial	1	ADJECTIVE
 montefeltro	1	OTHER
 ampezzo	1	OTHER
@@ -120718,10 +120557,8 @@ diápsidos	1	NOUN,OTHER	diápsido
 yük	1	OTHER
 nuréyev	1	OTHER
 siku	1	NOUN,OTHER
-rsted	1	OTHER
 soltis	1	OTHER
 basileus	1	OTHER
-cker	1	OTHER
 nasalización	1	NOUN,OTHER
 mackinder	1	OTHER
 micénicos	1	NOUN,ADJECTIVE	micénico
@@ -120788,7 +120625,6 @@ túrquica	1	ADJECTIVE	túrquico
 drupas	1	NOUN,OTHER	drupa
 acetaldehído	1	NOUN,OTHER
 dicromato	1	NOUN,OTHER
-sortable	1	OTHER
 fabaceae	1	OTHER
 betula	1	OTHER
 genómicos	1	ADJECTIVE	genómico
@@ -120822,7 +120658,6 @@ sgml	1	OTHER
 ptolemaicos	1	ADJECTIVE	ptolemaico
 nestorianismo	1	NOUN,OTHER
 friulano	1	NOUN,ADJECTIVE
-lagerl	1	OTHER
 rubiaceae	1	OTHER
 chieftains	1	OTHER
 brahmagupta	1	OTHER
@@ -120830,7 +120665,6 @@ glut	1	OTHER
 iblís	1	OTHER
 oncenio	1	NOUN,OTHER
 beih	1	OTHER
-hammarskj	1	OTHER
 fizeau	1	OTHER
 barruecopardo	1	OTHER
 otago	1	OTHER
@@ -120892,7 +120726,6 @@ clorofilas	1	NOUN,ADJECTIVE	clorofila
 estereoquímica	1	NOUN,ADJECTIVE
 willdenowia	1	OTHER
 arundo	1	OTHER
-teborg	1	OTHER
 vorbis	1	OTHER
 sirmio	1	OTHER
 dináricos	1	OTHER	dinárico
@@ -120900,13 +120733,11 @@ reunificada	1	VERB	reunificar
 ocelado	1	ADJECTIVE
 penibética	1	OTHER
 repoblador	1	NOUN,ADJECTIVE
-vipassan	1	OTHER
 hidrofóbicas	1	ADJECTIVE	hidrofóbico
 incentro	1	NOUN,OTHER
 cegesimal	1	ADJECTIVE
 aceifas	1	NOUN,OTHER	aceifa
 judeocristianos	1	NOUN,ADJECTIVE	judeocristiano
-magalh	1	OTHER
 suber	1	OTHER
 antroponimia	1	NOUN,OTHER
 sedum	1	OTHER
@@ -120930,7 +120761,6 @@ telet	1	OTHER
 drávidas	1	NOUN,ADJECTIVE	drávida
 bolyai	1	OTHER
 gnomónica	1	NOUN,ADJECTIVE	gnomónico
-nitz	1	OTHER
 joviano	1	ADJECTIVE
 polideportivas	1	ADJECTIVE	polideportivo
 bourbaki	1	OTHER
@@ -120950,7 +120780,6 @@ multinstrumentista	1	NOUN,OTHER
 monegasca	1	NOUN,ADJECTIVE	monegasco
 brístol	1	NOUN,OTHER
 salmanasar	1	OTHER
-ehir	1	OTHER
 hostilio	1	OTHER
 rumford	1	OTHER
 kérenski	1	OTHER
@@ -121026,7 +120855,6 @@ convectiva	1	ADJECTIVE	convectivo
 cíborg	1	NOUN,OTHER
 quinasas	1	NOUN,OTHER	quinasa
 strunz	1	OTHER
-emptyset	1	OTHER
 describiéndola	1	VERB	describir
 ignacy	1	OTHER
 birrefringencia	1	NOUN,OTHER
@@ -121038,7 +120866,6 @@ microfilamentos	1	NOUN,OTHER	microfilamento
 flexiva	1	ADJECTIVE	flexivo
 ocelot	1	OTHER
 elefantina	1	ADJECTIVE	elefantino
-ldegalerie	1	OTHER
 cólquide	1	PROPER_NOUN
 europaeus	1	OTHER
 chinchaysuyo	1	OTHER
@@ -121059,7 +120886,6 @@ monoide	1	NOUN,OTHER
 ciérvana	1	OTHER
 sporobolus	1	OTHER
 amilopectina	1	NOUN,OTHER
-nnies	1	OTHER
 dodecafonismo	1	NOUN,OTHER
 ottokar	1	OTHER
 tarski	1	OTHER
@@ -121221,7 +121047,6 @@ gálata	1	NOUN,ADJECTIVE
 antisimétrico	1	ADJECTIVE
 apicalmente	1	OTHER
 divac	1	OTHER
-gusm	1	OTHER
 cogotas	1	OTHER
 bañeres	1	OTHER
 termodinámicamente	1	OTHER
@@ -121363,9 +121188,7 @@ tongano	1	NOUN,ADJECTIVE
 litófitas	1	NOUN,OTHER	litófita
 espermatófitas	1	NOUN,OTHER
 castreña	1	ADJECTIVE	castreño
-forl	1	OTHER
 lévesque	1	OTHER
-ibrahimovi	1	OTHER
 agadé	1	OTHER
 binomiales	1	ADJECTIVE	binomial
 transcripcional	1	ADJECTIVE
@@ -121521,7 +121344,6 @@ scuti	1	OTHER
 údine	1	OTHER
 saraqusta	1	OTHER
 muses	1	NOUN,VERB	mus
-wojty	1	OTHER
 pronazi	1	ADJECTIVE
 knud	1	OTHER
 chepén	1	PROPER_NOUN
@@ -121571,7 +121393,6 @@ taganana	1	OTHER
 castrati	1	OTHER
 lyrae	1	OTHER
 gontrán	1	OTHER
-iauliai	1	OTHER
 supérieur	1	OTHER
 vetón	1	NOUN,ADJECTIVE
 offa	1	OTHER
@@ -121653,7 +121474,6 @@ alqueno	1	NOUN,OTHER
 lederberg	1	OTHER
 theobald	1	OTHER
 iint	1	OTHER
-ddot	1	OTHER
 iranias	1	ADJECTIVE	iranio
 norn	1	OTHER
 bromeliaceae	1	OTHER
@@ -121809,14 +121629,12 @@ vilcashuamán	1	OTHER
 prosoviético	1	ADJECTIVE
 foroneo	1	PROPER_NOUN
 pyrus	1	OTHER
-nern	1	OTHER
 euménides	1	OTHER
 homotopía	1	NOUN,OTHER
 clijsters	1	OTHER
 oldemburgo	1	PROPER_NOUN
 stettin	1	OTHER
 flotats	1	OTHER
-fenerbah	1	OTHER
 antisentido	1	NOUN,OTHER
 pseudogenes	1	NOUN,OTHER	pseudogén
 jabotinsky	1	OTHER
@@ -121840,7 +121658,6 @@ microarquitectura	1	NOUN,OTHER
 anderssen	1	OTHER
 korchnói	1	OTHER
 lituanas	1	NOUN,ADJECTIVE	lituano
-hachik	1	OTHER
 desestalinización	1	NOUN,OTHER
 majnó	1	OTHER
 weissmüller	1	OTHER
@@ -121865,7 +121682,6 @@ principescos	1	ADJECTIVE	principesco
 cambridgeshire	1	OTHER
 tollens	1	OTHER
 egiptologia	1	OTHER
-shint	1	OTHER
 elobey	1	OTHER
 turcia	1	OTHER
 aija	1	PROPER_NOUN
@@ -122111,7 +121927,6 @@ dekelia	1	OTHER
 laódice	1	OTHER
 ionizar	1	VERB
 rosaceae	1	OTHER
-lnir	1	OTHER
 pirofosfato	1	NOUN,OTHER
 neoproterozoico	1	OTHER
 sumy	1	OTHER
@@ -122124,7 +121939,6 @@ nuku	1	OTHER
 hexafluoruro	1	NOUN,OTHER
 chukchi	1	NOUN,ADJECTIVE
 ekklesía	1	OTHER
-taish	1	OTHER
 polifónicas	1	ADJECTIVE	polifónico
 kiritimati	1	OTHER
 concolor	1	OTHER
@@ -122158,7 +121972,6 @@ shimazu	1	OTHER
 yokozuna	1	OTHER
 tombalbaye	1	OTHER
 bowell	1	OTHER
-longmapsto	1	OTHER
 esmerdis	1	OTHER
 kojba	1	OTHER
 pcmcia	1	OTHER
@@ -122194,7 +122007,6 @@ buriatia	1	PROPER_NOUN
 situacionista	1	NOUN,ADJECTIVE
 mellander	1	OTHER
 ropera	1	NOUN,ADJECTIVE	ropero
-ltskog	1	OTHER
 alfiz	1	NOUN,OTHER
 aragonófonos	1	NOUN,ADJECTIVE
 gabro	1	NOUN,OTHER
@@ -122278,7 +122090,6 @@ stroustrup	1	OTHER
 astounding	1	OTHER
 sfwa	1	OTHER
 alcock	1	OTHER
-uparrow	1	OTHER
 chorotegas	1	NOUN,ADJECTIVE	chorotega
 glicosilación	1	NOUN,OTHER
 spoto	1	OTHER
@@ -122476,7 +122287,6 @@ silvestris	1	OTHER
 oñoro	1	OTHER
 adimensionales	1	ADJECTIVE	adimensional
 lipasas	1	NOUN,OTHER	lipasa
-siey	1	OTHER
 pervivido	1	VERB	pervivir
 eliphas	1	OTHER
 acromático	1	ADJECTIVE
@@ -122485,7 +122295,6 @@ previn	1	OTHER
 montgó	1	OTHER
 rotacionales	1	NOUN,ADJECTIVE	rotacional
 zoroastrianos	1	ADJECTIVE	zoroastriano
-cerd	1	OTHER
 asturleonesa	1	NOUN,ADJECTIVE	asturleonés
 brockhaus	1	OTHER
 macrorregión	1	NOUN,OTHER
@@ -122532,7 +122341,6 @@ fitzcarrald	1	OTHER
 nicátor	1	OTHER
 luxemburgueses	1	NOUN,ADJECTIVE	luxemburgués
 emac	1	OTHER
-bmod	1	OTHER
 clausius	1	OTHER
 kekulé	1	OTHER
 albinoni	1	OTHER
@@ -122558,7 +122366,6 @@ chandragupta	1	OTHER
 capitolinos	1	ADJECTIVE	capitolino
 zcit	1	NOUN,OTHER
 waldner	1	OTHER
-hrdli	1	OTHER
 halland	1	OTHER
 remsen	1	OTHER
 fürth	1	PROPER_NOUN
@@ -122699,9 +122506,7 @@ legnano	1	OTHER
 livius	1	OTHER
 solnhofen	1	OTHER
 telefilmes	1	NOUN,OTHER	telefilme
-rten	1	OTHER
 trisetum	1	OTHER
-textdata	1	OTHER
 somatostatina	1	NOUN,OTHER
 espectrómetros	1	NOUN,OTHER	espectrómetro
 madol	1	OTHER
@@ -122892,7 +122697,6 @@ holopainen	1	OTHER
 isocianato	1	NOUN,OTHER
 prosencéfalo	1	NOUN,OTHER
 bagaces	1	NOUN,OTHER
-atalh	1	OTHER
 behaim	1	OTHER
 edículo	1	NOUN,OTHER
 autodenominación	1	NOUN,OTHER
@@ -122909,7 +122713,6 @@ portucalense	1	NOUN,ADJECTIVE
 diaristas	1	NOUN,OTHER	diarista
 armilar	1	ADJECTIVE
 phonology	1	OTHER
-tten	1	OTHER
 gotlandia	1	OTHER
 wurm	1	OTHER
 lobachevski	1	OTHER
@@ -122924,7 +122727,6 @@ parviflorum	1	OTHER
 harmonie	1	OTHER
 heft	1	OTHER
 vencerían	1	VERB	vencer
-xrightarrow	1	OTHER
 carnática	1	ADJECTIVE	carnático
 aleksándrovich	1	OTHER
 rogier	1	OTHER
@@ -122956,7 +122758,6 @@ comiket	1	OTHER
 pidna	1	OTHER
 gracos	1	OTHER
 galorromano	1	NOUN,ADJECTIVE
-giosu	1	OTHER
 matanikau	1	OTHER
 bézout	1	OTHER
 winsor	1	OTHER
@@ -123043,7 +122844,6 @@ llolleo	1	OTHER
 scummvm	1	OTHER
 mosqueruela	1	OTHER
 takamatsu	1	OTHER
-rarr	1	OTHER
 sobek	1	OTHER
 angaur	1	OTHER
 otonianos	1	ADJECTIVE	otoniano
@@ -123061,7 +122861,6 @@ gallipavo	1	NOUN,OTHER
 hanamichi	1	OTHER
 tortel	1	OTHER
 vultur	1	OTHER
-ntara	1	OTHER
 protoeslavo	1	NOUN,ADJECTIVE
 prehistory	1	OTHER
 qnx	1	OTHER
@@ -123160,7 +122959,6 @@ ruteno	1	NOUN,ADJECTIVE
 perch	1	OTHER
 epigrafista	1	NOUN,OTHER
 apantallamiento	1	NOUN,OTHER
-aspx	1	OTHER
 muds	1	OTHER
 órfica	1	ADJECTIVE	órfico
 foxe	1	OTHER
@@ -123190,7 +122988,6 @@ perisodáctilos	1	NOUN,OTHER	perisodáctilo
 norirlandeses	1	ADJECTIVE	norirlandés
 stepán	1	OTHER
 namibio	1	NOUN,ADJECTIVE
-tefan	1	OTHER
 anabaptista	1	NOUN,ADJECTIVE
 refractores	1	NOUN,ADJECTIVE	refractor
 antimisil	1	ADJECTIVE
@@ -123212,7 +123009,6 @@ elst	1	OTHER
 guazurarí	1	OTHER
 supercomputador	1	NOUN,OTHER
 esoterista	1	NOUN,OTHER
-sson	1	OTHER
 ramla	1	OTHER
 estratón	1	PROPER_NOUN
 urho	1	OTHER
@@ -123394,7 +123190,6 @@ cortaderia	1	OTHER
 univac	1	OTHER
 electroerosión	1	NOUN,OTHER
 protoplanetario	1	ADJECTIVE
-overbrace	1	OTHER
 ciclinas	1	NOUN,OTHER	ciclina
 fenestras	1	NOUN,OTHER	fenestra
 canzone	1	OTHER
@@ -123499,7 +123294,6 @@ slayton	1	OTHER
 lons	1	OTHER
 ambrós	1	OTHER
 maclaurin	1	OTHER
-propto	1	OTHER
 tetraédrico	1	ADJECTIVE
 monopolos	1	NOUN,OTHER	monopolo
 beguín	1	OTHER
@@ -123522,7 +123316,6 @@ haast	1	OTHER
 bagratión	1	OTHER
 drifters	1	OTHER
 yelcho	1	OTHER
-ndelag	1	OTHER
 pecarí	1	NOUN,OTHER
 ungol	1	OTHER
 nogalte	1	OTHER
@@ -123545,7 +123338,6 @@ marleen	1	OTHER
 kamprad	1	OTHER
 auquénidos	1	NOUN,OTHER	auquénido
 moonspell	1	OTHER
-cinecitt	1	OTHER
 yukino	1	OTHER
 aretusa	1	OTHER
 hickock	1	OTHER
@@ -123660,7 +123452,6 @@ trevélez	1	OTHER
 magnetorresistencia	1	NOUN,OTHER
 panateneas	1	OTHER
 acarnania	1	NOUN,ADJECTIVE
-zetes	1	OTHER
 leptón	1	NOUN,OTHER
 odra	1	OTHER
 glucosídico	1	ADJECTIVE
@@ -123686,7 +123477,6 @@ neopaganos	1	NOUN,ADJECTIVE	neopagano
 postsecundaria	1	ADJECTIVE	postsecundario
 turguénev	1	OTHER
 pterosaurio	1	NOUN,OTHER
-rgyi	1	OTHER
 heeren	1	OTHER
 kagyu	1	OTHER
 discordianismo	1	NOUN,OTHER
@@ -123752,7 +123542,6 @@ lámpsaco	1	PROPER_NOUN
 alderdi	1	OTHER
 neoplasticismo	1	NOUN,OTHER
 taliesin	1	OTHER
-rendil	1	OTHER
 táxones	1	NOUN,OTHER	taxon
 astrodome	1	OTHER
 menderes	1	OTHER
@@ -123775,7 +123564,6 @@ gediminas	1	OTHER
 chieti	1	OTHER
 carlgren	1	OTHER
 jónsson	1	OTHER
-gér	1	OTHER
 yoshimitsu	1	OTHER
 afrikáner	1	NOUN,ADJECTIVE
 rrcl	1	OTHER
@@ -123874,7 +123662,6 @@ fingolfin	1	OTHER
 algonquinas	1	NOUN,ADJECTIVE	algonquino
 magrana	1	OTHER
 distrofina	1	NOUN,OTHER
-jyv	1	OTHER
 skyl	1	OTHER
 torishima	1	OTHER
 umce	1	OTHER
@@ -123882,13 +123669,11 @@ cushitas	1	ADJECTIVE	cushita
 cles	1	OTHER
 enantiómero	1	NOUN,OTHER
 hipparcos	1	OTHER
-embl	1	OTHER
 subprefecturas	1	NOUN,OTHER	subprefectura
 cavaradossi	1	OTHER
 herbazal	1	NOUN,OTHER
 archimboldi	1	OTHER
 nilpotente	1	NOUN,OTHER
-rden	1	OTHER
 ocucaje	1	OTHER
 diofántica	1	ADJECTIVE	diofántico
 cusitas	1	NOUN,ADJECTIVE	cusita
@@ -123921,7 +123706,6 @@ grogu	1	OTHER
 ingusetios	1	NOUN,ADJECTIVE	ingusetio
 dothan	1	OTHER
 tutuila	1	OTHER
-lven	1	OTHER
 sonsorol	1	OTHER
 vdg	1	NOUN,OTHER
 ciclina	1	NOUN,OTHER
@@ -124014,7 +123798,6 @@ procera	1	OTHER
 fanconi	1	OTHER
 contrafactual	1	ADJECTIVE
 hyakutake	1	OTHER
-leftarrow	1	OTHER
 booleano	1	ADJECTIVE
 hidrofóbico	1	ADJECTIVE
 paracrina	1	ADJECTIVE	paracrino
@@ -124033,7 +123816,6 @@ reutilizaron	1	VERB	reutilizar
 fath	1	OTHER
 drosera	1	OTHER
 gnustep	1	OTHER
-rster	1	OTHER
 wikilibros	1	PROPER_NOUN
 estocásticas	1	ADJECTIVE	estocástico
 irredentismo	1	NOUN,OTHER
@@ -124054,7 +123836,6 @@ transuránicos	1	ADJECTIVE	transuránico
 ilocano	1	NOUN,ADJECTIVE
 pelasgos	1	NOUN,ADJECTIVE	pelasgo
 convectivo	1	ADJECTIVE
-rterbuch	1	OTHER
 siétamo	1	OTHER
 selinunte	1	OTHER
 dextrógiro	1	ADJECTIVE
@@ -124398,7 +124179,6 @@ jónicos	1	NOUN,ADJECTIVE	jónico
 delimitaron	1	VERB	delimitar
 montagnier	1	OTHER
 neolatinas	1	ADJECTIVE	neolatino
-pirah	1	OTHER
 vélaz	1	OTHER
 régil	1	OTHER
 cmu	1	OTHER
@@ -124454,7 +124234,6 @@ condotiero	1	NOUN,OTHER
 ladón	1	PROPER_NOUN
 superordenadores	1	NOUN,OTHER	superordenador
 anfíboles	1	NOUN,OTHER	anfíbol
-weizs	1	OTHER
 sture	1	OTHER
 ascania	1	NOUN,ADJECTIVE
 miriápodos	1	NOUN,ADJECTIVE	miriápodo
@@ -124617,7 +124396,6 @@ calancha	1	PROPER_NOUN
 juvenilia	1	OTHER
 transformante	1	ADJECTIVE
 vitebsk	1	OTHER
-cristóv	1	OTHER
 shoten	1	OTHER
 canonizadas	1	VERB	canonizar
 sportive	1	OTHER
@@ -124780,7 +124558,6 @@ atamante	1	OTHER
 clímeno	1	OTHER
 guiscardo	1	OTHER
 pérouse	1	OTHER
-teaux	1	OTHER
 aujourd	1	OTHER
 másica	1	ADJECTIVE	másico
 tinctoria	1	OTHER
@@ -124846,7 +124623,6 @@ remasterizadas	1	VERB,ADJECTIVE	remasterizado
 multiprocesamiento	1	NOUN,OTHER
 pendulum	1	OTHER
 secretor	1	NOUN,ADJECTIVE
-rdlingen	1	OTHER
 olaus	1	OTHER
 engadina	1	PROPER_NOUN
 milankovitch	1	OTHER
@@ -124857,7 +124633,6 @@ greengard	1	OTHER
 burstyn	1	OTHER
 tsv	1	OTHER
 rundfunk	1	OTHER
-houphou	1	OTHER
 diniz	1	OTHER
 beninés	1	NOUN,ADJECTIVE
 lahti	1	PROPER_NOUN
@@ -124986,9 +124761,7 @@ bohrio	1	NOUN,OTHER
 calambur	1	NOUN,OTHER
 krk	1	OTHER
 rheticus	1	OTHER
-underline	1	OTHER
 bolduque	1	PROPER_NOUN
-honn	1	OTHER
 alcatrazz	1	OTHER
 ramallets	1	OTHER
 blaskowitz	1	OTHER
@@ -124997,7 +124770,6 @@ bremerhaven	1	PROPER_NOUN
 higroscópico	1	ADJECTIVE
 vldl	1	OTHER
 peralillo	1	PROPER_NOUN
-writeln	1	OTHER
 spitsbergen	1	OTHER
 nidaros	1	OTHER
 condales	1	ADJECTIVE	condal
@@ -125142,7 +124914,6 @@ doig	1	OTHER
 eurobarómetro	1	OTHER
 vogelweide	1	OTHER
 eschenbach	1	OTHER
-independ	1	OTHER
 buzamiento	1	NOUN,OTHER
 ferns	1	OTHER
 magnoliales	1	OTHER
@@ -125212,7 +124983,6 @@ medievalistas	1	NOUN,OTHER	medievalista
 eolias	1	NOUN,ADJECTIVE	eolia
 deformables	1	ADJECTIVE	deformable
 fauvistas	1	NOUN,ADJECTIVE	fauvista
-awski	1	OTHER
 majorana	1	NOUN,OTHER
 odoríferas	1	ADJECTIVE	odorífero
 diagénesis	1	NOUN,OTHER
@@ -125278,7 +125048,6 @@ réflexions	1	OTHER
 golomb	1	OTHER
 cambium	1	NOUN,OTHER
 máficas	1	ADJECTIVE	máfico
-ffff	1	OTHER
 rendus	1	OTHER
 braccio	1	OTHER
 kerk	1	OTHER
@@ -125351,7 +125120,6 @@ sanjurjada	1	OTHER
 bautzen	1	OTHER
 tatra	1	OTHER
 iliescu	1	OTHER
-hringen	1	OTHER
 remensa	1	OTHER
 coemperadores	1	NOUN,OTHER	coemperador
 mardin	1	OTHER
@@ -125360,7 +125128,6 @@ ladislav	1	OTHER
 rouault	1	OTHER
 szko	1	OTHER
 gnassingbé	1	OTHER
-ribeir	1	OTHER
 arnaz	1	OTHER
 nivelle	1	OTHER
 exhacienda	1	NOUN,OTHER
@@ -125438,7 +125205,6 @@ intimate	1	VERB	intimar
 adventicia	1	ADJECTIVE	adventicio
 prieur	1	OTHER
 nellee	1	OTHER
-deuxi	1	OTHER
 turgon	1	OTHER
 cepión	1	OTHER
 qurra	1	OTHER
@@ -125483,7 +125249,6 @@ bij	1	OTHER
 bernés	1	NOUN,ADJECTIVE
 anchusa	1	OTHER
 domicia	1	OTHER
-ertu	1	OTHER
 espato	1	NOUN,OTHER
 mogarraz	1	OTHER
 preimagen	1	NOUN,OTHER
@@ -125629,7 +125394,6 @@ traineras	1	NOUN,OTHER	trainera
 comorense	1	NOUN,ADJECTIVE
 yació	1	VERB	yacer
 hlnc	1	OTHER
-mendon	1	OTHER
 hidrófobos	1	ADJECTIVE	hidrófobo
 novial	1	NOUN,OTHER
 ludwik	1	OTHER
@@ -125677,7 +125441,6 @@ nithard	1	OTHER
 powerslave	1	OTHER
 monofisismo	1	NOUN,OTHER
 serr	1	OTHER
-mhnt	1	OTHER
 takauji	1	OTHER
 yonaguni	1	OTHER
 bunraku	1	OTHER
@@ -125764,7 +125527,6 @@ gibraltareño	1	NOUN,ADJECTIVE
 ryle	1	OTHER
 deira	1	OTHER
 gutapercha	1	NOUN,OTHER
-rightleftharpoons	1	OTHER
 invalides	1	VERB	invalidar
 inzaghi	1	OTHER
 quraysh	1	OTHER
@@ -125787,7 +125549,6 @@ mundstock	1	OTHER
 ciani	1	OTHER
 tannenberg	1	OTHER
 traunstein	1	OTHER
-aufkl	1	OTHER
 searchers	1	OTHER
 exbaterista	1	NOUN,OTHER
 scheider	1	OTHER
@@ -125846,7 +125607,6 @@ molinux	1	OTHER
 ilerda	1	PROPER_NOUN
 waitangi	1	OTHER
 crespin	1	OTHER
-eichst	1	OTHER
 bivalente	1	ADJECTIVE
 beevor	1	OTHER
 lemkin	1	OTHER
@@ -126050,7 +125810,6 @@ intergenéricos	1	ADJECTIVE	intergenérico
 sinapomorfía	1	NOUN,OTHER
 spiralis	1	OTHER
 freimut	1	OTHER
-rngen	1	OTHER
 termófilas	1	ADJECTIVE	termófilo
 biogeoquímicos	1	ADJECTIVE	biogeoquímico
 aerobiología	1	NOUN,OTHER
@@ -126072,7 +125831,6 @@ arrianas	1	NOUN,ADJECTIVE	arriano
 imitativa	1	ADJECTIVE	imitativo
 katsushika	1	OTHER
 drenadas	1	VERB	drenar
-sident	1	OTHER
 jugendstil	1	OTHER
 hülkenberg	1	OTHER
 bakongo	1	OTHER
@@ -126215,7 +125973,6 @@ taito	1	OTHER
 richey	1	OTHER
 therion	1	OTHER
 struve	1	OTHER
-bigcap	1	OTHER
 corsarias	1	NOUN,ADJECTIVE	corsario
 helmont	1	OTHER
 azimutal	1	ADJECTIVE
@@ -126275,7 +126032,6 @@ subiaco	1	OTHER
 héspero	1	OTHER
 epumer	1	OTHER
 capriati	1	OTHER
-kovi	1	OTHER
 beniamino	1	OTHER
 yehudi	1	OTHER
 carus	1	OTHER
@@ -126406,7 +126162,6 @@ gabinio	1	OTHER
 germanófona	1	NOUN,ADJECTIVE
 ltv	1	OTHER
 chaitania	1	OTHER
-portugu	1	OTHER
 dbm	1	OTHER
 jubatus	1	OTHER
 masakazu	1	OTHER
@@ -126499,7 +126254,6 @@ hoche	1	OTHER
 poliuria	1	NOUN,OTHER
 senet	1	OTHER
 emden	1	OTHER
-toccolours	1	OTHER
 neurohipófisis	1	NOUN,OTHER
 msh	1	OTHER
 vinokúrov	1	OTHER
@@ -126530,7 +126284,6 @@ decimoprimera	1	ADJECTIVE	decimoprimer
 huaytará	1	OTHER
 étretat	1	OTHER
 volvox	1	OTHER
-skyblue	1	OTHER
 extensiométricas	1	ADJECTIVE
 beys	1	OTHER
 hokkien	1	OTHER
@@ -126813,13 +126566,11 @@ hesíone	1	OTHER
 graveolens	1	OTHER
 cromosfera	1	NOUN,OTHER
 ladoga	1	OTHER
-ngstr	1	OTHER
 utr	1	OTHER
 kipchak	1	OTHER
 parasimpática	1	ADJECTIVE	parasimpático
 jungfrau	1	OTHER
 antiquus	1	OTHER
-niewski	1	OTHER
 hunz	1	OTHER
 licenciándose	1	VERB	licenciarse
 silmarils	1	OTHER
@@ -126971,7 +126722,6 @@ kombu	1	OTHER
 kaganóvich	1	OTHER
 anjelica	1	OTHER
 compresibles	1	ADJECTIVE	compresible
-mijatovi	1	OTHER
 yanomamis	1	NOUN,ADJECTIVE	yanomami
 gorriarán	1	PROPER_NOUN
 scobee	1	OTHER
@@ -127229,14 +126979,11 @@ mordentes	1	OTHER
 vygotski	1	OTHER
 fragonard	1	OTHER
 rauschenberg	1	OTHER
-abramovi	1	OTHER
-shkod	1	OTHER
 laricio	1	NOUN,OTHER
 suabos	1	ADJECTIVE	suabo
 cuanza	1	OTHER
 excolonia	1	NOUN,OTHER
 basseterre	1	PROPER_NOUN
-lten	1	OTHER
 elfriede	1	OTHER
 dmytryk	1	OTHER
 protio	1	OTHER
@@ -127257,7 +127004,6 @@ panhelénicos	1	ADJECTIVE	panhelénico
 piombino	1	OTHER
 tretiakov	1	OTHER
 sincréticos	1	ADJECTIVE	sincrético
-squet	1	OTHER
 saladares	1	NOUN,OTHER	saladar
 moñudo	1	NOUN,ADJECTIVE
 imsa	1	OTHER
@@ -127406,12 +127152,10 @@ aristipo	1	PROPER_NOUN
 isambard	1	OTHER
 tricloruro	1	NOUN,OTHER
 membranófonos	1	NOUN,OTHER	membranófono
-ffer	1	OTHER
 maastrichtiense	1	OTHER
 proconsular	1	ADJECTIVE
 mogontiacum	1	OTHER
 galileano	1	ADJECTIVE
-lder	1	OTHER
 jscript	1	OTHER
 sumitomo	1	OTHER
 frescobaldi	1	OTHER
@@ -127657,7 +127401,6 @@ acalasia	1	NOUN,OTHER
 peristaltismo	1	NOUN,OTHER
 basualto	1	PROPER_NOUN
 henze	1	OTHER
-mundsdóttir	1	OTHER
 gurewitz	1	OTHER
 atsuko	1	OTHER
 amoureux	1	OTHER
@@ -127766,7 +127509,6 @@ screwball	1	OTHER
 silmaril	1	OTHER
 difool	1	OTHER
 macedonica	1	OTHER
-lkisch	1	OTHER
 nanorrobots	1	NOUN,OTHER
 ceroacero	1	OTHER
 naginata	1	OTHER
@@ -127897,7 +127639,6 @@ longobardo	1	NOUN,ADJECTIVE
 cloisonné	1	OTHER
 utagawa	1	OTHER
 chavannes	1	OTHER
-ncu	1	OTHER
 rietveld	1	OTHER
 wiene	1	OTHER
 vfb	1	OTHER
@@ -128088,8 +127829,6 @@ rhizophora	1	OTHER
 balcorrumanas	1	ADJECTIVE	balcorrumano
 xanthorrhoeaceae	1	OTHER
 polarizabilidad	1	NOUN,OTHER
-rchen	1	OTHER
-gespr	1	OTHER
 falsable	1	ADJECTIVE
 comendadoras	1	NOUN,OTHER	comendador
 tunneling	1	OTHER
@@ -128134,7 +127873,6 @@ sonderbund	1	OTHER
 reinstaurado	1	VERB	reinstaurar
 indoaustraliana	1	OTHER
 mesosfera	1	NOUN,OTHER
-stackrel	1	OTHER
 assemblée	1	OTHER
 avalonia	1	OTHER
 abbaye	1	OTHER
@@ -128161,7 +127899,6 @@ ther	1	OTHER
 vfl	1	OTHER
 hetzel	1	OTHER
 petre	1	PROPER_NOUN
-queensr	1	OTHER
 pordenone	1	OTHER
 angélil	1	OTHER
 dakotas	1	OTHER
@@ -128172,7 +127909,6 @@ dumouriez	1	OTHER
 farquhar	1	OTHER
 smet	1	OTHER
 ruggles	1	OTHER
-ukasz	1	OTHER
 paleontóloga	1	NOUN,OTHER
 intruder	1	OTHER
 nauruano	1	NOUN,ADJECTIVE
@@ -128222,7 +127958,6 @@ restitutio	1	OTHER
 abantos	1	NOUN,ADJECTIVE	abanto
 feuillet	1	OTHER
 tanabe	1	OTHER
-mundsson	1	OTHER
 avranches	1	OTHER
 dieckmann	1	OTHER
 suabo	1	NOUN,ADJECTIVE
@@ -128264,7 +127999,6 @@ botrytis	1	OTHER
 alcanadre	1	OTHER
 abadiano	1	PROPER_NOUN
 cortegada	1	OTHER
-rnson	1	OTHER
 articulatoria	1	ADJECTIVE	articulatorio
 heterocigoto	1	NOUN,ADJECTIVE
 desamortizados	1	VERB	desamortizar
@@ -128317,7 +128051,6 @@ shimane	1	OTHER
 komárom	1	OTHER
 guicciardini	1	OTHER
 dadiani	1	OTHER
-rlitz	1	OTHER
 burgrave	1	NOUN,OTHER
 interenfriador	1	OTHER
 nekor	1	OTHER
@@ -128635,7 +128368,6 @@ amatller	1	OTHER
 tolosaldea	1	OTHER
 tandilia	1	OTHER
 petaflops	1	OTHER
-ndido	1	OTHER
 asaph	1	OTHER
 layard	1	OTHER
 tetraploides	1	ADJECTIVE	tetraploide
@@ -128663,7 +128395,6 @@ beschreibung	1	OTHER
 estabilizantes	1	NOUN,ADJECTIVE	estabilizante
 bambuseae	1	OTHER
 abyad	1	NOUN,OTHER
-birkh	1	OTHER
 abrev	1	OTHER
 adstrato	1	NOUN,OTHER
 rumex	1	OTHER
@@ -128736,7 +128467,6 @@ casuarinas	1	NOUN,OTHER	casuarina
 pallida	1	OTHER
 vcore	1	OTHER
 infocom	1	OTHER
-sizeof	1	OTHER
 lectina	1	NOUN,OTHER
 pinchot	1	OTHER
 axxón	1	OTHER
@@ -128931,7 +128661,6 @@ estipe	1	NOUN,OTHER
 fotosistema	1	NOUN,OTHER
 hospedantes	1	NOUN,OTHER	hospedante
 indentación	1	NOUN,OTHER
-foreach	1	OTHER
 extranjerismo	1	NOUN,OTHER
 ácatl	1	OTHER
 tlahuizcalpantecuhtli	1	OTHER
@@ -128961,11 +128690,9 @@ galileanas	1	ADJECTIVE	galileano
 mixinos	1	OTHER
 súchil	1	NOUN,OTHER
 enschede	1	PROPER_NOUN
-nholm	1	OTHER
 shirakawa	1	OTHER
 yugurta	1	OTHER
 grandmaster	1	OTHER
-eljko	1	OTHER
 enderby	1	OTHER
 gamsajurdia	1	OTHER
 vouet	1	OTHER
@@ -129048,7 +128775,6 @@ xianfeng	1	OTHER
 thurn	1	OTHER
 sorum	1	OTHER
 salavarrieta	1	OTHER
-rmer	1	OTHER
 kinasa	1	NOUN,OTHER
 acrocéntricos	1	ADJECTIVE	acrocéntrico
 antófilos	1	NOUN,ADJECTIVE	antófilo
@@ -129083,7 +128809,6 @@ armia	1	OTHER
 krajowa	1	OTHER
 warszawa	1	OTHER
 reymont	1	OTHER
-yasujir	1	OTHER
 migueli	1	OTHER
 heligoland	1	OTHER
 artin	1	OTHER
@@ -129194,8 +128919,6 @@ matrilineales	1	ADJECTIVE	matrilineal
 qibla	1	OTHER
 imanato	1	NOUN,OTHER
 quintet	1	OTHER
-empord	1	OTHER
-eské	1	OTHER
 chilenismos	1	NOUN,OTHER	chilenismo
 pmn	1	OTHER
 palíndromos	1	NOUN,OTHER	palíndromo
@@ -129223,7 +128946,6 @@ yurovski	1	OTHER
 roquete	1	NOUN,OTHER
 grévy	1	OTHER
 microsatélites	1	NOUN,OTHER	microsatélite
-biggl	1	OTHER
 endimión	1	OTHER
 ificles	1	OTHER
 venlo	1	OTHER	venir
@@ -129245,7 +128967,6 @@ haridwar	1	OTHER
 arnasa	1	OTHER
 giemsa	1	OTHER
 ervn	1	OTHER
-finw	1	OTHER
 selenocisteína	1	NOUN,OTHER
 peroxidación	1	NOUN,OTHER
 fosfatidilserina	1	NOUN,OTHER
@@ -129346,7 +129067,6 @@ tanghetto	1	OTHER
 fanfare	1	OTHER
 ishikari	1	OTHER
 picamaderos	1	NOUN,OTHER
-ndia	1	OTHER
 unblack	1	OTHER
 trigeneración	1	NOUN,OTHER
 torvosaurus	1	OTHER
@@ -129524,7 +129244,6 @@ puvis	1	OTHER
 ensor	1	OTHER
 ramiz	1	OTHER
 negral	1	NOUN,OTHER
-bundesl	1	OTHER
 umlaut	1	NOUN,OTHER
 gliptoteca	1	NOUN,OTHER
 langen	1	OTHER
@@ -129706,7 +129425,6 @@ ismaelitas	1	NOUN,ADJECTIVE	ismaelita
 cyc	1	OTHER
 cratos	1	OTHER
 armorial	1	NOUN,ADJECTIVE
-powderblue	1	OTHER
 incario	1	NOUN,OTHER
 ensete	1	NOUN,OTHER
 kilwa	1	OTHER
@@ -129715,13 +129433,11 @@ baldassarre	1	OTHER
 brevifolia	1	OTHER
 kazuhiro	1	OTHER
 diocles	1	OTHER
-kerfeldt	1	OTHER
 ardenne	1	OTHER
 carcagente	1	OTHER
 codorníu	1	OTHER
 amatitán	1	OTHER
 buxtehude	1	OTHER
-nner	1	OTHER
 dachi	1	OTHER
 dietmar	1	OTHER
 coalescencia	1	NOUN,OTHER
@@ -129829,7 +129545,6 @@ ivani	1	OTHER
 kurchátov	1	OTHER
 chiozza	1	OTHER
 liciniano	1	OTHER
-ngke	1	OTHER
 montanari	1	OTHER
 cernan	1	OTHER
 lln	1	OTHER
@@ -129974,7 +129689,6 @@ bankhead	1	OTHER
 jankovi	1	OTHER
 jaguelónica	1	OTHER
 agger	1	OTHER
-zdemir	1	OTHER
 cocherito	1	NOUN,OTHER
 awolowo	1	OTHER
 crivillé	1	OTHER
@@ -130192,7 +129906,6 @@ condesuyos	1	OTHER
 panenteísmo	1	NOUN,OTHER
 schwa	1	NOUN,OTHER
 koper	1	OTHER
-rffy	1	OTHER
 grotesque	1	OTHER
 reinbek	1	OTHER
 marquise	1	NOUN,OTHER
@@ -130741,8 +130454,6 @@ urzaiz	1	PROPER_NOUN
 oxenstierna	1	OTHER
 floorball	1	OTHER
 allemande	1	OTHER
-sterg	1	OTHER
-tland	1	OTHER
 kappel	1	OTHER
 omms	1	OTHER
 composicional	1	ADJECTIVE
@@ -130804,7 +130515,6 @@ nucleoplasma	1	NOUN,OTHER
 diastema	1	NOUN,OTHER
 pterigoideo	1	NOUN,OTHER
 tróclea	1	NOUN,OTHER
-sser	1	OTHER
 coard	1	OTHER
 aristarain	1	PROPER_NOUN
 nóbrega	1	OTHER
@@ -130890,7 +130600,6 @@ takahiro	1	OTHER
 mariquina	1	OTHER
 jeanneret	1	OTHER
 chernyj	1	OTHER
-lacép	1	OTHER
 patrísticos	1	ADJECTIVE	patrístico
 tumusla	1	OTHER
 épafo	1	OTHER
@@ -130915,7 +130624,6 @@ germanoparlante	1	NOUN,ADJECTIVE
 montanelli	1	OTHER
 aland	1	PROPER_NOUN
 jaros	1	NOUN,ADJECTIVE	jaro
-iev	1	OTHER
 turcomanas	1	NOUN,ADJECTIVE	turcomano
 cosmogónicos	1	ADJECTIVE	cosmogónico
 hugnet	1	OTHER
@@ -130929,7 +130637,6 @@ sanchuelo	1	OTHER
 reinaugurada	1	VERB	reinaugurar
 rebautiza	1	VERB	rebautizar
 rysanek	1	OTHER
-hme	1	OTHER
 praemium	1	OTHER
 tiranicidio	1	NOUN,OTHER
 emiral	1	ADJECTIVE
@@ -130946,7 +130653,6 @@ westphal	1	OTHER
 iñíguez	1	OTHER
 smarty	1	OTHER
 kaas	1	OTHER
-nordenskj	1	OTHER
 aurel	1	OTHER
 estilita	1	NOUN,OTHER
 spinosaurus	1	OTHER
@@ -131021,7 +130727,6 @@ huacos	1	NOUN,OTHER	huaco
 leash	1	OTHER
 rosse	1	OTHER
 ebadí	1	OTHER
-rnu	1	OTHER
 protagonizarían	1	VERB	protagonizar
 esparragal	1	OTHER
 procesionar	1	VERB
@@ -131065,7 +130770,6 @@ concertantes	1	ADJECTIVE	concertante
 auxina	1	NOUN,OTHER
 hircania	1	PROPER_NOUN
 susiana	1	OTHER
-zmir	1	OTHER
 mcdiarmid	1	OTHER
 pardubice	1	OTHER
 cleómbroto	1	OTHER
@@ -131161,7 +130865,6 @@ fosfano	1	OTHER
 periecos	1	NOUN,OTHER	perieco
 fourfourtwo	1	OTHER
 retroflejas	1	ADJECTIVE	retroflejo
-urland	1	OTHER
 antijudío	1	ADJECTIVE
 wasatch	1	OTHER
 epítopo	1	NOUN,OTHER
@@ -131217,7 +130920,6 @@ reichsmarks	1	OTHER
 culatín	1	NOUN,OTHER
 kanton	1	OTHER
 zijn	1	OTHER
-bekli	1	OTHER
 logógrafo	1	NOUN,OTHER
 hexaedro	1	NOUN,OTHER
 akagera	1	OTHER
@@ -131297,7 +130999,6 @@ isotretinoína	1	NOUN,OTHER
 avidio	1	OTHER
 hermerico	1	OTHER
 conchobar	1	OTHER
-orsteinn	1	OTHER
 hamadán	1	OTHER
 optimalidad	1	NOUN,OTHER
 interconfederativo	1	ADJECTIVE
@@ -131511,9 +131212,7 @@ rhizobium	1	OTHER
 priaulx	1	OTHER
 nikaya	1	OTHER
 jotán	1	PROPER_NOUN
-nirv	1	OTHER
 arhat	1	OTHER
-dhy	1	OTHER
 collett	1	OTHER
 porcelos	1	OTHER
 gravitón	1	NOUN,OTHER
@@ -131566,7 +131265,6 @@ licofitas	1	NOUN,OTHER	licofita
 quesillos	1	NOUN,OTHER	quesillo
 comosus	1	OTHER
 arquegonios	1	NOUN,OTHER	arquegonio
-vortr	1	OTHER
 koyama	1	OTHER
 tradescantia	1	OTHER
 sulcus	1	NOUN,OTHER
@@ -131735,10 +131433,8 @@ vallotton	1	PROPER_NOUN
 bibliothek	1	OTHER
 huertanas	1	NOUN,ADJECTIVE	huertana
 toku	1	OTHER
-shinz	1	OTHER
 rakugo	1	OTHER
 geoformas	1	NOUN,OTHER	geoforma
-ffler	1	OTHER
 blix	1	OTHER
 lubbers	1	OTHER
 semiosis	1	OTHER
@@ -131797,7 +131493,6 @@ khronos	1	OTHER
 semiconductoras	1	ADJECTIVE	semiconductor
 tiosulfato	1	NOUN,OTHER
 abiseo	1	OTHER
-artcyclopedia	1	OTHER
 aymá	1	OTHER
 leteo	1	NOUN,ADJECTIVE
 prusiner	1	OTHER
@@ -131825,9 +131520,7 @@ domesday	1	OTHER
 saule	1	OTHER
 stronista	1	NOUN,ADJECTIVE
 sveriges	1	OTHER
-hallstr	1	OTHER
 compile	1	VERB	compilar
-bruy	1	OTHER
 ittf	1	OTHER
 salvelinus	1	OTHER
 hiperónimo	1	NOUN,OTHER
@@ -131867,13 +131560,11 @@ docter	1	OTHER
 txarrak	1	OTHER
 modulor	1	OTHER
 quilín	1	PROPER_NOUN
-bergstr	1	OTHER
 billah	1	OTHER
 buscema	1	OTHER
 prithvi	1	OTHER
 shamil	1	OTHER
 zoóloga	1	NOUN,OTHER
-nystr	1	OTHER
 frankland	1	OTHER
 rochus	1	OTHER
 weygand	1	OTHER
@@ -132039,7 +131730,6 @@ tsunayoshi	1	OTHER
 sitiaban	1	VERB	sitiar
 seleúcida	1	NOUN,ADJECTIVE
 loewi	1	OTHER
-soufri	1	OTHER
 trygve	1	OTHER
 courteney	1	OTHER
 mazzucchelli	1	OTHER
@@ -132094,7 +131784,6 @@ endomorfismos	1	NOUN,OTHER	endomorfismo
 nmos	1	OTHER
 kilobit	1	OTHER
 briefwechsel	1	OTHER
-ngen	1	OTHER
 abacha	1	OTHER
 jalja	1	OTHER
 finnmark	1	OTHER
@@ -132121,7 +131810,6 @@ replegándose	1	VERB	replegarse
 veltzé	1	OTHER
 cucarda	1	NOUN,OTHER
 morvan	1	OTHER
-pke	1	OTHER
 arthurs	1	OTHER
 saquearla	1	VERB	saquear
 extratropicales	1	ADJECTIVE	extratropical
@@ -132212,7 +131900,6 @@ haab	1	OTHER
 coxen	1	OTHER
 bioinformatics	1	OTHER
 entablamentos	1	NOUN,OTHER	entablamento
-ncies	1	OTHER
 cavall	1	OTHER
 gegenwart	1	OTHER
 bogard	1	OTHER
@@ -132248,7 +131935,6 @@ helánico	1	PROPER_NOUN
 wasting	1	OTHER
 copatrona	1	NOUN,OTHER
 castlereagh	1	OTHER
-nch	1	OTHER
 acaxochitlán	1	OTHER
 tropomiosina	1	NOUN,OTHER
 oxígenos	1	NOUN,OTHER	oxígeno
@@ -132290,7 +131976,6 @@ helgi	1	OTHER
 medúsa	1	OTHER
 cybernetics	1	OTHER
 apacheta	1	NOUN,OTHER
-researchgate	1	OTHER
 alport	1	OTHER
 versaron	1	VERB	versar
 hoorn	1	OTHER
@@ -132312,14 +131997,12 @@ gazatí	1	NOUN,ADJECTIVE
 blackened	1	OTHER
 telégono	1	OTHER
 faraway	1	OTHER
-norrk	1	OTHER
 tromboxano	1	NOUN,OTHER
 desalinizadora	1	NOUN,ADJECTIVE	desalinizador
 daisley	1	OTHER
 totoltepec	1	OTHER
 pashá	1	OTHER
 distonías	1	NOUN,OTHER	distonía
-chter	1	OTHER
 madínat	1	OTHER
 llata	1	OTHER
 poissy	1	OTHER
@@ -132438,7 +132121,6 @@ transilvana	1	NOUN,ADJECTIVE	transilvano
 medinasidonia	1	OTHER
 veristas	1	ADJECTIVE	verista
 semenejkara	1	OTHER
-nigliches	1	OTHER
 tempio	1	OTHER
 sozialismus	1	OTHER
 cathartes	1	OTHER
@@ -132524,7 +132206,6 @@ irtaw	1	OTHER
 eurocontrol	1	OTHER
 ragol	1	OTHER
 píñar	1	OTHER
-featurecollection	1	OTHER
 germont	1	OTHER
 gcpd	1	OTHER
 streetboard	1	OTHER
@@ -139095,7 +138776,6 @@ centelleador	1	NOUN,OTHER
 clorada	1	VERB	clorar
 infamemente	1	OTHER
 talidomida	1	NOUN,OTHER
-micer	1	NOUN,OTHER
 bales	1	VERB	balar
 hipodérmica	1	NOUN,ADJECTIVE	hipodérmico
 desenrollado	1	VERB	desenrollar
@@ -232275,7 +231955,6 @@ reforzarlos	1	VERB	reforzar
 judicializado	1	VERB	judicializar
 trainerillas	1	NOUN,OTHER
 repoblamientos	1	NOUN,OTHER	repoblamiento
-jien	1	VERB
 aguileñas	1	NOUN,ADJECTIVE	aguileño
 readapta	1	VERB	readaptar
 animosas	1	ADJECTIVE	animoso

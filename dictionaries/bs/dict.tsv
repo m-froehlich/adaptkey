@@ -11538,7 +11538,6 @@ masovna	225	ADJECTIVE	masovan
 mehaničke	225	ADJECTIVE	mehanički
 muslimanskim	225	ADJECTIVE	muslimanski
 n-terminalni	225	OTHER
-national-football-teams	225	OTHER
 operativnih	225	ADJECTIVE	operativan
 paketa	225	NOUN,OTHER	paket
 potvrdu	225	NOUN,OTHER	potvrda
@@ -11995,7 +11994,6 @@ bruto	215	OTHER
 dostigne	215	VERB	dostići
 dugačak	215	ADJECTIVE
 einstein	215	PROPER_NOUN
-eu-football	215	OTHER
 frakcija	215	NOUN,OTHER
 franciska	215	PROPER_NOUN
 globalna	215	ADJECTIVE	globalan
@@ -32869,7 +32867,6 @@ zaboravljaju	58	VERB	zaboravljati
 zagrljaju	58	NOUN,OTHER	zagrljaj
 asparaginska	57	OTHER
 glutaminska	57	ADJECTIVE	glutaminski
-rsssf	57	OTHER
 važećih	57	ADJECTIVE	važeći
 selaginella	57	OTHER
 transkripta	57	NOUN,OTHER	transkript
@@ -36397,7 +36394,6 @@ fizioterapija	51	NOUN,OTHER
 fotoni	51	NOUN,OTHER	foton
 frejm	51	NOUN,OTHER
 frontalnog	51	ADJECTIVE	frontalan
-fussballdaten	51	OTHER
 gamet	51	OTHER
 gem	51	NOUN,OTHER
 generiranja	51	NOUN,OTHER	generiranje
@@ -80337,7 +80333,6 @@ ninetales	21	OTHER
 nivalis	21	OTHER
 nježne	21	ADJECTIVE	nježan
 njivi	21	NOUN,OTHER	njiva
-nobelprize	21	OTHER
 noe	21	PROPER_NOUN
 nogin	21	OTHER
 nogometašem	21	NOUN,OTHER	nogometaš

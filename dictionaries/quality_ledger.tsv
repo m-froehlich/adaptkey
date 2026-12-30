@@ -22,7 +22,8 @@
 #     row's "x" marks. Higher-value follow-up work gets a NEW row (e.g. an accumulation stage),
 #     never a weight bump.
 #   - How a pack got there does not matter (D-707, until then only later repairs counted). Only
-#     regular maintenance cannot be there from the start: Q07 stays for fixes from real use.
+#     regular maintenance cannot be there from the start: Q07 and Q26 to Q28 follow from the
+#     number of rounds in maintenance.tsv (D-709).
 #   - The procedure counts, not the yield: ms's source-limited Wortfamilien still book Q03/Q04;
 #     the yield differences live in each class's documentation, not in the cells.
 #   - The "doc" column names the per-class procedure section in the Language Contribution Guide.
@@ -38,9 +39,9 @@ Q03	4	-	lemma linking + real POS foundation	s320-s321 (de) / D-424 (el) / D-441+
 Q04	5	-	paradigm completion (Wortfamilien)	s322 + adjective round + D-462 (de) / D-424 (el) / D-444 (fr/es) / D-446 D-447 D-448 D-449 / D-450 + D-450-followup (all remaining); pt verbs-only scope books Q16 instead	Q04	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x
 Q05	2	-	bare-noun capitalisation safety fix	D-444 (el, en) / D-707 (measured 0 in all others)	Q05	x	x	x	x	n	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
 Q06	2	-	lemma-column repair (cycles + chain flattening)	D-467 (de) / D-468 (all other packs) / D-707 (sl built without chains)	Q06	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
-Q07	1	y	individual data fixes (missing words, frequency calibration)	D-327 D-329 D-330 D-402 D-466 D-469 D-473 D-476 D-480 D-545 (de)	Q07	-	-	-	-	x	-	n	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q07	1	y	maintenance, stage 1: a first round of fixes from real use	D-327 D-329 D-330 D-402 D-466 D-469 D-473 D-476 D-480 D-545 (de)	Q07	-	-	-	-	x	-	n	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q08	3	y	contraction round (apostrophe floors)	D-571 (en) / D-583 (de)	Q08	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
-Q09	3	y	markup-artifact sweep + typeability + gate denylist	D-581 (de, en) / blueprint rollout rest = D-592 / D-707 (measured clean)	Q09	-	x	-	-	x	x	x	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	x	-	x	-	-	-	-	x	-	x
+Q09	3	y	markup-artifact sweep + typeability + gate denylist	D-581 (de, en) / blueprint rollout rest = D-592 / D-707 D-708 (relics.py, all)	Q09	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x
 Q10	3	y	confusables audit (zero silent pairs outside the blacklist)	D-573 (en) / D-586 (de)	Q10	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q11	3	y	bigram hygiene/revision (post-build repair; initial real-corpus bigrams do not book)	D-584 (de, en)	Q11	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q12	5	y	colloquial register floors round	D-583 (de) / D-591 (en)	Q12	-	-	-	-	x	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
@@ -57,3 +58,6 @@ Q22	2	-	hidden readings: missing noun, name and base-form readings behind a row	
 Q23	3	-	vocabulary growth by frequency from a second corpus	D-688 / D-696 (de, en: uninflected words and lower limit; 23 other packs: gaps found with gap_check.py)	Q23	-	x	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	-	x
 Q24	3	-	spelling and categories of words with several readings, decided from sources and example sentences	D-688	Q24	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
 Q25	5	-	frequencies calibrated with an independent corpus; missing everyday words found with it	D-688	Q25	-	x	x	x	x	x	x	x	-	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	x	-	x	x	x	-	x
+Q26	2	-	maintenance, stage 2: 5 rounds of fixes from real use	D-709, counted in maintenance.tsv	Q07	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q27	3	-	maintenance, stage 3: 15 rounds of fixes from real use	D-709, counted in maintenance.tsv	Q07	-	-	-	-	x	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+Q28	4	-	maintenance, stage 4: 40 rounds of fixes from real use	D-709, counted in maintenance.tsv	Q07	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-

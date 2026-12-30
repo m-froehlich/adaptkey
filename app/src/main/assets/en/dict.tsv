@@ -2903,7 +2903,6 @@ apply	1080	VERB
 strange	1080	NOUN,ADJECTIVE
 reduction	1079	NOUN,OTHER
 composer	1079	NOUN,OTHER
-cdot	1079	OTHER
 survived	1078	VERB	survive
 hoping	1078	VERB	hope
 themes	1077	NOUN,VERB	theme
@@ -4201,7 +4200,6 @@ lasting	688	NOUN,VERB	last
 civilians	688	NOUN,OTHER	civilian
 attend	688	VERB
 dimension	688	NOUN,VERB
-varphi	688	OTHER
 pet	688	NOUN,VERB
 particles	687	NOUN,OTHER	particle
 dismissed	687	VERB	dismiss
@@ -4246,7 +4244,6 @@ animated	679	VERB	animate
 basketball	679	NOUN,VERB
 tail	679	NOUN,VERB
 gravity	679	NOUN,OTHER
-infty	679	OTHER
 deeply	678	OTHER
 Philadelphia	678	PROPER_NOUN
 defend	678	VERB
@@ -7234,7 +7231,6 @@ exploitation	329	NOUN,OTHER
 Nigeria	329	PROPER_NOUN
 certificate	329	NOUN,VERB
 implications	329	NOUN,OTHER	implication
-varepsilon	329	OTHER
 Beatles	329	NOUN,PROPER_NOUN,OTHER	Beatle
 Isabella	329	NOUN,PROPER_NOUN,OTHER
 Brisbane	329	PROPER_NOUN
@@ -7465,7 +7461,6 @@ posed	315	VERB	pose
 favorable	315	OTHER
 squares	315	NOUN,VERB	square
 batteries	315	NOUN,OTHER	battery
-langle	315	OTHER
 kernel	315	NOUN,VERB
 barrel	315	NOUN,VERB
 teens	315	NOUN,OTHER	teen
@@ -8584,7 +8579,6 @@ collision	257	NOUN,OTHER
 tram	257	NOUN,VERB
 arising	257	NOUN,VERB	arise
 developer	257	NOUN,OTHER
-pmatrix	257	OTHER
 Royals	257	NOUN,OTHER	Royal
 waist	257	NOUN,OTHER
 scare	257	NOUN,VERB
@@ -9024,7 +9018,6 @@ trajectory	238	NOUN,OTHER
 decoration	238	NOUN,OTHER
 Kyoto	238	PROPER_NOUN
 anthology	238	NOUN,OTHER
-rightarrow	238	OTHER
 overtime	238	NOUN,VERB
 ul	238	NOUN,VERB
 sensible	238	OTHER
@@ -9858,7 +9851,6 @@ LDS	207	NOUN,PROPER_NOUN,OTHER
 differentiable	207	OTHER
 MTV	207	PROPER_NOUN
 apartheid	207	NOUN,VERB
-bmatrix	207	OTHER
 epilepsy	207	NOUN,OTHER
 stitch	207	NOUN,VERB
 DM	207	NOUN,VERB,PROPER_NOUN
@@ -12291,7 +12283,6 @@ DDT	144	NOUN,PROPER_NOUN,OTHER
 uniformly	144	OTHER
 pairing	144	NOUN,VERB	pair
 flats	144	NOUN,VERB	flat
-subseteq	144	OTHER
 Reverend	144	NOUN,OTHER
 hops	144	NOUN,VERB	hop
 apocalyptic	144	NOUN,OTHER
@@ -13075,7 +13066,6 @@ manganese	130	NOUN,OTHER
 vascular	130	OTHER
 neuter	130	NOUN,VERB
 titular	130	NOUN,OTHER
-nowrap	130	OTHER
 examinations	130	NOUN,OTHER	examination
 accountability	130	NOUN,OTHER
 Evangelist	130	NOUN,OTHER
@@ -14835,7 +14825,6 @@ symbolically	104	OTHER
 bladder	104	NOUN,VERB
 befriended	104	VERB	befriend
 adjusting	104	NOUN,VERB	adjust
-mapsto	104	OTHER
 ether	104	NOUN,VERB
 idealized	104	OTHER
 uniformity	104	NOUN,OTHER
@@ -15596,7 +15585,6 @@ badminton	95	NOUN,OTHER
 readable	95	OTHER
 fixtures	95	NOUN,VERB	fixture
 clipper	95	NOUN,VERB
-textstyle	95	OTHER
 mixes	95	NOUN,VERB	mix
 catastrophe	95	NOUN,OTHER
 identifier	95	NOUN,OTHER
@@ -17195,7 +17183,6 @@ Coulomb	80	OTHER
 cater	80	NOUN,VERB
 drunken	80	VERB
 revolutionized	80	VERB	revolutionize
-forall	80	OTHER
 convict	80	NOUN,VERB
 LD	80	NOUN,PROPER_NOUN,OTHER
 drumming	80	NOUN,VERB	drum
@@ -17226,7 +17213,6 @@ Archdiocese	80	OTHER
 nominate	80	NOUN,VERB
 emulation	80	NOUN,OTHER
 secretaries	80	OTHER
-colspan	80	OTHER
 shogunate	80	NOUN,OTHER
 jewels	80	NOUN,VERB	jewel
 adversaries	80	NOUN,OTHER	adversary
@@ -17604,7 +17590,6 @@ handguns	77	NOUN,OTHER	handgun
 Phantoms	77	NOUN,OTHER	Phantom
 orca	77	NOUN,OTHER
 pickups	77	NOUN,OTHER	pickup
-textsf	77	OTHER
 sic	77	VERB
 abiding	77	NOUN,VERB	abide
 Underwood	77	NOUN,PROPER_NOUN,OTHER
@@ -18018,7 +18003,6 @@ inductor	74	NOUN,OTHER
 DLR	74	PROPER_NOUN
 Kabaddi	74	OTHER
 troll	74	NOUN,VERB
-overrightarrow	74	OTHER
 frying	74	NOUN,OTHER
 Voodoo	74	OTHER
 McKenzie	74	NOUN,PROPER_NOUN,OTHER
@@ -18562,7 +18546,6 @@ psychiatrists	70	NOUN,OTHER	psychiatrist
 helices	70	OTHER
 ellipsoid	70	NOUN,OTHER
 pragmatism	70	NOUN,OTHER
-otimes	70	OTHER
 forks	70	NOUN,VERB	fork
 peril	70	NOUN,VERB
 stables	70	NOUN,VERB	stable
@@ -18833,7 +18816,6 @@ legate	68	NOUN,VERB
 dictators	68	NOUN,OTHER	dictator
 ablative	68	NOUN,OTHER
 traditionalist	68	NOUN,OTHER
-dfrac	68	OTHER
 cyberspace	68	NOUN,OTHER
 cruising	68	NOUN,VERB	cruise
 keywords	68	NOUN,VERB	keyword
@@ -19295,7 +19277,6 @@ router	65	NOUN,VERB
 doping	65	NOUN,VERB	dope
 RSA	65	NOUN,PROPER_NOUN,OTHER
 Corsairs	65	OTHER
-tbinom	65	OTHER
 CMB	65	NOUN,PROPER_NOUN,OTHER
 leaps	65	NOUN,VERB	leap
 souvenir	65	NOUN,VERB
@@ -19438,7 +19419,6 @@ FPGA	64	NOUN,PROPER_NOUN,OTHER
 flavored	64	VERB	flavor
 hog	64	NOUN,VERB
 euphoria	64	NOUN,OTHER
-rfloor	64	OTHER
 NAS	64	NOUN,PROPER_NOUN,OTHER
 saddles	64	NOUN,VERB	saddle
 GPRS	64	PROPER_NOUN
@@ -19597,7 +19577,6 @@ dendritic	63	NOUN,OTHER
 discharges	63	NOUN,VERB	discharge
 agate	63	NOUN,OTHER
 aquarium	63	NOUN,OTHER
-lightgrey	63	OTHER
 mammoth	63	NOUN,OTHER
 phosphorylation	63	NOUN,OTHER
 diagnoses	63	NOUN,VERB	diagnosis
@@ -19704,7 +19683,6 @@ odor	62	NOUN,OTHER
 activating	62	VERB	activate
 riches	62	OTHER
 intestines	62	NOUN,OTHER	intestine
-leftrightarrow	62	OTHER
 rewriting	62	NOUN,VERB	rewrite
 projecting	62	NOUN,VERB	project
 wiring	62	NOUN,VERB	wire
@@ -20519,7 +20497,6 @@ adic	58	OTHER
 physique	58	NOUN,OTHER
 carotene	58	NOUN,OTHER
 entertainers	58	NOUN,OTHER	entertainer
-stackrel	58	OTHER
 Sulu	58	NOUN,PROPER_NOUN,OTHER
 cassava	58	NOUN,OTHER
 departmental	58	OTHER
@@ -20724,7 +20701,6 @@ inbreeding	57	NOUN,OTHER
 deployments	57	NOUN,OTHER	deployment
 integrable	57	OTHER
 tremolo	57	NOUN,OTHER
-lfloor	57	OTHER
 Brahman	57	NOUN,OTHER
 TVs	57	NOUN,PROPER_NOUN,OTHER	TV
 sinh	57	NOUN,OTHER
@@ -22954,7 +22930,6 @@ dioxin	47	OTHER
 baleen	47	NOUN,OTHER
 Rohingya	47	NOUN,PROPER_NOUN,OTHER
 ICQ	47	NOUN,VERB,PROPER_NOUN
-textbf	47	OTHER
 asbestos	47	NOUN,VERB
 WGN	47	PROPER_NOUN
 Bunter	47	OTHER
@@ -23471,7 +23446,6 @@ Cuckoo	45	OTHER
 EPP	45	NOUN,PROPER_NOUN,OTHER
 transcripts	45	NOUN,OTHER	transcript
 GTE	45	PROPER_NOUN
-mathit	45	OTHER
 craps	45	NOUN,VERB	crap
 jianghu	45	OTHER
 kumquat	45	NOUN,OTHER
@@ -24236,7 +24210,6 @@ Tribulation	42	OTHER
 strives	42	VERB	strive
 freezes	42	NOUN,VERB	freeze
 nightfall	42	NOUN,OTHER
-alignat	42	OTHER
 cookery	42	NOUN,OTHER
 Indonesians	42	NOUN,PROPER_NOUN	Indonesian
 unbeaten	42	NOUN,OTHER
@@ -24914,7 +24887,6 @@ covertly	40	OTHER
 inflows	40	NOUN,VERB	inflow
 Jing	40	NOUN,PROPER_NOUN,OTHER
 sobriety	40	NOUN,OTHER
-textcolor	40	OTHER
 Knuckles	40	OTHER
 engraver	40	NOUN,OTHER
 Blazing	40	OTHER
@@ -25141,7 +25113,6 @@ revamped	39	VERB	revamp
 Iota	39	OTHER
 Fleece	39	OTHER
 spacious	39	OTHER
-setminus	39	OTHER
 interfered	39	VERB	interfere
 corrective	39	NOUN,OTHER
 graphically	39	OTHER
@@ -26592,7 +26563,6 @@ invalidate	35	VERB
 vocative	35	NOUN,OTHER
 automaker	35	NOUN,OTHER
 adrenergic	35	NOUN,OTHER
-ddot	35	OTHER
 apoptotic	35	OTHER
 glans	35	NOUN,OTHER
 calico	35	NOUN,OTHER
@@ -26998,7 +26968,6 @@ cholerae	34	OTHER
 neorealism	34	NOUN,OTHER
 superfluid	34	NOUN,OTHER
 ballpoint	34	NOUN,OTHER
-vmatrix	34	OTHER
 bistable	34	NOUN,OTHER
 KR	34	OTHER
 FARC	34	PROPER_NOUN
@@ -27650,7 +27619,6 @@ Fuji	32	NOUN,PROPER_NOUN,OTHER
 curtail	32	NOUN,VERB
 Loathing	32	OTHER
 selector	32	NOUN,OTHER
-varnothing	32	OTHER
 transfinite	32	NOUN,OTHER
 Atta	32	OTHER
 betrothal	32	NOUN,OTHER
@@ -28466,7 +28434,6 @@ jackals	30	NOUN,VERB	jackal
 conifers	30	NOUN,OTHER	conifer
 OPEC	30	PROPER_NOUN
 urbanised	30	OTHER
-efn	30	OTHER
 supplant	30	VERB
 exclamation	30	NOUN,OTHER
 racquet	30	NOUN,VERB
@@ -30739,7 +30706,6 @@ antiparallel	26	NOUN,OTHER
 Ugandan	26	NOUN,PROPER_NOUN
 penile	26	OTHER
 Turco	26	NOUN,PROPER_NOUN,OTHER
-panoramio	26	OTHER
 clairvoyance	26	NOUN,OTHER
 Khedive	26	OTHER
 lawfully	26	OTHER
@@ -30779,7 +30745,6 @@ kestrel	26	NOUN,OTHER
 Libro	26	OTHER
 redaction	26	NOUN,OTHER
 MPC	26	PROPER_NOUN
-downarrow	26	OTHER
 hardboiled	26	OTHER
 criminality	26	NOUN,OTHER
 caving	26	NOUN,VERB	cave
@@ -31355,7 +31320,6 @@ SBC	25	NOUN,PROPER_NOUN,OTHER
 moveable	25	NOUN,OTHER
 tunnelling	25	NOUN,OTHER
 Salina	25	OTHER
-uparrow	25	OTHER
 Trianon	25	NOUN,PROPER_NOUN,OTHER
 lurid	25	OTHER
 Pumpkins	25	OTHER
@@ -32355,7 +32319,6 @@ orthogonality	23	OTHER
 pleads	23	VERB	plead
 prosthetics	23	NOUN,OTHER	prosthetic
 hypothermia	23	NOUN,OTHER
-displaystyle	23	OTHER
 uncharged	23	OTHER
 spacewalk	23	NOUN,VERB
 PRS	23	NOUN,PROPER_NOUN,OTHER
@@ -32592,7 +32555,6 @@ Druid	23	NOUN,OTHER
 Picard	23	NOUN,PROPER_NOUN,OTHER
 parakeet	23	NOUN,OTHER
 shutout	23	NOUN,OTHER
-bigcup	23	OTHER
 dBASE	23	OTHER
 AVL	23	PROPER_NOUN
 pinstripes	23	OTHER
@@ -33150,7 +33112,6 @@ debunked	22	VERB	debunk
 starlight	22	NOUN,OTHER
 mitre	22	NOUN,VERB
 draftsman	22	NOUN,OTHER
-biggr	22	OTHER
 expressible	22	OTHER
 subsections	22	NOUN,VERB	subsection
 preset	22	NOUN,VERB
@@ -34661,7 +34622,6 @@ assemblers	20	NOUN,OTHER	assembler
 wineries	20	NOUN,OTHER	winery
 shortlist	20	NOUN,VERB
 Greaves	20	OTHER
-biggl	20	OTHER
 wailing	20	NOUN,OTHER
 discernment	20	NOUN,OTHER
 RTA	20	NOUN,PROPER_NOUN,OTHER
@@ -35674,7 +35634,6 @@ contaminant	19	NOUN,OTHER
 telephoned	19	VERB	telephone
 entrant	19	NOUN,OTHER
 bolometric	19	OTHER
-odot	19	OTHER
 slippage	19	NOUN,OTHER
 almanacs	19	OTHER
 etat	19	OTHER
@@ -35766,7 +35725,6 @@ saintly	19	ADJECTIVE
 taut	19	VERB,ADJECTIVE
 pervaded	19	VERB	pervade
 harmonically	19	OTHER
-oplus	19	OTHER
 blacklisted	19	VERB	blacklist
 coronet	19	NOUN,OTHER
 interconnects	19	NOUN,VERB	interconnect
@@ -37375,7 +37333,6 @@ kebab	17	NOUN,VERB
 lounges	17	NOUN,VERB	lounge
 loaves	17	NOUN,OTHER	loaf
 avec	17	OTHER
-textrm	17	OTHER
 subgenus	17	NOUN,OTHER
 matures	17	VERB	mature
 embellishment	17	NOUN,OTHER
@@ -37650,7 +37607,6 @@ opennet	17	OTHER
 sardonic	17	OTHER
 popularisation	17	NOUN,OTHER
 Covenanter	17	NOUN,OTHER
-longrightarrow	17	OTHER
 Kafirs	17	OTHER
 goers	17	OTHER
 LDA	17	NOUN,PROPER_NOUN,OTHER
@@ -38327,7 +38283,6 @@ escapism	16	NOUN,OTHER
 Urartian	16	NOUN,PROPER_NOUN,OTHER
 picnics	16	NOUN,VERB	picnic
 multiethnic	16	NOUN,OTHER
-emptyset	16	OTHER
 ultrafilter	16	NOUN,VERB
 ila	16	OTHER
 vitae	16	OTHER
@@ -38523,7 +38478,6 @@ Nimrod	16	NOUN,OTHER
 supplication	16	NOUN,OTHER
 dwells	16	NOUN,VERB	dwell
 temenos	16	NOUN,OTHER
-gridcolor	16	OTHER
 megabyte	16	NOUN,OTHER
 erupt	16	VERB
 subcontractor	16	NOUN,OTHER
@@ -38805,7 +38759,6 @@ labored	16	VERB	labor
 reshuffle	16	NOUN,VERB
 hypergeometric	16	NOUN,OTHER
 Isin	16	OTHER
-supseteq	16	OTHER
 deoxyribose	16	NOUN,OTHER
 smashes	16	NOUN,VERB	smash
 silks	16	NOUN,VERB	silk
@@ -38948,7 +38901,6 @@ IRQ	16	NOUN,PROPER_NOUN,OTHER
 VLB	16	NOUN,PROPER_NOUN,OTHER
 kepi	16	NOUN,OTHER
 BDG	16	PROPER_NOUN
-hbox	16	OTHER
 galliard	16	NOUN,OTHER
 SCID	16	NOUN,PROPER_NOUN,OTHER
 hogshead	16	NOUN,OTHER
@@ -39505,7 +39457,6 @@ topaz	15	NOUN,OTHER
 handicaps	15	NOUN,VERB	handicap
 sprachbund	15	NOUN,OTHER
 ASG	15	NOUN,PROPER_NOUN,OTHER
-lnot	15	OTHER
 nonexistence	15	NOUN,OTHER
 hagiographic	15	OTHER
 defenceless	15	OTHER
@@ -39874,7 +39825,6 @@ SECAM	15	PROPER_NOUN
 Ning	15	OTHER
 grandfathers	15	NOUN,VERB	grandfather
 uncompetitive	15	OTHER
-anagoria	15	OTHER
 AFLW	15	PROPER_NOUN
 hygroscopic	15	OTHER
 cleaves	15	NOUN,VERB	cleave
@@ -40070,7 +40020,6 @@ iPlayer	15	OTHER
 Mur	15	OTHER
 purebred	15	NOUN,OTHER
 Wooing	15	OTHER
-sizeof	15	OTHER
 shekels	15	NOUN,OTHER	shekel
 Behemoth	15	OTHER
 secularisation	15	NOUN,OTHER
@@ -41539,7 +41488,6 @@ grayscale	14	NOUN,VERB
 linemen	14	NOUN,OTHER	lineman
 curlers	14	NOUN,OTHER	curler
 Lacandon	14	NOUN,PROPER_NOUN,OTHER
-texttt	14	OTHER
 Beretta	14	NOUN,PROPER_NOUN,OTHER
 yardage	14	NOUN,OTHER
 LZ	14	NOUN,PROPER_NOUN,OTHER
@@ -42864,7 +42812,6 @@ laxity	13	NOUN,OTHER
 Chrismation	13	OTHER
 flatten	13	VERB
 benzoate	13	NOUN,OTHER
-propto	13	OTHER
 Oriole	13	NOUN,OTHER
 hypermedia	13	OTHER
 unfilled	13	OTHER
@@ -44515,7 +44462,6 @@ Bostonians	12	NOUN,PROPER_NOUN,OTHER	Bostonian
 resinous	12	OTHER
 numbness	12	NOUN,OTHER
 boundedness	12	NOUN,OTHER
-textit	12	OTHER
 redoubled	12	OTHER
 phlegm	12	NOUN,OTHER
 cryptid	12	NOUN,OTHER
@@ -44698,7 +44644,6 @@ AECL	12	PROPER_NOUN
 firmament	12	NOUN,OTHER
 streamlines	12	NOUN,VERB	streamline
 SCM	12	NOUN,PROPER_NOUN,OTHER
-strlen	12	OTHER
 Elvish	12	OTHER
 telekinesis	12	NOUN,OTHER
 OPNAV	12	PROPER_NOUN
@@ -46240,7 +46185,6 @@ ptr	11	NOUN,OTHER
 vestige	11	NOUN,OTHER
 complementation	11	NOUN,OTHER
 xRy	11	OTHER
-subsetneq	11	OTHER
 loggia	11	NOUN,OTHER
 unseated	11	VERB	unseat
 SDLP	11	PROPER_NOUN
@@ -47701,7 +47645,6 @@ Chagall	10	NOUN,PROPER_NOUN,OTHER
 Hashem	10	OTHER
 perfumed	10	VERB	perfume
 megas	10	OTHER
-darkgrey	10	OTHER
 spool	10	NOUN,VERB
 meanders	10	OTHER
 ruthlessness	10	NOUN,OTHER
@@ -48370,7 +48313,6 @@ heatwave	10	NOUN,OTHER
 trombones	10	NOUN,VERB	trombone
 DQ	10	NOUN,PROPER_NOUN,OTHER
 shinai	10	NOUN,OTHER
-Leftarrow	10	OTHER
 maggots	10	OTHER
 facetiously	10	OTHER
 USAAC	10	PROPER_NOUN
@@ -48544,7 +48486,6 @@ abscissa	10	NOUN,OTHER
 coprophagia	10	OTHER
 psychosomatic	10	OTHER
 founds	10	NOUN,VERB	find
-mathrel	10	OTHER
 backarc	10	NOUN,OTHER
 LEMS	10	PROPER_NOUN
 impersonates	10	VERB	impersonate
@@ -48600,7 +48541,6 @@ Kips	10	OTHER
 nodule	10	NOUN,OTHER
 ETFE	10	PROPER_NOUN
 EBM	10	PROPER_NOUN
-xrightarrow	10	OTHER
 Shintō	10	OTHER
 kampaku	10	NOUN,OTHER
 KNM	10	PROPER_NOUN
@@ -52580,7 +52520,6 @@ zealot	8	NOUN,OTHER
 Taifas	8	OTHER
 humiliations	8	NOUN,OTHER	humiliation
 interlacing	8	NOUN,VERB	interlace
-barincrement	8	OTHER
 leafless	8	OTHER
 legislations	8	NOUN,OTHER	legislation
 marriageable	8	NOUN,OTHER
@@ -53378,7 +53317,6 @@ Carn	8	OTHER
 axisymmetric	8	OTHER
 AGN	8	NOUN,PROPER_NOUN,OTHER
 Vicuñas	8	OTHER
-scriptstyle	8	OTHER
 RHS	8	PROPER_NOUN
 multinomial	8	NOUN,OTHER
 curable	8	OTHER
@@ -56075,7 +56013,6 @@ parametrically	7	OTHER
 midsize	7	NOUN,OTHER
 EAP	7	NOUN,PROPER_NOUN,OTHER
 scratchpad	7	NOUN,OTHER
-nobr	7	OTHER
 unintuitive	7	OTHER
 raindrop	7	NOUN,OTHER
 pinkish	7	OTHER
@@ -56511,7 +56448,6 @@ synergistically	7	OTHER
 Corregidor	7	OTHER
 Jalapa	7	OTHER
 unadjusted	7	OTHER
-leqslant	7	OTHER
 METAFONT	7	PROPER_NOUN
 monomial	7	NOUN,OTHER
 multiset	7	NOUN,OTHER
@@ -57271,7 +57207,6 @@ compos	7	OTHER
 NATINADS	7	PROPER_NOUN
 legations	7	NOUN,OTHER	legation
 rhynchocephalians	7	OTHER
-println	7	OTHER
 libjpeg	7	OTHER
 knotting	7	NOUN,VERB	knot
 televangelist	7	NOUN,OTHER
@@ -59925,7 +59860,6 @@ Megarian	6	NOUN,PROPER_NOUN,OTHER
 demilitarised	6	OTHER
 yalı	6	OTHER
 premetro	6	NOUN,OTHER
-DSCF	6	PROPER_NOUN
 BSF	6	PROPER_NOUN
 DMD	6	NOUN,PROPER_NOUN,OTHER
 picosecond	6	NOUN,OTHER
@@ -59997,7 +59931,6 @@ gratified	6	OTHER
 bungling	6	NOUN,OTHER
 aesthete	6	NOUN,OTHER
 élite	6	NOUN,OTHER
-rceil	6	OTHER
 genotyping	6	NOUN,VERB	genotype
 disequilibrium	6	NOUN,OTHER
 qPCR	6	NOUN,PROPER_NOUN,OTHER
@@ -63354,7 +63287,6 @@ exorcised	5	OTHER
 watermarks	5	OTHER
 garners	5	OTHER
 numinous	5	OTHER
-mathbin	5	OTHER
 zydeco	5	OTHER
 polkas	5	OTHER
 interpretable	5	OTHER
@@ -63675,7 +63607,6 @@ taqlid	5	OTHER
 salat	5	NOUN,OTHER
 strophic	5	OTHER
 smithing	5	OTHER
-barset	5	OTHER
 reddened	5	OTHER
 excelsa	5	OTHER
 Coot	5	OTHER
@@ -64088,7 +64019,6 @@ reversibility	5	NOUN,OTHER
 ovations	5	NOUN,OTHER	ovation
 TNFR	5	PROPER_NOUN
 anilingus	5	OTHER
-yellowgreen	5	OTHER
 muzzles	5	NOUN,VERB	muzzle
 Boli	5	OTHER
 cordage	5	NOUN,OTHER
@@ -64956,8 +64886,6 @@ emptively	5	OTHER
 Asklepios	5	OTHER
 goldwork	5	OTHER
 zoomorphic	5	OTHER
-geqslant	5	OTHER
-bigcap	5	OTHER
 thievery	5	NOUN,OTHER
 bismillah	5	OTHER
 Filer	5	OTHER

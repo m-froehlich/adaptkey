@@ -132,7 +132,6 @@ yao	11392	ADJECTIVE
 ambao	11284	OTHER
 dunia	11153	NOUN,OTHER
 sensa	11048	NOUN,OTHER
-geonames	10904	OTHER
 kila	10766	OTHER
 nigeria	10672	PROPER_NOUN
 magharibi	10672	NOUN,ADJECTIVE
@@ -324,8 +323,6 @@ agano	5167	NOUN,OTHER
 olac	5155	OTHER
 mbio	5143	NOUN,ADJECTIVE
 masomo	5135	NOUN,OTHER	somo
-glottolog	5126	OTHER
-multitree	5119	OTHER
 hayo	5107	ADJECTIVE
 kuliko	5092	PREPOSITION
 wiki	5079	NOUN,OTHER
@@ -362,7 +359,6 @@ jeshi	4589	NOUN,OTHER
 mfalme	4581	NOUN,OTHER
 mwezi	4537	NOUN,OTHER
 waandishi	4515	NOUN,OTHER	mwandishi
-isbn	4494	OTHER
 afya	4478	NOUN,OTHER
 dini	4468	NOUN,OTHER
 mwanamke	4443	NOUN,OTHER
@@ -426,7 +422,6 @@ uchumi	3870	NOUN,OTHER
 wasalesiani	3861	OTHER
 wabazili	3854	OTHER
 siasa	3839	NOUN,OTHER
-www	3837	OTHER
 tovuti	3837	NOUN,OTHER
 wavinsenti	3832	OTHER
 waredentori	3830	OTHER
@@ -727,7 +722,6 @@ utalii	2079	NOUN,OTHER
 bara	2075	NOUN,OTHER
 aliandika	2071	OTHER	andika
 ulinzi	2057	NOUN,OTHER
-rowspan	2056	OTHER
 nyuma	2055	NOUN,OTHER	uma
 kitaaluma	2055	ADJECTIVE
 lenye	2054	OTHER
@@ -1238,7 +1232,6 @@ alihudhuria	1046	OTHER
 vipimo	1044	NOUN,OTHER	kipimo
 chad	1043	PROPER_NOUN
 nyama	1043	NOUN,OTHER
-text-align	1042	OTHER
 ombe	1039	OTHER
 akifanya	1038	OTHER	fanya
 vipengele	1035	NOUN,OTHER	kipengele
@@ -1367,7 +1360,6 @@ alichukua	919	OTHER	chukua
 mkristo	917	NOUN,OTHER
 sinema	916	NOUN,OTHER
 mateso	915	NOUN,OTHER
-wikimonthly	915	OTHER
 huyu	914	ADJECTIVE
 nasaba	912	NOUN,OTHER
 wabunge	912	NOUN,OTHER	mbunge
@@ -1548,7 +1540,6 @@ anaishi	787	VERB	ishi
 mashamba	786	NOUN,OTHER	shamba
 palestina	786	PROPER_NOUN
 gambia	785	PROPER_NOUN
-https	785	OTHER
 mtawala	784	NOUN,OTHER
 kinshasa	784	OTHER
 marufuku	783	NOUN,OTHER
@@ -2255,7 +2246,6 @@ shaka	461	NOUN,OTHER
 kaskazini-mashariki	461	NOUN,OTHER
 kutambuliwa	461	OTHER
 ambamo	461	OTHER
-fecture	461	OTHER
 kenyatta	460	OTHER
 samburu	460	OTHER
 kuua	460	VERB	ua
@@ -2871,7 +2861,6 @@ ukosoaji	329	NOUN,OTHER
 hawezi	329	VERB	weza
 huzuni	329	NOUN,OTHER
 cabo	328	OTHER
-nazo	328	PREPOSITION
 aliendesha	328	OTHER
 aktiki	328	PROPER_NOUN
 iliyotengenezwa	327	OTHER
@@ -3022,7 +3011,6 @@ unajulikana	302	VERB	julikana
 kumalizika	302	OTHER
 alishikilia	302	OTHER
 anakumbukwa	302	OTHER
-ref	302	OTHER
 zambezi	302	OTHER
 ukandamizaji	302	NOUN,OTHER
 maonesho	302	OTHER
@@ -3067,7 +3055,6 @@ afrocrowd	296	OTHER
 ulisababisha	295	OTHER
 zima	295	VERB,ADJECTIVE
 unaonyesha	295	OTHER	onyesha
-pdf	295	OTHER
 matano	295	ADJECTIVE
 kivita	295	ADJECTIVE
 kisii	295	OTHER
@@ -3461,7 +3448,6 @@ paa	246	NOUN,VERB
 mchele	246	NOUN,OTHER
 ijumaa	246	PROPER_NOUN
 mpanda	246	OTHER
-glise	246	OTHER
 mtangulizi	245	NOUN,OTHER
 kumsaidia	245	OTHER	saidia
 mpelelezi	245	NOUN,OTHER
@@ -3973,6 +3959,11 @@ mariah	201	OTHER
 sunbird	201	OTHER
 jalada	201	NOUN,OTHER
 alitumbuiza	201	OTHER	tumbuiza
+isbn	200	OTHER
+www	200	OTHER
+https	200	OTHER
+ref	200	OTHER
+pdf	200	OTHER
 linda	200	VERB
 amina	200	OTHER
 kambo	200	ADJECTIVE
@@ -4286,7 +4277,6 @@ ngumi	179	NOUN,OTHER
 jedwali	179	NOUN,OTHER
 kadri	179	OTHER
 njozi	179	OTHER
-img	179	OTHER
 upofu	179	NOUN,OTHER
 alifukuzwa	179	OTHER
 uratibu	179	VERB	ratibu
@@ -4422,7 +4412,6 @@ aliendeleza	171	OTHER
 zur	171	OTHER
 kiyoruba	171	NOUN,OTHER
 fujo	171	NOUN,OTHER
-le-de-france	171	OTHER
 kasese	171	OTHER
 stadi	170	NOUN,ADJECTIVE
 farakano	170	NOUN,OTHER
@@ -4456,7 +4445,6 @@ miendelezo	169	NOUN,OTHER	mwendelezo
 wachungaji	168	NOUN,OTHER	mchungaji
 walitaka	168	OTHER	taka
 uwongo	168	OTHER
-encyclop	168	OTHER
 yenu	168	ADJECTIVE
 kuthibitishwa	168	OTHER
 usambara	168	OTHER
@@ -4645,7 +4633,6 @@ ufikiaji	159	NOUN,OTHER
 mwanabiolojia	159	NOUN,OTHER
 ulinganifu	159	NOUN,OTHER
 mtaani	159	OTHER
-ndez	159	OTHER
 olympique	159	OTHER
 pakubwa	158	OTHER
 inatumiwa	158	OTHER
@@ -4901,7 +4888,6 @@ interscope	148	OTHER
 ameigiza	148	OTHER
 banco	148	OTHER
 vachellia	148	OTHER
-ehir	148	OTHER
 sabri	148	OTHER
 zilizopita	147	ADJECTIVE
 wasimamizi	147	NOUN,OTHER	msimamizi
@@ -5022,7 +5008,6 @@ ilitumiwa	142	OTHER
 aliaga	142	OTHER	aga
 mgodi	142	NOUN,OTHER
 upinde	142	NOUN,VERB
-baden-w	142	OTHER
 aliisaidia	142	OTHER	saidia
 kichungaji	142	OTHER
 bergen	142	OTHER
@@ -5048,7 +5033,6 @@ lumumba	142	OTHER
 wayoruba	142	NOUN,OTHER	myoruba
 tit	142	OTHER
 iliyoandaliwa	142	OTHER
-garc	142	OTHER
 mteja	142	NOUN,OTHER
 palermo	142	OTHER
 anayechezea	142	OTHER
@@ -5132,7 +5116,6 @@ aliyeshiriki	139	OTHER	shiriki
 alibuni	139	OTHER	buni
 kingfisher	139	OTHER
 chiba	139	OTHER
-font-size	139	OTHER
 gwei	139	OTHER
 trois	139	OTHER
 mtoano	139	NOUN,OTHER
@@ -5655,9 +5638,7 @@ nilikuwa	120	OTHER	wa
 eksirei	120	NOUN,OTHER
 kitambo	120	OTHER
 ditions	120	OTHER
-beyonc	120	OTHER
 makorongo	120	OTHER
-teborg	120	OTHER
 celine	120	OTHER
 eminem	120	OTHER
 marche	120	OTHER
@@ -5792,7 +5773,6 @@ mwanasaikolojia	117	NOUN,OTHER
 platnumz	117	OTHER
 pe	117	OTHER
 anadai	117	VERB	dai
-background-color	117	OTHER
 lark	117	OTHER
 epidemiolojia	117	NOUN,OTHER
 puglia	117	OTHER
@@ -5930,7 +5910,6 @@ kingo	113	NOUN,OTHER	ukingo
 iliyodumu	113	OTHER	dumu
 walioteuliwa	113	OTHER
 hadubini	113	NOUN,OTHER
-panoramio	113	OTHER
 samia	113	OTHER
 piemonte	113	OTHER
 hagiography	113	OTHER
@@ -6072,15 +6051,12 @@ vichache	109	ADJECTIVE
 zamu	109	NOUN,OTHER
 bahr	109	OTHER
 akijaribu	109	OTHER	jaribu
-nchen	109	OTHER
 nisea	109	OTHER
 moravian	109	OTHER
-traor	109	OTHER
 al-qaeda	109	OTHER
 mteremko	109	NOUN,OTHER
 mweka	109	OTHER
 rh	109	OTHER
-yaound	109	OTHER
 pygmy	109	OTHER
 feleji	109	NOUN,OTHER
 shakira	109	OTHER
@@ -6637,7 +6613,6 @@ femme	97	OTHER
 iliuza	97	OTHER	za
 ek	97	OTHER
 vilivyotengwa	97	OTHER
-zmir	97	OTHER
 wakaao	97	OTHER
 yumbe	97	OTHER
 estrojeni	97	NOUN,OTHER
@@ -6716,7 +6691,6 @@ malipizi	95	OTHER
 ulaghai	95	NOUN,VERB	laghai
 ludewa	95	OTHER
 ravenna	95	OTHER
-rdoba	95	OTHER
 alizocheza	95	OTHER
 ping	95	OTHER
 penisilini	95	OTHER
@@ -6992,7 +6966,6 @@ ikishiriki	90	OTHER	shiriki
 vista	90	OTHER
 kusahau	90	VERB	sahau
 kimberley	90	OTHER
-lyc	90	OTHER
 alban	90	OTHER
 alihisi	90	OTHER	hisi
 wakonventuali	90	OTHER
@@ -7224,7 +7197,6 @@ ovari	86	NOUN,OTHER
 alihamishwa	86	OTHER
 plc	86	OTHER
 vipokezi	86	OTHER
-nchez	86	OTHER
 marrakech	86	OTHER
 prinia	86	OTHER
 magongo	86	NOUN,OTHER	gongo
@@ -7588,7 +7560,6 @@ logan	80	OTHER
 ukia	80	OTHER
 mhamasishaji	80	NOUN,OTHER
 majarra	80	OTHER
-montr	80	OTHER
 aliachia	80	OTHER
 riley	80	OTHER
 vidusia	80	NOUN,OTHER	kidusia
@@ -7900,7 +7871,6 @@ ufunguo	76	NOUN,OTHER
 obote	76	OTHER
 wasangu	76	OTHER
 kukusudia	76	OTHER
-ncipe	76	OTHER
 xvii	76	OTHER
 tele	76	ADJECTIVE
 tandahimba	76	OTHER
@@ -8045,7 +8015,6 @@ alipendezwa	74	OTHER
 alois	74	OTHER
 kuisaidia	74	OTHER	saidia
 seko	74	OTHER
-rard	74	OTHER
 amazonas	74	OTHER
 pliocene	74	OTHER
 jeusi	74	ADJECTIVE
@@ -8069,7 +8038,6 @@ clermont	74	OTHER
 shambulizi	74	NOUN,OTHER
 yukon	74	OTHER
 kw	74	OTHER
-ngel	74	OTHER
 ujinga	74	NOUN,OTHER
 wuhan	74	OTHER
 fuko	74	NOUN,OTHER
@@ -8832,7 +8800,6 @@ tarakilishikuu	66	OTHER
 giulio	66	OTHER
 mighty	66	OTHER
 ilipopitishwa	66	OTHER
-ttingen	66	OTHER
 utawani	66	OTHER	ni
 patholojia	66	OTHER
 mes	66	OTHER
@@ -8954,7 +8921,6 @@ allmusic	65	OTHER
 hakuchaguliwa	65	OTHER
 monmouth	65	OTHER
 aliyopata	65	OTHER
-wikitable	65	OTHER
 alvin	65	OTHER
 makaka	65	OTHER
 cw	65	OTHER
@@ -9036,7 +9002,6 @@ nel	64	OTHER
 alishuhudia	64	OTHER	shuhudia
 skeli	64	NOUN,OTHER
 kariba	64	OTHER
-sseldorf	64	OTHER
 diouf	64	OTHER
 sud	64	OTHER
 amiens	64	OTHER
@@ -9061,17 +9026,13 @@ marburg	64	OTHER
 nyofu	64	ADJECTIVE
 luciano	64	OTHER
 vitae	64	OTHER
-colspan	64	OTHER
 pternistis	64	OTHER
-nster	64	OTHER
 evan	64	OTHER
 crake	64	OTHER
 anakataa	64	VERB	kataa
 arithropodi	64	OTHER
 autism	64	OTHER
-dioc	64	OTHER
 viota	64	NOUN,OTHER	kiota
-ctor	64	OTHER
 kidenenda	64	OTHER
 colobus	64	OTHER
 kihisabati	64	OTHER
@@ -9267,7 +9228,6 @@ agata	62	OTHER
 bianchi	62	OTHER
 kurene	62	OTHER
 msuguano	62	OTHER
-eug	62	OTHER
 kanieneo	62	OTHER
 rejea	62	VERB
 uma	62	NOUN,VERB
@@ -9518,7 +9478,6 @@ piculet	60	OTHER
 santander	60	OTHER
 tochigi	60	OTHER
 linganishi	60	OTHER
-lvarez	60	OTHER
 kumar	60	OTHER
 uliotoka	60	OTHER	toka
 alielezewa	60	OTHER
@@ -9585,7 +9544,6 @@ mlia	59	NOUN,OTHER
 mpigi	59	OTHER
 nola	59	OTHER
 bruxelles	59	OTHER
-societ	59	OTHER
 vida	59	OTHER
 fidel	59	OTHER
 fl	59	OTHER
@@ -9687,7 +9645,6 @@ habeshi	58	OTHER
 vinamasi	58	NOUN,OTHER	kinamasi
 kutolea	58	VERB	lea
 tudes	58	OTHER
-nigsberg	58	OTHER
 ilisemekana	58	OTHER
 umkhonto	58	OTHER
 miamala	58	NOUN,OTHER	muamala
@@ -9741,7 +9698,6 @@ makongamano	58	NOUN,OTHER	kongamano
 watambaachi	58	NOUN,OTHER	mtambaachi
 burnley	58	OTHER
 prunus	58	OTHER
-rsssf	58	OTHER
 nuncio	58	OTHER
 serowe	58	OTHER
 cinnyris	58	OTHER
@@ -9858,7 +9814,6 @@ micah	57	OTHER
 kindi	57	OTHER
 paundi	57	NOUN,OTHER
 bubo	57	OTHER
-provence-alpes-c	57	OTHER
 jkt	57	PROPER_NOUN
 tehama	57	PROPER_NOUN
 uchochezi	57	NOUN,OTHER
@@ -10065,7 +10020,6 @@ inayozingatia	56	OTHER	zingatia
 borno	56	OTHER
 mafukara	56	NOUN,OTHER	fukara
 miito	56	NOUN,OTHER	mwito
-ne-alpes	56	OTHER
 gonzaga	56	OTHER
 mjenzi	56	NOUN,OTHER
 graeca	56	OTHER
@@ -10327,7 +10281,6 @@ blanc	54	OTHER
 uliosababishwa	54	OTHER
 shindikizo	54	OTHER
 kisahani	54	NOUN,OTHER
-ogoou	54	OTHER
 jung	54	OTHER
 ikitumia	54	OTHER	tumia
 zapu	54	OTHER
@@ -10367,7 +10320,6 @@ wanae	54	OTHER
 moreno	54	OTHER
 serena	54	OTHER
 ganzi	54	NOUN,OTHER
-rgen	54	OTHER
 kudhani	54	VERB	dhani
 majisafi	54	OTHER
 hakushiriki	54	OTHER	shiriki
@@ -10468,7 +10420,6 @@ suba	53	OTHER
 namtumbo	53	OTHER
 kukabidhiwa	53	OTHER
 kisarufi	53	ADJECTIVE
-biblioth	53	OTHER
 wakitoa	53	OTHER	toa
 obasanjo	53	OTHER
 sapiens	53	OTHER
@@ -10543,7 +10494,6 @@ jaribu	53	VERB
 theotokos	53	OTHER
 chunusi	53	NOUN,OTHER
 mutilation	53	OTHER
-tahya	53	OTHER
 kigong	53	OTHER
 dougou	53	OTHER
 oyster	53	OTHER
@@ -10942,7 +10892,6 @@ kukaliwa	50	OTHER
 atolli	50	OTHER
 ict	50	OTHER
 wanyakyusa	50	NOUN,OTHER	mnyakyusa
-ncia	50	OTHER
 marubani	50	NOUN,OTHER	rubani
 red-billed	50	OTHER
 hubaki	50	VERB	baka
@@ -11031,7 +10980,6 @@ lamine	50	OTHER
 jansen	50	OTHER
 maracha-terego	50	OTHER
 kuzi	50	OTHER
-eccl	50	OTHER
 babalola	50	OTHER
 rockstar	50	OTHER
 hathor	50	OTHER
@@ -11828,7 +11776,6 @@ kifuani	45	OTHER
 hufunikwa	45	OTHER
 msambao	45	OTHER
 kbc	45	OTHER
-douard	45	OTHER
 kendall	45	OTHER
 akatumia	45	OTHER	tumia
 nc	45	OTHER
@@ -12044,7 +11991,6 @@ thuringia	44	OTHER
 ndebele	44	OTHER
 mak	44	OTHER
 aendelee	44	VERB	endelea
-louren	44	OTHER
 kingamaradhi	44	OTHER
 ikilenga	44	OTHER	lenga
 coulibaly	44	OTHER
@@ -12077,7 +12023,6 @@ alipokua	44	OTHER
 manusura	44	NOUN,OTHER
 ume	44	ADJECTIVE
 inayofanywa	44	OTHER
-ndola	44	OTHER
 mabega	44	NOUN,OTHER	bega
 aida	44	OTHER
 alipotoa	44	OTHER	potoa
@@ -12523,7 +12468,6 @@ rongai	43	OTHER
 keating	43	OTHER
 okeke	43	OTHER
 warembo	43	NOUN,OTHER	mrembo
-aspx	43	OTHER
 aq	43	OTHER
 tanki	43	NOUN,OTHER
 amistad	43	OTHER
@@ -12589,7 +12533,6 @@ waafrika-marekani	43	OTHER
 fathy	43	OTHER
 xiaomi	43	OTHER
 niang	43	OTHER
-worldteam	43	OTHER
 zhilinsky	43	OTHER
 maakida	43	NOUN,OTHER	akida
 migando	43	NOUN,OTHER	mgando
@@ -12830,7 +12773,6 @@ amechunguza	42	OTHER	chunguza
 vincentius	42	OTHER
 kitharu	42	OTHER
 independiente	42	OTHER
-mbapp	42	OTHER
 birisi-afrika	42	OTHER
 sunak	42	OTHER
 toulousain	42	OTHER
@@ -13128,7 +13070,6 @@ kumpindua	40	OTHER	pindua
 walioanza	40	OTHER	anza
 bakhita	40	OTHER
 mick	40	OTHER
-shtml	40	OTHER
 tendaji	40	NOUN,OTHER	utendaji
 sirleaf	40	OTHER
 toa	40	VERB
@@ -13233,7 +13174,6 @@ higgins	40	OTHER
 kijava	40	OTHER
 kota	40	OTHER
 studia	40	OTHER
-zquez	40	OTHER
 samsun	40	OTHER
 wamekufa	40	OTHER	fa
 waliteuliwa	40	OTHER
@@ -13265,7 +13205,6 @@ iliyobadilishwa	40	OTHER
 derbyshire	40	OTHER
 mwogeleaji	40	OTHER
 shearwater	40	OTHER
-nchengladbach	40	OTHER
 vicariate	40	OTHER
 kihisi	40	OTHER	hisi
 iliyozinduliwa	40	OTHER
@@ -13499,7 +13438,6 @@ magdalene	39	OTHER
 brigedi	39	NOUN,OTHER
 didi	39	OTHER
 imenti	39	OTHER
-catholic-hierarchy	39	OTHER
 jin	39	OTHER
 colonnade	39	OTHER
 mwangwi	39	NOUN,OTHER
@@ -13930,7 +13868,6 @@ kifarsi	37	OTHER
 celeste	37	OTHER
 soden	37	OTHER
 siberian	37	OTHER
-mocratique	37	OTHER
 kusogeza	37	OTHER
 walipeleka	37	OTHER	peleka
 mkamilifu	37	OTHER
@@ -14050,7 +13987,6 @@ tam	37	OTHER
 mtaarishaji	37	OTHER
 mbelewele	37	OTHER
 volti	37	OTHER
-draogo	37	OTHER
 libre	37	OTHER
 courtney	37	OTHER
 somebody	37	OTHER
@@ -14314,7 +14250,6 @@ unabaki	36	VERB	baki
 ikachukuliwa	36	OTHER
 haikufanikiwa	36	OTHER	fanikiwa
 connie	36	OTHER
-rnberg	36	OTHER
 uasilia	36	OTHER
 silvio	36	OTHER
 moreira	36	OTHER
@@ -14362,7 +14297,6 @@ mnafiki	36	NOUN,OTHER
 mor	36	OTHER
 somethin	36	OTHER
 mtumbwi	36	NOUN,OTHER
-lvaro	36	OTHER
 erin	36	OTHER
 cathy	36	OTHER
 kumnunua	36	OTHER	nunua
@@ -14644,7 +14578,6 @@ frigia	35	OTHER
 akisubiri	35	OTHER	subiri
 nou	35	OTHER
 kubo	35	OTHER
-valign	35	OTHER
 ass	35	OTHER
 iliyosambazwa	35	OTHER
 lowe	35	OTHER
@@ -14858,7 +14791,6 @@ akatangazwa	34	OTHER
 tuweze	34	VERB	weza
 kiganda	34	NOUN,OTHER
 aliyekaa	34	OTHER	kaa
-goire	34	OTHER
 ilihama	34	OTHER	hama
 hulka	34	NOUN,OTHER
 imetengwa	34	OTHER
@@ -15036,7 +14968,6 @@ oke	34	OTHER
 carina	34	OTHER
 mande	34	OTHER
 maxi-single	34	OTHER
-fenerbah	34	OTHER
 noor	34	OTHER
 saeed	34	OTHER
 nungu	34	OTHER
@@ -15057,7 +14988,6 @@ ademola	34	OTHER
 cww	34	OTHER
 aliyehusishwa	34	OTHER
 sakai	34	OTHER
-ndido	34	OTHER
 gbagbo	34	OTHER
 hcards	34	OTHER
 chahine	34	OTHER
@@ -15629,7 +15559,6 @@ kingsley	32	OTHER
 achieng	32	OTHER
 faisal	32	OTHER
 rau	32	OTHER
-compaor	32	OTHER
 geraldine	32	OTHER
 damas	32	OTHER
 rota	32	OTHER
@@ -15742,7 +15671,6 @@ cumberland	32	OTHER
 mokhtar	32	OTHER
 batna	32	OTHER
 shizuoka	32	OTHER
-midi-pyr	32	OTHER
 beaumont	32	OTHER
 chisholm	32	OTHER
 kinahusu	32	OTHER
@@ -15957,7 +15885,6 @@ kinachopendwa	31	OTHER	pendwa
 wheatear	31	OTHER
 imezidi	31	OTHER	zidi
 takr	31	OTHER
-opold	31	OTHER
 umejaa	31	OTHER	jaa
 yanayoonyesha	31	OTHER	onyesha
 yanayofaa	31	OTHER	faa
@@ -16028,7 +15955,6 @@ aliposhindwa	31	OTHER
 pelican	31	OTHER
 tanesco	31	OTHER
 kwaku	31	OTHER
-yucat	31	OTHER
 walibuni	31	OTHER	buni
 mitakatifu	31	ADJECTIVE
 sprache	31	OTHER
@@ -16043,7 +15969,6 @@ kigeorgia	31	OTHER
 kagoma	31	OTHER
 kalenjin	31	OTHER
 novi	31	OTHER
-anakkale	31	OTHER
 melanesia	31	OTHER
 vinavyotoa	31	OTHER	toa
 najd	31	OTHER
@@ -16579,7 +16504,6 @@ ngogo	31	OTHER
 ittihad	31	OTHER
 gauri	31	OTHER
 lophuromys	31	OTHER
-superta	31	OTHER
 wbo	31	OTHER
 ewura	31	OTHER
 kongregesheni	31	OTHER
@@ -16771,7 +16695,6 @@ expo	30	OTHER
 linaongozwa	30	OTHER
 ukomo	30	OTHER
 kingi	30	ADJECTIVE
-ppell	30	OTHER
 wameathiriwa	30	OTHER
 ukumbini	30	OTHER
 hackett	30	OTHER
@@ -16863,7 +16786,6 @@ goddard	30	OTHER
 felicity	30	OTHER
 armando	30	OTHER
 beteri	30	OTHER
-phane	30	OTHER
 davide	30	OTHER
 alijiingiza	30	OTHER
 primavera	30	OTHER
@@ -16917,7 +16839,6 @@ msako	30	NOUN,OTHER
 regulus	30	OTHER
 invertebrata	30	OTHER
 kipimanjia	30	OTHER
-kahramanmara	30	OTHER
 tanner	30	OTHER
 bucks	30	OTHER
 oum	30	OTHER
@@ -17216,7 +17137,6 @@ tupate	29	VERB	pata
 woolf	29	OTHER
 mswaki	29	NOUN,OTHER
 nematodi	29	OTHER
-houphou	29	OTHER
 youssou	29	OTHER
 linamilikiwa	29	OTHER
 kuteketezwa	29	OTHER
@@ -17391,7 +17311,6 @@ hellen	29	OTHER
 carling	29	OTHER
 roussel	29	OTHER
 kinakadiriwa	29	OTHER
-nther	29	OTHER
 burlington	29	OTHER
 tanuru	29	OTHER
 nestorius	29	OTHER
@@ -17401,7 +17320,6 @@ yellow-bellied	29	OTHER
 karin	29	OTHER
 omnes	29	OTHER
 cnewa	29	OTHER
-rrez	29	OTHER
 ela	29	OTHER
 kal	29	OTHER
 vince	29	OTHER
@@ -17421,7 +17339,6 @@ vipengee	29	OTHER
 iliendesha	29	OTHER
 lila	29	NOUN,OTHER
 chuchu	29	NOUN,OTHER
-concepci	29	OTHER
 maki	29	OTHER
 colleen	29	OTHER
 suresh	29	OTHER
@@ -18312,7 +18229,6 @@ gifford	28	OTHER
 kusita	28	VERB	sita
 ruben	28	OTHER
 anayependwa	28	OTHER	pendwa
-national-football-teams	28	OTHER
 cuckoo-dove	28	OTHER
 trilojia	28	OTHER
 mtiifu	28	NOUN,ADJECTIVE
@@ -18429,7 +18345,6 @@ kikarniki	28	OTHER
 heiligenlexikon	28	OTHER
 levski	28	OTHER
 zine	28	OTHER	na
-alav	28	OTHER
 alade	28	OTHER
 bischof	28	OTHER
 bakhresa	28	OTHER
@@ -18654,10 +18569,8 @@ yalihusu	27	OTHER	husu
 umaru	27	OTHER
 maritain	27	OTHER
 ruanda	27	PROPER_NOUN
-mhnt	27	OTHER
 reinhold	27	OTHER
 vijenzi	27	OTHER
-t-boigny	27	OTHER
 kasbah	27	OTHER
 barbarossa	27	OTHER
 playa	27	OTHER
@@ -18964,7 +18877,6 @@ singeli	27	OTHER
 ofori	27	OTHER
 olchorro	27	OTHER
 afrotyphlops	27	OTHER
-sidib	27	OTHER
 flathead	27	OTHER
 walmart	27	OTHER
 diaw	27	OTHER
@@ -19258,7 +19170,6 @@ wamuawiya	26	OTHER
 selim	26	OTHER
 wamefanikiwa	26	OTHER	fanikiwa
 chiapas	26	OTHER
-michoac	26	OTHER
 amekuja	26	OTHER	ja
 aliyepigwa	26	OTHER
 malangali	26	OTHER
@@ -19323,7 +19234,6 @@ fundamentalism	26	OTHER
 maritzburg	26	OTHER
 isiyofaa	26	OTHER	faa
 lilitafsiriwa	26	OTHER
-forl	26	OTHER
 herodoti	26	OTHER
 kimetali	26	OTHER
 parafujo	26	NOUN,OTHER
@@ -19478,13 +19388,11 @@ celina	26	OTHER
 mbidde	26	OTHER
 yuki	26	OTHER
 haikufuzu	26	OTHER	fuzu
-teau	26	OTHER
 divo	26	OTHER
 kitanzi	26	NOUN,OTHER
 northamptonshire	26	OTHER
 sabha	26	OTHER
 nectarinia	26	OTHER
-rzburg	26	OTHER
 akaigiza	26	OTHER
 timi	26	OTHER
 imejitolea	26	OTHER	tolea
@@ -20073,7 +19981,6 @@ lau	25	OTHER
 dirk	25	OTHER
 alia	25	VERB	lia
 iro	25	OTHER
-ikta	25	OTHER
 mwanaspoti	25	NOUN,OTHER
 dafu	25	NOUN,OTHER
 radin	25	OTHER
@@ -20182,7 +20089,6 @@ hibis	25	OTHER
 ghazi	25	NOUN,OTHER
 hurston	25	OTHER
 wassoulou	25	OTHER
-charri	25	OTHER
 kabelo	25	OTHER
 faku	25	OTHER
 dzfoot	25	OTHER
@@ -22100,7 +22006,6 @@ soli	24	NOUN,OTHER
 anda	24	OTHER
 ruf	24	OTHER
 dominicana	24	OTHER
-joaqu	24	OTHER
 anayejaribu	24	OTHER	jaribu
 kigoma-ujiji	24	OTHER
 maegesho	24	NOUN,OTHER
@@ -22245,7 +22150,6 @@ kope	24	NOUN,OTHER
 anamsaidia	24	OTHER	saidia
 yalova	24	OTHER
 wanapanga	24	VERB	panga
-nytimes	24	OTHER
 warthog	24	OTHER
 umefika	24	OTHER	fika
 aorta	24	NOUN,OTHER
@@ -22554,7 +22458,6 @@ wamakua	23	OTHER
 koa	23	OTHER
 zimeorodheshwa	23	OTHER
 yaliyotumiwa	23	OTHER
-laurent-d	23	OTHER
 inayozuia	23	OTHER	zuia
 hutawaliwa	23	OTHER
 hushambulia	23	VERB	shambulia
@@ -22668,7 +22571,6 @@ xxv	23	OTHER
 secondo	23	OTHER
 webpage	23	OTHER
 errol	23	OTHER
-guzm	23	OTHER
 wamezaliwa	23	OTHER
 ulistawi	23	OTHER	stawi
 croix	23	OTHER
@@ -22948,7 +22850,6 @@ tiennes	23	OTHER
 tokat	23	OTHER
 takahashi	23	OTHER
 wavisigoti	23	OTHER
-rault	23	OTHER
 friuli-venezia	23	OTHER
 vierge	23	OTHER
 allahabad	23	OTHER
@@ -22958,7 +22859,6 @@ unbreakable	23	OTHER
 muscicapa	23	OTHER
 iliyozidi	23	OTHER	zidi
 clegg	23	OTHER
-ndelag	23	OTHER
 linalovaliwa	23	OTHER
 atieno	23	OTHER
 upataji	23	OTHER
@@ -23019,7 +22919,6 @@ aliyebaki	23	OTHER	baki
 koro	23	OTHER
 sohag	23	OTHER
 isra	23	OTHER
-gypte	23	OTHER
 pcr	23	OTHER
 kuvimbiwa	23	OTHER
 jira	23	NOUN,OTHER
@@ -23052,7 +22951,6 @@ vishazi	23	NOUN,OTHER	kishazi
 alo	23	OTHER
 reuter	23	OTHER
 kisaga	23	OTHER
-tbol	23	OTHER
 silveira	23	OTHER
 lestin	23	OTHER
 ahmose	23	OTHER
@@ -23354,7 +23252,6 @@ hartmut	22	OTHER
 roderick	22	OTHER
 cori	22	OTHER
 goldstein	22	OTHER
-nter	22	OTHER
 ld	22	OTHER
 vilivyoundwa	22	OTHER
 ilipofikia	22	OTHER
@@ -23398,7 +23295,6 @@ aone	22	VERB	ona
 plum	22	OTHER
 cabrini	22	OTHER
 sulla	22	OTHER
-escriv	22	OTHER
 porres	22	OTHER
 callixtus	22	OTHER
 majirajoto	22	OTHER
@@ -23429,7 +23325,6 @@ awilo	22	OTHER
 mabele	22	OTHER
 zimwi	22	NOUN,OTHER
 wabukusu	22	OTHER
-rterbuch	22	OTHER
 qaida	22	OTHER
 sancho	22	OTHER
 bastard	22	OTHER
@@ -23800,7 +23695,6 @@ trioceros	22	OTHER
 jotoardhi	22	OTHER
 zubeir	22	OTHER
 alaa	22	OTHER
-ferr	22	OTHER
 partie	22	OTHER
 krou	22	OTHER
 bangolo	22	OTHER
@@ -23840,7 +23734,6 @@ casbah	22	OTHER
 awach	22	OTHER
 mbosso	22	OTHER
 munster	22	OTHER
-demb	22	OTHER
 microform	22	OTHER
 wba	22	OTHER
 koyama	22	OTHER
@@ -24066,7 +23959,6 @@ kindebele	21	OTHER
 movimento	21	OTHER
 wameunda	21	OTHER	unda
 yalitangazwa	21	OTHER
-boziz	21	OTHER
 lililofuata	21	OTHER	fuata
 dura	21	NOUN,OTHER
 opec	21	OTHER
@@ -24355,7 +24247,6 @@ alifuatiwa	21	OTHER
 killers	21	OTHER
 keeper	21	OTHER
 bonner	21	OTHER
-stanbul	21	OTHER
 watulivu	21	NOUN,OTHER	mtulivu
 kokote	21	ADJECTIVE
 carlisle	21	OTHER
@@ -24458,13 +24349,11 @@ nga	21	OTHER
 passio	21	OTHER
 kuangukia	21	OTHER
 gert	21	OTHER
-bersetzt	21	OTHER
 zaituni	21	OTHER
 serinus	21	OTHER
 pterorhinus	21	OTHER
 dyer	21	OTHER
 softball	21	OTHER
-tekirda	21	OTHER
 elk	21	OTHER
 castres	21	OTHER
 afrikaanse	21	OTHER
@@ -24637,14 +24526,12 @@ gurnard	21	OTHER
 edm	21	OTHER
 eladio	21	OTHER
 adriaanse	21	OTHER
-dieudonn	21	OTHER
 wadukuzi	21	NOUN,OTHER	mdukuzi
 i-d	21	OTHER
 rema	21	OTHER
 segun	21	OTHER
 alimuelezea	21	OTHER
 sadr	21	OTHER
-kabor	21	OTHER
 ponce	21	OTHER
 cleome	21	OTHER
 troupe	21	OTHER
@@ -24662,7 +24549,6 @@ tanuu	21	OTHER
 madihano	21	OTHER
 couture	21	OTHER
 wikiforuniversities	21	OTHER
-theguardian	21	OTHER
 lililompa	21	OTHER
 appietus	21	OTHER
 chauke	21	OTHER
@@ -25400,7 +25286,6 @@ kuwatafuta	20	OTHER	tafuta
 misiba	20	NOUN,OTHER	msiba
 utaona	20	OTHER	ona
 yaliingia	20	OTHER	ingia
-plotdata	20	OTHER
 wakakaa	20	OTHER	kaa
 asma	20	OTHER
 meissner	20	OTHER
@@ -25570,7 +25455,6 @@ nursery	20	OTHER
 kuunganika	20	OTHER
 wamuwahidun	20	OTHER
 umefunikwa	20	OTHER
-haut-ogoou	20	OTHER
 alipobaki	20	OTHER
 sefu	20	NOUN,OTHER
 tib	20	OTHER
@@ -25887,7 +25771,6 @@ uria	20	OTHER
 chino	20	OTHER
 iliigizwa	20	OTHER
 kidatu	20	OTHER
-mathrm	20	OTHER
 iliyosagwa	20	OTHER
 alitazamwa	20	OTHER
 odm-kenya	20	OTHER
@@ -26220,7 +26103,6 @@ alexanderpalace	20	OTHER
 snapchat	20	OTHER
 akintola	20	OTHER
 albacete	20	OTHER
-alarc	20	OTHER
 baphia	20	OTHER
 simons	20	OTHER
 philothamnus	20	OTHER
@@ -26232,7 +26114,6 @@ hapoel	20	OTHER
 yassine	20	OTHER
 walihudumu	20	OTHER	hudumu
 ael	20	OTHER
-ngora	20	OTHER
 daleu	20	OTHER
 abadir	20	OTHER
 sassuolo	20	OTHER
@@ -26441,7 +26322,6 @@ zimerekodiwa	19	OTHER
 uliompa	19	OTHER
 mshume	19	OTHER
 tibesti	19	OTHER
-tter	19	OTHER
 walitangulia	19	OTHER	tangulia
 kuitofautisha	19	OTHER	tofautisha
 vue	19	OTHER
@@ -26492,7 +26372,6 @@ kee	19	OTHER
 jubaland	19	OTHER
 zilijiunga	19	OTHER	unga
 salima	19	OTHER
-stica	19	OTHER
 linabaki	19	OTHER	baki
 aliyetunga	19	OTHER	tunga
 aliyoandika	19	OTHER
@@ -26530,7 +26409,6 @@ wamekimbia	19	OTHER	kimbia
 wamedai	19	OTHER	dai
 baktria	19	OTHER
 alipolazimika	19	OTHER
-rienne	19	OTHER
 walirudishwa	19	OTHER
 farnham	19	OTHER
 al-andalus	19	OTHER
@@ -26697,7 +26575,6 @@ valeria	19	OTHER
 larissa	19	OTHER
 siriaki	19	OTHER
 leopoldo	19	OTHER
-asunci	19	OTHER
 tong	19	OTHER
 diem	19	OTHER
 linasababisha	19	OTHER
@@ -26816,7 +26693,6 @@ bonifacio	19	OTHER
 pontificum	19	OTHER
 ameheshimiwa	19	OTHER	heshimiwa
 supra	19	OTHER
-osnabr	19	OTHER
 alivunjika	19	OTHER
 kunta	19	OTHER
 zinaelezea	19	OTHER
@@ -26948,7 +26824,6 @@ umeelezewa	19	OTHER
 kuzamia	19	OTHER
 mcintyre	19	OTHER
 alisomeshwa	19	OTHER
-guimar	19	OTHER
 suo	19	OTHER
 wanalazimika	19	OTHER
 boobook	19	OTHER
@@ -26971,7 +26846,6 @@ brown-throated	19	OTHER
 clair	19	OTHER
 phyllastrephus	19	OTHER
 corpussco	19	OTHER
-patr	19	OTHER
 hane	19	OTHER
 picard	19	OTHER
 hannity	19	OTHER
@@ -27046,7 +26920,6 @@ ismailia	19	OTHER
 mottola	19	OTHER
 ifat	19	OTHER
 zikiwachagua	19	OTHER
-atrice	19	OTHER
 huibuka	19	VERB	ibuka
 dane	19	OTHER
 wiltshire	19	OTHER
@@ -27336,7 +27209,6 @@ likirejelea	19	OTHER
 alipokubali	19	OTHER
 lilikuwepo	19	OTHER
 drale	19	OTHER
-ntare	19	OTHER
 aliyejitangaza	19	OTHER
 collines	19	OTHER
 vilichangia	19	OTHER
@@ -27407,7 +27279,6 @@ kupaza	19	OTHER
 aliyependa	19	OTHER	penda
 walioamua	19	OTHER	amua
 zed	19	OTHER
-ambique	19	OTHER
 herb	19	OTHER
 utakatishaji	19	OTHER
 kige	19	OTHER
@@ -27629,7 +27500,6 @@ kayo	19	OTHER
 trofimo	19	OTHER
 thmuis	19	OTHER
 bazili	19	OTHER
-rquez	19	OTHER
 lidia	19	OTHER
 vannes	19	OTHER
 pistoia	19	OTHER
@@ -27944,7 +27814,6 @@ zuwanende	19	OTHER
 westchester	19	OTHER
 akron	19	OTHER
 mataa	19	OTHER
-franche-comt	19	OTHER
 girondins	19	OTHER
 labelle	19	OTHER
 lauderdale	19	OTHER
@@ -27998,8 +27867,6 @@ ys	19	OTHER
 drill	19	OTHER
 chameleone	19	OTHER
 epuka	19	VERB
-veloppement	19	OTHER
-sochaux-montb	19	OTHER
 hugundua	19	VERB	gundua
 fintech	19	OTHER
 bete	19	OTHER
@@ -28042,7 +27909,6 @@ vidal	19	OTHER
 ukulele	19	OTHER
 dq	19	OTHER
 avellaneda	19	OTHER
-hurac	19	OTHER
 haddad	19	OTHER
 stratford	19	OTHER
 connolly	19	OTHER
@@ -28170,7 +28036,6 @@ marioo	19	OTHER
 atheris	19	OTHER
 eryx	19	OTHER
 piran	19	OTHER
-ographie	19	OTHER
 myriopholis	19	OTHER
 belgrano	19	OTHER
 albula	19	OTHER
@@ -28190,7 +28055,6 @@ telecel	19	OTHER
 lililoonyesha	19	OTHER	onyesha
 barraba	19	OTHER
 geingob	19	OTHER
-gnassingb	19	OTHER
 apoel	19	OTHER
 lnb	19	OTHER
 loughborough	19	OTHER
@@ -28239,7 +28103,6 @@ amydria	19	OTHER
 mwanamieleka	19	OTHER
 abiye	19	OTHER
 icsd	19	OTHER
-stdinchi	19	OTHER
 abacavir	19	OTHER
 coly	19	OTHER
 dongen	19	OTHER

@@ -18,7 +18,6 @@ oma	81358	NOUN,VERB,ADJECTIVE
 tema	73203	OTHER
 selle	66853	OTHER
 sündinud	65960	VERB	sündima
-välislingid	63403	OTHER
 sai	62936	NOUN,VERB	saama
 kuid	56655	NOUN,OTHER	kuu
 kes	54514	OTHER
@@ -278,7 +277,6 @@ suht	9293	OTHER
 võttis	9275	VERB	võtma
 päritolu	9267	OTHER
 läks	9199	VERB	minema
-isbn	9190	OTHER
 kelle	9160	OTHER
 kasutada	9148	VERB	kasutama
 toimunud	9110	VERB	toimuma
@@ -656,7 +654,6 @@ mõisad	4466	NOUN,OTHER	mõis
 teel	4463	NOUN,OTHER	tee
 muud	4455	OTHER
 kaugusel	4454	NOUN,OTHER	kaugus
-www	4450	OTHER
 eraldi	4448	OTHER
 temast	4447	OTHER
 provintsis	4437	OTHER
@@ -1132,7 +1129,6 @@ eurovisiooni	2775	OTHER
 filmis	2775	NOUN,OTHER	film
 erakonna	2773	NOUN,OTHER	erakond
 kolis	2773	VERB	kolima
-https	2772	OTHER
 tiit	2771	PROPER_NOUN
 näitab	2767	VERB	näitama
 mehhiko	2767	PROPER_NOUN
@@ -2532,7 +2528,6 @@ kreisi	1278	OTHER
 kõigis	1278	OTHER
 kompanii	1278	OTHER
 pöördus	1276	OTHER	pöörduma
-mathrm	1276	OTHER
 kindla	1276	ADJECTIVE	kindel
 erineb	1276	VERB	erinema
 kongressi	1276	OTHER
@@ -2547,7 +2542,6 @@ euro	1272	NOUN,OTHER
 elada	1272	VERB	elama
 laevastiku	1272	OTHER
 läheduses	1270	OTHER
-bgcolor	1270	OTHER
 mitmesuguseid	1269	OTHER	mitmesugune
 mõjutab	1269	VERB	mõjutama
 parlamendis	1269	NOUN,OTHER	parlament
@@ -2801,7 +2795,6 @@ ilu	1160	NOUN,OTHER
 teema	1159	NOUN,OTHER
 asulas	1159	NOUN,OTHER	asula
 parun	1159	NOUN,OTHER
-colspan	1158	OTHER
 kuninglik	1157	ADJECTIVE
 nõo	1157	NOUN,OTHER	nõbu
 vanemuise	1157	OTHER
@@ -4009,7 +4002,6 @@ rahvusvahelist	814	ADJECTIVE	rahvusvaheline
 lapsepõlv	813	NOUN,OTHER
 värav	813	NOUN,OTHER
 sulev	813	PROPER_NOUN
-doi	813	OTHER
 koondisega	813	OTHER
 tungisid	812	OTHER	tungima
 teoloog	812	OTHER
@@ -4162,7 +4154,6 @@ matti	783	NOUN,ADJECTIVE	matt
 paljudest	782	OTHER
 kunstimuuseum	782	OTHER
 rahvaarvu	781	NOUN,OTHER	rahvaarv
-ksne	781	OTHER
 heaolu	781	OTHER
 avastatud	781	VERB	avastama
 teenuse	781	NOUN,OTHER	teenus
@@ -4176,7 +4167,6 @@ anatoomia	779	NOUN,OTHER
 meelest	779	NOUN,PREPOSITION	meel
 kasutus	779	NOUN,OTHER
 kohtumist	779	NOUN,OTHER	kohtumine
-text-align	779	OTHER
 toimetanud	778	VERB	toimetama
 sätestatud	778	OTHER
 ava	778	NOUN,VERB
@@ -4427,7 +4417,6 @@ viisi	737	NOUN,OTHER	viis
 näituse	737	NOUN,OTHER	näitus
 campeonato	737	OTHER
 tartuensis	737	OTHER
-panoramio	737	OTHER
 marina	736	PROPER_NOUN
 peaministrid	736	NOUN,OTHER	peaminister
 haigused	736	NOUN,OTHER	haigus
@@ -4767,7 +4756,6 @@ marsi	685	NOUN,VERB	marss
 madalmaade	685	OTHER
 grigori	685	OTHER
 osalemine	685	OTHER
-pdf	684	OTHER
 laevastik	684	NOUN,OTHER
 magnetvälja	684	OTHER
 tantsija	684	OTHER
@@ -5107,7 +5095,6 @@ nädalas	641	NOUN,OTHER	nädal
 rahvad	640	NOUN,OTHER	rahvas
 presidendivalimised	640	OTHER
 samad	640	ADJECTIVE	sama
-mathbf	640	OTHER
 luuletused	639	NOUN,OTHER	luuletus
 põles	639	VERB	põlema
 valgu	639	OTHER	valguma
@@ -5802,7 +5789,6 @@ arsti	566	NOUN,OTHER	arst
 faasi	566	OTHER
 üksikute	566	ADJECTIVE	üksik
 monarhid	566	OTHER
-eslav	566	OTHER
 endises	565	ADJECTIVE	endine
 riiklikku	565	ADJECTIVE	riiklik
 saadikud	565	NOUN,OTHER	saadik
@@ -6062,7 +6048,6 @@ ajalooliste	545	ADJECTIVE	ajalooline
 paremaks	545	OTHER	hea
 vajadust	545	OTHER
 kaido	545	PROPER_NOUN
-montr	545	OTHER
 järves	545	NOUN,OTHER	järv
 esinemissageduselt	545	OTHER
 asutused	544	NOUN,OTHER	asutus
@@ -6124,7 +6109,6 @@ küsimuse	539	NOUN,OTHER	küsimus
 fotograafia	539	NOUN,OTHER
 rainer	539	PROPER_NOUN
 lõhmus	539	PROPER_NOUN
-rowspan	539	OTHER
 kirjutatakse	538	VERB	kirjutama
 seost	538	NOUN,OTHER	seos
 tulevase	538	OTHER	tulevane
@@ -6147,7 +6131,6 @@ varju	537	NOUN,OTHER	vari
 vorme	536	NOUN,OTHER	vorm
 televisioon	536	NOUN,OTHER
 õppekava	536	OTHER
-ndez	536	OTHER
 made	536	PROPER_NOUN
 seina	536	NOUN,OTHER	sein
 sümbolid	535	OTHER
@@ -6236,7 +6219,6 @@ kevad	529	NOUN,OTHER
 sobiv	529	VERB	sobima
 budapestis	529	OTHER
 kristina	529	PROPER_NOUN
-akmen	529	OTHER
 tähtsad	529	ADJECTIVE	tähtis
 ilmneb	529	OTHER	ilmnema
 mistahes	529	OTHER
@@ -6574,7 +6556,6 @@ sünteesi	500	OTHER	sünteesima
 lavastus	500	OTHER
 heliloojate	500	NOUN,OTHER	helilooja
 numbrit	500	NOUN,OTHER	number
-garc	500	OTHER
 fääri	500	OTHER
 rohkelt	500	OTHER	rohke
 täielikku	500	ADJECTIVE	täielik
@@ -7699,7 +7680,6 @@ erakordselt	423	OTHER	erakordne
 karel	423	OTHER
 klubikarjäär	423	OTHER
 arendatud	422	VERB	arendama
-img	422	OTHER
 osakesed	422	NOUN,OTHER	osake
 füüsiliselt	422	OTHER	füüsiline
 raadi	422	OTHER
@@ -8510,7 +8490,6 @@ liikmesriigi	381	OTHER
 lahed	381	NOUN,OTHER	laht
 kuurvürst	381	OTHER
 kasvaja	381	NOUN,OTHER
-php	381	OTHER
 kehakultuuriteaduskonna	381	OTHER
 valitsusaeg	380	OTHER
 jumalad	380	NOUN,OTHER	jumal
@@ -9943,7 +9922,6 @@ soovitatakse	326	VERB	soovitama
 edukad	326	ADJECTIVE	edukas
 sotsiaalteaduste	326	OTHER
 esinemise	326	OTHER
-eug	326	OTHER
 täiendanud	326	OTHER	täiendama
 avamisel	326	OTHER
 maalil	326	NOUN,OTHER	maal
@@ -10196,7 +10174,6 @@ kosmosejaama	317	OTHER
 prestii	317	OTHER
 eller	317	OTHER
 saul	317	PROPER_NOUN
-zekne	317	OTHER
 raidma	317	OTHER
 mängule	317	NOUN,OTHER	mäng
 vastuse	316	NOUN,OTHER	vastus
@@ -10561,7 +10538,6 @@ ehitatakse	305	VERB	ehitama
 braunschweig-lüneburgi	305	OTHER
 margarita	305	OTHER
 orissaare	305	OTHER
-wikitable	305	OTHER
 augsburgi	305	OTHER
 väljaõppe	305	OTHER
 vürstid	305	NOUN,OTHER	vürst
@@ -11492,7 +11468,6 @@ kuulsaim	279	OTHER
 rikkumine	279	NOUN,OTHER
 adele	279	OTHER
 hollywoodi	279	OTHER
-evski	279	OTHER
 ahti	279	PROPER_NOUN
 colombias	279	OTHER
 valimisel	279	NOUN,OTHER	valimine
@@ -11690,7 +11665,6 @@ baltikumi	273	OTHER
 kaheksast	273	OTHER	kaheksa
 silja	273	PROPER_NOUN
 käitub	273	VERB	käituma
-ttir	273	OTHER
 müüma	273	VERB
 modifitseeritud	273	OTHER
 ensüümid	273	OTHER
@@ -12078,7 +12052,6 @@ muutma	264	VERB
 esitavad	264	VERB	esitama
 isale	264	NOUN,OTHER	isa
 lipnik	264	NOUN,OTHER
-mathbb	264	OTHER
 mihhailovit	264	OTHER
 vaenlased	264	NOUN,OTHER	vaenlane
 strateegiline	264	ADJECTIVE
@@ -12168,7 +12141,6 @@ küljed	262	NOUN,OTHER	külg
 rood	262	OTHER
 koolihoone	262	OTHER
 rakku	262	NOUN,OTHER	rakk
-clav	262	OTHER
 esk	262	OTHER
 vähenemise	261	OTHER
 loodusvarade	261	OTHER
@@ -12380,7 +12352,6 @@ amy	257	OTHER
 evangeelium	257	OTHER
 kasutusalad	257	OTHER
 noteeritud	257	OTHER
-nchez	257	OTHER
 elektrijaama	257	NOUN,OTHER	elektrijaam
 rinnuli	257	OTHER
 mõistega	256	OTHER
@@ -12430,7 +12401,6 @@ kliiniline	256	OTHER
 smithi	256	OTHER
 rahvusparki	256	NOUN,OTHER	rahvuspark
 patriarhaadi	256	OTHER
-htm	256	OTHER
 osapooled	256	OTHER
 eemaldatud	256	OTHER	eemaldama
 hiie	256	NOUN,PROPER_NOUN	hiis
@@ -12833,7 +12803,6 @@ lahustunud	247	OTHER
 lätlast	247	NOUN,OTHER	lätlane
 börsi	247	OTHER
 lahingutegevuses	247	OTHER
-plze	247	OTHER
 kaitseregistrisse	247	OTHER
 rajal	247	NOUN,OTHER	rada
 vaatamisväärsusteks	247	OTHER
@@ -13172,7 +13141,6 @@ selg	241	NOUN,OTHER
 kammerkoor	241	OTHER
 etapid	241	OTHER
 mainzi	241	OTHER
-krzy	241	OTHER
 viiv	241	VERB	viima
 liigil	241	NOUN,OTHER	liik
 allveelaeva	241	NOUN,OTHER	allveelaev
@@ -13222,7 +13190,6 @@ kindralkuberneri	239	OTHER
 püsida	239	VERB	püsima
 omadust	239	NOUN,OTHER	omadus
 liitudes	239	NOUN,OTHER	liit
-glise	239	OTHER
 kartis	239	VERB	kartma
 majast	239	NOUN,OTHER	maja
 varemetes	239	NOUN,OTHER	vare
@@ -13332,7 +13299,6 @@ sõjakäik	238	OTHER
 väärtuseks	238	OTHER
 luca	238	OTHER
 põldma	238	OTHER
-ldots	238	OTHER
 peadirektori	238	OTHER
 põhinevat	237	OTHER	põhinema
 suubuvad	237	OTHER
@@ -13355,7 +13321,6 @@ tolmu	237	NOUN,OTHER	tolm
 nooremad	237	OTHER	noorem
 mesopotaamia	237	OTHER
 mõrvas	237	NOUN,OTHER	mõrv
-douard	237	OTHER
 võimed	237	OTHER
 filmiga	237	NOUN,OTHER	film
 marja	237	NOUN,OTHER	mari
@@ -13936,7 +13901,6 @@ veterinaaria	226	OTHER
 plaane	226	NOUN,OTHER	plaan
 kõvasti	226	OTHER
 maratoni	226	OTHER
-notoc	226	OTHER
 lugejate	226	OTHER	lugeja
 pankur	226	NOUN,OTHER
 eelmisest	226	ADJECTIVE	eelmine
@@ -13956,7 +13920,6 @@ auhinnaga	226	OTHER
 arengusse	226	NOUN,OTHER	areng
 magistriõppe	226	OTHER
 treufeldt	226	OTHER
-ffffcc	226	OTHER
 bienenstammi	226	OTHER
 vastandub	225	OTHER
 hinnangud	225	NOUN,OTHER	hinnang
@@ -13989,7 +13952,6 @@ araablased	225	NOUN,OTHER	araablane
 paigutas	225	OTHER	paigutama
 sekkuda	225	OTHER	sekkuma
 üksikult	225	ADJECTIVE	üksik
-rdoba	225	OTHER
 algatati	225	OTHER	algatama
 tagantjärele	225	OTHER
 universumis	225	NOUN,OTHER	universum
@@ -14177,7 +14139,6 @@ lohusuu	222	OTHER
 piirkondadest	222	NOUN,OTHER	piirkond
 sivers	222	OTHER
 juur	222	NOUN,OTHER
-reykjav	222	OTHER
 pooleldi	222	OTHER
 arder	222	PROPER_NOUN
 luksemburgis	222	OTHER
@@ -14403,7 +14364,6 @@ konsuliteks	218	NOUN,OTHER	konsul
 spetsiaalseid	218	OTHER	spetsiaalne
 kergekaalus	218	OTHER
 ravim	218	NOUN,OTHER
-mhnt	218	OTHER
 naishinge	218	OTHER
 err-i	218	OTHER
 avaldatakse	218	OTHER	avaldama
@@ -14436,7 +14396,6 @@ oscarile	218	OTHER
 edinburghi	218	OTHER
 skaalal	218	OTHER
 liivak	218	OTHER
-rard	218	OTHER
 malawi	218	OTHER
 läbiva	218	OTHER
 sci	218	OTHER
@@ -14584,7 +14543,6 @@ tipuga	215	NOUN,OTHER	tipp
 ujujad	215	OTHER
 maran	215	OTHER
 asetusega	215	OTHER
-efefef	215	OTHER
 konsooli	215	OTHER
 iucn-is	215	OTHER
 hoonetekompleks	215	OTHER
@@ -14763,7 +14721,6 @@ vasall	212	OTHER
 mon	212	OTHER
 kasari	212	OTHER
 mitteametlikult	212	OTHER	mitteametlik
-teau	212	OTHER
 kuulsad	212	ADJECTIVE	kuulus
 kernu	212	OTHER
 võtteid	212	NOUN,OTHER	võte
@@ -15531,6 +15488,14 @@ kaugushüpe	201	OTHER
 poolmõis	201	OTHER
 ülisuurslaalomis	201	OTHER
 varak	201	OTHER
+välislingid	200	OTHER
+isbn	200	OTHER
+www	200	OTHER
+https	200	OTHER
+doi	200	OTHER
+pdf	200	OTHER
+php	200	OTHER
+htm	200	OTHER
 domineerisid	200	OTHER	domineerima
 katoliiklaste	200	OTHER
 keskused	200	NOUN,OTHER	keskus
@@ -15692,7 +15657,6 @@ soovid	198	NOUN,VERB	soov
 antropoloogia	198	OTHER
 lese	198	NOUN,OTHER	lesk
 kauni	198	ADJECTIVE	kaunis
-rlis	198	OTHER
 partsi	198	OTHER
 loone	198	PROPER_NOUN
 struve	198	OTHER
@@ -15703,7 +15667,6 @@ karol	198	OTHER
 täiuslik	198	ADJECTIVE
 muusikateooria	198	OTHER
 tuisk	198	NOUN,OTHER
-textcolor	198	OTHER
 spetsiaalsed	198	OTHER	spetsiaalne
 dublin	198	PROPER_NOUN
 lahingutegevuse	198	OTHER
@@ -15831,7 +15794,6 @@ kasvatus	196	OTHER
 antwerpeni	196	OTHER
 hondurase	196	OTHER
 nõustusid	196	OTHER	nõustuma
-kovi	196	OTHER
 vene-rootsi	196	OTHER
 augustinus	196	OTHER
 kaubandus-tööstuskoja	196	OTHER
@@ -17832,7 +17794,6 @@ ostu	176	NOUN,OTHER	ost
 pärnusse	176	PROPER_NOUN
 jõulude	176	NOUN,OTHER	jõulud
 lääne-pomorze	176	OTHER
-ngel	176	OTHER
 sisaldades	176	OTHER	sisaldama
 sõjatehnika	176	OTHER
 visata	176	VERB	viskama
@@ -17897,7 +17858,6 @@ väljastatud	175	OTHER	väljastama
 doktorant	175	OTHER
 moslemid	175	NOUN,OTHER	moslem
 vanaaja	175	OTHER
-ctor	175	OTHER
 mongolid	175	OTHER
 strateegiliste	175	ADJECTIVE	strateegiline
 habsburgid	175	OTHER
@@ -18298,7 +18258,6 @@ hamba	170	NOUN,OTHER	hammas
 läbiviimine	170	OTHER
 bondi	170	OTHER
 niitudel	170	OTHER
-operatorname	170	OTHER
 retrieved	170	OTHER
 vabaujumise	170	OTHER
 tallinnfilm	170	OTHER
@@ -18840,7 +18799,6 @@ suvemõisa	165	OTHER
 tabasalu	165	OTHER
 kriminaalmenetluse	165	OTHER
 käbid	165	NOUN,OTHER	käbi
-mathcal	165	OTHER
 otsustage	165	VERB	otsustama
 tähised	164	OTHER
 seadustega	164	NOUN,OTHER	seadus
@@ -18905,7 +18863,6 @@ olemasolevad	164	OTHER
 naiskodukaitse	164	OTHER
 omandusse	164	OTHER
 kuulitõuge	164	NOUN,OTHER
-data-sort-value	164	OTHER
 ühiskondlikke	164	ADJECTIVE	ühiskondlik
 tähtsate	164	ADJECTIVE	tähtis
 äi	164	NOUN,OTHER
@@ -18939,7 +18896,6 @@ koolituse	164	OTHER
 laurentiuse	164	OTHER
 katastroof	164	OTHER
 läätse	164	NOUN,OTHER	lääts
-ndor	164	OTHER
 els	164	OTHER
 laskesuusatamine	164	OTHER
 skulptuure	164	OTHER
@@ -19813,7 +19769,6 @@ ritterbrüder	156	OTHER
 putnam	156	OTHER
 pöörle	156	VERB	pöörlema
 ajalehti	155	NOUN,OTHER	ajaleht
-magalh	155	OTHER
 ajaarvamise	155	OTHER
 jätkunud	155	VERB	jätkuma
 tõlgendamise	155	OTHER
@@ -20986,7 +20941,6 @@ misjonärid	146	NOUN,OTHER	misjonär
 aegruumi	146	OTHER
 restaureeritud	146	OTHER	restaureerima
 keskusi	146	NOUN,OTHER	keskus
-joaqu	146	OTHER
 pikalt	146	ADJECTIVE	pikk
 veeta	146	NOUN,VERB	vesi
 veed	146	NOUN,OTHER	vesi
@@ -21460,7 +21414,6 @@ hoitud	143	VERB	hoidma
 laskur	143	OTHER
 hertsogkonnas	143	OTHER
 servad	143	NOUN,OTHER	serv
-fenerbah	143	OTHER
 picea	143	OTHER
 küladele	143	NOUN,OTHER	küla
 tankiarmee	143	OTHER
@@ -21597,7 +21550,6 @@ pärandit	141	NOUN,OTHER	pärand
 bessaraabia	141	OTHER
 suurkivi	141	OTHER
 ibm-i	141	OTHER
-radziwi	141	OTHER
 linnastu	141	OTHER
 territooriumite	141	NOUN,OTHER	territoorium
 kehakaalus	141	OTHER
@@ -22143,7 +22095,6 @@ johani	137	OTHER
 maavärinas	137	NOUN,OTHER	maavärin
 arstiteadust	137	OTHER
 faktor	137	OTHER
-boldsymbol	137	OTHER
 lauale	137	NOUN,OTHER	laud
 horni	137	OTHER
 puukirik	137	OTHER
@@ -23076,7 +23027,6 @@ aagaard	131	OTHER
 fo	131	OTHER
 hiired	131	NOUN,OTHER	hiir
 hietaniemi	131	OTHER
-zquez	131	OTHER
 norrasse	131	PROPER_NOUN
 induse	131	OTHER
 veekogudes	131	OTHER
@@ -23262,7 +23212,6 @@ muundab	129	OTHER
 rotterdami	129	OTHER
 ponte	129	OTHER
 töödega	129	NOUN,OTHER	töö
-rquez	129	OTHER
 mõõkadega	129	NOUN,OTHER	mõõk
 friisi	129	OTHER
 twitteris	129	OTHER
@@ -23403,7 +23352,6 @@ tantsuõpetaja	129	OTHER
 kunstnikku	129	NOUN,OTHER	kunstnik
 osutamine	129	OTHER
 liam	129	OTHER
-lvarez	129	OTHER
 odaviskes	129	OTHER
 ballettmeister	129	OTHER
 friederike	129	OTHER
@@ -23653,7 +23601,6 @@ euroala	127	OTHER
 peaprokurör	127	OTHER
 hommiku	127	NOUN,OTHER	hommik
 oikumeenilise	127	OTHER	oikumeeniline
-stanbul	127	OTHER
 purjetamine	127	OTHER
 pillid	127	NOUN,OTHER	pill
 guerre	127	OTHER
@@ -23859,7 +23806,6 @@ mustrite	126	OTHER
 tööandjate	126	OTHER
 perioodidel	126	OTHER
 liidud	126	NOUN,OTHER	liit
-lvaro	126	OTHER
 volhovi	126	OTHER
 täitja	126	OTHER
 andestada	126	OTHER	andestama
@@ -24103,7 +24049,6 @@ virtuaalse	125	OTHER	virtuaalne
 paljunemise	125	OTHER
 sportima	125	OTHER
 võidumängus	125	OTHER
-ikta	125	OTHER
 loosimine	125	OTHER
 kliiniliste	125	OTHER	kliiniline
 pilvik	125	OTHER
@@ -24878,7 +24823,6 @@ asjaolule	120	OTHER
 planeedil	120	NOUN,OTHER	planeet
 väikesele	120	ADJECTIVE	väike
 sarawaki	120	OTHER
-ncipe	120	OTHER
 levitas	120	OTHER	levitama
 shanghais	120	OTHER
 pajusalu	120	OTHER
@@ -25181,7 +25125,6 @@ slaalom	118	OTHER
 asustab	118	VERB	asustama
 nikerdatud	118	OTHER
 rosin	118	NOUN,OTHER
-cdots	118	OTHER
 parameeter	118	NOUN,OTHER
 kubernerina	118	OTHER
 tarve	118	OTHER
@@ -25613,7 +25556,6 @@ täpsemad	116	OTHER	täpne
 isiklikuks	116	ADJECTIVE	isiklik
 hormooni	116	OTHER
 dek	116	OTHER
-bansk	116	OTHER
 luiz	116	OTHER
 skype	116	OTHER
 anorgaanilise	116	OTHER	anorgaaniline
@@ -25878,7 +25820,6 @@ leito	115	OTHER
 taul	115	OTHER
 erhard	115	OTHER
 näitlejaid	115	NOUN,OTHER	näitleja
-rmala	115	OTHER
 kolesterooli	115	OTHER
 algoritme	115	NOUN,OTHER	algoritm
 hauaplaat	115	OTHER
@@ -26152,7 +26093,6 @@ psühholoogilist	113	ADJECTIVE	psühholoogiline
 väljapaistva	113	OTHER	väljapaistev
 seitsmeaastase	113	OTHER
 tunnustama	113	VERB
-encyclop	113	OTHER
 liikmega	113	NOUN,OTHER	liige
 aul	113	NOUN,OTHER	au
 nara	113	OTHER
@@ -26307,7 +26247,6 @@ imelik	112	ADJECTIVE
 esmatrükk	112	OTHER
 osalusega	112	OTHER
 petter	112	OTHER
-rgen	112	OTHER
 kose-uuemõisa	112	OTHER
 symposium	112	OTHER
 läikiv	112	OTHER
@@ -26412,7 +26351,6 @@ freskod	112	OTHER
 korjus	112	PROPER_NOUN
 piia	112	PROPER_NOUN
 monarhide	112	OTHER
-phane	112	OTHER
 aparaat	112	NOUN,OTHER
 laiused	112	NOUN,OTHER	laius
 mürsku	112	NOUN,OTHER	mürsk
@@ -26751,7 +26689,6 @@ suurvee	110	OTHER
 tegutsevaid	110	OTHER
 kõrvemaa	110	OTHER
 aruanded	110	OTHER
-zolt	110	OTHER
 kemerovo	110	OTHER
 haridusteed	110	OTHER
 erakoolis	110	OTHER
@@ -26859,7 +26796,6 @@ stipendiaat	109	OTHER
 nahaga	109	NOUN,OTHER	nahk
 colonna	109	OTHER
 massimo	109	OTHER
-societ	109	OTHER
 areenil	109	OTHER
 saavutuseks	109	OTHER
 linnadele	109	NOUN,OTHER	linn
@@ -27099,7 +27035,6 @@ külmunud	108	OTHER
 ilmutuse	108	OTHER
 müüriga	108	NOUN,OTHER	müür
 otsustades	108	OTHER	otsustama
-re-lachaise	108	OTHER
 talitluse	108	OTHER
 puhkudel	108	OTHER
 tajutav	108	OTHER	tajuma
@@ -27223,7 +27158,6 @@ ettepanekuga	108	NOUN,OTHER	ettepanek
 kauplemise	108	OTHER
 hertsogile	108	NOUN,OTHER	hertsog
 esti	108	OTHER
-wojew	108	OTHER
 teadusest	108	NOUN,OTHER	teadus
 tulistamist	108	OTHER
 berberi	108	OTHER
@@ -27759,7 +27693,6 @@ aadressile	105	NOUN,OTHER	aadress
 lubatav	105	VERB	lubama
 maimets	105	OTHER
 sõjaväeteenistus	105	OTHER
-opold	105	OTHER
 pipi	105	OTHER
 haiglad	105	NOUN,OTHER	haigla
 jaanuariks	105	NOUN,OTHER	jaanuar
@@ -28053,7 +27986,6 @@ miljonist	104	OTHER	miljon
 saadikuna	104	NOUN,OTHER	saadik
 machiavelli	104	OTHER
 idapiiril	104	OTHER
-dztwo	104	OTHER
 sotsiaalses	104	ADJECTIVE	sotsiaalne
 võimsaim	104	NOUN,OTHER	võima
 tulek	104	NOUN,OTHER
@@ -28084,7 +28016,6 @@ lviv	104	OTHER
 korraldajate	104	OTHER
 kasemets	104	OTHER
 mandrijää	104	OTHER
-honsh	104	OTHER
 koguja	104	OTHER
 dickinson	104	OTHER
 deemon	104	NOUN,OTHER
@@ -28189,7 +28120,6 @@ puuvilja	103	NOUN,OTHER	puuvili
 korv	103	NOUN,OTHER
 tajuvad	103	OTHER	tajuma
 geomeetrilised	103	OTHER	geomeetriline
-forall	103	OTHER
 graveeritud	103	OTHER
 elupuu	103	OTHER
 inkorporeerimata	103	OTHER
@@ -28262,7 +28192,6 @@ normaalseks	103	ADJECTIVE	normaalne
 tõendab	103	VERB	tõendama
 röntgenikiirguse	103	OTHER
 põhjavesi	103	OTHER
-vladim	103	OTHER
 bystrica	103	OTHER
 soovitati	103	VERB	soovitama
 carey	103	OTHER
@@ -29014,7 +28943,6 @@ helisignaali	100	OTHER
 prototüüpi	100	OTHER
 antenn	100	OTHER
 tundlikkuse	100	OTHER
-border-color	100	OTHER
 tarbivad	100	VERB	tarbima
 usaldusväärsust	100	OTHER
 loodest	100	NOUN,OTHER	loode
@@ -29160,13 +29088,10 @@ munitsipaalpoliitik	100	OTHER
 produtsendina	100	OTHER
 välkmälu	100	OTHER
 priisle	100	OTHER
-border-width	100	OTHER
-border-style	100	OTHER
 transfermarkti	100	OTHER
 tunnel	100	NOUN,OTHER	tund
 kestva	99	OTHER	kestma
 durr	99	OTHER
-shkod	99	OTHER
 valitav	99	VERB	valima
 kartul	99	NOUN,OTHER
 aluspõhja	99	OTHER
@@ -29279,7 +29204,6 @@ tiitlimat	99	OTHER
 ystoki	99	OTHER
 hoonestatud	99	OTHER
 ehitusmaterjalid	99	OTHER
-djurg	99	OTHER
 margrete	99	OTHER
 ristmiku	99	NOUN,OTHER	ristmik
 preestrit	99	NOUN,OTHER	preester
@@ -29308,7 +29232,6 @@ eesnäärme	99	OTHER
 kogumikke	99	OTHER
 esseni	99	OTHER
 stardi	99	OTHER	startima
-marijampol	99	OTHER
 lochte	99	OTHER
 morgani	99	OTHER
 eriku	99	OTHER
@@ -29535,7 +29458,6 @@ muistsete	98	OTHER	muistne
 tulevasele	98	OTHER	tulevane
 roi	98	OTHER
 käsitlevate	98	OTHER
-zsef	98	OTHER
 keskusena	98	NOUN,OTHER	keskus
 versioonides	98	OTHER
 tütrepoeg	98	OTHER
@@ -29909,7 +29831,6 @@ zygaena	97	OTHER
 editore	97	OTHER
 magasini	97	OTHER
 lõpovetsi	97	OTHER
-glottolog	97	OTHER
 uses	97	NOUN,OTHER	usk
 teadlast	96	NOUN,OTHER	teadlane
 usaldusväärsuse	96	OTHER
@@ -30046,7 +29967,6 @@ mereväebaasi	96	OTHER
 richteri	96	OTHER
 guatemalas	96	OTHER
 kuuluvatel	96	OTHER
-guzm	96	OTHER
 palmeiras	96	OTHER
 kataloogis	96	NOUN,OTHER	kataloog
 liblikad	96	NOUN,OTHER	liblikas
@@ -30071,7 +29991,6 @@ maakivist	96	OTHER
 päringu	96	NOUN,OTHER	päring
 colias	96	OTHER
 ventilatsiooni	96	OTHER
-textbf	96	OTHER
 filmistuudiod	96	OTHER
 clausura	96	OTHER
 tehnikakandidaat	96	OTHER
@@ -30234,7 +30153,6 @@ botafogo	95	OTHER
 touri	95	OTHER
 võlausaldaja	95	OTHER
 atractus	95	OTHER
-veszpr	95	OTHER
 diplomilavastus	95	OTHER
 ühiselamu	95	OTHER
 kohtul	95	NOUN,OTHER	kohus
@@ -30654,7 +30572,6 @@ osavõtjate	94	OTHER
 taastub	94	OTHER	taastuma
 anumad	94	OTHER
 vaatamise	94	OTHER
-hokkaid	94	OTHER
 materjalides	94	OTHER
 kihiga	94	OTHER
 naiskoori	94	OTHER
@@ -31214,7 +31131,6 @@ konfiguratsiooni	92	OTHER
 maastikuarhitekt	92	OTHER
 väejuhatuse	92	OTHER
 olukorrad	92	NOUN,OTHER	olukord
-fense	92	OTHER
 komtuurkonna	92	OTHER
 gaase	92	NOUN,OTHER	gaas
 varje	92	NOUN,OTHER	vari
@@ -31751,7 +31667,6 @@ kint	90	OTHER
 pangast	90	NOUN,OTHER	pank
 peadirektoriks	90	OTHER
 piinamise	90	OTHER
-anov	90	OTHER
 kalns	90	OTHER
 logan	90	OTHER
 dokumentatsiooni	90	OTHER
@@ -31768,7 +31683,6 @@ mäluga	90	NOUN,OTHER	mälu
 läbipaistva	90	OTHER	läbipaistev
 reichenau	90	OTHER
 külanõukoguks	90	OTHER
-taurag	90	OTHER
 miriam	90	OTHER
 mõisasüdame	90	OTHER
 footonite	90	OTHER
@@ -32507,7 +32421,6 @@ muusikafestival	88	OTHER
 asehaldurkonna	88	OTHER
 corvus	88	OTHER
 päriliku	88	OTHER	pärilik
-ostr	88	OTHER
 kümnel	88	OTHER	kümme
 sõjaministri	88	OTHER
 antiochos	88	OTHER
@@ -33512,7 +33425,6 @@ valikturniiril	85	OTHER
 mls	85	OTHER
 kalsnava	85	OTHER
 internacionali	85	OTHER
-vyso	85	OTHER
 kliiniliselt	85	OTHER	kliiniline
 mutatsiooni	85	OTHER
 trammipeatus	85	NOUN,OTHER
@@ -33827,7 +33739,6 @@ vürstiriiki	83	OTHER
 tübingen	83	OTHER
 ihre	83	OTHER
 õppeasutuses	83	OTHER
-awski	83	OTHER
 schumann	83	OTHER
 järjepidev	83	OTHER
 karikasari	83	OTHER
@@ -33850,7 +33761,6 @@ maddalena	83	OTHER
 liberaalsete	83	OTHER	liberaalne
 haiglast	83	NOUN,OTHER	haigla
 võõrast	83	NOUN,ADJECTIVE	võõras
-jagie	83	OTHER
 tundide	83	NOUN,OTHER	tund
 veepinna	83	OTHER
 tegevustega	83	NOUN,OTHER	tegevus
@@ -33923,7 +33833,6 @@ stael	83	OTHER
 metsavahi	83	OTHER
 projektidega	83	NOUN,OTHER	projekt
 avamängus	83	NOUN,OTHER	avamäng
-ndido	83	OTHER
 ukalnsi	83	OTHER
 ahistamise	83	OTHER
 vedelikuga	83	NOUN,OTHER	vedelik
@@ -34156,7 +34065,6 @@ silo	83	OTHER
 esmaesitajad	83	OTHER
 kekkose	83	OTHER
 tän	83	OTHER
-eliteprospects	83	OTHER
 sirgem	83	ADJECTIVE	sirge
 jõgedest	82	NOUN,OTHER	jõgi
 usklik	82	NOUN,ADJECTIVE
@@ -34218,7 +34126,6 @@ idega	82	OTHER
 cal	82	OTHER
 löövi	82	OTHER
 cear	82	OTHER
-czi	82	OTHER
 peatükid	82	OTHER
 kartma	82	VERB
 ärkamisaja	82	OTHER
@@ -34571,7 +34478,6 @@ kaubamärkide	82	NOUN,OTHER	kaubamärk
 väljaandena	82	OTHER
 isiksushäire	82	OTHER
 eestiiva	82	OTHER
-basketball-reference	82	OTHER
 agp	82	OTHER
 seondumine	82	OTHER
 iais	82	OTHER
@@ -34961,7 +34867,6 @@ pigmenti	80	OTHER
 teivashüppes	80	OTHER
 hävimise	80	OTHER
 äravoolu	80	OTHER
-tefan	80	OTHER
 raidna	80	OTHER
 kõrvaltoimeid	80	OTHER
 ümbruskonda	80	OTHER
@@ -35310,7 +35215,6 @@ reaktsiooniga	79	NOUN,OTHER	reaktsioon
 juudamaa	79	OTHER
 vaestele	79	ADJECTIVE	vaene
 medicina	79	OTHER
-usayn	79	OTHER
 iirimaalt	79	OTHER
 mango	79	OTHER
 klassifitseerida	79	OTHER
@@ -35430,8 +35334,6 @@ plater	79	OTHER
 claptoni	79	OTHER
 rittergüter	79	OTHER
 teatrinäitlejad	79	OTHER
-borsod-aba	79	OTHER
-j-zempl	79	OTHER
 lehtsammalde	79	OTHER
 taimkate	79	OTHER
 orgudes	79	NOUN,OTHER	org
@@ -35469,7 +35371,6 @@ hoolitsevad	79	OTHER	hoolitsema
 toimetasid	79	VERB	toimetama
 lendava	79	OTHER	lendama
 ruumiga	79	NOUN,OTHER	ruum
-poincar	79	OTHER
 isad	79	NOUN,OTHER	isa
 neu	79	OTHER
 taganenud	79	OTHER	taganema
@@ -35607,7 +35508,6 @@ linnahalli	79	OTHER
 sancho	79	OTHER
 makett	79	OTHER
 paigaldas	79	OTHER	paigaldama
-medell	79	OTHER
 bürood	79	NOUN,OTHER	büroo
 kataris	79	OTHER
 doha	79	OTHER
@@ -35882,7 +35782,6 @@ heliga	78	NOUN,OTHER	heli
 mängijatest	78	OTHER
 operatsioonisüsteemiga	78	OTHER
 situatsioon	78	NOUN,OTHER
-ukmerg	78	OTHER
 konteinerid	78	OTHER
 interjööris	78	OTHER
 markovi	78	OTHER
@@ -36260,7 +36159,6 @@ petroloogia	77	OTHER
 bogot	77	OTHER
 ernigivi	77	OTHER
 rostislav	77	OTHER
-goire	77	OTHER
 lakk	77	OTHER
 kattes	77	NOUN,OTHER	kate
 engels	77	OTHER
@@ -36761,7 +36659,6 @@ tervena	76	ADJECTIVE	terve
 võimaldati	76	OTHER	võimaldama
 norsk	76	OTHER
 väetiste	76	NOUN,OTHER	väetis
-nsson	76	OTHER
 mahult	76	NOUN,OTHER	maht
 kips	76	NOUN,OTHER
 eskadrill	76	OTHER
@@ -37246,7 +37143,6 @@ vulkaanide	74	NOUN,OTHER	vulkaan
 peni	74	OTHER
 teaduslikule	74	OTHER	teaduslik
 morte	74	OTHER
-rrez	74	OTHER
 sõdinud	74	OTHER	sõdima
 tiivaga	74	OTHER
 moondunud	74	OTHER
@@ -37337,7 +37233,6 @@ audova	74	OTHER
 spordiühingu	74	OTHER
 klaveriõpetaja	74	OTHER
 märja	74	ADJECTIVE	märg
-beyonc	74	OTHER
 adamson-ericu	74	OTHER
 katy	74	OTHER
 takistusjooksus	74	OTHER
@@ -37555,13 +37450,11 @@ sotsiaaldemokraatia	74	NOUN,OTHER
 platsenta	74	OTHER
 kasulikkus	74	OTHER
 metsakalmistu	74	OTHER
-qquad	74	OTHER
 fraktsioonist	74	OTHER
 rumeenlased	74	OTHER
 põhja-pohjanmaa	74	OTHER
 spordist	74	NOUN,OTHER	sport
 mõõgad	74	NOUN,OTHER	mõõk
-plotdata	74	OTHER
 sealgi	74	OTHER
 popovi	74	OTHER
 lappeenranta	74	OTHER
@@ -37577,7 +37470,6 @@ nimiosas	74	OTHER
 coco	74	OTHER
 kuritarvitamises	74	OTHER
 reps	74	OTHER
-ceau	74	OTHER
 saanudki	74	OTHER
 vabatehnikasõidus	74	OTHER
 reagani	74	OTHER
@@ -37942,7 +37834,6 @@ teadvuses	73	NOUN,OTHER	teadvus
 ennustatud	73	OTHER	ennustama
 kommentaator	73	OTHER
 pikkadel	73	ADJECTIVE	pikk
-benhavn	73	OTHER
 tähelepanekuid	73	OTHER
 reetmise	73	OTHER
 kuulab	73	VERB	kuulama
@@ -38257,7 +38148,6 @@ sammuks	72	NOUN,OTHER	samm
 troopilised	72	OTHER	troopiline
 tiigrid	72	NOUN,OTHER	tiiger
 kõigilt	72	OTHER
-concepci	72	OTHER
 nõlv	72	NOUN,OTHER
 lõvid	72	NOUN,OTHER	lõvi
 halduskohus	72	OTHER
@@ -38378,9 +38268,7 @@ kahepoolse	72	OTHER	kahepoolne
 töökohal	72	OTHER
 psühholoogi	72	NOUN,OTHER	psühholoog
 toonases	72	OTHER	toonane
-arski	72	OTHER
 massiivsed	72	OTHER	massiivne
-bestanddeelnr	72	OTHER
 vanematelt	72	NOUN,OTHER	vana
 ginzburg	72	OTHER
 rahvapäraselt	72	OTHER	rahvapärane
@@ -38456,7 +38344,6 @@ puskar	72	NOUN,OTHER
 grafschaft	72	OTHER
 teadusartikli	72	OTHER
 hohenzollerni	72	OTHER
-superta	72	OTHER
 koondisedebüüdi	72	OTHER
 platvormide	72	OTHER
 tahvelarvuti	72	OTHER
@@ -39029,7 +38916,6 @@ kindlatel	71	ADJECTIVE	kindel
 väljaandele	71	OTHER
 markkrahvkonna	71	OTHER
 rästiku	71	NOUN,OTHER	rästik
-troph	71	OTHER
 slavia	71	OTHER
 firewire	71	OTHER
 ennsi	71	OTHER
@@ -39281,7 +39167,6 @@ väljaannetele	70	OTHER
 meistreid	70	NOUN,OTHER	meister
 georgetowni	70	OTHER
 nezh	70	OTHER
-forl	70	OTHER
 rahastuse	70	OTHER
 raudteetranspordi	70	OTHER
 osakonnaks	70	OTHER
@@ -39566,7 +39451,6 @@ suutlikkust	70	OTHER
 ugalased	70	OTHER
 kirikukihelkonna	70	OTHER
 ennustamiseks	70	OTHER
-rgensen	70	OTHER
 jeju	70	OTHER
 intressimäär	70	OTHER
 videomängu	70	OTHER
@@ -39962,7 +39846,6 @@ usundite	68	NOUN,OTHER	usund
 teaks	68	VERB	teadma
 analüüsist	68	NOUN,OTHER	analüüs
 õigustuse	68	OTHER
-yucat	68	OTHER
 toiduainetööstus	68	OTHER
 vihmametsades	68	NOUN,OTHER	vihmamets
 keskkonnaprobleemid	68	OTHER
@@ -40089,8 +39972,6 @@ progesterooni	68	OTHER
 reklaame	68	NOUN,OTHER	reklaam
 ehitistes	68	NOUN,OTHER	ehitis
 nsv-sse	68	OTHER
-imagesize	68	OTHER
-scalemajor	68	OTHER
 süstiku	68	OTHER
 huygens	68	OTHER
 tähestikulises	68	OTHER	tähestikuline
@@ -40106,7 +39987,6 @@ plastilisus	68	OTHER
 seljast	68	NOUN,OTHER	selg
 zs	68	OTHER
 palme	68	OTHER
-liyev	68	OTHER
 kaunda	68	OTHER
 pommiplahvatuses	68	OTHER
 gavriil	68	OTHER
@@ -40139,7 +40019,6 @@ patenteeritud	68	OTHER
 kinnipeetavad	68	OTHER
 cd-d	68	OTHER
 tõlkijate	68	OTHER
-polg	68	OTHER
 laulutekstide	68	OTHER
 rahvaliikumise	68	OTHER
 löökpillimängija	68	OTHER
@@ -40169,7 +40048,6 @@ kuldliiga	68	OTHER
 bombus	68	OTHER
 astmeliselt	68	OTHER	astmeline
 sipilä	68	OTHER
-kratochv	68	OTHER
 occidentalis	68	OTHER
 stseenis	68	OTHER
 lääne-soome	68	OTHER
@@ -40190,8 +40068,6 @@ rakkudesse	68	NOUN,OTHER	rakk
 tegevusvaldkonnad	68	OTHER
 liikursuurtükk	68	OTHER
 komendant	68	OTHER
-szabolcs-szatm	68	OTHER
-r-beregi	68	OTHER
 rtx	68	OTHER
 andmekaeve	68	OTHER
 singoni	68	OTHER
@@ -40370,8 +40246,6 @@ norrbotteni	68	OTHER
 mugavam	68	ADJECTIVE	mugav
 tasustatud	68	OTHER
 reageeri	68	OTHER	reageerima
-timeaxis	68	OTHER
-plotarea	68	OTHER
 ebaõnnestumise	68	OTHER
 faasist	68	OTHER
 kaalusid	68	NOUN,VERB	kaal
@@ -40714,7 +40588,6 @@ lõpmatuseni	67	OTHER
 käskinud	67	VERB	käskima
 kohana	67	NOUN,OTHER	koht
 sooritavad	67	OTHER	sooritama
-neuch	67	OTHER
 üritatud	67	VERB	üritama
 koostamises	67	OTHER
 lõpmatus	67	OTHER	lõpmatu
@@ -40789,7 +40662,6 @@ kliimale	66	OTHER
 tiranas	66	PROPER_NOUN
 puudujääk	66	OTHER
 haritav	66	VERB	harima
-asunci	66	OTHER
 vardapoolses	66	OTHER
 arendamises	66	OTHER
 kasutu	66	OTHER
@@ -40977,7 +40849,6 @@ elango	66	OTHER
 wacht	66	OTHER
 tagastamist	66	OTHER
 maamarssali	66	OTHER
-guimar	66	OTHER
 sotomayor	66	OTHER
 brändid	66	NOUN,OTHER	brändi
 prahasse	66	OTHER
@@ -41293,7 +41164,6 @@ laiaulatuslik	66	OTHER
 pankurid	66	NOUN,OTHER	pankur
 kesa	66	NOUN,OTHER
 demonstreerib	66	OTHER
-dateformat	66	OTHER
 rebas	66	OTHER
 helitehnika	66	OTHER
 intervallide	66	OTHER
@@ -41726,7 +41596,6 @@ greenwood	65	OTHER
 simona	65	OTHER
 wenden	65	OTHER
 aromaatne	65	OTHER
-biblioth	65	OTHER
 kõhualune	65	OTHER
 õisiku	65	OTHER
 mängijakarjääri	65	OTHER
@@ -41957,7 +41826,6 @@ sof	65	OTHER
 jüütimaa	65	OTHER
 nye	65	OTHER
 halveneb	65	OTHER	halvenema
-gaud	65	OTHER
 õpetlaste	65	OTHER
 toomise	65	OTHER
 kaladele	65	NOUN,OTHER	kala
@@ -42069,7 +41937,6 @@ ilusam	65	ADJECTIVE	ilus
 enevskaja	65	OTHER
 karbid	65	NOUN,OTHER	karp
 vanja	65	OTHER
-traor	65	OTHER
 vallal	65	NOUN,OTHER	vald
 ülekuulamisel	65	OTHER
 töögrupi	65	OTHER
@@ -42176,7 +42043,6 @@ kohtuminister	64	OTHER
 marini	64	OTHER
 tod	64	OTHER
 valentino	64	OTHER
-rault	64	OTHER
 kirjanduslikud	64	OTHER	kirjanduslik
 voodoo	64	OTHER
 veterinaarmeditsiini	64	OTHER
@@ -42323,7 +42189,6 @@ mudelitele	64	OTHER
 indutseerib	64	OTHER
 operatsioonil	64	NOUN,OTHER	operatsioon
 võimest	64	NOUN,OTHER	võim
-yst	64	OTHER
 eriteadlane	64	OTHER
 maskott	64	OTHER
 zamek	64	OTHER
@@ -42437,7 +42302,6 @@ silmatorkav	64	OTHER
 as-is	64	OTHER
 vau	64	OTHER
 heraldikas	64	NOUN,OTHER	heraldika
-ddot	64	OTHER
 barcelonaga	64	OTHER
 nupu	64	NOUN,OTHER	nupp
 lisana	64	NOUN,OTHER	lisa
@@ -42613,7 +42477,6 @@ masinaga	63	NOUN,OTHER	masin
 kannatama	63	VERB
 urt	63	OTHER
 eespere	63	OTHER
-ichir	63	OTHER
 veebel	63	NOUN,OTHER
 debbie	63	OTHER
 kümnendal	63	ADJECTIVE	kümnes
@@ -42766,7 +42629,6 @@ randolph	63	OTHER
 ulm	63	OTHER
 mäeinsener	63	OTHER
 tuulest	63	NOUN,OTHER	tuul
-stutis	63	OTHER
 kaasmaalase	63	OTHER
 rotten	63	OTHER
 aage	63	OTHER
@@ -43482,7 +43344,6 @@ hion	62	OTHER
 alistuda	62	VERB	alistuma
 dolby	62	OTHER
 hilde	62	OTHER
-alav	62	OTHER
 marty	62	OTHER
 isikunäituse	62	OTHER
 karavan	62	OTHER
@@ -44347,7 +44208,6 @@ demokraatlikke	60	ADJECTIVE	demokraatlik
 arvukatest	60	ADJECTIVE	arvukas
 rööpad	60	NOUN,OTHER	rööbas
 personaalunioon	60	OTHER
-erif	60	OTHER
 sõdida	60	OTHER	sõdima
 chiara	60	OTHER
 kindlusega	60	NOUN,OTHER	kindlus
@@ -44480,7 +44340,6 @@ pidude	60	NOUN,OTHER	pidu
 reguleeriv	60	OTHER	reguleerima
 radi	60	OTHER
 fassaadid	60	OTHER
-rdens	60	OTHER
 paksused	60	OTHER	paksune
 pileteid	60	NOUN,OTHER	pilet
 rec	60	OTHER
@@ -44772,7 +44631,6 @@ kait	60	OTHER
 ojaveer	60	OTHER
 jahindus	60	OTHER
 tartes	60	OTHER
-franche-comt	60	OTHER
 galiitsias	60	OTHER
 vahetamiseks	60	OTHER
 jooniseid	60	OTHER
@@ -44855,7 +44713,6 @@ paigutamise	60	OTHER
 avaldamisega	60	OTHER
 lõuna-sudaanis	60	OTHER
 volo	60	OTHER
-le-de-france	60	OTHER
 grünwaldi	60	OTHER
 schlippenbachi	60	OTHER
 inspiratsioon	60	OTHER
@@ -45275,7 +45132,6 @@ raskekaalu	59	OTHER
 uuringutel	59	OTHER
 kõrglahutusega	59	OTHER
 sacra	59	OTHER
-lisabeth	59	OTHER
 lainjas	59	OTHER
 muinasasula	59	OTHER
 onion	59	OTHER
@@ -45319,7 +45175,6 @@ kahjutasu	59	OTHER
 rios	59	OTHER
 tarvi	59	PROPER_NOUN
 smi	59	OTHER
-elezn	59	OTHER
 kirpu	59	NOUN,OTHER	kirp
 sporditeadlane	59	OTHER
 clancy	59	OTHER
@@ -45947,7 +45802,6 @@ kahhethi	58	OTHER
 sümbolitega	58	OTHER
 kubismi	58	NOUN,OTHER	kubism
 süüdimõistetud	58	OTHER
-alfr	58	OTHER
 clint	58	OTHER
 paganini	58	OTHER
 saarsalu	58	OTHER
@@ -46255,7 +46109,6 @@ koon	57	NOUN,OTHER
 mato	57	OTHER
 kilvet	57	OTHER
 kaastöölised	57	OTHER
-saint-exup	57	OTHER
 toikka	57	OTHER
 nõlvade	57	NOUN,OTHER	nõlv
 tolleaegset	57	OTHER	tolleaegne
@@ -47836,7 +47689,6 @@ puutetundlik	56	OTHER
 võlgniku	56	OTHER
 videosignaali	56	OTHER
 maideni	56	NOUN,OTHER	mai
-saint-l	56	OTHER
 vana-mustamäe	56	OTHER
 testaator	56	OTHER
 koreograafiakooli	56	OTHER
@@ -48393,7 +48245,6 @@ bibliofiil	54	OTHER
 kuhjumine	54	NOUN,OTHER
 korraldamisest	54	OTHER
 soovituse	54	OTHER
-phine	54	OTHER
 donatello	54	OTHER
 isendile	54	OTHER
 huvitama	54	VERB
@@ -48655,7 +48506,6 @@ formeerimine	54	OTHER
 indeksiga	54	OTHER
 adaptatsioon	54	OTHER
 järje	54	NOUN,OTHER	järg
-ndby	54	OTHER
 põhimeeskonda	54	OTHER
 terevisioon	54	OTHER
 aarhusi	54	OTHER
@@ -49241,7 +49091,6 @@ viiendana	53	ADJECTIVE	viies
 veneetsiaga	53	OTHER
 osava	53	OTHER	osav
 küljega	53	NOUN,OTHER	külg
-esth	53	OTHER
 võitjaid	53	NOUN,OTHER	võitja
 evardnadze	53	OTHER
 bae	53	OTHER
@@ -50648,7 +50497,6 @@ külalislektor	52	OTHER
 ekstrakti	52	OTHER
 veterinaariateaduskonna	52	OTHER
 alaühik	52	OTHER
-researchgate	52	OTHER
 registreerimisnumber	52	OTHER
 manipuleerimise	52	OTHER
 vanemassistent	52	OTHER
@@ -50661,7 +50509,6 @@ polizei	52	OTHER
 visualiseerimise	52	OTHER
 bioloogiakandidaat	52	OTHER
 database-s	52	OTHER
-ferencv	52	OTHER
 bussipeatusi	52	NOUN,OTHER	bussipeatus
 helveskaalus	52	OTHER
 sous-prefecture	52	OTHER
@@ -50900,7 +50747,6 @@ osprey	51	OTHER
 staarostkonna	51	OTHER
 andropov	51	OTHER
 dolgoruki	51	OTHER
-zamo	51	OTHER
 krosno	51	OTHER
 lobat	51	OTHER
 laila	51	OTHER
@@ -50931,7 +50777,6 @@ foiniiklased	51	OTHER
 emakakaela	51	OTHER
 lõuna-pohjanmaa	51	OTHER
 damian	51	OTHER
-barset	51	OTHER
 mccoy	51	OTHER
 ammoniaaki	51	OTHER
 tuletati	51	VERB	tuletama
@@ -50997,7 +50842,6 @@ võimega	51	OTHER
 röövikuid	51	NOUN,OTHER	röövik
 lovell	51	OTHER
 kaelakee	51	NOUN,OTHER
-shinz	51	OTHER
 siirdamine	51	OTHER
 kimmo	51	OTHER
 laskmiseks	51	OTHER
@@ -51580,7 +51424,6 @@ koi	51	NOUN,OTHER
 korgi	51	OTHER
 diospyros	51	OTHER
 laohoone	51	OTHER
-sighi	51	OTHER
 tundmata	51	VERB	tundma
 ladinlaste	51	OTHER
 emaplaadil	51	NOUN,OTHER	emaplaat
@@ -51622,7 +51465,6 @@ hiroshimas	51	OTHER
 sooloalbumi	51	OTHER
 buchhandlung	51	OTHER
 teadusagentuuri	51	OTHER
-sports-reference	51	OTHER
 puravikulaadsete	51	OTHER
 pakkimise	51	OTHER
 adapter	51	NOUN,OTHER
@@ -51701,7 +51543,6 @@ hõivates	50	OTHER	hõivama
 suunasid	50	VERB	suunama
 astuti	50	VERB	astuma
 erkesside	50	OTHER
-ncia	50	OTHER
 üldisemas	50	OTHER	üldine
 vähemaks	50	OTHER	vähem
 sarvede	50	NOUN,OTHER	sarv
@@ -52059,7 +51900,6 @@ celeron	50	OTHER
 järgnevaid	50	OTHER	järgnema
 majaks	50	NOUN,OTHER	maja
 kohvikute	50	NOUN,OTHER	kohvik
-kesfeh	50	OTHER
 veniz	50	OTHER
 kremsi	50	OTHER
 eriefektide	50	OTHER
@@ -52081,7 +51921,6 @@ tehnoloogilist	50	ADJECTIVE	tehnoloogiline
 kahetsuse	50	OTHER
 operatsioonist	50	NOUN,OTHER	operatsioon
 brca	50	OTHER
-grundz	50	OTHER
 riigivolikogusse	50	OTHER
 krement	50	OTHER
 tüdrukust	50	NOUN,OTHER	tüdruk
@@ -52336,7 +52175,6 @@ teoloogide	50	OTHER
 unistuse	50	NOUN,OTHER	unistus
 ameeriklasest	50	NOUN,OTHER	ameeriklane
 evangelista	50	OTHER
-angoul	50	OTHER
 võidukalt	50	OTHER	võidukas
 prahast	50	OTHER
 kulmineerusid	50	OTHER
@@ -52413,7 +52251,6 @@ elektrokeemia	50	OTHER
 õigusaktidest	50	OTHER
 toimest	50	NOUN,OTHER	toime
 sulgemisega	50	OTHER
-doln	50	OTHER
 ettevalmistamist	50	OTHER
 sarjade	50	OTHER
 avastamata	50	VERB	avastama
@@ -52637,7 +52474,6 @@ automatiseerimine	50	OTHER
 samaaegset	50	OTHER	samaaegne
 arendajaid	50	NOUN,OTHER	arendaja
 kontiolahtis	50	OTHER
-tropole	50	OTHER
 uustulnuka	50	OTHER
 üleliidulistel	50	OTHER	üleliiduline
 kohtult	50	NOUN,OTHER	kohus
@@ -52656,7 +52492,6 @@ jazzkaar	50	OTHER
 ribalaiust	50	OTHER
 tpi-s	50	OTHER
 töövisiidil	50	OTHER
-ovice	50	OTHER
 viljandi-pärnu	50	OTHER
 tööjõureservide	50	OTHER
 tankil	50	OTHER
@@ -52702,7 +52537,6 @@ talumaja	49	OTHER
 klassitsism	49	OTHER
 yokohama	49	OTHER
 struktuuridega	49	NOUN,OTHER	struktuur
-gjirokast	49	OTHER
 kasukas	49	NOUN,OTHER
 kaaludes	49	NOUN,OTHER	kaal
 aktide	49	NOUN,OTHER	akt
@@ -53105,7 +52939,6 @@ kaheksandaks	49	ADJECTIVE	kaheksas
 bondarenko	49	OTHER
 lillak	49	OTHER
 morosini	49	OTHER
-ffdab	49	OTHER
 turulinn	49	OTHER
 squamata	49	OTHER
 satakunta	49	OTHER
@@ -53579,7 +53412,6 @@ tüvirakke	48	OTHER
 ivica	48	OTHER
 mära	48	NOUN,OTHER
 kordon	48	OTHER
-font-size	48	OTHER
 kopsudesse	48	NOUN,OTHER	kops
 eesmise	48	OTHER	eesmine
 neljadel	48	OTHER	neli
@@ -53613,7 +53445,6 @@ py	48	OTHER
 saepuru	48	OTHER
 nahkehistöö	48	OTHER
 puget	48	OTHER
-evar	48	OTHER
 madalalt	48	ADJECTIVE	madal
 keskvangla	48	OTHER
 kaevanud	48	VERB	kaebama
@@ -53712,7 +53543,6 @@ ziemeri	48	OTHER
 majani	48	NOUN,OTHER	maja
 omx	48	OTHER
 orumägi	48	OTHER
-brankovi	48	OTHER
 kinecti	48	OTHER
 djd	48	OTHER
 haigurlaste	48	OTHER
@@ -54097,7 +53927,6 @@ enneaegse	48	NOUN,ADJECTIVE	enneaegne
 yukio	48	OTHER
 kreitzberg	48	OTHER
 koomiksite	48	OTHER
-rndalen	48	OTHER
 lamar	48	OTHER
 vaenulikult	48	OTHER	vaenulik
 huku	48	NOUN,VERB	hukk
@@ -54149,7 +53978,6 @@ stani	48	OTHER
 stackelbergile	48	OTHER
 gavroche	48	OTHER
 saasteained	48	OTHER
-bernab	48	OTHER
 jarkko	48	OTHER
 salva	48	OTHER
 szolkowy	48	OTHER
@@ -54209,7 +54037,6 @@ tantsukunsti	48	OTHER
 meesartist	48	OTHER
 kindlustusselts	48	OTHER
 finaalseerias	48	OTHER
-cateau-cambr	48	OTHER
 rogeri	48	OTHER
 piirikaitse	48	OTHER
 koorijuhtide	48	OTHER
@@ -54224,7 +54051,6 @@ associationi	48	OTHER
 nelgi	48	NOUN,OTHER	nelk
 sensoreid	48	OTHER
 päkapikkude	48	OTHER
-ifeq	48	OTHER
 muusikamuuseumi	48	OTHER
 labi	48	OTHER
 jalgpalliliigad	48	OTHER
@@ -54407,7 +54233,6 @@ heliloojat	47	NOUN,OTHER	helilooja
 autoritelt	47	OTHER
 kaasaegsest	47	NOUN,OTHER	kaasaegne
 lehto	47	OTHER
-strau	47	OTHER
 zeps	47	OTHER
 ajust	47	NOUN,OTHER	aeg
 saakloomade	47	OTHER
@@ -54434,7 +54259,6 @@ trükikunsti	47	OTHER
 vulkaaniliste	47	OTHER	vulkaaniline
 kartulid	47	NOUN,OTHER	kartul
 jaamu	47	NOUN,OTHER	jaam
-upani	47	OTHER
 kirikuõpetajaks	47	OTHER
 teedest	47	NOUN,OTHER	tegema
 lendamine	47	OTHER
@@ -54502,7 +54326,6 @@ pikaajaliselt	47	OTHER	pikaajaline
 bipolaarse	47	OTHER	bipolaarne
 turbiin	47	OTHER
 kogemusel	47	NOUN,OTHER	kogemus
-halld	47	OTHER
 raudsaar	47	OTHER
 riigimehed	47	OTHER
 tituleeritud	47	OTHER
@@ -55757,7 +55580,6 @@ kuldplaadi	46	OTHER
 alandamine	46	OTHER
 valgejärv	46	OTHER
 rubene	46	OTHER
-ansk	46	OTHER
 kurvi	46	NOUN,OTHER	kurv
 geoloogilisi	46	OTHER	geoloogiline
 loc	46	OTHER
@@ -55785,7 +55607,6 @@ vh	46	OTHER
 messil	46	OTHER
 ostjad	46	OTHER
 õppustel	46	OTHER
-faberg	46	OTHER
 jefimov	46	OTHER
 apt	46	OTHER
 leninlik	46	OTHER
@@ -56130,7 +55951,6 @@ koguteoses	45	OTHER
 isikupärane	45	OTHER
 joanne	45	OTHER
 thaya	45	OTHER
-stochowa	45	OTHER
 munkadele	45	NOUN,OTHER	munk
 ülesehitamiseks	45	OTHER
 äranägemise	45	OTHER
@@ -56391,7 +56211,6 @@ elektromagnetilist	45	OTHER	elektromagnetiline
 leidmaks	45	VERB	leidma
 vääringus	45	OTHER
 pulsi	45	OTHER
-jean-l	45	OTHER
 notke	45	OTHER
 jääbki	45	OTHER
 bistram	45	OTHER
@@ -56408,7 +56227,6 @@ giai	45	OTHER
 vegetatiivne	45	OTHER
 belmonte	45	OTHER
 caeleb	45	OTHER
-horv	45	OTHER
 kyrie	45	OTHER
 jürlau	45	OTHER
 slott	45	OTHER
@@ -56502,7 +56320,6 @@ omskis	45	OTHER
 vickersi	45	OTHER
 parooli	45	NOUN,OTHER	parool
 ristikäik	45	OTHER
-regyh	45	OTHER
 kanye	45	OTHER
 roadster	45	OTHER
 independiente	45	OTHER
@@ -56511,7 +56328,6 @@ elektriajamite	45	OTHER
 lupe	45	OTHER
 vakuses	45	OTHER
 metsandusteaduskonna	45	OTHER
-otimes	45	OTHER
 maavallas	45	OTHER
 ozolmui	45	OTHER
 meriena	45	OTHER
@@ -56646,7 +56462,6 @@ joaquim	45	OTHER
 koloniaalvõimu	45	OTHER
 oraakel	45	OTHER
 kogesid	45	OTHER	kogema
-lazarevi	45	OTHER
 tiitliks	45	OTHER
 müütilised	45	OTHER	müütiline
 kuub	45	OTHER
@@ -57057,12 +56872,10 @@ väravatest	45	NOUN,OTHER	värav
 adjutandiks	45	OTHER
 lääne-preisimaa	45	OTHER
 fassaadiga	45	OTHER
-uhersk	45	OTHER
 pooluse	45	OTHER
 taira	45	OTHER
 karpi	45	NOUN,OTHER	karp
 lga	45	OTHER
-szyd	45	OTHER
 teleajakirjanikud	45	OTHER
 magazin	45	OTHER
 ogrest	45	OTHER
@@ -57625,7 +57438,6 @@ sideminister	44	OTHER
 merepääste	44	OTHER
 dara	44	OTHER
 ringjoon	44	OTHER
-kosteli	44	OTHER
 hüdrograafia	44	OTHER
 roosat	44	NOUN,ADJECTIVE	roosa
 kommunikatsioonis	44	OTHER
@@ -58252,7 +58064,6 @@ runaway	44	OTHER
 endrik	44	PROPER_NOUN
 gromõko	44	OTHER
 grzegorz	44	OTHER
-esterh	44	OTHER
 geodeetiliste	44	OTHER	geodeetiline
 klassikalistest	44	OTHER	klassikaline
 idu	44	NOUN,OTHER
@@ -58987,7 +58798,6 @@ palojärv	43	OTHER
 eiche	43	OTHER
 taevaskoda	43	OTHER
 glasenapp	43	OTHER
-ensk	43	OTHER
 kalat	43	OTHER
 täievoliliseks	43	OTHER	täievoliline
 saatmisel	43	OTHER
@@ -59622,7 +59432,6 @@ thaksin	42	OTHER
 gotthardi	42	OTHER
 northwesterni	42	OTHER
 elt	42	OTHER
-zurbar	42	OTHER
 soomusrongil	42	OTHER
 kahtlustus	42	OTHER
 klesment	42	OTHER
@@ -60217,7 +60026,6 @@ täiustamise	42	OTHER
 relatiivne	42	OTHER
 doonaud	42	OTHER
 slovakkiast	42	OTHER
-rodn	42	OTHER
 lühikirjeldus	42	OTHER
 suvituskoht	42	OTHER
 rasside	42	OTHER
@@ -60303,7 +60111,6 @@ sünkroonitud	42	OTHER
 laiuv	42	OTHER
 laiast	42	NOUN,ADJECTIVE	laid
 ilmega	42	OTHER
-michoac	42	OTHER
 jäätmekäitlus	42	NOUN,OTHER
 päästjad	42	OTHER
 ponomarjov	42	OTHER
@@ -60318,7 +60125,6 @@ biron	42	OTHER
 johanseni	42	OTHER
 matkaraja	42	OTHER
 burchart	42	OTHER
-ovsk	42	OTHER
 nui	42	OTHER
 taimestikus	42	OTHER
 apartheidi	42	OTHER
@@ -60401,7 +60207,6 @@ veebilehelt	42	OTHER
 niinepuu	42	OTHER
 lahustid	42	OTHER
 asendamise	42	OTHER
-mathfrak	42	OTHER
 stiimuleid	42	OTHER
 siegfriedi	42	OTHER
 kalleid	42	NOUN,ADJECTIVE	kallis
@@ -60579,7 +60384,6 @@ elektrimasinate	42	OTHER
 lipuvardaga	42	OTHER
 veok	42	OTHER
 membraanide	42	OTHER
-cellpadding	42	OTHER
 asutamisaastaks	42	OTHER
 tappara	42	OTHER
 likvideeritava	42	OTHER
@@ -61030,7 +60834,6 @@ dubrovniki	41	OTHER
 isamaasõda	41	OTHER
 merelaevandus	41	OTHER
 esindajaga	41	NOUN,OTHER	esindaja
-algiris	41	OTHER
 korduma	41	OTHER
 järgitud	41	OTHER	järgima
 rani	41	OTHER
@@ -61278,7 +61081,6 @@ transpordiga	41	NOUN,OTHER	transport
 pastoraal	41	OTHER
 haigustekitaja	41	OTHER
 kita	41	OTHER
-ecki	41	OTHER
 teaduskraadi	41	OTHER
 zest	41	OTHER
 konsonanti	41	OTHER
@@ -61714,7 +61516,6 @@ kovalenko	40	OTHER
 virunga	40	OTHER
 imendumine	40	OTHER
 maagiliste	40	OTHER	maagiline
-ophile	40	OTHER
 ülekaaluga	40	OTHER
 väsimust	40	NOUN,OTHER	väsimus
 armia	40	OTHER
@@ -62009,7 +61810,6 @@ kasvupinnas	40	OTHER
 observatooriumid	40	NOUN,OTHER	observatoorium
 repinski	40	OTHER
 mackay	40	OTHER
-squez	40	OTHER
 survest	40	NOUN,OTHER	surve
 bilbaos	40	OTHER
 keeleõppe	40	NOUN,OTHER	keeleõpe
@@ -62396,7 +62196,6 @@ orinoco	40	OTHER
 eesosa	40	OTHER
 krüptis	40	OTHER
 fidei	40	OTHER
-mieczys	40	OTHER
 toetamaks	40	OTHER	toetama
 patareis	40	OTHER
 liigutus	40	NOUN,OTHER
@@ -62729,7 +62528,6 @@ predestinatsiooni	40	OTHER
 griffith-joyner	40	OTHER
 maki	40	OTHER
 ingebrigtsen	40	OTHER
-krej	40	OTHER
 moir	40	OTHER
 napa	40	OTHER
 heategevusliku	40	OTHER
@@ -63194,7 +62992,6 @@ linnukasvatuse	39	OTHER
 entsüklopeediad	39	NOUN,OTHER	entsüklopeedia
 kontrollist	39	OTHER
 pruti	39	OTHER
-rden	39	OTHER
 allasurutud	39	OTHER
 katalüüsivad	39	OTHER
 vabaenergia	39	OTHER
@@ -63373,7 +63170,6 @@ edenemine	39	OTHER
 ajendasid	39	OTHER
 port-au-prince	39	OTHER
 vähestele	39	NOUN,OTHER	vähene
-ireann	39	OTHER
 nimetamisega	39	OTHER
 tizian	39	OTHER
 firenzest	39	OTHER
@@ -63531,7 +63327,6 @@ suhkrud	39	NOUN,OTHER	suhkur
 eliise	39	PROPER_NOUN
 iversen	39	OTHER
 mera	39	OTHER
-gnes	39	OTHER
 võistlevate	39	OTHER
 crawfordi	39	OTHER
 koostööleping	39	OTHER
@@ -63539,7 +63334,6 @@ bartholomew	39	OTHER
 vastastikmõjusid	39	OTHER
 paradiisilindlased	39	OTHER
 jablonec	39	OTHER
-alignbars	39	OTHER
 õuemarssal	39	OTHER
 titulaarne	39	OTHER
 kammerjunkur	39	OTHER
@@ -63676,7 +63470,6 @@ majand	39	OTHER
 taalasmaa	39	OTHER
 juniorsi	39	OTHER
 jackets	39	OTHER
-oplus	39	OTHER
 liiklussõlme	39	OTHER
 quattroporte	39	OTHER
 strykide	39	OTHER
@@ -63790,7 +63583,6 @@ bullettino	39	OTHER
 breve	39	OTHER
 vaevas	39	OTHER
 hellenismi	39	OTHER
-alcal	39	OTHER
 sachsen	39	OTHER
 ülendamine	39	OTHER
 monsi	39	OTHER
@@ -64048,7 +63840,6 @@ bara	39	OTHER
 silvet	39	OTHER
 projekteerimiseks	39	OTHER
 asevälisminister	39	OTHER
-mathsf	39	OTHER
 usn	39	OTHER
 valdkondadele	39	OTHER
 pes	39	OTHER
@@ -64073,7 +63864,6 @@ sõjatööstuse	39	OTHER
 rebekka	39	OTHER
 eelkäijat	39	OTHER
 semen	39	OTHER
-caball	39	OTHER
 usutunnistaja	39	OTHER
 läbivaid	39	OTHER
 hilinemise	39	OTHER
@@ -64122,11 +63912,9 @@ toorainest	39	OTHER
 ballon	39	OTHER
 huesca	39	OTHER
 kolonialismi	39	OTHER
-annob	39	OTHER
 ssi	39	OTHER
 maldonado	39	OTHER
 tupac	39	OTHER
-provence-alpes-c	39	OTHER
 organiseerinud	39	VERB	organiseerima
 indoneesiale	39	OTHER
 maria-kristiina	39	OTHER
@@ -64330,12 +64118,10 @@ pommitamises	39	OTHER
 emaplaadile	39	NOUN,OTHER	emaplaat
 matemaatikaprofessor	39	OTHER
 energiad	39	NOUN,OTHER	energia
-aspx	39	OTHER
 eljko	39	OTHER
 noortekoondise	39	OTHER
 veil	39	OTHER
 sisemeister	39	OTHER
-displaystyle	39	OTHER
 meuse	39	OTHER
 projektsioonid	39	OTHER
 silindrilised	39	OTHER	silindriline
@@ -64663,7 +64449,6 @@ uriin	38	OTHER
 märgistab	38	OTHER
 kuumaks	38	ADJECTIVE	kuum
 siseringi	38	OTHER
-rarr	38	OTHER
 suremise	38	OTHER
 pitseri	38	OTHER
 altair	38	OTHER
@@ -64703,7 +64488,6 @@ küülikud	38	NOUN,OTHER	küülik
 iraani-iraagi	38	OTHER
 tagatise	38	OTHER
 maksejõuetuse	38	OTHER
-sson	38	OTHER
 gurevit	38	OTHER
 hierarhiat	38	OTHER
 inimkaubanduse	38	NOUN,OTHER	inimkaubandus
@@ -64814,7 +64598,6 @@ tõendama	38	VERB
 mahathir	38	OTHER
 rahvaesindajate	38	OTHER
 fechner	38	OTHER
-odzimierz	38	OTHER
 rõiva	38	NOUN,OTHER	rõivas
 toksilisi	38	OTHER	toksiline
 andor	38	OTHER
@@ -64840,7 +64623,6 @@ tegigi	38	OTHER
 grammatilist	38	OTHER	grammatiline
 küsimustiku	38	OTHER
 tulnuks	38	VERB	tulema
-gridcolor	38	OTHER
 jintao	38	OTHER
 olemises	38	OTHER
 qs	38	OTHER
@@ -64911,7 +64693,6 @@ ponce	38	OTHER
 asutajateks	38	OTHER
 edela-aafrika	38	OTHER
 ettevaatlikud	38	ADJECTIVE	ettevaatlik
-ibr	38	OTHER
 valgevenet	38	OTHER
 trubetskoi	38	OTHER
 navahrudaki	38	OTHER
@@ -64955,7 +64736,6 @@ nanjingis	38	OTHER
 kergekaalu	38	OTHER
 sanderson	38	OTHER
 patoloog	38	OTHER
-paveli	38	OTHER
 nugade	38	NOUN,OTHER	nuga
 stallone	38	OTHER
 willigerode	38	OTHER
@@ -65138,7 +64918,6 @@ caerulea	38	OTHER
 rothko	38	OTHER
 eriotstarbelise	38	OTHER	eriotstarbeline
 immatrikuleerus	38	OTHER
-scriptstyle	38	OTHER
 puhkevad	38	VERB	puhkema
 küngast	38	NOUN,OTHER	küngas
 awis	38	OTHER
@@ -65252,7 +65031,6 @@ debüütalbumilt	38	OTHER
 andmeturbe	38	OTHER
 laskumisel	38	NOUN,OTHER	laskumine
 oneplus	38	OTHER
-lindb	38	OTHER
 tuletõrjedivisjoni	38	OTHER
 lehthelviksamblad	38	OTHER
 gpp	38	OTHER
@@ -65432,7 +65210,6 @@ tööstusharude	37	OTHER
 puudujäägid	37	OTHER
 kodukorra	37	OTHER
 vi-strauss	37	OTHER
-sescu	37	OTHER
 maagilisi	37	OTHER	maagiline
 õhutasid	37	OTHER
 armusuhe	37	OTHER
@@ -65632,7 +65409,6 @@ kohanemist	37	OTHER
 ratusz	37	OTHER
 rannaala	37	OTHER
 meediakajastus	37	OTHER
-niowiecki	37	OTHER
 tulekahjusid	37	NOUN,OTHER	tulekahju
 ülikiire	37	OTHER
 kantavad	37	OTHER
@@ -65651,7 +65427,6 @@ konfiskeerisid	37	OTHER
 teritunud	37	OTHER
 fossiilsete	37	OTHER	fossiilne
 õigustatult	37	OTHER
-ystok	37	OTHER
 heaoluriigi	37	OTHER
 investeerib	37	VERB	investeerima
 varek	37	OTHER
@@ -65798,7 +65573,6 @@ wuhani	37	OTHER
 kaaluva	37	OTHER
 spordilehe	37	OTHER
 henie	37	OTHER
-pusk	37	OTHER
 rannaniitude	37	OTHER
 heledaid	37	ADJECTIVE	hele
 korrapärased	37	OTHER	korrapärane
@@ -65850,7 +65624,6 @@ laskemoonaladu	37	OTHER
 plahvatanud	37	OTHER	plahvatama
 alam-burgundia	37	OTHER
 veesõiduk	37	OTHER
-batthy	37	OTHER
 matemaatikaõpetajana	37	NOUN,OTHER	matemaatikaõpetaja
 hüpoteesiga	37	OTHER
 arvutustes	37	OTHER
@@ -66128,7 +65901,6 @@ kolmandatele	37	ADJECTIVE	kolmas
 elmari	37	OTHER
 eurovisioonile	37	OTHER
 pmid	37	OTHER
-csongr	37	OTHER
 lühielulood	37	OTHER
 mikroskoopia	37	OTHER
 kohutavalt	37	OTHER	kohutav
@@ -66487,7 +66259,6 @@ todor	37	OTHER
 römmer	37	OTHER
 inertne	37	OTHER
 kõneldes	37	OTHER	kõnelema
-inowroc	37	OTHER
 õudne	37	ADJECTIVE
 tööstuslikus	37	OTHER	tööstuslik
 metseen	37	OTHER
@@ -66510,7 +66281,6 @@ asturias	37	OTHER
 johannesburgis	37	OTHER
 stadion	37	OTHER
 chong	37	OTHER
-piotrk	37	OTHER
 arvudes	37	NOUN,OTHER	arv
 päärt	37	OTHER
 magnetid	37	NOUN,OTHER	magnet
@@ -66671,7 +66441,6 @@ asulakohta	37	OTHER
 ristumiskohal	37	OTHER
 olulisima	37	OTHER	oluline
 viirmaa	37	PROPER_NOUN
-birut	37	OTHER
 vaimuhaigete	37	OTHER	vaimuhaige
 velde	37	OTHER
 lahinguis	37	NOUN,OTHER	lahing
@@ -67255,7 +67024,6 @@ aerzte	36	OTHER
 mecklenburgist	36	OTHER
 karusnaha	36	OTHER
 töölisperekonnas	36	OTHER
-leqslant	36	OTHER
 meediumi	36	OTHER
 sürrealism	36	OTHER
 fiore	36	OTHER
@@ -67478,7 +67246,6 @@ sulased	36	NOUN,OTHER	sulane
 ühtlustamine	36	OTHER
 edelanurgas	36	OTHER
 rumeenlaste	36	OTHER
-kesson	36	OTHER
 lähedasemad	36	OTHER
 ida-timor	36	PROPER_NOUN
 setud	36	NOUN,OTHER	setu
@@ -67725,11 +67492,9 @@ linavabriku	36	OTHER
 põle	36	VERB	põlema
 trevi	36	OTHER
 ipiku	36	OTHER
-przemys	36	OTHER
 bosonid	36	OTHER
 kaimo	36	PROPER_NOUN
 aunin	36	OTHER
-ystein	36	OTHER
 karelin	36	OTHER
 kasela	36	OTHER
 osamu	36	OTHER
@@ -67761,7 +67526,6 @@ staabirittmeister	36	OTHER
 ärkamist	36	OTHER
 norrköping	36	OTHER
 parimas	36	OTHER	hea
-browa	36	OTHER
 adrakohtunik	36	OTHER
 liideste	36	OTHER
 käitas	36	OTHER	käitama
@@ -67774,7 +67538,6 @@ liideseid	36	OTHER
 xinjiangis	36	OTHER
 pootsman	36	OTHER
 ehituslikult	36	OTHER	ehituslik
-rni	36	OTHER
 glendale	36	OTHER
 californiasse	36	OTHER
 jakuutias	36	OTHER
@@ -67903,7 +67666,6 @@ moos	36	NOUN,OTHER
 pilviku	36	OTHER
 bourgogne	36	OTHER
 kitarrimängu	36	OTHER
-ffff	36	OTHER
 võtte	36	NOUN,OTHER	võte
 vasaraheitjad	36	OTHER
 limoges	36	OTHER
@@ -67976,7 +67738,6 @@ markereid	36	OTHER
 masina-traktorijaamade	36	OTHER
 liigamänguga	36	OTHER
 voronoi	36	OTHER
-dfedfd	36	OTHER
 poliitikutele	36	NOUN,OTHER	poliitik
 kevadisel	36	OTHER	kevadine
 metssead	36	NOUN,OTHER	metssiga
@@ -68449,7 +68210,6 @@ eksklusiivse	36	OTHER	eksklusiivne
 karpide	36	NOUN,OTHER	karp
 lepingutes	36	NOUN,OTHER	leping
 cuenca	36	OTHER
-quez	36	OTHER
 prieto	36	OTHER
 adidas	36	OTHER
 reinist	36	OTHER
@@ -68465,7 +68225,6 @@ inglasest	36	NOUN,OTHER	inglane
 keelelisi	36	OTHER	keeleline
 teheran	36	OTHER
 looderinde	36	OTHER
-ar-riy	36	OTHER
 kordselt	36	OTHER	kordne
 legaliseeriti	36	OTHER
 veracruzi	36	OTHER
@@ -69186,7 +68945,6 @@ nibelungide	35	OTHER
 postuleerib	35	OTHER
 kellamees	35	OTHER
 sfinks	35	OTHER
-setminus	35	OTHER
 lineaaralgebra	35	OTHER
 willow	35	OTHER
 hoonestusest	35	OTHER
@@ -69549,7 +69307,6 @@ skaalaga	35	OTHER
 põhiprintsiibid	35	OTHER
 venelase	35	NOUN,OTHER	venelane
 prioriteediga	35	OTHER
-dfrac	35	OTHER
 kande	35	OTHER
 mereväge	35	NOUN,OTHER	merevägi
 uudsus	35	OTHER
@@ -70198,7 +69955,6 @@ valvet	34	NOUN,OTHER	valve
 viimsele	34	OTHER	viimne
 sakura	34	OTHER
 imperaatori	34	OTHER
-shint	34	OTHER
 taliolümpiamänge	34	OTHER
 õnnelikku	34	ADJECTIVE	õnnelik
 mänguselts	34	OTHER
@@ -70375,11 +70131,9 @@ meeskonnaks	34	NOUN,OTHER	meeskond
 padilla	34	OTHER
 valgetele	34	NOUN,ADJECTIVE	valge
 poitou	34	OTHER
-auvergne-rh	34	OTHER
 võistkonnast	34	OTHER
 kanadat	34	OTHER
 alassane	34	OTHER
-rold	34	OTHER
 piirikontroll	34	OTHER
 njassa	34	OTHER
 kommodoor	34	OTHER
@@ -70466,7 +70220,6 @@ vallandamist	34	OTHER
 tegeletud	34	OTHER	tegelema
 champ	34	OTHER
 jalgrattaid	34	NOUN,OTHER	jalgratas
-ricault	34	OTHER
 litograaf	34	OTHER
 teika	34	OTHER
 bronson	34	OTHER
@@ -70603,7 +70356,6 @@ soini	34	OTHER
 paisley	34	OTHER
 pello	34	OTHER
 reima	34	OTHER
-gyi	34	OTHER
 mälestusmärgiks	34	NOUN,OTHER	mälestusmärk
 hüüdlause	34	OTHER
 kvalifikatsioon-finaal	34	OTHER
@@ -70925,7 +70677,6 @@ millistest	34	OTHER
 alistair	34	OTHER
 avaldu	34	OTHER	avalduma
 sünkroonimine	34	OTHER
-awomir	34	OTHER
 sainte-genevi	34	OTHER
 tehnilisest	34	OTHER	tehniline
 arheoloogiamuuseumis	34	OTHER
@@ -70982,7 +70733,6 @@ gena	34	OTHER
 välimuses	34	NOUN,OTHER	välimus
 belgiale	34	OTHER
 vasakpoolset	34	OTHER	vasakpoolne
-volution	34	OTHER
 eigi	34	OTHER
 süvenesid	34	OTHER
 islamistid	34	OTHER
@@ -71311,7 +71061,6 @@ settimine	34	OTHER
 brzesko	34	OTHER
 cochrane	34	OTHER
 kirjandusfestival	34	OTHER
-hlberg	34	OTHER
 õnnitles	34	OTHER
 tunnetavad	34	OTHER	tunnetama
 pingereas	34	OTHER
@@ -71370,7 +71119,6 @@ peipsil	34	OTHER
 zadari	34	OTHER
 leviathan	34	OTHER
 tukums	34	OTHER
-kabpils	34	OTHER
 kabardi-balkaaria	34	OTHER
 kasaari	34	OTHER
 lamedate	34	ADJECTIVE	lame
@@ -71850,7 +71598,6 @@ biks	34	OTHER
 tõvrivi	34	OTHER
 roeselare	34	OTHER
 ozolnieki	34	OTHER
-cellspacing	34	OTHER
 perroonid	34	OTHER
 pci-x	34	OTHER
 yakuza	34	OTHER
@@ -72065,7 +71812,6 @@ kädva	33	OTHER
 lähkma	33	OTHER
 mereküla	33	OTHER
 nurtu	33	OTHER
-oiu	33	OTHER
 paasiku	33	OTHER
 soonpää	33	OTHER
 sopi	33	OTHER
@@ -72435,7 +72181,6 @@ hoolikat	33	OTHER	hoolikas
 detailidele	33	OTHER
 digikogus	33	OTHER
 dane	33	OTHER
-nguez	33	OTHER
 farc	33	OTHER
 gbagbo	33	OTHER
 keeras	33	VERB	keerama
@@ -72661,7 +72406,6 @@ doktoritöös	33	OTHER
 lihastes	33	NOUN,OTHER	lihas
 muldades	33	NOUN,OTHER	muld
 dissotsiatsioon	33	OTHER
-castr	33	OTHER
 saint-hilaire	33	OTHER
 amelung	33	OTHER
 varauusaegse	33	OTHER
@@ -72736,8 +72480,6 @@ spekuleeritud	33	OTHER
 debüütmängus	33	OTHER
 jumurda	33	OTHER
 sausn	33	OTHER
-kutn	33	OTHER
-zavou	33	OTHER
 sorteeritakse	33	OTHER
 masaryki	33	OTHER
 täisnurkne	33	OTHER
@@ -72746,7 +72488,6 @@ stare	33	OTHER
 limes	33	OTHER
 innere	33	OTHER
 kirsel	33	NOUN,OTHER	kirss
-grybauskait	33	OTHER
 ühtsete	33	OTHER	ühtne
 aastasadade	33	NOUN,OTHER	aastasada
 linnaplaanidel	33	OTHER
@@ -72916,7 +72657,6 @@ sondrio	33	OTHER
 daugmale	33	OTHER
 teenistusastmed	33	OTHER
 süntesaatori	33	OTHER
-propto	33	OTHER
 viinamarjadest	33	NOUN,OTHER	viinamari
 genealoogilises	33	OTHER
 perceptual	33	OTHER
@@ -72954,7 +72694,6 @@ fotokonkursi	33	OTHER
 füüsika-matemaatikadoktori	33	OTHER
 x-tee	33	OTHER
 papist	33	NOUN,OTHER	papp
-ehir	33	OTHER
 fosforüülimise	33	OTHER
 teplõki	33	OTHER
 barsty	33	OTHER
@@ -72963,7 +72702,6 @@ kazdanga	33	OTHER
 jampili	33	OTHER
 neunkircheni	33	OTHER
 remte	33	OTHER
-kecskem	33	OTHER
 d-graafika	33	OTHER
 relval	33	NOUN,OTHER	relv
 lightscribe	33	OTHER
@@ -73108,7 +72846,6 @@ kosmosejaam	33	OTHER
 tihedaks	33	ADJECTIVE	tihe
 disainimisel	33	OTHER
 troonipärijat	33	OTHER
-valpara	33	OTHER
 surnukehi	33	NOUN,OTHER	surnukeha
 õhkida	33	OTHER
 retaabel	33	OTHER
@@ -73394,7 +73131,6 @@ musso	33	OTHER
 panoraamvaade	33	OTHER
 panth	33	OTHER
 galton	33	OTHER
-ciuszko	33	OTHER
 pinnakatte	33	OTHER
 likvideerima	33	OTHER
 vana-sauga	33	OTHER
@@ -74787,7 +74523,6 @@ kultuuriauhind	32	OTHER
 väljaarendamine	32	OTHER
 inimsusvastased	32	OTHER	inimsusvastane
 vilejka	32	OTHER
-ovka	32	OTHER
 ajo	32	OTHER
 bayerische	32	OTHER
 keskmistatud	32	OTHER
@@ -74814,7 +74549,6 @@ sulami	32	OTHER
 nimekaim	32	NOUN,OTHER
 esitatavate	32	OTHER
 tagasisidega	32	OTHER
-mathit	32	OTHER
 vismuti	32	OTHER
 kvantitatiivseks	32	OTHER	kvantitatiivne
 grafeen	32	OTHER
@@ -75154,7 +74888,6 @@ jakko	32	OTHER
 mirna-de	32	OTHER
 mannlicher	32	OTHER
 duubelmeeskonnas	32	OTHER
-bbbbff	32	OTHER
 kosemkina	32	OTHER
 morgothi	32	OTHER
 frantsiisi	32	OTHER
@@ -75185,7 +74918,6 @@ karjatamise	31	OTHER
 mehelt	31	NOUN,OTHER	mees
 telerit	31	OTHER
 provintsina	31	OTHER
-lezh	31	OTHER
 männimetsad	31	OTHER
 saadikutest	31	NOUN,OTHER	saadik
 kodusõdade	31	NOUN,OTHER	kodusõda
@@ -75281,7 +75013,6 @@ fryderyk	31	OTHER
 reputatsiooni	31	OTHER
 süstemaatikas	31	OTHER
 ehhiga	31	OTHER
-odzko	31	OTHER
 gettieri	31	OTHER
 afrique	31	OTHER
 patronaa	31	OTHER
@@ -75622,7 +75353,6 @@ vigadele	31	NOUN,OTHER	viga
 laenanud	31	OTHER	laenama
 asüüli	31	OTHER
 schelling	31	OTHER
-ukanovi	31	OTHER
 valglas	31	OTHER
 süvendamine	31	OTHER
 võrdsustati	31	OTHER
@@ -75671,11 +75401,9 @@ iulia	31	OTHER
 õppurite	31	NOUN,OTHER	õppur
 hooajani	31	NOUN,OTHER	hooaeg
 kontserdile	31	NOUN,OTHER	kontsert
-longrightarrow	31	OTHER
 pangakonto	31	OTHER
 tihtilugu	31	OTHER
 analoogset	31	OTHER	analoogne
-varnothing	31	OTHER
 hulgaks	31	NOUN,OTHER	hulk
 vaadelnud	31	VERB	vaatlema
 teisendit	31	OTHER
@@ -75687,7 +75415,6 @@ diploidne	31	OTHER
 dobrud	31	OTHER
 antropoloogias	31	OTHER
 wittenbergis	31	OTHER
-visegr	31	OTHER
 sotsioloogilise	31	OTHER
 rahastama	31	VERB
 fyni	31	OTHER
@@ -76056,7 +75783,6 @@ alltoodud	31	OTHER
 vaheldumist	31	OTHER
 kivististe	31	NOUN,OTHER	kivistis
 couture	31	OTHER
-patr	31	OTHER
 hellner	31	OTHER
 kathrin	31	OTHER
 ingermann	31	OTHER
@@ -76126,7 +75852,6 @@ konstanz	31	OTHER
 niitjad	31	OTHER	niitjas
 bowli	31	OTHER
 seriesi	31	OTHER
-chenyi	31	OTHER
 eva-maria	31	OTHER
 boc	31	OTHER
 maro	31	OTHER
@@ -76693,7 +76418,6 @@ variserid	31	OTHER
 sissepääsuga	31	NOUN,OTHER	sissepääs
 lauluraamatu	31	OTHER
 piirijõgi	31	OTHER
-cuiab	31	OTHER
 dabikin	31	OTHER
 eure	31	OTHER
 nera	31	OTHER
@@ -76788,7 +76512,6 @@ musitseerinud	31	OTHER
 nmr	31	OTHER
 käitusid	31	VERB	käituma
 reservid	31	OTHER
-theguardian	31	OTHER
 põhja-norras	31	OTHER
 karakterit	31	OTHER
 põhja-norra	31	OTHER
@@ -76980,7 +76703,6 @@ patsiendiga	31	OTHER
 leedsis	31	OTHER
 bartosz	31	OTHER
 panov	31	OTHER
-ukasz	31	OTHER
 colchicus	31	OTHER
 katoliiklast	31	OTHER
 riigipöördekatses	31	OTHER
@@ -77058,7 +76780,6 @@ habermanni	31	OTHER
 suvekodu	31	OTHER
 kallaletung	31	OTHER
 vaprusega	31	OTHER
-skarsg	31	OTHER
 oprah	31	OTHER
 glaser	31	OTHER
 lekke	31	NOUN,OTHER	lekk
@@ -77124,7 +76845,6 @@ settekivim	31	OTHER
 vies	31	OTHER
 mineraalse	31	OTHER	mineraalne
 programmil	31	OTHER
-wdt	31	OTHER
 neuronitel	31	OTHER
 aluseliste	31	ADJECTIVE	aluseline
 sekretsioon	31	OTHER
@@ -77202,7 +76922,6 @@ anin	31	OTHER
 sampson	31	OTHER
 seppälä	31	OTHER
 yury	31	OTHER
-odarczyk	31	OTHER
 kindlustiste	31	OTHER
 orienteerumisföderatsioon	31	OTHER
 jälitamine	31	OTHER
@@ -77248,18 +76967,15 @@ partizan	31	OTHER
 trezeguet	31	OTHER
 tiesenhausenitele	31	OTHER
 ulrik	31	OTHER
-havl	31	OTHER
 võimendatakse	31	OTHER
 reinholdi	31	OTHER
 vitruviuse	31	OTHER
 apteekri	31	OTHER
 eriotstarbelisi	31	OTHER	eriotstarbeline
 suppi	31	NOUN,OTHER	supp
-leftrightarrow	31	OTHER
 järelevaataja	31	OTHER
 uusklassitsistliku	31	OTHER
 liba	31	OTHER
-davuto	31	OTHER
 maite	31	OTHER
 ülakorrusel	31	OTHER
 briljantidega	31	OTHER
@@ -77892,7 +77608,6 @@ eluloos	30	NOUN,OTHER	elulugu
 ristilöödud	30	OTHER
 jovan	30	OTHER
 asumaad	30	OTHER
-yaound	30	OTHER
 juliusz	30	OTHER
 tahku	30	NOUN,OTHER	tahk
 ajutisse	30	OTHER	ajutine
@@ -78230,7 +77945,6 @@ brachystegia	30	OTHER
 tulemuseta	30	NOUN,OTHER	tulemus
 emadepäeva	30	OTHER
 kärsna	30	OTHER
-msson	30	OTHER
 boleyn	30	OTHER
 kosmosekeskuses	30	OTHER
 maavanemaks	30	OTHER
@@ -78467,7 +78181,6 @@ teeke	30	OTHER
 konstantseks	30	OTHER	konstantne
 vabadusristiga	30	OTHER
 rakubioloog	30	OTHER
-purkyn	30	OTHER
 petersi	30	OTHER
 tulemustes	30	NOUN,OTHER	tulemus
 põsed	30	NOUN,OTHER	põsk
@@ -78499,8 +78212,6 @@ thira	30	OTHER
 mägironimine	30	OTHER
 fukuokas	30	OTHER
 kagoshima	30	OTHER
-vmatrix	30	OTHER
-vdots	30	OTHER
 mittelineaarsete	30	OTHER
 bitikiirus	30	OTHER
 sisalduvast	30	OTHER
@@ -78513,7 +78224,6 @@ sadovõi	30	OTHER
 utica	30	OTHER
 vundamentide	30	NOUN,OTHER	vundament
 järvesuu	30	OTHER
-ensee	30	OTHER
 koostisained	30	OTHER
 ekspeditsioonide	30	OTHER
 lehega	30	NOUN,OTHER	leht
@@ -78944,7 +78654,6 @@ presidentuur	30	OTHER
 konkurenti	30	OTHER
 sch	30	OTHER
 imola	30	OTHER
-eccl	30	OTHER
 münsteris	30	OTHER
 mazarin	30	OTHER
 peralta	30	OTHER
@@ -79291,7 +79000,6 @@ endistesse	30	ADJECTIVE	endine
 kaitseväelast	30	OTHER
 karabiin	30	OTHER
 idapiiriks	30	OTHER
-bokm	30	OTHER
 pertusa	30	OTHER
 praktikant	30	OTHER
 antibes	30	OTHER
@@ -79529,7 +79237,6 @@ nägemata	30	VERB	nägema
 leostunud	30	OTHER
 platoole	30	OTHER
 dubuffet	30	OTHER
-chlo	30	OTHER
 bukrejev	30	OTHER
 fangio	30	OTHER
 aivi	30	OTHER
@@ -79563,7 +79270,6 @@ koduväljakul	30	OTHER
 slash	30	OTHER
 naisseltsi	30	OTHER
 selos	30	OTHER
-ngeles	30	OTHER
 uvarov	30	OTHER
 rokklaulja	30	OTHER
 lõuna-inglismaal	30	OTHER
@@ -79735,7 +79441,6 @@ valime	30	VERB	valima
 ravimtaim	30	OTHER
 pnas	30	OTHER
 berglund	30	OTHER
-rgio	30	OTHER
 dietz	30	OTHER
 miho	30	OTHER
 devin	30	OTHER
@@ -79803,7 +79508,6 @@ radiatsioon	30	OTHER
 arvutusliku	30	OTHER	arvutuslik
 gell	30	OTHER
 popp	30	OTHER
-lcea	30	OTHER
 milorad	30	OTHER
 põhitähelepanu	30	OTHER
 sulasid	30	NOUN,VERB,ADJECTIVE	sulama
@@ -79998,7 +79702,6 @@ hardstyle	30	OTHER
 kuldbulla	30	OTHER
 kajutid	30	OTHER
 tundega	30	NOUN,OTHER	tunne
-racib	30	OTHER
 maadelnud	30	NOUN,OTHER	maadlema
 airbaltic	30	OTHER
 assa	30	OTHER
@@ -80019,7 +79722,6 @@ loenduri	30	OTHER
 tumehallid	30	OTHER
 suguiha	30	OTHER
 peptiide	30	OTHER
-albarrac	30	OTHER
 orkestrant	30	OTHER
 neurootilisus	30	OTHER
 maadlustreenerid	30	OTHER
@@ -80898,7 +80600,6 @@ kukutamiseni	29	OTHER
 lääne-balkani	29	OTHER
 nõudmisega	29	OTHER
 lõhenemist	29	OTHER
-communaut	29	OTHER
 sihtkohtadesse	29	OTHER
 toiduvalmistamisel	29	OTHER
 kasai	29	OTHER
@@ -81047,7 +80748,6 @@ põuad	29	OTHER
 mitmekesisemaks	29	OTHER
 guomindangi	29	OTHER
 delfis	29	OTHER
-obrenovi	29	OTHER
 sverker	29	OTHER
 maximinus	29	OTHER
 töötlusi	29	OTHER
@@ -81156,7 +80856,6 @@ vabatahtlikega	29	NOUN,ADJECTIVE	vabatahtlik
 ümarat	29	ADJECTIVE	ümar
 yunnan	29	OTHER
 extremadura	29	OTHER
-alfv	29	OTHER
 boito	29	OTHER
 mikalojus	29	OTHER
 gibbons	29	OTHER
@@ -81242,7 +80941,6 @@ nuustaku	29	OTHER
 sotsiaaldemokraatlikust	29	OTHER
 pooldava	29	OTHER
 ümbrik	29	NOUN,OTHER
-thius	29	OTHER
 laskudes	29	NOUN,OTHER	lask
 sõjamehi	29	OTHER
 teisitimõtlejate	29	OTHER	teisitimõtleja
@@ -81490,7 +81188,6 @@ kuuepäevase	29	OTHER
 audiencia	29	OTHER
 badajozi	29	OTHER
 jõgedele	29	NOUN,OTHER	jõgi
-santar	29	OTHER
 kairosse	29	PROPER_NOUN
 realismist	29	OTHER
 riigipiiride	29	OTHER
@@ -81590,7 +81287,6 @@ evaristo	29	OTHER
 keskvalimiskomisjoni	29	OTHER
 pardo	29	OTHER
 münsterbergi	29	OTHER
-lafur	29	OTHER
 briand	29	OTHER
 läbisõidul	29	OTHER
 lekkinud	29	OTHER	lekkima
@@ -81839,7 +81535,6 @@ pööretel	29	NOUN,OTHER	pööre
 ajam	29	OTHER
 kütuseelemendi	29	OTHER
 mererannikul	29	OTHER
-thorbj	29	OTHER
 över	29	OTHER
 negra	29	OTHER
 poistega	29	NOUN,OTHER	poiss
@@ -82079,7 +81774,6 @@ süseräniteedi	29	OTHER
 ingerisoomlast	29	OTHER
 lempaala	29	OTHER
 delli	29	OTHER
-trinit	29	OTHER
 arvamuslugusid	29	OTHER
 öiste	29	OTHER	öine
 kindlustamata	29	OTHER	kindlustama
@@ -83109,7 +82803,6 @@ puhastas	28	OTHER	puhastama
 indianas	28	OTHER
 vajutab	28	VERB	vajutama
 päikeseloojangul	28	OTHER
-phanie	28	OTHER
 ra-comique	28	OTHER
 pakutavat	28	VERB	pakkuma
 tühistanud	28	OTHER	tühistama
@@ -83693,7 +83386,6 @@ ipsberg	28	OTHER
 iaafi	28	OTHER
 raamatukogudest	28	NOUN,OTHER	raamatukogu
 dreyfus	28	OTHER
-rsted	28	OTHER
 giga	28	OTHER
 kohtunikule	28	OTHER
 staley	28	OTHER
@@ -83869,7 +83561,6 @@ anson	28	OTHER
 godwin	28	OTHER
 repnin	28	OTHER
 embrüoloog	28	OTHER
-drzej	28	OTHER
 kalduvuste	28	OTHER
 kiirustega	28	NOUN,OTHER	kiirus
 pingutada	28	OTHER	pingutama
@@ -83907,7 +83598,6 @@ mma	28	OTHER
 olea	28	OTHER
 ammann	28	OTHER
 avin	28	OTHER
-rton	28	OTHER
 fabia	28	OTHER
 hagel	28	OTHER
 ibragimov	28	OTHER
@@ -83953,7 +83643,6 @@ esikloomalised	28	OTHER
 melas	28	OTHER
 kääritamisel	28	OTHER
 proteiine	28	OTHER
-overrightarrow	28	OTHER
 sääliklased	28	OTHER
 hõlmine	28	OTHER
 kapsalaadsed	28	OTHER
@@ -83989,7 +83678,6 @@ samastamine	28	OTHER
 harjulaste	28	OTHER
 beauvais	28	OTHER
 centrali	28	OTHER
-timr	28	OTHER
 ümaraid	28	ADJECTIVE	ümar
 tarnimiseks	28	OTHER
 ärikooli	28	OTHER
@@ -84178,7 +83866,6 @@ acte	28	OTHER
 skies	28	OTHER
 suurgild	28	OTHER
 värbama	28	OTHER
-featurecollection	28	OTHER
 füüsikaõpetajana	28	OTHER
 talumuuseumi	28	OTHER
 põrandate	28	NOUN,OTHER	põrand
@@ -84704,7 +84391,6 @@ juurdlust	28	OTHER
 baruto	28	OTHER
 kultuuriruum	28	OTHER
 mälestuspäeval	28	OTHER
-wojty	28	OTHER
 põrandaaluses	28	OTHER	põrandaalune
 benelli	28	OTHER
 abidjanis	28	OTHER
@@ -84849,7 +84535,6 @@ kaitsevõimet	28	OTHER
 lennusalk	28	OTHER
 stereotüüpe	28	OTHER
 juurvilja	28	OTHER
-asbj	28	OTHER
 statoil	28	OTHER
 rootsi-norra	28	OTHER
 realistlikke	28	OTHER	realistlik
@@ -84954,7 +84639,6 @@ tööstuste	28	NOUN,OTHER	tööstus
 juhtorganiks	28	OTHER
 artaxerxes	28	OTHER
 tervishoiuorganisatsioonid	28	OTHER
-thelred	28	OTHER
 spordilehes	28	OTHER
 pogromm	28	OTHER
 amfetamiini	28	NOUN,OTHER	amfetamiin
@@ -84982,7 +84666,6 @@ kaunasesse	28	OTHER
 pagema	28	OTHER
 hakassi	28	OTHER
 allumast	28	OTHER	alluma
-insk	28	OTHER
 rööpnimi	28	OTHER
 beira	28	OTHER
 sõjaväelises	28	OTHER	sõjaväeline
@@ -85177,7 +84860,6 @@ valk-falk	28	OTHER
 autovaba	28	OTHER
 almod	28	OTHER
 baggo	28	OTHER
-ivkovi	28	OTHER
 ärilise	28	ADJECTIVE	äriline
 bibi	28	OTHER
 tonnine	28	OTHER
@@ -85375,7 +85057,6 @@ selevko	28	OTHER
 skar	28	OTHER
 süle	28	NOUN,OTHER	süli
 davide	28	OTHER
-kowski	28	OTHER
 hakim	28	OTHER
 eugeni	28	OTHER
 küünte	28	NOUN,OTHER	küüs
@@ -85431,7 +85112,6 @@ kaotuses	28	NOUN,OTHER	kaotus
 polaaraladel	28	OTHER
 perekonnalt	28	NOUN,OTHER	perekond
 kõrvalmõisa	28	OTHER
-hodon	28	OTHER
 sätetele	28	OTHER
 heinze	28	OTHER
 siem	28	OTHER
@@ -85443,7 +85123,6 @@ veebist	28	OTHER
 css-i	28	OTHER
 charlestoni	28	OTHER
 kiuru	28	NOUN,OTHER	kiur
-lyi	28	OTHER
 steinmeier	28	OTHER
 anne-mari	28	OTHER
 elumajaks	28	OTHER
@@ -85726,7 +85405,6 @@ ehitusaeg	28	OTHER
 administraatorid	28	OTHER
 soomusega	28	OTHER
 tankitõrjekompanii	28	OTHER
-vysok	28	OTHER
 carcharhinus	28	OTHER
 mobiilirakendus	28	OTHER
 norges	28	OTHER
@@ -87310,7 +86988,6 @@ olgina	27	OTHER
 kuhlbarsi	27	OTHER
 ringhäälingud	27	OTHER
 kõrgsagedusliku	27	OTHER
-dervi	27	OTHER
 jord	27	OTHER
 miron	27	OTHER
 autorist	27	OTHER
@@ -87338,7 +87015,6 @@ grossmann	27	OTHER
 jäähokiföderatsiooni	27	OTHER
 kuluvad	27	VERB	kuluma
 sukeldujad	27	OTHER
-tbol	27	OTHER
 brawn	27	OTHER
 kaitseministeeriumile	27	OTHER
 emory	27	OTHER
@@ -87483,7 +87159,6 @@ platsist	27	NOUN,OTHER	plats
 iwate	27	OTHER
 albioniga	27	OTHER
 vampiirid	27	NOUN,OTHER	vampiir
-owice	27	OTHER
 külastatavus	27	OTHER
 rychnov	27	OTHER
 peegeldava	27	OTHER
@@ -88082,7 +87757,6 @@ rufina	27	OTHER
 kirikuriiki	27	OTHER
 vaibunud	27	OTHER
 celio	27	OTHER
-teaux	27	OTHER
 gasparo	27	OTHER
 lorraini	27	OTHER
 ravennasse	27	OTHER
@@ -88122,7 +87796,6 @@ estravel	27	OTHER
 bruneis	27	OTHER
 põhja-borneo	27	OTHER
 tähelepanuväärsemad	27	OTHER	tähelepanuväärne
-rgovi	27	OTHER
 radikaaldemokraatlik	27	OTHER
 väheseks	27	NOUN,OTHER	vähene
 arusha	27	OTHER
@@ -88777,7 +88450,6 @@ teng	27	OTHER
 purilennuki	27	OTHER
 delon	27	OTHER
 caleb	27	OTHER
-ludv	27	OTHER
 redding	27	OTHER
 guanabara	27	OTHER
 pommirünnakute	27	OTHER
@@ -88805,7 +88477,6 @@ kangro-pool	27	OTHER
 vendadel	27	NOUN,OTHER	vend
 gallen-kallela	27	OTHER
 soomlasest	27	NOUN,OTHER	soomlane
-vojt	27	OTHER
 lentsius	27	OTHER
 tonne	27	NOUN,OTHER	tonn
 al-sabah	27	OTHER
@@ -88974,7 +88645,6 @@ holbein	27	OTHER
 pukits	27	OTHER
 ernobai	27	OTHER
 jutlustajana	27	OTHER
-saint-r	27	OTHER
 raudristiga	27	OTHER
 ehmatas	27	OTHER
 koondamiseks	27	OTHER
@@ -89002,12 +88672,10 @@ painduva	27	OTHER	painduv
 klaadi	27	OTHER
 hõimkonnast	27	NOUN,OTHER	hõimkond
 kõhunääre	27	NOUN,OTHER
-stberg	27	OTHER
 bonny	27	OTHER
 davõdov	27	OTHER
 abdoulaye	27	OTHER
 enok	27	OTHER
-lafsson	27	OTHER
 iniesta	27	OTHER
 artem	27	OTHER
 maatsoo	27	OTHER
@@ -89402,7 +89070,6 @@ võlurid	27	NOUN,OTHER	võlur
 childebert	27	OTHER
 duetis	27	OTHER
 töökeskkonnas	27	OTHER
-zdzis	27	OTHER
 vormiriietuse	27	OTHER
 podd	27	OTHER
 hooldamata	27	OTHER	hooldama
@@ -89466,7 +89133,6 @@ külalisesinejana	27	OTHER
 maude	27	OTHER
 ooperifestivalil	27	OTHER
 radziwillidele	27	OTHER
-bundesstra	27	OTHER
 magnetmomendid	27	OTHER
 materjalitehnoloogia	27	OTHER
 kolhoosil	27	OTHER
@@ -90765,7 +90431,6 @@ varrukatega	26	NOUN,OTHER	varrukas
 aknaavad	26	OTHER
 vaenupooled	26	OTHER
 siseruumide	26	OTHER
-beltr	26	OTHER
 inimtekkeline	26	OTHER
 oksiide	26	OTHER
 vihmade	26	NOUN,OTHER	vihm
@@ -90807,7 +90472,6 @@ militum	26	OTHER
 võimuhaaramise	26	OTHER
 keemiaõpetaja	26	OTHER
 norvik	26	OTHER
-tenochtitl	26	OTHER
 komandöride	26	OTHER
 olendina	26	NOUN,OTHER	olend
 ärgates	26	OTHER	ärkama
@@ -91261,7 +90925,6 @@ kellaaja	26	OTHER
 vastupanuarmee	26	OTHER
 archeologia	26	OTHER
 veneta	26	NOUN,OTHER	vene
-gyurcs	26	OTHER
 kaubast	26	NOUN,OTHER	kaup
 cleveron	26	OTHER
 candle	26	OTHER
@@ -91485,7 +91148,6 @@ taipamine	26	OTHER
 ühesuunalise	26	ADJECTIVE	ühesuunaline
 lisandi	26	OTHER
 osalause	26	OTHER
-dollfu	26	OTHER
 anete	26	PROPER_NOUN
 hasa	26	OTHER
 stepa	26	OTHER
@@ -91682,7 +91344,6 @@ haigele	26	ADJECTIVE	haige
 põiklik	26	OTHER
 saarm	26	OTHER
 slutsk	26	OTHER
-maracan	26	OTHER
 pöördega	26	NOUN,OTHER	pööre
 treenereid	26	OTHER
 mägironimise	26	OTHER
@@ -92236,7 +91897,6 @@ auhindadega	26	OTHER
 teedeehituse	26	OTHER
 strazde	26	OTHER
 gavieze	26	OTHER
-kaposv	26	OTHER
 nordhorn	26	OTHER
 pereliikmetele	26	OTHER
 veebipõhises	26	OTHER	veebipõhine
@@ -93262,7 +92922,6 @@ faktist	25	OTHER
 hargneva	25	OTHER
 rojalistid	25	OTHER
 vabadusvõitlust	25	OTHER
-phore	25	OTHER
 puutumatuna	25	OTHER	puutuma
 tiibetlased	25	OTHER
 guaranii	25	OTHER
@@ -94268,7 +93927,6 @@ pavol	25	OTHER
 jermaine	25	OTHER
 kipruto	25	OTHER
 kolo	25	OTHER
-konr	25	OTHER
 koskela	25	OTHER
 kromowidjojo	25	OTHER
 darko	25	OTHER
@@ -94276,10 +93934,8 @@ maaten	25	OTHER
 makar	25	OTHER
 michiko	25	OTHER
 mckeon	25	OTHER
-pavl	25	OTHER
 maari	25	OTHER
 mikaela	25	OTHER
-onard	25	OTHER
 zoova	25	OTHER
 glou	25	OTHER
 ueda	25	OTHER
@@ -94346,7 +94002,6 @@ johannile	25	OTHER
 fahrensbachi	25	OTHER
 robur	25	OTHER
 lice	25	OTHER
-vset	25	OTHER
 maratonijooksjad	25	OTHER
 veebipõhised	25	OTHER	veebipõhine
 andmevahetust	25	OTHER
@@ -94373,7 +94028,6 @@ paigana	25	NOUN,OTHER	paik
 sza	25	OTHER
 mühlberg	25	OTHER
 bachelet	25	OTHER
-nescu	25	OTHER
 maizi	25	OTHER
 mattarella	25	OTHER
 muscat	25	OTHER
@@ -94469,14 +94123,12 @@ pesades	25	NOUN,OTHER	pesa
 juhitavas	25	OTHER
 õilsa	25	OTHER	õilis
 eksitava	25	OTHER
-rothi	25	OTHER
 limericki	25	OTHER
 amfetamiin	25	NOUN,OTHER
 levimisel	25	OTHER
 magneetumus	25	OTHER
 tiantai	25	OTHER
 steroidid	25	OTHER
-ziers	25	OTHER
 latgalitest	25	OTHER
 karistusõiguses	25	OTHER
 kardinaldiakoniks	25	OTHER
@@ -94858,7 +94510,6 @@ koolitants	25	OTHER
 ktm	25	OTHER
 corinthiansega	25	OTHER
 lycoming	25	OTHER
-crici	25	OTHER
 likvideeritavast	25	OTHER
 ekkm	25	OTHER
 filiaalimaks	25	OTHER
@@ -95315,7 +94966,6 @@ maitsest	25	NOUN,OTHER	maitse
 kahtlased	25	OTHER	kahtlane
 cours	25	OTHER
 keskosaga	25	OTHER
-underbrace	25	OTHER
 jeesusesse	25	PROPER_NOUN
 jumalike	25	OTHER	jumalik
 põhimäärusega	25	OTHER
@@ -95464,7 +95114,6 @@ fatih	25	OTHER
 kolonialism	25	OTHER
 setsessioon	25	OTHER
 chos	25	OTHER
-warmi	25	OTHER
 kohupiim	25	OTHER
 laktaasi	25	OTHER
 rasvasisaldusega	25	OTHER
@@ -95593,7 +95242,6 @@ valuraha	25	OTHER
 vaart	25	OTHER
 uhl	25	OTHER
 krakatau	25	OTHER
-ssy	25	OTHER
 aldrich	25	OTHER
 blumenfeld	25	OTHER
 tunnistaks	25	VERB	tunnistama
@@ -95923,7 +95571,6 @@ temperatuuriskaala	25	OTHER
 püsivamad	25	OTHER	püsima
 taasavastas	25	OTHER
 versioonidele	25	OTHER
-lnot	25	OTHER
 leevendamise	25	OTHER
 ideoloogilisi	25	ADJECTIVE	ideoloogiline
 taluperemehe	25	OTHER
@@ -96117,7 +95764,6 @@ juventusega	25	OTHER
 nthi	25	OTHER
 taubega	25	OTHER
 eelpost	25	OTHER
-pelh	25	OTHER
 squid	25	OTHER
 komponendiga	25	OTHER
 baitkoodi	25	OTHER
@@ -96277,7 +95923,6 @@ sisalduma	25	OTHER
 sõnastike	25	NOUN,OTHER	sõnastik
 orienteerumiseks	25	OTHER
 nimilaul	25	OTHER
-puy-de-d	25	OTHER
 väljaselgitamisel	25	OTHER
 joobnud	25	OTHER
 laitus	25	OTHER
@@ -96357,7 +96002,6 @@ abistamisel	25	OTHER
 peppers	25	OTHER
 ecclesiastica	25	OTHER
 büsching	25	OTHER
-lyc	25	OTHER
 ristisõdijatest	25	OTHER
 arenguloos	25	OTHER
 dissonantsi	25	OTHER
@@ -96392,7 +96036,6 @@ osutatavate	25	OTHER
 aruandest	25	OTHER
 lif	25	OTHER
 pakkimist	25	OTHER
-dicis	25	OTHER
 sinnamaani	25	OTHER
 litaania	25	OTHER
 tootest	25	NOUN,OTHER	toode
@@ -96517,7 +96160,6 @@ mütsid	25	NOUN,OTHER	müts
 lamendunud	25	OTHER
 zia	25	OTHER
 er-i	25	OTHER
-dunajsk	25	OTHER
 masking	25	OTHER
 tummeltau	25	OTHER
 yokohamas	25	OTHER
@@ -96551,7 +96193,6 @@ galaktoosi	25	OTHER
 crying	25	OTHER
 vähendav	25	OTHER	vähendama
 filmikooli	25	OTHER
-wodzis	25	OTHER
 helisignaal	25	OTHER
 stereoheli	25	OTHER
 hinnaklassi	25	OTHER
@@ -96589,7 +96230,6 @@ bergide	25	OTHER
 ripats	25	OTHER
 smilersi	25	OTHER
 cabrio	25	OTHER
-nobelprize	25	OTHER
 donjon	25	OTHER
 interscope	25	OTHER
 omavalitsusse	25	OTHER
@@ -96645,7 +96285,6 @@ töötubade	25	OTHER
 d-printimise	25	OTHER
 turni	25	OTHER
 kasvujärgus	25	OTHER
-cgi-bin	25	OTHER
 kaubaaluse	25	OTHER
 terminalide	25	OTHER
 langebrauni	25	OTHER
@@ -97706,7 +97345,6 @@ jooksvat	24	VERB	jooksma
 stolõpini	24	OTHER
 lahvatas	24	OTHER
 viio	24	OTHER
-escriv	24	OTHER
 kloostritest	24	NOUN,OTHER	klooster
 malaariat	24	OTHER
 tseremooniameister	24	OTHER
@@ -97864,7 +97502,6 @@ tuulemaa	24	OTHER
 unistusi	24	NOUN,OTHER	unistus
 oktoobrile	24	NOUN,OTHER	oktoober
 muusikaajaloos	24	OTHER
-dezs	24	OTHER
 plahvatusliku	24	OTHER	plahvatuslik
 asjatundjaid	24	NOUN,OTHER	asjatundja
 jäädakse	24	VERB	jääma
@@ -97955,7 +97592,6 @@ kootakse	24	OTHER	kuduma
 muusikaks	24	NOUN,OTHER	muusika
 kastet	24	NOUN,OTHER	kaste
 praktiseeritud	24	OTHER	praktiseerima
-dhy	24	OTHER
 kangelastele	24	NOUN,OTHER	kangelane
 reidla	24	OTHER
 kaasamisele	24	OTHER
@@ -98324,7 +97960,6 @@ jakutsk	24	OTHER
 eboksarõ	24	OTHER
 vanalinnale	24	NOUN,OTHER	vanalinn
 hanka	24	OTHER
-rbaycan	24	OTHER
 kuubat	24	OTHER
 assooridel	24	OTHER
 carmona	24	OTHER
@@ -98479,7 +98114,6 @@ testamenditäitja	24	OTHER
 elundis	24	OTHER
 tsiteerimine	24	OTHER
 vaalalised	24	OTHER
-feij	24	OTHER
 yardi	24	OTHER
 napoleone	24	OTHER
 letizia	24	OTHER
@@ -98759,7 +98393,6 @@ cranston	24	OTHER
 cre	24	OTHER
 adzimir	24	OTHER
 fukuda	24	OTHER
-inovi	24	OTHER
 gerber	24	OTHER
 vadõm	24	OTHER
 ingram	24	OTHER
@@ -98849,7 +98482,6 @@ ingerimaale	24	OTHER
 superintendendiks	24	OTHER
 vastandamine	24	OTHER
 svat	24	OTHER
-karvin	24	OTHER
 tigray	24	OTHER
 kaastöötajate	24	OTHER
 inglispäraselt	24	OTHER	inglispärane
@@ -99260,7 +98892,6 @@ dicksoni	24	OTHER
 laboratoorsetes	24	OTHER	laboratoorne
 põletuste	24	OTHER
 iff	24	OTHER
-bouches-du-rh	24	OTHER
 czarny	24	OTHER
 lasteaedades	24	NOUN,OTHER	lasteaed
 äädika	24	NOUN,OTHER	äädikas
@@ -99298,7 +98929,6 @@ einbecki	24	OTHER
 põletuse	24	OTHER
 utsali	24	OTHER
 rothenburg	24	OTHER
-d-csan	24	OTHER
 belles	24	OTHER
 pretensioon	24	OTHER
 psühhiaatrilist	24	OTHER	psühhiaatriline
@@ -99674,7 +99304,6 @@ idapoolsetel	24	OTHER	idapoolne
 meresõitjate	24	OTHER
 prelüüdi	24	OTHER
 autuni	24	OTHER
-thory	24	OTHER
 ioseliani	24	OTHER
 tervitati	24	VERB	tervitama
 languseni	24	OTHER
@@ -100173,7 +99802,6 @@ rahvakool	24	OTHER
 mõrvamises	24	OTHER
 kirikukogude	24	OTHER
 mõistmises	24	OTHER
-perov	24	OTHER
 gurbanguly	24	OTHER
 gümnaasiumide	24	NOUN,OTHER	gümnaasium
 seadusemuudatus	24	OTHER
@@ -100194,7 +99822,6 @@ harborile	24	OTHER
 deklaratsioonile	24	OTHER
 bruus	24	OTHER
 estaing	24	OTHER
-rbara	24	OTHER
 sossi	24	OTHER
 pikaro	24	OTHER
 erikomisjon	24	OTHER
@@ -100275,7 +99902,6 @@ anhalt-zerbsti	24	OTHER
 tagajalgadel	24	OTHER
 vasarat	24	NOUN,OTHER	vasar
 psr	24	OTHER
-erov	24	OTHER
 prad	24	OTHER
 sõjalaevadel	24	NOUN,OTHER	sõjalaev
 vabadusvõitluses	24	OTHER
@@ -100447,7 +100073,6 @@ hobujõulise	24	OTHER	hobujõuline
 originaalversioon	24	OTHER
 kiris	24	NOUN,OTHER	kirg
 ilie	24	OTHER
-abramovi	24	OTHER
 wiersma	24	OTHER
 kinostuudio	24	OTHER
 heroiin	24	NOUN,OTHER
@@ -100538,7 +100163,6 @@ zagrivje	24	OTHER
 harrien	24	OTHER
 ametikohustusi	24	OTHER
 hertzi	24	OTHER
-emptyset	24	OTHER
 dro	24	OTHER
 semperiga	24	OTHER
 pealkirjadega	24	NOUN,OTHER	pealkiri
@@ -100936,7 +100560,6 @@ vööti	24	OTHER
 tormisel	24	OTHER	tormine
 uurimusega	24	OTHER
 ellujäänuid	24	OTHER
-erzs	24	OTHER
 yell	24	OTHER
 igatsust	24	OTHER
 lilledest	24	NOUN,OTHER	lill
@@ -101007,7 +100630,6 @@ piiramata	24	VERB	piirama
 igreja	24	OTHER
 kolbi	24	OTHER
 iucn-i	24	OTHER
-atrice	24	OTHER
 kardioloogid	24	OTHER
 meditsiinisõnastik	24	OTHER
 takistussõidus	24	OTHER
@@ -101254,7 +100876,6 @@ kreemjas	24	OTHER
 proteoomi	24	OTHER
 väljundist	24	OTHER
 uudisteportaali	24	OTHER
-nagyk	24	OTHER
 elastsuse	24	OTHER
 biokeemilise	24	OTHER
 prunsvelt	24	OTHER
@@ -102573,7 +102194,6 @@ sõnamäng	23	OTHER
 tõotused	23	OTHER
 kodumajanduse	23	OTHER
 jelenia	23	OTHER
-dzier	23	OTHER
 jätkusuutlikud	23	OTHER	jätkusuutlik
 järeldamist	23	OTHER
 pöördelise	23	OTHER	pöördeline
@@ -102758,7 +102378,6 @@ hindemith	23	OTHER
 mühlhausen	23	OTHER
 ockeghem	23	OTHER
 ponchielli	23	OTHER
-owicz	23	OTHER
 tols	23	OTHER
 anreid	23	OTHER
 õppekavaga	23	OTHER
@@ -102923,7 +102542,6 @@ pähklimägi	23	OTHER
 rõõmussaar	23	OTHER
 sabbe	23	OTHER
 barbra	23	OTHER
-enov	23	OTHER
 tamre	23	OTHER
 helja	23	OTHER
 viir	23	NOUN,OTHER
@@ -102979,7 +102597,6 @@ tähtsusetuks	23	OTHER	tähtsusetu
 teadaande	23	OTHER
 sõjatööstus	23	OTHER
 liitlastel	23	OTHER
-ildik	23	OTHER
 relaksatsioon	23	OTHER
 gradienti	23	OTHER
 tädimees	23	OTHER
@@ -103101,7 +102718,6 @@ võidujooks	23	OTHER
 võlts	23	ADJECTIVE
 noorkõiv	23	OTHER
 romaaniülikool	23	OTHER
-gorzata	23	OTHER
 kompetentsikeskuse	23	OTHER
 linnasüda	23	OTHER
 näitusemaja	23	OTHER
@@ -103374,7 +102990,6 @@ lahkuti	23	VERB	lahkuma
 kondensaatoreid	23	NOUN,OTHER	kondensaator
 piesoelektriline	23	OTHER
 entiteeti	23	OTHER
-background-color	23	OTHER
 võrrandile	23	NOUN,OTHER	võrrand
 legeeritud	23	OTHER
 eelnevatele	23	OTHER	eelnema
@@ -103639,7 +103254,6 @@ aafjes	23	OTHER
 abakumov	23	OTHER
 fede	23	OTHER
 yayoi	23	OTHER
-csy	23	OTHER
 roosmann	23	OTHER
 mäletas	23	VERB	mäletama
 goda	23	OTHER
@@ -103678,8 +103292,6 @@ bogdanova	23	OTHER
 aureliano	23	OTHER
 hamish	23	OTHER
 deli	23	OTHER
-lson	23	OTHER
-echevarr	23	OTHER
 johnsen	23	OTHER
 kiko	23	OTHER
 fofana	23	OTHER
@@ -103947,7 +103559,6 @@ kabetajat	23	OTHER
 copernicuse	23	OTHER
 tegevustesse	23	NOUN,OTHER	tegevus
 zinzendorfi	23	OTHER
-ional	23	OTHER
 harrastusnäitleja	23	OTHER
 astyages	23	OTHER
 skanga	23	OTHER
@@ -104487,7 +104098,6 @@ thiyy	23	OTHER
 sharksiga	23	OTHER
 osterholzi	23	OTHER
 alanejad	23	OTHER
-ebec	23	OTHER
 leafsiga	23	OTHER
 harutänaval	23	OTHER
 arsace	23	OTHER
@@ -105734,7 +105344,6 @@ rature	22	OTHER
 tajudes	22	OTHER	tajuma
 sarnanema	22	OTHER
 võrgutada	22	OTHER
-apur	22	OTHER
 bioloogiaõpetaja	22	OTHER
 praia	22	OTHER
 pühadust	22	OTHER
@@ -106017,7 +105626,6 @@ arusaamatus	22	ADJECTIVE	arusaamatu
 põlgas	22	OTHER
 vulkan	22	OTHER
 nikortsminda	22	OTHER
-rigueux	22	OTHER
 buds	22	OTHER
 surnutena	22	NOUN,ADJECTIVE	surnu
 nädalase	22	OTHER	nädalane
@@ -106048,7 +105656,6 @@ hagrid	22	OTHER
 koulu	22	OTHER
 morgoth	22	OTHER
 väikevend	22	OTHER
-grudzi	22	OTHER
 grimmid	22	OTHER
 pikkades	22	ADJECTIVE	pikk
 grammis	22	OTHER
@@ -106288,7 +105895,6 @@ võimlemises	22	OTHER
 tsentristliku	22	OTHER
 iliases	22	OTHER
 keskseteks	22	OTHER	keskne
-jart	22	OTHER
 maura	22	OTHER
 seitsmeliikmeline	22	OTHER
 lassila	22	OTHER
@@ -106342,7 +105948,6 @@ vananeva	22	OTHER
 riigistamise	22	OTHER
 alaanide	22	OTHER
 oletuslik	22	OTHER
-louren	22	OTHER
 morfeem	22	OTHER
 kaasnevatest	22	OTHER
 võitiski	22	OTHER
@@ -106468,7 +106073,6 @@ parlamendilt	22	NOUN,OTHER	parlament
 vanaadiumi	22	NOUN,OTHER	vanaadium
 fairbanks	22	OTHER
 keskkomiteele	22	OTHER
-dupr	22	OTHER
 kunstirühmitus	22	OTHER
 pharm	22	OTHER
 pelgulinnas	22	OTHER
@@ -106557,7 +106161,6 @@ bosque	22	OTHER
 alevtina	22	OTHER
 uuriasse	22	OTHER
 eestistas	22	OTHER
-rdenas	22	OTHER
 baez	22	OTHER
 tõendas	22	VERB	tõendama
 põnevus	22	OTHER
@@ -106581,7 +106184,6 @@ näitlejatar	22	NOUN,OTHER
 maailmameistrit	22	OTHER
 tugikeskus	22	OTHER
 kuti	22	NOUN,OTHER	kutt
-mbapp	22	OTHER
 üleliigsed	22	OTHER	üleliigne
 kuristikus	22	OTHER
 aadlidaam	22	OTHER
@@ -106659,7 +106261,6 @@ mootoritel	22	OTHER
 lämmastikoksiid	22	OTHER
 katalüütilist	22	OTHER	katalüütiline
 klaveritunde	22	OTHER
-alegr	22	OTHER
 tabamist	22	OTHER
 otlane	22	OTHER
 surev	22	VERB	surema
@@ -106871,7 +106472,6 @@ tunnusjooneks	22	OTHER
 sisaldavas	22	OTHER
 ssw	22	OTHER
 oberlausitzi	22	OTHER
-weinstra	22	OTHER
 salzgitter	22	OTHER
 tortula	22	OTHER
 muusikainstrumendi	22	NOUN,OTHER	muusikainstrument
@@ -107278,7 +106878,6 @@ fenokristalle	22	OTHER
 slängi	22	NOUN,OTHER	släng
 instrumentidega	22	OTHER
 hspa	22	OTHER
-tranger	22	OTHER
 loenguga	22	NOUN,OTHER	loeng
 mõtiskleb	22	OTHER
 tuttavatele	22	NOUN,ADJECTIVE	tuttav
@@ -107353,7 +106952,6 @@ webmedia	22	OTHER
 olovernes	22	OTHER
 fogg	22	OTHER
 simmu	22	OTHER
-czyca	22	OTHER
 päevamärgi	22	OTHER
 skaudiliikumine	22	OTHER
 samanimelised	22	OTHER	samanimeline
@@ -108330,7 +107928,6 @@ põhiseadusesse	22	NOUN,OTHER	põhiseadus
 scheffer	22	OTHER
 meditsiiniinstituut	22	OTHER
 surma-aastapäeval	22	OTHER
-rnstjerne	22	OTHER
 perse	22	NOUN,OTHER
 intervjuudest	22	NOUN,OTHER	intervjuu
 tumedamate	22	OTHER	tume
@@ -108672,7 +108269,6 @@ aitamise	22	OTHER
 naasmisel	22	OTHER
 euroalal	22	OTHER
 makalu	22	OTHER
-xima	22	OTHER
 jõutõstmise	22	OTHER
 kaitseliitlast	22	OTHER
 vastastikuseks	22	OTHER	vastastikune
@@ -109031,7 +108627,6 @@ malahhov	22	OTHER
 metsola	22	OTHER
 normunds	22	OTHER
 zek	22	OTHER
-piqu	22	OTHER
 seepere	22	OTHER
 simovart	22	OTHER
 tattar	22	OTHER
@@ -109458,7 +109053,6 @@ relvale	22	NOUN,OTHER	relv
 juhatavad	22	OTHER	juhatama
 karhu	22	OTHER
 tasapind	22	OTHER
-montb	22	OTHER
 satanism	22	OTHER
 tubakatoodete	22	OTHER
 einheit	22	OTHER
@@ -109749,7 +109343,6 @@ keskturg	22	OTHER
 vallist	22	NOUN,OTHER	vall
 lastejutuvõistluse	22	OTHER
 ratibor	22	OTHER
-ne-et-loire	22	OTHER
 vormistab	22	OTHER
 shmuel	22	OTHER
 migratsiooniameti	22	OTHER
@@ -109834,8 +109427,6 @@ dirigente	22	OTHER
 mcleani	22	OTHER
 lähedalasuvast	22	OTHER
 reisijal	22	NOUN,OTHER	reisija
-bigl	22	OTHER
-bigr	22	OTHER
 konstruktorina	22	OTHER
 nutikad	22	ADJECTIVE	nutikas
 abisko	22	OTHER
@@ -111435,7 +111026,6 @@ brittidega	21	OTHER
 lehtmetsad	21	OTHER
 mullakihi	21	OTHER
 madalatele	21	ADJECTIVE	madal
-biha	21	OTHER
 elutähtsate	21	OTHER	elutähtis
 voix	21	OTHER
 sõjalennukit	21	OTHER
@@ -111619,7 +111209,6 @@ välisinvesteeringuid	21	OTHER
 antiikautorite	21	OTHER
 väkke	21	NOUN,OTHER	vägi
 vaatemängu	21	OTHER
-luard	21	OTHER
 holograafia	21	OTHER
 gani	21	OTHER
 liitsõnad	21	NOUN,OTHER	liitsõna
@@ -112080,7 +111669,6 @@ hanois	21	OTHER
 valijaskonnast	21	OTHER
 ziege	21	OTHER
 rüütlimõisate	21	OTHER
-compaor	21	OTHER
 arminius	21	OTHER
 operatsioonidele	21	NOUN,OTHER	operatsioon
 vennamo	21	OTHER
@@ -112371,11 +111959,9 @@ polunin	21	OTHER
 xabi	21	OTHER
 raabe	21	OTHER
 preisimaast	21	OTHER
-e-freiberga	21	OTHER
 it-spetsialist	21	OTHER
 süüasi	21	OTHER
 pseud	21	OTHER
-novotn	21	OTHER
 gothas	21	OTHER
 kamal	21	NOUN,OTHER	kama
 vermimine	21	OTHER
@@ -112686,7 +112272,6 @@ remy	21	OTHER
 predrag	21	OTHER
 reinke	21	OTHER
 shiffrin	21	OTHER
-sidib	21	OTHER
 tanev	21	OTHER
 valters	21	OTHER
 nadija	21	OTHER
@@ -112763,7 +112348,6 @@ klubikarjäärist	21	OTHER
 toimuvateks	21	OTHER
 ääreründaja	21	OTHER
 viitel	21	NOUN,OTHER	viide
-jastrz	21	OTHER
 vasallilinnusest	21	OTHER
 rciemsi	21	OTHER
 mereväeleitnant	21	OTHER
@@ -113430,7 +113014,6 @@ duster	21	OTHER
 liaz	21	OTHER
 monumendiga	21	NOUN,OTHER	monument
 elamupiirkond	21	OTHER
-pruszk	21	OTHER
 opolski	21	OTHER
 gruzd	21	OTHER
 jaunkalsnava	21	OTHER
@@ -113567,7 +113150,6 @@ kortikosterooni	21	OTHER
 aastaaruanded	21	OTHER
 hussle	21	OTHER
 metastaatilise	21	OTHER
-jpest	21	OTHER
 üürnikkude	21	OTHER
 osebergi	21	OTHER
 siseaudiitori	21	OTHER
@@ -113807,7 +113389,6 @@ vodun	21	OTHER
 scooter	21	OTHER
 õhutransport	21	OTHER
 põhiharidust	21	OTHER
-lvares	21	OTHER
 hispaanlasi	21	NOUN,OTHER	hispaanlane
 rannikumadalikul	21	OTHER
 veelahkmel	21	OTHER
@@ -114111,7 +113692,6 @@ heategevusele	21	OTHER
 lingvistikas	21	OTHER
 teaduskirjanduse	21	OTHER
 ertel	21	OTHER
-owacki	21	OTHER
 valitsusjuhina	21	OTHER
 tahkurannas	21	OTHER
 enamusest	21	OTHER
@@ -114250,7 +113830,6 @@ lahingugrupi	21	OTHER
 visioonid	21	OTHER
 agressioonile	21	OTHER
 majandussanktsioonide	21	OTHER
-rnson	21	OTHER
 tokarczuk	21	OTHER
 lummus	21	OTHER
 sõjasaagi	21	OTHER
@@ -114651,7 +114230,6 @@ lääne-karjala	21	OTHER
 pdf-vormingus	21	OTHER
 ilmutamise	21	OTHER
 idanemist	21	OTHER
-moravsk	21	OTHER
 juhindutakse	21	OTHER
 asümmeetrilised	21	OTHER	asümmeetriline
 omavoliline	21	OTHER
@@ -114677,7 +114255,6 @@ ignace	21	OTHER
 dessandiga	21	OTHER
 cafu	21	OTHER
 ancelotti	21	OTHER
-nning	21	OTHER
 halifaxis	21	OTHER
 tõukamises	21	OTHER
 kirhen	21	OTHER
@@ -114799,7 +114376,6 @@ adkins	21	OTHER
 hullumaja	21	OTHER
 piscator	21	OTHER
 neze	21	OTHER
-sierpi	21	OTHER
 osborn	21	OTHER
 zemfira	21	OTHER
 viisitamm	21	OTHER
@@ -114822,7 +114398,6 @@ belgorod	21	OTHER
 talimängudel	21	OTHER
 kosmilisest	21	OTHER	kosmiline
 seadmisel	21	OTHER
-kekul	21	OTHER
 grewingk	21	OTHER
 loendamine	21	OTHER
 tegelaskujule	21	OTHER
@@ -114846,7 +114421,6 @@ countdown	21	OTHER
 põhinevatele	21	OTHER
 suundumust	21	OTHER
 dromos	21	OTHER
-sortable	21	OTHER
 parematest	21	OTHER	hea
 maailmarekordite	21	NOUN,OTHER	maailmarekord
 soojusjuhtivusega	21	OTHER
@@ -115215,7 +114789,6 @@ alagrupimängudes	21	OTHER
 üleminutil	21	OTHER
 leri	21	OTHER
 yamanashi	21	OTHER
-chorz	21	OTHER
 skoda	21	OTHER
 kalisz	21	OTHER
 sillakohtu	21	OTHER
@@ -115854,7 +115427,6 @@ linnavara	21	OTHER
 osalevatele	21	OTHER
 kvaerner	21	OTHER
 anglais	21	OTHER
-cimeti	21	OTHER
 tähtraamat	21	OTHER
 nocturno	21	OTHER
 avangardismi	21	OTHER
@@ -115911,7 +115483,6 @@ haiguspuhang	21	OTHER
 tänavakunst	21	OTHER
 vibo	21	OTHER
 lennujuhtimistorn	21	OTHER
-zass	21	OTHER
 proovin	21	VERB	proovima
 dmitrijevi	21	OTHER
 lambakoerad	21	OTHER
@@ -117921,7 +117492,6 @@ avalikkusega	20	NOUN,OTHER	avalikkus
 uurivat	20	VERB	uurima
 füsioloogiaga	20	NOUN,OTHER	füsioloogia
 rian	20	OTHER
-widnica	20	OTHER
 dolno	20	OTHER
 teadja	20	NOUN,ADJECTIVE
 puudulikuks	20	OTHER	puudulik
@@ -117942,7 +117512,6 @@ ariaat	20	OTHER
 antiloobid	20	OTHER
 dv-st	20	OTHER
 mombasa	20	OTHER
-ntare	20	OTHER
 kultuuripärandist	20	NOUN,OTHER	kultuuripärand
 kahepaikne	20	OTHER
 inimasustusega	20	OTHER
@@ -117989,7 +117558,6 @@ germaanlastest	20	OTHER
 pidamisest	20	OTHER
 meditsiinikolled	20	OTHER
 aastaiks	20	NOUN,OTHER	aasta
-vreux	20	OTHER
 luksemburgid	20	OTHER
 paramilitaarse	20	OTHER	paramilitaarne
 marguse	20	OTHER
@@ -118254,7 +117822,6 @@ mitmekesisemad	20	OTHER
 põgene	20	VERB	põgenema
 kullaketrajad	20	OTHER
 hatanga	20	OTHER
-ialomi	20	OTHER
 kafue	20	OTHER
 kamo	20	OTHER
 sambre	20	OTHER
@@ -118479,7 +118046,6 @@ kaltsiumoksiid	20	OTHER
 vähesele	20	NOUN,OTHER	vähene
 miljardist	20	OTHER	miljard
 merope	20	OTHER
-mallarm	20	OTHER
 roomlastest	20	OTHER
 kraepelini	20	OTHER
 psüühikale	20	OTHER
@@ -118824,7 +118390,6 @@ tätoveerimine	20	OTHER
 korrapäraseid	20	OTHER	korrapärane
 tutu	20	OTHER
 nimelisest	20	OTHER	nimeline
-lland	20	OTHER
 läbivast	20	OTHER
 duit	20	OTHER
 elanikul	20	NOUN,OTHER	elanik
@@ -118879,7 +118444,6 @@ valijamehed	20	OTHER
 laudrup	20	OTHER
 arbet	20	OTHER
 inigo	20	OTHER
-lowski	20	OTHER
 sõitva	20	OTHER
 vivien	20	OTHER
 närviraku	20	OTHER
@@ -118897,7 +118461,6 @@ haagma	20	OTHER
 cristofano	20	OTHER
 baibakov	20	OTHER
 hawkinsi	20	OTHER
-nland	20	OTHER
 vatter	20	OTHER
 mõttelist	20	OTHER	mõtteline
 alamliigist	20	NOUN,OTHER	alamliik
@@ -119281,7 +118844,6 @@ hegstad	20	OTHER
 kveinys	20	OTHER
 lemaitre	20	OTHER
 mihaela	20	OTHER
-timoth	20	OTHER
 libu	20	OTHER
 jorgen	20	OTHER
 rinaldi	20	OTHER
@@ -119776,7 +119338,6 @@ naelad	20	NOUN,OTHER	nael
 maitreja	20	OTHER
 vangilaagrit	20	OTHER
 olümpiaturniir	20	OTHER
-rusn	20	OTHER
 sarai	20	OTHER
 kirjastajana	20	OTHER
 konsistentsiga	20	OTHER
@@ -120108,7 +119669,6 @@ nitrifikatsioon	20	OTHER
 inhibeerivat	20	OTHER
 koostajana	20	OTHER
 hsg	20	OTHER
-lillestr	20	OTHER
 kagel	20	OTHER
 veebiväljaandes	20	OTHER
 nailon	20	OTHER
@@ -120154,7 +119714,6 @@ ankruga	20	NOUN,OTHER	ankur
 väljalülitamise	20	OTHER
 kandelaine	20	OTHER
 edastuse	20	OTHER
-danilovi	20	OTHER
 emulaator	20	OTHER
 viiulite	20	OTHER
 rookies	20	OTHER
@@ -120211,7 +119770,6 @@ modulaatori	20	OTHER
 papczy	20	OTHER
 kaitsekorra	20	OTHER
 giustino	20	OTHER
-dioc	20	OTHER
 hallasani	20	OTHER
 käidelda	20	OTHER
 pentus-rosimannuse	20	OTHER
@@ -120340,7 +119898,6 @@ kesleri	20	OTHER
 kerni	20	OTHER
 pedagoogikateaduste	20	OTHER
 arhitektuurselt	20	OTHER	arhitektuurne
-textstyle	20	OTHER
 iseloomustavaid	20	OTHER
 teadmushõive	20	OTHER
 substraadil	20	OTHER
@@ -120435,7 +119992,6 @@ ethereumi	20	OTHER
 ineci	20	OTHER
 totes	20	OTHER
 glockeri	20	OTHER
-chess-results	20	OTHER
 webgl	20	OTHER
 fms-i	20	OTHER
 wartislawi	20	OTHER
@@ -121336,7 +120892,6 @@ andorrast	19	PROPER_NOUN
 kaubandussuhted	19	OTHER
 sündmustesse	19	OTHER
 sisepoliitiline	19	OTHER
-stica	19	OTHER
 kuuluvusega	19	OTHER
 riigieelarvesse	19	OTHER
 seaduseelnõusid	19	OTHER
@@ -121431,7 +120986,6 @@ kutsikate	19	NOUN,OTHER	kutsikas
 reservaadi	19	OTHER
 paistel	19	NOUN,OTHER	paiste
 apelleerimine	19	OTHER
-frash	19	OTHER
 malini	19	OTHER
 maastrichtis	19	OTHER
 energiataseme	19	OTHER
@@ -121498,7 +121052,6 @@ paavstiriik	19	OTHER
 soriano	19	OTHER
 oliviero	19	OTHER
 halveneva	19	OTHER
-jagiello	19	OTHER
 karikad	19	OTHER
 bites	19	OTHER
 usurpaatori	19	OTHER
@@ -121836,7 +121389,6 @@ eisenachis	19	OTHER
 tutvudes	19	OTHER	tutvuma
 jamburgis	19	OTHER
 toitma	19	VERB
-kiewski	19	OTHER
 suudmele	19	OTHER
 krüsanteem	19	OTHER
 halljänes	19	OTHER
@@ -122036,7 +121588,6 @@ saksa-prantsuse	19	OTHER
 intsidendid	19	OTHER
 loengukonspekt	19	OTHER
 kõrgetasemelisi	19	OTHER	kõrgetasemeline
-muel	19	OTHER
 eksituste	19	OTHER
 advokaadiks	19	NOUN,OTHER	advokaat
 settib	19	OTHER
@@ -122374,7 +121925,6 @@ klaveriduo	19	OTHER
 lauatennist	19	NOUN,OTHER	lauatennis
 meediasse	19	OTHER
 kooskäimise	19	OTHER
-lerenga	19	OTHER
 sõbratar	19	OTHER
 birkenfeldt	19	OTHER
 kübler-ross	19	OTHER
@@ -122531,7 +122081,6 @@ stukolkin	19	OTHER
 vöölmann	19	OTHER
 pilistveres	19	OTHER
 eale	19	NOUN,OTHER	iga
-kansson	19	OTHER
 peetersoo	19	OTHER
 saarikoski	19	OTHER
 zenta	19	OTHER
@@ -122541,9 +122090,7 @@ sondiga	19	OTHER
 voinovit	19	OTHER
 istani	19	OTHER
 helibarjääri	19	OTHER
-ibrahimovi	19	OTHER
 lammutamiseks	19	OTHER
-navr	19	OTHER
 wyman	19	OTHER
 stirner	19	OTHER
 cöllni	19	OTHER
@@ -122589,7 +122136,6 @@ ekskavaator	19	OTHER
 kuulumises	19	OTHER
 weiwei	19	OTHER
 haldma	19	OTHER
-zslav	19	OTHER
 protestiti	19	OTHER	protestima
 guess	19	OTHER
 safin	19	OTHER
@@ -122864,7 +122410,6 @@ eestkõnelejaks	19	OTHER
 giljotiin	19	OTHER
 sapas	19	OTHER
 eska	19	OTHER
-caff	19	OTHER
 hirano	19	OTHER
 redon	19	OTHER
 everi	19	OTHER
@@ -123050,7 +122595,6 @@ grafen	19	OTHER
 õlides	19	NOUN,OTHER	õli
 kukkuv	19	VERB	kukkuma
 keskkooliõpilasena	19	OTHER
-nordsj	19	OTHER
 kefaloni	19	OTHER
 tardub	19	OTHER
 salapärast	19	OTHER	salapärane
@@ -123058,8 +122602,6 @@ dokumenteerimise	19	OTHER
 piraatlusega	19	OTHER
 käit	19	OTHER
 netto	19	OTHER
-rald	19	OTHER
-niei	19	OTHER
 pajusid	19	NOUN,OTHER	paju
 hammustavad	19	OTHER
 talvituda	19	OTHER	talvituma
@@ -123693,7 +123235,6 @@ maffei	19	OTHER
 influenza	19	OTHER
 metsalu	19	OTHER
 traum	19	OTHER
-chamb	19	OTHER
 põhjapoolsesse	19	OTHER	põhjapoolne
 prosecco	19	OTHER
 drammenis	19	OTHER
@@ -124038,7 +123579,6 @@ arendusjuhina	19	OTHER
 albumiini	19	NOUN,OTHER	albumiin
 põim	19	OTHER
 võnked	19	OTHER
-rdova	19	OTHER
 kreemikas	19	OTHER
 biomeetriliste	19	OTHER
 pitchfork	19	OTHER
@@ -124049,7 +123589,6 @@ olonetsi	19	OTHER
 snakenborg	19	OTHER
 läänimõisnik	19	OTHER
 inforessursside	19	OTHER
-nardier	19	OTHER
 rouergue	19	OTHER
 miinisadamas	19	OTHER
 miiamilla	19	OTHER
@@ -124088,7 +123627,6 @@ biolagunev	19	OTHER
 tallinn-sadama	19	OTHER
 konventsiooniosaliste	19	OTHER
 herstal	19	OTHER
-neufch	19	OTHER
 metallikunstnike	19	OTHER
 mehaanikateadlased	19	OTHER
 alienware	19	OTHER
@@ -124161,7 +123699,6 @@ gutensteini	19	OTHER
 diaporthe	19	OTHER
 khlong	19	OTHER
 ymo	19	OTHER
-motogp-s	19	OTHER
 sekundaarseteks	19	OTHER	sekundaarne
 ajalooselts	19	OTHER
 uudistest	19	OTHER
@@ -124370,7 +123907,6 @@ tohutule	19	OTHER	tohutu
 arped	19	OTHER
 genovast	19	OTHER
 kauplemisele	19	OTHER
-ntara	19	OTHER
 turbulents	19	OTHER
 icaro	19	OTHER
 maximianuse	19	OTHER
@@ -124608,7 +124144,6 @@ polaarrebane	19	OTHER
 euroskeptiline	19	OTHER
 esmatähtsaks	19	OTHER	esmatähtis
 põhjamaadega	19	OTHER
-keflav	19	OTHER
 rannavetes	19	OTHER
 finantsjärelevalve	19	OTHER
 suitsutatud	19	OTHER
@@ -124996,7 +124531,6 @@ liivimaaga	19	OTHER
 neiule	19	NOUN,OTHER	neiu
 uustrüki	19	OTHER
 märtrisurm	19	OTHER
-bardata	19	OTHER
 animasari	19	OTHER
 teemalist	19	OTHER	teemaline
 kristallidest	19	NOUN,OTHER	kristall
@@ -125152,7 +124686,6 @@ tegevusvaldkondade	19	OTHER
 biblia	19	OTHER
 grisli	19	OTHER
 loomeprotsessi	19	OTHER
-houphou	19	OTHER
 wai	19	OTHER
 maisist	19	NOUN,OTHER	mais
 hawaiile	19	OTHER
@@ -125175,7 +124708,6 @@ parmigianino	19	OTHER
 muusikariistu	19	OTHER
 beslani	19	OTHER
 killustumise	19	OTHER
-achowicz	19	OTHER
 pärastlõunaks	19	NOUN,OTHER	pärastlõuna
 uhuru	19	OTHER
 jõustumiseni	19	OTHER
@@ -125792,7 +125324,6 @@ ceni	19	OTHER
 cologna	19	OTHER
 dubovik	19	OTHER
 eckhoff	19	OTHER
-torbj	19	OTHER
 fiske	19	OTHER
 galeta	19	OTHER
 greaves	19	OTHER
@@ -125826,7 +125357,6 @@ schirra	19	OTHER
 kõrõlo	19	OTHER
 sleptsova	19	OTHER
 sundby	19	OTHER
-zieli	19	OTHER
 titmus	19	OTHER
 valnes	19	OTHER
 bronislav	19	OTHER
@@ -126812,7 +126342,6 @@ resultatiivsemad	19	OTHER
 banca	19	OTHER
 asunikekolooniate	19	OTHER
 kämping	19	OTHER
-hautes-pyr	19	OTHER
 pollide	19	OTHER
 viieni	19	OTHER	viis
 muusikuteed	19	OTHER
@@ -126842,7 +126371,6 @@ alanta	19	OTHER
 sekhukhune	19	OTHER
 tadvarise	19	OTHER
 bubiai	19	OTHER
-jfalu	19	OTHER
 boise	19	OTHER
 haveni	19	OTHER
 cibitoke	19	OTHER
@@ -126914,7 +126442,6 @@ maaehitusprojektis	19	OTHER
 ehtekunstnikud	19	OTHER
 norberg	19	OTHER
 ebamääraselt	19	OTHER	ebamäärane
-hintergrundfarbe	19	OTHER
 kaitsetööstusettevõte	19	OTHER
 kasutajakogemust	19	OTHER
 romantikat	19	OTHER
@@ -127112,7 +126639,6 @@ karikaturniirile	19	OTHER
 skulber	19	OTHER
 soundcloudi	19	OTHER
 sõiduulatus	19	OTHER
-campagne-l	19	OTHER
 enesetapumõtete	19	OTHER
 sawada	19	OTHER
 röüttä	19	OTHER
@@ -128461,11 +127987,9 @@ vennaskonnaga	18	OTHER
 üksmeelne	18	OTHER
 michiel	18	OTHER
 bracciano	18	OTHER
-czyk	18	OTHER
 mõõdukust	18	OTHER
 pettused	18	OTHER
 kaootilises	18	OTHER	kaootiline
-charleville-m	18	OTHER
 elukaaslased	18	OTHER
 osutust	18	OTHER
 rajajat	18	NOUN,OTHER	rajaja
@@ -128695,7 +128219,6 @@ mongolitega	18	OTHER
 ristidega	18	NOUN,OTHER	rist
 äärmuseni	18	OTHER
 taini	18	OTHER
-ne-alpes	18	OTHER
 tagakiusamisest	18	OTHER
 rituaalseid	18	OTHER	rituaalne
 näoilmete	18	OTHER
@@ -128804,7 +128327,6 @@ sopoti	18	OTHER
 muusikateatris	18	OTHER
 muusikapedagoogina	18	OTHER
 phraya	18	OTHER
-zava	18	OTHER
 sokoto	18	OTHER
 tesino	18	OTHER
 veivir	18	OTHER
@@ -129069,7 +128591,6 @@ koored	18	NOUN,OTHER	koor
 täheparv	18	OTHER
 kauguseks	18	NOUN,OTHER	kaugus
 sedna	18	OTHER
-wyspia	18	OTHER
 grigorenko	18	OTHER
 barnabase	18	OTHER
 riietele	18	NOUN,OTHER	riie
@@ -129124,13 +128645,11 @@ linnasisene	18	OTHER
 eripäradega	18	OTHER
 seilanud	18	OTHER
 kirikuvalitsus	18	OTHER
-skiego	18	OTHER
 matemaatikateaduskonnas	18	OTHER
 absurdi	18	OTHER
 szcz	18	OTHER
 satiiriliste	18	OTHER	satiiriline
 arvamustest	18	NOUN,OTHER	arvamus
-scaleminor	18	OTHER
 klingoni	18	OTHER
 piltidelt	18	NOUN,OTHER	pilt
 ahm	18	NOUN,OTHER
@@ -129161,7 +128680,6 @@ kassitoome	18	OTHER
 mälestusvõistlust	18	OTHER
 christophorus	18	OTHER
 djukov	18	OTHER
-kristj	18	OTHER
 hedenström	18	OTHER
 olaf-mihkel	18	OTHER
 zamjatin	18	OTHER
@@ -129200,7 +128718,6 @@ allorganisatsioon	18	OTHER
 reinkarnatsioon	18	OTHER
 riforma	18	OTHER
 pollak	18	OTHER
-zmir	18	OTHER
 uurimiskomitee	18	OTHER
 kõrgustikku	18	OTHER
 jalgpallikool	18	OTHER
@@ -129259,7 +128776,6 @@ portia	18	OTHER
 hooldekeskus	18	OTHER
 tehnopol	18	OTHER
 alija	18	OTHER
-izetbegovi	18	OTHER
 lauamängu	18	NOUN,OTHER	lauamäng
 ultimaatumiga	18	OTHER
 integraallülituse	18	NOUN,OTHER	integraallülitus
@@ -129342,7 +128858,6 @@ keeniast	18	OTHER
 koper	18	OTHER
 joastiku	18	OTHER
 ühtsel	18	OTHER	ühtne
-valign	18	OTHER
 äärset	18	OTHER	äärne
 hallanud	18	VERB	haldama
 õlgkatusega	18	OTHER
@@ -129418,7 +128933,6 @@ hoonestati	18	OTHER
 nimevahetus	18	OTHER
 wöhrmanni	18	OTHER
 ümberehitamisel	18	OTHER
-achowski	18	OTHER
 lauamängude	18	NOUN,OTHER	lauamäng
 alempoisi	18	OTHER
 mahapõlenud	18	OTHER
@@ -129648,7 +129162,6 @@ jalgpalliturniiri	18	OTHER
 osaleks	18	VERB	osalema
 plaatinast	18	OTHER
 elektrivooluga	18	NOUN,OTHER	elektrivool
-cavaill	18	OTHER
 talmadge	18	OTHER
 sõnede	18	OTHER
 anhalt-plötzkau	18	OTHER
@@ -130136,7 +129649,6 @@ vasallilinnust	18	OTHER
 väike-rõude	18	OTHER
 aunaku	18	OTHER
 lilienbachi	18	OTHER
-ccffcc	18	OTHER
 chodi	18	OTHER
 kommunaalteenuste	18	OTHER
 blansko	18	OTHER
@@ -130173,13 +129685,11 @@ olivo	18	OTHER
 elektrotehnikat	18	OTHER
 kettsild	18	OTHER
 kindlustamisega	18	OTHER
-emysl	18	OTHER
 piiskar	18	OTHER
 veedla	18	OTHER
 bhatti	18	OTHER
 colm	18	OTHER
 cronberg	18	OTHER
-gnassingb	18	OTHER
 gamkrelidze	18	OTHER
 macchi	18	OTHER
 mamo	18	OTHER
@@ -130542,8 +130052,6 @@ timeless	18	OTHER
 kergekuulipildujat	18	OTHER
 heeliksi	18	OTHER
 geneetikat	18	NOUN,OTHER	geneetika
-lfloor	18	OTHER
-rfloor	18	OTHER
 tord	18	OTHER
 kaitsemehhanism	18	OTHER
 sinaida	18	OTHER
@@ -130626,7 +130134,6 @@ riknemise	18	OTHER
 garderoob	18	NOUN,OTHER
 naistearstid	18	OTHER
 urov	18	OTHER
-wp-content	18	OTHER
 satanismi	18	OTHER
 ümberpööramine	18	OTHER
 wicca	18	OTHER
@@ -130636,7 +130143,6 @@ oberto	18	OTHER
 helivältuse	18	OTHER
 moja	18	OTHER
 asutajaist	18	OTHER
-licien	18	OTHER
 vedelvorst	18	OTHER
 esmatrükis	18	OTHER
 tööandjal	18	OTHER
@@ -130725,7 +130231,6 @@ luures	18	OTHER
 baltvojenmorstroi	18	OTHER
 krediidiinfo	18	OTHER
 elektrivõrgud	18	OTHER
-ngsh	18	OTHER
 kinnisvarabüroo	18	OTHER
 scholzi	18	OTHER
 agi	18	OTHER
@@ -130864,7 +130369,6 @@ archivi	18	OTHER
 ühikulise	18	OTHER
 ymca	18	OTHER
 lindistada	18	OTHER	lindistama
-tillon	18	OTHER
 hammersmith	18	OTHER
 türklastel	18	NOUN,OTHER	türklane
 chrysis	18	OTHER
@@ -131101,7 +130605,6 @@ workboats	18	OTHER
 turvakodu	18	OTHER
 aderka	18	OTHER
 antaliept	18	OTHER
-szeksz	18	OTHER
 munitsipaalringkond	18	OTHER
 bleckede	18	OTHER
 zululandi	18	OTHER
@@ -131231,7 +130734,6 @@ liborius	18	OTHER
 erivajadus	18	OTHER
 plantard	18	OTHER
 meeltes	18	NOUN,OTHER	mesi
-border-collapse	18	OTHER
 konfigureerida	18	OTHER
 muischneek	18	OTHER
 voorimeeste	18	OTHER
@@ -131385,7 +130887,6 @@ kirivöö	18	OTHER
 hirmuotsja	18	OTHER
 jyp-i	18	OTHER
 haridusorganisatsioonid	18	OTHER
-ricourt	18	OTHER
 arvutigraafikas	18	OTHER
 amasis	18	OTHER
 egfr	18	OTHER
@@ -132213,7 +131714,6 @@ nikolajevski	18	OTHER
 pikitud	18	OTHER
 elementaarosake	18	OTHER
 põimumine	18	OTHER
-rnsen	18	OTHER
 sturlusoni	18	OTHER
 nelisada	18	OTHER
 maakerge	18	OTHER
@@ -132228,7 +131728,6 @@ semiseria	18	OTHER
 lõbusaid	18	ADJECTIVE	lõbus
 tegelastel	18	NOUN,OTHER	tegelane
 jätkajaks	18	OTHER
-ronique	18	OTHER
 rose-marie	18	OTHER
 vasakliidu	18	OTHER
 shaheen	18	OTHER
@@ -132298,7 +131797,6 @@ drottningholmi	18	OTHER
 jõulinnak	18	OTHER
 lääne-virumaale	18	OTHER
 wesenbergi	18	OTHER
-underline	18	OTHER
 peakoosolekul	18	OTHER
 lundgren	18	OTHER
 arakas	18	OTHER
@@ -132500,7 +131998,6 @@ ltv	18	OTHER
 rääkijate	18	OTHER
 taaselustamist	18	OTHER
 aanid	18	OTHER
-knja	18	OTHER
 kesk-siberi	18	OTHER
 õigusjärglase	18	OTHER
 nanai	18	OTHER
@@ -132555,7 +132052,6 @@ linnavärav	18	OTHER
 etüüde	18	OTHER
 statistikale	18	NOUN,OTHER	statistika
 siempre	18	OTHER
-t-boigny	18	OTHER
 ebatõhus	18	OTHER
 quitos	18	OTHER
 konsulaadid	18	OTHER
@@ -133315,7 +132811,6 @@ balzaci	18	OTHER
 usaldusväärsemaks	18	OTHER
 toimuvaks	18	OTHER
 otsestest	18	ADJECTIVE	otsene
-rnik	18	OTHER
 elupäeval	18	OTHER
 turesson	18	OTHER
 korduskohtumises	18	OTHER
@@ -133428,7 +132923,6 @@ lacey	18	OTHER
 religiooniloolane	18	OTHER
 paksuks	18	ADJECTIVE	paks
 kurguvalu	18	OTHER
-textrm	18	OTHER
 leheke	18	OTHER
 musicalia	18	OTHER
 väle	18	OTHER
@@ -133441,7 +132935,6 @@ anrep-elmpt	18	OTHER
 vaca	18	OTHER
 takistamise	18	OTHER
 avaldata	18	OTHER	avaldama
-nemanji	18	OTHER
 ülestikku	18	OTHER
 koolieale	18	OTHER
 laulmiseks	18	OTHER
@@ -133549,7 +133042,6 @@ embryology	18	OTHER
 arvutuslike	18	OTHER	arvutuslik
 vajutamine	18	OTHER
 vaprad	18	ADJECTIVE	vapper
-lique	18	OTHER
 küttesüsteemi	18	OTHER
 vastupidavate	18	OTHER	vastupidav
 inertsed	18	OTHER	inertne
@@ -134003,7 +133495,6 @@ screaming	18	OTHER
 soodustama	18	OTHER
 tuhmunud	18	OTHER
 pfaltskrahvid	18	OTHER
-hbox	18	OTHER
 elektroodidega	18	OTHER
 geelid	18	OTHER
 emaplaate	18	NOUN,OTHER	emaplaat
@@ -134096,14 +133587,12 @@ valgustatakse	18	OTHER	valgustama
 mälestusteenistus	18	OTHER
 krisli	18	OTHER
 saif	18	OTHER
-ndal	18	OTHER
 käitlemist	18	OTHER
 ehituskunstis	18	OTHER
 kvalifikatsiooninormi	18	OTHER
 heisatav	18	OTHER
 kandelipu	18	OTHER
 doktoritööde	18	OTHER
-sillam	18	OTHER
 reinaste	18	OTHER
 porila	18	OTHER
 põhisuund	18	OTHER
@@ -134139,7 +133628,6 @@ stantsitud	18	OTHER
 disainibüroo	18	OTHER
 gly	18	OTHER
 efektiivsusele	18	OTHER
-ubov	18	OTHER
 ningma	18	OTHER
 sündroomiks	18	OTHER
 automaati	18	OTHER
@@ -134412,7 +133900,6 @@ merejalaväebrigaadi	18	OTHER
 kultuuritehas	18	OTHER
 ehitusstiililt	18	OTHER
 madalsoode	18	OTHER
-teauroux	18	OTHER
 pereda	18	OTHER
 kaitsealaks	18	OTHER
 klaveriga	18	NOUN,OTHER	klaver
@@ -134429,7 +133916,6 @@ trs	18	OTHER
 aktiveerimisel	18	OTHER
 ükssarviku	18	NOUN,OTHER	ükssarvik
 töökogemuse	18	OTHER
-dscf	18	OTHER
 kujutiseks	18	OTHER
 sidestatud	18	OTHER
 veeremit	18	OTHER
@@ -134622,7 +134108,6 @@ mitmeaastaseid	18	OTHER	mitmeaastane
 peedimaa	18	OTHER
 telomerisatsiooni	18	OTHER
 sõjaväeringkonnaga	18	OTHER
-bigcup	18	OTHER
 bareev	18	OTHER
 paketis	18	NOUN,OTHER	pakett
 kroneckeri	18	OTHER
@@ -135969,7 +135454,6 @@ põgenevaid	17	OTHER
 uusapostlik	17	OTHER
 allkirjastamiseks	17	OTHER
 tsiviilasjade	17	OTHER
-midi-pyr	17	OTHER
 arcos	17	OTHER
 õppekavasid	17	OTHER
 välismaalastel	17	OTHER
@@ -136032,7 +135516,6 @@ kohtadega	17	NOUN,OTHER	koht
 kaalutlemine	17	OTHER
 teleoloogiline	17	OTHER
 inimaru	17	OTHER
-thode	17	OTHER
 amelie	17	OTHER
 bohn	17	OTHER
 südameasjaks	17	OTHER
@@ -136136,7 +135619,6 @@ majapahiti	17	OTHER
 soosimine	17	OTHER
 euromündid	17	OTHER
 kindlaksmääramise	17	OTHER
-assembl	17	OTHER
 uprona	17	OTHER
 maailmaturu	17	OTHER
 maapähkleid	17	OTHER
@@ -136401,7 +135883,6 @@ vabastusorganisatsioon	17	OTHER
 suursaadikut	17	OTHER
 pignatelli	17	OTHER
 lambertini	17	OTHER
-ologique	17	OTHER
 glaubens	17	OTHER
 falsifitseerida	17	OTHER
 laulumängu	17	OTHER
@@ -136654,7 +136135,6 @@ schellenberg	17	OTHER
 sõjaväekohustus	17	OTHER
 lokatiiv	17	OTHER
 stargard	17	OTHER
-odrza	17	OTHER
 heliread	17	OTHER
 meeldivaid	17	ADJECTIVE	meeldima
 harmooniast	17	NOUN,OTHER	harmoonia
@@ -136693,7 +136173,6 @@ xiaoping	17	OTHER
 sktst	17	OTHER
 küber	17	OTHER
 pontoppidan	17	OTHER
-odyss	17	OTHER
 teatrikunst	17	OTHER
 veerohkeim	17	OTHER
 königsbergist	17	OTHER
@@ -136942,7 +136421,6 @@ likvideerimiskomisjoni	17	OTHER
 oopiumisõda	17	OTHER
 lissabonist	17	OTHER
 pimenta	17	OTHER
-rsson	17	OTHER
 coyne	17	OTHER
 ady	17	OTHER
 havenis	17	OTHER
@@ -137333,7 +136811,6 @@ hedy	17	OTHER
 sõimas	17	VERB	sõimama
 szabo	17	OTHER
 ozon	17	OTHER
-rolyi	17	OTHER
 limnoloog	17	OTHER
 faris	17	OTHER
 kristallpalee	17	OTHER
@@ -137652,7 +137129,6 @@ delilah	17	OTHER
 mõistev	17	VERB	mõistma
 acton	17	OTHER
 poliitikateoreetik	17	OTHER
-awice	17	OTHER
 miniatuurse	17	OTHER	miniatuurne
 neodüümi	17	NOUN,OTHER	neodüüm
 loendamatu	17	VERB,ADJECTIVE	loendama
@@ -137919,7 +137395,6 @@ koadjuutorivaenuse	17	OTHER
 jätmisega	17	OTHER
 hävitamiseni	17	OTHER
 kindralfeldmarssali	17	OTHER
-ferr	17	OTHER
 palkamine	17	OTHER
 sirgus	17	OTHER
 fabri	17	OTHER
@@ -137985,7 +137460,6 @@ poolsele	17	OTHER
 täiendamas	17	OTHER	täiendama
 haridusasutusi	17	OTHER
 castra	17	OTHER
-gusm	17	OTHER
 sanitarina	17	OTHER
 prokuratuurile	17	OTHER
 hillel	17	OTHER
@@ -138182,7 +137656,6 @@ nunnakloostrile	17	OTHER
 reostatud	17	OTHER
 globaalprobleemid	17	OTHER
 vormistamisel	17	OTHER
-rtha	17	OTHER
 virgumist	17	OTHER
 vitjazi	17	OTHER
 laredo	17	OTHER
@@ -138207,7 +137680,6 @@ heatahtlikkus	17	OTHER
 erakorralises	17	OTHER	erakorraline
 bahr	17	OTHER
 deri	17	OTHER
-globalsecurity	17	OTHER
 uuenduseks	17	OTHER
 tehisnärvivõrkude	17	OTHER
 põllumajandusteaduse	17	OTHER
@@ -138217,10 +137689,8 @@ glütsiin	17	OTHER
 metioniin	17	OTHER
 paratsetamool	17	OTHER
 streptomütsiin	17	OTHER
-rigord	17	OTHER
 kienmayer	17	OTHER
 tünn	17	NOUN,OTHER
-bushid	17	OTHER
 sirkli	17	OTHER
 foreword	17	OTHER
 comb	17	OTHER
@@ -138569,7 +138039,6 @@ paremäärmuslaste	17	OTHER
 broadbent	17	OTHER
 aigle	17	OTHER
 kääridega	17	NOUN,OTHER	käärid
-honv	17	OTHER
 förster	17	OTHER
 spetsialiseerub	17	OTHER
 diferentseerimine	17	OTHER
@@ -138987,11 +138456,9 @@ kalmeti	17	OTHER
 rivendelli	17	OTHER
 guglunk	17	OTHER
 alaühikut	17	OTHER
-tter	17	OTHER
 siseruumidesse	17	OTHER
 territooriumidega	17	NOUN,OTHER	territoorium
 garnisonile	17	OTHER
-ndelag	17	OTHER
 jalaväelasi	17	OTHER
 neuroloogide	17	OTHER
 elurõõmu	17	OTHER
@@ -139074,10 +138541,8 @@ bkowice	17	OTHER
 lanaudi	17	OTHER
 sedibengi	17	OTHER
 kostelec	17	OTHER
-czna	17	OTHER
 kisk	17	OTHER
 mosonmagyar	17	OTHER
-stru	17	OTHER
 jaunv	17	OTHER
 lielie	17	OTHER
 tomy	17	OTHER
@@ -139175,7 +138640,6 @@ koondisevärava	17	OTHER
 korpusi	17	NOUN,OTHER	korpus
 isoleeriva	17	OTHER
 arhitektuuriakustika	17	OTHER
-sinc	17	OTHER
 keskeas	17	OTHER
 juhendajate	17	OTHER
 kogusummaga	17	OTHER
@@ -139235,7 +138699,6 @@ küpsetis	17	OTHER
 nutella	17	OTHER
 weekil	17	OTHER
 kurgaan	17	OTHER
-anagoria	17	OTHER
 skyteam	17	OTHER
 schwere	17	OTHER
 vana-piigaste	17	OTHER
@@ -139314,7 +138777,6 @@ pulmalised	17	OTHER
 levadiaga	17	OTHER
 nitaure	17	OTHER
 eluohtlike	17	OTHER	eluohtlik
-mustaf	17	OTHER
 ici	17	OTHER
 kultuurikatla	17	OTHER
 tankikahuriga	17	OTHER
@@ -140955,7 +140417,6 @@ kaubavahetusest	16	OTHER
 rahulepe	16	OTHER
 totsh	16	OTHER
 vööndit	16	NOUN,OTHER	vöönd
-democr	16	OTHER
 allkirjastamisega	16	OTHER
 antillidest	16	OTHER
 maapäevad	16	OTHER
@@ -141162,7 +140623,6 @@ porfirio	16	OTHER
 muusikaõpetuse	16	OTHER
 niiskematel	16	OTHER
 correia	16	OTHER
-ngzh	16	OTHER
 teadusharuna	16	OTHER
 prohvetliku	16	OTHER
 sattuma	16	OTHER
@@ -141402,7 +140862,6 @@ harid	16	VERB	harima
 kategooriateks	16	NOUN,OTHER	kategooria
 naaberriiki	16	OTHER
 tulemiseks	16	OTHER
-magyarorsz	16	OTHER
 basiilikat	16	OTHER
 arya	16	OTHER
 autour	16	OTHER
@@ -141699,7 +141158,6 @@ tehastest	16	NOUN,OTHER	tehas
 karastunud	16	OTHER
 rokkooperi	16	OTHER
 ringreise	16	OTHER
-lmos	16	OTHER
 torpeedokaatrite	16	OTHER
 hävituslennuväe	16	OTHER
 meditatsioonis	16	OTHER
@@ -141782,7 +141240,6 @@ massiivsemad	16	OTHER
 lõpetus	16	OTHER
 leiduvatele	16	OTHER
 läbival	16	OTHER
-kowska	16	OTHER
 julgeolekutöötajad	16	OTHER
 teadusosakonna	16	OTHER
 vanaajast	16	OTHER
@@ -142308,7 +141765,6 @@ isandana	16	NOUN,OTHER	isand
 margaretiga	16	OTHER
 tiisikusse	16	OTHER
 izmail	16	OTHER
-mence	16	OTHER
 lastena	16	NOUN,OTHER	laps
 tujukas	16	OTHER
 eazy-e	16	OTHER
@@ -142371,7 +141827,6 @@ arantxa	16	OTHER
 alyssa	16	OTHER
 riigiraamatukogu	16	OTHER
 constantia	16	OTHER
-lesund	16	OTHER
 kennan	16	OTHER
 karmistati	16	OTHER
 golo	16	OTHER
@@ -142386,7 +141841,6 @@ kuuskmaa	16	OTHER
 noboa	16	OTHER
 sisevõistlustel	16	OTHER
 avo-rein	16	OTHER
-eligowski	16	OTHER
 alder	16	OTHER
 hamill	16	OTHER
 põllutöökoolis	16	OTHER
@@ -142660,7 +142114,6 @@ grabbe	16	OTHER
 mortier	16	OTHER
 foerster	16	OTHER
 bergslien	16	OTHER
-fouch	16	OTHER
 pirnid	16	NOUN,OTHER	pirn
 leukeemiat	16	NOUN,OTHER	leukeemia
 ülijuhi	16	OTHER
@@ -142810,7 +142263,6 @@ humpy	16	OTHER
 kossintseva	16	OTHER
 krestinov	16	OTHER
 kulcs	16	OTHER
-kvitov	16	OTHER
 ladd	16	OTHER
 lainer	16	OTHER
 laporte	16	OTHER
@@ -142831,7 +142283,6 @@ paulinho	16	OTHER
 petry	16	OTHER
 onkina	16	OTHER
 plotnikov	16	OTHER
-ncio	16	OTHER
 eduardas	16	OTHER
 schiavone	16	OTHER
 slavin	16	OTHER
@@ -143056,7 +142507,6 @@ tejada	16	OTHER
 ylva	16	OTHER
 laj	16	OTHER
 caren	16	OTHER
-lubom	16	OTHER
 naz	16	OTHER
 potanin	16	OTHER
 poujade	16	OTHER
@@ -143805,7 +143255,6 @@ turbased	16	OTHER
 tragunirügement	16	OTHER
 tädid	16	NOUN,OTHER	tädi
 impulsiivsus	16	OTHER
-mbovi	16	OTHER
 brightonis	16	OTHER
 relatsiooniline	16	OTHER
 kasvuhoonete	16	NOUN,OTHER	kasvuhoone
@@ -143942,7 +143391,6 @@ energija	16	OTHER
 muci	16	OTHER
 algversiooni	16	OTHER
 jumalaemale	16	OTHER
-mondov	16	OTHER
 lavastusmeeskonna	16	OTHER
 projektipõhise	16	OTHER	projektipõhine
 levini	16	OTHER
@@ -144258,7 +143706,6 @@ lug	16	OTHER
 lyduokiai	16	OTHER
 põhja-dobrud	16	OTHER
 meteliai	16	OTHER
-mky	16	OTHER
 oskoli	16	OTHER
 pantene	16	OTHER
 punia	16	OTHER
@@ -145033,7 +144480,6 @@ järglastega	16	NOUN,OTHER	järglane
 saharas	16	OTHER
 trahviti	16	OTHER
 füsiokraatide	16	OTHER
-conomique	16	OTHER
 tariifide	16	OTHER
 taastootmise	16	OTHER
 dirichlet	16	OTHER
@@ -145086,7 +144532,6 @@ allegri	16	OTHER
 babbitt	16	OTHER
 binchois	16	OTHER
 cimarosa	16	OTHER
-iurlionis	16	OTHER
 dargomõ	16	OTHER
 gade	16	OTHER
 josipovi	16	OTHER
@@ -145160,7 +144605,6 @@ siseveed	16	OTHER
 põõsastikke	16	OTHER
 merelinde	16	OTHER
 linnuliikidest	16	OTHER
-slands	16	OTHER
 konkurentsivõimelise	16	OTHER
 hinnatase	16	OTHER
 põllumajandusmaad	16	OTHER
@@ -145814,7 +145258,6 @@ merab	16	OTHER
 orellana	16	OTHER
 venezuelasse	16	OTHER
 kotlet	16	OTHER
-burgundia-franche-comt	16	OTHER
 kooliõpilasi	16	OTHER
 erakapitali	16	OTHER
 kattuv	16	OTHER	kattuma
@@ -145950,7 +145393,6 @@ ardus	16	OTHER
 toos	16	OTHER
 astruc	16	OTHER
 jalviste	16	OTHER
-ivoj	16	OTHER
 yllö	16	OTHER
 volatiilsus	16	OTHER
 caracal	16	OTHER
@@ -146024,7 +145466,6 @@ omon-i	16	OTHER
 villako	16	OTHER
 grammofoni	16	OTHER
 berlinguer	16	OTHER
-bke	16	OTHER
 spordipressi	16	OTHER
 autoõnnetusse	16	OTHER
 veiko-vello	16	OTHER
@@ -146113,7 +145554,6 @@ kruusaga	16	NOUN,OTHER	kruus
 keelefilosoofias	16	OTHER
 maasääre	16	OTHER
 kremlisse	16	OTHER
-rcio	16	OTHER
 kuningannast	16	NOUN,OTHER	kuninganna
 bedfordi	16	OTHER
 osutudes	16	OTHER
@@ -146159,7 +145599,6 @@ companyle	16	OTHER
 fovismi	16	OTHER
 wurst	16	OTHER
 asafa	16	OTHER
-niewski	16	OTHER
 mosley	16	OTHER
 mandelbrot	16	OTHER
 kovalevski	16	OTHER
@@ -146219,7 +145658,6 @@ prantsus	16	OTHER
 artie	16	OTHER
 riietega	16	NOUN,OTHER	riie
 pöörlevaid	16	OTHER
-rten	16	OTHER
 ebõ	16	OTHER
 hullumajas	16	OTHER
 pettur	16	OTHER
@@ -146535,7 +145973,6 @@ siib	16	OTHER
 tihemets	16	OTHER
 wain	16	OTHER
 õlavarre	16	OTHER
-mnicu	16	OTHER
 lõunal	16	NOUN,OTHER	lõuna
 kisti	16	OTHER	kiskuma
 siseriiklikus	16	OTHER	siseriiklik
@@ -146620,7 +146057,6 @@ brazier	16	OTHER
 cassell	16	OTHER
 libor	16	OTHER
 dahlmeier	16	OTHER
-demb	16	OTHER
 diaby	16	OTHER
 diggins	16	OTHER
 doumbia	16	OTHER
@@ -146661,7 +146097,6 @@ vebj	16	OTHER
 sieber	16	OTHER
 sikl	16	OTHER
 skrasti	16	OTHER
-szyma	16	OTHER
 taguchi	16	OTHER
 talpas	16	OTHER
 toomiste	16	OTHER
@@ -146871,7 +146306,6 @@ baerbock	16	OTHER
 konan	16	OTHER
 vilnis	16	OTHER
 koen	16	OTHER	kudema
-guaid	16	OTHER
 mazie	16	OTHER
 hont	16	OTHER
 ishihara	16	OTHER
@@ -147109,7 +146543,6 @@ teatajat	16	OTHER
 aruka	16	ADJECTIVE	arukas
 informatsiooniks	16	NOUN,OTHER	informatsioon
 puulõike	16	OTHER
-liptovsk	16	OTHER
 korrakaitseorgan	16	OTHER
 hukkamisele	16	OTHER
 akas	16	OTHER
@@ -147300,7 +146733,6 @@ lauritz	16	OTHER
 destruktiivse	16	OTHER	destruktiivne
 asulatele	16	NOUN,OTHER	asula
 brodsky	16	OTHER
-elebi	16	OTHER
 iii-l	16	OTHER
 taasesitamist	16	OTHER
 kasvajatega	16	NOUN,OTHER	kasvaja
@@ -147517,7 +146949,6 @@ capuleti	16	OTHER
 rusticana	16	OTHER
 seta	16	OTHER
 egitto	16	OTHER
-sistance	16	OTHER
 paremäärmuslike	16	OTHER	paremäärmuslik
 koodisõna	16	OTHER
 dota	16	OTHER
@@ -147729,7 +147160,6 @@ psühhedeelset	16	OTHER	psühhedeelne
 piin	16	NOUN,OTHER
 lavakarjääri	16	OTHER
 mõisahäärber	16	OTHER
-nska	16	OTHER
 neitsisaartel	16	OTHER
 talukoht	16	NOUN,OTHER
 värskendussagedus	16	OTHER
@@ -147840,7 +147270,6 @@ korruptsioonivaba	16	OTHER
 lõuna-poolas	16	OTHER
 brzeg	16	OTHER
 ciechan	16	OTHER
-migr	16	OTHER
 datum	16	OTHER
 süntesaatoreid	16	OTHER
 garnisonist	16	OTHER
@@ -148121,7 +147550,6 @@ hiiemäel	16	OTHER
 kapitaliga	16	NOUN,OTHER	kapital
 metaboliseeritakse	16	OTHER
 tööpäevadel	16	OTHER
-dzki	16	OTHER
 suurvalla	16	OTHER
 juodup	16	OTHER
 vinanivao	16	OTHER
@@ -148337,7 +147765,6 @@ intarsia	16	OTHER
 raudteevägede	16	OTHER
 estnisches	16	OTHER
 pärmid	16	NOUN,OTHER	pärm
-jovanovi	16	OTHER
 veebiallikad	16	OTHER
 initsiaalidega	16	OTHER
 geneetikast	16	NOUN,OTHER	geneetika
@@ -148515,7 +147942,6 @@ maletreeneri	16	OTHER
 ifbb	16	OTHER
 humphries	16	OTHER
 keerutaja	16	OTHER
-saint-m	16	OTHER
 tehismärgala	16	OTHER
 tüübitud	16	OTHER
 rietveld	16	OTHER
@@ -148575,7 +148001,6 @@ ldp	16	OTHER
 põhiõiguse	16	OTHER
 õvanka	16	OTHER
 isosorbiidi	16	OTHER
-s-boulogne	16	OTHER
 tantsurühmast	16	OTHER
 cest	16	OTHER
 hymenochaetales	16	OTHER
@@ -150169,7 +149594,6 @@ oliive	15	OTHER
 autarkia	15	OTHER
 ajakohastada	15	OTHER
 harilikke	15	NOUN,ADJECTIVE	harilik
-gica	15	OTHER
 väekontingent	15	OTHER
 politseilt	15	NOUN,OTHER	politsei
 turumajandusega	15	OTHER
@@ -150414,7 +149838,6 @@ luigia	15	OTHER
 titulaarkiriku	15	OTHER
 laskmast	15	VERB	laskma
 poeta	15	NOUN,OTHER	pood
-dieudonn	15	OTHER
 britannicus	15	OTHER
 aelia	15	OTHER
 chlorus	15	OTHER
@@ -150904,7 +150327,6 @@ tooksid	15	VERB	tooma
 küpseb	15	OTHER	küpsema
 gryffindor	15	OTHER
 lockhart	15	OTHER
-manw	15	OTHER
 alastor	15	OTHER
 paiksete	15	OTHER
 ansv-ks	15	OTHER
@@ -151360,7 +150782,6 @@ gomera	15	OTHER
 üliharva	15	OTHER
 avila	15	OTHER
 asitõendid	15	OTHER
-alarc	15	OTHER
 moya	15	OTHER
 osseetia	15	OTHER
 järgimisel	15	OTHER
@@ -151413,7 +150834,6 @@ lavrovi	15	OTHER
 rostovi-suzdali	15	OTHER
 novgorod-severski	15	OTHER
 katoliiklastega	15	OTHER
-browski	15	OTHER
 aceh	15	OTHER
 tabav	15	OTHER	tabama
 timezones	15	OTHER
@@ -151520,7 +150940,6 @@ huvisfääri	15	OTHER
 antroopsusprintsiip	15	OTHER
 mswati	15	OTHER
 rõhuasetuse	15	OTHER
-lder	15	OTHER
 jacobseni	15	OTHER
 odenses	15	OTHER
 kuldaja	15	OTHER
@@ -151642,7 +151061,6 @@ kaadrist	15	OTHER
 dokumentatsioonis	15	OTHER
 radiant	15	OTHER
 ametinimetuseks	15	OTHER
-rshavn	15	OTHER
 lülitused	15	OTHER
 trükkplaat	15	OTHER
 tableti	15	OTHER
@@ -151701,7 +151119,6 @@ krupa	15	OTHER
 lühikupar	15	OTHER
 vaibumist	15	OTHER
 strelka	15	OTHER
-taish	15	OTHER
 madras	15	OTHER
 vahiteenistuse	15	OTHER
 ferraris	15	OTHER
@@ -152212,7 +151629,6 @@ patric	15	OTHER
 miyuki	15	OTHER
 jeong	15	OTHER
 jota	15	OTHER
-kabor	15	OTHER
 karvonen	15	OTHER
 eiji	15	OTHER
 tof	15	OTHER
@@ -152518,7 +151934,6 @@ miilitsaülema	15	OTHER
 ermil	15	OTHER
 maaisanda	15	OTHER
 ardennides	15	OTHER
-diterran	15	OTHER
 sõlmega	15	NOUN,OTHER	sõlm
 diplomaatiliseks	15	ADJECTIVE	diplomaatiline
 eestkõnelejana	15	OTHER
@@ -152856,7 +152271,6 @@ schafer	15	OTHER
 torv	15	OTHER
 waite	15	OTHER
 weisz	15	OTHER
-rritu	15	OTHER
 baumeister	15	OTHER
 gamlund	15	OTHER
 theologia	15	OTHER
@@ -153729,7 +153143,6 @@ atraktiivse	15	OTHER
 viiekorruselise	15	OTHER
 anuar	15	OTHER
 vokaalpedagoog	15	OTHER
-charg	15	OTHER
 ahelana	15	NOUN,OTHER	ahel
 ühtekuuluvuspoliitika	15	OTHER
 käideldakse	15	OTHER
@@ -153777,7 +153190,6 @@ alghinnaga	15	OTHER
 crone	15	OTHER
 hüdrauliliste	15	OTHER	hüdrauliline
 gmr	15	OTHER
-haute-sa	15	OTHER
 creuse	15	OTHER
 theatrumi	15	OTHER
 treff	15	OTHER
@@ -153830,7 +153242,6 @@ solec	15	OTHER
 staro	15	OTHER
 iaul	15	OTHER
 zittau	15	OTHER
-tatab	15	OTHER
 tende	15	OTHER
 tvere	15	OTHER
 vannes	15	NOUN,OTHER	vann
@@ -154061,7 +153472,6 @@ barbaia	15	OTHER
 maakonnanõukogude	15	OTHER
 veeorganismide	15	OTHER
 orsola	15	OTHER
-malague	15	OTHER
 kometa	15	OTHER
 väljasurev	15	OTHER
 majoraadi	15	OTHER
@@ -154265,7 +153675,6 @@ goodalli	15	OTHER
 antrodiella	15	OTHER
 hawksmoor	15	OTHER
 tehnikamagister	15	OTHER
-saig	15	OTHER
 ihavõime	15	OTHER
 meistriliigaklubiga	15	OTHER
 liivahiired	15	OTHER
@@ -154295,7 +153704,6 @@ pavlivka	15	OTHER
 teatesõidud	15	OTHER
 jaja	15	OTHER
 sõiduautomudel	15	OTHER
-categor	15	OTHER
 goianiense	15	OTHER
 dildod	15	OTHER
 corticiales	15	OTHER
@@ -154785,7 +154193,6 @@ stiililine	15	OTHER
 asjassepuutuvad	15	OTHER
 pamplonas	15	OTHER
 naerdes	15	OTHER	naerma
-gico	15	OTHER
 võimendasid	15	OTHER
 varustatuse	15	OTHER
 autokefaaliat	15	OTHER
@@ -154892,7 +154299,6 @@ jaemüüjate	15	OTHER
 karistuseta	15	OTHER
 stabiliseerumist	15	OTHER
 investeerisid	15	VERB	investeerima
-hallgr	15	OTHER
 paiskunud	15	OTHER
 vosman	15	OTHER
 mageveejärv	15	OTHER
@@ -155207,7 +154613,6 @@ suurejooneliseks	15	OTHER	suurejooneline
 ettekandmist	15	OTHER
 surija	15	OTHER
 sügavikku	15	OTHER
-dzierzyn-ko	15	OTHER
 oster	15	OTHER
 lec	15	OTHER
 sõja-aastad	15	OTHER
@@ -155338,7 +154743,6 @@ pirx	15	OTHER
 bomba	15	OTHER
 iseärasustega	15	OTHER
 halvata	15	ADJECTIVE	halb
-barincrement	15	OTHER
 märtrit	15	OTHER
 peatuspaigaks	15	OTHER
 outokumpu	15	OTHER
@@ -156286,7 +155690,6 @@ estobuntu	15	OTHER
 miinimumnõuded	15	OTHER
 eluohtlikuks	15	OTHER	eluohtlik
 kõvadusega	15	OTHER
-vartheta	15	OTHER
 rahvussuhete	15	OTHER
 kantserogeensed	15	OTHER	kantserogeenne
 aatomiraadius	15	OTHER
@@ -156635,7 +156038,6 @@ padisel	15	OTHER
 mängivaks	15	OTHER
 turuväärtuse	15	OTHER
 peseetat	15	OTHER
-sico	15	OTHER
 waseda	15	OTHER
 em-finaalturniirile	15	OTHER
 uriel	15	OTHER
@@ -156716,7 +156118,6 @@ smoli	15	OTHER
 kolnikov	15	OTHER
 zahra	15	OTHER
 anastasi	15	OTHER
-sgeir	15	OTHER
 banerjee	15	OTHER
 blinken	15	OTHER
 stine	15	OTHER
@@ -156731,7 +156132,6 @@ hoekstra	15	OTHER
 iloilo	15	OTHER
 kokoitõ	15	OTHER
 judita	15	OTHER
-matth	15	OTHER
 nien	15	OTHER
 uts	15	OTHER
 macky	15	OTHER
@@ -156770,7 +156170,6 @@ retouched	15	OTHER
 cinnamomum	15	OTHER
 närimiskummi	15	OTHER
 onne	15	OTHER
-chalon-sur-sa	15	OTHER
 ruudiliste	15	OTHER
 projektsioone	15	OTHER
 sirgjooned	15	OTHER
@@ -157033,7 +156432,6 @@ omapäraselt	15	OTHER	omapärane
 almuste	15	NOUN,OTHER	almus
 sandakan	15	OTHER
 lõunatiivas	15	OTHER
-milie	15	OTHER
 traagiliste	15	OTHER	traagiline
 tetragrammi	15	OTHER
 macmillani	15	OTHER
@@ -157802,7 +157200,6 @@ anfang	15	OTHER
 savonese	15	OTHER
 arianiti	15	OTHER
 vaimulikega	15	NOUN,OTHER	vaimulik
-zelay	15	OTHER
 merlot	15	OTHER
 peterhofis	15	OTHER
 venise	15	OTHER
@@ -158035,7 +157432,6 @@ bichon	15	OTHER
 haldeni	15	OTHER
 pikardia	15	OTHER
 ainuomandisse	15	OTHER
-shtml	15	OTHER
 mantia	15	OTHER
 esiksingel	15	OTHER
 juulirevolutsiooni	15	OTHER
@@ -158083,7 +157479,6 @@ vere-aju	15	OTHER
 y-galerii	15	OTHER
 parameetrites	15	NOUN,OTHER	parameeter
 rnad	15	OTHER
-neas	15	OTHER
 upic	15	OTHER
 joonistamisest	15	OTHER
 aktseptori	15	OTHER
@@ -158215,15 +157610,12 @@ parvede	15	NOUN,OTHER	parv
 silmaallikad	15	OTHER
 lahustükist	15	OTHER
 bas-rhini	15	OTHER
-abitibi-t	15	OTHER
 miscamingue	15	OTHER
 annu	15	OTHER
 augstkalne	15	OTHER
 koulikoro	15	OTHER
 bieru	15	OTHER
-blatn	15	OTHER
 lääneringkonnas	15	OTHER
-ebov	15	OTHER
 dannenberg	15	OTHER
 daugailiai	15	OTHER
 dreima	15	OTHER
@@ -158300,7 +157692,6 @@ type-c	15	OTHER
 bitiline	15	OTHER
 ciws	15	OTHER
 komtuurile	15	OTHER
-montlu	15	OTHER
 kriminaalkolleegium	15	OTHER
 metsaseaduse	15	OTHER
 pindmised	15	OTHER	pindmine
@@ -160814,7 +160205,6 @@ tehnikakolled	14	OTHER
 harukontor	14	OTHER
 verdes	14	OTHER
 cidade	14	OTHER
-lcar	14	OTHER
 meelelaadi	14	OTHER
 kohendatud	14	OTHER
 vastustest	14	NOUN,OTHER	vastus
@@ -160880,7 +160270,6 @@ patjala	14	OTHER
 petaaluse	14	OTHER
 pokardi	14	OTHER
 põikva	14	OTHER
-saire	14	OTHER
 seljamäe	14	OTHER
 treppoja	14	OTHER
 urita	14	OTHER
@@ -161355,7 +160744,6 @@ cze	14	OTHER
 ecowas	14	OTHER
 kog	14	OTHER
 mex	14	OTHER
-secr	14	OTHER
 trainer	14	OTHER
 tog	14	OTHER
 valkyrie	14	OTHER
@@ -161831,7 +161219,6 @@ kalimantan	14	OTHER
 põhitoiduks	14	OTHER
 kopeerima	14	OTHER
 pääsetee	14	OTHER
-chaumi	14	OTHER
 magi	14	OTHER
 taevale	14	NOUN,OTHER	taevas
 romasid	14	OTHER
@@ -162001,7 +161388,6 @@ sulaseid	14	NOUN,OTHER	sulane
 masendav	14	OTHER
 inkasso	14	OTHER
 cruising	14	OTHER
-kka	14	OTHER
 surmavaid	14	OTHER	surmama
 usaldasid	14	VERB	usaldama
 bleuler	14	OTHER
@@ -162339,7 +161725,6 @@ idakallast	14	OTHER
 olümpiakomiteede	14	OTHER
 pinerolo	14	OTHER
 testima	14	OTHER
-plenkovi	14	OTHER
 sopron	14	OTHER
 reichsgau	14	OTHER
 pikamaajooksu	14	OTHER
@@ -163003,7 +162388,6 @@ tuwe	14	OTHER
 deloitte	14	OTHER
 maydelliga	14	OTHER
 maaringkond	14	OTHER
-printf	14	OTHER
 vorminguid	14	OTHER
 bool	14	OTHER
 freistadt	14	OTHER
@@ -163346,7 +162730,6 @@ seostega	14	NOUN,OTHER	seos
 mariette	14	OTHER
 tutanhamon	14	OTHER
 v-t	14	OTHER
-nch	14	OTHER
 kukega	14	NOUN,OTHER	kukk
 dispanser	14	OTHER
 nurgalt	14	NOUN,OTHER	nurk
@@ -163553,7 +162936,6 @@ vahemälud	14	OTHER
 eemaldamisest	14	OTHER
 printsist	14	NOUN,OTHER	prints
 glimt	14	OTHER
-rste	14	OTHER
 peresse	14	NOUN,OTHER	pere
 sõbrapäeva	14	OTHER
 degenereerunud	14	OTHER
@@ -164033,7 +163415,6 @@ käsilane	14	OTHER
 okh	14	OTHER
 jäägist	14	NOUN,OTHER	jääk
 keskkonnamuutuste	14	OTHER
-stwa	14	OTHER
 streletsid	14	OTHER
 majeure	14	OTHER
 hoonestusõigus	14	OTHER
@@ -164437,7 +163818,6 @@ kassetis	14	OTHER
 kekkoneni	14	OTHER
 meditsiinikeskuse	14	OTHER
 rajono	14	OTHER
-montju	14	OTHER
 linnakeskkonna	14	OTHER
 catalana	14	OTHER
 aljak	14	OTHER
@@ -164466,7 +163846,6 @@ pandre	14	OTHER
 pealetungioperatsioonis	14	OTHER
 photographie	14	OTHER
 urawa	14	OTHER
-iaid	14	OTHER
 enovski	14	OTHER
 plahvatamisel	14	OTHER
 taeblas	14	OTHER
@@ -164848,7 +164227,6 @@ anemia	14	OTHER
 loomkatsetes	14	OTHER
 uudistetoimetuses	14	OTHER
 kulturistid	14	OTHER
-stackrel	14	OTHER
 couleurs	14	OTHER
 moier	14	OTHER
 nirm	14	OTHER
@@ -166936,7 +166314,6 @@ hääletatakse	13	VERB	hääletama
 haavanud	13	OTHER
 õigeusulise	13	OTHER
 põimis	13	OTHER
-ndre	13	OTHER
 karske	13	ADJECTIVE
 libarebased	13	OTHER
 vastupidavamaid	13	OTHER
@@ -167457,7 +166834,6 @@ blokaadis	13	OTHER
 gazasse	13	OTHER
 institutum	13	OTHER
 hiinakeelse	13	OTHER
-maranh	13	OTHER
 toribio	13	OTHER
 gestis	13	OTHER
 choiseul	13	OTHER
@@ -167820,7 +167196,6 @@ ahenobarbus	13	OTHER
 anadze	13	OTHER
 paganlikust	13	OTHER	paganlik
 pedersson	13	OTHER
-galdh	13	OTHER
 loodusjõud	13	OTHER
 svalbardil	13	OTHER
 vallavalitsuste	13	OTHER
@@ -168078,7 +167453,6 @@ võrkpallimeeskonna	13	OTHER
 suusatajat	13	OTHER
 mäekurus	13	OTHER
 muhkkatku	13	OTHER
-anakkale	13	OTHER
 armanda	13	OTHER
 pornotäht	13	OTHER
 malemaailmameister	13	OTHER
@@ -168110,7 +167484,6 @@ gulk	13	OTHER
 imaveres	13	OTHER
 fonograafi	13	OTHER
 verisemaid	13	OTHER	verine
-jean-b	13	OTHER
 profittlichi	13	OTHER
 tannil	13	OTHER
 paldra	13	OTHER
@@ -168172,7 +167545,6 @@ laiaulatuslike	13	OTHER
 uus-granada	13	OTHER
 akaki	13	OTHER
 cisneros	13	OTHER
-rinc	13	OTHER
 lääneosale	13	OTHER
 metsamaast	13	OTHER
 munitsipaal	13	OTHER
@@ -168728,7 +168100,6 @@ linateoses	13	OTHER
 sajusemad	13	OTHER
 delikatess	13	OTHER
 õudusunenägu	13	OTHER
-chauss	13	OTHER
 tibla	13	NOUN,OTHER
 ratsutades	13	OTHER
 flindersi	13	OTHER
@@ -168741,7 +168112,6 @@ indiaanlase	13	OTHER
 eene	13	OTHER
 vähemustele	13	OTHER
 kubernerivalimised	13	OTHER
-stepanovi	13	OTHER
 reklaamivad	13	OTHER
 küljepikkustega	13	OTHER
 sudak	13	OTHER
@@ -168809,7 +168179,6 @@ tiibrakettide	13	OTHER
 juhtlaev	13	OTHER
 elektrigeneraatori	13	NOUN,OTHER	elektrigeneraator
 bcs-teooria	13	OTHER
-uparrow	13	OTHER
 väikemees	13	OTHER
 uuestisündi	13	OTHER
 meditsiiniõpingud	13	OTHER
@@ -169133,7 +168502,6 @@ invaspordi	13	OTHER
 poide	13	OTHER
 viimisest	13	OTHER
 turniiriga	13	OTHER
-chessgames	13	OTHER
 kabelikivi	13	OTHER
 hiidrahnud	13	OTHER
 kodukootud	13	OTHER
@@ -169183,7 +168551,6 @@ bosh	13	OTHER
 celina	13	OTHER
 doan	13	OTHER
 doucour	13	OTHER
-drobn	13	OTHER
 dybala	13	OTHER
 escudero	13	OTHER
 falcao	13	OTHER
@@ -169566,7 +168933,6 @@ liikmeliseks	13	OTHER
 võõrustada	13	OTHER
 maieri	13	OTHER
 faksiimiletrükk	13	OTHER
-finist	13	OTHER
 massimeedias	13	OTHER
 segatult	13	OTHER
 edelapoolne	13	OTHER
@@ -170652,7 +170018,6 @@ npc	13	OTHER
 veendumustele	13	OTHER
 üllatust	13	NOUN,OTHER	üllatus
 joonistub	13	OTHER
-coand	13	OTHER
 frobeen	13	OTHER
 biographieen	13	OTHER
 familien-nachrichten	13	OTHER
@@ -170753,7 +170118,6 @@ heliloojaga	13	NOUN,OTHER	helilooja
 normatiivsete	13	OTHER	normatiivne
 dekoratiivset	13	OTHER	dekoratiivne
 ebatüüpilise	13	OTHER	ebatüüpiline
-zempl	13	OTHER
 audiitorite	13	OTHER
 medii	13	OTHER
 schreiben	13	OTHER
@@ -170778,7 +170142,6 @@ maavitsa	13	OTHER
 cammini	13	OTHER
 träume	13	OTHER
 jäätmeveo	13	OTHER
-bezd	13	OTHER
 kisand	13	OTHER
 brenta	13	OTHER
 soave	13	OTHER
@@ -170860,7 +170223,6 @@ kalnas	13	OTHER
 grizzlies	13	OTHER
 arhitektuuripreemia	13	OTHER
 filmiauhindu	13	OTHER
-mendon	13	OTHER
 korvpalliföderatsiooni	13	OTHER
 walser	13	OTHER
 msu	13	OTHER
@@ -170869,7 +170231,6 @@ lanarkshire	13	OTHER
 torustikud	13	OTHER
 reguleerivaid	13	OTHER
 eraldusmärgid	13	OTHER
-roport	13	OTHER
 eelsalk	13	OTHER
 sobivusest	13	OTHER
 koduperenaise	13	OTHER
@@ -171026,8 +170387,6 @@ püsirepertuaaris	13	OTHER
 külastajaga	13	OTHER
 coetus	13	OTHER
 tulevi	13	OTHER
-temesv	13	OTHER
-mpia	13	OTHER
 agatas	13	OTHER
 katastroofilist	13	OTHER	katastroofiline
 kohtusaali	13	OTHER
@@ -171108,7 +170467,6 @@ missos	13	OTHER
 kukerpillide	13	OTHER
 ronneburg	13	OTHER
 komtur	13	OTHER
-barad-d	13	OTHER
 pärnast	13	NOUN,OTHER	pärn
 magnetilisest	13	OTHER	magnetiline
 remmert	13	OTHER
@@ -171177,7 +170535,6 @@ eeslinnuses	13	OTHER
 toimeaineid	13	OTHER
 tootenimi	13	OTHER
 keevitada	13	OTHER
-urland	13	OTHER
 cityle	13	OTHER
 riistvaraliste	13	OTHER
 õhtusöögile	13	NOUN,OTHER	õhtusöök
@@ -171287,7 +170644,6 @@ kretingal	13	OTHER
 ngoma	13	OTHER
 owiczi	13	OTHER
 kuliai	13	OTHER
-omice	13	OTHER
 eles	13	OTHER
 mitrovic	13	OTHER
 mödling	13	OTHER
@@ -171643,7 +170999,6 @@ majutas	13	OTHER
 hildur	13	OTHER
 spetsifikatsioonis	13	OTHER
 buschmanni	13	OTHER
-procyclingstats	13	OTHER
 getost	13	OTHER
 nõustamisel	13	OTHER
 madaldamisel	13	OTHER
@@ -171822,10 +171177,8 @@ küttevee	13	OTHER
 matemaatikainstituudi	13	OTHER
 inverter	13	OTHER
 kärpekavade	13	OTHER
-vulovi	13	OTHER
 lehmbruck	13	OTHER
 gasly	13	OTHER
-hannsson	13	OTHER
 jalamaakuulajate	13	OTHER
 geenil	13	OTHER
 jeanne-claude	13	OTHER
@@ -172244,7 +171597,6 @@ bonelli	13	OTHER
 busto	13	OTHER
 alcuni	13	OTHER
 giardino	13	OTHER
-gation	13	OTHER
 kapitel	13	OTHER
 kroonimistseremoonia	13	OTHER
 kangakudumine	13	OTHER
@@ -173232,7 +172584,6 @@ korintosest	13	OTHER
 sebeoki	13	OTHER
 tehnoloogilisest	13	ADJECTIVE	tehnoloogiline
 pami	13	OTHER
-backgroundcolors	13	OTHER
 rõngastes	13	NOUN,OTHER	rõngas
 aeglasest	13	ADJECTIVE	aeglane
 vangivalvuri	13	OTHER
@@ -173421,7 +172772,6 @@ samari	13	OTHER
 metuusala	13	OTHER
 miitavisse	13	OTHER
 hertsogiriigile	13	OTHER
-rdis	13	OTHER
 iimiks	13	OTHER
 stanovoi	13	OTHER
 galeriisid	13	NOUN,OTHER	galerii
@@ -173533,8 +172883,6 @@ strugi	13	OTHER
 sapropeeli	13	OTHER
 frol	13	OTHER
 munitsipaalringkonda	13	OTHER
-berb	13	OTHER
-boziz	13	OTHER
 tsiviilelanikele	13	OTHER
 radadega	13	NOUN,OTHER	rada
 eulemur	13	OTHER
@@ -173717,7 +173065,6 @@ idarannikust	13	OTHER
 orvud	13	NOUN,OTHER	orb
 tiigrit	13	NOUN,OTHER	tiiger
 ritsiklased	13	OTHER
-ndola	13	OTHER
 grayia	13	OTHER
 natriciteres	13	OTHER
 kirjaoskaja	13	OTHER
@@ -173828,7 +173175,6 @@ ordin-na	13	OTHER
 kasupoja	13	OTHER
 viisakuse	13	OTHER
 tõttas	13	VERB	tõttama
-siey	13	OTHER
 dorfmeister	13	OTHER
 mittetulundusühinguga	13	OTHER
 päästeametis	13	OTHER
@@ -173900,7 +173246,6 @@ pääsemisest	13	OTHER
 meseret	13	OTHER
 batalov	13	OTHER
 mustimets	13	OTHER
-tianu	13	OTHER
 enzensberger	13	OTHER
 alandi	13	OTHER
 pfizeri	13	OTHER
@@ -174066,7 +173411,6 @@ medrano	13	OTHER
 oksmaa	13	OTHER
 saucedo	13	OTHER
 sedaka	13	OTHER
-erifovi	13	OTHER
 toal	13	NOUN,OTHER	tuba
 utada	13	OTHER
 invaliididekodu	13	OTHER
@@ -174248,7 +173592,6 @@ vabavisked	13	OTHER
 vasturünnakute	13	OTHER
 tabamuste	13	OTHER
 segavõistkondadele	13	OTHER
-nytimes	13	OTHER
 hingamisteed	13	OTHER
 macon	13	OTHER
 võrdsustab	13	OTHER
@@ -174548,7 +173891,6 @@ schmeichel	13	OTHER
 szalai	13	OTHER
 leenart	13	OTHER
 sturridge	13	OTHER
-astn	13	OTHER
 zanetti	13	OTHER
 talmre	13	OTHER
 tammus	13	OTHER
@@ -174714,7 +174056,6 @@ omadel	13	NOUN,OTHER	oma
 hoiustamist	13	OTHER
 lehistunud	13	OTHER
 uuraliteni	13	OTHER
-mocratie	13	OTHER
 sõjaväeliselt	13	OTHER	sõjaväeline
 juhuslikele	13	OTHER	juhuslik
 kaljustel	13	OTHER	kaljune
@@ -174862,7 +174203,6 @@ okman	13	OTHER
 ayrault	13	OTHER
 boluarte	13	OTHER
 clegg	13	OTHER
-ncil	13	OTHER
 sooronbaj	13	OTHER
 focke	13	OTHER
 gauck	13	OTHER
@@ -175138,7 +174478,6 @@ n-doll	13	OTHER
 pakkumises	13	OTHER
 pulseeriva	13	OTHER
 gaujienas	13	OTHER
-akovo	13	OTHER
 jambi	13	NOUN,OTHER	jamb
 tuuleparki	13	OTHER
 kujuneks	13	OTHER	kujunema
@@ -175243,7 +174582,6 @@ spordigümnaasium	13	OTHER
 kornijenko	13	OTHER
 aix-marseille	13	OTHER
 akroni	13	OTHER
-wyszy	13	OTHER
 rinken	13	OTHER
 memuaarikirjanik	13	OTHER
 zavadovski	13	OTHER
@@ -175512,7 +174850,6 @@ paberilehe	13	OTHER
 indeterminism	13	OTHER
 testidele	13	OTHER
 õl	13	OTHER
-milankovi	13	OTHER
 surmajuhtumitest	13	OTHER
 köievedaja	13	OTHER
 bertus	13	OTHER
@@ -176280,7 +175617,6 @@ unc	13	OTHER
 wagener	13	OTHER
 tragedia	13	OTHER
 kirjaks	13	NOUN,OTHER	kiri
-ianske	13	OTHER
 tass-i	13	OTHER
 ehitusvalitsus	13	OTHER
 raskeveokite	13	OTHER
@@ -176623,7 +175959,6 @@ põdeda	13	OTHER
 lööklaulude	13	NOUN,OTHER	lööklaul
 lumbricus	13	OTHER
 kiliani	13	OTHER
-friedrichstra	13	OTHER
 sokku	13	OTHER
 rajoonivalitsuse	13	OTHER
 märgistamist	13	OTHER
@@ -176749,7 +176084,6 @@ gavel	13	OTHER
 virgu	13	OTHER
 niello	13	OTHER
 teadustoimetaja	13	OTHER
-tarj	13	OTHER
 amplituudmodulatsioon	13	OTHER
 sadamatehaste	13	OTHER
 hommikusöögiks	13	NOUN,OTHER	hommikusöök
@@ -176978,7 +176312,6 @@ prototüübist	13	OTHER
 seadmuste	13	OTHER
 cda	13	OTHER
 patil	13	OTHER
-ngela	13	OTHER
 beggar	13	OTHER
 margar	13	OTHER
 kaarma-loona	13	OTHER
@@ -177517,7 +176850,6 @@ seca	13	OTHER
 nooriku	13	OTHER
 oberlini	13	OTHER
 raky	13	OTHER
-belv	13	OTHER
 minimoogi	13	OTHER
 intervjueeritava	13	OTHER
 prosopography	13	OTHER
@@ -177616,7 +176948,6 @@ enright	13	OTHER
 histogrammi	13	OTHER
 nordbat	13	OTHER
 nipt	13	OTHER
-nielles-l	13	OTHER
 gavith	13	OTHER
 balticconnectori	13	OTHER
 kosmosevägi	13	OTHER
@@ -177630,7 +176961,6 @@ padwa	13	OTHER
 grande-synthe	13	OTHER
 tootekomponentide	13	OTHER
 pathfinderi	13	OTHER
-lcescu	13	OTHER
 advs	13	OTHER
 mihrab	13	OTHER
 muzaka	13	OTHER
@@ -179994,7 +179324,6 @@ heebreakeelse	12	OTHER
 pattulangemine	12	OTHER
 maole	12	NOUN,OTHER	madu
 samastub	12	OTHER
-ation	12	OTHER
 printsessina	12	OTHER
 raadiotesse	12	NOUN,OTHER	raadio
 mussolinile	12	OTHER
@@ -180441,7 +179770,6 @@ hiltunen	12	OTHER
 tõlgendusel	12	OTHER
 ridva	12	OTHER
 mong	12	OTHER
-louvi	12	OTHER
 linnaõigusi	12	OTHER
 shocking	12	OTHER
 põlisasukate	12	OTHER
@@ -180507,7 +179835,6 @@ toiduainetele	12	NOUN,OTHER	toiduaine
 makrotasandi	12	OTHER
 aastakümnega	12	OTHER
 ametiühingus	12	NOUN,OTHER	ametiühing
-lfur	12	OTHER
 iga-aastasest	12	OTHER	iga-aastane
 asesõnadel	12	NOUN,OTHER	asesõna
 ganga	12	OTHER
@@ -180575,7 +179902,6 @@ filmiarhiivis	12	OTHER
 tiine	12	OTHER
 põlevkivienergeetika	12	OTHER
 näidendivõistlusel	12	OTHER
-al-ghaz	12	OTHER
 brda	12	OTHER
 donets	12	OTHER
 kanab	12	OTHER
@@ -180661,7 +179987,6 @@ bensoehape	12	OTHER
 alifaatsed	12	OTHER
 polariseerunud	12	OTHER
 elektrontiheduse	12	OTHER
-rli	12	OTHER
 elektronegatiivsusega	12	OTHER
 kiirenemist	12	OTHER
 aktiivtsentrisse	12	OTHER
@@ -180888,7 +180213,6 @@ bijelo	12	OTHER
 serblastele	12	NOUN,OTHER	serblane
 netopalk	12	OTHER
 madalikku	12	OTHER
-crnojevi	12	OTHER
 metamorphoses	12	OTHER
 invasioonile	12	NOUN,OTHER	invasioon
 enlargement	12	OTHER
@@ -181304,7 +180628,6 @@ camõesi	12	OTHER
 kodumaistest	12	OTHER	kodumaine
 kristlastelt	12	OTHER
 mosambiiki	12	OTHER
-ntico	12	OTHER
 osalejal	12	OTHER
 valitsetavate	12	OTHER
 hispaaniapäraselt	12	OTHER
@@ -181312,7 +180635,6 @@ mereloomad	12	OTHER
 paise	12	NOUN,OTHER
 inglise-hispaania	12	OTHER
 nide	12	OTHER
-guill	12	OTHER
 demokratische	12	OTHER
 juhtivamaid	12	OTHER
 jagamiste	12	OTHER
@@ -181324,7 +180646,6 @@ vigursuusatamises	12	OTHER
 rahvusriiki	12	OTHER
 lääne-prantsusmaal	12	OTHER
 verticillata	12	OTHER
-qaraba	12	OTHER
 rändhõimud	12	OTHER
 nusa	12	OTHER
 pankrotistumist	12	OTHER
@@ -182142,7 +181463,6 @@ sadestus	12	OTHER
 tammleht	12	OTHER
 matju	12	OTHER
 skaalade	12	OTHER
-lauea	12	OTHER
 reaktiivide	12	OTHER
 rendez-vous	12	OTHER
 ühendil	12	OTHER
@@ -182439,7 +181759,6 @@ ameerikaga	12	OTHER
 võistlejal	12	OTHER
 tulemisel	12	OTHER
 alfaosakeste	12	OTHER
-rium	12	OTHER
 mitmeharuline	12	OTHER
 väetamiseks	12	OTHER
 daini	12	OTHER
@@ -182643,7 +181962,6 @@ eraalgkool	12	OTHER
 alamkapteni	12	OTHER
 karutapjad	12	OTHER
 loodavale	12	OTHER
-orsz	12	OTHER
 mnose	12	OTHER
 tugisammast	12	OTHER
 väheharjasussid	12	OTHER
@@ -183319,7 +182637,6 @@ sobimatust	12	OTHER	sobima
 samatha	12	OTHER
 vauban	12	OTHER
 vellingk	12	OTHER
-i-adad	12	OTHER
 madalseis	12	OTHER
 territoriaalsest	12	OTHER	territoriaalne
 mäestikuni	12	OTHER
@@ -183892,7 +183209,6 @@ ojani	12	NOUN,OTHER	oja
 tollastele	12	OTHER	tollane
 tööstusharudele	12	OTHER
 teravatipuliste	12	OTHER
-educaci	12	OTHER
 väärtustamisele	12	OTHER
 purskekivim	12	OTHER
 praak	12	OTHER
@@ -184015,7 +183331,6 @@ organumi	12	OTHER
 dope	12	OTHER
 kontrapunktiline	12	OTHER
 tuumikust	12	OTHER
-kolozsv	12	OTHER
 teadusfilosoofiat	12	OTHER
 kontrollitavat	12	VERB	kontrollima
 virsiku	12	NOUN,OTHER	virsik
@@ -184266,7 +183581,6 @@ arvutianimatsioon	12	OTHER
 ungli	12	OTHER
 uudu	12	OTHER
 ratatouille	12	OTHER
-deuxi	12	OTHER
 vihmamees	12	OTHER
 öölapsed	12	OTHER
 dubleerib	12	OTHER
@@ -184362,7 +183676,6 @@ torrance	12	OTHER
 lestin	12	OTHER
 hanneman	12	OTHER
 triumfikaare	12	OTHER
-comunit	12	OTHER
 libellus	12	OTHER
 geografia	12	OTHER
 sicht	12	OTHER
@@ -184372,7 +183685,6 @@ profikarjäär	12	OTHER
 saint-paul	12	OTHER
 ciocchi	12	OTHER
 progetto	12	OTHER
-caract	12	OTHER
 milly	12	OTHER
 osipov	12	OTHER
 audern	12	OTHER
@@ -185019,7 +184331,6 @@ seitsmeste	12	OTHER
 läbimõeldult	12	OTHER
 võlvkaar	12	OTHER
 liiklusjärelevalve	12	OTHER
-kisv	12	OTHER
 debeikiai	12	OTHER
 cegl	12	OTHER
 zgierzi	12	OTHER
@@ -185066,7 +184377,6 @@ salenieki	12	OTHER
 silenieki	12	OTHER
 smithfield	12	OTHER
 tki	12	OTHER
-ywiec	12	OTHER
 tarnogr	12	OTHER
 tauj	12	OTHER
 tellin	12	VERB	tellima
@@ -185604,7 +184914,6 @@ antiikva	12	OTHER
 septimit	12	OTHER
 lennueskadrill	12	OTHER
 päikesekella	12	OTHER
-odot	12	OTHER
 kõrgsageduslik	12	OTHER
 sisenemisest	12	OTHER
 geograafina	12	OTHER
@@ -185766,7 +185075,6 @@ detekteerimisel	12	OTHER
 arkiv	12	OTHER
 eveliis	12	OTHER
 sobibori	12	OTHER
-rsssf	12	OTHER
 gapi	12	OTHER
 korrakaitsjate	12	OTHER
 kunstiajalooline	12	OTHER
@@ -185858,7 +185166,6 @@ pandiga	12	NOUN,OTHER	pant
 silmeti	12	OTHER
 kiraalse	12	OTHER
 individuaalalad	12	OTHER
-pmod	12	OTHER
 kohandi	12	OTHER
 usundiloolisi	12	OTHER
 latam	12	OTHER
@@ -185931,7 +185238,6 @@ kslas	12	OTHER
 solidi	12	OTHER
 photopointi	12	OTHER
 tomorrowland	12	OTHER
-teau-thierry	12	OTHER
 sajid	12	OTHER
 aadlielamu	12	OTHER
 sekveneerimist	12	OTHER
@@ -185976,7 +185282,6 @@ entu	12	OTHER
 balesi	12	OTHER
 projektijuhtimist	12	OTHER
 teadusbussi	12	OTHER
-guier	12	OTHER
 liudsamblikulaadsed	12	OTHER
 onze-lieve-vrouw	12	OTHER
 temporündaja	12	OTHER
@@ -185994,7 +185299,6 @@ egf	12	OTHER
 teadmuspanga	12	OTHER
 haridusfoorum	12	OTHER
 tarnijalt	12	OTHER
-penthi	12	OTHER
 colfaxi	12	OTHER
 meilogu	12	OTHER
 supelasutuse	12	OTHER
@@ -186016,14 +185320,12 @@ uudisfoto	12	OTHER
 staatsdruckerei	12	OTHER
 mhv	12	OTHER
 arraske	12	OTHER
-hurac	12	OTHER
 himmelpforteni	12	OTHER
 marjinkas	12	OTHER
 ahvirõugete	12	OTHER
 indometatsiini	12	OTHER
 kuiter	12	OTHER
 auxi-le-ch	12	OTHER
-sains-l	12	OTHER
 mojm	12	OTHER
 sinitsina	12	OTHER
 ankh-morpoki	12	OTHER
@@ -186042,7 +185344,6 @@ loes	12	OTHER
 cfdna	12	OTHER
 värvinäidis	12	OTHER
 voronenkov	12	OTHER
-stroke-width	12	OTHER
 opolest	12	OTHER
 meyercrantz	12	OTHER
 thüm	12	OTHER

@@ -312,7 +312,6 @@ tāds	10760	OTHER
 pašu	10677	NOUN,OTHER
 pārāk	10623	OTHER
 esi	10609	VERB	būt
-text-align	10591	OTHER
 neviens	10565	OTHER
 baltijas	10562	OTHER
 futbola	10490	NOUN,OTHER	futbols
@@ -2345,10 +2344,7 @@ nepieciešama	1806	ADJECTIVE	nepieciešams
 īpašumā	1805	NOUN,OTHER	īpašums
 piešķirta	1803	OTHER	piešķirt
 lika	1803	VERB	likt
-marker-symbol	1803	OTHER
 piedāvā	1802	OTHER	piedāvāt
-marker-size	1802	OTHER
-marker-color	1802	OTHER
 japānā	1801	OTHER
 galva	1801	NOUN,OTHER
 četriem	1801	OTHER	četri
@@ -4726,7 +4722,6 @@ bumbu	894	NOUN,OTHER	bumba
 darbiniekiem	894	NOUN,OTHER	darbinieks
 kapu	894	NOUN,OTHER	kaps
 klosteris	894	NOUN,OTHER
-data-ve-attributes	894	OTHER
 saprata	894	VERB	saprast
 drošību	893	NOUN,OTHER	drošība
 cikls	893	OTHER
@@ -14217,7 +14212,6 @@ rīkles	266	NOUN,OTHER	rīkle
 dobumu	266	NOUN,OTHER	dobums
 krāslavā	266	OTHER
 slaids	266	ADJECTIVE
-data-sort-value	266	OTHER
 gājusi	266	VERB	gājis
 zīmogu	266	OTHER
 humors	266	NOUN,OTHER
@@ -15047,7 +15041,6 @@ vitamīna	248	OTHER
 smārdes	248	OTHER
 upīša	248	OTHER
 gambīts	248	OTHER
-chess-results	248	OTHER
 meklētu	248	VERB	meklēt
 informatīvais	248	OTHER	informatīvs
 tiesnesim	248	NOUN,OTHER	tiesnesis
@@ -29649,7 +29642,6 @@ hiēnu	97	OTHER
 šeins	97	OTHER
 līdumnieki	97	OTHER
 ķengurs	97	NOUN,OTHER
-sports-reference	97	OTHER
 viedtālrunis	97	NOUN,OTHER
 ērls	97	OTHER
 asistente	97	OTHER
@@ -29693,7 +29685,6 @@ otrām	97	ADJECTIVE	otrs
 otrus	97	ADJECTIVE	otrs
 kinoaktieri	96	OTHER
 rakstošie	96	OTHER	rakstīt
-ifempty	96	OTHER
 šahists	96	OTHER
 meteoroloģisko	96	OTHER
 apgabalus	96	OTHER
@@ -31487,7 +31478,6 @@ virsdzimta	87	OTHER
 areāls	87	OTHER
 aizmainīts	87	OTHER
 pussarga	87	OTHER
-colspan	87	OTHER
 zondi	87	OTHER
 malējais	87	OTHER
 lopkopība	87	OTHER
@@ -33395,7 +33385,6 @@ embūte	79	OTHER
 atdošanu	79	OTHER
 reprezentācijas	79	OTHER
 dzelzsrūdas	79	OTHER
-ndby	79	OTHER
 krakova	79	PROPER_NOUN
 vit	79	OTHER
 degunradžu	79	NOUN,OTHER	degunradzis
@@ -34366,7 +34355,6 @@ jaunnedēļ	78	OTHER
 čaļus	78	NOUN,OTHER
 austroungārijas	77	OTHER
 kņazu	77	NOUN,OTHER	kņazs
-panoramio	77	OTHER
 svītas	77	OTHER
 miests	77	OTHER
 kinorežisori	77	OTHER
@@ -34642,7 +34630,6 @@ navigācijai	77	OTHER
 bertrāns	77	OTHER
 minerālvielām	77	OTHER
 paziņojusi	77	OTHER	paziņot
-garc	77	OTHER
 sagrautā	77	OTHER	sagraut
 leslija	77	OTHER
 peterson	77	OTHER
@@ -35460,7 +35447,6 @@ pusmuiža	75	OTHER
 pilskalni	75	NOUN,OTHER	pilskalns
 bruņniecības	75	OTHER
 mestrs	75	OTHER
-wdt	75	OTHER
 kopvalsts	75	OTHER
 bohēmijas	75	OTHER
 ernsts	75	OTHER
@@ -35696,7 +35682,6 @@ līvenu	75	OTHER
 sekojošajās	75	OTHER	sekot
 hof	75	OTHER
 pingvīns	75	NOUN,OTHER
-rlitz	75	OTHER
 gaidāmā	75	OTHER	gaidīt
 kristalizējas	75	OTHER
 indikators	75	OTHER
@@ -36299,7 +36284,6 @@ poļakovs	74	OTHER
 augšdelma	74	OTHER
 como	74	OTHER
 valēriju	74	OTHER
-vmatrix	74	OTHER
 spektrometrs	74	OTHER
 mācītājmuižu	74	OTHER
 altārgleznu	74	OTHER
@@ -36584,7 +36568,6 @@ dirk	73	OTHER
 stadioni	73	NOUN,OTHER	stadions
 urugvajas	73	OTHER
 ids	73	OTHER
-externaldata	73	OTHER
 skrajciemi	73	OTHER
 provincēs	73	OTHER
 laicīgā	73	OTHER
@@ -37276,7 +37259,6 @@ reorganizēja	72	OTHER	reorganizēt
 orbītu	72	NOUN,OTHER	orbīta
 izmirušu	72	OTHER
 šelfa	72	OTHER
-rowspan	72	OTHER
 gleznotāji	72	NOUN,OTHER	gleznotājs
 zenit	72	OTHER
 geoshape	72	OTHER
@@ -37605,7 +37587,6 @@ groznijas	71	OTHER
 bostona	71	PROPER_NOUN
 žilina	71	OTHER
 odesa	71	PROPER_NOUN
-ferencv	71	OTHER
 sarežģī	71	OTHER	sarežģīt
 barošana	71	OTHER
 nejauša	71	OTHER	nejaušs
@@ -37837,7 +37818,6 @@ dzimumam	71	NOUN,OTHER	dzimums
 sivers	71	OTHER
 apraide	71	OTHER
 ātrslidotājs	71	OTHER
-horv	71	OTHER
 ģeometriskās	71	ADJECTIVE	ģeometrisks
 lakstaugiem	71	OTHER
 lentu	71	OTHER
@@ -38052,7 +38032,6 @@ tupi	71	NOUN,OTHER
 uzdrošinās	71	NOUN,OTHER
 vieglprātīgi	71	NOUN,OTHER
 vērīgi	71	NOUN,OTHER
-bgcolor	70	OTHER
 premjerlīgā	70	OTHER
 zobenbrāļu	70	OTHER
 čehoslovākijā	70	OTHER
@@ -39012,7 +38991,6 @@ neatstāja	69	OTHER	atstāt
 runām	69	NOUN,OTHER	runa
 akmeņainās	69	ADJECTIVE	akmeņains
 vēstīts	69	VERB	vēstīt
-nchez	69	OTHER
 vakarēdiens	69	OTHER
 raksturīgām	69	ADJECTIVE	raksturīgs
 ievērojamās	69	ADJECTIVE	ievērojams
@@ -39134,7 +39112,6 @@ peka	69	OTHER
 vidusdaļas	69	OTHER
 džonsu	69	OTHER
 kalmāriem	69	OTHER
-ttingen	69	OTHER
 domēnus	69	OTHER
 zaļkalns	69	OTHER
 gleznošanu	69	OTHER
@@ -39221,7 +39198,6 @@ sardžu	69	OTHER
 macropus	69	OTHER
 osasuna	69	OTHER
 alopecurus	69	OTHER
-vdots	69	OTHER
 ciklon	69	OTHER
 glonass-m	69	OTHER
 dauphin	69	OTHER
@@ -39800,9 +39776,7 @@ dārgakmens	68	NOUN,OTHER
 mihajs	68	OTHER
 burovs	68	OTHER
 tībingenes	68	OTHER
-rium	68	OTHER
 šāvēju	68	NOUN,OTHER	šāvējs
-nster	68	OTHER
 mors	68	OTHER
 motacilla	68	OTHER
 vadima	68	OTHER
@@ -40310,7 +40284,6 @@ eredivisie	67	OTHER
 hercogiste	67	NOUN,OTHER
 mātītei	67	NOUN,OTHER	mātīte
 astronauti	67	OTHER
-mathbf	67	OTHER
 alžīrijas	67	OTHER
 sāmsalas	67	OTHER
 intelsat	67	OTHER
@@ -40388,9 +40361,7 @@ steigšus	67	OTHER
 urartu	67	OTHER
 skopje	67	OTHER
 budu	67	PROPER_NOUN
-montr	67	OTHER
 monreāla	67	OTHER
-lerenga	67	OTHER
 steaua	67	OTHER
 ļviva	67	OTHER
 ieteikumiem	67	NOUN,OTHER	ieteikums
@@ -40689,7 +40660,6 @@ konsistenci	67	OTHER
 karija	67	OTHER
 kameņu	67	OTHER
 margaritu	67	PROPER_NOUN
-bigl	67	OTHER
 macmillan	67	OTHER
 čempionei	67	OTHER
 elzas	67	PROPER_NOUN
@@ -40748,7 +40718,6 @@ kaapelitehdas	67	OTHER
 fika	67	OTHER
 muhāfaza	67	OTHER
 psammosteus	67	OTHER
-navajowhite	67	OTHER
 nepalīdzēja	67	VERB	nepalīdzēt
 kopēt	67	OTHER
 manieres	67	OTHER
@@ -41047,7 +41016,6 @@ morfoloģija	66	OTHER
 mavericks	66	OTHER
 saslēgšanās	66	OTHER
 diennakšu	66	NOUN,OTHER	diennakts
-sortbottom	66	OTHER
 superlīga	66	OTHER
 ber	66	VERB	bērt
 udhs	66	OTHER
@@ -41325,7 +41293,6 @@ arheoloģe	66	NOUN,OTHER
 prinss	66	OTHER
 nida	66	PROPER_NOUN
 pamanāmas	66	OTHER	pamanīt
-ldots	66	OTHER
 arčibalds	66	OTHER
 noskaidrošanai	66	OTHER
 klāva	66	OTHER
@@ -41441,7 +41408,6 @@ ansī	66	OTHER
 daivu	66	OTHER
 sedimentācijas	66	OTHER
 koksngraužu	66	OTHER
-bigr	66	OTHER
 vazdiks	66	OTHER
 migrējošo	66	OTHER	migrēt
 evakuācijai	66	OTHER
@@ -41857,7 +41823,6 @@ krievzemes	65	OTHER
 paaugstinājās	65	OTHER	paaugstināties
 avalanche	65	OTHER
 dzimumbriedumu	65	OTHER
-mathrm	65	OTHER
 ketlers	65	OTHER
 rotten	65	OTHER
 žemaitijas	65	OTHER
@@ -42058,7 +42023,6 @@ prūsis	65	OTHER
 uzvilka	65	OTHER	uzvilkt
 izjaslavs	65	OTHER
 dramatisko	65	OTHER	dramatisks
-tszej	65	OTHER
 mauro	65	OTHER
 kabeļi	65	OTHER
 kanjons	65	OTHER
@@ -43060,7 +43024,6 @@ simfoniskam	64	OTHER
 siegfried	64	OTHER
 hannu	64	OTHER
 diecēzi	64	OTHER
-nigsberg	64	OTHER
 nažu	64	NOUN,OTHER	nazis
 marša	64	OTHER
 mannerheim	64	OTHER
@@ -44835,7 +44798,6 @@ sadalīšanai	61	OTHER
 izpildē	61	OTHER
 uzlabošanos	61	OTHER
 vispārējai	61	OTHER	vispārējs
-background-color	61	OTHER
 uliss	61	OTHER
 jānogādā	61	OTHER	nogādāt
 pāļu	61	OTHER
@@ -44852,8 +44814,6 @@ kettler	61	OTHER
 nig	61	OTHER
 pārdos	61	VERB	pārdot
 retorikas	61	OTHER
-tbol	61	OTHER
-rdoba	61	OTHER
 kuritibas	61	OTHER
 botafogo	61	OTHER
 gori	61	OTHER
@@ -45157,7 +45117,6 @@ roktura	61	OTHER
 gepardu	61	OTHER
 izmēģinātu	61	OTHER	izmēģināt
 koncentrēt	61	OTHER
-cker	61	OTHER
 ciconia	61	OTHER
 ietve	61	OTHER
 lam	61	OTHER
@@ -45710,7 +45669,6 @@ atola	60	OTHER
 osmaņi	60	OTHER
 vārpiņas	60	OTHER
 čeļabinskas	60	OTHER
-operatorname	60	OTHER
 sojers	60	OTHER
 albion	60	OTHER
 maskavijas	60	OTHER
@@ -46068,7 +46026,6 @@ jawa	60	OTHER
 marihuāna	60	NOUN,OTHER
 pussargu	60	OTHER
 krūškurvja	60	NOUN,OTHER	krūškurvis
-basketball-reference	60	OTHER
 klintona	60	OTHER
 rīkotājs	60	OTHER
 paparžaugu	60	OTHER
@@ -47855,7 +47812,6 @@ vladimiras-suzdaļas	58	OTHER
 administrē	58	OTHER
 šostakovičs	58	OTHER
 gleznotājiem	58	NOUN,OTHER	gleznotājs
-encyclop	58	OTHER
 ģenerālgubernatoram	58	OTHER
 savākts	58	OTHER	savākt
 nīlzirgi	58	NOUN,OTHER	nīlzirgs
@@ -48131,7 +48087,6 @@ strāvai	58	NOUN,OTHER	strāva
 sekrēts	58	OTHER
 apakškārtu	58	OTHER
 vizuālajiem	58	OTHER	vizuāls
-teau	58	OTHER
 pūcītis	58	OTHER
 kārti	58	NOUN,OTHER	kārt
 kupla	58	OTHER
@@ -48189,7 +48144,6 @@ enija	58	PROPER_NOUN
 ritenberga	58	OTHER
 savrups	58	OTHER
 traucējums	58	NOUN,OTHER
-qquad	58	OTHER
 nogatavošanās	58	OTHER
 trolejbusam	58	OTHER
 sūklis	58	OTHER
@@ -48642,7 +48596,6 @@ uzņemtie	57	OTHER	uzņemt
 lokauta	57	OTHER
 jozefa	57	OTHER
 ceturtdaļfināli	57	OTHER
-fenerbah	57	OTHER
 versaļas	57	OTHER
 dem	57	OTHER
 boļševiki	57	OTHER
@@ -48782,7 +48735,6 @@ pārspēku	57	OTHER
 ernestam	57	PROPER_NOUN
 sponsori	57	OTHER
 baņa	57	OTHER
-lland	57	OTHER
 samara	57	PROPER_NOUN
 vila	57	PROPER_NOUN
 orbitāļu	57	OTHER
@@ -49240,9 +49192,7 @@ lovegame	57	OTHER
 tapirs	57	NOUN,OTHER
 nenoslīdēja	57	OTHER
 ibisi	57	OTHER
-gameid	57	OTHER
 compid	57	OTHER
-roundid	57	OTHER
 skatitaji	57	OTHER
 izpletņlēkšanas	57	OTHER
 nemīlētie	57	OTHER	mīlēt
@@ -49987,7 +49937,6 @@ rasēm	56	NOUN,OTHER	rase
 noteicošo	56	OTHER	noteikt
 eļļām	56	NOUN,OTHER	eļļa
 uzkrāšana	56	OTHER
-displaystyle	56	OTHER
 izvirzījumu	56	OTHER
 pielikumi	56	OTHER
 redzeslokā	56	OTHER
@@ -50028,7 +49977,6 @@ aģentus	56	OTHER
 adolfs	56	OTHER
 wir	56	OTHER
 boleslav	56	OTHER
-nordsj	56	OTHER
 eb	56	OTHER
 rakvere	56	OTHER
 chievo	56	OTHER
@@ -50432,7 +50380,6 @@ dorsālās	56	OTHER
 varenais	56	ADJECTIVE	varens
 bruņa	56	OTHER
 aizlido	56	OTHER	aizlidot
-rjestad	56	OTHER
 rotoru	56	OTHER
 karkasa	56	OTHER
 divtaktu	56	OTHER
@@ -51012,7 +50959,6 @@ marksisma	55	OTHER
 paveidi	55	OTHER
 rapa	55	OTHER
 pomerānijas	55	OTHER
-cfecec	55	OTHER
 rietumvācijas	55	OTHER
 hanistes	55	OTHER
 batumi	55	OTHER
@@ -51068,7 +51014,6 @@ olympiacos	55	OTHER
 nikaragvas	55	OTHER
 ofensīvas	55	OTHER
 trolejbuss	55	OTHER
-chessgames	55	OTHER
 jaroslava	55	OTHER
 departamentiem	55	OTHER
 kijivu	55	OTHER
@@ -51144,7 +51089,6 @@ plašākiem	55	ADJECTIVE	plašs
 svešās	55	ADJECTIVE	svešs
 matēriju	55	OTHER
 lāpstiņām	55	OTHER
-longrightarrow	55	OTHER
 matemātiskie	55	ADJECTIVE	matemātisks
 paātrināta	55	OTHER	paātrināt
 vājāks	55	ADJECTIVE
@@ -51448,7 +51392,6 @@ viktor	55	OTHER
 roko	55	OTHER
 iedarboties	55	OTHER
 freiherr	55	OTHER
-eisb	55	OTHER
 izraisītājs	55	OTHER
 vertikāls	55	OTHER
 vickers	55	OTHER
@@ -51712,7 +51655,6 @@ mharē	55	OTHER
 cxd	55	OTHER
 lxd	55	OTHER
 zāns	55	OTHER
-ebec	55	OTHER
 mcculloch	55	OTHER
 madmuazēla	55	OTHER
 cerastium	55	OTHER
@@ -53834,7 +53776,6 @@ pārsaukta	52	OTHER	pārsaukt
 drēzdenes	52	OTHER
 zalcburgas	52	OTHER
 mežmalās	52	NOUN,OTHER	mežmala
-eliteprospects	52	OTHER
 upsālas	52	OTHER
 izceļoja	52	OTHER	izceļot
 rovers	52	OTHER
@@ -54309,7 +54250,6 @@ pieguļošo	52	OTHER
 nelabprāt	52	OTHER
 vidēm	52	NOUN,OTHER	vide
 signālam	52	OTHER
-douard	52	OTHER
 jūrascūciņas	52	NOUN,OTHER	jūrascūciņa
 piešķira	52	OTHER
 proģimnāzijā	52	OTHER
@@ -55232,7 +55172,6 @@ maksimiliāns	51	OTHER
 novaja	51	OTHER
 konstruktors	51	OTHER
 treknrakstā	51	OTHER
-img	51	OTHER
 autoceļam	51	OTHER
 denveras	51	OTHER
 olivjē	51	PROPER_NOUN
@@ -55856,7 +55795,6 @@ hirremas	51	OTHER
 endokrīnās	51	OTHER
 dienvidorkneju	51	OTHER
 klarks	51	OTHER
-boldsymbol	51	OTHER
 godalgotās	51	OTHER
 neomija	51	OTHER
 spaiks	51	OTHER
@@ -56465,7 +56403,6 @@ pusmuižu	50	OTHER
 andr	50	OTHER
 korāna	50	NOUN,OTHER	korāns
 rietumkrievijas	50	OTHER
-ikta	50	OTHER
 pauli	50	OTHER
 sociāldemokrātiskā	50	OTHER
 transilvānijas	50	OTHER
@@ -56474,7 +56411,6 @@ nocietinājumiem	50	OTHER
 orenburgas	50	OTHER
 divniekos	50	NOUN,OTHER	divnieks
 kotētie	50	OTHER	kotēt
-toppdom	50	OTHER
 orbigny	50	OTHER
 minami	50	OTHER	minēt
 kopgarums	50	OTHER
@@ -57146,7 +57082,6 @@ gegen	50	OTHER
 mel	50	OTHER
 eskadriļā	50	OTHER
 cerastoderma	50	OTHER
-mathcal	50	OTHER
 docenta	50	OTHER
 hormonālās	50	OTHER
 papildinājies	50	OTHER	papildināties
@@ -57740,7 +57675,6 @@ novadīts	49	OTHER	novadīt
 rudzātu	49	OTHER
 pušas	49	OTHER
 gliemeņu	49	OTHER
-worldteam	49	OTHER
 ren	49	PROPER_NOUN
 hidroelektrostacijas	49	OTHER
 austrumsibīrijas	49	OTHER
@@ -57856,7 +57790,6 @@ likvidētā	49	OTHER	likvidēt
 vaivads	49	OTHER
 muižniekiem	49	OTHER
 vegasas	49	OTHER
-nchen	49	OTHER
 pašpārvaldi	49	OTHER
 dibināto	49	OTHER	dibināt
 universit	49	OTHER
@@ -57871,7 +57804,6 @@ neuhof	49	OTHER
 naruto	49	OTHER
 matemātiskā	49	ADJECTIVE	matemātisks
 ekspedīcijās	49	OTHER
-livl	49	OTHER
 opoles	49	OTHER
 autonomija	49	OTHER
 virspilskunga	49	OTHER
@@ -58280,7 +58212,6 @@ gūtas	49	OTHER	gūt
 pilsnovadiem	49	OTHER
 moritz	49	OTHER
 pasargāja	49	OTHER	pasargāt
-hlau	49	OTHER
 neierasti	49	OTHER
 eliota	49	OTHER
 nāvessodus	49	NOUN,OTHER	nāvessods
@@ -58417,7 +58348,6 @@ zinātniskām	49	ADJECTIVE	zinātnisks
 zemmers	49	OTHER
 cietajiem	49	ADJECTIVE	ciets
 zvaigznītes	49	OTHER
-dfrac	49	OTHER
 aukstos	49	ADJECTIVE	auksts
 basģitāras	49	OTHER
 klimts	49	OTHER
@@ -59761,7 +59691,6 @@ autosacīkstēs	48	OTHER
 karintijā	48	OTHER
 aizvērta	48	OTHER	aizvērt
 mehanizētās	48	OTHER
-scriptstyle	48	OTHER
 reizināšanu	48	NOUN,OTHER	reizināšana
 minialbums	48	OTHER
 atbrīvošanos	48	OTHER
@@ -59851,7 +59780,6 @@ hora	48	OTHER
 mozers	48	OTHER
 maldonado	48	OTHER
 kalvins	48	OTHER
-lietuvosfutbolas	48	OTHER
 mise	48	OTHER
 diversantu	48	OTHER
 geinijs	48	OTHER
@@ -60038,7 +59966,6 @@ siphunculina	48	OTHER
 tesērām	48	OTHER
 pineālā	48	OTHER
 čārterlidojumus	48	OTHER
-underline	48	OTHER
 orbiņī	48	OTHER
 polestar	48	OTHER
 moskitu	48	OTHER
@@ -62136,11 +62063,9 @@ ostrovskis	46	OTHER
 karels	46	OTHER
 stavropoles	46	OTHER
 federiko	46	OTHER
-troph	46	OTHER
 komerciālus	46	OTHER	komerciāls
 meldri	46	OTHER
 brasas	46	PROPER_NOUN
-commonscat	46	OTHER
 wikipediauri	46	OTHER
 extlink	46	OTHER
 munwiki	46	OTHER
@@ -62193,7 +62118,6 @@ thrashers	46	OTHER
 rogule	46	OTHER
 merkura	46	OTHER
 bromwich	46	OTHER
-benhavn	46	OTHER
 cz	46	OTHER
 lielvalstis	46	OTHER
 ienesīgākā	46	OTHER	ienesīgs
@@ -62517,11 +62441,9 @@ goldingen	46	OTHER
 piedalījas	46	OTHER
 rīkošana	46	OTHER
 dijon	46	OTHER
-rnu	46	OTHER
 mahačkalas	46	OTHER
 rostov	46	OTHER
 tiraspoles	46	OTHER
-rnik	46	OTHER
 edinburga	46	PROPER_NOUN
 bāzele	46	PROPER_NOUN
 štutgarte	46	OTHER
@@ -62781,7 +62703,6 @@ janam	46	PROPER_NOUN
 ugunsgrēkos	46	NOUN,OTHER	ugunsgrēks
 trijstūrim	46	OTHER
 flatovs	46	OTHER
-nter	46	OTHER
 sativa	46	OTHER
 juniora	46	OTHER
 atņemto	46	OTHER	atņemt
@@ -62864,7 +62785,6 @@ marienhauzenas	46	OTHER
 zemstes	46	OTHER
 bezalkoholisko	46	OTHER
 seru	46	NOUN,OTHER	sers
-uexk	46	OTHER
 pamesto	46	OTHER	pamest
 drēzdene	46	PROPER_NOUN
 stiprinājumus	46	OTHER
@@ -63221,7 +63141,6 @@ režisējusi	46	OTHER	režisēt
 levijs	46	OTHER
 mežārēs	46	OTHER
 vought	46	OTHER
-nherr	46	OTHER
 nieuwsblad	46	OTHER
 meego	46	OTHER
 petrogale	46	OTHER
@@ -64033,7 +63952,6 @@ nolaižamā	45	OTHER	nolaist
 loeblich	45	OTHER
 tragopogon	45	OTHER
 centaura	45	OTHER
-notoc	45	OTHER
 heraldikas	45	NOUN,OTHER	heraldika
 populācijām	45	OTHER
 lielpilsēta	45	NOUN,OTHER
@@ -64142,7 +64060,6 @@ raibeņu	45	OTHER
 landrāts	45	OTHER
 helvella	45	OTHER
 atzari	45	OTHER
-ndischen	45	OTHER
 hindi	45	NOUN,OTHER
 aizguvumi	45	OTHER
 producēšanas	45	NOUN,OTHER	producēšana
@@ -64189,7 +64106,6 @@ caurtek	45	OTHER
 searchlight	45	OTHER
 aploksnēm	45	NOUN,OTHER	aploksne
 gekr	45	OTHER
-nten	45	OTHER
 tarkovska	45	OTHER
 anser	45	OTHER
 ģeoloģiskās	45	ADJECTIVE	ģeoloģisks
@@ -64274,7 +64190,6 @@ oksidējot	45	OTHER	oksidēt
 lībagu	45	OTHER
 lugaži	45	OTHER
 basketbolista	45	NOUN,OTHER	basketbolists
-cdots	45	OTHER
 telia	45	OTHER
 fregat	45	OTHER
 mangas	45	OTHER
@@ -64726,7 +64641,6 @@ literātiem	45	OTHER
 vinnijs	45	OTHER
 hokusai	45	OTHER
 grauda	45	NOUN,OTHER	grauds
-lker	45	OTHER
 apcerējumi	45	OTHER
 izrādīts	45	VERB	izrādīt
 brīvmūrniecība	45	OTHER
@@ -64791,7 +64705,6 @@ dekoratīvais	45	OTHER	dekoratīvs
 dziedātājai	45	NOUN,OTHER	dziedātāja
 doktores	45	OTHER
 rādītas	45	OTHER	rādīt
-neds	45	OTHER
 hipiju	45	OTHER
 simpsona	45	OTHER
 asio	45	OTHER
@@ -64849,7 +64762,6 @@ maksātnespējīgu	45	OTHER
 daddy	45	OTHER
 koncertprogramma	45	OTHER
 h-ii	45	OTHER
-elc	45	OTHER
 suslovs	45	OTHER
 feministes	45	OTHER
 šarando	45	OTHER
@@ -65755,7 +65667,6 @@ binārajā	44	OTHER
 tēlniece	44	OTHER
 volhovas	44	OTHER
 arveds	44	OTHER
-rvr	44	OTHER
 kristi	44	OTHER	krist
 pārziemo	44	OTHER	pārziemot
 eduārs	44	OTHER
@@ -66265,7 +66176,6 @@ drava	44	OTHER
 maģistrāli	44	OTHER
 gotiskais	44	OTHER
 kornēlija	44	OTHER
-clav	44	OTHER
 stadijām	44	NOUN,OTHER	stadija
 kaujiniekus	44	OTHER
 stabilāka	44	OTHER	stabils
@@ -66811,7 +66721,6 @@ kaugurieši	44	OTHER
 ledlauža	44	NOUN,OTHER	ledlauzis
 skulmes	44	OTHER
 trekā	44	OTHER
-mberg	44	OTHER
 priekšstāvis	44	OTHER
 cudi	44	OTHER
 lielmeistariem	44	OTHER
@@ -68709,7 +68618,6 @@ vēsajās	43	ADJECTIVE	vēss
 īstajos	43	ADJECTIVE	īsts
 īstajās	43	ADJECTIVE	īsts
 ģeogrāfiskie	42	ADJECTIVE	ģeogrāfisks
-rnberg	42	OTHER
 fonētika	42	NOUN,OTHER
 piekrastei	42	OTHER
 vārtsargiem	42	NOUN,OTHER	vārtsargs
@@ -68873,13 +68781,11 @@ jūdejas	42	OTHER
 kvalificējušās	42	OTHER	kvalificēties
 dzērvju	42	NOUN,OTHER	dzērve
 turpinājumi	42	NOUN,OTHER	turpinājums
-ndido	42	OTHER
 putnēnus	42	OTHER
 brukss	42	OTHER
 endēma	42	OTHER
 izaugumu	42	OTHER
 aktiermākslu	42	OTHER
-rtsil	42	OTHER
 troglodytes	42	OTHER
 latreille	42	OTHER
 ridas	42	OTHER
@@ -68996,7 +68902,6 @@ gļebs	42	OTHER
 franklina	42	OTHER
 sievišķie	42	OTHER
 orbitālajā	42	OTHER
-superta	42	OTHER
 karūsas	42	OTHER
 tilbīte	42	OTHER
 kinokomēdijā	42	OTHER
@@ -69059,12 +68964,10 @@ tilia	42	OTHER
 facies	42	OTHER
 peldējumā	42	OTHER
 carex	42	OTHER
-ndische	42	OTHER
 reizinājumu	42	NOUN,OTHER	reizinājums
 konstantes	42	OTHER
 fuko	42	OTHER
 nodarbināja	42	VERB	nodarbināt
-wikitable	42	OTHER
 lorenca	42	OTHER
 slavenākie	42	ADJECTIVE	slavens
 plakani	42	OTHER	plakans
@@ -69996,7 +69899,6 @@ ornamentējuma	42	OTHER
 musketieru	42	OTHER
 unser	42	OTHER
 monstru	42	OTHER
-teborg	42	OTHER
 sekrēcija	42	OTHER
 strazdiņa	42	OTHER
 redhawks	42	OTHER
@@ -71339,7 +71241,6 @@ jauktajam	41	OTHER	jaukt
 manado	41	OTHER
 glovers	41	OTHER
 dievnamam	41	OTHER
-djurg	41	OTHER
 lagopus	41	OTHER
 subsp	41	OTHER
 agramma	41	OTHER
@@ -71503,7 +71404,6 @@ suverēnu	41	OTHER	suverēns
 neoficiālā	41	OTHER
 parlamentāra	41	OTHER
 tobago	41	PROPER_NOUN
-rsssf	41	OTHER
 veronas	41	OTHER
 saragosas	41	OTHER
 ros	41	OTHER
@@ -71685,7 +71585,6 @@ krylia	41	OTHER
 akademija	41	OTHER
 korona	41	OTHER
 cluj	41	OTHER
-stanbul	41	OTHER
 saspiest	41	OTHER
 visdažādākie	41	OTHER	dažāds
 sīkos	41	ADJECTIVE	sīks
@@ -72383,7 +72282,6 @@ kostīmus	41	OTHER
 nadja	41	OTHER
 superstar	41	OTHER
 ocel	41	OTHER
-spacefacts	41	OTHER
 funkcionālu	41	ADJECTIVE	funkcionāls
 tievāks	41	ADJECTIVE	tievs
 satuvinātas	41	OTHER
@@ -73492,7 +73390,6 @@ rattus	40	OTHER
 tardis	40	OTHER
 ormaņu	40	OTHER
 vanellus	40	OTHER
-lightgrey	40	OTHER
 dosons	40	OTHER
 dzinējbloka	40	OTHER
 phelsuma	40	OTHER
@@ -73765,7 +73662,6 @@ izmešanas	40	OTHER
 kopuzņēmuma	40	OTHER
 sanderss	40	OTHER
 turkcell	40	OTHER
-rdens	40	OTHER
 svītrainā	40	ADJECTIVE	svītrains
 archicad	40	OTHER
 pūpolu	40	OTHER
@@ -73794,15 +73690,12 @@ tainas	40	OTHER
 ural	40	OTHER
 twente	40	OTHER
 levante	40	PROPER_NOUN
-ehir	40	OTHER
-rner	40	OTHER
 reinhold	40	OTHER
 ģeometrisko	40	ADJECTIVE	ģeometrisks
 karagājienus	40	OTHER
 huņņu	40	OTHER
 fernandess	40	OTHER
 zamboangas	40	OTHER
-wojew	40	OTHER
 četrkārtējs	40	OTHER
 komandēšanu	40	OTHER
 jaunsibīrijas	40	OTHER
@@ -73970,7 +73863,6 @@ ortons	40	OTHER
 segunda	40	OTHER
 dmitro	40	OTHER
 wwe	40	OTHER
-dfedfd	40	OTHER
 popov	40	OTHER
 elachiptera	40	OTHER
 lima	40	PROPER_NOUN
@@ -74416,7 +74308,6 @@ komandēts	40	OTHER	komandēt
 cvi	40	OTHER
 hāpsalas	40	OTHER
 biron	40	OTHER
-ndischer	40	OTHER
 heti	40	OTHER
 negatīvām	40	OTHER	negatīvs
 izmantojamu	40	VERB	izmantojams
@@ -74879,7 +74770,6 @@ pārmeklējot	40	OTHER	pārmeklēt
 rds	40	OTHER
 spaski	40	OTHER
 hroniskā	40	OTHER	hronisks
-textcolor	40	OTHER
 izkraušanu	40	OTHER
 kargins	40	OTHER
 iļjins	40	OTHER
@@ -75886,7 +75776,6 @@ gvardu	39	OTHER
 izpletās	39	OTHER	izplesties
 frīzu	39	OTHER
 neatzītās	39	OTHER	atzīt
-dztwo	39	OTHER
 polonia	39	OTHER
 saīdu	39	OTHER
 norvēģijai	39	OTHER
@@ -75904,7 +75793,6 @@ sigismundu	39	OTHER
 rer	39	OTHER
 filistru	39	OTHER
 apakštips	39	OTHER
-imagesize	39	OTHER
 batorija	39	OTHER
 acad	39	OTHER
 slēdzenis	39	OTHER
@@ -76032,7 +75920,6 @@ regnārs	39	OTHER
 jaunsātu	39	OTHER
 kantinieku	39	OTHER
 lvi	39	OTHER
-tter	39	OTHER
 leipciga	39	PROPER_NOUN
 kopoti	39	OTHER
 manevram	39	OTHER
@@ -76114,7 +76001,6 @@ imre	39	PROPER_NOUN
 žemaišiem	39	OTHER
 retām	39	ADJECTIVE	rets
 publicējās	39	OTHER	publicēties
-plotdata	39	OTHER
 nocietinātu	39	OTHER
 mazūrijas	39	OTHER
 meslu	39	OTHER
@@ -76144,7 +76030,6 @@ vecates	39	OTHER
 viskonti	39	OTHER
 krucifikss	39	OTHER
 zapoļskas	39	OTHER
-rgen	39	OTHER
 saīsināta	39	OTHER	saīsināt
 apakšdaļa	39	OTHER
 emiļa	39	OTHER
@@ -76261,7 +76146,6 @@ arh	39	OTHER
 muižiņu	39	OTHER
 ģeoloģisks	39	ADJECTIVE
 dižakmens	39	OTHER
-gatv	39	OTHER
 sinode	39	OTHER
 alli	39	OTHER
 dzelzsdivīzijas	39	OTHER
@@ -76353,7 +76237,6 @@ finansists	39	OTHER
 fogteja	39	OTHER
 padzīšanas	39	OTHER
 ārmstronga	39	OTHER
-timeaxis	39	OTHER
 uzbūvēšanas	39	OTHER
 šauļiem	39	OTHER
 stabulnieks	39	NOUN,OTHER
@@ -76377,7 +76260,6 @@ plāņu	39	OTHER
 pečoru	39	OTHER
 xxii	39	OTHER
 buržuāzijas	39	OTHER
-sseldorf	39	OTHER
 smailas	39	OTHER	smails
 americana	39	OTHER
 lejnieks	39	OTHER
@@ -76389,7 +76271,6 @@ kreiseris	39	OTHER
 lūpziežu	39	OTHER
 daremas	39	OTHER
 ļubova	39	PROPER_NOUN
-mathbb	39	OTHER
 insbruka	39	OTHER
 hippocampus	39	OTHER
 atēniešu	39	OTHER
@@ -76450,8 +76331,6 @@ artefakti	39	OTHER
 martes	39	OTHER
 fitipaldi	39	OTHER
 konsula	39	NOUN,OTHER	konsuls
-plotarea	39	OTHER
-scalemajor	39	OTHER
 viedās	39	OTHER
 nai	39	OTHER
 juriju	39	OTHER
@@ -76472,7 +76351,6 @@ bezūdens	39	OTHER
 bausku	39	OTHER
 adamovas	39	OTHER
 subate	39	OTHER
-eug	39	OTHER
 tumšāki	39	ADJECTIVE	tumšs
 ierindnieks	39	OTHER
 snigšanas	39	OTHER
@@ -76644,7 +76522,6 @@ goodbye	39	OTHER
 nozīmīgākajos	39	OTHER	nozīmīgs
 sistematizēta	39	OTHER	sistematizēt
 kempbela	39	OTHER
-smallmatrix	39	OTHER
 riekstiņu	39	OTHER
 jaunāmuiža	39	OTHER
 klasīgo	39	OTHER
@@ -76991,7 +76868,6 @@ krāsnīm	39	NOUN,OTHER	krāsns
 komerciālas	39	OTHER	komerciāls
 pielīdzina	39	OTHER	pielīdzināt
 atrazdamies	39	OTHER	atrasties
-wniebowzi	39	OTHER
 ratusz	39	OTHER
 muzeum	39	OTHER
 elblongas	39	OTHER
@@ -77293,7 +77169,6 @@ madernieka	39	OTHER
 plātnē	39	OTHER
 fn	39	OTHER
 aizstāvējās	39	OTHER	aizstāvēties
-neuch	39	OTHER
 salem	39	OTHER
 pārsega	39	OTHER
 spartā	39	OTHER
@@ -77697,7 +77572,6 @@ tgm	39	OTHER
 reitter	39	OTHER
 dējums	39	OTHER
 egļupē	39	OTHER
-aykur	39	OTHER
 bēdrozis	39	OTHER
 papio	39	OTHER
 tramplīnu	39	OTHER
@@ -78853,7 +78727,6 @@ sīvu	38	ADJECTIVE	sīvs
 tābrīža	38	OTHER
 birznieks	38	PROPER_NOUN
 jeitss	38	OTHER
-dateformat	38	OTHER
 padzenot	38	OTHER	padzīt
 dubra	38	OTHER
 atteka	38	OTHER
@@ -78921,7 +78794,6 @@ džakartā	38	OTHER
 microlink	38	OTHER
 krūklis	38	OTHER
 kērks	38	PROPER_NOUN
-textstyle	38	OTHER
 superkausā	38	OTHER
 belovs	38	OTHER
 jamamoto	38	OTHER
@@ -79113,7 +78985,6 @@ līkņu	38	OTHER
 pastiprināšanās	38	OTHER
 pārvadājot	38	OTHER	pārvadāt
 baletdejotājs	38	OTHER
-aspr	38	OTHER
 staļinam	38	OTHER
 ostgotu	38	OTHER
 lielvalsti	38	OTHER
@@ -79716,7 +79587,6 @@ zobenbrāļi	38	OTHER
 failos	38	NOUN,OTHER	fails
 mēmais	38	ADJECTIVE	mēms
 neizpratni	38	OTHER
-alignat	38	OTHER
 dalītāju	38	NOUN,OTHER	dalītājs
 bal	38	OTHER
 alo	38	OTHER
@@ -80154,7 +80024,6 @@ sešklasīgā	38	OTHER
 burkovska	38	OTHER
 lielezeres	38	OTHER
 šeremetjevs	38	OTHER
-vertical-align	38	OTHER
 priedi	38	NOUN,OTHER	priede
 bombina	38	OTHER
 cordata	38	OTHER
@@ -80185,8 +80054,6 @@ mežizstrādi	38	OTHER
 universiāde	38	OTHER
 autoceļā	38	OTHER
 ieklāja	38	OTHER
-norrk	38	OTHER
-timr	38	OTHER
 sastādījusi	38	OTHER	sastādīt
 saņemtie	38	OTHER	saņemt
 sagūstīšanas	38	OTHER
@@ -80224,7 +80091,6 @@ konsulārā	38	OTHER
 būros	38	NOUN,OTHER	burt
 vainīgie	38	ADJECTIVE	vainīgs
 keinu	38	OTHER
-textrm	38	OTHER
 civiltiesiskās	38	OTHER
 dētas	38	OTHER	dēt
 distancēm	38	NOUN,OTHER	distance
@@ -81250,7 +81116,6 @@ salacgrīva	37	OTHER
 jērcēnu	37	OTHER
 trompetes	37	NOUN,OTHER	trompete
 astoņgadīgo	37	OTHER
-hrer	37	OTHER
 kvarcs	37	OTHER
 pelēcīgs	37	ADJECTIVE
 šneidere	37	OTHER
@@ -81302,7 +81167,6 @@ paleontoloģe	37	NOUN,OTHER
 baržas	37	OTHER
 corvidae	37	OTHER
 ica	37	OTHER
-alav	37	OTHER
 weinstein	37	OTHER
 dulbergs	37	OTHER
 iē	37	OTHER
@@ -81673,7 +81537,6 @@ kemala	37	OTHER
 plakankalne	37	OTHER
 konstitucionālu	37	OTHER
 santakrusas	37	OTHER
-ndez	37	OTHER
 uleb	37	OTHER
 vietvārda	37	OTHER
 sez	37	OTHER
@@ -81920,11 +81783,9 @@ centrālameriku	37	OTHER
 zulte	37	OTHER
 ponte	37	OTHER
 zagoras	37	OTHER
-plze	37	OTHER
 teplice	37	OTHER
 tulūza	37	OTHER
 bergena	37	OTHER
-nchengladbach	37	OTHER
 paslēpjas	37	OTHER	paslēpties
 pieguļošās	37	OTHER
 stāvošā	37	VERB	stāvošs
@@ -82206,7 +82067,6 @@ reihā	37	OTHER
 rakstveža	37	OTHER
 savvaļnieks	37	OTHER
 iekarošanā	37	OTHER
-nther	37	OTHER
 pielāgojušās	37	OTHER	pielāgoties
 pārpratums	37	OTHER
 taktis	37	NOUN,OTHER	takts
@@ -82701,7 +82561,6 @@ nikodems	37	OTHER
 taimiņš	37	OTHER
 acones	37	OTHER
 lubē	37	OTHER
-valign	37	OTHER
 aplenktās	37	OTHER	aplenkt
 kērbijs	37	OTHER
 kārļu	37	OTHER
@@ -82789,7 +82648,6 @@ sainss	37	OTHER
 daņilovs	37	OTHER
 vilmors	37	OTHER
 dedveita	37	OTHER
-leqslant	37	OTHER
 karkuses	37	OTHER
 stūrmaņi	37	OTHER
 hārdija	37	OTHER
@@ -84282,7 +84140,6 @@ izdzīvojuši	36	OTHER	izdzīvot
 snaig	36	OTHER
 ganimēds	36	OTHER
 haematopus	36	OTHER
-mhnt	36	OTHER
 švitrigaiļa	36	OTHER
 mūrnieka	36	OTHER
 norīkota	36	OTHER
@@ -84408,7 +84265,6 @@ džūliju	36	OTHER
 apdzina	36	OTHER	apdzīt
 fonti	36	OTHER
 piesaistītas	36	OTHER	piesaistīt
-forall	36	OTHER
 lēkmēm	36	OTHER
 izcilni	36	OTHER
 izaugumus	36	OTHER
@@ -84684,7 +84540,6 @@ ziemeļjorkšīrā	36	OTHER
 meduma	36	OTHER
 cietzeme	36	OTHER
 ilggadēju	36	OTHER	ilggadējs
-nhof	36	OTHER
 karaļaučos	36	OTHER
 dakšas	36	NOUN,OTHER	dakša
 skārdu	36	OTHER
@@ -84712,7 +84567,6 @@ saipanas	36	OTHER
 leitons	36	OTHER
 pūkainu	36	ADJECTIVE	pūkains
 eskimosi	36	OTHER
-rzte	36	OTHER
 jūdzi	36	NOUN,OTHER	jūdze
 mihrimaha	36	OTHER
 iļju	36	OTHER
@@ -84856,7 +84710,6 @@ tanketes	36	OTHER
 galvassāpju	36	NOUN,OTHER	galvassāpes
 lotes	36	OTHER
 fjodorovičs	36	OTHER
-ndisches	36	OTHER
 koncertējusi	36	OTHER	koncertēt
 flautu	36	OTHER
 džumandži	36	OTHER
@@ -85357,7 +85210,6 @@ purvainas	35	ADJECTIVE	purvains
 atlikušā	35	OTHER	atlikt
 piespiesti	35	OTHER	piespiest
 čingishans	35	OTHER
-rkiye	35	OTHER
 medīna	35	OTHER
 iekasēšanu	35	OTHER
 seklais	35	ADJECTIVE	sekls
@@ -85647,7 +85499,6 @@ nodedzināts	35	OTHER	nodedzināt
 kališas	35	OTHER
 organizētajās	35	OTHER	organizēt
 opcijas	35	OTHER
-nberg	35	OTHER
 vajda	35	OTHER
 nordenšelds	35	OTHER
 prževaļskis	35	OTHER
@@ -85862,7 +85713,6 @@ ava	35	OTHER
 tēlotājs	35	OTHER
 cauruļvadus	35	OTHER
 izkraušanai	35	OTHER
-zquez	35	OTHER
 dibenam	35	NOUN,OTHER	dibens
 pārmērīgo	35	ADJECTIVE	pārmērīgs
 valdnieces	35	OTHER
@@ -87413,7 +87263,6 @@ džens	34	OTHER
 jermaks	34	OTHER
 brunners	34	OTHER
 jaudzems	34	OTHER
-rterbuch	34	OTHER
 strīdējās	34	OTHER	strīdēties
 dīrers	34	OTHER
 blogspot	34	OTHER
@@ -87953,7 +87802,6 @@ krustenisko	34	OTHER
 alatau	34	OTHER
 dziļumi	34	NOUN,OTHER	dziļums
 strodu	34	OTHER
-zass	34	OTHER
 vārnavas	34	OTHER
 minialbumu	34	OTHER
 tēgeles	34	OTHER
@@ -88029,7 +87877,6 @@ demjanskas	34	OTHER
 permiešu	34	OTHER
 kjū	34	OTHER
 nortamberlendas	34	OTHER
-slau	34	OTHER
 mudināts	34	OTHER	mudināt
 ņekrasova	34	OTHER
 straujuma	34	NOUN,OTHER	straujums
@@ -89349,7 +89196,6 @@ islāmisti	32	OTHER
 piku	32	NOUN,OTHER	pika
 braņevo	32	OTHER
 hdr	32	OTHER
-krzy	32	OTHER
 novilkts	32	OTHER	novilkt
 notikās	32	OTHER
 mitriem	32	ADJECTIVE	mitrs
@@ -90897,9 +90743,7 @@ raksturotas	31	VERB	raksturot
 paderborn	31	OTHER
 levski	31	OTHER
 fodbold	31	OTHER
-nderjyske	31	OTHER
 levadia	31	OTHER
-societ	31	OTHER
 saba	31	OTHER
 pafos	31	OTHER
 ekranas	31	OTHER
@@ -90907,12 +90751,10 @@ vardar	31	OTHER
 kišiņeva	31	OTHER
 zwolle	31	OTHER
 stab	31	NOUN,OTHER	stabs
-awski	31	OTHER
 lubinas	31	OTHER
 belenenses	31	OTHER
 eibar	31	OTHER
 saragosa	31	OTHER
-lerbirli	31	OTHER
 kropivnickas	31	OTHER
 mainca	31	OTHER
 saistīties	31	OTHER
@@ -91952,7 +91794,6 @@ dolmabahce	31	OTHER
 aladins	31	OTHER
 bings	31	OTHER
 gauguin	31	OTHER
-bajnoks	31	OTHER
 mašīnists	31	OTHER
 klodu	31	OTHER
 makartisma	31	OTHER
@@ -92162,7 +92003,6 @@ veltījumi	31	OTHER
 atapasku	31	OTHER
 paletēm	31	OTHER
 charlottenhof	31	OTHER
-underbrace	31	OTHER
 simulētu	31	OTHER	simulēt
 kavaliere	31	OTHER
 inciema	31	OTHER
@@ -93212,7 +93052,6 @@ implementācija	30	OTHER
 atkārtoto	30	OTHER	atkārtot
 jāsatur	30	OTHER	saturēt
 blūzroka	30	OTHER
-rhead	30	OTHER
 kuplā	30	OTHER
 veselos	30	ADJECTIVE	vesels
 dambītis	30	OTHER
@@ -93660,7 +93499,6 @@ kapra	30	OTHER
 manēžā	30	OTHER
 mendes	30	OTHER
 kahana	30	OTHER
-ndor	30	OTHER
 sakāmvārdi	30	NOUN,OTHER	sakāmvārds
 antoloģijā	30	OTHER
 rudziem	30	NOUN,OTHER	rudzi
@@ -93705,7 +93543,6 @@ piemērotām	30	OTHER	piemērots
 mārlovs	30	OTHER
 trenko	30	OTHER
 ijona	30	OTHER
-artcyclopedia	30	OTHER
 ondržejs	30	OTHER
 naita	30	OTHER
 daladjē	30	OTHER
@@ -93799,7 +93636,6 @@ pārkaulošanās	30	OTHER
 pašreizējam	30	OTHER
 pārslēgti	30	OTHER	pārslēgt
 konvencijām	30	OTHER
-hockey-reference	30	OTHER
 iča	30	OTHER
 krievciems	30	OTHER
 kompresori	30	OTHER
@@ -93888,8 +93724,6 @@ xj	30	OTHER
 pašmasa	30	OTHER
 kuplu	30	OTHER
 littoralis	30	OTHER
-lfloor	30	OTHER
-rfloor	30	OTHER
 apslēpta	30	OTHER	apslēpts
 lielložu	30	OTHER
 jaņ	30	OTHER
@@ -94241,7 +94075,6 @@ histoloģijas	30	OTHER
 pianistes	30	OTHER
 mbia	30	OTHER
 guro	30	OTHER
-stackrel	30	OTHER
 garmiša-partenkirhene	30	OTHER
 sapieha	30	OTHER
 ulānu	30	OTHER
@@ -94329,7 +94162,6 @@ fertovs	30	OTHER
 diļļu	30	NOUN,OTHER	dilles
 ķimeles	30	OTHER
 komandmoduli	30	OTHER
-aspx	30	OTHER
 raibās	30	OTHER	raibs
 kolumbusā	30	OTHER
 krusteņi	30	OTHER
@@ -95455,7 +95287,6 @@ apņēma	29	OTHER
 filmiņas	29	OTHER
 šķūņa	29	OTHER
 indikatorus	29	OTHER
-hler	29	OTHER
 ogļskābes	29	OTHER
 atlikumus	29	OTHER
 mēmo	29	ADJECTIVE	mēms
@@ -95598,7 +95429,6 @@ ievārījumu	29	OTHER
 buholcs	29	OTHER
 gurķus	29	NOUN,OTHER	gurķis
 čaku	29	OTHER
-vladim	29	OTHER
 kičikkainardžas	29	OTHER
 divciparu	29	OTHER
 telefonijas	29	NOUN,OTHER	telefonija
@@ -95670,7 +95500,6 @@ kaseles	29	OTHER
 marburg	29	OTHER
 pīlāru	29	OTHER
 labdarībā	29	NOUN,OTHER	labdarība
-rzburg	29	OTHER
 ofenbaha	29	OTHER
 saucieni	29	OTHER
 uzņemtais	29	OTHER	uzņemt
@@ -97103,7 +96932,6 @@ motherwell	28	OTHER
 ljubljana	28	OTHER
 kul	28	VERB	kult
 zorya	28	OTHER
-honv	28	OTHER
 novietotiem	28	OTHER	novietot
 mālainiem	28	OTHER
 simbiozi	28	OTHER
@@ -97980,7 +97808,6 @@ bca	28	OTHER
 karsoņa	28	OTHER
 volkens	28	OTHER
 giboni	28	OTHER
-sico	28	OTHER
 pipins	28	OTHER
 kjūsaks	28	OTHER
 hidroagregātu	28	OTHER
@@ -99462,7 +99289,6 @@ barjerrifs	27	OTHER
 referendumam	27	NOUN,OTHER	referendums
 sitija	27	OTHER
 koordinēšana	27	OTHER
-rgy	27	OTHER
 gabors	27	OTHER
 citādas	27	OTHER	citāds
 teātrus	27	NOUN,OTHER	teātris
@@ -99769,7 +99595,6 @@ kvadrāti	27	NOUN,OTHER	kvadrāts
 kodolreaktoros	27	OTHER
 parfimērijā	27	OTHER
 stroncijs	27	NOUN,OTHER
-nze	27	OTHER
 laukumiņš	27	OTHER
 jarinovska	27	OTHER
 jāapvieno	27	VERB	apvienot
@@ -99886,7 +99711,6 @@ akatsuki	27	OTHER
 ugauņiem	27	OTHER
 īsspalvainais	27	OTHER
 kazis	27	PROPER_NOUN
-jagiello	27	OTHER
 priekšstatos	27	NOUN,OTHER	priekšstats
 ligzdotāji	27	OTHER
 kuteri	27	OTHER
@@ -100165,7 +99989,6 @@ lāse	27	OTHER
 aplenktajā	27	OTHER	aplenkt
 grēksūdze	27	NOUN,OTHER
 brook	27	OTHER
-matth	27	OTHER
 teato	27	OTHER
 politoloģe	27	OTHER
 chevalier	27	OTHER
@@ -100466,7 +100289,6 @@ oldham	27	OTHER
 argyle	27	OTHER
 plimuta	27	OTHER
 vejle	27	OTHER
-sochaux-montb	27	OTHER
 koņevs	27	OTHER
 lief	27	OTHER
 cementēti	27	OTHER
@@ -100839,7 +100661,6 @@ lidojošā	27	VERB	lidojošs
 soļikamskas	27	OTHER
 krustaine	27	OTHER
 brehm	27	OTHER
-biblioth	27	OTHER
 audzētavā	27	OTHER
 auzenes	27	OTHER
 stulginskis	27	OTHER
@@ -101710,7 +101531,6 @@ ziemeļeiropa	26	PROPER_NOUN
 sēna	26	OTHER
 apakšnozarēs	26	OTHER
 simbiozē	26	OTHER
-vicas	26	OTHER
 bazalts	26	OTHER
 koncentriskas	26	OTHER
 tēlaini	26	OTHER
@@ -102236,7 +102056,6 @@ dolomītmerģeļiem	26	OTHER
 kritene	26	OTHER
 sēravots	26	OTHER
 ešelons	26	OTHER
-tzen	26	OTHER
 vgt	26	OTHER
 rozenšteins	26	OTHER
 četrstūri	26	OTHER
@@ -102939,7 +102758,6 @@ mērķauditorijas	26	OTHER
 jāņmuižas	26	OTHER
 sāruma	26	OTHER
 rung	26	OTHER
-ggen	26	OTHER
 vorkutas	26	OTHER
 gaidis	26	OTHER
 audzētavām	26	OTHER
@@ -103610,7 +103428,6 @@ geniks	26	OTHER
 siemel	26	OTHER
 kokaudzē	26	OTHER
 cec	26	OTHER
-dtische	26	OTHER
 socko	26	OTHER
 kadyrbekov	26	OTHER
 psihokinēzes	26	OTHER
@@ -104375,7 +104192,6 @@ maisījumos	25	OTHER
 noskaņotus	25	OTHER
 pārsaukt	25	OTHER
 arabica	25	OTHER
-rla	25	OTHER
 noindēts	25	OTHER	noindēt
 sirojumu	25	OTHER
 kolizejs	25	OTHER
@@ -105528,7 +105344,6 @@ studējuši	25	VERB	studēt
 valkai	25	PROPER_NOUN
 tillī	25	OTHER
 undertaker	25	OTHER
-beyonc	25	OTHER
 apvienojis	25	VERB	apvienot
 negarantē	25	OTHER	garantēt
 iestatīts	25	OTHER	iestatīt
@@ -106112,7 +105927,6 @@ brachypodium	25	OTHER
 molinia	25	OTHER
 pernis	25	OTHER
 fūglsangs	25	OTHER
-lemmink	25	OTHER
 dempings	25	OTHER
 iši	25	OTHER
 tekumsē	25	OTHER
@@ -107309,7 +107123,6 @@ nododas	23	OTHER	nodoties
 diagnosticētu	23	OTHER	diagnosticēt
 paskaidrots	23	OTHER	paskaidrot
 iesākts	23	OTHER	iesākt
-nstler	23	OTHER
 laušana	23	OTHER
 bioloģiskajai	23	ADJECTIVE	bioloģisks
 sīkāks	23	ADJECTIVE	sīks
@@ -107339,7 +107152,6 @@ uzstādītās	23	OTHER	uzstādīt
 apstādināta	23	OTHER	apstādināt
 ymca	23	OTHER
 triumfējusi	23	OTHER
-lko	23	OTHER
 apspiests	23	OTHER
 ekstrēmu	23	OTHER
 atguvuši	23	OTHER	atgūt
@@ -108041,7 +107853,6 @@ identificējamas	23	OTHER	identificēt
 materiālajā	23	OTHER	materiāls
 uzkalna	23	NOUN,OTHER	uzkalns
 paugurvalnī	23	OTHER
-nnich	23	OTHER
 braslu	23	NOUN,OTHER	brasls
 ezeriņiem	23	OTHER
 prokopčuka	23	OTHER
@@ -108522,7 +108333,6 @@ producēšanai	23	NOUN,OTHER	producēšana
 barbra	23	OTHER
 priekšvēlēšanās	23	OTHER
 noķerto	23	OTHER	noķert
-ttel	23	OTHER
 patriarhi	23	OTHER
 bergmani	23	OTHER
 vienlīdzīgajiem	23	ADJECTIVE	vienlīdzīgs
@@ -108689,7 +108499,6 @@ apakškembrija	23	OTHER
 stīvensona	23	OTHER
 saņņikova	23	OTHER
 sloksnes	23	OTHER
-inline	23	OTHER
 līdzīgajiem	23	ADJECTIVE	līdzīgs
 znaroka	23	OTHER
 čiko	23	OTHER
@@ -108840,7 +108649,6 @@ alpinus	23	OTHER
 fārmere	23	OTHER
 blekbērna	23	OTHER
 bērnli	23	OTHER
-hurac	23	OTHER
 ažaksjo	23	OTHER
 vaasa	23	OTHER
 anijas	23	OTHER
@@ -109005,7 +108813,6 @@ sondori	23	OTHER
 piesavināšanās	23	OTHER
 andžs	23	OTHER
 hībners	23	OTHER
-bner	23	OTHER
 fizikālķīmiķis	23	OTHER
 zakerbergs	23	OTHER
 božena	23	OTHER
@@ -109240,7 +109047,6 @@ kredītbankas	23	OTHER
 ražotiem	23	VERB	ražot
 noslēgtajiem	23	OTHER	noslēgt
 naktskluba	23	OTHER
-cellpadding	23	OTHER
 integrēšana	23	OTHER
 lelbāl	23	OTHER
 tropi	23	OTHER
@@ -109339,7 +109145,6 @@ instrumentālu	23	OTHER	instrumentāls
 ģirtu	23	OTHER
 oscars	23	OTHER
 īsfilmai	23	OTHER
-llt	23	OTHER
 laidusi	23	OTHER	laist
 lieciniece	23	OTHER
 šķērsvirzienā	23	OTHER
@@ -109441,7 +109246,6 @@ tenisistei	23	OTHER
 oleracea	23	OTHER
 holanda	23	OTHER
 oniši	23	OTHER
-rodn	23	OTHER
 ziedlapas	23	OTHER
 bresniks	23	OTHER
 sondore	23	OTHER
@@ -109711,7 +109515,6 @@ veņdzjuņai	23	OTHER
 jifaņa	23	OTHER
 minioni	23	OTHER
 tīmers	23	OTHER
-checs	23	OTHER
 hortenziju	23	OTHER
 morfoloģiskām	23	OTHER
 smirnov	23	OTHER
@@ -110401,7 +110204,6 @@ joh	22	OTHER
 meve	22	OTHER
 nesekmīgas	22	OTHER	nesekmīgs
 kirchen	22	OTHER
-neburg	22	OTHER
 rimē	22	OTHER
 žists	22	OTHER
 neizšķirtiem	22	OTHER	izšķirt
@@ -110415,7 +110217,6 @@ wolfsberger	22	OTHER
 pirin	22	OTHER
 nante	22	OTHER
 kalju	22	OTHER
-reykjav	22	OTHER
 nikosija	22	PROPER_NOUN
 riteriai	22	OTHER
 tange	22	OTHER
@@ -111003,7 +110804,6 @@ amoss	22	OTHER
 pīrijs	22	OTHER
 orsē	22	OTHER
 augstlēcēja	22	OTHER
-stwa	22	OTHER
 polemika	22	OTHER
 pamatkrāsu	22	OTHER
 strādājošais	22	VERB
@@ -111623,7 +111423,6 @@ demogrāfs	22	OTHER
 kurpītes	22	OTHER
 silenieku	22	OTHER
 stobrā	22	OTHER
-overset	22	OTHER
 suna	22	OTHER
 bovuāra	22	OTHER
 heroīns	22	OTHER
@@ -111745,7 +111544,6 @@ antracēna	22	OTHER
 ritmisko	22	OTHER
 sakramenti	22	OTHER
 valkājis	22	OTHER	valkāt
-quipe	22	OTHER
 kaligulas	22	OTHER
 šenns	22	OTHER
 amalie	22	OTHER
@@ -111812,7 +111610,6 @@ sniegam	22	NOUN,VERB	sniegs
 auglīgām	22	ADJECTIVE	auglīgs
 applūdušas	22	OTHER	applūst
 gaišajiem	22	ADJECTIVE	gaišs
-ngel	22	OTHER
 seth	22	OTHER
 batanas	22	OTHER
 babujanas	22	OTHER
@@ -111932,7 +111729,6 @@ shirley	22	OTHER
 haskovas	22	OTHER
 tauvošanās	22	OTHER
 rauza	22	OTHER
-esth	22	OTHER
 wydawnictwo	22	OTHER
 pamatinformācija	22	OTHER
 nēģis	22	OTHER
@@ -112125,7 +111921,6 @@ menahems	22	OTHER
 bedfordšīras	22	OTHER
 glosteršīras	22	OTHER
 bārkšīra	22	OTHER
-font-size	22	OTHER
 eolikas	22	OTHER
 klarnetists	22	OTHER
 beberbeķi	22	OTHER
@@ -112426,7 +112221,6 @@ pamatkapitālā	22	OTHER
 pīrsinga	22	OTHER
 atdzesēšana	22	OTHER
 trifeļu	22	OTHER
-charg	22	OTHER
 dominanta	22	OTHER
 racemosa	22	OTHER
 katastrofās	22	OTHER
@@ -112453,7 +112247,6 @@ encefalīts	22	OTHER
 nepilno	22	OTHER	nepilns
 vivjena	22	OTHER
 bowen	22	OTHER
-gridcolor	22	OTHER
 radioelektronikas	22	OTHER
 hersonu	22	OTHER
 kormūzikas	22	OTHER
@@ -112667,7 +112460,6 @@ mikropavadonis	22	OTHER
 medeljinas	22	OTHER
 stickwitu	22	OTHER
 molnāra	22	OTHER
-padding-bottom	22	OTHER
 administratore	22	NOUN,OTHER
 garastīšu	22	OTHER
 strazdam	22	NOUN,OTHER	strazds
@@ -112759,7 +112551,6 @@ fallax	22	OTHER
 ferruginea	22	OTHER
 religiosa	22	OTHER
 rādžastānas	22	OTHER
-rden	22	OTHER
 mihels	22	OTHER
 nunataku	22	OTHER
 iiia	22	OTHER
@@ -112915,7 +112706,6 @@ ostmala	22	OTHER
 neogobius	22	OTHER
 bactericera	22	OTHER
 thor-lv	22	OTHER
-globalsportsarchive	22	OTHER
 sasveres	22	OTHER
 heidenheim	22	OTHER
 cruciata	22	OTHER
@@ -112925,7 +112715,6 @@ stepania	22	OTHER
 sphericalangle	22	OTHER
 spacebee	22	OTHER
 bfd	22	OTHER
-table-yes	22	OTHER
 zālbahā	22	OTHER
 bučers	22	OTHER
 nisajas	22	OTHER
@@ -112938,7 +112727,6 @@ ganters	22	OTHER
 pallasa	22	OTHER
 konosamentā	22	OTHER
 leika	22	OTHER
-whitesmoke	22	OTHER
 hristopuls	22	OTHER
 janek	22	OTHER
 pīpeņu	22	OTHER

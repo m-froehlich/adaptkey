@@ -30,6 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import calibrate
 import quality_gate
+import relics
 import second_sources
 import word_forms
 from extract_forms import Extractor, is_word, load_config
@@ -239,6 +240,7 @@ def main(code):
     notes = word_forms.BASE / code / "round_exceptions.tsv"
     if notes.exists():
         exceptions = {row[0]: row[1] for row in read(notes)}
+    exceptions = {**dict.fromkeys(relics.relics(code), "drop"), **exceptions}
     report = [run("extract_forms.py", code), run("more_sources.py", code), run("build_forms.py", code)]
     rows = read(path)
     listed = options.get("wordfreq", code)

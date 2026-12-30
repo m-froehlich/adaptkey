@@ -35,6 +35,10 @@ import sys
 from pathlib import Path
 
 LEDGER_PATH = Path(__file__).resolve().parent / "quality_ledger.tsv"
+MAINTENANCE_PATH = LEDGER_PATH.with_name("maintenance.tsv")
+
+# D-709: rounds of maintenance that a pack needs for each stage.
+MAINTENANCE_STAGES = {"Q07": 1, "Q26": 5, "Q27": 15, "Q28": 40}
 
 # Keep in sync with `LanguagePackCatalog.ENTRIES` (+ the bundled Language.ENGLISH). A column for
 # any other code is a typo, not a new language - adding a language means a new catalog entry, a
@@ -113,6 +117,27 @@ def validate(languages, rows):
     return errors
 
 
+def maintenance_rounds(path=MAINTENANCE_PATH):
+    """D-709: {language: number of its maintenance rounds}."""
+    lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line and not line.startswith("#")]
+    result = {}
+    for line in lines[1:]:
+        code = line.split("\t")[0]
+        result[code] = result.get(code, 0) + 1
+    return result
+
+
+def validate_maintenance(languages, rows, rounds):
+    """The cells of the maintenance classes have to follow from the counted rounds."""
+    errors = [f"maintenance.tsv: unknown language {code}" for code in rounds if code not in languages]
+    for row in rows:
+        needed = MAINTENANCE_STAGES.get(row["id"])
+        for code in languages if needed else []:
+            if (row["applied"][code] == "x") != (rounds.get(code, 0) >= needed):
+                errors.append(f"row {row['id']}: {code} has {rounds.get(code, 0)} maintenance rounds, but its cell is {row['applied'][code]!r}")
+    return errors
+
+
 def scores(languages, rows):
     """Return {language: (score, [class ids applied])}, every known language present."""
     result = {}
@@ -151,7 +176,8 @@ def main():
     args = parser.parse_args()
 
     languages, rows = parse_ledger()
-    errors = validate(languages, rows)
+    rounds = maintenance_rounds()
+    errors = validate(languages, rows) + validate_maintenance(languages, rows, rounds)
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
@@ -172,6 +198,7 @@ def main():
             sys.exit(1)
         score, applied = table[code]
         print(f"{code}: quality {score} ({', '.join(applied) if applied else 'no classes booked'})")
+        print(f"     maintenance rounds: {rounds.get(code, 0)}")
         missing = notice[code]
         print(f"     base notice: {'YES, missing core: ' + ', '.join(missing) if missing else 'no'}")
         return

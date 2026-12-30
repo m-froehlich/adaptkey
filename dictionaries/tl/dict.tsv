@@ -535,7 +535,6 @@ rizal	2226	PROPER_NOUN
 halaga	2226	NOUN,OTHER
 gulang	2224	NOUN,OTHER
 tignan	2224	OTHER
-data-sort-value	2222	OTHER
 linggo	2220	NOUN,OTHER
 daang	2211	OTHER	daan
 mahigit	2207	VERB,ADJECTIVE	humigit
@@ -1997,7 +1996,6 @@ merkado	556	NOUN,OTHER
 alternatibong	555	OTHER	alternatibo
 pusa	555	NOUN,OTHER
 relihiyosong	555	OTHER	relihiyoso
-text-align	555	OTHER
 umpisa	555	NOUN,OTHER
 intsik	554	OTHER
 inalis	554	VERB	alisin
@@ -5460,7 +5458,6 @@ sikolohikal	168	OTHER
 trak	168	NOUN,OTHER
 tumor	168	NOUN,OTHER
 magsasabi	168	VERB	magsabi
-bgcolor	167	OTHER
 sinusuri	167	OTHER	surin
 tabako	167	NOUN,OTHER
 kalimitan	167	OTHER
@@ -6735,7 +6732,6 @@ niyakap	126	VERB	yakapin
 matatanggal	126	VERB	ipatanggal
 kamahal	126	OTHER
 nangangati	126	OTHER
-fefefe	125	OTHER
 mayon	125	PROPER_NOUN
 tali	125	NOUN,ADJECTIVE
 tuluy-tuloy	125	OTHER
@@ -7768,7 +7764,6 @@ pagbibilang	103	OTHER	magbilang
 kumplikado	103	NOUN,OTHER
 espesyalista	103	NOUN,OTHER
 matatanaw	103	OTHER	matanaw
-font-size	103	OTHER
 paglapit	103	OTHER	lumapit
 ginoong	103	OTHER
 tumbasan	103	NOUN,VERB,ADJECTIVE
@@ -11833,10 +11828,6 @@ makipagsabayan	58	OTHER
 pagkantot	58	OTHER
 skul	58	NOUN,OTHER
 barra	57	OTHER
-plotdata	57	OTHER
-gridcolor	57	OTHER
-lightgrey	57	OTHER
-darkgrey	57	OTHER
 sfondo	57	OTHER
 bektor	57	OTHER
 alba	57	NOUN,OTHER
@@ -11924,7 +11915,6 @@ peach	57	OTHER
 hilaga-silangan	57	OTHER
 primaryang	57	OTHER	primarya
 alperes	57	NOUN,OTHER
-background-color	57	OTHER
 palaruan	57	NOUN,OTHER
 ching	57	PROPER_NOUN
 kostumer	57	NOUN,OTHER
@@ -13604,8 +13594,6 @@ napasaya	48	VERB	mapasaya
 calamansi	48	NOUN,OTHER
 isbn	47	OTHER
 istat	47	OTHER
-imagesize	47	OTHER
-timeaxis	47	OTHER
 pinaninirahan	47	OTHER
 silanganing	47	OTHER	silanganin
 dimensiyon	47	OTHER
@@ -13833,14 +13821,6 @@ nakakairita	47	OTHER
 nakatambay	47	OTHER
 napatayo	47	OTHER
 pagsasa	47	OTHER
-plotarea	46	OTHER
-alignbars	46	OTHER
-scalemajor	46	OTHER
-dateformat	46	OTHER
-scaleminor	46	OTHER
-bardata	46	OTHER
-backgroundcolors	46	OTHER
-textdata	46	OTHER
 piamonte	46	OTHER
 nauchnij	46	OTHER
 ebolusyong	46	OTHER
@@ -14454,9 +14434,7 @@ nakakatanggal	44	OTHER
 napanuod	44	OTHER
 pake	44	NOUN,OTHER
 hyg	43	OTHER
-ffff	43	OTHER
 palazzo	43	OTHER
-njan	43	OTHER
 klimang	43	OTHER
 nanalasa	43	OTHER	manalasa
 henesis	43	PROPER_NOUN
@@ -15295,7 +15273,6 @@ jologs	41	NOUN,ADJECTIVE,OTHER
 nakakamiss	41	OTHER
 nakasimangot	41	OTHER
 kabesera	40	NOUN,OTHER
-korlevi	40	OTHER
 xinglong	40	OTHER
 chernykh	40	OTHER
 scap	40	OTHER
@@ -16102,7 +16079,6 @@ daambakal	37	PROPER_NOUN
 polonya	37	PROPER_NOUN
 bibit	37	OTHER
 gregoryano	37	ADJECTIVE
-rowspan	37	OTHER
 apulia	37	OTHER
 konserbasyon	37	OTHER
 turkmenistan	37	PROPER_NOUN
@@ -17111,7 +17087,6 @@ diskograpiya	34	OTHER
 yeung	34	OTHER
 tautenburg	34	OTHER
 arkitekturang	34	OTHER
-rngen	34	OTHER
 abruzzo	34	OTHER
 alessandria	34	OTHER
 bolonia	34	OTHER
@@ -18399,7 +18374,6 @@ gigi	32	OTHER
 tipaklong	32	NOUN,OTHER
 umbro	32	OTHER
 sparql	32	OTHER
-autolist	32	OTHER
 lingad	32	PROPER_NOUN
 lili	32	NOUN,OTHER
 mclaren	32	OTHER
@@ -18531,7 +18505,6 @@ luglog	32	NOUN,ADJECTIVE
 sampinit	32	OTHER
 ense	32	OTHER
 kadikit	32	OTHER
-zmir	32	OTHER
 oltrep	32	OTHER
 pagpaparusa	32	OTHER
 pag-bid	32	OTHER
@@ -18553,7 +18526,6 @@ niijima	32	OTHER
 celle	32	OTHER
 rovereto	32	OTHER
 naturale	32	OTHER
-tortol	32	OTHER
 gallurese	32	OTHER
 oratorio	32	OTHER
 torricella	32	OTHER
@@ -18569,7 +18541,6 @@ isinaboses	32	OTHER
 krup	32	OTHER
 kombinatorikang	32	OTHER
 intef	32	OTHER
-charri	32	OTHER
 monotype	32	OTHER
 nainkorporadang	32	OTHER
 pakokku	32	OTHER
@@ -18582,7 +18553,6 @@ njpw	32	OTHER
 htmlspecial	32	OTHER
 hrushevsky	32	OTHER
 bolgatanga	32	OTHER
-cyb	32	OTHER
 hoyerswerda	32	OTHER
 psa	32	OTHER
 kishi	32	PROPER_NOUN
@@ -19036,14 +19006,12 @@ bibliograpiya	31	OTHER
 pampangasiwaan	31	OTHER
 panorama	31	NOUN,OTHER
 linyar	31	OTHER
-infobox	31	OTHER
 belhika	31	NOUN,PROPER_NOUN	belhiko
 ond	31	OTHER
 rocca	31	OTHER
 aprikanong	31	OTHER
 dor	31	OTHER
 varese	31	OTHER
-ejov	31	OTHER
 awtonomong	31	OTHER	awtonomo
 toponimo	31	OTHER
 pieve	31	OTHER
@@ -19111,7 +19079,6 @@ barilan	31	NOUN,OTHER
 pumaslang	31	OTHER
 kasalukyang	31	OTHER
 toby	31	OTHER
-ncipe	31	OTHER
 hagia	31	OTHER
 ganymede	31	OTHER
 lingo	31	NOUN,OTHER
@@ -19228,7 +19195,6 @@ bloch	31	OTHER
 nakadamit	31	OTHER
 pakundangan	31	NOUN,OTHER
 mbs	31	OTHER
-ctor	31	OTHER
 kulang-kulang	31	ADJECTIVE
 nagai	31	OTHER
 dedikado	31	ADJECTIVE
@@ -19283,9 +19249,7 @@ celestino	31	OTHER
 pagpupuri	31	OTHER
 bilbao	31	OTHER
 natala	31	OTHER
-alcal	31	OTHER
 tangkas	31	NOUN,OTHER
-nigsberg	31	OTHER
 sumakabilang-buhay	31	NOUN,VERB
 kalibre	31	NOUN,OTHER
 reperensiyang	31	OTHER
@@ -19480,8 +19444,6 @@ peranakan	31	OTHER
 quasimodo	31	OTHER
 butchoy	31	PROPER_NOUN
 taga-disenyong	31	OTHER
-asbj	31	OTHER
-rnsen	31	OTHER
 katima	31	OTHER
 talipapa	31	NOUN,OTHER
 bugaw	31	NOUN,OTHER
@@ -20222,7 +20184,6 @@ catriona	30	OTHER
 komunyong	30	OTHER
 thornhill	30	OTHER
 charice	30	OTHER
-bke	30	OTHER
 restawrant	30	OTHER
 kasiya-siyang	30	OTHER
 crocodile	30	OTHER
@@ -20246,7 +20207,6 @@ arrondissement	30	OTHER
 disyertong	30	OTHER
 paghiram	30	OTHER	humiram
 dominikanong	30	OTHER
-rquez	30	OTHER
 nilunsad	30	OTHER
 pagdadaglat	30	OTHER
 turkmen	30	OTHER
@@ -20429,7 +20389,6 @@ caucasian	30	OTHER
 uf	30	OTHER
 giustino	30	OTHER
 azzano	30	OTHER
-dtirol	30	OTHER
 antonini	30	OTHER
 alpe	30	OTHER
 passo	30	OTHER
@@ -20668,7 +20627,6 @@ giacomo	29	OTHER
 mrkos	29	OTHER
 sihay	29	NOUN,OTHER
 maggiore	29	OTHER
-mathbf	29	OTHER
 monti	29	OTHER
 seksuwalidad	29	NOUN,OTHER
 bolzano	29	OTHER
@@ -20890,7 +20848,6 @@ olaf	29	OTHER
 jost	29	OTHER
 lancelot	29	PROPER_NOUN
 leonidas	29	OTHER
-rrez	29	OTHER
 cortona	29	OTHER
 nahum	29	OTHER
 neville	29	OTHER
@@ -21235,7 +21192,6 @@ himukin	29	OTHER
 slash	29	OTHER
 caldera	29	OTHER
 rodney	29	OTHER
-escriv	29	OTHER
 moli	29	OTHER
 karel	29	OTHER
 teves	29	OTHER
@@ -21381,7 +21337,6 @@ josaphat	29	OTHER
 dorothea	29	OTHER
 helga	29	OTHER
 norwich	29	OTHER
-nster	29	OTHER
 macra	29	OTHER
 malou	29	OTHER
 mikael	29	OTHER
@@ -21504,7 +21459,6 @@ persiyanong	29	OTHER
 mas-mataas	29	OTHER
 nasama	29	VERB	masama
 lian	29	PROPER_NOUN
-andaluc	29	OTHER
 internacional	29	OTHER
 anitismo	29	NOUN,OTHER
 haku	29	OTHER
@@ -21668,7 +21622,6 @@ liyempo	29	NOUN,OTHER
 kuwarentenang	29	OTHER
 marsala	29	OTHER
 naka-print	29	OTHER
-anakkale	29	OTHER
 cassiano	29	OTHER
 romanized	29	OTHER
 ery	29	OTHER
@@ -21691,7 +21644,6 @@ drebach	29	OTHER
 daft	29	OTHER
 gascony	29	OTHER
 pises	29	OTHER
-scriptstyle	29	OTHER
 amenemhat	29	OTHER
 baidu	29	OTHER
 queenie	29	PROPER_NOUN
@@ -22761,7 +22713,6 @@ dawak	28	NOUN,OTHER
 waterford	28	OTHER
 dambel	28	OTHER
 thutmose	28	OTHER
-es-atlantiques	28	OTHER
 poon	28	NOUN,OTHER
 azarias	28	OTHER
 alindog	28	NOUN,OTHER
@@ -22784,7 +22735,6 @@ gertrudis	28	OTHER
 newsmakers	28	OTHER
 krueger	28	OTHER
 utnapishtim	28	OTHER
-hausm	28	OTHER
 wotan	28	OTHER
 minos	28	OTHER
 homonimong	28	OTHER
@@ -23320,7 +23270,6 @@ chieti	27	OTHER
 catania	27	OTHER
 hns	27	OTHER
 inskripsiyon	27	NOUN,OTHER
-glise	27	OTHER
 brianza	27	OTHER
 samu	27	OTHER
 aisne	27	OTHER
@@ -23339,11 +23288,9 @@ napoli	27	OTHER
 kinolekta	27	OTHER	kolektahin
 biella	27	OTHER
 ikadalawampu	27	NOUN,ADJECTIVE
-ndez	27	OTHER
 coronavirus	27	OTHER
 mrx	27	OTHER
 perugia	27	OTHER
-rni	27	OTHER
 akb	27	OTHER
 interaktibong	27	OTHER
 cunningham	27	OTHER
@@ -23362,7 +23309,6 @@ kalilayan	27	PROPER_NOUN
 pangangasiwang	27	OTHER
 sabak	27	NOUN,OTHER
 protektorado	27	NOUN,OTHER
-taish	27	OTHER
 tektoniko	27	OTHER
 natulungan	27	OTHER	matulungan
 origami	27	OTHER
@@ -23450,7 +23396,6 @@ calvo	27	OTHER
 pagpuri	27	OTHER	pumuri
 gumuguhit	27	OTHER	gumuhit
 papiro	27	NOUN,OTHER
-poincar	27	OTHER
 tumututok	27	OTHER	tumutok
 epidemiyolohiya	27	OTHER
 diyabetes	27	NOUN,OTHER
@@ -23910,7 +23855,6 @@ ursa	27	OTHER
 pinagtagpo	27	OTHER
 vile	27	OTHER
 xl	27	OTHER
-ccffcc	27	OTHER
 dreamcast	27	OTHER
 amane	27	OTHER
 jl	27	OTHER
@@ -24412,7 +24356,6 @@ habilin	26	NOUN,OTHER
 procopio	26	OTHER
 adhikaing	26	OTHER
 pinagdausan	26	OTHER
-joaqu	26	OTHER
 makapagsimula	26	OTHER
 automatikong	26	OTHER
 itatakda	26	OTHER	itakda
@@ -24581,7 +24524,6 @@ friar	26	OTHER
 horta	26	OTHER
 marca	26	OTHER
 slav	26	OTHER
-guzm	26	OTHER
 immacolata	26	OTHER
 marsi	26	OTHER
 claver	26	OTHER
@@ -24816,7 +24758,6 @@ peas	26	OTHER
 holman	26	OTHER
 remoto	26	OTHER
 tiglao	26	OTHER
-therav	26	OTHER
 tagabuo	26	OTHER
 jochi	26	OTHER
 yabut	26	PROPER_NOUN
@@ -24909,7 +24850,6 @@ siyudad-estado	26	OTHER
 mahawa	26	OTHER
 liping-irish	26	OTHER
 rockstar	26	OTHER
-mapframe	26	OTHER
 perimetro	26	NOUN,OTHER
 ogden	26	OTHER
 isaacs	26	OTHER
@@ -25389,8 +25329,6 @@ tsipre	25	PROPER_NOUN
 viterbo	25	OTHER
 kastilyong	25	OTHER
 bariabulo	25	OTHER
-colspan	25	OTHER
-valign	25	OTHER
 cineos	25	OTHER
 nara	25	OTHER
 kanada	25	PROPER_NOUN
@@ -25400,7 +25338,6 @@ apganistan	25	PROPER_NOUN
 kansas	25	PROPER_NOUN
 bronse	25	NOUN,OTHER
 plasencia	25	OTHER
-mathrm	25	OTHER
 amphoe	25	OTHER
 kast	25	OTHER
 ascoli	25	OTHER
@@ -25505,7 +25442,6 @@ bonbon	25	PROPER_NOUN
 lapastangang	25	OTHER	lapastangan
 gubernador	25	OTHER
 nagpapakamatay	25	VERB	magpakamatay
-ichir	25	OTHER
 makabansa	25	ADJECTIVE
 nusa	25	OTHER
 pil	25	OTHER
@@ -25905,7 +25841,6 @@ balensyano	25	OTHER
 rioja	25	OTHER
 barrera	25	PROPER_NOUN
 seguerra	25	OTHER
-yucat	25	OTHER
 paibaba	25	OTHER
 hinata	25	OTHER
 sclerosis	25	OTHER
@@ -26040,7 +25975,6 @@ bounty	25	OTHER
 cusco	25	OTHER
 naglilibot	25	OTHER
 pagpag	25	NOUN,OTHER
-padding	25	OTHER
 zhenjiang	25	OTHER
 standings	25	OTHER
 mapaglarong	25	OTHER
@@ -26129,11 +26063,8 @@ alburni	25	OTHER
 micenico	25	OTHER
 selma	25	PROPER_NOUN
 bolognese	25	OTHER
-textstyle	25	OTHER
-mathcal	25	OTHER
 inbariantong	25	OTHER
 reddit	25	OTHER
-vdots	25	OTHER
 panghurno	25	OTHER
 lannie	25	OTHER
 uam	25	OTHER
@@ -26141,7 +26072,6 @@ nadistiyerong	25	OTHER
 asv	25	OTHER
 amangpintor	25	OTHER
 aplikadong	25	OTHER
-nsan	25	OTHER
 inkompatibilismo	25	OTHER
 usuarios	25	OTHER
 scented	25	OTHER
@@ -26515,7 +26445,6 @@ gotiko	24	ADJECTIVE
 chao	24	OTHER
 knowles	24	OTHER
 piamontes	24	OTHER
-teau	24	OTHER
 riko	24	OTHER
 alabama	24	PROPER_NOUN
 budistang	24	OTHER
@@ -26544,7 +26473,6 @@ isernia	24	OTHER
 calabres	24	OTHER
 nabe	24	OTHER
 smirnova	24	OTHER
-garc	24	OTHER
 bulgarya	24	PROPER_NOUN
 medes	24	OTHER
 selta	24	OTHER
@@ -26580,7 +26508,6 @@ pakikipaghiwalay	24	OTHER
 enclave	24	OTHER
 kuril	24	OTHER
 budhismo	24	OTHER
-hler	24	OTHER
 mada	24	OTHER
 kahati	24	OTHER
 leopard	24	OTHER
@@ -26886,7 +26813,6 @@ ssa	24	OTHER
 maputik	24	ADJECTIVE
 nagpapaliit	24	OTHER
 gosling	24	OTHER
-hrer	24	OTHER
 leviathan	24	OTHER
 kila	24	OTHER
 ngos	24	OTHER
@@ -27036,7 +26962,6 @@ excelsior	24	OTHER
 cuesta	24	OTHER
 jett	24	OTHER
 pampasko	24	OTHER
-caff	24	OTHER
 beri	24	OTHER
 paltok	24	NOUN,OTHER
 aliaga	24	PROPER_NOUN
@@ -27049,7 +26974,6 @@ bcda	24	OTHER
 tagapagpaliwanag	24	OTHER
 senyor	24	OTHER
 pagliban	24	OTHER
-nirv	24	OTHER
 al-din	24	OTHER
 idinirihe	24	OTHER
 bomberman	24	OTHER
@@ -27243,7 +27167,6 @@ mugnano	24	OTHER
 terzo	24	OTHER
 sakristiya	24	NOUN,OTHER
 relyebe	24	OTHER
-localit	24	OTHER
 wrightwood	24	OTHER
 acireale	24	OTHER
 tipografia	24	OTHER
@@ -27269,7 +27192,6 @@ convocation	24	OTHER
 popping	24	OTHER
 lulin	24	OTHER
 cramer	24	OTHER
-dfrac	24	OTHER
 dever	24	OTHER
 comedy-drama	24	OTHER
 jtbc	24	OTHER
@@ -27290,7 +27212,6 @@ bajie	24	OTHER
 atau	24	OTHER
 stith	24	OTHER
 dce	24	OTHER
-ffdab	24	OTHER
 mecq	24	OTHER
 ajanta	24	OTHER
 carpaneto	24	OTHER
@@ -27809,7 +27730,6 @@ karachkina	23	OTHER
 peminismo	23	NOUN,OTHER
 ehekutibong	23	OTHER	ehekutibo
 pigurang	23	OTHER
-wdt	23	OTHER
 nakapagbenta	23	OTHER	magbenta
 satay	23	NOUN,OTHER
 turkong	23	OTHER
@@ -27830,7 +27750,6 @@ surah	23	OTHER
 estatal	23	OTHER
 tiber	23	OTHER
 ligure	23	OTHER
-ppen	23	OTHER
 phra	23	OTHER
 voyager	23	OTHER
 konstelasyon	23	NOUN,OTHER
@@ -27869,7 +27788,6 @@ benedetto	23	OTHER
 tributo	23	NOUN,OTHER
 haruhi	23	OTHER
 downey	23	OTHER
-taland	23	OTHER
 palisa	23	OTHER
 unggarya	23	PROPER_NOUN
 panlalaking	23	OTHER
@@ -27953,7 +27871,6 @@ mundi	23	OTHER
 nasukat	23	OTHER	masukat
 aspirin	23	NOUN,OTHER
 pagniniig	23	OTHER
-ngere	23	OTHER
 batangue	23	OTHER
 baong	23	OTHER	baon
 mapaghimagsik	23	OTHER
@@ -28307,7 +28224,6 @@ kusinerong	23	OTHER
 syed	23	OTHER
 skywalker	23	OTHER
 chinchilla	23	OTHER
-cker	23	OTHER
 lund	23	OTHER
 macfarlane	23	OTHER
 williamson	23	OTHER
@@ -29174,7 +29090,6 @@ romaniko	22	OTHER
 nez	22	OTHER
 animnapu	22	OTHER
 chichibu	22	OTHER
-vrov	22	OTHER
 okuni	22	OTHER
 paghalili	22	OTHER	humalili
 pinakahilagang	22	OTHER
@@ -29204,7 +29119,6 @@ harding	22	OTHER
 ladrilyo	22	NOUN,OTHER
 kabahaging	22	OTHER
 bahamas	22	PROPER_NOUN
-panoramio	22	OTHER
 ema	22	OTHER
 jeronimo	22	OTHER
 qs	22	OTHER
@@ -29226,7 +29140,6 @@ nilalapat	22	OTHER
 kimiko	22	NOUN,ADJECTIVE
 artiko	22	OTHER
 konstanteng	22	OTHER
-img	22	OTHER
 pampagtatalik	22	OTHER
 ivoire	22	OTHER
 cogon	22	OTHER
@@ -29239,7 +29152,6 @@ hemispero	22	OTHER
 notasyong	22	OTHER
 konsul	22	NOUN,OTHER
 terra	22	OTHER
-wikitable	22	OTHER
 patayong	22	OTHER
 loreto	22	PROPER_NOUN
 corso	22	OTHER
@@ -29292,7 +29204,6 @@ aaaaaa	22	OTHER
 uniqlo	22	OTHER
 pierogi	22	OTHER
 lomellina	22	OTHER
-dasmari	22	OTHER
 sforza	22	OTHER
 kolonyang	22	OTHER
 skater	22	OTHER
@@ -29348,7 +29259,6 @@ interpretasyong	22	OTHER
 furukawa	22	PROPER_NOUN
 kapoor	22	OTHER
 ikinategorya	22	OTHER
-forl	22	OTHER
 nguy	22	OTHER
 capo	22	OTHER
 mandalay	22	OTHER
@@ -29428,14 +29338,12 @@ stratford	22	OTHER
 mapag-alaman	22	OTHER
 pinawalang-sala	22	OTHER
 webber	22	OTHER
-rard	22	OTHER
 konbensiyon	22	OTHER
 taga-canada	22	OTHER
 couture	22	OTHER
 hussain	22	OTHER
 kristyanong	22	OTHER
 macquarie	22	OTHER
-upanija	22	OTHER
 vojvodina	22	OTHER
 ikawalang	22	OTHER
 nagpapautang	22	VERB	mangutang
@@ -29550,7 +29458,6 @@ postura	22	NOUN,OTHER
 acta	22	OTHER
 bulkanolohiya	22	OTHER
 romanus	22	OTHER
-kurf	22	OTHER
 theophilus	22	OTHER
 nagpahirap	22	OTHER
 sahrawi	22	OTHER
@@ -30145,7 +30052,6 @@ emphysema	22	OTHER
 pagbabatok	22	OTHER
 cetus	22	OTHER
 cartouche	22	OTHER
-ziers	22	OTHER
 nakapagprodyus	22	OTHER
 setepenre	22	OTHER
 pedubast	22	OTHER
@@ -30175,7 +30081,6 @@ tagaproseso	22	OTHER
 concattedrale	22	OTHER
 coroneo	22	OTHER
 skaz	22	OTHER
-spedes	22	OTHER
 destileriya	22	OTHER
 putuo	22	OTHER
 timun	22	OTHER
@@ -30731,7 +30636,6 @@ mongheng	21	OTHER
 baryable	21	OTHER
 kansilyer	21	NOUN,OTHER
 determinismo	21	NOUN,OTHER
-mathbb	21	OTHER
 grapiko	21	OTHER
 malawi	21	PROPER_NOUN
 retrograde	21	OTHER
@@ -30745,7 +30649,6 @@ kantones	21	OTHER
 pagawaing	21	OTHER	pagawain
 kyushu	21	OTHER
 palitang	21	OTHER	palitan
-concepci	21	OTHER
 hainan	21	OTHER
 vishnu	21	OTHER
 homoseksuwalidad	21	NOUN,OTHER
@@ -30877,7 +30780,6 @@ klero	21	OTHER
 doi	21	OTHER
 leninismo	21	OTHER
 ziegler	21	OTHER
-necho	21	OTHER
 sviatoslav	21	OTHER
 kinoronahang	21	OTHER	koronahan
 niceno	21	OTHER
@@ -30918,9 +30820,7 @@ sambal	21	NOUN,OTHER
 dinaglat	21	OTHER
 marcion	21	OTHER
 praksiyon	21	OTHER
-seiy	21	OTHER
 operador	21	OTHER
-ceau	21	OTHER
 escu	21	OTHER
 caltanissetta	21	OTHER
 kannada	21	OTHER
@@ -31200,7 +31100,6 @@ komandanteng	21	OTHER
 vickers	21	OTHER
 sarcopterygii	21	OTHER
 vertebrata	21	OTHER
-rarr	21	OTHER
 ide	21	OTHER
 lav	21	OTHER
 pagkokontrol	21	OTHER
@@ -31231,7 +31130,6 @@ nathalie	21	PROPER_NOUN
 matilde	21	OTHER
 petronio	21	OTHER
 praxedes	21	OTHER
-tillon	21	OTHER
 zachary	21	OTHER
 kurbata	21	NOUN,OTHER
 begawan	21	OTHER
@@ -31688,7 +31586,6 @@ jalisco	21	OTHER
 pontificio	21	OTHER
 velletri	21	OTHER
 aqueduct	21	OTHER
-ngke	21	OTHER
 panji	21	OTHER
 conurbation	21	OTHER
 premios	21	OTHER
@@ -31847,7 +31744,6 @@ blacklist	21	OTHER
 aftershocks	21	OTHER
 coleus	21	OTHER
 typography	21	OTHER
-rivel	21	OTHER
 maruoka	21	OTHER
 linotype	21	OTHER
 xuhui	21	OTHER
@@ -32165,7 +32061,6 @@ arteryal	20	OTHER
 pagadian	20	PROPER_NOUN
 piyano	20	NOUN,OTHER
 academia	20	PROPER_NOUN
-cdots	20	OTHER
 kh	20	OTHER
 mbox	20	OTHER
 nicomedia	20	OTHER
@@ -32266,7 +32161,6 @@ salaysaying	20	OTHER	salaysayin
 grosseto	20	OTHER
 mardon	20	OTHER
 bergisch	20	OTHER
-encyclop	20	OTHER
 platon	20	NOUN,OTHER
 phylum	20	OTHER
 kinokonsidera	20	VERB	konsiderahin
@@ -32363,7 +32257,6 @@ belosidad	20	NOUN,OTHER
 inplasyon	20	OTHER
 heometriko	20	OTHER
 provincia	20	OTHER
-rdoba	20	OTHER
 tenor	20	NOUN,OTHER
 kartang	20	OTHER
 panteon	20	NOUN,OTHER
@@ -32446,13 +32339,11 @@ peregrinasyon	20	NOUN,OTHER
 ikalabindalawang	20	OTHER	ikalabindalawa
 msw	20	OTHER
 puneeth	20	OTHER
-ncia	20	OTHER
 nagcarlan	20	PROPER_NOUN
 ressa	20	OTHER
 owl	20	OTHER
 montalto	20	OTHER
 kohoutek	20	OTHER
-mondov	20	OTHER
 beeton	20	OTHER
 labialized	20	OTHER
 penelope	20	OTHER
@@ -32672,7 +32563,6 @@ pinanaigan	20	OTHER
 siniguro	20	OTHER	siguro
 suspendido	20	ADJECTIVE
 serbiano	20	OTHER
-lvaro	20	OTHER
 montejo	20	PROPER_NOUN
 pang-matematika	20	OTHER
 napagmamasdang	20	OTHER
@@ -32772,7 +32662,6 @@ kamchatka	20	OTHER
 niue	20	OTHER
 ibabatay	20	OTHER
 kinakalawang	20	VERB	kalawangin
-baden-w	20	OTHER
 napaulat	20	OTHER
 republikanismo	20	NOUN,OTHER
 establisyemento	20	OTHER
@@ -33046,7 +32935,6 @@ sinugatan	20	OTHER	sugatan
 bunker	20	OTHER
 zia	20	OTHER
 napisa	20	OTHER
-medell	20	OTHER
 mittenaere	20	OTHER
 soong	20	OTHER
 astronomikong	20	OTHER
@@ -33406,7 +33294,6 @@ isin	20	OTHER
 edificio	20	OTHER
 pag-iniksiyon	20	OTHER
 affricate	20	OTHER
-ccccff	20	OTHER
 benepisyaryo	20	NOUN,OTHER
 pang-komedya	20	OTHER
 mishustin	20	OTHER
@@ -33422,7 +33309,6 @@ monopolo	20	OTHER
 dentin	20	OTHER
 phrygian	20	OTHER
 andress	20	OTHER
-textrm	20	OTHER
 arctan	20	OTHER
 pergamon	20	OTHER
 tracer	20	OTHER
@@ -34068,7 +33954,6 @@ fiefdom	19	OTHER
 kogen	19	OTHER
 mesha	19	OTHER
 modra	19	OTHER
-hachik	19	OTHER
 berezovsky	19	OTHER
 tagapagtanghal	19	OTHER
 heswitang	19	OTHER
@@ -34088,7 +33973,6 @@ aragones	19	PROPER_NOUN
 pinagkunang	19	OTHER
 tolosa	19	OTHER
 sapporo	19	OTHER
-sseldorf	19	OTHER
 shogakukan	19	OTHER
 zur	19	OTHER
 johanna	19	OTHER
@@ -34212,7 +34096,6 @@ pentag	19	OTHER
 siyamnapu	19	OTHER
 kagubatang	19	OTHER
 kahugis	19	OTHER
-montr	19	OTHER
 nadu	19	OTHER
 noto	19	OTHER
 prekwensiya	19	NOUN,OTHER
@@ -34256,7 +34139,6 @@ morts	19	OTHER
 salento	19	OTHER
 belbo	19	OTHER
 nyukasa	19	OTHER
-operatorname	19	OTHER
 pinakaprestihiyosong	19	OTHER	prestihiyoso
 lapulapu	19	NOUN,OTHER
 basco	19	PROPER_NOUN
@@ -34343,7 +34225,6 @@ tz	19	OTHER
 musashi	19	OTHER
 denominador	19	OTHER
 mirmo	19	OTHER
-rchen	19	OTHER
 malatesta	19	OTHER
 serravalle	19	OTHER
 rocchetta	19	OTHER
@@ -34381,7 +34262,6 @@ kabikulan	19	PROPER_NOUN
 luciano	19	OTHER
 digos	19	PROPER_NOUN
 grapikong	19	OTHER
-ffffcc	19	OTHER
 pantelebisyong	19	OTHER
 episodyong	19	OTHER
 aomori	19	OTHER
@@ -34389,7 +34269,6 @@ liber	19	OTHER
 seahorse	19	OTHER
 nagdurulot	19	OTHER
 oktobre	19	OTHER
-boldsymbol	19	OTHER
 kaukasya	19	OTHER
 pormasyong	19	OTHER
 koordinadong	19	OTHER
@@ -34410,7 +34289,6 @@ wand	19	OTHER
 sugun	19	OTHER
 namaalam	19	OTHER
 dovzhenko	19	OTHER
-trinit	19	OTHER
 markesado	19	OTHER
 sangro	19	OTHER
 sambahsa	19	OTHER
@@ -35115,7 +34993,6 @@ tropeyo	19	NOUN,OTHER
 astrologo	18	NOUN,OTHER
 pagitang	18	OTHER	pagitan
 diocleciano	18	OTHER
-zquez	18	OTHER
 utilidad	18	OTHER
 kartago	18	OTHER
 granth	18	OTHER
@@ -35179,7 +35056,6 @@ lal	18	OTHER
 leonid	18	OTHER
 payne	18	OTHER
 burmes	18	OTHER
-rgen	18	OTHER
 gumampan	18	OTHER
 skier	18	OTHER
 teleskopyong	18	OTHER
@@ -35346,7 +35222,6 @@ shoshenq	18	OTHER
 kamlon	18	OTHER
 pariugat	18	NOUN,OTHER
 skiff	18	OTHER
-ldots	18	OTHER
 ivatan	18	OTHER
 frontline	18	OTHER
 mandela	18	OTHER
@@ -35472,7 +35347,6 @@ sangha	18	OTHER
 urugway	18	PROPER_NOUN
 alegria	18	PROPER_NOUN
 troyano	18	ADJECTIVE
-gaud	18	OTHER
 simulcast	18	OTHER
 iseo	18	OTHER
 nz	18	OTHER
@@ -35503,7 +35377,6 @@ tumakwil	18	OTHER
 arsenio	18	PROPER_NOUN
 velez	18	PROPER_NOUN
 mauricio	18	OTHER
-nchez	18	OTHER
 produktibidad	18	OTHER
 mahabharata	18	OTHER
 mazda	18	OTHER
@@ -35513,11 +35386,9 @@ nagdidisenyo	18	OTHER	magdisenyo
 matematikang	18	OTHER
 niccol	18	OTHER
 suwiso	18	NOUN,ADJECTIVE
-cellpadding	18	OTHER
 presipitasyon	18	NOUN,OTHER
 jeconias	18	OTHER
 instansiya	18	NOUN,OTHER
-wojty	18	OTHER
 kanonisasyon	18	NOUN,OTHER
 pura	18	OTHER
 permentasyon	18	NOUN,OTHER
@@ -35540,7 +35411,6 @@ rubio	18	PROPER_NOUN
 aishwarya	18	OTHER
 produser	18	OTHER
 palacios	18	PROPER_NOUN
-beyonc	18	OTHER
 abate	18	NOUN,OTHER
 ergaster	18	OTHER
 biblioteca	18	OTHER
@@ -35569,7 +35439,6 @@ mcconaughey	18	OTHER
 metacritic	18	OTHER
 oterma	18	OTHER
 kvistaberg	18	OTHER
-haleakal	18	OTHER
 volyum	18	OTHER
 fraktur	18	OTHER
 mcloughlin	18	OTHER
@@ -35637,7 +35506,6 @@ tude	18	OTHER
 estatwang	18	OTHER
 gujarat	18	OTHER
 nika	18	OTHER
-poblaci	18	OTHER
 bahista	18	NOUN,OTHER
 specials	18	OTHER
 engels	18	OTHER
@@ -35741,7 +35609,6 @@ casaletto	18	OTHER
 brianzolo	18	OTHER
 skalar	18	OTHER
 editori	18	OTHER
-nersborg	18	OTHER
 johor	18	OTHER
 tukudlangit	18	OTHER
 lohiya	18	OTHER
@@ -35773,7 +35640,6 @@ sipnayan	18	NOUN,OTHER
 vanuatu	18	OTHER
 gotikong	18	OTHER
 vila	18	OTHER
-eug	18	OTHER
 boli	18	OTHER
 pinamagatan	18	OTHER	pamagat
 kirgistan	18	PROPER_NOUN
@@ -35809,7 +35675,6 @@ routledge	18	OTHER
 prinodyus	18	OTHER
 pamparlamento	18	OTHER
 amaranthus	18	OTHER
-qquad	18	OTHER
 pinerolo	18	OTHER
 maurizio	18	OTHER
 fenty	18	OTHER
@@ -36761,7 +36626,6 @@ vinta	17	OTHER
 surat	17	OTHER
 chung	17	PROPER_NOUN
 byrne	17	OTHER
-lvarez	17	OTHER
 napreserba	17	OTHER
 panghukbo	17	OTHER
 mausoleo	17	OTHER
@@ -36898,7 +36762,6 @@ sakha	17	OTHER
 asterix	17	OTHER
 dello	17	OTHER
 suikoden	17	OTHER
-ndola	17	OTHER
 santu	17	OTHER
 monastero	17	OTHER
 munari	17	OTHER
@@ -36973,7 +36836,6 @@ hayley	17	OTHER
 caballero	17	PROPER_NOUN
 pagkatapon	17	OTHER
 balibol	17	NOUN,OTHER
-barset	17	OTHER
 mamahayag	17	NOUN,VERB
 yarda	17	NOUN,OTHER
 huambo	17	OTHER
@@ -37177,7 +37039,6 @@ philipp	17	OTHER
 henson	17	PROPER_NOUN
 nagy	17	OTHER
 ravi	17	OTHER
-ttir	17	OTHER
 khalifa	17	OTHER
 gy	17	OTHER
 salem	17	OTHER
@@ -37451,7 +37312,6 @@ gaeta	17	OTHER
 volturno	17	OTHER
 marzano	17	OTHER
 sannita	17	OTHER
-cellspacing	17	OTHER
 goni	17	OTHER
 samaranch	17	OTHER
 depresyong	17	OTHER
@@ -37548,7 +37408,6 @@ crisanto	17	OTHER
 pontifex	17	OTHER
 imortalidad	17	OTHER
 alkimiko	17	OTHER
-ngel	17	OTHER
 nevi	17	OTHER
 esdras	17	OTHER
 pitchfork	17	OTHER
@@ -37584,7 +37443,6 @@ haiskul	17	NOUN,OTHER
 casal	17	PROPER_NOUN
 oaks	17	OTHER
 magtatanghal	17	OTHER	magtanghal
-penick	17	OTHER
 sakahin	17	OTHER
 hansel	17	OTHER
 gretel	17	OTHER
@@ -37609,7 +37467,6 @@ swine	17	OTHER
 pagkokodigo	17	OTHER
 moneygram	17	OTHER
 dench	17	OTHER
-ehir	17	OTHER
 tekapo	17	OTHER
 valli	17	OTHER
 pellice	17	OTHER
@@ -38757,7 +38614,6 @@ sidomulyo	16	OTHER
 jesi	16	OTHER
 serbisiyo	16	OTHER
 brahmagupta	16	OTHER
-trollh	16	OTHER
 folkloristang	16	OTHER
 bortniansky	16	OTHER
 pyrbaum	16	OTHER
@@ -38771,7 +38627,6 @@ hermanikong	16	OTHER
 dumedepende	16	OTHER
 deborah	16	OTHER
 marseille	16	OTHER
-asunci	16	OTHER
 tuvalu	16	OTHER
 sakurai	16	OTHER
 syl	16	OTHER
@@ -38835,7 +38690,6 @@ sityong	16	OTHER
 avian	16	OTHER
 reimer	16	OTHER
 bovidae	16	OTHER
-eala	16	OTHER
 pagkatawan	16	OTHER	kumatawan
 concat	16	OTHER
 elon	16	OTHER
@@ -38986,7 +38840,6 @@ herzl	16	OTHER
 paninirahang	16	OTHER	manirahan
 nubia	16	OTHER
 baja	16	OTHER
-ttingen	16	OTHER
 hubo	16	NOUN,ADJECTIVE
 nabigador	16	OTHER
 persang	16	OTHER
@@ -39119,7 +38972,6 @@ madeleine	16	OTHER
 ostia	16	OTHER
 petro	16	OTHER
 darussalam	16	OTHER
-catalu	16	OTHER
 kolonistang	16	OTHER
 pahilis	16	NOUN,ADJECTIVE
 pagrerekord	16	OTHER
@@ -39214,7 +39066,6 @@ menma	16	OTHER
 deosai	16	OTHER
 lubumbashi	16	OTHER
 gensokyo	16	OTHER
-leymaniye	16	OTHER
 jaflong	16	OTHER
 limalok	16	OTHER
 bandcamp	16	OTHER
@@ -39227,7 +39078,6 @@ erosyon	16	OTHER
 skies	16	OTHER
 minamoto	16	OTHER
 ieyasu	16	OTHER
-hokkaid	16	OTHER
 pitagoras	16	OTHER
 neolohismo	16	NOUN,OTHER
 yeltsin	16	OTHER
@@ -39520,7 +39370,6 @@ jukebox	16	OTHER
 cecille	16	OTHER
 peregrina	16	OTHER
 naidokumento	16	OTHER
-sortable	16	OTHER
 sigalutan	16	OTHER
 kaduweto	16	OTHER
 flint	16	OTHER
@@ -39569,11 +39418,9 @@ nando	16	PROPER_NOUN
 gs	16	OTHER
 kavelaars	16	OTHER
 rumah	16	OTHER
-comunit	16	OTHER
 chiusa	16	OTHER
 pulmonikong	16	OTHER
 natoli	16	OTHER
-ttan	16	OTHER
 ulricehamn	16	OTHER
 jarbo	16	OTHER
 benetti	16	OTHER
@@ -39729,7 +39576,6 @@ romanesque	16	OTHER
 patani	16	NOUN,OTHER
 alghero	16	OTHER
 kolonisador	16	OTHER
-neberg	16	OTHER
 ladrilyong	16	OTHER
 yagi	16	OTHER
 kanazawa	16	OTHER
@@ -39951,7 +39797,6 @@ regulador	16	OTHER
 carpi	16	OTHER
 uncredited	16	OTHER
 usher	16	OTHER
-douard	16	OTHER
 caliraya	16	OTHER
 avance	16	OTHER
 nissin	16	OTHER
@@ -39969,7 +39814,6 @@ nakalilikha	16	OTHER	makalikha
 porpoise	16	OTHER
 ayam	16	OTHER
 nicosia	16	OTHER
-yaound	16	OTHER
 baskular	16	OTHER
 morioka	16	OTHER
 montebello	16	OTHER
@@ -48000,7 +47844,6 @@ pagmulan	4	VERB
 arkero	4	NOUN,OTHER
 karnero	4	NOUN,OTHER
 manyika	4	NOUN,OTHER
-jusi	4	PROPER_NOUN
 dumpit	4	PROPER_NOUN
 ingkong	4	NOUN,OTHER
 pinlac	4	PROPER_NOUN

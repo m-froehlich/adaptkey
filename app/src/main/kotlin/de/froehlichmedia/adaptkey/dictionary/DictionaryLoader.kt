@@ -82,8 +82,9 @@ object DictionaryLoader {
      * `v7 · Q42` on the built-in row now.
      * D-688: bumped again - English got its word families (`forms.tsv`), calibrated frequencies and lost its German leftovers.
      * D-696: bumped again - English got common words it lacked ("tonight", "oops").
+     * D-708: bumped again - English lost 72 words of page code ("colspan", "mathbf").
      */
-    const val BUNDLED_DICTIONARY_VERSION = 9
+    const val BUNDLED_DICTIONARY_VERSION = 10
     
     /**
      * D-186: bump to force a one-time [SqliteDictionaryStore.purgeBundledDuplicatesFromLearned] on every

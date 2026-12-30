@@ -451,7 +451,6 @@ baltijos	7356	OTHER
 laikais	7344	NOUN,OTHER	laikas
 karaliaus	7311	NOUN,OTHER	karalius
 iškovojo	7311	OTHER
-text-align	7308	OTHER
 jokių	7274	ADJECTIVE	joks
 maždaug	7273	OTHER
 namo	7259	NOUN,OTHER	namas
@@ -4493,7 +4492,6 @@ garsas	890	NOUN,OTHER
 gyvenantys	890	OTHER	gyventi
 ypatingai	890	ADJECTIVE	ypatingas
 skaitė	890	VERB	skaityti
-background-color	890	OTHER
 taisyklė	890	NOUN,OTHER
 ypatinga	890	ADJECTIVE	ypatingas
 pamiršti	890	OTHER
@@ -4984,7 +4982,6 @@ erdvė	805	NOUN,OTHER
 medžiagas	805	NOUN,OTHER	medžiaga
 pastebėjo	805	VERB	pastebėti
 žagarės	805	OTHER
-font-size	805	OTHER
 šimtą	805	OTHER
 vaga	804	NOUN,OTHER
 enciklopedija	804	NOUN,OTHER
@@ -6801,7 +6798,6 @@ orbitos	582	OTHER
 atitiko	582	OTHER
 anglių	582	NOUN,OTHER	anglis
 pasiuntinys	582	NOUN,OTHER
-margin-left	582	OTHER
 neteisingai	582	OTHER	neteisingas
 nežinojo	582	OTHER	žinoti
 kvapo	581	NOUN,OTHER	kvapas
@@ -25897,7 +25893,6 @@ venkite	124	VERB	vengti
 įvertins	124	VERB	įvertinti
 žemina	124	VERB	žeminti
 žiūrės	124	VERB	žiūrėti
-rsssf	123	OTHER
 jemeno	123	OTHER
 atodanga	123	OTHER
 viršukalnė	123	OTHER
@@ -26598,7 +26593,6 @@ skelbiu	120	OTHER
 susitvarkys	120	OTHER
 ėmiausi	120	OTHER
 žavingas	120	OTHER
-globalsportsarchive	119	OTHER
 genčiai	119	NOUN,OTHER	gentis
 šaukimu	119	OTHER
 priebalsių	119	NOUN,OTHER	priebalsis
@@ -28034,7 +28028,6 @@ važiuojate	113	VERB	važiuoti
 žadą	113	NOUN,VERB,OTHER	žadantis
 žaisime	113	VERB	žaisti
 žinotumėte	113	VERB	žinoti
-flashscore	112	OTHER
 gubernija	112	OTHER
 lygumoje	112	OTHER
 balsiai	112	NOUN,OTHER	balsis
@@ -29663,7 +29656,6 @@ pasirinks	105	OTHER
 dangtį	105	OTHER
 stiklines	105	NOUN,OTHER	stiklinė
 gyvybėmis	105	NOUN,OTHER	gyvybė
-colspan	104	OTHER
 rezidavo	104	OTHER
 snapas	104	NOUN,OTHER
 burgundijos	104	OTHER
@@ -30944,7 +30936,6 @@ bolido	99	OTHER
 administracinės-teritorinės	99	OTHER
 fanera	99	OTHER
 fenerbahce	99	OTHER
-sports-reference	99	OTHER
 sese	99	OTHER
 įspūdžio	99	NOUN,OTHER	įspūdis
 nereaguoja	99	OTHER	reaguoti
@@ -31212,7 +31203,6 @@ daktaruose	98	NOUN,OTHER	daktaras
 pasakytas	98	VERB	pasakyti
 šypsosi	98	VERB	šypsotis
 neramu	98	ADJECTIVE	neramus
-bgcolor	97	OTHER
 lengvaatletis	97	NOUN,OTHER
 išnykusi	97	OTHER	išnykti
 valakų	97	OTHER
@@ -36406,7 +36396,6 @@ lietuvės	80	NOUN,OTHER	lietuvė
 bolidą	80	OTHER
 naujoką	80	OTHER
 žuko	80	OTHER
-eu-football	80	OTHER
 galiniais	80	OTHER
 trikovės	80	OTHER
 vertingųjų	80	OTHER
@@ -37578,7 +37567,6 @@ sutvarko	77	OTHER
 įteiks	77	OTHER
 šildytuvą	77	OTHER
 žaist	77	OTHER
-rowspan	76	OTHER
 pilkalnio	76	OTHER
 asmenvardžio	76	NOUN,OTHER	asmenvardis
 polinezijos	76	OTHER
@@ -37898,7 +37886,6 @@ geriausioje	76	ADJECTIVE	geras
 menkiausios	76	ADJECTIVE	menkas
 menkiausią	76	ADJECTIVE	menkas
 dirbami	75	OTHER	dirbti
-panoramio	75	OTHER
 grinkiškio	75	OTHER
 stačiakampė	75	ADJECTIVE	stačiakampis
 mintaujos	75	OTHER
@@ -38711,7 +38698,6 @@ užversti	74	OTHER
 sokulkos	73	OTHER
 nordliches	73	OTHER
 ortsnamenverzeichnis	73	OTHER
-lietuvosfutbolas	73	OTHER
 technikumo	73	OTHER
 tankiausiai	73	ADJECTIVE	tankus
 koptų	73	OTHER	kopti
@@ -39143,7 +39129,6 @@ neverčia	73	VERB	versti
 šokau	73	VERB	šokti
 žinotum	73	VERB	žinoti
 divisi	72	OTHER
-mathrm	72	OTHER
 magistralė	72	OTHER
 lodzės	72	OTHER
 drugiai	72	NOUN,OTHER	drugys
@@ -39828,7 +39813,6 @@ prodiusavimas	70	OTHER
 pandemijos	70	OTHER
 primera	70	OTHER
 bielsko	70	OTHER
-claudionicoletti	70	OTHER
 prefektūros	70	OTHER
 konservatorija	70	OTHER
 populiacijai	70	OTHER
@@ -42730,7 +42714,6 @@ siųs	65	VERB	siųsti
 tapai	65	VERB	tapti
 užsirašykite	65	VERB	užsirašyti
 žaisk	65	VERB
-mathbf	64	OTHER
 verlag	64	OTHER
 hillforts	64	OTHER
 upėvardis	64	OTHER
@@ -43254,7 +43237,6 @@ como	64	OTHER
 tranzitų	64	OTHER
 sėdynių	64	OTHER
 išregistruotas	64	OTHER
-ablik	64	OTHER
 hafnarfjordur	64	OTHER
 curtiss	64	OTHER
 brera	64	OTHER
@@ -43845,7 +43827,6 @@ ornamentuoti	63	OTHER
 reichstagas	63	OTHER
 briuselį	63	OTHER
 apkasai	63	OTHER
-douard	63	OTHER
 malo	63	OTHER
 saugyklą	63	OTHER
 darnios	63	OTHER	darnus
@@ -44119,7 +44100,6 @@ periodikos	63	OTHER
 giedodavo	63	OTHER	giedoti
 apšildė	63	OTHER
 freiburge	63	OTHER
-mathcal	63	OTHER
 novak	63	OTHER
 švyturiai	63	NOUN,OTHER	švyturys
 iuris	63	OTHER
@@ -46792,7 +46772,6 @@ jakučionis	60	OTHER
 modena	60	OTHER
 simfonijas	60	NOUN,OTHER	simfonija
 simonaitytė	60	OTHER
-rquez	60	OTHER
 trevizo	60	OTHER
 šklovo	60	OTHER
 katkevičius	60	OTHER
@@ -47157,7 +47136,6 @@ sahtar	60	OTHER
 sėdimas	60	VERB	sėdėti
 spygliuotis	60	OTHER
 biographie	60	OTHER
-national-football-teams	60	OTHER
 fundulus	60	OTHER
 baterflai	60	OTHER
 haarlem	60	OTHER
@@ -47375,7 +47353,6 @@ vagonėlis	60	OTHER
 šlamštą	60	OTHER
 hinduizmo	59	OTHER
 hrsg	59	OTHER
-infobox	59	OTHER
 žymesni	59	ADJECTIVE	žymus
 wien	59	OTHER
 chorvedė	59	OTHER
@@ -48521,7 +48498,6 @@ futbolininkė	58	NOUN,OTHER	futbolininkas
 semiatičės	58	OTHER
 atstovaujamoji	58	OTHER
 porūšis	58	OTHER
-sortbottom	58	OTHER
 madleno	58	OTHER
 finougrai	58	OTHER
 laikytini	58	OTHER
@@ -50121,7 +50097,6 @@ dalstrojaus	57	OTHER
 šešerias	57	OTHER
 saku	57	OTHER
 remontuojama	57	OTHER
-ehir	57	OTHER
 žilino	57	OTHER
 delegavo	57	OTHER
 silueto	57	NOUN,OTHER	siluetas
@@ -50138,9 +50113,7 @@ serravalle	57	OTHER
 kosice	57	OTHER
 goteborg	57	OTHER
 spacex	57	OTHER
-efcfff	57	OTHER
 spartakiada	57	OTHER
-categor	57	OTHER
 bialovežos	57	OTHER
 gintrą	57	OTHER
 triuką	57	OTHER
@@ -50797,7 +50770,6 @@ dramose	56	OTHER
 trinitorių	56	OTHER
 žyminti	56	OTHER
 nasi	56	OTHER
-ngeles	56	OTHER
 sunaikinęs	56	OTHER	sunaikinti
 atogrąža	56	OTHER
 nikolė	56	OTHER
@@ -52316,7 +52288,6 @@ treniruoklių	55	OTHER
 meškuičiai	55	OTHER
 povilui	55	OTHER
 klė	55	OTHER
-mieczys	55	OTHER
 nukastas	55	OTHER
 sodžius	55	OTHER
 kola	55	OTHER
@@ -52832,7 +52803,6 @@ priebalsiai	54	NOUN,OTHER	priebalsis
 podolės	54	OTHER
 wanderers	54	OTHER
 deportivo	54	OTHER
-nchen	54	OTHER
 kastilijos	54	OTHER
 žc	54	OTHER
 dinastijai	54	NOUN,OTHER	dinastija
@@ -53109,9 +53079,7 @@ ločeris	54	OTHER
 adolfą	54	OTHER
 žičkus	54	OTHER
 zola	54	OTHER
-niewski	54	OTHER
 šimonis	54	OTHER
-cker	54	OTHER
 memorialinių	54	OTHER
 šapalas	54	OTHER
 statulėlę	54	OTHER
@@ -53245,7 +53213,6 @@ amerikinių	54	OTHER
 sintezėje	54	OTHER
 kaitinamas	54	OTHER
 netiesų	54	OTHER
-awski	54	OTHER
 leistina	54	OTHER
 trobesių	54	OTHER
 tarpžemyninės	54	OTHER
@@ -53465,7 +53432,6 @@ miyazaki	54	OTHER
 gpo	54	OTHER
 powszechna	54	OTHER
 elmininkų	54	OTHER
-bdfutbol	54	OTHER
 karvio	54	OTHER
 bezen	54	OTHER
 nilsson	54	OTHER
@@ -53485,12 +53451,10 @@ vienmotoris	54	OTHER
 pesa	54	OTHER
 kaspinėlio	54	OTHER
 pill	54	OTHER
-sortable	54	OTHER
 mikelė	54	OTHER
 tedder	54	OTHER
 beriev	54	OTHER
 paparazzi	54	OTHER
-klaksv	54	OTHER
 wfc	54	OTHER
 struga	54	OTHER
 verbos	54	OTHER
@@ -54792,7 +54756,6 @@ dvejetai	53	NOUN,OTHER	dvejetas
 mfm	53	OTHER
 softbolo	53	OTHER
 rezervacija	53	OTHER
-border-left	53	OTHER
 tarpzoninį	53	OTHER
 aksm	53	OTHER
 dobžinevo	53	OTHER
@@ -55170,7 +55133,6 @@ paribyje	52	OTHER
 gimimų	52	NOUN,OTHER	gimimas
 peppers	52	OTHER
 concacaf	52	OTHER
-img	52	OTHER
 apardytas	52	OTHER
 albatros	52	OTHER
 agromiesteliai	52	OTHER
@@ -55504,7 +55466,6 @@ fotografavimo	52	OTHER
 nusikalstamo	52	OTHER	nusikalsti
 khaled	52	OTHER
 olimpiniais	52	ADJECTIVE	olimpinis
-joaqu	52	OTHER
 bairoito	52	OTHER
 tyrėjo	52	OTHER
 pola	52	OTHER
@@ -55670,7 +55631,6 @@ paleidžiami	52	OTHER
 coventry	52	OTHER
 iždui	52	OTHER
 surinkusių	52	OTHER	surinkti
-traor	52	OTHER
 nigeryje	52	OTHER
 reiškiama	52	OTHER	reikšti
 rodrigeso	52	OTHER
@@ -55799,7 +55759,6 @@ muzikiniais	52	ADJECTIVE	muzikinis
 arkas	52	NOUN,OTHER	arka
 grož	52	OTHER
 dainininką	52	NOUN,OTHER	dainininkas
-rarr	52	OTHER
 profesorės	52	OTHER
 stūmimas	52	OTHER
 programėlę	52	NOUN,OTHER	programėlė
@@ -55866,7 +55825,6 @@ aces	52	OTHER
 stremavičius	52	OTHER
 amico	52	OTHER
 archyvu	52	NOUN,OTHER	archyvas
-ldt	52	OTHER
 žvėryne	52	OTHER
 mėsinių	52	OTHER
 dėvima	52	OTHER
@@ -55896,7 +55854,6 @@ kalnaberžės	52	OTHER
 profiliuotas	52	OTHER
 majorus	52	OTHER
 kuprių	52	OTHER
-weltfussball	52	OTHER
 priešpiliu	52	OTHER
 varlaukio	52	OTHER
 interamericana	52	OTHER
@@ -56564,9 +56521,7 @@ vvmt	51	OTHER
 sultonatas	51	NOUN,OTHER
 javos	51	OTHER
 haličo	51	OTHER
-ownik	51	OTHER
 campeonato	51	OTHER
-tbol	51	OTHER
 rtfsr	51	OTHER
 pietiniu	51	OTHER
 pelkėtas	51	OTHER
@@ -57230,7 +57185,6 @@ poplūdis	51	OTHER
 varnėnų	51	OTHER
 markutiškių	51	OTHER
 ganyti	51	VERB
-owicz	51	OTHER
 karklėnai	51	OTHER
 alkupio	51	OTHER
 filmavimui	51	OTHER
@@ -57360,7 +57314,6 @@ turėklais	51	NOUN,OTHER	turėklas
 karnizo	51	OTHER
 oras-oras	51	OTHER
 nuaro	51	OTHER
-ndby	51	OTHER
 vaidindamas	51	OTHER	vaidinti
 priešvedybinių	51	OTHER
 žiupronių	51	OTHER
@@ -58514,7 +58467,6 @@ vandeninės	50	OTHER
 ispaniška	50	ADJECTIVE	ispaniškas
 taksonų	50	OTHER
 leidene	50	OTHER
-rlis	50	OTHER
 parazitinės	50	OTHER	parazitinis
 skydblakės	50	OTHER
 dakija	50	OTHER
@@ -58852,9 +58804,7 @@ trienalė	50	OTHER
 tevjė	50	OTHER
 medėje	50	OTHER
 grūdėtumo	50	OTHER
-guez-l	50	OTHER
 sablatnig	50	OTHER
-gionale	50	OTHER
 zambia	50	OTHER
 tykocin	50	OTHER
 sabackinės	50	OTHER
@@ -59351,7 +59301,6 @@ amūro	49	OTHER
 aragono	49	OTHER
 muchafaza	49	OTHER
 agarikiečiai	49	OTHER
-pagename	49	OTHER
 potockis	49	OTHER
 riūkiū	49	OTHER
 kavalieriai	49	OTHER
@@ -59381,7 +59330,6 @@ rimšės	49	OTHER
 filologas	49	OTHER
 kolonizacija	49	OTHER
 tamilų	49	OTHER
-ystok	49	OTHER
 giedrys	49	OTHER
 olympique	49	OTHER
 pereinamosiose	49	OTHER
@@ -59843,7 +59791,6 @@ karakumų	49	OTHER
 nepaisė	49	OTHER
 kaldintas	49	OTHER
 magnolia	49	OTHER
-sseldorf	49	OTHER
 blogiausių	49	ADJECTIVE	blogas
 traukuliai	49	OTHER
 sugerti	49	OTHER
@@ -60146,11 +60093,9 @@ misjoneso	49	OTHER
 gandingos	49	OTHER
 padievyčio	49	OTHER
 pilar	49	OTHER
-pruszk	49	OTHER
 ląsk	49	OTHER
 ermito	49	OTHER
 monografia	49	OTHER
-ndido	49	OTHER
 limerick	49	OTHER
 rouz	49	OTHER
 jazidas	49	OTHER
@@ -61236,7 +61181,6 @@ eglynai	48	NOUN,OTHER	eglynas
 karpovas	48	OTHER
 puipa	48	OTHER
 valdžiusi	48	OTHER	valdyti
-dfedfd	48	OTHER
 soccerdonna	48	OTHER
 fosilijų	48	OTHER
 erewan	48	OTHER
@@ -61265,7 +61209,6 @@ nis	48	OTHER
 asteraceae	48	OTHER
 aukštutinė	48	OTHER
 espa	48	OTHER
-ndez	48	OTHER
 filija	48	OTHER
 sims	48	OTHER
 baltischen	48	OTHER
@@ -62097,7 +62040,6 @@ dziennik	48	OTHER
 zootechnikai	48	OTHER
 braunšveigo	48	OTHER
 barčiai	48	OTHER
-ostr	48	OTHER
 buveinėmis	48	OTHER
 užbalių	48	OTHER
 budriūno	48	OTHER
@@ -62111,7 +62053,6 @@ dovženkos	48	OTHER
 viaggio	48	OTHER
 pakutuvėnų	48	OTHER
 kuršų	48	OTHER
-societ	48	OTHER
 kalabrijoje	48	OTHER
 mantegna	48	OTHER
 holdingas	48	OTHER
@@ -62610,7 +62551,6 @@ junkers	47	OTHER
 nove	47	OTHER
 alžyre	47	OTHER
 upėms	47	NOUN,OTHER	upė
-wojew	47	OTHER
 mobilizuotas	47	OTHER	mobilizuoti
 chormeisteris	47	OTHER
 rg	47	OTHER
@@ -63521,7 +63461,6 @@ swat	47	OTHER
 bandis	47	OTHER
 kombinatą	47	OTHER
 skulptūrėlė	47	OTHER
-stwowe	47	OTHER
 vašuokėnų	47	OTHER
 hof	47	OTHER
 fotoateljė	47	OTHER
@@ -63566,7 +63505,6 @@ nokautavo	47	OTHER
 ballymena	47	OTHER
 druckis	47	OTHER
 varma	47	OTHER
-aacccc	47	OTHER
 chijo	47	OTHER
 šarakauskienė	47	OTHER
 ymstoku	47	OTHER
@@ -64391,7 +64329,6 @@ finikiečių	46	OTHER
 asirų	46	OTHER
 deutschen	46	OTHER
 miškinė	46	OTHER
-mhnt	46	OTHER
 herb	46	OTHER
 hydronymia	46	OTHER
 gerullis	46	OTHER
@@ -64425,7 +64362,6 @@ blažiene	46	OTHER
 novgorodo	46	OTHER
 akadų	46	OTHER
 ue	46	OTHER
-beyonc	46	OTHER
 frydlando	46	OTHER
 šilėnų	46	OTHER
 stare	46	OTHER
@@ -64783,7 +64719,6 @@ santvaras	46	OTHER
 vėlų	46	ADJECTIVE	velti
 beketas	46	OTHER
 melodingojo	46	OTHER
-benhavn	46	OTHER
 odinis	46	ADJECTIVE
 garry	46	OTHER
 humberto	46	OTHER
@@ -65339,7 +65274,6 @@ yana	46	OTHER
 macrozamia	46	OTHER
 progres	46	OTHER
 horizontės	46	OTHER
-lten	46	OTHER
 crj	46	OTHER
 radnik	46	OTHER
 muhammadu	46	OTHER
@@ -66020,7 +65954,6 @@ superliga	45	OTHER
 typ	45	OTHER
 deild	45	OTHER
 kildinama	45	OTHER
-lfe	45	OTHER
 internacionalo	45	OTHER
 metropolitenas	45	NOUN,OTHER
 anandas	45	OTHER
@@ -66489,7 +66422,6 @@ bukota	45	OTHER
 ekonominiams	45	ADJECTIVE	ekonominis
 burbulis	45	NOUN,OTHER
 vaičiulaitis	45	OTHER
-jonis	45	OTHER
 connell	45	OTHER
 žygeivių	45	OTHER
 frajus	45	OTHER
@@ -66546,7 +66478,6 @@ alpinių	45	OTHER
 intereso	45	NOUN,OTHER	interesas
 velde	45	OTHER
 franck	45	OTHER
-nster	45	OTHER
 celė	45	OTHER
 apsuptoje	45	OTHER
 seleukidai	45	OTHER
@@ -66579,10 +66510,8 @@ muchamedas	45	OTHER
 farmacija	45	OTHER
 coenonympha	45	OTHER
 išryškina	45	OTHER	išryškinti
-biblioth	45	OTHER
 tamprūs	45	OTHER
 vang	45	OTHER
-odzimierz	45	OTHER
 lukašenkos	45	OTHER
 gleivės	45	OTHER
 vožtuvas	45	OTHER
@@ -67040,7 +66969,6 @@ ugdomi	45	OTHER	ugdyti
 lldp	45	OTHER
 piliavos	45	OTHER
 zorino	45	OTHER
-stwa	45	OTHER
 ramanauskaitė	45	OTHER
 administracinio-teritorinio	45	OTHER
 kilnojama	45	OTHER	kilnojamas
@@ -67057,7 +66985,6 @@ damian	45	OTHER
 chorasaną	45	OTHER
 rosemary	45	OTHER
 domenica	45	OTHER
-font-weight	45	OTHER
 duraliuminio	45	OTHER
 čavusų	45	OTHER
 pakartot	45	OTHER
@@ -67898,14 +67825,12 @@ vartota	44	OTHER	vartoti
 plokščiakalnyje	44	OTHER
 luaros	44	OTHER
 smalvų	44	OTHER
-worldfootball	44	OTHER
 lyviai	44	OTHER
 bahajų	44	OTHER
 bavarija	44	PROPER_NOUN
 išsiveržimo	44	NOUN,OTHER	išsiveržimas
 ylavos	44	OTHER
 polskiego	44	OTHER
-rvalsdeild	44	OTHER
 talis	44	NOUN,OTHER
 nunyko	44	OTHER
 luvras	44	OTHER
@@ -67923,7 +67848,6 @@ polsce	44	OTHER
 dvarvietė	44	OTHER
 ger	44	OTHER
 stanislavo	44	OTHER
-valign	44	OTHER
 medalininkas	44	OTHER
 dvišlaičiu	44	OTHER
 departamentais	44	NOUN,OTHER	departamentas
@@ -67985,7 +67909,6 @@ novo	44	OTHER
 deltą	44	OTHER
 pliateris	44	PROPER_NOUN
 vandenvardis	44	NOUN,OTHER
-lightgreen	44	OTHER
 allsvenskan	44	OTHER
 dh	44	OTHER
 poniatovskio	44	OTHER
@@ -68387,7 +68310,6 @@ eriksonas	44	OTHER
 salvatorė	44	OTHER
 pirmykštė	44	OTHER
 žiaurūs	44	ADJECTIVE	žiaurus
-rinc	44	OTHER
 olof	44	OTHER
 kerry	44	OTHER
 mikey	44	OTHER
@@ -68492,7 +68414,6 @@ sparnugalių	44	OTHER
 pajutęs	44	OTHER
 padedantys	44	OTHER	padėti
 šakotos	44	OTHER
-bardata	44	OTHER
 sumažėti	44	OTHER
 išmetama	44	OTHER	išmesti
 nepakankama	44	OTHER	pakakti
@@ -68877,7 +68798,6 @@ apykakle	44	OTHER
 vitebsk	44	OTHER
 remontuojamas	44	OTHER
 apskritojo	44	OTHER
-lker	44	OTHER
 pepė	44	OTHER
 diriguojant	44	OTHER
 zoninėse	44	OTHER
@@ -69677,7 +69597,6 @@ napoli	43	OTHER
 geografiniame	43	ADJECTIVE	geografinis
 robur	43	OTHER
 šešioliktfinalis	43	OTHER
-garc	43	OTHER
 kasama	43	OTHER	kasti
 beržynai	43	NOUN,OTHER	beržynas
 aprangomis	43	OTHER
@@ -71705,7 +71624,6 @@ antigvos	42	OTHER
 universit	42	OTHER
 nemzeti	42	OTHER
 tba	42	OTHER
-bajnoks	42	OTHER
 pietinėse	42	OTHER
 lazio	42	OTHER
 eustachijus	42	PROPER_NOUN
@@ -71742,7 +71660,6 @@ calanthe	42	OTHER
 lotynoamerikiečių	42	OTHER
 konkistadoras	42	OTHER
 tūkstm	42	OTHER
-wikitable	42	OTHER
 qu	42	OTHER
 elamo	42	OTHER
 sugababes	42	OTHER
@@ -71772,7 +71689,6 @@ hidroelektrinių	42	OTHER
 šventvietės	42	OTHER
 raudėnų	42	OTHER
 fechtavimo	42	OTHER
-virsl	42	OTHER
 kreolų	42	OTHER
 pusiasaliai	42	NOUN,OTHER	pusiasalis
 vesternas	42	OTHER
@@ -71793,7 +71709,6 @@ neišlikęs	42	OTHER	išlikti
 antkapis	42	OTHER
 kraštotyrininkai	42	OTHER
 tarpatramių	42	OTHER
-fussballdaten	42	OTHER
 rebounds	42	OTHER
 štabino	42	OTHER
 kursko	42	OTHER
@@ -71812,7 +71727,6 @@ beringo	42	OTHER
 įkopė	42	OTHER
 amadėjus	42	OTHER
 vandensvydžio	42	OTHER
-plotdata	42	OTHER
 reiganas	42	OTHER
 kitso	42	OTHER
 kulkosvaidžio	42	NOUN,OTHER	kulkosvaidis
@@ -72121,7 +72035,6 @@ trukmei	42	NOUN,OTHER	trukmė
 apšaudymas	42	OTHER
 fonetinės	42	OTHER
 didžiokas	42	OTHER
-asunci	42	OTHER
 randolph	42	OTHER
 nona	42	OTHER
 tebelškis	42	OTHER
@@ -72795,12 +72708,10 @@ mugę	42	NOUN,OTHER	mugė
 lipdyta	42	OTHER	lipdyti
 šeškevičienė	42	OTHER
 žukauskaitė	42	OTHER
-pusk	42	OTHER
 pramoginio	42	OTHER	pramoginis
 kirdonių	42	OTHER
 jasiuliškių	42	OTHER
 miliūnų	42	OTHER
-concepci	42	OTHER
 gegužinių	42	OTHER
 miuziklai	42	OTHER
 svobiškio	42	OTHER
@@ -73498,7 +73409,6 @@ sueco	41	OTHER
 vėlyvuoju	41	OTHER
 uganda	41	PROPER_NOUN
 frederiko	41	OTHER
-fenerbah	41	OTHER
 vankuverio	41	OTHER
 jekaterinos	41	OTHER
 kamerūne	41	OTHER
@@ -73564,20 +73474,17 @@ pelėdgalvis	41	OTHER
 vinsento	41	OTHER
 kulkosvaidžiais	41	NOUN,OTHER	kulkosvaidis
 kišiniovo	41	OTHER
-radziwi	41	OTHER
 vienabokštė	41	OTHER
 tresto	41	OTHER
 pajėgiausioje	41	OTHER
 tykocino	41	OTHER
 stuburinių	41	OTHER
-teau	41	OTHER
 claudio	41	OTHER
 užkariavus	41	VERB	užkariauti
 žalakevičius	41	OTHER
 žalvarinių	41	OTHER
 rudnios	41	OTHER
 atakuojančio	41	OTHER	atakuoti
-nchez	41	OTHER
 ontarijo	41	OTHER
 rifai	41	OTHER
 sunykęs	41	OTHER
@@ -73620,14 +73527,12 @@ jenisiejaus	41	OTHER
 každailis	41	OTHER
 nubijos	41	NOUN,OTHER	nubija
 plentų	41	OTHER
-ngel	41	OTHER
 ry	41	OTHER
 agronomai	41	OTHER
 šanų	41	OTHER
 pulkui	41	NOUN,OTHER	pulkas
 kandis	41	NOUN,OTHER
 divizionų	41	NOUN,OTHER	divizionas
-oplus	41	OTHER
 batoras	41	OTHER
 žemumose	41	OTHER
 unguriai	41	NOUN,OTHER	ungurys
@@ -73698,7 +73603,6 @@ karšuvos	41	OTHER
 oldsmobile	41	OTHER
 albion	41	OTHER
 betula	41	OTHER
-textcolor	41	OTHER
 šnekamojoje	41	OTHER
 hausų	41	OTHER
 siesarties	41	OTHER
@@ -74096,7 +74000,6 @@ svetimšaliai	41	OTHER
 michnevičius	41	OTHER
 deputatus	41	OTHER
 įsitraukimą	41	OTHER
-honv	41	OTHER
 sefevidų	41	OTHER
 amine	41	OTHER
 kardiochirurgas	41	OTHER
@@ -74675,7 +74578,6 @@ elephunk	41	OTHER
 šoniniuose	41	OTHER
 kapiteliais	41	OTHER
 bolgarai	41	OTHER
-glise	41	OTHER
 moksleivė	41	OTHER
 dramaturgiją	41	OTHER
 aoristas	41	OTHER
@@ -74781,7 +74683,6 @@ ktp	41	OTHER
 futbolininkui	41	NOUN,OTHER	futbolininkas
 nasr	41	OTHER
 plėšininėje	41	OTHER
-troph	41	OTHER
 gudėjos	41	OTHER
 gaisa	41	OTHER
 eketės	41	OTHER
@@ -75960,10 +75861,8 @@ poniatovskis	40	OTHER
 toto	40	OTHER
 šachmatininkė	40	NOUN,OTHER	šachmatininkas
 sprinte	40	OTHER
-forall	40	OTHER
 migracijas	40	NOUN,OTHER	migracija
 tekvondo	40	OTHER
-skiego	40	OTHER
 ign	40	OTHER
 chelmo	40	OTHER
 patvenkus	40	OTHER
@@ -76053,7 +75952,6 @@ piontnicos	40	OTHER
 aukštuosiuose	40	ADJECTIVE	aukštas
 druskingumas	40	OTHER
 honšiū	40	OTHER
-dztwo	40	OTHER
 enrico	40	OTHER
 paminklinė	40	OTHER
 mohamedas	40	OTHER
@@ -76074,7 +75972,6 @@ okolica	40	OTHER
 wyd	40	OTHER
 ekstraklasa	40	OTHER
 glentoran	40	OTHER
-ffcc	40	OTHER
 bukarešto	40	OTHER
 minamoto	40	OTHER
 balstogė	40	OTHER
@@ -77132,7 +77029,6 @@ bachčisarajaus	40	OTHER
 ketvirtfinalių	40	NOUN,OTHER	ketvirtfinalis
 trekas	40	OTHER
 pecilija	40	OTHER
-lland	40	OTHER
 kubanovkos	40	OTHER
 zalesjės	40	OTHER
 išvežamas	40	OTHER
@@ -77143,7 +77039,6 @@ fobijos	40	OTHER
 sėklalesis	40	OTHER
 liučija	40	OTHER
 skenderbeu	40	OTHER
-nderbeu	40	OTHER
 tūras	40	OTHER
 kiaulidė	40	NOUN,OTHER
 luang	40	OTHER
@@ -78061,7 +77956,6 @@ komunoje	39	OTHER
 levadia	39	OTHER
 krosnos	39	OTHER
 bokšteliais	39	OTHER
-basketballbox	39	OTHER
 scorea	39	OTHER
 teamb	39	OTHER
 scoreb	39	OTHER
@@ -78131,8 +78025,6 @@ numalšintas	39	OTHER
 ciceronas	39	OTHER
 atakamos	39	OTHER
 pelkėtose	39	OTHER
-rgen	39	OTHER
-ctor	39	OTHER
 indokinijos	39	OTHER
 tundros	39	OTHER
 liudviką	39	OTHER
@@ -78606,7 +78498,6 @@ lokiu	39	NOUN,OTHER	lokys
 nederland	39	OTHER
 pamėgtas	39	OTHER
 bukovina	39	OTHER
-shkod	39	OTHER
 sakalinių	39	OTHER
 wim	39	OTHER
 susidariusio	39	OTHER
@@ -78684,7 +78575,6 @@ sutampanti	39	OTHER
 komunalinės	39	OTHER
 potentilla	39	OTHER
 spragą	39	NOUN,OTHER	spraga
-clav	39	OTHER
 deuterio	39	OTHER
 sulfato	39	OTHER
 sudurtinis	39	OTHER
@@ -78961,7 +78851,6 @@ jonos	39	OTHER
 ceremonijai	39	NOUN,OTHER	ceremonija
 tolimesnes	39	ADJECTIVE	tolimas
 kamuoliniai	39	OTHER
-ngen	39	OTHER
 verseka	39	OTHER
 šefu	39	OTHER
 mirta	39	OTHER	mirti
@@ -78998,8 +78887,6 @@ keleri	39	OTHER
 dvasioje	39	NOUN,OTHER	dvasia
 nurimo	39	VERB	nurimti
 drėgnis	39	OTHER
-overrightarrow	39	OTHER
-pmod	39	OTHER
 eubojos	39	OTHER
 mikelandželui	39	OTHER
 monumentą	39	OTHER
@@ -79149,7 +79036,6 @@ evanas	39	OTHER
 edoje	39	OTHER
 utarakhando	39	OTHER
 ingrija	39	OTHER
-teborg	39	OTHER
 lapkočių	39	OTHER
 smailėjantys	39	OTHER
 castel	39	OTHER
@@ -80628,7 +80514,6 @@ pernaravos	38	OTHER
 vyžuonos	38	OTHER
 hnk	38	OTHER
 plaskų	38	OTHER
-ffcccc	38	OTHER
 sniadovo	38	OTHER
 ainų	38	OTHER
 kiūšiū	38	OTHER
@@ -80653,7 +80538,6 @@ estradinės	38	OTHER
 klodo	38	OTHER
 tropikuose	38	OTHER
 reziduojantis	38	OTHER
-krzy	38	OTHER
 stalininkas	38	OTHER
 shelbourne	38	OTHER
 nogajų	38	OTHER
@@ -80855,7 +80739,6 @@ remontuota	38	OTHER	remontuoti
 brisbano	38	OTHER
 pakamario	38	OTHER
 kvadt	38	OTHER
-cfcfff	38	OTHER
 pripetės	38	OTHER
 kirilicos	38	OTHER
 vankuveryje	38	OTHER
@@ -80960,7 +80843,6 @@ neviškio	38	OTHER
 vilajos	38	OTHER
 karšiai	38	OTHER
 nacionalizuota	38	OTHER
-imagesize	38	OTHER
 hinduizme	38	OTHER
 rekordininkė	38	OTHER
 taipėjaus	38	OTHER
@@ -81433,7 +81315,6 @@ rozenbaumas	38	OTHER
 stasiūnas	38	OTHER
 vampyru	38	NOUN,OTHER	vampyras
 gamziukas	38	OTHER
-lkenberg	38	OTHER
 stabdant	38	OTHER
 reggie	38	OTHER
 biznio	38	OTHER
@@ -83050,7 +82931,6 @@ arbatmedžio	38	OTHER
 suodžiai	38	OTHER
 ruperto	38	OTHER
 narvą	38	NOUN,OTHER	narvas
-djurg	38	OTHER
 rengiamose	38	OTHER	rengti
 toninė	38	OTHER
 upeliais	38	OTHER
@@ -83295,7 +83175,6 @@ ruošdamasis	38	OTHER	ruoštis
 narew	38	OTHER
 riho	38	OTHER
 ruthless	38	OTHER
-border-collapse	38	OTHER
 hilse	38	OTHER
 bikavėnų	38	OTHER
 wilnie	38	OTHER
@@ -84750,7 +84629,6 @@ tropinio	37	OTHER	tropinis
 nižnij	37	OTHER
 ronos	37	OTHER
 periferija	37	OTHER
-nigsberg	37	OTHER
 administruojama	37	OTHER
 gus	37	OTHER
 berberai	37	OTHER
@@ -84832,7 +84710,6 @@ prefektūrų	37	OTHER
 operetė	37	OTHER
 napoleonui	37	OTHER
 sėkmingiausiu	37	ADJECTIVE	sėkmingas
-timeaxis	37	OTHER
 jacopo	37	OTHER
 kiška	37	NOUN,OTHER
 lžūa	37	OTHER
@@ -84900,7 +84777,6 @@ astronomijoje	37	NOUN,OTHER	astronomija
 praplėsta	37	OTHER
 janusz	37	OTHER
 adis	37	OTHER
-przemys	37	OTHER
 lježo	37	OTHER
 midlothian	37	OTHER
 trinidadas	37	PROPER_NOUN
@@ -84939,7 +84815,6 @@ romeris	37	OTHER
 poa	37	OTHER
 albrechto	37	OTHER
 halė	37	OTHER
-ostpreu	37	OTHER
 wasp	37	OTHER
 oklando	37	OTHER
 apulijos	37	OTHER
@@ -84978,8 +84853,6 @@ vle	37	OTHER
 žeimiai	37	OTHER
 negyvenamas	37	OTHER	gyventi
 chodkevičiaus	37	OTHER
-plotarea	37	OTHER
-scalemajor	37	OTHER
 mora	37	OTHER
 lapienis	37	OTHER
 emanuelė	37	OTHER
@@ -85091,7 +84964,6 @@ kontrimas	37	OTHER
 castillo	37	OTHER
 katarina	37	OTHER
 jankevičienė	37	OTHER
-ttir	37	OTHER
 kuros	37	OTHER
 išilginės	37	OTHER
 grenadierių	37	OTHER
@@ -85232,7 +85104,6 @@ notėnų	37	OTHER
 kulkosvaidžiu	37	NOUN,OTHER	kulkosvaidis
 muchafazoje	37	OTHER
 herbarz	37	OTHER
-cfecec	37	OTHER
 thessaloniki	37	OTHER
 escaldes	37	OTHER
 šiaulietės	37	OTHER
@@ -85269,7 +85140,6 @@ dialektologija	37	NOUN,OTHER
 sil	37	OTHER
 vilkiko	37	OTHER
 žemesniame	37	ADJECTIVE	žemas
-guzm	37	OTHER
 pakitimas	37	OTHER
 analizinė	37	OTHER
 suminis	37	OTHER
@@ -85627,7 +85497,6 @@ parašytu	37	OTHER	parašyti
 anemijos	37	OTHER
 darija	37	OTHER
 trilerių	37	OTHER
-nchengladbach	37	OTHER
 marika	37	OTHER
 ramsay	37	OTHER
 suvienytas	37	OTHER
@@ -86160,7 +86029,6 @@ juliette	37	OTHER
 harmoningai	37	OTHER
 perkirsti	37	OTHER
 anakinas	37	OTHER
-longrightarrow	37	OTHER
 šaudymą	37	OTHER
 kėlinį	37	NOUN,OTHER	kėlinys
 reklamuojamas	37	OTHER
@@ -86266,7 +86134,6 @@ nikės	37	OTHER
 vagonuose	37	NOUN,OTHER	vagonas
 nusavinta	37	OTHER
 dubingos	37	OTHER
-zdzis	37	OTHER
 iškrovimo	37	OTHER
 priešistorinio	37	OTHER
 dūkšte	37	OTHER
@@ -86341,7 +86208,6 @@ stendalio	37	OTHER
 baltagvardiečiai	37	OTHER
 grioveliais	37	OTHER
 žinyną	37	OTHER
-neas	37	OTHER
 veršvų	37	OTHER
 valgomojo	37	ADJECTIVE	valgomas
 kanaaniečių	37	OTHER
@@ -86542,7 +86408,6 @@ depe	37	OTHER
 vibrafonas	37	OTHER
 melotronas	37	OTHER
 niesiecki	37	OTHER
-niepodleg	37	OTHER
 clubnumber	37	OTHER
 kineo	37	OTHER
 starkas	37	OTHER
@@ -87608,7 +87473,6 @@ taksonomija	36	OTHER
 ankstyviausi	36	OTHER
 aštuntame	36	ADJECTIVE	aštuntas
 asimiliuoti	36	OTHER
-encyclop	36	OTHER
 pusiasaliu	36	NOUN,OTHER	pusiasalis
 langobardų	36	OTHER
 egiptu	36	OTHER
@@ -87728,7 +87592,6 @@ gatvelė	36	OTHER
 šakniastiebis	36	OTHER
 marų	36	OTHER
 getty	36	OTHER
-vmatrix	36	OTHER
 segių	36	OTHER
 fh	36	OTHER
 daugavpils	36	OTHER
@@ -87737,7 +87600,6 @@ superlygą	36	OTHER
 licencijavosi	36	OTHER
 spartans	36	OTHER
 kulmiškių	36	OTHER
-rnik	36	OTHER
 maišėsi	36	OTHER
 buveinėse	36	OTHER
 mechanikoje	36	OTHER
@@ -87751,7 +87613,6 @@ feodalų	36	OTHER
 sachara	36	PROPER_NOUN
 rad	36	OTHER
 dausa	36	OTHER
-gridcolor	36	OTHER
 oktavianas	36	OTHER
 savivaldybininkas	36	OTHER
 kviestas	36	VERB	kviesti
@@ -87848,7 +87709,6 @@ luft	36	OTHER
 griovos	36	OTHER
 adelaidėje	36	OTHER
 mondo	36	OTHER
-efefef	36	OTHER
 aukštokas	36	OTHER
 wydanie	36	OTHER
 sanremo	36	OTHER
@@ -88103,7 +87963,6 @@ senbuvių	36	OTHER
 širvėnos	36	OTHER
 žaliame	36	ADJECTIVE	žalias
 fram	36	OTHER
-kingur	36	OTHER
 nomai	36	OTHER
 sklandytuvo	36	OTHER
 borisov	36	OTHER
@@ -88755,7 +88614,6 @@ loto	36	OTHER	loti
 sprendžiamos	36	OTHER
 įkurtu	36	OTHER	įkurti
 gėrybėmis	36	OTHER
-backgroundcolors	36	OTHER
 paskaičiavimais	36	OTHER
 įtemptų	36	OTHER	įtemptas
 patenkintų	36	OTHER	patenkintas
@@ -89275,7 +89133,6 @@ perdažyta	36	OTHER	perdažyti
 pašyšių	36	OTHER
 salonikuose	36	OTHER
 finmarko	36	OTHER
-aspx	36	OTHER
 prikalta	36	OTHER
 išbandymo	36	OTHER
 matra	36	OTHER
@@ -89316,7 +89173,6 @@ kuosinė	36	OTHER
 loj	36	OTHER
 įsrutis	36	OTHER
 slovenska	36	OTHER
-ambique	36	OTHER
 monparnaso	36	OTHER
 stabilizatoriaus	36	OTHER
 sužadėtinis	36	OTHER
@@ -89473,7 +89329,6 @@ kopavogur	36	OTHER
 bottas	36	OTHER
 palucko	36	OTHER
 degtiariovo	36	OTHER
-dddddd	36	OTHER
 coryanthes	36	OTHER
 šturmano	36	OTHER
 ivacevičų	36	OTHER
@@ -89533,7 +89388,6 @@ lahų	36	OTHER
 kgoc	36	OTHER
 paveldosauginiai	36	OTHER
 štandartenfiureris	36	OTHER
-cielny	36	OTHER
 vienąkart-dukart	36	OTHER
 bermudian	36	OTHER
 passiflora	36	OTHER
@@ -90562,7 +90416,6 @@ janušas	35	PROPER_NOUN
 independiente	35	OTHER
 chreptavičius	35	OTHER
 shawn	35	OTHER
-rard	35	OTHER
 novikovas	35	OTHER
 gėluose	35	OTHER
 raistas	35	OTHER
@@ -90622,12 +90475,10 @@ ijo	35	OTHER
 dvarionas	35	PROPER_NOUN
 džiovanis	35	OTHER
 monų	35	OTHER
-ikta	35	OTHER
 račkys	35	OTHER
 scar	35	OTHER
 killers	35	OTHER
 svt	35	OTHER
-eug	35	OTHER
 čedasų	35	OTHER
 apollon	35	OTHER
 vincenzo	35	OTHER
@@ -90720,7 +90571,6 @@ varkalių	35	OTHER
 kaktusinių	35	OTHER
 liubomirskio	35	OTHER
 naukowe	35	OTHER
-footballdatabase	35	OTHER
 akranes	35	OTHER
 moskvič	35	OTHER
 sparnenis	35	OTHER
@@ -91527,7 +91377,6 @@ barako	35	NOUN,OTHER	barakas
 išgelbėjęs	35	OTHER	išgelbėti
 rzi	35	OTHER
 gereras	35	OTHER
-jagiello	35	OTHER
 koneris	35	OTHER
 hėgelis	35	OTHER
 prozoras	35	OTHER
@@ -92464,7 +92313,6 @@ luknelės	35	OTHER
 abigail	35	OTHER
 suvos	35	OTHER
 menn	35	OTHER
-runav	35	OTHER
 furgonas	35	NOUN,OTHER
 rabiną	35	NOUN,OTHER	rabinas
 bajorystę	35	OTHER
@@ -92516,7 +92364,6 @@ aikštyne	35	OTHER
 širvano	35	OTHER
 beltė	35	OTHER
 między	35	OTHER
-ccffcc	35	OTHER
 mikutaitė	35	OTHER
 terezės	35	OTHER
 celi	35	OTHER
@@ -93674,7 +93521,6 @@ mandolina	34	OTHER
 daraktorius	34	OTHER
 gogas	34	OTHER
 sabrina	34	OTHER
-reykjav	34	OTHER
 roth	34	OTHER
 nepriklausomųjų	34	OTHER
 imperatorės	34	OTHER
@@ -93966,7 +93812,6 @@ vor	34	OTHER
 uagadugu	34	OTHER
 vertikaliomis	34	OTHER
 merilando	34	OTHER
-cdots	34	OTHER
 stovėjusios	34	OTHER	stovėti
 apuolės	34	OTHER
 vaizdavimą	34	OTHER
@@ -94149,7 +93994,6 @@ awny	34	OTHER
 sinbėjaus	34	OTHER
 morfologijos	34	OTHER
 didžiumą	34	OTHER
-ldots	34	OTHER
 duobėse	34	NOUN,OTHER	duobė
 nykštukė	34	OTHER
 papuasų	34	OTHER
@@ -95926,7 +95770,6 @@ technologine	34	ADJECTIVE	technologinis
 radaškonių	34	OTHER
 dash	34	OTHER
 maryam	34	OTHER
-skarsg	34	OTHER
 pėsti	34	OTHER
 tralerių	34	OTHER
 galiojantį	34	OTHER	galioti
@@ -95947,7 +95790,6 @@ fiuzeliažą	34	OTHER
 kupšys	34	OTHER
 xiphophorus	34	OTHER
 majorui	34	OTHER
-nordsj	34	OTHER
 kėbulą	34	OTHER
 nusifilmavusi	34	OTHER
 tribūnose	34	OTHER
@@ -97974,7 +97816,6 @@ ramunėlė	33	OTHER
 terence	33	OTHER
 sambora	33	OTHER
 lojolos	33	OTHER
-lvarez	33	OTHER
 adama	33	OTHER
 ostrava	33	OTHER
 dla	33	OTHER
@@ -98317,7 +98158,6 @@ monumentaliosios	33	OTHER
 nantes	33	OTHER
 dieter	33	OTHER
 girlicious	33	OTHER
-rdoba	33	OTHER
 quinn	33	OTHER
 luisana	33	OTHER
 operečių	33	OTHER
@@ -98362,7 +98202,6 @@ bėjaus	33	OTHER
 žemesniosios	33	ADJECTIVE	žemas
 lkal	33	OTHER
 transportiniai	33	OTHER
-skiej	33	OTHER
 dendroica	33	OTHER
 bmg	33	OTHER
 linkaičių	33	OTHER
@@ -98472,7 +98311,6 @@ prodiusavimo	33	OTHER
 aviaciniai	33	OTHER
 gintališkės	33	OTHER
 stakių	33	OTHER
-rnu	33	OTHER
 navoje	33	OTHER
 raikkonen	33	OTHER
 prost	33	OTHER
@@ -98496,7 +98334,6 @@ rytinius	33	ADJECTIVE	rytinis
 apdulkina	33	OTHER
 norte	33	OTHER
 baudžiava	33	OTHER
-mathbb	33	OTHER
 tridento	33	OTHER
 paveldėtoju	33	OTHER
 kūgis	33	OTHER
@@ -98593,7 +98430,6 @@ przewodnik	33	OTHER
 juodraštinėje	33	OTHER
 rockstar	33	OTHER
 daugiaspalvių	33	OTHER
-ional	33	OTHER
 šatulinių	33	OTHER
 edwige	33	OTHER
 soccerpunter	33	OTHER
@@ -98687,12 +98523,10 @@ stelos	33	OTHER
 atvirajame	33	OTHER
 priemoliai	33	OTHER
 šalčininkėlių	33	OTHER
-ferrovi	33	OTHER
 operetėje	33	OTHER
 kivylių	33	OTHER
 macikų	33	OTHER
 vesnovo	33	OTHER
-gional	33	OTHER
 iar	33	OTHER
 falenopsis	33	OTHER
 haubica	33	OTHER
@@ -98739,7 +98573,6 @@ rėva	33	OTHER
 vilkaitis	33	OTHER
 tarpininkavo	33	OTHER
 tūkstantmečiai	33	NOUN,ADJECTIVE	tūkstantmetis
-hler	33	OTHER
 teklė	33	OTHER
 alkmaar	33	OTHER
 daugpilyje	33	OTHER
@@ -99073,7 +98906,6 @@ perspausdinta	33	OTHER
 frankams	33	OTHER
 štaufenų	33	OTHER
 diskutuotina	33	OTHER
-rgy	33	OTHER
 argau	33	OTHER
 tirolį	33	OTHER
 čarlzą	33	OTHER
@@ -100364,7 +100196,6 @@ jonušaitė	33	OTHER
 hin	33	OTHER
 sparneninių	33	OTHER
 amalijos	33	OTHER
-displaystyle	33	OTHER
 startuos	33	OTHER
 vienbalsiu	33	NOUN,OTHER	vienbalsis
 sieninio	33	OTHER
@@ -101801,7 +101632,6 @@ rytanės	32	OTHER
 erovnuli	32	OTHER
 fuzilierių	32	OTHER
 gargždiškiai	32	OTHER
-dfffdf	32	OTHER
 metropolii	32	OTHER
 vidurupį	32	NOUN,OTHER	vidurupis
 traktate	32	OTHER
@@ -101837,7 +101667,6 @@ leonė	32	OTHER
 karnavičius	32	OTHER
 leningradas	32	OTHER
 mesinos	32	OTHER
-alignbars	32	OTHER
 teodorą	32	OTHER
 užkariavimai	32	OTHER
 bani	32	OTHER
@@ -101855,7 +101684,6 @@ ignacijus	32	PROPER_NOUN
 poliarinis	32	OTHER
 saudas	32	OTHER
 brandžiojo	32	ADJECTIVE	brandus
-zquez	32	OTHER
 mangas	32	OTHER
 budriūnas	32	OTHER
 logminas	32	OTHER
@@ -101987,7 +101815,6 @@ honneur	32	OTHER
 bartuševičius	32	OTHER
 praminta	32	OTHER
 vaivadai	32	OTHER
-phane	32	OTHER
 almaty	32	OTHER
 dapšys	32	OTHER
 pilotuojamas	32	OTHER
@@ -102063,12 +101890,10 @@ višnicės	32	OTHER
 įsiterpę	32	OTHER
 esperantininkų	32	NOUN,OTHER	esperantininkas
 indukcija	32	OTHER
-cellspacing	32	OTHER
 čibčų	32	OTHER
 aimarų	32	OTHER
 maištai	32	OTHER
 privatizuota	32	OTHER
-qquad	32	OTHER
 breslau	32	OTHER
 nukryžiavimo	32	OTHER
 internatinė	32	OTHER
@@ -102158,11 +101983,9 @@ dedikavo	32	OTHER
 meandras	32	OTHER
 vard	32	OTHER
 zwischen	32	OTHER
-leftrightarrow	32	OTHER
 skalvos	32	OTHER
 atletams	32	NOUN,OTHER	atletas
 korespondentai	32	OTHER
-mathsf	32	OTHER
 dalasas	32	OTHER
 subartonių	32	OTHER
 hidalgo	32	OTHER
@@ -102379,7 +102202,6 @@ karabinas	32	OTHER
 ado	32	OTHER
 rammstein	32	OTHER
 asa	32	OTHER
-nther	32	OTHER
 zin	32	OTHER
 wilder	32	OTHER
 jasinskis	32	OTHER
@@ -102415,7 +102237,6 @@ drebulių	32	OTHER
 lėktuvnešiai	32	NOUN,OTHER	lėktuvnešis
 kartografija	32	OTHER
 kolonistus	32	OTHER
-cellpadding	32	OTHER
 radimvietės	32	OTHER
 dirižablis	32	OTHER
 talšos	32	OTHER
@@ -102441,7 +102262,6 @@ etnologai	32	OTHER
 kota	32	OTHER
 oškinio	32	OTHER
 aviliai	32	NOUN,OTHER	avilys
-owia	32	OTHER
 stemplių	32	OTHER
 duokiškio	32	OTHER
 crenicichla	32	OTHER
@@ -102487,7 +102307,6 @@ besidriekianti	32	OTHER
 brandenburgas	32	PROPER_NOUN
 variakojis	32	OTHER
 siurrealizmo	32	OTHER
-nter	32	OTHER
 boguslavo	32	OTHER
 gėlavandenis	32	OTHER
 upytė	32	OTHER
@@ -102513,7 +102332,6 @@ maksimilijonas	32	OTHER
 gyvenvietėms	32	NOUN,OTHER	gyvenvietė
 paminkluose	32	OTHER
 dygliais	32	OTHER
-dateformat	32	OTHER
 ribera	32	OTHER
 raitininkų	32	OTHER
 babilone	32	OTHER
@@ -102541,7 +102359,6 @@ marcos	32	OTHER
 gildiją	32	OTHER
 kiprijonas	32	PROPER_NOUN
 alonsas	32	OTHER
-tter	32	OTHER
 csi	32	OTHER
 bordonaba	32	OTHER
 transporteris	32	OTHER
@@ -102619,7 +102436,6 @@ universitatea	32	OTHER
 encephalartos	32	OTHER
 denhofas	32	OTHER
 optio	32	OTHER
-luftstreitkr	32	OTHER
 stočeko	32	OTHER
 karjakinas	32	OTHER
 centrosema	32	OTHER
@@ -102757,7 +102573,6 @@ erlėnų	32	OTHER
 chorvedybos	32	OTHER
 dundagos	32	OTHER
 apardyta	32	OTHER
-gabat	32	OTHER
 hitman	32	OTHER
 senkapio	32	OTHER
 dobrino	32	OTHER
@@ -102923,7 +102738,6 @@ parengusi	32	OTHER
 atradėju	32	OTHER
 bastionų	32	OTHER
 rezidavęs	32	OTHER
-rzburg	32	OTHER
 ausgabe	32	OTHER
 standartiniais	32	OTHER	standartinis
 sąranga	32	OTHER
@@ -104431,7 +104245,6 @@ iškovotą	32	OTHER
 znad	32	OTHER
 žąslų	32	OTHER
 eurovizinė	32	OTHER
-cfrac	32	OTHER
 ksilija	32	OTHER
 zapolskis	32	OTHER
 textilite	32	OTHER
@@ -104459,7 +104272,6 @@ kaštelo	32	OTHER
 kapt	32	OTHER
 wfdf	32	OTHER
 šikibu	32	OTHER
-rring	32	OTHER
 skien	32	OTHER
 kavtaradzė	32	OTHER
 daedra	32	OTHER
@@ -104474,7 +104286,6 @@ jmx	32	OTHER
 polizia	32	OTHER
 lsk	32	OTHER
 tekstynų	32	OTHER
-textbf	32	OTHER
 oiratų	32	OTHER
 kalvenės	32	OTHER
 eglainės	32	OTHER
@@ -106621,7 +106432,6 @@ seredžius	31	OTHER
 gaidės	31	OTHER
 petri	31	OTHER
 mighty	31	OTHER
-lightblue	31	OTHER
 medsėdžiai	31	OTHER
 ašmintos	31	OTHER
 natkiškių	31	OTHER
@@ -106641,7 +106451,6 @@ dajų	31	OTHER
 aff	31	OTHER
 plukdymui	31	OTHER
 mancini	31	OTHER
-superta	31	OTHER
 skolintas	31	OTHER
 vesternų	31	OTHER
 gimnastai	31	NOUN,OTHER	gimnastas
@@ -106696,7 +106505,6 @@ vektoriai	31	OTHER
 antpuolis	31	OTHER
 pasitraukusi	31	OTHER
 išmatavo	31	OTHER
-linegrey	31	OTHER
 pariečės	31	OTHER
 msv	31	OTHER
 sprendinio	31	OTHER
@@ -106902,7 +106710,6 @@ mamutų	31	NOUN,OTHER	mamutas
 pietvakariniu	31	OTHER
 pietvakarinės	31	OTHER
 maputu	31	OTHER
-ferencv	31	OTHER
 chrestomatija	31	OTHER
 tyzenhauzo	31	OTHER
 draudžiamąją	31	OTHER
@@ -107029,7 +106836,6 @@ medvėgalio	31	OTHER
 tęsinių	31	OTHER
 erchercogas	31	OTHER
 pavlovas	31	OTHER
-rrez	31	OTHER
 orestas	31	OTHER
 keleivinį	31	ADJECTIVE	keleivinis
 ąžuolynų	31	NOUN,OTHER	ąžuolynas
@@ -107065,7 +106871,6 @@ išgaubta	31	OTHER
 gametofitai	31	OTHER
 bromwich	31	OTHER
 smuikininkai	31	NOUN,OTHER	smuikininkas
-lvaro	31	OTHER
 tereko	31	OTHER
 išmargintas	31	OTHER
 aimakas	31	OTHER
@@ -107325,7 +107130,6 @@ aukštasparnis	31	OTHER
 vyša	31	OTHER
 minosvaidis	31	NOUN,OTHER
 vienuolikti	31	ADJECTIVE	vienuoliktas
-ossoli	31	OTHER
 trabzon	31	OTHER
 celentano	31	OTHER
 lynott	31	OTHER
@@ -107407,7 +107211,6 @@ kriminalistikos	31	OTHER
 sabine	31	OTHER
 vasale	31	OTHER
 belgradą	31	OTHER
-rnberg	31	OTHER
 didumą	31	OTHER
 išsiveržęs	31	OTHER	išsiveržti
 sinhalų	31	OTHER
@@ -107442,7 +107245,6 @@ timbuktu	31	OTHER
 radialinio	31	OTHER
 tripolis	31	PROPER_NOUN
 gbe	31	OTHER
-lightgrey	31	OTHER
 smilkinkaulio	31	OTHER
 vepriai	31	OTHER
 čiuko	31	OTHER
@@ -107539,7 +107341,6 @@ gibraltaras	31	PROPER_NOUN
 mantenja	31	OTHER
 giordano	31	OTHER
 moravskis	31	OTHER
-rterbuch	31	OTHER
 uršulės	31	OTHER
 vladislovui	31	OTHER
 reaktoriai	31	OTHER
@@ -107678,7 +107479,6 @@ folklorinio	31	OTHER
 vesterno	31	OTHER
 efl	31	OTHER
 diuris	31	OTHER
-ronautique	31	OTHER
 iint	31	OTHER
 ihumeno	31	OTHER
 skorowidz	31	OTHER
@@ -107730,7 +107530,6 @@ rūdą	31	OTHER
 terkso	31	OTHER
 kaikoso	31	OTHER
 nesyk	31	OTHER
-scaleminor	31	OTHER
 piza	31	PROPER_NOUN
 mainco	31	OTHER
 konstantas	31	OTHER
@@ -107824,7 +107623,6 @@ aivas	31	OTHER
 užtvenktas	31	OTHER
 adomu	31	OTHER
 sarto	31	OTHER
-ttingen	31	OTHER
 anadyrio	31	OTHER
 cecropis	31	OTHER
 dreaming	31	OTHER
@@ -108185,7 +107983,6 @@ bubnelis	31	OTHER
 keistuolis	31	OTHER
 didėjančių	31	OTHER	didėti
 variagai	31	OTHER
-textdata	31	OTHER
 aleksejevas	31	PROPER_NOUN
 ekiu	31	OTHER
 prisijungusios	31	OTHER
@@ -108440,7 +108237,6 @@ figueroa	31	OTHER
 valdivija	31	OTHER
 murza	31	OTHER
 al-shabab	31	OTHER
-plze	31	OTHER
 lemtingas	31	OTHER
 įgaliotiniai	31	OTHER
 prasimušti	31	OTHER
@@ -108595,7 +108391,6 @@ aelia	31	OTHER
 koteliai	31	OTHER
 dulkinės	31	OTHER
 stiebuose	31	OTHER
-dscn	31	OTHER
 pečenegai	31	OTHER
 padaromas	31	VERB	padaryti
 dubenyje	31	NOUN,OTHER	dubuo
@@ -109333,7 +109128,6 @@ zamenhofo	31	OTHER
 tammeka	31	OTHER
 vaprus	31	OTHER
 konstituciniame	31	ADJECTIVE	konstitucinis
-lerenga	31	OTHER
 realinio	31	OTHER
 zoom	31	OTHER
 petraičiai	31	OTHER
@@ -109442,7 +109236,6 @@ pensione	31	OTHER
 sasekse	31	OTHER
 nanos	31	OTHER
 šaučikių	31	OTHER
-padding	31	OTHER
 paraną	31	OTHER
 iii-iv	31	OTHER
 arkinių	31	OTHER
@@ -109589,7 +109382,6 @@ blanko	31	OTHER
 daniil	31	OTHER
 ofi	31	OTHER
 antablementas	31	OTHER
-ccffff	31	OTHER
 dirbamo	31	OTHER	dirbti
 gaubliai	31	OTHER
 myctophidae	31	OTHER
@@ -109659,7 +109451,6 @@ garnelis	31	OTHER
 nabatėjai	31	OTHER
 švarkai	31	OTHER
 papūgėlės	31	OTHER
-awomir	31	OTHER
 tramps	31	OTHER
 gsc	31	OTHER
 razorlight	31	OTHER
@@ -112118,7 +111909,6 @@ iucn	30	OTHER
 duobučių	30	OTHER
 plutonas	30	OTHER
 jakų	30	OTHER
-operatorname	30	OTHER
 aruba	30	PROPER_NOUN
 eleonoros	30	OTHER
 upinės	30	ADJECTIVE	upinis
@@ -112203,7 +111993,6 @@ sokolovas	30	OTHER
 geografo	30	OTHER
 mandingų	30	OTHER
 kritikais	30	OTHER
-darkgrey	30	OTHER
 berezinos	30	OTHER
 springso	30	OTHER
 sutampantis	30	OTHER
@@ -112436,7 +112225,6 @@ dopingas	30	OTHER
 esteriai	30	OTHER
 farmacininkų	30	OTHER
 prizmės	30	OTHER
-hrer	30	OTHER
 palestrinos	30	OTHER
 warhammer	30	OTHER
 kvietiškio	30	OTHER
@@ -112639,7 +112427,6 @@ tribunole	30	OTHER
 rutuliški	30	OTHER
 fotonai	30	OTHER
 miškingų	30	OTHER
-scriptstyle	30	OTHER
 gretimomis	30	OTHER
 smailūs	30	OTHER
 citoplazmoje	30	OTHER
@@ -112745,7 +112532,6 @@ klimavičų	30	OTHER
 žxd	30	OTHER
 kalmar	30	OTHER
 kvalifikaciniame	30	OTHER
-rshavn	30	OTHER
 xylocarpa	30	OTHER
 rūpestingosios	30	OTHER
 lesabre	30	OTHER
@@ -113166,7 +112952,6 @@ miliauskaitė	30	OTHER
 ragnar	30	OTHER
 lenktynininkė	30	OTHER
 montoya	30	OTHER
-nsson	30	OTHER
 trubeckojus	30	OTHER
 pukas	30	OTHER
 mackay	30	OTHER
@@ -113243,7 +113028,6 @@ autobiografijos	30	NOUN,OTHER	autobiografija
 arnašius	30	OTHER
 rimgaila	30	OTHER
 milas	30	OTHER
-rsfield	30	OTHER
 elektroninėmis	30	ADJECTIVE	elektroninis
 farley	30	OTHER
 juškus	30	OTHER
@@ -113409,7 +113193,6 @@ sektoriumi	30	NOUN,OTHER	sektorius
 vienuolynams	30	NOUN,OTHER	vienuolynas
 pakakdavo	30	OTHER	pakakti
 briugė	30	OTHER
-rodn	30	OTHER
 didingi	30	OTHER
 slatina	30	OTHER
 didžiausiomis	30	OTHER
@@ -114217,7 +114000,6 @@ avariniu	30	ADJECTIVE	avarinis
 ingušijos	30	OTHER
 bayerische	30	OTHER
 išanalizavo	30	OTHER
-ndische	30	OTHER
 sečio	30	OTHER
 užliejami	30	OTHER
 granitu	30	OTHER
@@ -114458,7 +114240,6 @@ koviniu	30	OTHER
 avenger	30	OTHER
 marceau	30	OTHER
 plummer	30	OTHER
-tzebuerg	30	OTHER
 lilongvės	30	OTHER
 nerimu	30	NOUN,OTHER	nerimas
 finikas	30	OTHER
@@ -114512,7 +114293,6 @@ kiril	30	OTHER
 celta	30	OTHER
 ingolstadt	30	OTHER
 poi	30	OTHER
-stanbul	30	OTHER
 lampanyctus	30	OTHER
 titanic	30	OTHER
 barmenas	30	OTHER
@@ -114525,7 +114305,6 @@ griautinių	30	OTHER
 timpanas	30	OTHER
 grotoje	30	OTHER	groti
 europeana	30	OTHER
-gorzata	30	OTHER
 perdangoje	30	OTHER
 kongregacijai	30	OTHER
 apsuptį	30	OTHER
@@ -116033,7 +115812,6 @@ nicą	29	PROPER_NOUN
 trisdešimtmetį	29	OTHER
 taikytos	29	OTHER	taikyti
 moulin	29	OTHER
-zsef	29	OTHER
 tiesinių	29	OTHER
 vandenilinės	29	OTHER
 dekolonizacijos	29	OTHER
@@ -116165,7 +115943,6 @@ simbolistų	29	OTHER
 modeliuotoja	29	OTHER
 sudrebino	29	OTHER
 jusys	29	OTHER
-rkiye	29	OTHER
 budrienė	29	OTHER
 oratorių	29	OTHER
 rimkūnų	29	OTHER
@@ -116221,7 +115998,6 @@ kaubrys	29	OTHER
 beržėnai	29	OTHER
 gaučas	29	OTHER
 kaskadininkas	29	OTHER
-dter	29	OTHER
 nagoya	29	OTHER
 daromą	29	OTHER	daryti
 konstituciniu	29	ADJECTIVE	konstitucinis
@@ -116285,7 +116061,6 @@ realistų	29	OTHER
 aleksaitė	29	PROPER_NOUN
 lukša-daumantas	29	OTHER
 cordova	29	OTHER
-czyk	29	OTHER
 edukologė	29	OTHER
 levą	29	OTHER
 aliz	29	OTHER
@@ -117613,7 +117388,6 @@ prancūzui	29	NOUN,OTHER	prancūzas
 bolein	29	OTHER
 dijon	29	OTHER
 ženia	29	OTHER
-dfrac	29	OTHER
 deville	29	OTHER
 sėdynėmis	29	OTHER
 shelby	29	OTHER
@@ -118763,7 +118537,6 @@ gomurinis	28	OTHER
 ato	28	OTHER
 cena	28	OTHER
 suteikę	28	OTHER
-hurac	28	OTHER
 dialektinio	28	OTHER
 leniną	28	OTHER
 mitologinius	28	OTHER
@@ -118928,7 +118701,6 @@ ordonas	28	OTHER
 kanojininkas	28	NOUN,OTHER
 suklasifikavo	28	OTHER
 modernistas	28	OTHER
-gaud	28	OTHER
 christo	28	OTHER
 zubrus	28	OTHER
 mcgee	28	OTHER
@@ -119580,7 +119352,6 @@ plagioklazas	28	OTHER
 atheris	28	OTHER
 peliuko	28	OTHER
 brukneris	28	OTHER
-rdens	28	OTHER
 pastelės	28	OTHER
 hasta	28	OTHER
 kanceliarinės	28	OTHER
@@ -119689,7 +119460,6 @@ atliktame	28	OTHER	atlikti
 hidraulinio	28	OTHER
 patvanka	28	OTHER
 pamerkių	28	OTHER
-sson	28	OTHER
 tankias	28	ADJECTIVE	tankus
 vitbio	28	OTHER
 pankai	28	OTHER
@@ -119699,7 +119469,6 @@ termitas	28	OTHER
 žydą	28	NOUN,OTHER	žydas
 marmeladas	28	OTHER
 pasiruošė	28	OTHER
-boldsymbol	28	OTHER
 įsūnis	28	OTHER
 tores	28	OTHER
 skristuku	28	OTHER
@@ -120013,7 +119782,6 @@ bėgantys	28	OTHER	bėgti
 mikerino	28	OTHER
 pabiržulio	28	OTHER
 nuošaliau	28	OTHER
-ttur	28	OTHER
 tardytoju	28	OTHER
 paukščiadubeniai	28	OTHER
 garten	28	OTHER
@@ -120312,7 +120080,6 @@ daneikių	28	OTHER
 milkūnų	28	OTHER
 nusidėvėjimas	28	OTHER
 sraujymės	28	OTHER
-soccerbase	28	OTHER
 escudo	28	OTHER
 ismonių	28	OTHER
 ndr	28	OTHER
@@ -120471,7 +120238,6 @@ palų	28	OTHER
 havnar	28	OTHER
 cerkvos	28	OTHER
 crome	28	OTHER
-border-top	28	OTHER
 alenia	28	OTHER
 durtuvų	28	NOUN,OTHER	durtuvas
 šianbų	28	OTHER
@@ -120584,7 +120350,6 @@ tarlos	28	OTHER
 keplerio-puanso	28	OTHER
 navasėdai	28	OTHER
 gledis	28	OTHER
-mchen	28	OTHER
 sijinės	28	OTHER
 surfshark	28	OTHER
 openwrt	28	OTHER
@@ -120938,7 +120703,6 @@ bundestagas	27	PROPER_NOUN
 ekspresionistas	27	OTHER
 meklenburgas	27	OTHER
 balthasar	27	OTHER
-enzyklop	27	OTHER
 pavergtųjų	27	OTHER
 derybininkas	27	OTHER
 būtinybei	27	OTHER
@@ -121463,7 +121227,6 @@ sueiga	27	OTHER
 sochaux	27	OTHER
 atletu	27	NOUN,OTHER	atletas
 gedvydas	27	OTHER
-guimar	27	OTHER
 viktorinas	27	OTHER
 chagall	27	OTHER
 vaičeliūnas	27	OTHER
@@ -122172,7 +121935,6 @@ hidrografinio	27	OTHER
 upeliams	27	OTHER
 kreives	27	OTHER
 parabolė	27	OTHER
-ncia	27	OTHER
 kosmonauto	27	NOUN,OTHER	kosmonautas
 jaunesniąja	27	ADJECTIVE	jaunas
 snukutis	27	OTHER
@@ -122627,7 +122389,6 @@ astyanax	27	OTHER
 klivlende	27	OTHER
 depuis	27	OTHER
 frenką	27	OTHER
-volution	27	OTHER
 souvenirs	27	OTHER
 kabinetus	27	OTHER
 apjungiant	27	OTHER
@@ -122784,7 +122545,6 @@ teiktas	27	VERB	teikti
 tvarkaraštyje	27	OTHER
 gitėnų	27	OTHER
 vamzdyno	27	OTHER
-ukasz	27	OTHER
 crichton	27	OTHER
 piliavietę	27	OTHER
 albani	27	OTHER
@@ -122815,7 +122575,6 @@ penkiakampio	27	OTHER
 ištvermingas	27	OTHER
 karžygiai	27	OTHER
 džiugų	27	OTHER
-lvia	27	OTHER
 polestar	27	OTHER
 nukautų	27	OTHER
 jasmine	27	OTHER
@@ -122845,11 +122604,9 @@ psy	27	OTHER
 garsenybės	27	OTHER
 arvydų	27	OTHER
 rava	27	OTHER
-forl	27	OTHER
 kartūzų	27	OTHER
 pusrūsiu	27	OTHER
 bok	27	OTHER
-rski	27	OTHER
 regbininkai	27	NOUN,OTHER	regbininkas
 uolainės	27	OTHER
 rubrika	27	OTHER
@@ -122955,7 +122712,6 @@ jungfrau	27	OTHER
 usman	27	OTHER
 songbook	27	OTHER
 adb	27	OTHER
-hoyv	27	OTHER
 talpyklės	27	OTHER
 leah	27	OTHER
 bibi	27	OTHER
@@ -123023,7 +122779,6 @@ aksomas	27	NOUN,OTHER
 helmando	27	OTHER
 hester	27	OTHER
 veyron	27	OTHER
-ltfelag	27	OTHER
 kup	27	OTHER
 sku	27	OTHER
 goros	27	OTHER
@@ -123072,7 +122827,6 @@ andželiko	27	OTHER
 sag	27	OTHER
 liežuvėlinis	27	OTHER
 pings	27	OTHER
-scy	27	OTHER
 halkas	27	OTHER
 wojskowo	27	OTHER
 butnoriaus	27	OTHER
@@ -124413,7 +124167,6 @@ matematinį	26	ADJECTIVE	matematinis
 kampams	26	NOUN,OTHER	kampas
 briaunainiams	26	OTHER
 absoliutizmą	26	OTHER
-stica	26	OTHER
 baigtinės	26	OTHER
 piečiausią	26	OTHER
 priklausomybėn	26	OTHER
@@ -124944,7 +124697,6 @@ eudyptes	26	OTHER
 fauno	26	OTHER
 ekskavatorius	26	OTHER
 magiški	26	OTHER	magiškas
-caff	26	OTHER
 beaujolais	26	OTHER
 vitis	26	OTHER
 pigiausias	26	ADJECTIVE	pigus
@@ -125126,7 +124878,6 @@ nesiruošė	26	OTHER
 gaujas	26	NOUN,OTHER	gauja
 medizinal-pflanzen	26	OTHER
 kurz	26	OTHER
-textstyle	26	OTHER
 vergė	26	NOUN,OTHER	vergas
 užsitęsusio	26	OTHER
 nepaprastu	26	OTHER
@@ -125567,7 +125318,6 @@ pompėjui	26	OTHER
 butkūnai	26	OTHER
 digitaria	26	OTHER
 rungt	26	OTHER
-caball	26	OTHER
 užpilama	26	OTHER
 striptizą	26	OTHER
 benoni	26	OTHER
@@ -125992,7 +125742,6 @@ ccgs	26	OTHER
 redirected	26	OTHER
 automatams	26	OTHER
 wojskowe	26	OTHER
-tzer	26	OTHER
 antraplanio	26	OTHER
 linavos	26	OTHER
 derungai	26	OTHER
@@ -126116,7 +125865,6 @@ shipyard	26	OTHER
 baučio	26	OTHER
 kaad	26	OTHER
 gff	26	OTHER
-trinit	26	OTHER
 riurikaičiai	26	OTHER
 tešubas	26	OTHER
 bjvt	26	OTHER
@@ -127409,7 +127157,6 @@ užgrobimas	25	OTHER
 maištininkais	25	OTHER
 epidemijai	25	OTHER
 neoficialių	25	OTHER	neoficialus
-ndor	25	OTHER
 burbonams	25	OTHER
 habsburgus	25	OTHER
 montseratas	25	OTHER
@@ -127575,7 +127322,6 @@ orvelas	25	OTHER
 vincenta	25	OTHER
 platelis	25	OTHER
 šimukauskas	25	OTHER
-lvares	25	OTHER
 adomavičiūtė	25	OTHER
 somersetas	25	OTHER
 kabilų	25	OTHER
@@ -127733,7 +127479,6 @@ hilari	25	OTHER
 antiqua	25	OTHER
 dominge	25	OTHER
 soza	25	OTHER
-neuch	25	OTHER
 farsi	25	OTHER
 kijanskas	25	OTHER
 donovanas	25	OTHER
@@ -128164,7 +127909,6 @@ ignoruojamas	25	OTHER
 integruojama	25	OTHER
 juma	25	OTHER
 rakečių	25	OTHER
-magalh	25	OTHER
 harpercollins	25	OTHER
 gelis	25	OTHER
 organelės	25	OTHER
@@ -128413,7 +128157,6 @@ mechaninėmis	25	OTHER	mechaninis
 programinėje	25	OTHER
 karbiuratorių	25	OTHER
 gdansk	25	OTHER
-chessgames	25	OTHER
 sąrašais	25	NOUN,OTHER	sąrašas
 smerkiamas	25	OTHER	smerkti
 linoleno	25	OTHER
@@ -128897,7 +128640,6 @@ atiką	25	OTHER
 malien	25	OTHER
 juodė	25	OTHER
 prūdiškių	25	OTHER
-louren	25	OTHER
 kombinatui	25	OTHER
 raitininkai	25	OTHER
 nočia	25	OTHER
@@ -129023,7 +128765,6 @@ pasilinksminimų	25	OTHER
 paduotas	25	VERB	paduoti
 arono	25	OTHER
 grioveliu	25	OTHER
-cccccc	25	OTHER
 smaigalyje	25	OTHER
 stratfordas	25	OTHER
 brock	25	OTHER
@@ -129488,7 +129229,6 @@ reggiana	25	OTHER
 lydija	25	OTHER
 kolekcionierė	25	OTHER
 mash	25	OTHER
-border-bottom	25	OTHER
 fana	25	OTHER
 peckinpah	25	OTHER
 uhlsport	25	OTHER
@@ -129521,7 +129261,6 @@ tosos	25	OTHER
 shmona	25	OTHER
 madsen	25	OTHER
 centralinis	25	OTHER
-rden	25	OTHER
 nevieningai	25	OTHER
 opole	25	OTHER
 hunedoara	25	OTHER
@@ -129539,7 +129278,6 @@ altri	25	OTHER
 sidabriškieji	25	OTHER
 junkie	25	OTHER
 astarak	25	OTHER
-stwowy	25	OTHER
 kazanovskis	25	OTHER
 fonogramai	25	OTHER
 slidinėjimą	25	OTHER
@@ -130385,7 +130123,6 @@ indokiniją	24	OTHER
 gausiausią	24	OTHER
 sostus	24	NOUN,OTHER	sostas
 jours	24	OTHER
-hlau	24	OTHER
 bendraujama	24	OTHER	bendrauti
 sangailės	24	OTHER
 kairuano	24	OTHER
@@ -130428,7 +130165,6 @@ istituto	24	OTHER
 dalyvaujantiems	24	OTHER	dalyvauti
 apytikslės	24	OTHER
 padegta	24	OTHER	padegti
-ppen	24	OTHER
 mončys	24	OTHER
 griežtesnė	24	OTHER
 pajėgė	24	OTHER
@@ -130591,7 +130327,6 @@ karlovičius	24	OTHER
 andis	24	OTHER
 psichologijai	24	NOUN,OTHER	psichologija
 ibara	24	OTHER
-ankarag	24	OTHER
 juha	24	OTHER
 pompidou	24	OTHER
 martynaitis	24	OTHER
@@ -131133,7 +130868,6 @@ salelę	24	OTHER
 nešdavosi	24	OTHER
 bortą	24	OTHER
 saugoję	24	OTHER	saugoti
-nner	24	OTHER
 paskandinti	24	OTHER
 skoliniu	24	OTHER
 smulkesniais	24	ADJECTIVE	smulkus
@@ -131275,7 +131009,6 @@ whatsapp	24	OTHER
 molinga	24	OTHER
 mūšos-nemunėlio	24	OTHER
 briliantų	24	OTHER
-lerbirli	24	OTHER
 transportinė	24	OTHER
 savojoje	24	OTHER
 charono	24	OTHER
@@ -131283,7 +131016,6 @@ akutės	24	OTHER
 uždegimus	24	OTHER
 aklinai	24	OTHER
 kontracepciją	24	OTHER
-rten	24	OTHER
 deimantinė	24	OTHER
 šventraščių	24	OTHER
 lizinas	24	OTHER
@@ -131315,7 +131047,6 @@ stojant	24	VERB	stoti
 himalajinė	24	OTHER
 akiniuotasis	24	OTHER
 lok	24	OTHER
-nationalgeographic	24	OTHER
 dantytos	24	OTHER
 nesukuria	24	OTHER	sukurti
 įsitvirtinusios	24	OTHER
@@ -131645,8 +131376,6 @@ išrūgos	24	OTHER
 suaeda	24	OTHER
 onyx	24	OTHER
 kažkurio	24	OTHER
-bigl	24	OTHER
-bigr	24	OTHER
 rekolekcijas	24	OTHER
 urėdo	24	OTHER
 pagyrimų	24	OTHER
@@ -131955,7 +131684,6 @@ kalitos	24	OTHER
 bajorą	24	NOUN,OTHER	bajoras
 ilgys	24	OTHER
 tarpdisciplininio	24	OTHER	tarpdisciplininis
-rchen	24	OTHER
 lentvarį	24	OTHER
 pienios	24	OTHER
 perla	24	OTHER
@@ -132429,7 +132157,6 @@ pelyšų	24	OTHER
 stovinčioji	24	OTHER
 jelenskių	24	OTHER
 vamzdynu	24	OTHER
-ller-m	24	OTHER
 gruodžių	24	NOUN,OTHER	gruodis
 salvo	24	OTHER
 robo	24	OTHER
@@ -132480,7 +132207,6 @@ liachovo	24	OTHER
 jasnaja	24	OTHER
 vrubelio	24	OTHER
 sabilės	24	OTHER
-montr	24	OTHER
 debiutantų	24	OTHER
 zebrasoma	24	OTHER
 vienišius	24	OTHER
@@ -132488,7 +132214,6 @@ lfc	24	OTHER
 garlaiviu	24	NOUN,OTHER	garlaivis
 rangovai	24	OTHER
 užsibaigiantis	24	OTHER
-chsische	24	OTHER
 saldžiarūgštės	24	OTHER
 quellen	24	OTHER
 savanorystės	24	OTHER
@@ -132538,7 +132263,6 @@ sūdymas	24	OTHER
 vienintelei	24	ADJECTIVE	vienintelis
 sužeistus	24	OTHER
 chiaroscuro	24	OTHER
-ndung	24	OTHER
 saber	24	OTHER
 tvarijonas	24	OTHER
 mml	24	OTHER
@@ -132552,7 +132276,6 @@ adži	24	OTHER
 cirkulas	24	OTHER
 tinkuotų	24	OTHER
 vallejo	24	OTHER
-lnot	24	OTHER
 palaimintosios	24	OTHER
 atletikoje	24	NOUN,OTHER	atletika
 įmirkusios	24	OTHER
@@ -132623,7 +132346,6 @@ kika	24	OTHER
 allman	24	OTHER
 jevgenija	24	OTHER
 vjenas	24	OTHER
-deuxi	24	OTHER
 johny	24	OTHER
 tilandsija	24	OTHER
 kokoros	24	OTHER
@@ -132744,7 +132466,6 @@ aquilaria	24	OTHER
 padėklai	24	OTHER
 klarinetas	24	OTHER
 pobūvis	24	OTHER
-famalic	24	OTHER
 tigres	24	OTHER
 scanlon	24	OTHER
 bikus	24	OTHER
@@ -133435,7 +133156,6 @@ drabužiuose	23	NOUN,OTHER	drabužis
 skilandis	23	OTHER
 pamatinę	23	OTHER	pamatinis
 eni	23	OTHER
-tefan	23	OTHER
 dvb-t	23	OTHER
 sinchroninių	23	OTHER
 sušaudymas	23	OTHER
@@ -133551,7 +133271,6 @@ diubufė	23	OTHER
 reglamentų	23	OTHER
 poliariniai	23	OTHER
 decentralizacijos	23	OTHER
-baden-w	23	OTHER
 hesė	23	OTHER
 altdorferis	23	OTHER
 nukaltas	23	OTHER
@@ -133689,7 +133408,6 @@ avinjonas	23	OTHER
 skatinimui	23	OTHER
 zietela	23	OTHER
 palatalizacija	23	OTHER
-kti	23	OTHER
 nuosaką	23	OTHER
 praleista	23	OTHER	praleisti
 kęs	23	OTHER	kęsti
@@ -133727,7 +133445,6 @@ išskiriamų	23	OTHER	išskirti
 maišymosi	23	OTHER
 astronominiais	23	OTHER
 pavaldų	23	OTHER
-jagie	23	OTHER
 chronica	23	OTHER
 reikiamai	23	OTHER	reikėti
 nesuprantamas	23	OTHER	suprasti
@@ -134534,7 +134251,6 @@ kiratų	23	OTHER
 dang	23	OTHER
 malami	23	OTHER	malti
 čhu	23	OTHER
-hrend	23	OTHER
 androgenai	23	OTHER
 sūzus	23	OTHER
 minėtieji	23	OTHER
@@ -134555,7 +134271,6 @@ bukit	23	OTHER
 raižytais	23	OTHER
 išnaikintos	23	OTHER
 dabis	23	OTHER
-pegu	23	OTHER
 kačinai	23	OTHER
 šilkinių	23	OTHER
 krūtinplėvės	23	OTHER
@@ -135583,7 +135298,6 @@ hrvatski	23	OTHER
 ardant	23	VERB	ardyti
 irkutską	23	OTHER
 hidroenergetikos	23	OTHER
-tersloh	23	OTHER
 vėlavimo	23	OTHER
 užsispyrėlės	23	OTHER
 šternas	23	OTHER
@@ -135711,7 +135425,6 @@ lietuvaičių	23	NOUN,OTHER	lietuvaitis
 giorgione	23	OTHER
 iškiliai	23	OTHER
 sfd	23	OTHER
-demokratick	23	OTHER
 atstatinėti	23	OTHER
 draugiškame	23	OTHER	draugiškas
 angrapės	23	OTHER
@@ -136028,7 +135741,6 @@ cours	23	OTHER
 jeunes	23	OTHER
 bebirvos	23	OTHER
 investicijomis	23	OTHER
-aviaci	23	OTHER
 pisko	23	OTHER
 danu	23	NOUN,OTHER	danas
 ucl	23	OTHER
@@ -136186,7 +135898,6 @@ rungtims	23	OTHER
 arianas	23	OTHER
 piccoli	23	OTHER
 kompiuterininkų	23	OTHER
-athl	23	OTHER
 melaką	23	OTHER
 mūzikas	23	OTHER
 nikoličius	23	OTHER
@@ -136453,7 +136164,6 @@ prasčiausios	23	OTHER
 hačersonas	23	OTHER
 djamena	23	OTHER
 skuras	23	OTHER
-data-sort-value	23	OTHER
 dzėrvės	23	OTHER
 aklavietėje	23	NOUN,OTHER	aklavietė
 artikeliai	23	NOUN,OTHER	artikelis
@@ -136998,7 +136708,6 @@ struktūrinį	22	ADJECTIVE	struktūrinis
 buvusioms	22	OTHER	būti
 gorbačiovu	22	OTHER
 turkišką	22	ADJECTIVE	turkiškas
-rner	22	OTHER
 japas	22	OTHER
 populiariausiais	22	ADJECTIVE	populiarus
 kašubai	22	OTHER
@@ -137384,7 +137093,6 @@ bogdanovas	22	OTHER
 dornas	22	OTHER
 bersė	22	OTHER
 afroamerikietis	22	NOUN,OTHER
-bner	22	OTHER
 trijntje	22	OTHER
 kwa	22	OTHER
 cicinas	22	OTHER
@@ -137455,7 +137163,6 @@ kočizo	22	OTHER
 lavočkinas	22	OTHER
 paavo	22	OTHER
 paduvietis	22	OTHER
-siobh	22	OTHER
 pradininką	22	OTHER
 lejins	22	OTHER
 kritikuodamas	22	OTHER	kritikuoti
@@ -137465,7 +137172,6 @@ batorą	22	OTHER
 sarapinas	22	OTHER
 nuskendusių	22	OTHER
 giluminių	22	OTHER
-rgryte	22	OTHER
 nazarbajevas	22	OTHER
 heinemann	22	OTHER
 martinaitienė	22	OTHER
@@ -137774,7 +137480,6 @@ afp	22	OTHER
 teroristus	22	NOUN,OTHER	teroristas
 suverenia	22	OTHER
 oficialioms	22	ADJECTIVE	oficialus
-rvr	22	OTHER
 viršūnei	22	NOUN,OTHER	viršūnė
 epifitų	22	OTHER
 kviečio	22	NOUN,OTHER	kvietys
@@ -138451,7 +138156,6 @@ fosfolipidai	22	OTHER
 rūdininkų	22	OTHER
 portu	22	OTHER
 šiaudus	22	OTHER
-dscf	22	OTHER
 bajoriškos	22	OTHER
 turtinė	22	ADJECTIVE	turtinis
 elando	22	OTHER
@@ -139010,7 +138714,6 @@ vestfalija	22	OTHER
 hildesheimo	22	OTHER
 dviskaitą	22	NOUN,OTHER	dviskaita
 transporterio	22	OTHER
-matth	22	OTHER
 statinai	22	OTHER
 raporte	22	OTHER
 herakleopolio	22	OTHER
@@ -139077,7 +138780,6 @@ griūčių	22	OTHER
 tarpanų	22	OTHER
 grybinės	22	OTHER
 epilogas	22	OTHER
-nch	22	OTHER
 ingredientais	22	OTHER
 mūrą	22	NOUN,OTHER	mūras
 povilnio	22	OTHER
@@ -139149,7 +138851,6 @@ derantis	22	VERB	derėti
 zim	22	OTHER
 sq	22	OTHER
 analogais	22	OTHER
-saarbr	22	OTHER
 javas	22	NOUN,OTHER
 svidrė	22	OTHER
 lagas	22	OTHER
@@ -139255,7 +138956,6 @@ gudaičiai	22	OTHER
 mikniūnai	22	OTHER
 norkūnai	22	OTHER
 jankūnų	22	OTHER
-diterran	22	OTHER
 dėvėjimo	22	OTHER
 gottes	22	OTHER
 rogutėmis	22	OTHER
@@ -139574,7 +139274,6 @@ iškilmingi	22	OTHER
 plastiška	22	OTHER
 sąramos	22	OTHER
 uluru	22	OTHER
-estaci	22	OTHER
 šiferiu	22	OTHER
 svirti	22	OTHER
 komoje	22	OTHER
@@ -139700,7 +139399,6 @@ mokykliniam	22	ADJECTIVE	mokyklinis
 dožo	22	OTHER
 kauriniai	22	OTHER
 csg	22	OTHER
-qaraba	22	OTHER
 glazūros	22	OTHER
 finas	22	OTHER
 suburbia	22	OTHER
@@ -139784,7 +139482,6 @@ vertikalėje	22	OTHER
 uhf	22	OTHER
 šešioliktfinalio	22	OTHER
 aimake	22	OTHER
-bubl	22	OTHER
 seksualiausių	22	OTHER
 legge	22	OTHER
 netyrinėtas	22	OTHER
@@ -139840,14 +139537,12 @@ juvelyriką	22	NOUN,OTHER	juvelyrika
 graižtviniu	22	OTHER
 apučio	22	OTHER
 kjl	22	OTHER
-dfdfdf	22	OTHER
 išlaisvink	22	OTHER
 federica	22	OTHER
 materialy	22	OTHER
 gaubtais	22	NOUN,OTHER	gaubti
 dsq	22	OTHER
 lilli	22	OTHER
-border-style	22	OTHER
 kyzylorda	22	OTHER
 temirtau	22	OTHER
 ferdousi	22	OTHER
@@ -140588,7 +140283,6 @@ negavus	21	OTHER	gauti
 vaidinanti	21	OTHER
 rilkė	21	OTHER
 leyden	21	OTHER
-isches	21	OTHER
 tongai	21	PROPER_NOUN
 medicininėje	21	OTHER	medicininis
 įmantriais	21	OTHER
@@ -140928,7 +140622,6 @@ cimkauskas	21	OTHER
 karter	21	OTHER
 ispanė	21	NOUN,OTHER
 overmarsas	21	OTHER
-vladim	21	OTHER
 kelpša	21	OTHER
 kaligrafas	21	OTHER
 rygertas	21	OTHER
@@ -141070,7 +140763,6 @@ fiziku	21	OTHER
 šeichą	21	NOUN,OTHER	šeichas
 poppy	21	OTHER
 ezoterinių	21	OTHER
-poincar	21	OTHER
 lūsis	21	OTHER
 sondra	21	OTHER
 vitkūnas	21	OTHER
@@ -141153,7 +140845,6 @@ nachimovas	21	OTHER
 termometrą	21	OTHER
 ahmado	21	OTHER
 limassol	21	OTHER
-lder	21	OTHER
 lasą	21	OTHER
 pangonis	21	OTHER
 banytė	21	OTHER
@@ -141893,7 +141584,6 @@ gružlys	21	OTHER
 ginčui	21	NOUN,OTHER	ginčas
 įplaukia	21	OTHER
 trumpauodegės	21	OTHER
-nigin	21	OTHER
 gyvatinės	21	OTHER
 tule	21	OTHER
 kilmingasis	21	OTHER
@@ -141941,7 +141631,6 @@ liepsnosvaidžiai	21	NOUN,OTHER	liepsnosvaidis
 aprūpinimu	21	OTHER
 silpnąsias	21	ADJECTIVE	silpnas
 išsilaipinimą	21	OTHER
-rhead	21	OTHER
 lipario	21	OTHER
 kirenaikos	21	OTHER
 rekreacija	21	OTHER
@@ -142676,7 +142365,6 @@ sugrąžinimą	21	OTHER
 sodintas	21	VERB	sodinti
 prabangaus	21	OTHER
 artūrs	21	OTHER
-marinespecies	21	OTHER
 mcgraw-hill	21	OTHER
 mitteilungen	21	OTHER
 žis	21	OTHER
@@ -142754,7 +142442,6 @@ geišos	21	OTHER
 geomorfologiniu	21	OTHER
 kūlio	21	OTHER
 baranauskui	21	OTHER
-kowski	21	OTHER
 šventupys	21	OTHER
 beržtalio	21	OTHER
 viešvilėje	21	OTHER
@@ -142784,7 +142471,6 @@ markūno	21	OTHER
 ašminta	21	OTHER
 stogastulpio	21	OTHER
 sudužęs	21	OTHER
-hnen	21	OTHER
 oplankio	21	OTHER
 sungailiškių	21	OTHER
 varkališkių	21	OTHER
@@ -142901,7 +142587,6 @@ cupressoides	21	OTHER
 įsiskolinimų	21	OTHER
 betsafe	21	OTHER
 perdirbinį	21	OTHER
-oland	21	OTHER
 dilemą	21	OTHER
 prism	21	OTHER
 imolos	21	OTHER
@@ -143555,7 +143240,6 @@ epr	21	OTHER
 pramogą	21	OTHER
 digenis	21	OTHER
 olandijai	21	OTHER
-royri	21	OTHER
 aue	21	OTHER
 fengšui	21	OTHER
 užgrobtą	21	OTHER
@@ -143601,7 +143285,6 @@ perorganizuotos	21	OTHER
 užlenktas	21	OTHER
 taraskanų	21	OTHER
 explorations	21	OTHER
-rgens	21	OTHER
 graižtviniai	21	OTHER
 savitaisiai	21	OTHER
 luma	21	OTHER
@@ -143772,7 +143455,6 @@ shay	21	OTHER
 autorinį	21	ADJECTIVE	autorinis
 vireliūnas	21	OTHER
 apop	21	OTHER
-ndija	21	OTHER
 constan	21	OTHER
 jevdokija	21	OTHER
 muzaka	21	OTHER
@@ -143813,7 +143495,6 @@ kapline	21	OTHER
 joelis	21	OTHER
 antolog	21	OTHER
 oostende	21	OTHER
-fafafa	21	OTHER
 muminas	21	OTHER
 skalica	21	OTHER
 rodek	21	OTHER
@@ -143865,7 +143546,6 @@ worowo	21	OTHER
 vergne	21	OTHER
 keturmotoris	21	OTHER
 posta	21	OTHER
-lillestr	21	OTHER
 tarkšlių	21	OTHER
 sinfonia	21	OTHER
 roščinas	21	OTHER
@@ -144659,7 +144339,6 @@ kontinentinių	20	OTHER
 ajakučas	20	OTHER
 ilas	20	OTHER
 fotografuota	20	OTHER
-ireann	20	OTHER
 sektoriais	20	NOUN,OTHER	sektorius
 susikūrę	20	OTHER
 rinkiminę	20	OTHER
@@ -144758,7 +144437,6 @@ apdirbamoji	20	OTHER
 organizuotus	20	OTHER	organizuoti
 susibūrimuose	20	OTHER
 neilga	20	OTHER
-sterreichische	20	OTHER
 slinkimo	20	OTHER
 maskarenų	20	OTHER
 atsikosėjimą	20	OTHER
@@ -144872,7 +144550,6 @@ lyginamojoje	20	OTHER	lyginti
 šukuočiai	20	OTHER
 chordiniai	20	OTHER
 osteichthyes	20	OTHER
-odot	20	OTHER
 įkaitęs	20	OTHER
 ruščico	20	OTHER
 kovodama	20	OTHER	kovoti
@@ -144954,7 +144631,6 @@ konventą	20	OTHER
 pastebėjimus	20	OTHER
 debrecenas	20	OTHER
 alfeldo	20	OTHER
-zolt	20	OTHER
 trumpesnius	20	ADJECTIVE	trumpas
 vaikaičio	20	NOUN,OTHER	vaikaitis
 gmail	20	OTHER
@@ -145196,12 +144872,10 @@ sąjunginis	20	OTHER
 rimvidas	20	OTHER
 linčas	20	NOUN,OTHER
 skrendantį	20	OTHER	skristi
-poup	20	OTHER
 fulgencio	20	OTHER
 deschanel	20	OTHER
 dveinas	20	OTHER
 patris	20	OTHER
-aufkl	20	OTHER
 liepajas	20	OTHER
 vertęs	20	OTHER	versti
 gilys	20	OTHER
@@ -145257,7 +144931,6 @@ romeras	20	OTHER
 jonsonas	20	OTHER
 karūnuotasis	20	OTHER
 bartolas	20	OTHER
-norrk	20	OTHER
 piročkinas	20	OTHER
 keturioliktoji	20	ADJECTIVE	keturioliktas
 cunha	20	OTHER
@@ -145379,7 +145052,6 @@ drazdauskienė	20	OTHER
 akiko	20	OTHER
 ubagų	20	OTHER
 alainas	20	OTHER
-squez	20	OTHER
 damasas	20	OTHER
 donaldson	20	OTHER
 milgramo	20	OTHER
@@ -145410,7 +145082,6 @@ talibai	20	OTHER
 libertarizmo	20	OTHER
 andrus	20	OTHER
 leafs	20	OTHER
-weso	20	OTHER
 chaves	20	OTHER
 derikas	20	OTHER
 isamu	20	OTHER
@@ -145431,7 +145102,6 @@ winona	20	OTHER
 draugovės	20	OTHER
 mlad	20	OTHER
 ilgės	20	OTHER
-nguez	20	OTHER
 rimkevičiūtė	20	OTHER
 mušinskas	20	OTHER
 junos	20	OTHER
@@ -145497,7 +145167,6 @@ czarniecki	20	OTHER
 moc	20	OTHER
 tatrus	20	OTHER
 pleso	20	OTHER
-fishbase	20	OTHER
 molbertinės	20	OTHER
 gatvelėmis	20	OTHER
 formavime	20	OTHER
@@ -145827,7 +145496,6 @@ teisino	20	OTHER
 čiabuvius	20	OTHER
 sterilizacija	20	OTHER
 prisitvirtinimo	20	OTHER
-cksichtigung	20	OTHER
 ašantis	20	OTHER
 imamos	20	OTHER	imti
 našlaičiams	20	OTHER
@@ -146191,7 +145859,6 @@ brandinti	20	OTHER
 trigubos	20	OTHER
 kalvadosas	20	NOUN,OTHER
 pasisavinimą	20	OTHER
-jpest	20	OTHER
 pelynas	20	OTHER
 cornuta	20	OTHER
 modulyje	20	OTHER
@@ -146899,7 +146566,6 @@ scania	20	OTHER
 oresto	20	OTHER
 prisistatęs	20	OTHER
 pintinė	20	OTHER
-kkinen	20	OTHER
 didvyriui	20	NOUN,OTHER	didvyris
 ribnica	20	OTHER
 magminė	20	OTHER
@@ -147022,7 +146688,6 @@ darjuš	20	OTHER
 bychovo	20	OTHER
 išsiskirdavo	20	OTHER	išsiskirti
 olykos-nesvyžiaus	20	OTHER
-zurbar	20	OTHER
 miniatiūriniai	20	OTHER
 apibendrinimai	20	OTHER
 pilstymo	20	OTHER
@@ -147183,7 +146848,6 @@ adv	20	OTHER
 siūlomo	20	OTHER	siūlyti
 nams	20	OTHER
 sąnašomis	20	OTHER
-magyarorsz	20	OTHER
 eilėms	20	NOUN,OTHER	eilė
 davilos	20	OTHER
 trautfeteris	20	OTHER
@@ -147262,7 +146926,6 @@ deilas	20	OTHER
 omnibus	20	OTHER
 neakivaizdinės	20	OTHER
 monoksidu	20	NOUN,OTHER	monoksidas
-rburgring	20	OTHER
 britui	20	NOUN,OTHER	britas
 kalakutus	20	NOUN,OTHER	kalakutas
 kalių	20	NOUN,OTHER	kalė
@@ -147315,7 +146978,6 @@ etnografinėse	20	OTHER
 ogol	20	OTHER
 elektrinėms	20	ADJECTIVE	elektrinis
 bandomajam	20	OTHER
-rrenmatt	20	OTHER
 avijaučių	20	OTHER
 tūkstantoji	20	OTHER
 varomaisiais	20	OTHER
@@ -147339,7 +147001,6 @@ numirėlio	20	OTHER
 valdžiusiai	20	OTHER	valdyti
 suzanos	20	OTHER
 sąsajoje	20	OTHER
-rgensen	20	OTHER
 slaviškoji	20	OTHER
 kalviškiai	20	OTHER
 miniotas	20	PROPER_NOUN
@@ -147447,7 +147108,6 @@ hauser	20	OTHER
 rapalo	20	OTHER
 kazimiras	20	OTHER
 apaugusiu	20	OTHER
-yst	20	OTHER
 cetinje	20	OTHER
 zenklas	20	OTHER
 prilepo	20	OTHER
@@ -147528,7 +147188,6 @@ kek	20	OTHER
 linksniuojamųjų	20	OTHER
 ibiza	20	OTHER
 aspidų	20	OTHER
-ffentlichungen	20	OTHER
 brutus	20	OTHER
 laikydama	20	OTHER	laikyti
 čiuožimą	20	OTHER
@@ -147597,7 +147256,6 @@ grumtynių	20	OTHER
 intervid	20	OTHER
 sutraukiantis	20	OTHER
 bikūnai	20	OTHER
-ndischen	20	OTHER
 užulėnis	20	OTHER
 panevėžiukas	20	OTHER
 peleniai	20	OTHER
@@ -147819,7 +147477,6 @@ lygtyse	20	OTHER
 politechninio	20	OTHER
 ivi	20	OTHER
 gravina	20	OTHER
-medell	20	OTHER
 perleidžiamas	20	OTHER
 rėžis	20	OTHER
 dila	20	OTHER
@@ -148133,7 +147790,6 @@ aspergerio	20	OTHER
 šunsnukiai	20	OTHER
 lsas	20	OTHER
 veiksnumą	20	OTHER
-rospatiale	20	OTHER
 whelan	20	OTHER
 lyvensas	20	OTHER
 dongai	20	OTHER
@@ -148248,7 +147904,6 @@ rūmininkų	20	OTHER
 liubomirskos	20	OTHER
 underwood	20	OTHER
 agluoną	20	OTHER
-anagoria	20	OTHER
 kodenis	20	OTHER
 grenade	20	OTHER
 hidrotechnika	20	OTHER
@@ -148270,7 +147925,6 @@ mijadzaki	20	OTHER
 presov	20	OTHER
 komiškame	20	OTHER	komiškas
 jvc	20	OTHER
-eeeeee	20	OTHER
 kapeikos	20	OTHER
 ašotas	20	OTHER
 dengtus	20	OTHER	dengti
@@ -148355,7 +148009,6 @@ caccia	20	OTHER
 šteinicu	20	OTHER
 podesta	20	OTHER
 tomašuvo	20	OTHER
-halld	20	OTHER
 žvalgomoji	20	OTHER
 deff	20	OTHER
 exf	20	OTHER

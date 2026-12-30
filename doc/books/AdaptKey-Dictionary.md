@@ -299,3 +299,22 @@ user decided. Started on 2026-12-25 with the German rounds of D-688 (Dictionary 
 - **Not reached, found on the way:** 26 of 33 dictionaries still have words of wiki markup such as "bgcolor" and "colspan" (Q09). German and English are
   among them with "colspan" and "infobox", although they had booked the class. Only Slovenian, Croatian, Bosnian, Greek, Russian, Serbian and Ukrainian are free of them.
 - **Not decided:** invented forms (Q21) in Estonian, Swahili, Uzbek and Azerbaijani, which have no wordfreq list.
+
+### 2026-12-30 — Remains of Wikipedia pages removed in all languages (D-708)
+- **Removed:** about 31,700 words in 29 dictionaries, each with a new version (German 84, English 10, the others 76 to 78, see `version.txt`). Slovenian, Greek,
+  Serbian and Ukrainian had none.
+- **Words of page code** (536 in the list): tables, charts ("plotarea"), formulas ("mathrm"), templates, colours ("ffcccc"), addresses in one word ("nytimes").
+  Found by counting every word of 180,000 Croatian and Slovenian pages twice, in the source text and in the cleaned text, then chosen by hand.
+- **Pieces of foreign words,** the larger part: most counting scripts cut a word at a letter their own language does not have, so "Jørgensen" left "rgensen" and
+  "Reykjavík" left "reykjav". Azerbaijani has no "w" and had "idth", "orld" and "illiam". Proven by cutting real words in the same way. A piece only goes if at
+  least four dictionaries have it (seven where the language has no corpus) and no lexicon, no corpus and no text counted with all letters knows it.
+- **Kept:** what is a real word in a language ("overset" in Danish, "deg" in Norwegian), scientific names of species, and what people type ("http", "jpg").
+  In Azerbaijani, Estonian, Swahili and Uzbek such web words stood at the top, for want of a corpus; now they have at most frequency 200.
+- **For good:** `relics.py` with the lists in `dictionaries/relics/`; the quality gate refuses these words and `language_round.py` leaves them out.
+- **Mistakes on the way:** a first rule would have removed Swahili "ndio" (yes), Romanian "de-a" and Estonian places. Read samples per language before deleting.
+- **Open:** pieces that only one to three dictionaries have (one to six without a corpus) are still there.
+
+### 2026-12-30 — Maintenance counts (D-709)
+- **Decision (user):** regular maintenance is a merit of its own that a pack cannot have from the start. Stages at 1, 5, 15 and 40 rounds, 1 + 2 + 3 + 4 points.
+- **Log:** `dictionaries/maintenance.tsv`. German has 23 rounds and with them 73 points. The other packs had only rounds over many languages so far, hence none.
+- **Scores now:** Slovenian, Croatian, Bosnian and most others 42, Malay 43, Greek 47, English 64; the lowest are Azerbaijani and Swahili with 29.

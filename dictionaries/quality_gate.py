@@ -263,6 +263,14 @@ def bigram_checks(dict_path, words_lower, lang_en):
     return orphans, non_alpha, leakage, rows
 
 
+def relic_rows(path, rows, lang_en):
+    """D-708: words of page code and pieces of cut words, see relics.py. The language is the folder of the dictionary."""
+    import relics
+    code = "en" if lang_en else os.path.basename(os.path.dirname(os.path.abspath(path)))
+    refused = relics.relics(code)
+    return [row[0] for row in rows if row[0].lower() in refused], relics.kept_words(code)
+
+
 def main(path, capitalises_nouns=False, lang_en=False):
     rows = []
     with open(path, encoding="utf-8") as f:
@@ -291,7 +299,8 @@ def main(path, capitalises_nouns=False, lang_en=False):
 
     # D-581 base checks (language-neutral)
     # A form of a word is no artefact: Latvian "deg" (burns) belongs to "degt".
-    markup_artefacts = [r for r in rows if r[0] in MARKUP_ARTEFACTS and not r[3]]
+    relics_found, kept = relic_rows(path, rows, lang_en)
+    markup_artefacts = [r for r in rows if r[0] in MARKUP_ARTEFACTS and not r[3] and r[0] not in kept]
     nontypable = [r for r in rows
                   if " " in r[0] or "(" in r[0] or ")" in r[0] or "\u00a0" in r[0]]
     # D-581 capitalisation-language checks (--capitalises-nouns)
@@ -362,6 +371,9 @@ def main(path, capitalises_nouns=False, lang_en=False):
     print(f"Non-typable rows (must be 0, D-581 typeability): {len(nontypable)}")
     if nontypable:
         print("  sample:", nontypable[:10])
+    print(f"Remains of Wikipedia pages (must be 0, D-708 relics.py): {len(relics_found)}")
+    if relics_found:
+        print("  sample:", relics_found[:10])
     if capitalises_nouns:
         print(f"German-artefact rows (must be 0, D-581 denylist): {len(german_artefacts)}")
         if german_artefacts:
@@ -400,7 +412,7 @@ def main(path, capitalises_nouns=False, lang_en=False):
 
     ok = (not dupes and not non_positive and not orphaned_lemma and not bare_noun
           and not artefacts and not contraction_holes and not colloquial_holes
-          and not markup_artefacts and not nontypable
+          and not markup_artefacts and not nontypable and not relics_found
           and not german_artefacts and not lowercase_bare_noun
           and not b_orphans and not b_non_alpha and not b_leakage
           and not c_residual and forms_ok)

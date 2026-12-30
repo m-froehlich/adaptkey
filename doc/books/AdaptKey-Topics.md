@@ -849,4 +849,8 @@ Conventions:
 
 | D-707 | Quality Ledger Counts the Level Reached | a class of the quality ledger counts as soon as a pack is on its level, no matter whether that was built in, repaired later or checked and found good; all packs are re-booked from measurements | ← User decision 2026-12-30 |
 
-**Next free number: D-708.** (Highest assigned: D-707.)
+| D-708 | Remains of Wikipedia Pages | the dictionaries lose words of page code such as "colspan" and "mathrm" and pieces of foreign words such as "rgensen", in every language; a list per kind keeps them out for good | ← User request 2026-12-30 |
+
+| D-709 | Maintenance Counts in the Quality Ledger | regular fixes from real use give up to 10 points in four stages (1, 5, 15, 40 rounds), counted in a log per language | ← User decision 2026-12-30 |
+
+**Next free number: D-710.** (Highest assigned: D-709.)

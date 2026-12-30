@@ -6,7 +6,7 @@
 A class counts as soon as a pack is on its level, no matter whether that took a repair. This prints the numbers to decide by:
 
     Q05   words tagged only as NOUN (0; German writes nouns with a capital, the class does not exist there)
-    Q09   tokens of wiki and HTML markup, and words that cannot be typed (both 0)
+    Q09   remains of Wikipedia pages (relics.py), and words that cannot be typed (both 0)
     Q17   verb forms with frequency 1 or less (less than 0.1 % of all words)
     Q21   linked forms that neither the lexicon nor wordfreq knows (at most the share of German, about 0.2 % of the linked forms;
           "?" without a wordfreq list, then it is not decided)
@@ -20,12 +20,10 @@ import sys
 import calibrate
 import language_round
 import quality_gate
+import relics
 import second_sources
 import word_forms
 from extract_forms import load_config
-
-# Words in no language. "http", "jpg" or "isbn" are none of these: people type them.
-MARKUP = set("bgcolor colspan rowspan cellpadding cellspacing valign nowiki nobr nbsp infobox".split())
 
 
 def invented(code, rows):
@@ -46,7 +44,8 @@ def main(codes):
     for code in codes:
         rows = language_round.read(word_forms.dictionary_path(code))
         bare = sum(row[2] == "NOUN" for row in rows)
-        markup = [row[0] for row in rows if row[0].lower() in MARKUP or row[0] in quality_gate.MARKUP_ARTEFACTS]
+        refused = (relics.relics(code) | quality_gate.MARKUP_ARTEFACTS) - relics.kept_words(code)
+        markup = [row[0] for row in rows if row[0] in refused or row[0].lower() in refused]
         untypeable = sum(bool(re.search(r"[\s()\d_/\\<>&;=]", row[0])) for row in rows)
         rare_verbs = sum(int(row[1]) <= 1 and "VERB" in row[2].split(",") for row in rows)
         linked = sum(len(row) > 3 and bool(row[3]) for row in rows)

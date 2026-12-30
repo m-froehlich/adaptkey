@@ -405,7 +405,8 @@ tracker and audits that every round booked what it shipped.
 3. **It does not matter how a pack got there (D-707).** Built in from the start, repaired later, or checked and found good: all
    count the same. But an `x` needs evidence, a measurement or a documented check, never an assumption. `python ledger_check.py <code>`
    measures Q05, Q09, Q17 and Q21 on a finished dictionary. Until 2026-12-30 only later repairs counted, so a good new pack got
-   fewer points than a repaired one. The exception is maintenance: fixes from real use over time (Q07) cannot be there from the start.
+   fewer points than a repaired one. The exception is maintenance: fixes from real use over time (Q07, Q26 to Q28) cannot be there
+   from the start.
 4. **The procedure counts, not the yield.** ms's source-limited Wortfamilien still book Q03/Q04;
    the yield differences (native edition vs fallback, paradigm caps) live in each class's
    documentation below, not in the cells. Ties between differently-improved packs are accepted by
@@ -493,7 +494,13 @@ root (the one-hop resolver hands two family members different keys otherwise), r
 - and by documented drop-to-fail-open where it cannot, per the D-468 progress note), word/frequency/
 POS columns byte-identical before/after.
 
-#### Q07 — Individual data fixes (weight 1)
+#### Q07, Q26, Q27, Q28 — Maintenance (weights 1, 2, 3, 4)
+**Stages (D-709):** a pack has them after 1, 5, 15 and 40 maintenance rounds, 10 points in all. Every round is a line in
+`dictionaries/maintenance.tsv` (language, date, pack version, topic, what); `quality_score.py --check` and `PackQualityLedgerTest`
+refuse cells that do not match the number of lines. A round counts if it got a pack version of its own and mends what somebody noticed
+while typing or a speaker reported. Rounds over many languages and sweeps for another class do not count. So after such a round: write
+the line, book the stage if one is reached, raise the pack version. What a round is and how to work in it:
+
 The one-word-class round: missing words added, frequency bumps healing a real collision
 (D-330/D-473's dich/dir, D-480's wer, D-545's jetzt), a confirmed-noise single entry removed
 (D-466). Method: confirm the live behaviour against the real corpus numbers via a throwaway
@@ -523,7 +530,10 @@ contraction-coverage floor.
 class (`nbsp`, entity fragments, GT/Lt/ndash/mdash/amp), add the typeability check (no spaces or
 parentheses in a surface; apostrophe allowed), and for capitalising languages the lowercase-NOUN
 check. Sweep both dictionaries' artefacts (nbsp was rank 21 in de, rank 75 in en), keep typable
-fragments (jpg/www/http/de) deliberately lowered per the M1 decision. Reference: D-581, which
+fragments (jpg/www/http/de) deliberately lowered per the M1 decision. Since D-708 `relics.py <code>` does the sweep for every
+language: words of page code, and pieces of foreign words that a counting script cut at an unknown letter ("rgensen"). Its lists are
+in `dictionaries/relics/`; the gate refuses these words and `language_round.py` leaves them out. For a new language count with
+`wiki_counts.py`, which does not cut words, and run `relics.py` once. Reference: D-581, which
 landed de pack 55 + the bundled-EN reseed and pushed the hosted pack in-round (D-580 lesson).
 
 #### Q10 - Confusables audit (weight 3)

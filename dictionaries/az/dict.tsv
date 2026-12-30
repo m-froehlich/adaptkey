@@ -1230,7 +1230,6 @@ bizim	3359	NOUN,OTHER	biz
 ardından	3359	NOUN,OTHER	ard
 qida	3354	NOUN,OTHER
 mövzusunda	3354	NOUN,OTHER	mövzu
-idth	3354	OTHER
 kompüter	3352	NOUN,OTHER
 birliyi	3352	NOUN,OTHER	birlik
 sırasına	3342	NOUN,OTHER	sıra
@@ -1320,7 +1319,6 @@ heyətində	3138	NOUN,OTHER	heyət
 ölümü	3130	NOUN,OTHER	ölü
 etdiyini	3130	OTHER	etmək
 vergi	3127	NOUN,OTHER
-orld	3126	OTHER
 hakimiyyət	3122	NOUN,OTHER
 fəaliyyətə	3118	NOUN,OTHER	fəaliyyət
 sərhəd	3118	NOUN,OTHER
@@ -1480,7 +1478,6 @@ moskvada	2817	OTHER
 gedir	2816	VERB	getmək
 hüseynov	2815	PROPER_NOUN
 süni	2813	ADJECTIVE
-cgcg	2813	OTHER
 əleyhinə	2810	OTHER
 şey	2807	NOUN,OTHER
 hökumətinin	2801	NOUN,OTHER	hökumət
@@ -1635,7 +1632,6 @@ iqlimi	2520	NOUN,OTHER	iqlim
 nəsli	2517	NOUN,OTHER	nəsil
 daşıyan	2517	VERB	daşımaq
 çevrilmişdir	2517	OTHER	çevrilmək
-taksonbar	2515	OTHER
 qismən	2514	OTHER
 olmağa	2514	OTHER	olmaq
 illəri	2511	NOUN,OTHER	il
@@ -2039,7 +2035,6 @@ vəsiqə	2039	NOUN,OTHER
 bölgədə	2038	NOUN,OTHER	bölgə
 müharibəsindən	2037	NOUN,OTHER	müharibə
 tatar	2037	OTHER
-https	2036	OTHER
 məqalə	2035	NOUN,OTHER
 xidmətləri	2034	NOUN,OTHER	xidmət
 teymur	2033	OTHER
@@ -3158,7 +3153,6 @@ dövründən	1298	NOUN,OTHER	dövr
 seriya	1298	OTHER
 təbliğ	1296	NOUN,OTHER
 nəzərdən	1296	NOUN,OTHER	nəzər
-ebsite	1296	OTHER
 ərzaq	1295	NOUN,OTHER
 nı	1294	OTHER
 açılışı	1293	NOUN,OTHER	açılış
@@ -3280,7 +3274,6 @@ qarın	1238	NOUN,OTHER
 bayramı	1237	NOUN,OTHER	bayram
 bilirlər	1236	VERB	bilmək
 banisi	1236	NOUN,OTHER	bani
-gridcolor	1236	OTHER
 strukturu	1236	OTHER
 rəşid	1236	PROPER_NOUN
 asılıdır	1235	OTHER
@@ -3903,7 +3896,6 @@ yun	1032	NOUN,OTHER
 məlik	1032	NOUN,OTHER
 ermənistanda	1032	OTHER
 adında	1032	NOUN,OTHER	ad
-lightgrey	1032	OTHER
 qorqud	1031	OTHER
 kömür	1031	NOUN,OTHER
 dəstəsinə	1029	NOUN,OTHER	dəstə
@@ -3956,7 +3948,6 @@ təyinatlı	1020	OTHER
 məzarı	1019	NOUN,OTHER	məzar
 deportasiya	1019	OTHER
 yağı	1019	NOUN,OTHER
-darkgrey	1019	OTHER
 tapılan	1018	OTHER
 qurucusu	1018	NOUN,OTHER	qurucu
 molekulyar	1018	OTHER
@@ -4149,7 +4140,6 @@ institutuna	967	OTHER
 braziliyanın	967	OTHER
 bağdad	967	PROPER_NOUN
 nəticələndi	966	OTHER
-pdf	966	OTHER
 lə	966	OTHER
 donanması	966	OTHER
 rolları	966	OTHER
@@ -4445,7 +4435,6 @@ cənub-şərqində	902	OTHER
 pfk	902	OTHER
 əyalətində	901	NOUN,OTHER	əyalət
 vitse-prezidenti	901	NOUN,OTHER	vitse-prezident
-illiam	901	OTHER
 yazılır	901	OTHER	yazılmaq
 aktyorlar	901	NOUN,OTHER	aktyor
 ağacları	900	NOUN,OTHER	ağac
@@ -4616,7 +4605,6 @@ sarayda	864	NOUN,OTHER	saray
 qazan	864	NOUN,VERB	qazanmaq
 tərbiyə	863	NOUN,OTHER
 hərəkətləri	863	NOUN,OTHER	hərəkət
-textcolor	863	OTHER
 mükafatının	863	NOUN,OTHER	mükafat
 bolqar	863	NOUN,OTHER
 məntiqi	863	NOUN,ADJECTIVE	məntiq
@@ -5311,7 +5299,6 @@ edilməmişdir	744	OTHER	edilmək
 eramızın	744	NOUN,OTHER	era
 otuz	744	OTHER
 nümayəndələr	744	NOUN,OTHER	nümayəndə
-plotdata	744	OTHER
 kimidir	743	OTHER
 diskoqrafiya	743	OTHER
 məktəblərdə	743	NOUN,OTHER	məktəb
@@ -5934,12 +5921,9 @@ maldarlıq	661	OTHER
 yaşda	661	NOUN,OTHER	yaş
 ımagesize	661	OTHER
 nümayəndələrindən	660	NOUN,OTHER	nümayəndə
-doi	660	OTHER
 meşələri	660	NOUN,OTHER	meşə
 bilmədiyi	660	OTHER	bilmək
 orkestri	660	OTHER
-plotarea	660	OTHER
-scalemajor	660	OTHER
 omen	660	OTHER
 kitabların	660	NOUN,OTHER	kitab
 razılığa	660	NOUN,OTHER	razılıq
@@ -5949,7 +5933,6 @@ hissələr	660	NOUN,OTHER	hissə
 tikilən	660	OTHER
 aşağıdakılar	659	OTHER
 iordaniya	659	PROPER_NOUN
-timeaxis	659	OTHER
 torpaqlarının	659	NOUN,OTHER	torpaq
 bürosunun	659	OTHER
 istehsalının	659	NOUN,OTHER	istehsal
@@ -5991,7 +5974,6 @@ ol	654	VERB	olmaq
 ağdaş	654	PROPER_NOUN
 çalışdığı	654	OTHER	çalışmaq
 sədrləri	654	NOUN,OTHER	sədr
-arner	654	OTHER
 sahələrinə	653	NOUN,OTHER	sahə
 haqq	653	NOUN,OTHER
 xaricdən	653	NOUN,OTHER	xaric
@@ -6035,8 +6017,6 @@ yunanlar	649	NOUN,OTHER	yunan
 mexanizmi	649	NOUN,OTHER	mexanizm
 buddist	649	OTHER
 qırğız	649	NOUN,ADJECTIVE
-dateformat	649	OTHER
-alignbars	649	OTHER
 peqas	649	OTHER
 əxlaqi	648	OTHER
 olqa	648	OTHER
@@ -6191,7 +6171,6 @@ xəyanət	629	NOUN,OTHER
 sasani	629	OTHER
 qəhrəmanlıq	629	NOUN,OTHER
 simli	629	OTHER
-scaleminor	629	OTHER
 şagirdi	628	NOUN,OTHER	şagird
 unesco-nun	628	OTHER
 ankarada	628	OTHER
@@ -6379,7 +6358,6 @@ yastı	605	ADJECTIVE
 danışılır	605	OTHER
 vasitələrinin	605	NOUN,OTHER	vasitə
 gövdəsi	605	NOUN,OTHER	gövdə
-text-align	605	OTHER
 aparıldı	605	OTHER
 texnologiyalar	605	NOUN,OTHER	texnologiya
 içəri	605	NOUN,OTHER
@@ -6932,7 +6910,6 @@ ailəsini	547	NOUN,OTHER	ailə
 yəqin	547	OTHER
 burjua	547	OTHER
 gimnastlar	547	OTHER
-bardata	547	OTHER
 mütərəqqi	546	ADJECTIVE
 gəlmə	545	VERB	gəlmək
 efir	545	OTHER
@@ -7155,7 +7132,6 @@ quberniyası	526	OTHER
 ri	526	OTHER
 çətinliklər	526	NOUN,OTHER	çətinlik
 tikilməsi	526	OTHER
-backgroundcolors	526	OTHER
 cildlik	525	OTHER
 fərqlər	525	NOUN,OTHER	fərq
 ivanoviç	525	OTHER
@@ -7194,7 +7170,6 @@ portuqaliyanın	522	OTHER
 ceyhun	522	OTHER
 toplayan	522	VERB	toplamaq
 əbdülhəmid	522	OTHER
-bgcolor	522	OTHER
 toz	521	NOUN,OTHER
 yüksəlir	521	OTHER	yüksəlmək
 təcrübələr	521	NOUN,OTHER	təcrübə
@@ -8009,7 +7984,6 @@ dekanı	459	OTHER
 şöhrəti	459	NOUN,OTHER	şöhrət
 hite	459	OTHER
 litvanın	459	OTHER
-mathsf	459	OTHER
 sorğu	458	NOUN,OTHER
 planlaşdırılır	458	OTHER
 abidələrin	458	NOUN,OTHER	abidə
@@ -8495,7 +8469,6 @@ verirdilər	428	VERB	vermək
 itkisi	428	NOUN,OTHER	itki
 dayandırmaq	428	VERB
 şövkət	428	OTHER
-php	428	OTHER
 tamaşasında	428	NOUN,OTHER	tamaşa
 hacıyeva	428	OTHER
 konsepsiya	428	OTHER
@@ -8664,7 +8637,6 @@ qələbəyə	419	NOUN,OTHER	qələbə
 insanlardan	419	NOUN,OTHER	insan
 cismin	419	NOUN,OTHER	cisim
 personajların	419	OTHER
-mathbf	419	OTHER
 alye	419	OTHER
 doğurur	418	VERB	doğurmaq
 stepan	418	OTHER
@@ -8739,7 +8711,6 @@ konqresinin	414	OTHER
 dillərin	414	NOUN,OTHER	dil
 isgəndərin	414	OTHER
 dövrlər	414	NOUN,OTHER	dövr
-atch	414	OTHER
 götürmək	414	VERB
 dəyişdirilmişdir	414	OTHER
 hamamı	414	NOUN,OTHER	hamam
@@ -10957,7 +10928,6 @@ istanbuldakı	317	OTHER
 torpaqdan	317	NOUN,OTHER	torpaq
 qüvvəsinin	317	NOUN,OTHER	qüvvə
 maraqla	317	OTHER
-htm	317	OTHER
 inək	317	NOUN,OTHER
 svetlana	317	PROPER_NOUN
 div	317	NOUN,OTHER
@@ -12776,7 +12746,6 @@ hacınski	260	OTHER
 ova	260	NOUN,VERB
 qaçqınların	260	NOUN,OTHER	qaçqın
 kralının	260	NOUN,OTHER	kral
-colspan	260	OTHER
 sərvəti	260	NOUN,OTHER	sərvət
 hücumunun	260	NOUN,OTHER	hücum
 hesabatında	260	OTHER
@@ -12885,7 +12854,6 @@ enerjili	257	OTHER
 energetik	257	OTHER
 meşənin	257	NOUN,OTHER	meşə
 persey	257	OTHER
-ikipedia	257	OTHER
 verməsinə	257	OTHER	vermək
 cabir	257	PROPER_NOUN
 vilayətlərində	257	NOUN,OTHER	vilayət
@@ -13349,7 +13317,6 @@ flo	246	OTHER
 künc	246	NOUN,OTHER
 şahidlik	246	OTHER
 qanadlar	246	NOUN,OTHER	qanad
-mathrm	246	OTHER
 yumurtadan	246	NOUN,OTHER	yumurta
 animenin	246	OTHER
 ölkədir	245	OTHER
@@ -13602,7 +13569,6 @@ mayenin	241	NOUN,OTHER	maye
 şərəfini	241	NOUN,OTHER	şərəf
 vəsaitinin	241	NOUN,OTHER	vasitə
 alatoran	241	OTHER
-eekly	241	OTHER
 topographic	241	OTHER
 azur	241	OTHER
 dəstəkləsələr	241	VERB	dəstəkləmək
@@ -14386,7 +14352,6 @@ mərhəmət	225	NOUN,OTHER
 antologiyası	225	OTHER
 bükan	225	OTHER
 ıntervie	225	OTHER
-ilson	225	OTHER
 yığmasını	225	OTHER	yığmaq
 herodot	224	OTHER
 bələdçi	224	NOUN,OTHER
@@ -15331,7 +15296,6 @@ genişlənmiş	207	VERB	genişlənmək
 siyasətdən	207	NOUN,OTHER	siyasət
 ledi	207	OTHER
 elis	207	OTHER
-illiams	207	OTHER
 hekayəni	207	NOUN,OTHER	hekayə
 ifrazat	207	NOUN,OTHER
 mahnişan	207	OTHER
@@ -15371,7 +15335,6 @@ səhih	206	OTHER
 ınstagram	206	OTHER
 üzgüçülər	206	NOUN,OTHER	üzgüçü
 aleksandropol	205	OTHER
-encyclop	205	OTHER
 filmdən	205	NOUN,OTHER	film
 motivlər	205	OTHER
 çiçəklənmə	205	OTHER
@@ -15663,7 +15626,11 @@ raketin	201	OTHER
 silahlardan	201	NOUN,OTHER	silah
 yayımlanıb	201	OTHER
 tamaşada	201	NOUN,OTHER	tamaşa
-alker	201	OTHER
+https	200	OTHER
+pdf	200	OTHER
+doi	200	OTHER
+php	200	OTHER
+htm	200	OTHER
 xaqanlığının	200	OTHER
 kilsəsini	200	NOUN,OTHER	kilsə
 etnoqrafiyası	200	OTHER
@@ -15944,7 +15911,6 @@ icmasına	197	OTHER
 nazirlikləri	197	NOUN,OTHER	nazirlik
 sədarətə	197	OTHER
 nos	197	OTHER
-intervie	197	OTHER
 diaqnostikası	197	OTHER
 tennisçiləri	197	OTHER
 sürgünlərə	197	NOUN,OTHER	sürgün
@@ -16762,7 +16728,6 @@ irkutsk	185	OTHER
 dem	185	OTHER
 fəalları	185	NOUN,OTHER	fəal
 qarışqalar	185	NOUN,OTHER	qarışqa
-data-sort-value	185	OTHER
 irəvanın	184	OTHER
 nuhun	184	OTHER
 milyonu	184	OTHER
@@ -16847,7 +16812,6 @@ ave	184	OTHER
 mövsümünü	184	NOUN,OTHER	mövsüm
 üləma	184	NOUN,OTHER
 fotoşəkilləri	184	OTHER
-panoramio	184	OTHER
 çaqqal	184	NOUN,OTHER
 rəngini	184	NOUN,OTHER	rəng
 bilmədən	184	VERB	bilmək
@@ -16888,7 +16852,6 @@ vəftizçi	183	OTHER
 qoruyucusu	183	OTHER
 mer	183	OTHER
 səsləndirənlər	183	OTHER	səsləndirmək
-dcdcdc	183	OTHER
 filologiyanı	183	NOUN,OTHER	filologiya
 filologiyalar	183	NOUN,OTHER	filologiya
 düşərsən	183	VERB	düşmək
@@ -17544,7 +17507,6 @@ qorxaraq	175	VERB	qorxmaq
 meyvələrin	175	NOUN,OTHER	meyvə
 dərslərini	175	NOUN,OTHER	dərs
 yanmış	175	VERB	yanmaq
-border-style	175	OTHER
 vcc	175	OTHER
 öyrənirlər	174	VERB	öyrənmək
 frakiya	174	OTHER
@@ -18072,7 +18034,6 @@ düyün	168	NOUN,OTHER
 ua	168	OTHER
 mükafatlandırma	168	OTHER	mükafatlandırmaq
 doymamış	168	VERB	doymaq
-operatorname	168	OTHER
 alk	168	OTHER
 ımax	168	OTHER
 mübadiləsini	167	NOUN,OTHER	mübadilə
@@ -18277,7 +18238,6 @@ vilayətini	165	NOUN,OTHER	vilayət
 murovdağ	165	OTHER
 cinayətkarlıq	165	OTHER
 haşim	165	OTHER
-ilhelm	165	OTHER
 ayrılmaq	165	OTHER
 elçibəy	165	OTHER
 dd	165	OTHER
@@ -18323,7 +18283,6 @@ saatları	165	NOUN,OTHER	saat
 seçilərək	165	OTHER	seçilmək
 sıfıra	165	OTHER
 gr	165	OTHER
-shado	165	OTHER
 mamedov	165	OTHER
 sxem	164	OTHER
 sünnət	164	NOUN,OTHER
@@ -18798,7 +18757,6 @@ kvebek	159	OTHER
 ında	159	OTHER
 aparmalı	159	OTHER	aparmaq
 videoları	159	OTHER
-ithout	159	OTHER
 effektivliyini	159	OTHER
 qatran	159	NOUN,OTHER
 müştərilər	159	NOUN,OTHER	müştəri
@@ -19063,7 +19021,6 @@ komandorları	156	OTHER
 ıtaly	156	OTHER
 münsif	156	NOUN,OTHER
 kolleksiyalar	156	NOUN,OTHER	kolleksiya
-border-color	156	OTHER
 askın	156	OTHER
 avtonom	155	OTHER
 qarabağı	155	OTHER
@@ -19970,7 +19927,6 @@ kaya	147	OTHER
 buddanın	147	OTHER
 cənnətə	147	NOUN,OTHER	cənnət
 yanaşmaya	147	VERB	yanaşmaq
-olfgang	147	OTHER
 alimdir	147	OTHER
 əməliyyatda	147	NOUN,OTHER	əməliyyat
 qəzəbinə	147	NOUN,OTHER	qəzəb
@@ -20055,7 +20011,6 @@ hücumçusu	146	OTHER
 gözlərin	146	NOUN,OTHER	göz
 filmoqrafiyası	146	OTHER
 erkəklərdə	146	OTHER
-hich	146	OTHER
 mövzuların	145	NOUN,OTHER	mövzu
 sancaq	145	NOUN,VERB
 üdm-in	145	OTHER
@@ -20166,7 +20121,6 @@ kilsədən	145	NOUN,OTHER	kilsə
 bostan	145	NOUN,OTHER
 amerikadan	145	OTHER
 dissident	145	OTHER
-iley	145	OTHER
 yaqubov	145	OTHER
 endrü	145	OTHER
 ritorika	145	OTHER
@@ -21156,7 +21110,6 @@ səfirlər	136	NOUN,OTHER	səfir
 ərini	136	NOUN,OTHER	ər
 çıxışına	136	NOUN,OTHER	çıxış
 borusunun	136	NOUN,OTHER	boru
-glise	136	OTHER
 namnazik	136	ADJECTIVE	nazik
 qruplarını	135	NOUN,OTHER	qrup
 qəbilələr	135	NOUN,OTHER	qəbilə
@@ -21915,7 +21868,6 @@ siçanı	129	NOUN,OTHER	siçan
 üçlüyü	129	NOUN,OTHER	üçlük
 tanınırlar	129	OTHER	tanınmaq
 siyahıyaalınmasının	129	NOUN,OTHER	siyahıyaalınma
-orking	129	OTHER
 ayinləri	129	NOUN,OTHER	ayin
 yaşayarkən	129	VERB	yaşamaq
 açılmışdı	129	OTHER
@@ -22549,7 +22501,6 @@ oynamağı	125	OTHER	oynamaq
 bronxial	125	OTHER
 uşaqlardan	125	NOUN,OTHER	uşaq
 satışından	125	NOUN,OTHER	satış
-overvie	125	OTHER
 qalereyanın	125	OTHER
 kəlməsi	124	NOUN,OTHER	kəlmə
 siyahıyaalmaya	124	OTHER
@@ -22637,7 +22588,6 @@ piramidal	124	OTHER
 səmaya	124	NOUN,OTHER	səma
 partizanlar	124	OTHER
 mosfilm	124	OTHER
-riting	124	OTHER
 dərgisinin	124	NOUN,OTHER	dərgi
 dalğanın	124	NOUN,OTHER	dalğa
 sərçəkimilər	124	OTHER
@@ -23063,7 +23013,6 @@ oykonimi	121	OTHER
 yağlarına	121	NOUN,OTHER	yağ
 sarıdır	121	OTHER
 venom	121	OTHER
-teau	121	OTHER
 reis	121	OTHER
 ham	121	NOUN,OTHER	ha
 han	121	NOUN,OTHER	ha
@@ -23496,7 +23445,6 @@ abbaszadə	118	OTHER
 samur-dəvəçi	118	OTHER
 peruda	118	OTHER
 lars	118	OTHER
-arsza	118	OTHER
 təxəllüslər	118	NOUN,OTHER	təxəllüs
 mənaca	118	OTHER
 küpə	118	OTHER
@@ -24712,7 +24660,6 @@ kip	110	ADJECTIVE
 yiyələnir	110	VERB	yiyələnmək
 riskə	110	OTHER
 şişlər	110	NOUN,ADJECTIVE	şiş
-matthe	110	OTHER
 sürücülük	110	NOUN,OTHER
 antisemit	110	OTHER
 içəriyə	110	NOUN,OTHER	içəri
@@ -25426,7 +25373,6 @@ verilişin	106	NOUN,OTHER	veriliş
 yupik	106	OTHER
 phys	106	OTHER
 quzanlı	106	OTHER
-arfare	106	OTHER
 chem	106	OTHER
 andromed	106	OTHER
 alita	106	OTHER
@@ -25728,7 +25674,6 @@ natiqlik	104	OTHER
 notre-dame	104	OTHER
 audiovizual	104	OTHER
 emalatxana	104	NOUN,OTHER
-hois	104	OTHER
 yolladı	104	OTHER
 alacağı	104	OTHER	almaq
 ifaçılarının	104	NOUN,OTHER	ifaçı
@@ -27326,7 +27271,6 @@ arkada	97	OTHER
 konsol	97	OTHER
 üzgəci	97	NOUN,OTHER	üzgəc
 əkinlərində	97	NOUN,OTHER	əkin
-ealth	97	OTHER
 livingston	97	OTHER
 əsillidir	97	OTHER
 starkın	97	OTHER
@@ -27430,7 +27374,6 @@ təhminə	96	PROPER_NOUN
 lisans	96	OTHER
 monarxın	96	OTHER
 kunst	96	OTHER
-ayne	96	OTHER
 başsız	96	OTHER
 magistri	96	OTHER
 üzvünü	96	NOUN,OTHER	üzv
@@ -28407,7 +28350,6 @@ göyümtül	92	OTHER
 serialındakı	92	OTHER
 kapsul	92	OTHER
 muma	92	OTHER
-alking	92	OTHER
 possibl	92	OTHER
 dünyagörüşünü	91	NOUN,OTHER	dünyagörüşü
 çarizmin	91	OTHER
@@ -28540,7 +28482,6 @@ mixaylovna	91	OTHER
 şizuoka	91	OTHER
 folklorun	91	OTHER
 skeptik	91	OTHER
-boldsymbol	91	OTHER
 balerina	91	NOUN,OTHER
 qaynayan	91	VERB	qaynamaq
 deyl	91	OTHER
@@ -29041,7 +28982,6 @@ qabaqlayaraq	89	VERB	qabaqlamaq
 səməni	89	NOUN,OTHER
 sehri	89	NOUN,OTHER	sehr
 sınamaq	89	VERB
-ayback	89	OTHER
 genişləndirən	89	OTHER	genişləndirmək
 teslanın	89	OTHER
 qurumlara	89	NOUN,OTHER	qurum
@@ -29422,7 +29362,6 @@ melodiyaları	87	OTHER
 irəliləməsinə	87	OTHER	irəliləmək
 keşişin	87	NOUN,OTHER	keşiş
 ellipsvari	87	OTHER
-ithin	87	OTHER
 görmür	87	VERB	görmək
 turşusunu	87	NOUN,OTHER	turşu
 dilçilikdə	87	NOUN,OTHER	dilçilik
@@ -29486,7 +29425,6 @@ səlahiyyətini	87	NOUN,OTHER	səlahiyyət
 mühazirələri	87	NOUN,OTHER	mühazirə
 kurslarının	87	OTHER
 ziddiyyətlərin	87	NOUN,OTHER	ziddiyyət
-ilam	87	OTHER
 köklər	87	NOUN,OTHER	kök
 villi	87	OTHER
 yəhudinin	87	NOUN,OTHER	yəhudi
@@ -30024,7 +29962,6 @@ mk-nin	85	OTHER
 rekorda	85	OTHER
 zülmündən	85	NOUN,OTHER	zülm
 türkeş	85	OTHER
-ritings	85	OTHER
 əhsən	85	OTHER
 pamuk	85	OTHER
 örtüyündə	85	NOUN,OTHER	örtük
@@ -30150,7 +30087,6 @@ qaçqınlıq	84	OTHER
 coğrafiyaşünas	84	OTHER
 qurduqdan	84	OTHER	qurmaq
 yaşadıqlarını	84	OTHER	yaşamaq
-iener	84	OTHER
 norveçə	84	OTHER
 tədrisində	84	NOUN,OTHER	tədris
 məktəblilərin	84	NOUN,OTHER	məktəbli
@@ -30759,20 +30695,16 @@ sl	82	OTHER
 bürhanəddinin	82	OTHER
 boyama	82	NOUN,VERB	boya
 epizodunda	82	OTHER
-ldots	82	OTHER
 ındependence	82	OTHER
 vaşinqtondakı	82	OTHER
-iesbaden	82	OTHER
 ukraynalıların	82	NOUN,OTHER	ukraynalı
 mərc	82	NOUN,OTHER
 müq	82	OTHER
 simpoziumu	82	OTHER
 budaqlanan	82	OTHER
-orkshop	82	OTHER
 kali	82	OTHER
 virusa	82	NOUN,OTHER	virus
 skorsezenin	82	OTHER
-arrior	82	OTHER
 alkil	82	OTHER
 leydi	82	OTHER
 işıqsevən	82	OTHER
@@ -31054,7 +30986,6 @@ gəmilərində	81	NOUN,OTHER	gəmi
 yenilənmişdir	81	OTHER
 təzəkənd-i	81	OTHER
 körfəzindəki	81	OTHER
-riters	81	OTHER
 rollarına	81	OTHER
 siciliyalı	81	OTHER
 şüşəli	81	OTHER
@@ -31096,7 +31027,6 @@ fuji	81	OTHER
 kasacığı	81	OTHER
 hidroliz	81	OTHER
 desertləri	81	OTHER
-textdata	81	OTHER
 pilsudskinin	81	OTHER
 petrovskaya	81	OTHER
 place-names	81	OTHER
@@ -31930,7 +31860,6 @@ həyatlarının	78	NOUN,OTHER	həyat
 yezidin	78	OTHER
 radium	78	OTHER
 turac	78	NOUN,OTHER
-restling	78	OTHER
 bilmələri	78	OTHER
 mənimsəyir	78	VERB	mənimsəmək
 rəqslərinin	78	NOUN,OTHER	rəqs
@@ -32413,7 +32342,6 @@ makkabi	77	OTHER
 mühafəzəsi	77	OTHER
 los-ancelesdəki	77	OTHER
 arro	77	OTHER
-orlds	77	OTHER
 artaşat	77	OTHER
 obituary	77	OTHER
 porsche	77	OTHER
@@ -32560,7 +32488,6 @@ qurani-kərimin	76	OTHER
 minbaşı	76	OTHER
 konfransları	76	OTHER
 qəsəbəsidir	76	OTHER
-stica	76	OTHER
 hərəsində	76	OTHER
 jun	76	OTHER
 cümlələri	76	NOUN,OTHER	cümlə
@@ -33059,7 +32986,6 @@ ortodoksal	74	OTHER
 nazirə	74	NOUN,OTHER	nazir
 parlamentdən	74	OTHER
 məhkəmədən	74	NOUN,OTHER	məhkəmə
-font-size	74	OTHER
 səhvlərə	74	NOUN,OTHER	səhv
 qələbəsinin	74	NOUN,OTHER	qələbə
 dirəyi	74	NOUN,OTHER	dirək
@@ -33090,7 +33016,6 @@ slovaklar	74	OTHER
 qanunlarında	74	NOUN,OTHER	qanun
 qazanmışdılar	74	VERB	qazanmaq
 bakalavriat	74	OTHER
-orse	74	OTHER
 kredi	74	OTHER
 imzalar	74	NOUN,OTHER	imza
 moldaviya	74	OTHER
@@ -33319,7 +33244,6 @@ arkanzas	74	OTHER
 tal	74	OTHER
 ayısı	74	NOUN,OTHER	ayı
 hərəkətində	74	NOUN,OTHER	hərəkət
-img	74	OTHER
 həmyerlisi	74	OTHER
 qozlu	74	OTHER
 hesablayıcı	74	OTHER
@@ -33798,7 +33722,6 @@ konspirasiya	72	OTHER
 müdafiəçilər	72	NOUN,OTHER	müdafiəçi
 buraxılışından	72	NOUN,OTHER	buraxılış
 vilnüsdə	72	OTHER
-spaper	72	OTHER
 təsisçisidir	72	OTHER
 transplantasiya	72	OTHER
 coel	72	OTHER
@@ -34211,7 +34134,6 @@ antibiotik	71	OTHER
 sayılıb	71	OTHER
 cüt-cüt	71	OTHER
 barda	71	OTHER
-cdots	71	OTHER
 davranışların	71	NOUN,OTHER	davranış
 bilgəh	71	OTHER
 protestantları	71	OTHER
@@ -34368,7 +34290,6 @@ etdiklərindən	71	OTHER	etmək
 qozu	71	NOUN,OTHER	qoz
 darvazanın	71	NOUN,OTHER	darvaza
 saba	71	OTHER
-elcome	71	OTHER
 cəzaya	71	NOUN,OTHER	cəza
 təqlidi	71	OTHER
 çevrildikdən	71	OTHER	çevrilmək
@@ -34857,7 +34778,6 @@ məscidindən	69	NOUN,OTHER	məscid
 xronik	69	OTHER
 dikson	69	OTHER
 karbi	69	OTHER
-mcgra	69	OTHER
 əyləşən	69	VERB	əyləşmək
 arman	69	OTHER
 yurisdiksiyasına	69	OTHER
@@ -34865,7 +34785,6 @@ silahdar	69	OTHER
 hobbi	69	OTHER
 temuçin	69	OTHER
 baddi	69	OTHER
-arren	69	OTHER
 püşkü	69	NOUN,OTHER	püşk
 gupta	69	OTHER
 rozet	69	OTHER
@@ -35061,7 +34980,6 @@ mesenatları	69	OTHER
 xatırlayaraq	69	VERB	xatırlamaq
 götenin	69	OTHER
 düşmənlərindən	69	NOUN,OTHER	düşmən
-mathbb	69	OTHER
 nukleotid	69	OTHER
 substrat	69	OTHER
 funksiyalara	69	NOUN,OTHER	funksiya
@@ -35276,13 +35194,11 @@ tikililərə	68	NOUN,OTHER	tikili
 ətriyyat	68	OTHER
 qalacağı	68	OTHER	qalmaq
 mükafatdır	68	OTHER
-qquad	68	OTHER
 nəvəsinin	68	NOUN,OTHER	nəvə
 bre	68	OTHER
 yəhudilikdə	68	OTHER
 vermaxtın	68	OTHER
 avtomobilə	68	NOUN,OTHER	avtomobil
-entieth	68	OTHER
 sandığı	68	NOUN,OTHER	sanmaq
 həsənoğlunun	68	OTHER
 toksiki	68	OTHER
@@ -35503,7 +35419,6 @@ dağlaləsi	67	OTHER
 seçilməsinin	67	OTHER	seçilmək
 texnikumda	67	OTHER
 eyvanı	67	NOUN,OTHER	eyvan
-tomorro	67	OTHER
 ayağına	67	OTHER
 hamamda	67	NOUN,OTHER	hamam
 rusiyasında	67	OTHER
@@ -35943,7 +35858,6 @@ provaslav	66	OTHER
 yaxşılaşdıran	66	VERB	yaxşılaşdırmaq
 yazıq	66	NOUN,ADJECTIVE
 tətilləri	66	NOUN,OTHER	tətil
-rainbo	66	OTHER
 tikən	66	NOUN,VERB	tikmək
 şaiqin	66	OTHER
 fondda	66	OTHER
@@ -36237,11 +36151,9 @@ finalın	66	OTHER
 unsiya	66	OTHER
 qarışdırılmış	66	OTHER
 senzurası	66	OTHER
-oods	66	OTHER
 illüstrator	66	OTHER
 elat	66	OTHER
 gogh	66	OTHER
-egian	66	OTHER
 fanni	66	OTHER
 mclaren	66	OTHER
 əştərək	66	OTHER
@@ -36295,7 +36207,6 @@ faydalanaraq	65	OTHER	faydalanmaq
 olmamalı	65	VERB	olmaq
 törəyən	65	VERB	törəmək
 sfsr	65	OTHER
-background-color	65	OTHER
 birləşə	65	VERB	birləşmək
 təqdimetmə	65	OTHER
 ehtiyacın	65	NOUN,OTHER	ehtiyac
@@ -36498,7 +36409,6 @@ ornitoloji	65	OTHER
 bombardirləri	65	OTHER
 kley	65	OTHER
 binominal	65	OTHER
-shtml	65	OTHER
 memləri	65	OTHER
 renn	65	OTHER
 çərkəzlərin	65	NOUN,OTHER	çərkəz
@@ -37048,7 +36958,6 @@ yuqoslav	63	NOUN,OTHER
 təmsilçilik	63	NOUN,OTHER
 etdirildiyi	63	OTHER	etdirilmək
 üzvlüyə	63	NOUN,OTHER	üzvlük
-erner	63	OTHER
 nifrətini	63	NOUN,OTHER	nifrət
 cihazqayırma	63	OTHER
 kot	63	OTHER
@@ -37245,7 +37154,6 @@ kriptoqrafik	63	OTHER
 brenda	63	NOUN,OTHER	brend
 çeşidləri	63	NOUN,OTHER	çeşid
 məhdudlaşdırılır	63	OTHER
-issenschaften	63	OTHER
 baltika	63	OTHER
 striminq	63	OTHER
 igidliyin	63	NOUN,OTHER	igidlik
@@ -37781,7 +37689,6 @@ buraxılışını	62	NOUN,OTHER	buraxılış
 alkoqolizm	62	NOUN,OTHER
 malikanədə	62	OTHER
 köçmüşdülər	62	VERB	köçmək
-chessgames	62	OTHER
 nişanına	62	NOUN,OTHER	nişan
 şevçenkonun	62	OTHER
 qanadını	62	NOUN,OTHER	qanad
@@ -38113,7 +38020,6 @@ nimfa	61	OTHER
 urbino	61	OTHER
 məzrayə-i	61	OTHER
 xəmirdən	61	NOUN,OTHER	xəmir
-mhnt	61	OTHER
 kami	61	OTHER
 qalxım	61	VERB	qalxmaq
 nikahları	61	NOUN,OTHER	nikah
@@ -38377,7 +38283,6 @@ vinsentin	61	OTHER
 izləyiciləri	61	NOUN,OTHER	izləyici
 savaşın	61	NOUN,VERB	savaşmaq
 scream	61	OTHER
-allace	61	OTHER
 plc	61	OTHER
 kuins	61	OTHER
 tabut	61	NOUN,OTHER
@@ -38889,7 +38794,6 @@ gəlmələr	59	OTHER
 ədv	59	OTHER
 zoomorf	59	OTHER
 işlənirdi	59	OTHER
-ndez	59	OTHER
 eg	59	OTHER
 pinqvin	59	NOUN,OTHER
 yəhudilərlə	59	OTHER
@@ -39176,7 +39080,6 @@ yandırmış	59	VERB	yandırmaq
 əsaslandığını	59	OTHER	əsaslanmaq
 çakır	59	OTHER
 cuvarlı	59	OTHER
-ikimedia	59	OTHER
 bilsələr	59	VERB	bilmək
 xocalıya	59	OTHER
 götürmüşdülər	59	VERB	götürmək
@@ -39300,7 +39203,6 @@ maarifləndirilməsi	59	OTHER
 budin	59	OTHER
 anlamındadır	59	OTHER
 kuperin	59	OTHER
-unkno	59	OTHER
 qartalın	59	NOUN,OTHER	qartal
 favorit	59	OTHER
 sehrbazlar	59	NOUN,OTHER	sehrbaz
@@ -40099,7 +40001,6 @@ qazanda	57	NOUN,VERB	qazmaq
 antropomorf	57	OTHER
 əhədov	57	OTHER
 qor	57	NOUN,OTHER
-itan	57	OTHER
 brut	57	OTHER
 aşiqlər	57	OTHER
 əlican	57	OTHER
@@ -40124,7 +40025,6 @@ konyaya	57	OTHER
 şubat	57	OTHER
 sui-qəsddən	57	NOUN,OTHER	sui-qəsd
 yenilənən	57	OTHER
-isconsin	57	OTHER
 mühasibatlıq	57	OTHER
 çıxdıqları	57	VERB	çıxmaq
 dindarları	57	NOUN,OTHER	dindar
@@ -40429,7 +40329,6 @@ quyuya	56	NOUN,OTHER	quyu
 quyudan	56	NOUN,OTHER	quyu
 döyüşdür	56	OTHER
 boğmaq	56	VERB
-estminster	56	OTHER
 öyrədilirdi	56	OTHER
 rüsumlar	56	NOUN,OTHER	rüsum
 danışıqlarını	56	NOUN,OTHER	danışıq
@@ -40506,11 +40405,9 @@ getdikləri	56	VERB	getmək
 bəndə	56	NOUN,OTHER	bənd
 əmisioğlu	56	OTHER
 respondentlərin	56	OTHER
-illem	56	OTHER
 ölçülüdür	56	OTHER
 əzələlərdə	56	NOUN,OTHER	əzələ
 liflərin	56	OTHER
-ordpress	56	OTHER
 biznesinə	56	NOUN,OTHER	biznes
 hormonları	56	OTHER
 ovalığındadır	56	OTHER
@@ -40553,7 +40450,6 @@ konsepti	56	OTHER
 oğlandır	56	OTHER
 valentino	56	OTHER
 ofisdə	56	NOUN,OTHER	ofis
-ireless	56	OTHER
 medallarının	56	NOUN,OTHER	medal
 qapılı	56	OTHER
 tot	56	OTHER
@@ -41187,7 +41083,6 @@ sortlarının	55	OTHER
 bing	55	OTHER
 longman	55	OTHER
 nec	55	OTHER
-atson	55	OTHER
 ym	55	OTHER
 psj	55	OTHER
 çska	55	OTHER
@@ -42153,7 +42048,6 @@ söyləmişlər	53	VERB	söyləmək
 konsepsiyanı	53	OTHER
 mədrəsələrində	53	NOUN,OTHER	mədrəsə
 çəkinin	53	OTHER	çəkinmək
-hitney	53	OTHER
 bort	53	NOUN,OTHER
 seçimin	53	NOUN,OTHER	seçim
 tapmır	53	VERB	tapmaq
@@ -42278,7 +42172,6 @@ daralmış	53	OTHER
 kafedralına	53	OTHER
 maqik	53	OTHER
 sağrı	53	NOUN,OTHER
-rsssf	53	OTHER
 superliqasında	53	OTHER
 geyimlərinə	53	NOUN,OTHER	geyim
 robertsin	53	OTHER
@@ -42293,7 +42186,6 @@ abhay	53	OTHER
 kueda	53	OTHER
 tan	53	NOUN,OTHER	ta
 istəməsələr	53	VERB	istəmək
-notoc	52	OTHER
 axıdılır	52	OTHER
 presedent	52	OTHER
 qərarlarından	52	NOUN,OTHER	qərar
@@ -42993,7 +42885,6 @@ din-le-ben	52	OTHER
 torlardan	52	NOUN,OTHER	tor
 şərlər	52	NOUN,OTHER	şər
 göstəricisini	51	NOUN,OTHER	göstərici
-ired	51	OTHER
 faktik	51	OTHER
 odadavamlı	51	OTHER
 mülayim-isti	51	OTHER
@@ -43143,7 +43034,6 @@ mehrişah	51	OTHER
 bayraməli	51	OTHER
 monastırların	51	NOUN,OTHER	monastır
 alfonsonun	51	OTHER
-orkers	51	OTHER
 yanaşmağa	51	OTHER	yanaşmaq
 uzaqlaşan	51	VERB	uzaqlaşmaq
 durumunu	51	NOUN,OTHER	durum
@@ -43351,7 +43241,6 @@ lələklərin	51	NOUN,OTHER	lələk
 mavi-yaşıl	51	OTHER
 annales	51	OTHER
 seolitlər	51	OTHER
-mirz	51	OTHER
 körbi	51	OTHER
 telltale	51	OTHER
 babiş	51	OTHER
@@ -43681,7 +43570,6 @@ alaylarının	51	NOUN,OTHER	alay
 şəxsiyyətlərarası	51	OTHER
 almanax	51	OTHER
 panther	51	OTHER
-ildlife	51	OTHER
 qabıqlar	51	NOUN,OTHER	qabıq
 bratislavada	51	OTHER
 kamandan	51	NOUN,OTHER	kaman
@@ -43912,7 +43800,6 @@ yanvardakı	50	OTHER
 brokhauz	50	OTHER
 bilin	50	VERB	bilmək
 məfhum	50	NOUN,OTHER
-aspx	50	OTHER
 ehtiyacların	50	NOUN,OTHER	ehtiyac
 innovasiyaların	50	OTHER
 kassada	50	OTHER
@@ -44486,7 +44373,6 @@ gözlənilməyən	49	VERB	gözlənilmək
 cütdür	49	OTHER
 bazasıdır	49	OTHER
 mayakovskinin	49	OTHER
-nload	49	OTHER
 axuryan	49	OTHER
 postapokaliptik	49	OTHER
 prada	49	OTHER
@@ -44571,7 +44457,6 @@ qaynayır	49	VERB	qaynamaq
 mənsəbə	49	NOUN,OTHER	mənsəb
 heykəlciklər	49	OTHER
 qayçı	49	NOUN,OTHER
-ilight	49	OTHER
 zab	49	OTHER
 yaşandığı	49	OTHER
 salonikidə	49	OTHER
@@ -44980,7 +44865,6 @@ uğradıqdan	48	OTHER	uğramaq
 qatlarından	48	NOUN,OTHER	qat
 çalxanqala	48	OTHER
 quruculuğunda	48	OTHER
-itzerland	48	OTHER
 hüms	48	PROPER_NOUN
 şəhərlilər	48	OTHER
 ütt	48	OTHER
@@ -45289,7 +45173,6 @@ kolleksiyanı	48	NOUN,OTHER	kolleksiya
 qurbanlarından	48	NOUN,OTHER	qurban
 xəttli	48	OTHER
 boruşəkilli	48	OTHER
-arriors	48	OTHER
 məhvetmə	48	OTHER
 vəlidin	48	OTHER
 səfiyyə	48	OTHER
@@ -45770,7 +45653,6 @@ ivano-frankovsk	47	OTHER
 stirol	47	OTHER
 plantarum	47	OTHER
 şk	47	OTHER
-heeler	47	OTHER
 afd	47	OTHER
 kamenev	47	OTHER
 mirage	47	OTHER
@@ -46163,7 +46045,6 @@ tapançadan	47	NOUN,OTHER	tapança
 bennet	47	OTHER
 boydell	47	OTHER
 freskaların	47	OTHER
-estport	47	OTHER
 bualo	47	OTHER
 fasadların	47	OTHER
 səhihdir	47	OTHER
@@ -47015,7 +46896,6 @@ revaz	46	OTHER
 yüksəl	46	OTHER
 peptid	46	OTHER
 şirəsindən	46	NOUN,OTHER	şirə
-eug	46	OTHER
 leninçi	46	OTHER
 rastlamaq	46	OTHER
 oyuncu	46	OTHER
@@ -47512,7 +47392,6 @@ krallıqdakı	45	OTHER
 uğurunun	45	NOUN,OTHER	uğur
 qurbağanın	45	NOUN,OTHER	qurbağa
 haramı	45	OTHER
-issenschaft	45	OTHER
 x-ray	45	OTHER
 porşen	45	OTHER
 qonzales	45	OTHER
@@ -47540,7 +47419,6 @@ doktorantı	45	OTHER
 şəkillidir	45	OTHER
 ilbizlər	45	NOUN,OTHER	ilbiz
 krişnanın	45	OTHER
-hatsapp	45	OTHER
 istehlakçıları	45	NOUN,OTHER	istehlakçı
 nea	45	OTHER
 havarı	45	OTHER
@@ -47996,7 +47874,6 @@ l-vüzer	44	OTHER
 çəvərzəq	44	OTHER
 ambani	44	OTHER
 blackpink	44	OTHER
-kumata	44	OTHER
 çeqem	44	OTHER
 qamayun	44	OTHER
 mahala	44	OTHER
@@ -48454,7 +48331,6 @@ toxunduqda	44	OTHER	toxunmaq
 olt	44	OTHER
 həqiqiliyini	44	OTHER
 ağakişiyev	44	OTHER
-biblioth	44	OTHER
 təchizatına	44	NOUN,OTHER	təchizat
 nyuman	44	OTHER
 koi	44	OTHER
@@ -48897,7 +48773,6 @@ abzas	43	NOUN,OTHER
 atəşdən	43	NOUN,OTHER	atəş
 himayədarları	43	NOUN,OTHER	himayədar
 deportasiyasının	43	OTHER
-elfare	43	OTHER
 xəbərlərdə	43	NOUN,OTHER	xəbər
 yuvadan	43	NOUN,OTHER	yuva
 şeyn	43	OTHER
@@ -48917,7 +48792,6 @@ bek-vokal	43	OTHER
 deborah	43	OTHER
 boğazla	43	OTHER
 xalçaçılar	43	OTHER
-aterloo	43	OTHER
 ısmailov	43	OTHER
 krımtatar	43	OTHER
 bloqunda	43	OTHER
@@ -49261,7 +49135,6 @@ matçlarını	42	NOUN,OTHER	matç
 konvergent	42	OTHER
 naska	42	OTHER
 lövhələrinin	42	NOUN,OTHER	lövhə
-esley	42	OTHER
 südünün	42	NOUN,OTHER	süd
 alovlanma	42	OTHER
 bucağına	42	NOUN,OTHER	bucaq
@@ -49344,7 +49217,6 @@ versinlər	42	VERB	vermək
 naxışlarının	42	NOUN,OTHER	naxış
 günahkarları	42	NOUN,OTHER	günahkar
 kumanlar	42	OTHER
-hebre	42	OTHER
 materialına	42	OTHER
 yetkinlərdə	42	OTHER
 lüdviq-maksimilian	42	OTHER
@@ -50247,7 +50119,6 @@ görüldülər	41	OTHER
 çalışacaq	41	VERB	çalışmaq
 baxaq	41	VERB	baxmaq
 heel	41	OTHER
-glasgo	41	OTHER
 kənarlaşdırılıb	41	OTHER
 hitit	41	OTHER
 çuxurlar	41	NOUN,OTHER	çuxur
@@ -50450,7 +50321,6 @@ düyünlərinə	41	NOUN,OTHER	düyün
 hobbit	41	OTHER
 türbəni	41	NOUN,OTHER	türbə
 ifrazının	41	NOUN,OTHER	ifraz
-aters	41	OTHER
 fd	41	OTHER
 onurğanın	41	NOUN,OTHER	onurğa
 xunzax	41	OTHER
@@ -50930,7 +50800,6 @@ ocaqlı	41	OTHER
 fındıqçılıq	41	OTHER
 ərən	41	NOUN,OTHER
 alam	41	NOUN,VERB	almaq
-illis	41	OTHER
 kiyevdən	41	OTHER
 essesi	41	OTHER
 ıntelligent	41	OTHER
@@ -51042,7 +50911,6 @@ spp	41	OTHER
 zs	41	OTHER
 siqma	41	OTHER
 naturelle	41	OTHER
-ibr	41	OTHER
 zombie	41	OTHER
 rebut	41	OTHER
 akril	41	OTHER
@@ -51875,7 +51743,6 @@ fənərlər	39	OTHER
 sakinin	39	NOUN,OTHER	sakin
 saxlanıldığını	39	OTHER
 abidəsinə	39	NOUN,OTHER	abidə
-itness	39	OTHER
 komada	39	NOUN,OTHER	koma
 cəmlənmiş	39	OTHER
 ikonoqrafiya	39	OTHER
@@ -51920,7 +51787,6 @@ missiyalarda	39	OTHER
 zərərlidir	39	OTHER
 zərbələrinə	39	NOUN,OTHER	zərbə
 ammonyakın	39	OTHER
-previe	39	OTHER
 tanrılarından	39	NOUN,OTHER	tanrı
 uyğunsuzluqlar	39	OTHER
 paradiqma	39	OTHER
@@ -51978,7 +51844,6 @@ totalitarizm	39	OTHER
 vurandan	39	NOUN,OTHER	vurmaq
 qardaşıoğlu	39	OTHER
 rimini	39	OTHER
-edish	39	OTHER
 sıçrayışı	39	NOUN,OTHER	sıçrayış
 batareyalar	39	OTHER
 əzvay	39	NOUN,OTHER
@@ -52095,7 +51960,6 @@ kutilərin	39	OTHER
 pozaları	39	OTHER
 əyilən	39	VERB	əyilmək
 suvaqla	39	OTHER
-andte	39	OTHER
 açe	39	OTHER
 güzgüsündə	39	NOUN,OTHER	güzgü
 pro-liqası	39	OTHER
@@ -52614,7 +52478,6 @@ itt	39	OTHER
 azala	39	VERB	azalmaq
 maliyyələşməsi	39	OTHER
 lavanda	39	NOUN,OTHER	lava
-nict	39	OTHER
 gedişdə	39	NOUN,OTHER	gediş
 orucoğlu	39	OTHER
 maenchen-helfen	39	OTHER
@@ -53711,7 +53574,6 @@ liberalizmin	37	NOUN,OTHER	liberalizm
 aeroflot	37	OTHER
 siyasi-hüquqi	37	OTHER
 hasilinə	37	NOUN,OTHER	hasil
-ebster	37	OTHER
 alınmazsa	37	OTHER	alınmaq
 naqasakiyə	37	OTHER
 plagiat	37	OTHER
@@ -53860,7 +53722,6 @@ fərdlərdən	37	NOUN,OTHER	fərd
 sığınacaqlar	37	VERB	sığınmaq
 çərçivədən	37	NOUN,OTHER	çərçivə
 basdırılıb	37	OTHER
-aiting	37	OTHER
 dəyişməsidir	37	OTHER
 cütün	37	OTHER
 inversiya	37	OTHER
@@ -53963,7 +53824,6 @@ karxana	37	NOUN,OTHER
 babilistanda	37	OTHER
 ptolomeyin	37	OTHER
 çevrəsinin	37	NOUN,OTHER	çevrə
-researchgate	37	OTHER
 günümüze	37	OTHER
 öncülük	37	OTHER
 alınmağa	37	OTHER	alınmaq
@@ -54000,7 +53860,6 @@ gücləndirilmişdir	37	OTHER
 dol	37	VERB	dolmaq
 post-sovet	37	OTHER
 simbirsk	37	OTHER
-valign	37	OTHER
 neftə	37	NOUN,OTHER	neft
 volqa-don	37	OTHER
 verilənlərə	37	OTHER	verilmək
@@ -54299,7 +54158,6 @@ bütövdür	37	OTHER
 ev-muzeyində	37	OTHER
 romansı	37	OTHER
 kq-lıq	37	OTHER
-sparro	37	OTHER
 sg	37	OTHER
 xanə	37	OTHER
 vagif	37	OTHER
@@ -54545,7 +54403,6 @@ utopiya	37	OTHER
 takao	37	OTHER
 uşaqda	37	NOUN,OTHER	uşaq
 sizif	37	OTHER
-volution	37	OTHER
 şəhristanından	37	OTHER
 naibliyi	37	OTHER
 burana	37	NOUN,OTHER	burmaq
@@ -55532,7 +55389,6 @@ konfederasiyasına	36	OTHER
 gətirəcəyi	36	OTHER	gətirmək
 cie	36	OTHER
 fikirlərində	36	NOUN,OTHER	fikir
-xar	36	OTHER
 boğulması	36	OTHER
 yeqorov	36	OTHER
 piyi	36	NOUN,OTHER	piy
@@ -56488,7 +56344,6 @@ alpinistləri	35	OTHER
 divan-ı	35	OTHER
 gözəlçə	35	OTHER
 qidalanmanın	35	OTHER	qidalanmaq
-eekend	35	OTHER
 çoxkomponentli	35	OTHER
 prokurorluğa	35	OTHER
 biletlərin	35	NOUN,OTHER	bilet
@@ -56583,7 +56438,6 @@ erlangen	35	OTHER
 rayanın	35	OTHER
 pərtəvniyal	35	OTHER
 ınfobox	35	OTHER
-mapframe	35	OTHER
 nikolo	35	OTHER
 ploşkonun	35	OTHER
 stoffel	35	OTHER
@@ -56928,7 +56782,6 @@ xərclərlə	34	OTHER
 mustang	34	OTHER
 uzaqlıq	34	NOUN,OTHER
 pueblo	34	OTHER
-garc	34	OTHER
 metropolitenin	34	OTHER
 pozmadan	34	VERB	pozmaq
 sıxışdırmaq	34	VERB
@@ -57271,7 +57124,6 @@ hörümçəkləri	34	NOUN,OTHER	hörümçək
 timsahları	34	NOUN,OTHER	timsah
 üzgəcinin	34	NOUN,OTHER	üzgəc
 qanadlıdır	34	OTHER
-forall	34	OTHER
 səfikürd	34	OTHER
 fitch	34	OTHER
 kartlarının	34	OTHER
@@ -58281,7 +58133,6 @@ saqi	33	OTHER
 birisigün	33	OTHER
 kometanın	33	NOUN,OTHER	kometa
 salınmasının	33	OTHER
-krako	33	OTHER
 redaksiyaya	33	NOUN,OTHER	redaksiya
 qarşılığını	33	NOUN,OTHER	qarşılıq
 yatmağa	33	OTHER	yatmaq
@@ -58592,7 +58443,6 @@ vokallar	33	OTHER
 pazşəkilli	33	OTHER
 saçlarının	33	NOUN,OTHER	saç
 günbəzdən	33	NOUN,OTHER	günbəz
-indsor	33	OTHER
 kitti	33	OTHER
 petersen	33	OTHER
 ixtiralara	33	NOUN,OTHER	ixtira
@@ -59257,7 +59107,6 @@ qalisiyada	32	OTHER
 olunmaqda	32	OTHER	olunmaq
 məzhəbindən	32	NOUN,OTHER	məzhəb
 qınayan	32	VERB	qınamaq
-ehrmacht	32	OTHER
 təyyarəçilik	32	OTHER
 saxtalaşdırılması	32	OTHER
 urmiyə	32	OTHER
@@ -59442,7 +59291,6 @@ pasportların	32	NOUN,OTHER	pasport
 videotelefoniya	32	OTHER
 photoshop	32	OTHER
 rasselin	32	OTHER
-arcraft	32	OTHER
 favoritlərindən	32	OTHER
 tuğra	32	OTHER
 markup	32	OTHER
@@ -59982,7 +59830,6 @@ ağıllıdır	32	OTHER
 ayrılmışlar	32	OTHER	ayrılmaq
 stinger	32	OTHER
 heç-heçəyə	32	NOUN,OTHER	heç-heçə
-mozli	32	OTHER
 hf	32	OTHER
 dayanıqlılıq	32	OTHER
 elektronu	32	OTHER
@@ -59997,7 +59844,6 @@ himayədarlığı	32	OTHER
 müjdəsi	32	NOUN,OTHER	müjdə
 kubokundan	32	NOUN,OTHER	kubok
 oğurladığı	32	OTHER	oğurlamaq
-onderful	32	OTHER
 ueyd	32	OTHER
 qələbələrindən	32	NOUN,OTHER	qələbə
 xorla	32	OTHER
@@ -60311,7 +60157,6 @@ berman	32	OTHER
 dru	32	OTHER
 addımlığında	32	OTHER
 julien	32	OTHER
-barset	32	OTHER
 birmada	32	OTHER
 yokohamada	32	OTHER
 yakuza	32	OTHER
@@ -60424,7 +60269,6 @@ bauırjan	32	OTHER
 transdissiplinarlıq	32	OTHER
 koreya-da	32	OTHER
 dyagilev	32	OTHER
-alpole	32	OTHER
 urbani	32	OTHER
 l-endelüs	32	OTHER
 irlandı	32	NOUN,OTHER	irland
@@ -60635,7 +60479,6 @@ bildirdikdə	31	OTHER	bildirmək
 yoxluq	31	OTHER
 qazanılır	31	OTHER
 yerləşdirməklə	31	OTHER	yerləşdirmək
-icklung	31	OTHER
 populyarlaşmasına	31	OTHER
 hecaların	31	NOUN,OTHER	heca
 fənnin	31	NOUN,OTHER	fənn
@@ -60854,7 +60697,6 @@ yəhudilərindən	31	NOUN,OTHER	yəhudi
 atmışdılar	31	VERB	atmaq
 klubdur	31	OTHER
 dağıntıların	31	NOUN,OTHER	dağıntı
-eurone	31	OTHER
 nueva	31	OTHER
 işləsə	31	VERB	işləmək
 qayıdışından	31	NOUN,OTHER	qayıdış
@@ -61039,7 +60881,6 @@ pasadena	31	OTHER
 sadi	31	OTHER
 venaların	31	OTHER
 ınterpretation	31	OTHER
-mathcal	31	OTHER
 kombinasiyaları	31	OTHER
 dahiyanə	31	OTHER
 refining	31	OTHER
@@ -61258,7 +61099,6 @@ eposunda	31	OTHER
 balalıq	31	OTHER
 rj	31	OTHER
 flinn	31	OTHER
-illiamson	31	OTHER
 sindhi	31	OTHER
 orchidaceae	31	OTHER
 mixayloviçin	31	OTHER
@@ -61283,7 +61123,6 @@ ventura	31	OTHER
 morin	31	OTHER
 trekdən	31	OTHER
 arirang	31	OTHER
-sports-reference	31	OTHER
 buxtada	31	OTHER
 fides	31	OTHER
 megafon	31	OTHER
@@ -61765,7 +61604,6 @@ alacaqdı	31	VERB	almaq
 qarışıqlarının	31	OTHER
 yaxınlarından	31	OTHER
 spektrinə	31	OTHER
-cellpadding	31	OTHER
 bacarmayan	31	VERB	bacarmaq
 etiqadına	31	NOUN,OTHER	etiqad
 yönəlməsi	31	OTHER	yönəlmək
@@ -61802,7 +61640,6 @@ olardısa	31	OTHER
 savaşından	31	NOUN,OTHER	savaş
 həmfikirləri	31	OTHER
 müşavirəsi	31	NOUN,OTHER	müşavirə
-scarecro	31	OTHER
 durmağı	31	OTHER	durmaq
 həbsxanalara	31	NOUN,OTHER	həbsxana
 foyesində	31	OTHER
@@ -62036,7 +61873,6 @@ agon	31	OTHER
 yonulmuşdur	31	OTHER
 demonlar	31	OTHER
 rekordçusu	31	OTHER
-eapons	31	OTHER
 hüceyrədənkənar	31	OTHER
 bazarlarını	31	NOUN,OTHER	bazar
 ferenc	31	OTHER
@@ -62082,7 +61918,6 @@ nəqşibəndilik	31	OTHER
 grandes	31	OTHER
 öndərliyindəki	31	OTHER
 symbian	31	OTHER
-vertical-align	31	OTHER
 börton	31	OTHER
 alkmaar	31	OTHER
 mədrəs	31	OTHER
@@ -62182,7 +62017,6 @@ sənayeni	30	NOUN,OTHER	sənaye
 nöqteyi-nəzər	30	NOUN,OTHER
 eşitdikləri	30	VERB	eşitmək
 tem	30	OTHER
-eimar	30	OTHER
 yayımlamış	30	OTHER	yayımlamaq
 biy	30	OTHER
 veya	30	OTHER
@@ -62541,7 +62375,6 @@ həvəsləndirir	30	VERB	həvəsləndirmək
 sərgidən	30	NOUN,OTHER	sərgi
 livi	30	OTHER
 qeyri-müsəlmanların	30	OTHER
-anted	30	OTHER
 nuriyə	30	OTHER
 dəqiqəsi	30	NOUN,OTHER	dəqiqə
 hüznlə	30	OTHER
@@ -65892,7 +65725,6 @@ banker	29	OTHER
 firqəsinə	29	NOUN,OTHER	firqə
 içirdi	29	VERB	içmək
 sourcebook	29	OTHER
-ikisource	29	OTHER
 komandirinə	29	NOUN,OTHER	komandir
 majino	29	OTHER
 müstəmləkələrində	29	NOUN,OTHER	müstəmləkə
@@ -66003,7 +65835,6 @@ kimsən	29	OTHER
 bilmədiklərinə	29	OTHER	bilmək
 scorpions	29	OTHER
 hatton	29	OTHER
-vdots	29	OTHER
 fiqurlara	29	OTHER
 boruya	29	NOUN,OTHER	boru
 cuno	29	OTHER
@@ -66278,7 +66109,6 @@ karlis	29	OTHER
 barron	29	OTHER
 rouland	29	OTHER
 çapda	29	OTHER
-icked	29	OTHER
 orldcat	29	OTHER
 şinn	29	OTHER
 qru	29	OTHER
@@ -66948,7 +66778,6 @@ solistləri	29	OTHER
 sankt-peterburqdan	29	OTHER
 iudaizmdə	29	OTHER
 yeraltında	29	OTHER
-countdo	29	OTHER
 etn	29	OTHER
 susur	29	VERB	susmaq
 bayandurlar	29	OTHER
@@ -67003,7 +66832,6 @@ göstərilmədən	29	OTHER
 olumuşdur	29	OTHER
 vağzalından	29	NOUN,OTHER	vağzal
 yeyərkən	29	VERB	yemək
-eaver	29	OTHER
 saxlandığını	29	OTHER	saxlanmaq
 nüzhət	29	OTHER
 tobb	29	OTHER
@@ -67262,7 +67090,6 @@ mutantları	29	OTHER
 psychoanalysis	29	OTHER
 venzdey	29	OTHER
 investisiyası	29	OTHER
-caff	29	OTHER
 maqnetonun	29	OTHER
 şriyyatı	29	OTHER
 tosa	29	OTHER
@@ -76980,7 +76807,6 @@ populyasiyaya	27	OTHER
 qaqanın	27	OTHER
 keçirin	27	VERB	keçirmək
 inansaq	27	VERB	inanmaq
-olves	27	OTHER
 oratağ	27	OTHER
 hidroqrafiyası	27	OTHER
 kartofu	27	NOUN,OTHER	kartof
@@ -77125,7 +76951,6 @@ josh	27	OTHER
 fövziyyə	27	PROPER_NOUN
 chamberlin	27	OTHER
 officiel	27	OTHER
-urst	27	OTHER
 angelman	27	OTHER
 brendlərinin	27	OTHER
 motivin	27	OTHER
@@ -77485,7 +77310,6 @@ deportasiyasına	27	OTHER
 qiyamçıları	27	OTHER
 qaçqınlarına	27	NOUN,OTHER	qaçqın
 ladislav	27	OTHER
-poup	27	OTHER
 zubir	27	OTHER
 yozulur	27	OTHER
 ostanlarının	27	NOUN,OTHER	ostan
@@ -77545,7 +77369,6 @@ formalaşdırılmasını	27	OTHER
 dükanların	27	NOUN,OTHER	dükan
 seqmentlər	27	OTHER
 playa	27	OTHER
-aterfall	27	OTHER
 freqat	27	OTHER
 massivindən	27	OTHER
 ödənildi	27	OTHER
@@ -77983,7 +77806,6 @@ annotasiya	27	OTHER
 sobolev	27	OTHER
 uyğunlaşdırılaraq	27	OTHER
 muxtarlı	27	OTHER
-irtschaft	27	OTHER
 dönməyən	27	VERB	dönmək
 dəliyinə	27	NOUN,OTHER	dəlik
 düşülməsinə	27	OTHER
@@ -78017,7 +77839,6 @@ harutyunyan	27	OTHER
 silindir	27	OTHER
 vundtun	27	OTHER
 funksiyasında	27	NOUN,OTHER	funksiya
-sortable	27	OTHER
 jumo	27	OTHER
 mühafazasında	27	OTHER
 orsk	27	OTHER
@@ -80978,7 +80799,6 @@ börküyarıq	26	OTHER
 rəva	26	ADJECTIVE
 yanaşmasında	26	OTHER	yanaşmaq
 açmaqda	26	OTHER	açmaq
-isdom	26	OTHER
 ekspedisiyasından	26	OTHER
 strategiyalarına	26	NOUN,OTHER	strategiya
 püskürmənin	26	OTHER
@@ -81555,7 +81375,6 @@ minimumunun	26	OTHER
 nell	26	OTHER
 çerenkov	26	OTHER
 teri	26	OTHER
-rard	26	OTHER
 spermophilus	26	OTHER
 kule	26	OTHER
 bozdan	26	NOUN,OTHER	boz
@@ -81571,7 +81390,6 @@ parsial	26	OTHER
 praktikumu	26	OTHER
 yevangelik	26	OTHER
 bion	26	OTHER
-ebpage	26	OTHER
 uducu	26	OTHER
 censen	26	OTHER
 elsa	26	OTHER
@@ -81584,7 +81402,6 @@ qeyri-polyar	26	OTHER
 infeksiyalarının	26	NOUN,OTHER	infeksiya
 ema	26	OTHER
 avtostop	26	OTHER
-ellesley	26	OTHER
 jahrbuch	26	OTHER
 vanuatunun	26	OTHER
 enrico	26	OTHER
@@ -81618,7 +81435,6 @@ kərtənkələciyi	26	OTHER
 okada	26	OTHER
 bşbpi	26	OTHER
 meshuggah	26	OTHER
-dfrac	26	OTHER
 rasulov	26	OTHER
 majidzade	26	OTHER
 qalxımının	26	OTHER
@@ -82143,7 +81959,6 @@ mk-ya	26	OTHER
 smerç	26	OTHER
 qalxış	26	OTHER
 kərimovanın	26	OTHER
-alsh	26	OTHER
 mesenatlar	26	OTHER
 brifinq	26	OTHER
 anti-tank	26	OTHER
@@ -82176,8 +81991,6 @@ hit-paradda	26	OTHER
 limuzin	26	OTHER
 konsertlərdən	26	NOUN,OTHER	konsert
 mirəsədulla	26	OTHER
-iston	26	OTHER
-eisenho	26	OTHER
 kulübü	26	OTHER
 jenya	26	OTHER
 namazına	26	NOUN,OTHER	namaz
@@ -82630,7 +82443,6 @@ quldurlardan	26	NOUN,OTHER	quldur
 qaraçaqay	26	OTHER
 dodmor	26	OTHER
 nisbətlərini	26	OTHER
-skiego	26	OTHER
 kəbirin	26	OTHER
 düzülüşlü	26	OTHER
 alkiviad	26	OTHER
@@ -82732,7 +82544,6 @@ ochoa	26	OTHER
 toulon	26	OTHER
 köküyumru	26	OTHER
 barrozu	26	OTHER
-rdoba	26	OTHER
 slavyan-rus	26	OTHER
 hauser	26	OTHER
 katalog	26	OTHER
@@ -82743,7 +82554,6 @@ moma	26	OTHER
 matsumura	26	OTHER
 daşıyıcının	26	NOUN,OTHER	daşıyıcı
 punksiya	26	OTHER
-orst	26	OTHER
 şem	26	OTHER
 vronski	26	OTHER
 yoo	26	OTHER
@@ -82790,12 +82600,10 @@ hela	26	OTHER
 ostrobotniya	26	OTHER
 fırtınaquşu	26	OTHER
 satsuma	26	OTHER
-elfth	26	OTHER
 manolova	26	OTHER
 tenella	26	OTHER
 ulmanis	26	OTHER
 rhacochelifer	26	OTHER
-dimitrijevi	26	OTHER
 ratchet	26	OTHER
 sapirin	26	OTHER
 cimahi	26	OTHER
@@ -85536,7 +85344,6 @@ kubu	25	OTHER
 hünəri	25	NOUN,OTHER	hünər
 nitqlə	25	OTHER
 məzarüstü	25	OTHER
-efefef	25	OTHER
 qəzetlərini	25	NOUN,OTHER	qəzet
 aparatından	25	OTHER
 səlcuqluları	25	OTHER
@@ -85627,7 +85434,6 @@ güllələyərək	25	VERB	güllələmək
 əhalisində	25	NOUN,OTHER	əhl
 naviqator	25	OTHER
 agm	25	OTHER
-globalsecurity	25	OTHER
 radara	25	OTHER
 ağırlığının	25	NOUN,OTHER	ağırlıq
 qurtarmışdı	25	VERB	qurtarmaq
@@ -86075,7 +85881,6 @@ aşpa-nın	25	OTHER
 kd	25	OTHER
 daşda	25	NOUN,OTHER	daş
 kodlanmış	25	OTHER
-issenschaftliche	25	OTHER
 səhralaşmanın	25	OTHER
 mülkiyyətçi	25	OTHER
 tutmalıdır	25	OTHER	tutmaq
@@ -86115,7 +85920,6 @@ navahı	25	OTHER
 distribütorları	25	OTHER
 yaxınlaşırlar	25	VERB	yaxınlaşmaq
 mayklı	25	OTHER
-almart	25	OTHER
 kötüyünün	25	NOUN,OTHER	kötük
 özünəinam	25	OTHER
 dukak	25	OTHER
@@ -86142,7 +85946,6 @@ imtahanın	25	NOUN,OTHER	imtahan
 tələbatlar	25	NOUN,OTHER	tələbat
 çətinləşirdi	25	OTHER
 nasizmə	25	NOUN,OTHER	nasizm
-ilkinson	25	OTHER
 ss-in	25	OTHER
 alaverdi	25	OTHER
 livius	25	OTHER
@@ -86163,7 +85966,6 @@ liland	25	OTHER
 işemiya	25	OTHER
 sitokinlər	25	OTHER
 mikroavtobus	25	OTHER
-eapon	25	OTHER
 inqliş	25	OTHER
 doğulurlar	25	VERB	doğulmaq
 avr	25	OTHER
@@ -86307,7 +86109,6 @@ nevisin	25	OTHER
 kotaku	25	OTHER
 ricky	25	OTHER
 dorsi	25	OTHER
-alther	25	OTHER
 rusinlərin	25	OTHER
 əs-subki	25	OTHER
 smash	25	OTHER
@@ -86335,7 +86136,6 @@ yesaya	25	OTHER
 xumbu	25	OTHER
 mfn	25	OTHER
 polski	25	OTHER
-acken	25	OTHER
 fondanın	25	OTHER
 nascar	25	OTHER
 serkan	25	OTHER
@@ -90063,7 +89863,6 @@ bürcəli	24	OTHER
 süleymaninin	24	OTHER
 balayan	24	OTHER
 zelandiyalı	24	OTHER
-eeknd	24	OTHER
 bidzina	24	OTHER
 ene	24	OTHER
 borcia	24	OTHER
@@ -90584,7 +90383,6 @@ muzdluların	24	NOUN,OTHER	muzdlu
 korpuslar	24	NOUN,OTHER	korpus
 altını	24	NOUN,OTHER	alt
 gitarası	24	OTHER
-eiss	24	OTHER
 səsləyirdi	24	VERB	səsləmək
 çarəsizlik	24	NOUN,OTHER
 sevgilisindən	24	NOUN,OTHER	sevgili
@@ -90594,7 +90392,6 @@ fizuli	24	OTHER
 bv	24	OTHER
 montserrat	24	OTHER
 yb	24	OTHER
-olfram	24	OTHER
 reniumun	24	OTHER
 çökdürmə	24	OTHER
 elementlərində	24	OTHER
@@ -90864,7 +90661,6 @@ qəzalara	24	NOUN,OTHER	qəza
 sinaqoqa	24	NOUN,OTHER	sinaqoq
 yürgen	24	OTHER
 dərci	24	OTHER
-olff	24	OTHER
 hoch	24	OTHER
 təqaüdləri	24	NOUN,OTHER	təqaüd
 vundt	24	OTHER
@@ -91092,7 +90888,6 @@ masai	24	OTHER
 paradoksunun	24	OTHER
 irqun	24	OTHER
 naumova	24	OTHER
-restlemania	24	OTHER
 dıce	24	OTHER
 usaqinin	24	OTHER
 miçiru	24	OTHER
@@ -91482,7 +91277,6 @@ nazaret	24	OTHER
 dirilmiş	24	VERB	dirilmək
 xristos	24	OTHER
 vince	24	OTHER
-illin	24	OTHER
 həmrəyliyinin	24	NOUN,OTHER	həmrəylik
 razılaşmaların	24	OTHER
 yöndən	24	NOUN,OTHER	yön
@@ -92106,7 +91900,6 @@ medalyonların	24	OTHER
 həndəsəsinin	24	NOUN,OTHER	həndəsə
 kəsişmədə	24	OTHER
 cərəyandır	24	OTHER
-fecture	24	OTHER
 xm	24	OTHER
 lazerin	24	OTHER
 vels	24	OTHER
@@ -92142,7 +91935,6 @@ səfirliklərində	24	NOUN,OTHER	səfirlik
 meriyasının	24	OTHER
 naughty	24	OTHER
 moulin	24	OTHER
-ering	24	OTHER
 rae	24	OTHER
 salonunu	24	OTHER
 melvil	24	OTHER
@@ -92424,7 +92216,6 @@ sürtkülərin	24	NOUN,OTHER	sürtkü
 qaziantepdə	24	OTHER
 efirinin	24	OTHER
 xromosomunun	24	OTHER
-leqslant	24	OTHER
 qarqoyllar	24	OTHER
 raderin	24	OTHER
 hənəfilərin	24	OTHER
@@ -96906,7 +96697,6 @@ pune	23	OTHER
 geyinmişdi	23	VERB	geyinmək
 dinlərlə	23	OTHER
 kataloniyada	23	OTHER
-inston	23	OTHER
 şəcərəsinin	23	NOUN,OTHER	şəcərə
 gülçülük	23	OTHER
 sib	23	OTHER
@@ -96942,7 +96732,6 @@ ett	23	OTHER
 monographs	23	OTHER
 lccn	23	OTHER
 xüsusu	23	NOUN,OTHER	xüsus
-braunsch	23	OTHER
 nazilə	23	OTHER
 mustafayevə	23	OTHER
 sokolova	23	OTHER
@@ -97182,7 +96971,6 @@ hüceyrələrindəki	23	OTHER
 camisi	23	OTHER
 qidalanırdılar	23	VERB	qidalanmaq
 coldplay	23	OTHER
-hiskey	23	OTHER
 ıntercultural	23	OTHER
 qvardiyaçı	23	OTHER
 fərdiliyi	23	OTHER
@@ -97278,7 +97066,6 @@ kirpilər	23	NOUN,OTHER	kirpi
 gum	23	OTHER
 psixo	23	OTHER
 qırıqlığı	23	OTHER
-sorro	23	OTHER
 rodni	23	OTHER
 harmon	23	OTHER
 etdirilməlidir	23	OTHER	etdirilmək
@@ -97338,7 +97125,6 @@ davul	23	NOUN,OTHER
 məcnuna	23	OTHER
 brunelleskinin	23	OTHER
 kvattroçento	23	OTHER
-displaystyle	23	OTHER
 iqnats	23	OTHER
 bıçaqlanaraq	23	OTHER
 transgenderlik	23	OTHER
@@ -101799,7 +101585,6 @@ dayanıqsız	22	OTHER
 müddətlərdə	22	NOUN,OTHER	müddət
 formalaşdırma	22	OTHER	formalaşdırmaq
 österreich	22	OTHER
-cellspacing	22	OTHER
 samitdən	22	NOUN,OTHER	samit
 diaqramda	22	OTHER
 qorxaqlıq	22	NOUN,OTHER
@@ -102138,7 +101923,6 @@ məşqlərin	22	NOUN,OTHER	məşq
 cnc	22	OTHER
 iosifovna	22	OTHER
 rəsmilərindən	22	OTHER
-alski	22	OTHER
 qayınatasının	22	NOUN,OTHER	qayınata
 beyindən	22	NOUN,OTHER	beyin
 qaraqulaq	22	OTHER
@@ -102307,7 +102091,6 @@ benzinlərinin	22	NOUN,OTHER	benzin
 törədilməsinə	22	OTHER
 villiams	22	OTHER
 ideologiyalarına	22	NOUN,OTHER	ideologiya
-spapers	22	OTHER
 yəşəm	22	OTHER
 məsuliyyətlərini	22	NOUN,OTHER	məsuliyyət
 bleu	22	OTHER
@@ -102546,7 +102329,6 @@ borb	22	OTHER
 quqqenheym	22	OTHER
 killiqan	22	OTHER
 sürülməsinin	22	OTHER
-chainsa	22	OTHER
 bmc	22	OTHER
 qarrett	22	OTHER
 mini-albomlar	22	OTHER
@@ -102583,10 +102365,8 @@ messor	22	OTHER
 kubo	22	OTHER
 davidova	22	OTHER
 vrah	22	OTHER
-cccccc	22	OTHER
 priştinada	22	OTHER
 açeh	22	OTHER
-indon	22	OTHER
 screenx	22	OTHER
 qaudiya	22	OTHER
 dresnok	22	OTHER
@@ -103456,7 +103236,6 @@ dağıdıldığı	22	OTHER
 muxas	22	OTHER
 satqınlıq	22	OTHER
 təftişi	22	NOUN,OTHER	təftiş
-altz	22	OTHER
 hümbətovun	22	OTHER
 icmalda	22	NOUN,OTHER	icmal
 yazanda	22	VERB	yazmaq
@@ -103783,7 +103562,6 @@ stimulyasiya	22	OTHER
 diodları	22	OTHER
 teubner	22	OTHER
 qurudub	22	VERB	qurutmaq
-tter	22	OTHER
 fürst	22	OTHER
 savada	22	OTHER
 xəmirə	22	NOUN,OTHER	xəmir
@@ -103861,7 +103639,6 @@ uzaqlaşa	22	VERB	uzaqlaşmaq
 nefelin	22	OTHER
 hüceyrələrdir	22	OTHER
 tısbağaların	22	NOUN,OTHER	tısbağa
-barincrement	22	OTHER
 odile	22	OTHER
 klass	22	OTHER
 səbətinin	22	NOUN,OTHER	səbət
@@ -109422,7 +109199,6 @@ amitabha	21	OTHER
 nemtsovun	21	OTHER
 noitamina	21	OTHER
 nitroplus	21	OTHER
-otimes	21	OTHER
 locales	21	OTHER
 pranayama	21	OTHER
 elədə	21	OTHER
@@ -109458,7 +109234,6 @@ dermatitin	21	OTHER
 geely	21	OTHER
 jeks	21	OTHER
 generalidad	21	OTHER
-kovi	21	OTHER
 clank	21	OTHER
 saegheh	21	OTHER
 hohensollern	21	OTHER
@@ -110248,7 +110023,6 @@ obadan	21	NOUN,OTHER	oba
 şübhələnirdilər	21	OTHER
 rima	21	OTHER
 senna	21	OTHER
-nloadable	21	OTHER
 pyotru	21	OTHER
 qayalıqda	21	OTHER
 məhəbbətinin	21	NOUN,OTHER	məhəbbət
@@ -110934,13 +110708,11 @@ xəzləri	21	NOUN,OTHER	xəz
 püruzlar	21	OTHER
 tatum	21	OTHER
 praktikalar	21	OTHER
-eighted	21	OTHER
 əl-məbsut	21	OTHER
 colonia	21	OTHER
 cunior	21	OTHER
 fərqləndirilə	21	OTHER
 siyasətlərə	21	NOUN,OTHER	siyasət
-rgen	21	OTHER
 foley	21	OTHER
 balinakimilər	21	OTHER
 qapaqlar	21	NOUN,OTHER	qapaq
@@ -111051,7 +110823,6 @@ motorsport	21	OTHER
 skarsqard	21	OTHER
 leysi	21	OTHER
 sancaqlığı	21	OTHER
-zsef	21	OTHER
 leyxtenberqlilər	21	OTHER
 spar	21	OTHER
 çennai	21	OTHER
@@ -111103,7 +110874,6 @@ anthemis	21	OTHER
 kraudfandinq	21	OTHER
 mixailo	21	OTHER
 dərvişoğlu	21	OTHER
-teamvie	21	OTHER
 fahrünnisə	21	OTHER
 phylloscopus	21	OTHER
 concu	21	OTHER
@@ -115238,7 +115008,6 @@ sertifikatlaşdırılması	20	OTHER
 kasetlər	20	OTHER
 tələffüzdə	20	NOUN,OTHER	tələffüz
 etikaya	20	NOUN,OTHER	etika
-mathfrak	20	OTHER
 qazilərin	20	NOUN,OTHER	qazi
 hökmündə	20	NOUN,OTHER	hökm
 əlac	20	OTHER
@@ -115997,7 +115766,6 @@ qazanmalı	20	OTHER	qazanmaq
 kahinlərə	20	NOUN,OTHER	kahin
 mühakimənin	20	NOUN,OTHER	mühakimə
 oblivion	20	OTHER
-joaqu	20	OTHER
 endilər	20	VERB	enmək
 sdk	20	OTHER
 hərəkatlarda	20	NOUN,OTHER	hərəkat
@@ -116253,7 +116021,6 @@ thierry	20	OTHER
 bamiyan	20	OTHER
 naveslərdə	20	OTHER
 lojistik	20	OTHER
-elsh	20	OTHER
 peta	20	OTHER
 sirenlər	20	OTHER
 sormacı	20	OTHER
@@ -116393,7 +116160,6 @@ kalulu	20	OTHER
 bokovski	20	OTHER
 asensio	20	OTHER
 iqbo	20	OTHER
-inzer	20	OTHER
 serbska	20	OTHER
 vmin	20	OTHER
 aşındırma	20	OTHER
@@ -121652,7 +121418,6 @@ yaşımtıl	19	OTHER
 güllələrin	19	NOUN,OTHER	güllə
 emissiyasını	19	OTHER
 uo	19	OTHER
-cgi-bin	19	OTHER
 varlamov	19	OTHER
 steynbekin	19	OTHER
 korqanov	19	OTHER
@@ -121733,7 +121498,6 @@ kodiak	19	OTHER
 illinoysda	19	OTHER
 gustavo	19	OTHER
 batımı	19	NOUN,OTHER	batı
-montr	19	OTHER
 miduey	19	OTHER
 dəyişdirməsinə	19	OTHER	dəyişdirmək
 artuş	19	OTHER
@@ -121950,7 +121714,6 @@ magistraturaya	19	OTHER
 bülletenlər	19	OTHER
 cədvəllə	19	OTHER
 yerləşdirildiyini	19	OTHER
-erpoint	19	OTHER
 dönsə	19	VERB	dönmək
 filankəs	19	OTHER
 öyrənilirdi	19	OTHER
@@ -121969,7 +121732,6 @@ yerləşdirilməlidir	19	OTHER
 filmlərdir	19	OTHER
 paltarına	19	NOUN,OTHER	paltar
 markalarından	19	OTHER
-nchez	19	OTHER
 səlimbəyov	19	OTHER
 alanları	19	OTHER	almaq
 özəllik	19	NOUN,OTHER
@@ -122087,7 +121849,6 @@ hüquq-müdafiə	19	OTHER
 təqiblərlə	19	OTHER
 təqibçi	19	OTHER
 qaçışa	19	NOUN,OTHER	qaçış
-itsch	19	OTHER
 pide	19	OTHER
 fotoqrafiyanı	19	NOUN,OTHER	fotoqrafiya
 şkalalar	19	OTHER
@@ -122274,7 +122035,6 @@ mahallesi	19	OTHER
 konstitusiyadan	19	NOUN,OTHER	konstitusiya
 mərhələsindəcə	19	OTHER
 dieter	19	OTHER
-einheim	19	OTHER
 tetrahedron	19	OTHER
 akhundov	19	OTHER
 əmtəəşünaslığı	19	OTHER
@@ -122292,10 +122052,8 @@ mumiyası	19	OTHER
 b-e	19	OTHER
 urumçidə	19	OTHER
 kələntəri	19	OTHER
-ngel	19	OTHER
 cinayətkarlarla	19	OTHER
 husi	19	NOUN,ADJECTIVE
-beyonc	19	OTHER
 arsi	19	OTHER
 ethel	19	OTHER
 desti	19	OTHER
@@ -122366,7 +122124,6 @@ ferox	19	OTHER
 qani	19	OTHER
 təbəqat	19	OTHER
 vasile	19	OTHER
-cfrac	19	OTHER
 böyükmiqyaslı	19	OTHER
 iltihaba	19	NOUN,OTHER	iltihab
 boum-boum	19	OTHER
@@ -122386,12 +122143,10 @@ sapropel	19	OTHER
 zaqrebə	19	OTHER
 ykp	19	OTHER
 bibliothek	19	OTHER
-onderland	19	OTHER
 soçinin	19	OTHER
 yakobinçilər	19	OTHER
 submədəniyyət	19	OTHER
 rpk	19	OTHER
-ncia	19	OTHER
 iohannı	19	OTHER
 bautista	19	OTHER
 polylepis	19	OTHER
@@ -122411,13 +122166,11 @@ damon	19	OTHER
 aimer	19	OTHER
 dieu	19	OTHER
 traxeyanın	19	OTHER
-olfe	19	OTHER
 pda	19	OTHER
 əl-cabir	19	OTHER
 cabrera	19	OTHER
 dendrobium	19	OTHER
 kanyonda	19	OTHER
-itcher	19	OTHER
 meqapiksel	19	OTHER
 medusa	19	OTHER
 nureyev	19	OTHER
@@ -122509,7 +122262,6 @@ manqasını	19	NOUN,OTHER	manqa
 borosunun	19	OTHER
 bukit	19	OTHER
 minato	19	OTHER
-asaki	19	OTHER
 veddell	19	OTHER
 dizayneridir	19	OTHER
 krka	19	OTHER
@@ -122567,7 +122319,6 @@ kalush	19	OTHER
 qurney	19	OTHER
 sequro	19	OTHER
 kleofontun	19	OTHER
-orkflo	19	OTHER
 smoler	19	OTHER
 heyrovski	19	OTHER
 ebird	19	OTHER
@@ -122601,7 +122352,6 @@ tatları	19	OTHER
 nus	19	OTHER
 zəifliklərini	19	NOUN,OTHER	zəiflik
 ravilərin	19	OTHER
-ayl	19	OTHER
 millətlərlə	19	OTHER
 qanuniliyinə	19	OTHER
 türkməncə	19	OTHER
@@ -122879,7 +122629,6 @@ etnogenez	19	OTHER
 nəbibəyli	19	OTHER
 ekologiyaya	19	NOUN,OTHER	ekologiya
 qəbulediciləri	19	OTHER
-inchester	19	OTHER
 televizora	19	NOUN,OTHER	televizor
 peyğəmbərliyin	19	NOUN,OTHER	peyğəmbərlik
 məqamdır	19	OTHER
@@ -124020,7 +123769,6 @@ emanuele	19	OTHER
 təsdiqləyirlər	19	OTHER	təsdiqləmək
 benedetti	19	OTHER
 seiner	19	OTHER
-artcyclopedia	19	OTHER
 fenrir	19	OTHER
 kontrastlı	19	OTHER
 saçından	19	NOUN,OTHER	saç
@@ -124501,7 +124249,6 @@ sapkovskinin	19	OTHER
 hanında	19	OTHER
 arauka	19	OTHER
 kastellan	19	OTHER
-veszpr	19	OTHER
 indəllah	19	OTHER
 everse	19	OTHER
 hanyang	19	OTHER
@@ -129336,7 +129083,6 @@ mitç	18	OTHER
 yurisdiksiyasının	18	OTHER
 avtoidman	18	OTHER
 zəmanətlər	18	NOUN,OTHER	zəmanət
-println	18	OTHER
 hipotezinin	18	NOUN,OTHER	hipotez
 zend	18	OTHER
 qadağadan	18	OTHER
@@ -129701,7 +129447,6 @@ svinq	18	OTHER
 dük	18	OTHER
 xidmətçinin	18	OTHER
 dn	18	OTHER
-eiten	18	OTHER
 köçürülməli	18	OTHER
 ardıcıllığıdır	18	OTHER
 pozanlar	18	NOUN,OTHER	pozmaq
@@ -129827,7 +129572,6 @@ mübadilələri	18	NOUN,OTHER	mübadilə
 əsnaf	18	OTHER
 sürünü	18	NOUN,OTHER	sürü
 bəylərbəyinin	18	OTHER
-scre	18	OTHER
 kalon	18	OTHER
 yıxıb	18	VERB	yıxmaq
 espoo	18	OTHER
@@ -129984,7 +129728,6 @@ yarımfinallarda	18	NOUN,OTHER	yarımfinal
 lbf	18	OTHER
 tabutda	18	NOUN,OTHER	tabut
 həvəskarlarına	18	NOUN,OTHER	həvəskar
-general-mayorlar	18	OTHER
 britanya	18	OTHER
 başlayın	18	VERB	başlamaq
 tülay	18	OTHER
@@ -130271,7 +130014,6 @@ canlanan	18	OTHER
 lövhələrə	18	NOUN,OTHER	lövhə
 rustamov	18	OTHER
 filtrdən	18	OTHER
-nobelprize	18	OTHER
 silah-sursatı	18	OTHER
 meklenburq-strelitz	18	OTHER
 iqtisadçının	18	NOUN,OTHER	iqtisadçı
@@ -130586,7 +130328,6 @@ darğalı	18	OTHER
 kürdkəndi	18	OTHER
 sof	18	OTHER
 payot	18	OTHER
-zass	18	OTHER
 monomerləri	18	OTHER
 kürdüstana	18	OTHER
 rieur	18	OTHER
@@ -130673,7 +130414,6 @@ yığıncaqların	18	NOUN,OTHER	yığıncaq
 kav	18	OTHER
 edilmirlər	18	OTHER	edilmək
 törəmələrinə	18	OTHER
-gyptischen	18	OTHER
 frazer	18	OTHER
 sənətlərə	18	NOUN,OTHER	sənət
 mahaçqaladan	18	OTHER
@@ -130739,7 +130479,6 @@ hüceyrəsinə	18	NOUN,OTHER	hüceyrə
 lisenziyalaşdırılmış	18	OTHER
 ftor	18	OTHER
 bandaları	18	OTHER
-douard	18	OTHER
 tıs-tıs	18	OTHER
 iquana	18	OTHER
 satir	18	OTHER
@@ -130823,7 +130562,6 @@ hertsen	18	OTHER
 peçuylu	18	OTHER
 mülki-hərbi	18	OTHER
 akkol	18	OTHER
-magyarorsz	18	OTHER
 dodd	18	OTHER
 moyun	18	OTHER
 əşas	18	OTHER
@@ -130832,7 +130570,6 @@ palatalarının	18	NOUN,OTHER	palata
 kerimov	18	OTHER
 markt	18	OTHER
 bağdasaryan	18	OTHER
-egung	18	OTHER
 önçə	18	OTHER
 sher	18	OTHER
 zadəganlarla	18	OTHER
@@ -130843,7 +130580,6 @@ eurocopter	18	OTHER
 romeronun	18	OTHER
 redaksiyasından	18	NOUN,OTHER	redaksiya
 gettonun	18	OTHER
-antiquit	18	OTHER
 jolio-küri	18	OTHER
 yohansen	18	OTHER
 akerfeldt	18	OTHER
@@ -135904,7 +135640,6 @@ ciddilik	17	OTHER
 prosedurlardan	17	OTHER
 tədqiqindən	17	OTHER
 anlaşılmasında	17	OTHER
-bibcode	17	OTHER
 qoysun	17	VERB	qoymaq
 şüalanmanı	17	OTHER
 nəzəriyyələrlə	17	OTHER
@@ -136230,7 +135965,6 @@ nümayəndəyə	17	NOUN,OTHER	nümayəndə
 məskunlaşmamış	17	VERB	məskunlaşmaq
 orqanlarıdır	17	OTHER
 byukenen	17	OTHER
-atching	17	OTHER
 axtarışdan	17	NOUN,OTHER	axtarış
 patentdə	17	OTHER
 yazısıdır	17	OTHER
@@ -136521,7 +136255,6 @@ razılaşsa	17	VERB	razılaşmaq
 holci	17	OTHER
 qabıllı	17	OTHER
 günaz	17	OTHER
-dzyrzec	17	OTHER
 təkmilləşdirmələri	17	OTHER
 qurulu	17	OTHER
 zhong	17	OTHER
@@ -136810,7 +136543,6 @@ linqvistlər	17	OTHER
 proteini	17	OTHER
 akkadca	17	OTHER
 adlandırmaqla	17	OTHER	adlandırmaq
-societ	17	OTHER
 eller	17	OTHER
 psixotik	17	OTHER
 qidalanmır	17	VERB	qidalanmaq
@@ -137263,7 +136995,6 @@ kril	17	OTHER
 səpilmiş	17	OTHER
 kiosk	17	OTHER
 leydendə	17	OTHER
-orship	17	OTHER
 xaf	17	OTHER
 uşaqlarında	17	NOUN,OTHER	uşaq
 şükrullah	17	OTHER
@@ -137319,7 +137050,6 @@ aidin	17	OTHER
 şambor	17	OTHER
 dizaynlarından	17	OTHER
 batis	17	OTHER
-bigr	17	OTHER
 regionlardakı	17	OTHER
 sorel	17	OTHER
 dobrolyubov	17	OTHER
@@ -137453,7 +137183,6 @@ dekorasiyasında	17	OTHER
 arakəsmənin	17	NOUN,OTHER	arakəsmə
 törənir	17	OTHER
 reseptə	17	OTHER
-aiian	17	OTHER
 müdri	17	OTHER
 matçlarına	17	NOUN,OTHER	matç
 tahirqızı	17	OTHER
@@ -137506,7 +137235,6 @@ savo	17	OTHER
 superliqada	17	OTHER
 furan	17	OTHER
 lla	17	OTHER
-ndor	17	OTHER
 məruzəsinə	17	NOUN,OTHER	məruzə
 yılmazer	17	OTHER
 stereotiplərin	17	NOUN,OTHER	stereotip
@@ -137659,7 +137387,6 @@ bartolo	17	OTHER
 özlülüklü	17	OTHER
 geylərin	17	NOUN,OTHER	gey
 dondan	17	NOUN,OTHER	don
-ilkins	17	OTHER
 əczacıbaşı	17	OTHER
 somerhalder	17	OTHER
 məşuqələrindən	17	NOUN,OTHER	məşuqə
@@ -137689,7 +137416,6 @@ samurlar	17	NOUN,OTHER	samur
 opsionlar	17	OTHER
 edrian	17	OTHER
 annabel	17	OTHER
-dscf	17	OTHER
 projekt	17	OTHER
 hölle	17	OTHER
 skota	17	OTHER
@@ -137740,7 +137466,6 @@ maoist	17	OTHER
 varqasın	17	OTHER
 puf	17	OTHER
 nomu	17	OTHER
-slidesho	17	OTHER
 başqazılığına	17	OTHER
 zaqrebdəki	17	OTHER
 morav	17	OTHER
@@ -137763,7 +137488,6 @@ nibblz	17	OTHER
 baek	17	OTHER
 sen-pol	17	OTHER
 veston	17	OTHER
-akening	17	OTHER
 başak	17	OTHER
 gertrud	17	OTHER
 liki	17	OTHER
@@ -137789,7 +137513,6 @@ eristavı	17	OTHER
 kinder	17	OTHER
 şuri	17	OTHER
 bellman	17	OTHER
-vmatrix	17	OTHER
 tlgate	17	OTHER
 rorayma	17	OTHER
 hajduk	17	OTHER
@@ -138139,7 +137862,6 @@ ankaranı	17	OTHER
 cəbrdə	17	NOUN,OTHER	cəbr
 yaratdıqda	17	OTHER	yaratmaq
 ifratkeçiricilik	17	OTHER
-adron	17	OTHER
 görüntülü	17	OTHER
 mübarizələrin	17	NOUN,OTHER	mübarizə
 ölçmələrinə	17	OTHER
@@ -138343,7 +138065,6 @@ inqilablarının	17	NOUN,OTHER	inqilab
 fox-da	17	OTHER
 nepela	17	OTHER
 culs	17	OTHER
-aterk	17	OTHER
 ahn	17	OTHER
 saim	17	OTHER
 amillə	17	OTHER
@@ -139083,7 +138804,6 @@ göstərənlərə	17	OTHER	göstərmək
 ixtilafların	17	NOUN,OTHER	ixtilaf
 neko	17	OTHER
 pişiklərlə	17	OTHER
-narodo	17	OTHER
 nəfəsədək	17	OTHER
 məryəmlə	17	OTHER
 gülnisə	17	OTHER
@@ -139334,7 +139054,6 @@ basılır	17	OTHER
 puranalar	17	OTHER
 kartda	17	OTHER
 dial-up	17	OTHER
-nloaded	17	OTHER
 yaxalanan	17	OTHER
 dağçı	17	OTHER
 cırılmış	17	OTHER
@@ -139676,7 +139395,6 @@ modelləşdirilmişdir	17	OTHER
 darlinq	17	OTHER
 yaratdıqlarına	17	OTHER	yaratmaq
 addımla	17	VERB	addımlamaq
-echat	17	OTHER
 propedevtikası	17	OTHER
 xocanı	17	OTHER
 ikonu	17	OTHER
@@ -140018,7 +139736,6 @@ svl	17	OTHER
 bakirədən	17	NOUN,OTHER	bakirə
 həştərxanilər	17	OTHER
 roçesterin	17	OTHER
-skyscraperpage	17	OTHER
 treylerində	17	OTHER
 panteranın	17	OTHER
 dzie	17	OTHER
@@ -140058,7 +139775,6 @@ triestina	17	OTHER
 minecraft	17	OTHER
 qorni	17	OTHER
 qoto	17	OTHER
-ichita	17	OTHER
 fuente	17	OTHER
 keniyadakı	17	OTHER
 hsv	17	OTHER
@@ -140104,7 +139820,6 @@ bogutskaya	17	OTHER
 ango	17	OTHER
 qarlıqa	17	OTHER
 cylindraspis	17	OTHER
-ologique	17	OTHER
 simonyi	17	OTHER
 opsionun	17	OTHER
 evanxelista	17	OTHER
@@ -146247,7 +145962,6 @@ cili	16	OTHER
 masonların	16	OTHER
 yarmarkanın	16	OTHER
 mehti	16	OTHER
-illard	16	OTHER
 qısakürək	16	OTHER
 nikodim	16	OTHER
 abasquliyev	16	OTHER
@@ -147390,7 +147104,6 @@ tərəkəmələrin	16	OTHER
 reklamçılıq	16	OTHER
 dostlaşmışdır	16	VERB	dostlaşmaq
 şəbüstərinin	16	OTHER
-estinghouse	16	OTHER
 impulslu	16	OTHER
 yaşayacağını	16	OTHER	yaşamaq
 dərvişə	16	NOUN,OTHER	dərviş
@@ -147437,7 +147150,6 @@ analara	16	NOUN,OTHER	ana
 gecikdirilməsi	16	OTHER
 dişilərinin	16	NOUN,OTHER	dişi
 qısalmış	16	OTHER
-arning	16	OTHER
 divanxananın	16	OTHER
 koaqulyasiya	16	OTHER
 qasıməli	16	OTHER
@@ -147692,7 +147404,6 @@ vulture	16	OTHER
 infradəstəsi	16	OTHER
 istiqamətdir	16	OTHER
 bizonların	16	OTHER
-footballdatabase	16	OTHER
 coppa	16	OTHER
 oymağında	16	OTHER
 hidronimlər	16	OTHER
@@ -147907,7 +147618,6 @@ kafedralıdır	16	OTHER
 plasdarm	16	OTHER
 görmürdülər	16	VERB	görmək
 mitt	16	OTHER
-ikileaks	16	OTHER
 taxtabitisi	16	OTHER
 kış	16	OTHER
 leach	16	OTHER
@@ -148008,7 +147718,6 @@ tanker-muzeyi	16	OTHER
 jarqonu	16	OTHER
 ych	16	OTHER
 hornblend	16	OTHER
-ilderness	16	OTHER
 əsəs	16	OTHER
 antiseptiklər	16	OTHER
 mançuriya	16	OTHER
@@ -148930,7 +148639,6 @@ sərhədidir	16	OTHER
 prezidentlərindən	16	NOUN,OTHER	prezident
 fermalarında	16	NOUN,OTHER	ferma
 gecikmişdir	16	VERB	gecikmək
-bartholome	16	OTHER
 naharda	16	NOUN,OTHER	nahar
 yucca	16	OTHER
 pivənin	16	NOUN,OTHER	pivə
@@ -150486,9 +150194,7 @@ kəşfiyyat-diversiya	16	OTHER
 konturlu	16	OTHER
 nave	16	OTHER
 nömrələrə	16	NOUN,OTHER	nömrə
-irth	16	OTHER
 konsolun	16	OTHER
-cimeti	16	OTHER
 pfizer	16	OTHER
 prorektorudur	16	OTHER
 qurtulmağı	16	OTHER	qurtulmaq
@@ -150665,7 +150371,6 @@ bacını	16	NOUN,OTHER	bacı
 cakkinonun	16	OTHER
 hatayın	16	OTHER
 lebo	16	OTHER
-harlo	16	OTHER
 pfeffer	16	OTHER
 navsikaya	16	OTHER
 uilli	16	OTHER
@@ -150764,7 +150469,6 @@ exynos	16	OTHER
 əks-fay	16	OTHER
 immunosupressiv	16	OTHER
 populyasiyanı	16	OTHER
-asopis	16	OTHER
 slovensk	16	OTHER
 mizuno	16	OTHER
 layt	16	OTHER
@@ -150892,7 +150596,6 @@ tseng	16	OTHER
 vesli	16	OTHER
 dqp-ı	16	OTHER
 dehistanının	16	OTHER
-orkspace	16	OTHER
 merleau-ponty	16	OTHER
 ambriç	16	OTHER
 riddere	16	OTHER
@@ -157946,8 +157649,6 @@ suran	15	OTHER
 pələngə	15	NOUN,OTHER	pələng
 siluetini	15	OTHER
 reallaşacaq	15	OTHER
-embley	15	OTHER
-orthy	15	OTHER
 bilsək	15	VERB	bilmək
 zindanına	15	NOUN,OTHER	zindan
 tənə	15	NOUN,OTHER	tən
@@ -158051,7 +157752,6 @@ uli	15	OTHER
 yuventusa	15	OTHER
 rekordun	15	OTHER
 pais	15	OTHER
-national-football-teams	15	OTHER
 tropiklər	15	OTHER
 hidrokimyəvi	15	OTHER
 tərəddüdlər	15	NOUN,OTHER	tərəddüd
@@ -158461,7 +158161,6 @@ almaszadənin	15	OTHER
 israfilova	15	OTHER
 tələsmədən	15	VERB	tələsmək
 uoll	15	OTHER
-aldorf	15	OTHER
 ingiltərəsində	15	OTHER
 istədiyimi	15	OTHER	istəmək
 frunzenin	15	OTHER
@@ -158798,7 +158497,6 @@ abreviaturu	15	OTHER
 cemiyeti	15	OTHER
 peker	15	OTHER
 spr	15	OTHER
-arded	15	OTHER
 vurğulamışdılar	15	VERB	vurğulamaq
 qarışıqlıqda	15	NOUN,OTHER	qarışıqlıq
 türkeşin	15	OTHER
@@ -158832,7 +158530,6 @@ sianoz	15	OTHER
 transpirasiya	15	OTHER
 nepallı	15	OTHER
 mininin	15	OTHER	min
-hatever	15	OTHER
 bartolini	15	OTHER
 ağrılardan	15	NOUN,OTHER	ağrı
 bərkimə	15	OTHER
@@ -158848,7 +158545,6 @@ liszt	15	OTHER
 karfagendə	15	OTHER
 hakimiyətə	15	OTHER
 cəmiyətinin	15	OTHER
-oodbridge	15	OTHER
 kaşqari	15	OTHER
 turanşah	15	OTHER
 xaçşəkilli	15	OTHER
@@ -159232,7 +158928,6 @@ sistine	15	OTHER
 hau	15	OTHER
 ölkələridir	15	OTHER
 karneqi	15	OTHER
-ttir	15	OTHER
 snayperin	15	OTHER
 ilhamlandırdı	15	OTHER
 hesioda	15	OTHER
@@ -159243,9 +158938,6 @@ agios	15	OTHER
 danışığını	15	NOUN,OTHER	danışıq
 sae	15	OTHER
 müalicələrin	15	NOUN,OTHER	müalicə
-biggr	15	OTHER
-biggl	15	OTHER
-bigl	15	OTHER
 qoyulmaqla	15	OTHER	qoyulmaq
 annette	15	OTHER
 əsaslandırırdılar	15	VERB	əsaslandırmaq
@@ -159348,7 +159040,6 @@ qapıçısıdır	15	OTHER
 hartın	15	OTHER
 qəlsəmələri	15	NOUN,OTHER	qəlsəmə
 canina	15	OTHER
-aterhouse	15	OTHER
 leptospiroz	15	OTHER
 təbərzin	15	OTHER
 topalhəsənli	15	OTHER
@@ -159421,7 +159112,6 @@ həftəsonları	15	NOUN,OTHER	həftəsonu
 hacıhəsən	15	OTHER
 görüşməsini	15	OTHER	görüşmək
 irəliləməsindən	15	OTHER	irəliləmək
-ellcome	15	OTHER
 finkel	15	OTHER
 caber	15	OTHER
 kaşin	15	OTHER
@@ -159787,7 +159477,6 @@ kulijev	15	OTHER
 qaytarılma	15	OTHER
 əşnas	15	OTHER
 ımplementation	15	OTHER
-imming	15	OTHER
 draco	15	OTHER
 qıdalanır	15	OTHER
 klerin	15	OTHER
@@ -165507,7 +165196,6 @@ ritminə	14	OTHER
 qazağı	14	OTHER
 arifmetika	14	OTHER
 qalton	14	OTHER
-printf	14	OTHER
 kəşfçisi	14	OTHER
 sekresiyasını	14	OTHER
 xaricindədir	14	OTHER
@@ -166481,7 +166169,6 @@ boyse	14	OTHER
 olacağının	14	OTHER	olmaq
 virciniyadan	14	OTHER
 nişanlarında	14	NOUN,OTHER	nişan
-yoming	14	OTHER
 atollu	14	OTHER
 knidli	14	OTHER
 tamaşaçılarla	14	OTHER
@@ -166508,7 +166195,6 @@ uçurtma	14	OTHER
 torbaları	14	NOUN,OTHER	torba
 dönməsinin	14	OTHER	dönmək
 torrens	14	OTHER
-inds	14	OTHER
 tipo	14	OTHER
 boşaltdı	14	VERB	boşaltmaq
 almanaxlarında	14	OTHER
@@ -166618,7 +166304,6 @@ vayanq	14	OTHER
 jaya	14	OTHER
 tehraninin	14	OTHER
 sıs	14	OTHER
-oodro	14	OTHER
 tuğrası	14	OTHER
 təxəllüslərlə	14	OTHER
 contes	14	OTHER
@@ -166968,7 +166653,6 @@ antioxiyada	14	OTHER
 naharı	14	NOUN,OTHER	nahar
 nominasiyalarına	14	OTHER
 dəyişim	14	VERB	dəyişmək
-atanabe	14	OTHER
 ferminin	14	OTHER
 lio	14	OTHER
 aqarunovun	14	OTHER
@@ -167027,7 +166711,6 @@ goldstein	14	OTHER
 imin	14	OTHER
 şahmatçıların	14	NOUN,OTHER	şahmatçı
 yök	14	OTHER
-nner	14	OTHER
 davamlığını	14	OTHER
 intizamına	14	NOUN,OTHER	intizam
 rastgəlmə	14	OTHER
@@ -167157,7 +166840,6 @@ vasitəsində	14	NOUN,OTHER	vasitə
 yerləşdikdə	14	OTHER	yerləşmək
 vukan	14	OTHER
 bathory	14	OTHER
-zquez	14	OTHER
 munzir	14	OTHER
 scorpion	14	OTHER
 toyotanın	14	OTHER
@@ -167183,7 +166865,6 @@ iprit	14	OTHER
 təmasın	14	NOUN,OTHER	təmas
 buonarroti	14	OTHER
 bullz	14	OTHER
-oody	14	OTHER
 zena	14	OTHER
 butanı	14	NOUN,OTHER	buta
 açılışları	14	NOUN,OTHER	açılış
@@ -167526,7 +167207,6 @@ saq	14	OTHER
 göksəl	14	OTHER
 kirəmitli	14	OTHER
 ıdı	14	OTHER
-gypten	14	OTHER
 beyza	14	OTHER
 dersu	14	OTHER
 akon	14	OTHER
@@ -167820,7 +167500,6 @@ firn	14	OTHER
 parides	14	OTHER
 bdsi	14	OTHER
 zincirlikuyu	14	OTHER
-areness	14	OTHER
 hedviq	14	OTHER
 rizzo	14	OTHER
 linkolnşir	14	OTHER
@@ -167984,7 +167663,6 @@ ekaterina	14	OTHER
 benzil	14	OTHER
 bundes	14	OTHER
 nka	14	OTHER
-zium	14	OTHER
 ambrolauri	14	OTHER
 tədil	14	OTHER
 qrimoald	14	OTHER
@@ -168043,7 +167721,6 @@ andraşın	14	OTHER
 bloklanır	14	OTHER
 openaı-nin	14	OTHER
 abdülham	14	OTHER
-rodn	14	OTHER
 vyenna	14	OTHER
 myurdal	14	OTHER
 sızdıq	14	VERB	sızmaq
@@ -168120,7 +167797,6 @@ inzinati	14	OTHER
 busbek	14	OTHER
 abdugafurov	14	OTHER
 yoakim	14	OTHER
-ional	14	OTHER
 stoyka	14	OTHER
 jivkoviç	14	OTHER
 şepsi	14	OTHER
@@ -168214,7 +167890,6 @@ naftifin	14	OTHER
 qonqadze	14	OTHER
 pateva	14	OTHER
 agrius	14	OTHER
-jovanovi	14	OTHER
 lomako	14	OTHER
 ravisindən	14	OTHER
 mizantropiyanın	14	OTHER
@@ -169420,7 +169095,6 @@ təminatla	14	OTHER
 rəqəmsallaşdırılmış	14	OTHER
 sağçıların	14	NOUN,OTHER	sağçı
 ıtalie	14	OTHER
-gypte	14	OTHER
 russland	14	OTHER
 bonapartlar	14	OTHER
 dükanın	14	NOUN,OTHER	dükan
@@ -169537,7 +169211,6 @@ ilkinin	14	NOUN,OTHER	ilk
 kutiyev	14	OTHER
 stajçı	14	OTHER
 stoll	14	OTHER
-perov	14	OTHER
 əsgərlikdə	14	OTHER
 cəbiyevin	14	OTHER
 zənnimcə	14	OTHER
@@ -170075,7 +169748,6 @@ arabalardan	14	NOUN,OTHER	araba
 qaçaqmalçılığın	14	NOUN,OTHER	qaçaqmalçılıq
 sitayişin	14	OTHER
 rücu	14	OTHER
-diterran	14	OTHER
 vladimirski	14	OTHER
 amip	14	OTHER
 savant	14	OTHER
@@ -170344,7 +170016,6 @@ hierro	14	OTHER
 qoruyucular	14	NOUN,OTHER	qoruyucu
 fiqurla	14	OTHER
 uvs	14	OTHER
-nytimes	14	OTHER
 ımpala	14	OTHER
 şimura	14	OTHER
 dinçer	14	OTHER
@@ -171013,7 +170684,6 @@ metropolitano	14	OTHER
 tako	14	OTHER
 syd	14	OTHER
 kofaktorlar	14	OTHER
-aley	14	OTHER
 avadanlıqlarda	14	NOUN,OTHER	avadanlıq
 tiki	14	OTHER
 strukturundakı	14	OTHER
@@ -171032,7 +170702,6 @@ xərclərdə	14	NOUN,OTHER	xərc
 endirirlər	14	VERB	endirmək
 amöbü	14	OTHER
 çöküntütoplanmanın	14	OTHER
-eezer	14	OTHER
 convolvulus	14	OTHER
 dauninq-strit	14	OTHER
 mezofit	14	OTHER
@@ -171226,7 +170895,6 @@ roadrunner	14	OTHER
 stellan	14	OTHER
 islambəy	14	OTHER
 yarımqitəsi	14	OTHER
-infobox	14	OTHER
 vikernes	14	OTHER
 marcellinus	14	OTHER
 kilt	14	OTHER
@@ -171295,7 +170963,6 @@ konqlomeratları	14	OTHER
 fosforlaşma	14	OTHER
 ysl	14	OTHER
 redoks	14	OTHER
-inkle	14	OTHER
 istat	14	OTHER
 jupaniyasının	14	OTHER
 caterpillar	14	OTHER
@@ -171330,7 +170997,6 @@ qədriyə	14	OTHER
 sitkomu	14	OTHER
 ezri	14	OTHER
 gölməçəsi	14	NOUN,OTHER	gölməçə
-diteur	14	OTHER
 kanoniklər	14	OTHER
 bualonun	14	OTHER
 videooyunlarından	14	OTHER
@@ -171417,7 +171083,6 @@ tempe	14	OTHER
 bliznyuk	14	OTHER
 siloso	14	OTHER
 təmsilçələrindən	14	OTHER
-asted	14	OTHER
 dothan	14	OTHER
 helikopterdir	14	OTHER
 lintel	14	OTHER
@@ -177160,7 +176825,6 @@ tensinq	13	OTHER
 restoranını	13	NOUN,OTHER	restoran
 fade	13	OTHER
 avedon	13	OTHER
-illie	13	OTHER
 anaplı	13	OTHER
 aznavur	13	OTHER
 noryeqa	13	OTHER
@@ -177951,7 +177615,6 @@ qucaratın	13	OTHER
 yumağa	13	NOUN,OTHER	yumaq
 kliplə	13	OTHER
 əl-ərəbiyyə	13	OTHER
-schles	13	OTHER
 doğru-düzgün	13	OTHER
 göstərilməmiş	13	OTHER
 həyəcanlandıran	13	OTHER
@@ -178320,7 +177983,6 @@ durma	13	VERB	durmaq
 məscidül-əqsa	13	OTHER
 farsı	13	NOUN,OTHER	fars
 səf	13	OTHER
-onders	13	OTHER
 vücudunun	13	NOUN,OTHER	vücud
 maneədir	13	OTHER
 ən-nisaburi	13	OTHER
@@ -178350,7 +178012,6 @@ tramvayları	13	OTHER
 yetkinləşir	13	OTHER
 saylıdır	13	OTHER
 asdılar	13	VERB	asmaq
-hitehead	13	OTHER
 möhkəmləndirirdi	13	OTHER	möhkəmləndirmək
 təəssüratların	13	NOUN,OTHER	təəssürat
 qian	13	OTHER
@@ -178885,7 +178546,6 @@ markeri	13	OTHER
 saitli	13	OTHER
 dişidən	13	NOUN,OTHER	dişi
 hard-rok	13	OTHER
-eird	13	OTHER
 ictimayət	13	OTHER
 heal	13	OTHER
 bluz	13	OTHER
@@ -179080,7 +178740,6 @@ siyahıyalınmasına	13	OTHER
 piramidanı	13	NOUN,OTHER	piramida
 akropolu	13	OTHER
 pozulmur	13	OTHER
-rli	13	OTHER
 səriştəsizliyi	13	OTHER
 dəhlizlərində	13	NOUN,OTHER	dəhliz
 şar-ın	13	OTHER
@@ -179125,7 +178784,6 @@ yorulub	13	VERB	yorulmaq
 qaçqınlarını	13	NOUN,OTHER	qaçqın
 ayalon	13	OTHER
 aldadılması	13	OTHER
-ographie	13	OTHER
 tacqoyması	13	OTHER
 hökmranlığın	13	NOUN,OTHER	hökmranlıq
 yıxıldığı	13	OTHER
@@ -179224,7 +178882,6 @@ sarıqarın	13	OTHER
 qruplaşmalarda	13	OTHER
 ulmus	13	OTHER
 ukraynasında	13	OTHER
-asteland	13	OTHER
 üzgəcinə	13	NOUN,OTHER	üzgəc
 laylarında	13	OTHER
 bərpaolunan	13	OTHER
@@ -179437,12 +179094,10 @@ məsumun	13	OTHER
 bağlanılıb	13	OTHER
 kah	13	OTHER
 tortları	13	OTHER
-rden	13	OTHER
 univeristetinin	13	OTHER
 baydunun	13	OTHER
 deyləmi	13	OTHER
 rusça	13	OTHER
-nership	13	OTHER
 scanned	13	OTHER
 fina	13	OTHER
 köçmüşdürlər	13	OTHER
@@ -179823,7 +179478,6 @@ dinarın	13	OTHER
 mezoregiona	13	OTHER
 akerman	13	OTHER
 pittier	13	OTHER
-pavl	13	OTHER
 reysin	13	OTHER
 ausstellung	13	OTHER
 itc	13	OTHER
@@ -179856,7 +179510,6 @@ chansons	13	OTHER
 demosfenin	13	OTHER
 geraldine	13	OTHER
 propre	13	OTHER
-barlo	13	OTHER
 botanique	13	OTHER
 autour	13	OTHER
 ırmak	13	OTHER
@@ -179879,7 +179532,6 @@ eyms	13	OTHER
 taitidən	13	OTHER
 cəd	13	OTHER
 pictorial	13	OTHER
-conomie	13	OTHER
 vasilkov	13	OTHER
 işləyəcəyini	13	OTHER	işləmək
 naocl	13	OTHER
@@ -188195,7 +187847,6 @@ qarışdırıldığı	12	OTHER
 çarpışan	12	VERB	çarpışmaq
 varlılardan	12	OTHER
 qalxandır	12	OTHER
-asay	12	OTHER
 yekunlaşdıqdan	12	OTHER
 azmiu	12	OTHER
 kvadratmetrdən	12	OTHER
@@ -188215,7 +187866,6 @@ orry	12	OTHER
 nəsirəddinin	12	OTHER
 iqlimlərin	12	NOUN,OTHER	iqlim
 vəqflərin	12	OTHER
-ddot	12	OTHER
 sanlı	12	OTHER
 pisliklərin	12	NOUN,OTHER	pislik
 traktatda	12	OTHER
@@ -188261,7 +187911,6 @@ quberniyasındakı	12	OTHER
 maliyyəsinə	12	NOUN,OTHER	maliyyə
 kəsirin	12	OTHER
 astraxanka	12	OTHER
-rospatiale	12	OTHER
 bazalardan	12	NOUN,OTHER	baza
 erdogan	12	OTHER
 filma	12	OTHER
@@ -188358,7 +188007,6 @@ musiqisindəki	12	OTHER
 ıst	12	OTHER
 appelyasiya	12	OTHER
 motsarta	12	OTHER
-ohlt	12	OTHER
 motsartı	12	OTHER
 sevərdi	12	VERB	sevmək
 moruğu	12	NOUN,OTHER	moruq
@@ -189048,7 +188696,6 @@ ağayevə	12	OTHER
 yüksəkkeyfiyyətli	12	OTHER
 ruhlandırırdı	12	VERB	ruhlandırmaq
 səncəri	12	OTHER
-avnik	12	OTHER
 məğribin	12	NOUN,OTHER	məğrib
 hərbçisini	12	NOUN,OTHER	hərbçi
 toqquşmalı	12	OTHER	toqquşmaq
@@ -189415,7 +189062,6 @@ bazille	12	OTHER
 ədliyə	12	OTHER
 naibin	12	OTHER
 azərbaycan-belçika	12	OTHER
-arehouse	12	OTHER
 proqnozun	12	OTHER
 kublar	12	OTHER
 servislər	12	OTHER
@@ -189679,7 +189325,6 @@ kolluqlardır	12	OTHER
 tarixi-mədəniyyət	12	OTHER
 qutularına	12	NOUN,OTHER	qutu
 ful	12	OTHER
-oolf	12	OTHER
 guess	12	OTHER
 canavarlarla	12	OTHER
 pinin	12	OTHER
@@ -190340,7 +189985,6 @@ lottery	12	OTHER
 künclərdəki	12	OTHER
 qınanmışdır	12	OTHER
 yolçuluq	12	NOUN,OTHER
-zolt	12	OTHER
 nitril	12	OTHER
 kahlo	12	OTHER
 razılaşmışdılar	12	VERB	razılaşmaq
@@ -190368,7 +190012,6 @@ düdelanj	12	OTHER
 constaun	12	OTHER
 sidneyin	12	OTHER
 albervil	12	OTHER
-eiz	12	OTHER
 diviziondan	12	OTHER
 kohl	12	OTHER
 xemçik	12	OTHER
@@ -190617,7 +190260,6 @@ havza	12	OTHER
 timus	12	OTHER
 madelin	12	OTHER
 sufərəsi	12	OTHER
-bigelo	12	OTHER
 erkəkdən	12	OTHER
 lupen	12	OTHER
 yanvar-may	12	OTHER
@@ -190660,7 +190302,6 @@ harvud	12	OTHER
 garry	12	OTHER
 australasian	12	OTHER
 trash	12	OTHER
-izards	12	OTHER
 elitaların	12	NOUN,OTHER	elita
 nagel	12	OTHER
 pirronizm	12	OTHER
@@ -190785,7 +190426,6 @@ mütəhhərinin	12	OTHER
 zander	12	OTHER
 qəssani	12	OTHER
 farkaş	12	OTHER
-nazo	12	OTHER
 minvalda	12	NOUN,OTHER	minval
 sambek	12	OTHER
 hush	12	OTHER
@@ -190949,7 +190589,6 @@ katedr	12	OTHER
 vişnuya	12	OTHER
 nazca	12	OTHER
 nasca	12	OTHER
-aikiki	12	OTHER
 matsuyama	12	OTHER
 rəfah	12	OTHER
 toompea	12	OTHER
@@ -191000,13 +190639,10 @@ elrouby	12	OTHER
 dendrari	12	OTHER
 tenge	12	OTHER
 ciro	12	OTHER
-lvarez	12	OTHER
 buon	12	OTHER
-gica	12	OTHER
 əzələdaxili	12	OTHER
 sitokinlərin	12	OTHER
 nyumen	12	OTHER
-finist	12	OTHER
 atışla	12	OTHER
 majer	12	OTHER
 mord	12	OTHER
@@ -191068,7 +190704,6 @@ reparata	12	OTHER
 bir-lövhəli	12	OTHER
 buraxılışlı	12	OTHER
 skvidvardın	12	OTHER
-alks	12	OTHER
 nammu	12	OTHER
 ərizəçilər	12	OTHER
 marstonun	12	OTHER
@@ -191158,7 +190793,6 @@ maedanın	12	OTHER
 daioh	12	OTHER
 foer	12	OTHER
 skunk	12	OTHER
-rquez	12	OTHER
 seyber	12	OTHER
 rasemik	12	OTHER
 takayuki	12	OTHER
@@ -191177,7 +190811,6 @@ volatillik	12	OTHER
 kodonu	12	OTHER
 uusimaa	12	OTHER
 freyre	12	OTHER
-irecard	12	OTHER
 vladislava	12	OTHER
 ukrainski	12	OTHER
 qolubov	12	OTHER
@@ -191243,7 +190876,6 @@ nikuşor	12	OTHER
 dviçayo	12	OTHER
 leka	12	OTHER
 interseksionallıq	12	OTHER
-itchcraft	12	OTHER
 şpet	12	OTHER
 çimkent	12	OTHER
 fleche	12	OTHER
@@ -191301,7 +190933,6 @@ savage-in	12	OTHER
 ilkiv	12	OTHER
 sorbische	12	OTHER
 zejler	12	OTHER
-obrenovi	12	OTHER
 trehaloza	12	OTHER
 kornilova	12	OTHER
 hirami	12	OTHER

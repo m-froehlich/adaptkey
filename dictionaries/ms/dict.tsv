@@ -2279,7 +2279,6 @@ rasuah	1539	NOUN,OTHER
 baki	1539	NOUN,OTHER
 menjejaskan	1539	OTHER
 gangsa	1539	NOUN,OTHER
-text-align	1539	OTHER
 tayangan	1538	OTHER
 cuti	1538	NOUN,VERB
 memanggil	1538	OTHER
@@ -2422,7 +2421,6 @@ perkuburan	1439	OTHER
 tanjung	1438	NOUN,OTHER
 membuktikan	1437	OTHER
 hulu	1434	ADJECTIVE
-ne-alpes	1431	OTHER
 beragama	1430	OTHER
 jantina	1429	OTHER
 osman	1429	OTHER
@@ -3268,7 +3266,6 @@ rantai	961	NOUN,OTHER
 taufan	961	NOUN,OTHER
 bang	961	NOUN,OTHER
 koloni	960	OTHER
-ne-et-loire	960	OTHER
 diorang	959	OTHER
 jgn	959	VERB,OTHER
 alias	959	VERB
@@ -3361,7 +3358,6 @@ melanda	919	OTHER
 celaka	919	ADJECTIVE
 pasifik	918	OTHER
 menafikan	918	OTHER
-es-atlantiques	918	OTHER
 switzerland	917	PROPER_NOUN
 iklim	917	OTHER
 difahami	917	OTHER	memahami
@@ -3381,7 +3377,6 @@ merosakkan	914	OTHER
 terbakar	914	OTHER
 mematuhi	913	OTHER
 pakej	913	OTHER
-haute-sa	913	OTHER
 nadi	913	OTHER
 beza	913	OTHER
 kadi	913	OTHER
@@ -3626,7 +3621,6 @@ kaitan	828	OTHER
 sopan	828	OTHER
 beruntung	828	OTHER
 berpisah	827	OTHER
-puy-de-d	827	OTHER
 kedalaman	827	NOUN,OTHER
 alami	827	ADJECTIVE
 wain	826	OTHER
@@ -3727,11 +3721,9 @@ purata	796	NOUN,OTHER
 aishah	796	OTHER
 membenci	796	OTHER
 sg	795	OTHER
-hautes-pyr	794	OTHER
 evolusi	793	NOUN,OTHER
 penyiasatan	793	NOUN,OTHER
 kumar	793	OTHER
-baden-w	793	OTHER
 sarapan	793	NOUN,OTHER
 enak	793	OTHER
 berupaya	792	OTHER
@@ -4048,7 +4040,6 @@ trek	711	VERB
 dibangunkan	710	OTHER	membangunkan
 gedung	710	NOUN,OTHER
 radikal	710	OTHER
-franche-comt	710	OTHER
 buloh	710	OTHER
 kontroversi	709	NOUN,OTHER
 riwayat	709	OTHER
@@ -4993,7 +4984,6 @@ kd	519	OTHER
 rahasia	519	OTHER
 awas	519	OTHER
 pemanasan	518	NOUN,OTHER
-deux-s	518	OTHER
 terapung	517	VERB
 wawancara	517	NOUN,OTHER
 kumpulan-kumpulan	517	OTHER
@@ -5145,11 +5135,9 @@ merangkumi	496	OTHER
 zat	496	NOUN,OTHER
 tupai	496	NOUN,OTHER
 jenis-jenis	496	NOUN,OTHER	jenis
-background-color	496	OTHER
 pendakian	496	OTHER
 menunggang	496	OTHER
 cheras	496	OTHER
-midi-pyr	496	OTHER
 changkat	495	OTHER
 beribadat	494	OTHER
 portugal	494	PROPER_NOUN
@@ -6140,7 +6128,6 @@ membuatnya	383	OTHER	membuat
 suntikan	383	NOUN,OTHER
 bertenaga	383	OTHER
 keputusannya	383	OTHER	keputusan
-es-orientales	383	OTHER
 pemancar	383	OTHER
 bersemangat	383	OTHER
 ramadhan	383	OTHER
@@ -6543,7 +6530,6 @@ berpeluh	350	OTHER
 latitud	349	OTHER
 ekar	349	OTHER
 sivil	349	OTHER
-le-de-france	349	OTHER
 za	349	OTHER
 ek	349	OTHER
 bangku	349	NOUN,OTHER
@@ -7015,7 +7001,6 @@ dicari	311	OTHER	cari
 siling	311	NOUN,OTHER
 yuri	311	OTHER
 sesudah	311	OTHER
-provence-alpes-c	311	OTHER
 amira	311	OTHER
 nikah	311	NOUN,VERB
 keranda	311	NOUN,OTHER
@@ -7529,7 +7514,6 @@ rezeki	279	OTHER
 kaku	279	ADJECTIVE
 jamie	279	OTHER
 produktif	279	OTHER
-font-size	279	OTHER
 bersenam	279	VERB
 kaulah	279	OTHER
 pok	278	OTHER
@@ -9025,7 +9009,6 @@ ginjal	207	NOUN,OTHER
 melur	207	OTHER
 pundi	207	NOUN,OTHER
 ulamak	207	OTHER
-bouches-du-rh	207	OTHER
 agus	207	OTHER
 kirana	207	OTHER
 bersarang	207	OTHER
@@ -9202,8 +9185,6 @@ mengesyaki	200	OTHER
 salem	200	OTHER
 kembangan	200	OTHER
 chia	200	OTHER
-borsod-aba	200	OTHER
-j-zempl	200	OTHER
 diakhiri	200	OTHER	mengakhiri
 karpal	200	OTHER
 hum	200	OTHER
@@ -12021,8 +12002,6 @@ pemanas	129	OTHER
 hampar	129	OTHER
 behrang	129	OTHER
 harald	129	OTHER
-szabolcs-szatm	129	OTHER
-r-bereg	129	OTHER
 asiana	129	OTHER
 prs	129	OTHER
 berpengetahuan	129	ADJECTIVE
@@ -12987,7 +12966,6 @@ membida	114	OTHER
 pujangga	114	OTHER
 hazel	114	OTHER
 lulu	114	OTHER
-vertical-align	114	OTHER
 satya	114	OTHER
 mj	114	OTHER
 merogol	114	OTHER
@@ -13766,7 +13744,6 @@ asha	103	OTHER
 lukman	103	OTHER
 bersepakat	103	OTHER
 sumsum	103	OTHER
-r-moson-sopron	103	OTHER
 bergelora	103	OTHER
 menyemai	103	OTHER
 imej-imej	103	OTHER
@@ -13948,7 +13925,6 @@ ravenna	101	OTHER
 tampalan	101	OTHER
 tum	101	OTHER
 rinching	101	OTHER
-rendsburg-eckernf	101	OTHER
 hain	101	OTHER
 terik	101	OTHER
 maun	101	OTHER
@@ -15185,7 +15161,6 @@ stereo	87	NOUN,OTHER
 ov	86	OTHER
 npsn	86	OTHER
 rh	86	OTHER
-rowspan	86	OTHER
 pandemik	86	OTHER
 sungei	86	OTHER
 nanga	86	OTHER
@@ -16306,7 +16281,6 @@ kimono	76	NOUN,OTHER
 mrt	75	OTHER
 dirasmikan	75	OTHER	merasmikan
 nord	75	OTHER
-vyso	75	OTHER
 konfederasi	75	OTHER
 heng	75	OTHER
 bergenre	75	OTHER
@@ -16413,7 +16387,6 @@ kutuk	75	NOUN,VERB
 autonomi-autonomi	75	NOUN,OTHER	autonomi
 festival-festival	75	NOUN,OTHER	festival
 calvados	74	OTHER
-plze	74	OTHER
 bunut	74	OTHER
 jusoh	74	OTHER
 sehubungan	74	OTHER
@@ -16582,7 +16555,6 @@ penutur	73	NOUN,OTHER
 eure	73	OTHER
 ditadbir	73	OTHER
 benin	73	PROPER_NOUN
-colspan	73	OTHER
 penstrukturan	73	OTHER
 ld	73	OTHER
 halimah	73	OTHER
@@ -16931,7 +16903,6 @@ doubs	70	OTHER
 bystrica	70	OTHER
 pengelasan	70	NOUN,OTHER
 cameroon	70	PROPER_NOUN
-bansk	70	OTHER
 marga	70	OTHER
 hl	70	OTHER
 berfokus	70	OTHER
@@ -17354,7 +17325,6 @@ yokoyama	68	OTHER
 sorry	68	OTHER
 tsunade	68	OTHER
 greta	68	OTHER
-saint-l	68	OTHER
 soo-young	68	OTHER
 sokka	68	OTHER
 artakus	68	OTHER
@@ -17563,7 +17533,6 @@ sbs	66	OTHER
 reseptor	66	OTHER
 harafiah	66	ADJECTIVE
 endemik	66	OTHER
-bgcolor	66	OTHER
 acmaeodera	66	OTHER
 pachyschelus	66	OTHER
 rubus	66	OTHER
@@ -17822,7 +17791,6 @@ loew	66	OTHER
 potenza	66	OTHER
 giravanz	66	OTHER
 alcaraz	66	OTHER
-vorpommern-r	66	OTHER
 ungut	66	OTHER
 hcards	66	OTHER
 mimosybra	66	OTHER
@@ -18094,7 +18062,6 @@ femme	65	OTHER
 allianz	65	OTHER
 valkyrie	65	OTHER
 imi	65	OTHER
-honsh	65	OTHER
 madman	65	OTHER
 krasnoyarsk	65	OTHER
 cheb	65	OTHER
@@ -18142,7 +18109,6 @@ sejadah	65	OTHER
 kebendaan	65	OTHER
 vaughn	65	OTHER
 rhb	65	OTHER
-rtha	65	OTHER
 menakrifkan	65	OTHER	mentakrifkan
 willard	65	OTHER
 perlancongan	65	OTHER
@@ -18715,7 +18681,6 @@ napalm	63	OTHER
 boeotia	63	OTHER
 talbot	63	OTHER
 krause	63	OTHER
-kumai	63	OTHER
 kova	63	OTHER
 obsesi	63	OTHER
 merkava	63	OTHER
@@ -18732,7 +18697,6 @@ notified	63	OTHER
 sang-woo	63	OTHER
 trier-saarburg	63	OTHER
 qeshlaq	63	OTHER
-ltskog	63	OTHER
 khiladi	63	OTHER
 rezvanshahr	63	OTHER
 stictoleptura	63	OTHER
@@ -18841,7 +18805,6 @@ hanbal	63	OTHER
 tobi	63	OTHER
 roshdi	63	OTHER
 clint	63	OTHER
-ichir	63	OTHER
 barrichello	63	OTHER
 runner-up	63	OTHER
 miho	63	OTHER
@@ -18856,7 +18819,6 @@ beylagan	63	OTHER
 spandeks	63	OTHER
 zarrin	63	OTHER
 takab	63	OTHER
-mbapp	63	OTHER
 so-hee	63	OTHER
 rhaphidophora	63	OTHER
 leptostylopsis	63	OTHER
@@ -19104,7 +19066,6 @@ subdaerah	61	OTHER
 ilina	61	OTHER
 olomouc	61	OTHER
 turus	61	OTHER
-finist	61	OTHER
 dianggotai	61	OTHER	menganggotai
 pertambahan	61	OTHER
 piai	61	OTHER
@@ -19159,11 +19120,9 @@ kebangsaannya	61	OTHER	kebangsaan
 keterbatasan	61	OTHER
 dibelenggu	61	OTHER	membelenggu
 terma-terma	61	NOUN,OTHER	terma
-fenerbah	61	OTHER
 tersurat	61	OTHER
 kecantikannya	61	OTHER
 ges	61	OTHER
-barset	61	OTHER
 shahrol	61	OTHER
 kuza	61	OTHER
 michelin	61	OTHER
@@ -19450,7 +19409,6 @@ bourgogne	60	OTHER
 slovenia	60	PROPER_NOUN
 zaragoza	60	OTHER
 ringen	60	OTHER
-rault	60	OTHER
 vre	60	OTHER
 brachys	60	OTHER
 ry	60	OTHER
@@ -19677,7 +19635,6 @@ lundayeh	60	OTHER
 shroff	60	OTHER
 daif	60	ADJECTIVE
 nist	60	OTHER
-yucat	60	OTHER
 collectie	60	OTHER
 seseran	60	OTHER
 psikik	60	OTHER
@@ -19982,7 +19939,6 @@ dikuatkan	59	OTHER	menguatkan
 adabi	59	OTHER
 bakun	59	OTHER
 rano	59	OTHER
-rzburg	59	OTHER
 krakatau	59	OTHER
 ponorogo	59	OTHER
 abubakar	59	OTHER
@@ -20016,7 +19972,6 @@ pigeon	59	OTHER
 menyenaraikannya	59	OTHER	menyenaraikan
 disalahgunakan	59	OTHER	menyalahgunakan
 pkb	59	OTHER
-tbol	59	OTHER
 diwarnai	59	OTHER	mewarnai
 zuraida	59	OTHER
 darjah-darjah	59	NOUN,OTHER	darjah
@@ -20290,13 +20245,11 @@ klana	58	OTHER
 fallon	58	OTHER
 orked	58	OTHER
 eyka	58	OTHER
-padding	58	OTHER
 wolverine	58	OTHER
 jacksonville	58	OTHER
 addams	58	OTHER
 arden	58	OTHER
 psycho	58	OTHER
-tman	58	OTHER
 thakur	58	OTHER
 sutil	58	OTHER
 heller	58	OTHER
@@ -20447,7 +20400,6 @@ stonewall	58	OTHER
 yoo-jung	58	OTHER
 hestia	58	OTHER
 menjodohkan	58	OTHER
-itano	58	OTHER
 ikuta	58	OTHER
 kitagawa	58	OTHER
 fujita	58	OTHER
@@ -20467,7 +20419,6 @@ tnx	58	OTHER
 ranbir	58	OTHER
 ordubad	58	OTHER
 joon-young	58	OTHER
-demb	58	OTHER
 tellian	58	OTHER
 gtpt	58	OTHER
 planodema	58	OTHER
@@ -20666,10 +20617,8 @@ alanya	57	OTHER
 tonny	57	OTHER
 iwakura	57	OTHER
 penyilangan	57	OTHER
-mbovi	57	OTHER
 vaslui	57	OTHER
 neglasari	57	OTHER
-pened	57	OTHER
 mahalleh-ye	57	OTHER
 joo-hee	57	OTHER
 cross-z	57	OTHER
@@ -20871,7 +20820,6 @@ kuchiki	56	OTHER
 al-ittihad	56	OTHER
 kuban	56	OTHER
 tremaine	56	OTHER
-dfedfd	56	OTHER
 teleorman	56	OTHER
 hexaplex	56	OTHER
 sthenias	56	OTHER
@@ -20955,7 +20903,6 @@ kampala	56	OTHER
 basrah	56	OTHER
 ufa	56	OTHER
 perasmiannya	56	OTHER	perasmian
-nobelprize	56	OTHER
 woyla	56	OTHER
 ptpn	56	OTHER
 aia	56	OTHER
@@ -21043,7 +20990,6 @@ senica	56	OTHER
 sarilabad	56	OTHER
 hcard	56	OTHER
 leiopus	56	OTHER
-siniakov	56	OTHER
 actenodes	56	OTHER
 orinoeme	56	OTHER
 rosenbergia	56	OTHER
@@ -21104,7 +21050,6 @@ jakartatimur	55	OTHER
 oceania	55	PROPER_NOUN
 tmesisternus	55	OTHER
 andr	55	OTHER
-mathrm	55	OTHER
 cuenca	55	OTHER
 pamah	55	OTHER
 guangdong	55	OTHER
@@ -21242,7 +21187,6 @@ wollongong	55	OTHER
 ved	55	OTHER
 abyss	55	OTHER
 carole	55	OTHER
-hnrich	55	OTHER
 dally	55	OTHER
 uttarakhand	55	OTHER
 pelangai	55	OTHER
@@ -21451,7 +21395,6 @@ rusila	55	OTHER
 fleischer	55	OTHER
 hutchinson	55	OTHER
 hafreez	55	OTHER
-guzm	55	OTHER
 kemeja-t	55	OTHER
 pelosi	55	OTHER
 hanshin	55	OTHER
@@ -21463,7 +21406,6 @@ penjurian	55	OTHER
 serekh	55	OTHER
 kindaichi	55	OTHER
 endo	55	OTHER
-zard	55	OTHER
 rudra	55	OTHER
 dall	55	OTHER
 rrd	55	OTHER
@@ -21518,7 +21460,6 @@ upanishad	54	OTHER
 cerap	54	VERB
 pengoksidaan	54	NOUN,OTHER
 pembinasa	54	OTHER
-hrer	54	OTHER
 selangau	54	OTHER
 memperkukuh	54	OTHER
 valladolid	54	OTHER
@@ -21662,7 +21603,6 @@ rps	54	OTHER
 postulat	54	OTHER
 goblin	54	OTHER
 vertigo	54	OTHER
-phane	54	OTHER
 swadaya	54	NOUN,OTHER
 dumas	54	OTHER
 glow	54	OTHER
@@ -21699,7 +21639,6 @@ khabarovsk	54	OTHER
 brawn	54	OTHER
 chevalier	54	OTHER
 kinoshita	54	OTHER
-milie	54	OTHER
 meow	54	OTHER
 hipnosis	54	OTHER
 lionsxii	54	OTHER
@@ -21802,7 +21741,6 @@ ditarikan	54	OTHER	menarikan
 ammad	54	OTHER
 nata	54	OTHER
 melutut	54	OTHER
-joaqu	54	OTHER
 menyeimbangkan	54	OTHER
 exocet	54	OTHER
 jee	54	OTHER
@@ -21825,7 +21763,6 @@ beginner	54	OTHER
 diberikannya	54	OTHER	memberikan
 timurlaut	54	OTHER
 herodes	54	OTHER
-ttel	54	OTHER
 concordia	54	OTHER
 speedy	54	OTHER
 persib	54	OTHER
@@ -21879,7 +21816,6 @@ projekt	54	OTHER
 mechamato	54	OTHER
 wall-e	54	OTHER
 yuuka	54	OTHER
-scriptstyle	54	OTHER
 benayoun	54	OTHER
 wongso	54	OTHER
 hajigabul	54	OTHER
@@ -21932,7 +21868,6 @@ sukarno	53	OTHER
 rhytiphora	53	OTHER
 daunnya	53	OTHER	daun
 didominasi	53	OTHER	mendominasi
-infobox	53	OTHER
 nanjing	53	OTHER
 berorientasikan	53	OTHER
 vaud	53	OTHER
@@ -21948,7 +21883,6 @@ bhakti	53	OTHER
 mauritius	53	PROPER_NOUN
 pattani	53	OTHER
 blogspot	53	OTHER
-plotdata	53	OTHER
 pandanus	53	OTHER
 hakisan	53	OTHER
 saintifiknya	53	OTHER	saintifik
@@ -22058,7 +21992,6 @@ terjangkit	53	OTHER
 penatua	53	OTHER
 haryati	53	OTHER
 keteguhan	53	OTHER
-rquez	53	OTHER
 khayyam	53	OTHER
 wittenberg	53	OTHER
 aguinaldo	53	OTHER
@@ -22121,7 +22054,6 @@ sukaresmi	53	OTHER
 sukatani	53	OTHER
 iyengar	53	OTHER
 senec	53	OTHER
-lcea	53	OTHER
 urochloa	53	OTHER
 tarikhnya	53	OTHER
 nagara	53	OTHER
@@ -22278,17 +22210,14 @@ perenjak	53	OTHER
 min-jung	53	OTHER
 martino	53	OTHER
 schindler	53	OTHER
-bdfutbol	53	OTHER
 pirimidina	53	OTHER
 zana	53	OTHER
-ertu	53	OTHER
 otome	53	OTHER
 takamori	53	OTHER
 siddharth	53	OTHER
 madai	53	OTHER
 jindo	53	OTHER
 connelly	53	OTHER
-weinstra	53	OTHER
 pontos	53	OTHER
 medialink	53	OTHER
 madea	53	OTHER
@@ -22298,7 +22227,6 @@ intercommunal	53	OTHER
 dhanush	53	OTHER
 strandi	53	OTHER
 acabaria	53	OTHER
-ianske	53	OTHER
 ryuga	53	OTHER
 sasr	53	OTHER
 thanos	53	OTHER
@@ -22561,7 +22489,6 @@ sammo	52	OTHER
 sonu	52	OTHER
 sinematografer	52	OTHER
 mts	52	OTHER
-noum	52	OTHER
 tcas	52	OTHER
 ankh	52	OTHER
 babul	52	OTHER
@@ -22569,7 +22496,6 @@ samukh	52	OTHER
 axonopus	52	OTHER
 ji-yeon	52	OTHER
 munjul	52	OTHER
-dwestpfalz	52	OTHER
 eichsfeld	52	OTHER
 mamamoo	52	OTHER
 soo-jung	52	OTHER
@@ -23078,7 +23004,6 @@ soria	50	OTHER
 rioja	50	OTHER
 tiong	50	OTHER
 curtiss	50	OTHER
-gridcolor	50	OTHER
 charok	50	OTHER
 sezaman	50	ADJECTIVE
 yvelines	50	OTHER
@@ -23100,7 +23025,6 @@ metalcore	50	OTHER
 seine	50	OTHER
 belud	50	OTHER
 kanton	50	OTHER
-lightgrey	50	OTHER
 xylotrechus	50	OTHER
 tungkai	50	OTHER
 tiktok	50	OTHER
@@ -23222,7 +23146,6 @@ oprah	50	OTHER
 dianyam	50	OTHER	menganyam
 dendamnya	50	OTHER	dendam
 proletariat	50	OTHER
-rnu	50	OTHER
 uthm	50	OTHER
 dahl	50	OTHER
 penyaringan	50	OTHER
@@ -23258,7 +23181,6 @@ pemakainya	50	OTHER
 gad	50	OTHER
 eastman	50	OTHER
 clifton	50	OTHER
-lvarez	50	OTHER
 yann	50	OTHER
 golnya	50	OTHER	gol
 ceper	50	OTHER
@@ -23417,7 +23339,6 @@ vilayet	50	OTHER
 tarbiyah	50	OTHER
 ljubljana	50	OTHER
 rasisme	50	NOUN,OTHER
-aspx	50	OTHER
 pidie	50	OTHER
 meurah	50	OTHER
 pemelihara	50	OTHER
@@ -23454,7 +23375,6 @@ dpms	50	OTHER
 zafrul	50	OTHER
 azis	50	OTHER
 memindahkannya	50	OTHER	memindahkan
-cellpadding	50	OTHER
 trung	50	OTHER
 nmi	50	OTHER
 luisa	50	OTHER
@@ -23545,7 +23465,6 @@ kabinet-kabinet	50	NOUN,OTHER	kabinet
 lebar-lebar	50	NOUN,OTHER	lebar
 keputeraan	49	NOUN,OTHER
 chengdu	49	OTHER
-darkgrey	49	OTHER
 kosmologi	49	OTHER
 aram	49	OTHER
 eritrea	49	PROPER_NOUN
@@ -23572,7 +23491,6 @@ kesebelas	49	OTHER
 aquino	49	OTHER
 aeronautik	49	NOUN,OTHER
 badajoz	49	OTHER
-zavou	49	OTHER
 serapan	49	OTHER
 amaranthaceae	49	OTHER
 mengebor	49	OTHER
@@ -23600,7 +23518,6 @@ zala	49	OTHER
 srivijaya	49	OTHER
 xiamen	49	OTHER
 diperihalkan	49	OTHER	memerihalkan
-img	49	OTHER
 conmebol	49	OTHER
 dipinda	49	OTHER	meminda
 hanja	49	OTHER
@@ -23749,7 +23666,6 @@ pcm	49	OTHER
 visualnya	49	OTHER	visual
 pertarungannya	49	OTHER
 kapanlagi	49	OTHER
-nitz	49	OTHER
 cimbri	49	OTHER
 killers	49	OTHER
 gris	49	OTHER
@@ -23781,7 +23697,6 @@ jesen	49	OTHER
 dubey	49	OTHER
 donnersbergkreis	49	OTHER
 dong-hyun	49	OTHER
-pova	49	OTHER
 taleqan	49	OTHER
 dehestan	49	OTHER
 skaat	49	OTHER
@@ -23846,7 +23761,6 @@ florian	49	OTHER
 waddaulah	49	OTHER
 disangka-sangka	49	OTHER
 pemandunya	49	OTHER
-reykjav	49	OTHER
 dewantara	49	OTHER
 mim	49	OTHER
 jota	49	OTHER
@@ -23979,7 +23893,6 @@ tae-hee	49	OTHER
 enkidu	49	OTHER
 qazakh	49	OTHER
 shukla	49	OTHER
-lkenberg	49	OTHER
 fira	49	OTHER
 laj	49	OTHER
 hunedoara	49	OTHER
@@ -24049,13 +23962,11 @@ tajuddin	48	OTHER
 kandi	48	OTHER
 dilengkapkan	48	OTHER	melengkapkan
 jamalullail	48	OTHER
-ndez	48	OTHER
 mahabharata	48	OTHER
 mengetengahkan	48	OTHER
 pidonia	48	OTHER
 penyuntingan	48	OTHER
 dikuasakan	48	OTHER
-rdoba	48	OTHER
 kerelatifan	48	NOUN,OTHER
 keshogunan	48	OTHER
 cantabria	48	OTHER
@@ -24142,7 +24053,6 @@ rendaman	48	OTHER
 bulir	48	OTHER
 peringkat-peringkat	48	NOUN,OTHER	peringkat
 berawan	48	OTHER
-fishbase	48	OTHER
 apikal	48	OTHER
 elm	48	OTHER
 bentukan	48	OTHER
@@ -24347,11 +24257,9 @@ genr	48	OTHER
 claro	48	OTHER
 retinoid	48	OTHER
 tice	48	OTHER
-ubuk	48	OTHER
 kahta	48	OTHER
 iridomyrmex	48	OTHER
 mi-kyung	48	OTHER
-jezd	48	OTHER
 firmino	48	OTHER
 hesperophanini	48	OTHER
 entomogaster	48	OTHER
@@ -24413,7 +24321,6 @@ kemuflisan	48	NOUN,OTHER
 pelabuhannya	48	OTHER
 zapata	48	OTHER
 occidental	48	OTHER
-ndelag	48	OTHER
 jasminum	48	OTHER
 lope	48	OTHER
 napata	48	OTHER
@@ -24492,7 +24399,6 @@ merkel	48	OTHER
 satsuki	48	OTHER
 akashah	48	OTHER
 rushdie	48	OTHER
-upani	48	OTHER
 yad	48	OTHER
 mengepalai	48	OTHER
 taxonomic	48	OTHER
@@ -24548,7 +24454,6 @@ heineken	48	OTHER
 cohic	48	OTHER
 sundararaj	48	OTHER
 corbicula	48	OTHER
-leles	48	OTHER
 eslamabad	48	OTHER
 hasanabad	48	OTHER
 sun-young	48	OTHER
@@ -24620,10 +24525,8 @@ liberia	47	PROPER_NOUN
 lille	47	OTHER
 guar	47	OTHER
 abkhazia	47	OTHER
-geonames	47	OTHER
 kendiri	47	OTHER
 bernaung	47	OTHER
-rsssf	47	OTHER
 penampang	47	OTHER
 abdillah	47	OTHER
 tauliah	47	OTHER
@@ -24660,7 +24563,6 @@ botaninya	47	OTHER
 konsortium	47	OTHER
 suriname	47	OTHER
 memaksudkan	47	OTHER
-veszpr	47	OTHER
 anumerta	47	ADJECTIVE
 penggubalan	47	OTHER
 krimea	47	OTHER
@@ -24759,7 +24661,6 @@ menyukat	47	OTHER
 sarekat	47	OTHER
 febians	47	OTHER
 jong-nam	47	OTHER
-barincrement	47	OTHER
 berjemur	47	OTHER
 dipikul	47	OTHER	memikul
 fantastik	47	OTHER
@@ -24843,7 +24744,6 @@ phaseolus	47	OTHER
 hidrat	47	OTHER
 penyesuai	47	OTHER
 looney	47	OTHER
-ifeq	47	OTHER
 roslee	47	OTHER
 alaeddin	47	OTHER
 bsmm	47	OTHER
@@ -24906,7 +24806,6 @@ blaublitz	47	OTHER
 bages	47	OTHER
 cibatu	47	OTHER
 aleurolobus	47	OTHER
-bergued	47	OTHER
 mi-ran	47	OTHER
 balink	47	OTHER
 kamatamare	47	OTHER
@@ -24963,7 +24862,6 @@ al-hikmah	47	OTHER
 sulayman	47	OTHER
 ketelitian	47	OTHER
 generasinya	47	OTHER
-asunci	47	OTHER
 innsbruck	47	OTHER
 bello	47	OTHER
 nasionalisasi	47	OTHER
@@ -24974,7 +24872,6 @@ disandangnya	47	OTHER	menyandang
 ecowas	47	OTHER
 sz-nagykun-szolnok	47	OTHER
 ferenc	47	OTHER
-ireann	47	OTHER
 kofi	47	OTHER
 al-sabah	47	OTHER
 cusco	47	OTHER
@@ -25031,7 +24928,6 @@ abg	47	OTHER
 jatuhan	47	OTHER
 geografis	47	OTHER
 ranah	47	OTHER
-textcolor	47	OTHER
 columbidae	47	OTHER
 poole	47	OTHER
 bertutup	47	OTHER
@@ -25096,7 +24992,6 @@ hobinya	47	OTHER
 inkues	47	NOUN,OTHER
 ics	47	OTHER
 temari	47	OTHER
-saarbr	47	OTHER
 kluivert	47	OTHER
 jinch	47	OTHER
 marmaduke	47	OTHER
@@ -25130,11 +25025,8 @@ cyp	47	OTHER
 rotenburg	47	OTHER
 raffa	47	OTHER
 siulak	47	OTHER
-dliche	47	OTHER
 popcap	47	OTHER
 maramure	47	OTHER
-omberok	47	OTHER
-nske	47	OTHER
 kehelan	47	OTHER
 kand-e	47	OTHER
 antara-zon	47	OTHER
@@ -25183,10 +25075,8 @@ pembukaannya	46	OTHER	pembukaan
 peruncit	46	OTHER
 serixia	46	OTHER
 anan	46	OTHER
-imagesize	46	OTHER
 murut	46	OTHER
 carey	46	OTHER
-teau	46	OTHER
 familia	46	OTHER
 mclaren	46	OTHER
 usahasama	46	OTHER
@@ -25203,7 +25093,6 @@ jetstar	46	OTHER
 mastif	46	OTHER
 asana	46	OTHER
 benggala	46	OTHER
-wikitable	46	OTHER
 kaukasus	46	OTHER
 salina	46	OTHER
 pesaka	46	OTHER
@@ -25229,7 +25118,6 @@ cham	46	OTHER
 leiopleura	46	OTHER
 atol	46	OTHER
 estetik	46	OTHER
-mathbf	46	OTHER
 aru	46	OTHER
 macquarie	46	OTHER
 mamasani	46	OTHER
@@ -25526,7 +25414,6 @@ akita	45	OTHER
 bibliography	45	OTHER
 ayutthaya	45	OTHER
 tvn	45	OTHER
-ppen	45	OTHER
 fazenda	45	OTHER
 kadazan	45	OTHER
 tabloid	45	OTHER
@@ -25545,7 +25432,6 @@ konsensus	45	OTHER
 ommata	45	OTHER
 roc	45	OTHER
 dilesenkan	45	OTHER	melesenkan
-hokkaid	45	OTHER
 zhejiang	45	OTHER
 wwe	45	OTHER
 quba	45	OTHER
@@ -25553,7 +25439,6 @@ uchiha	45	OTHER
 buldog	45	OTHER
 labrador	45	OTHER
 perkadaran	45	OTHER
-timeaxis	45	OTHER
 molorchus	45	OTHER
 sekembalinya	45	OTHER	kembali
 generik	45	OTHER
@@ -25572,12 +25457,10 @@ metacritic	45	OTHER
 monochamus	45	OTHER
 ritus	45	OTHER
 nden	45	OTHER
-plotarea	45	OTHER
 poaceae	45	OTHER
 sambas	45	OTHER
 westfield	45	OTHER
 yeoh	45	OTHER
-scalemajor	45	OTHER
 semikonduktor	45	OTHER
 atrium	45	OTHER
 lokman	45	OTHER
@@ -25739,7 +25622,6 @@ tracker	45	OTHER
 unitnya	45	OTHER
 ekstan	45	OTHER
 glenmarie	45	OTHER
-acj	45	OTHER
 pagelaran	45	OTHER
 jalak	45	OTHER
 ben-gurion	45	OTHER
@@ -25789,7 +25671,6 @@ debra	45	OTHER
 bakery	45	OTHER
 raysha	45	OTHER
 masovian	45	OTHER
-bernab	45	OTHER
 yuma	45	OTHER
 banzai	45	OTHER
 dressage	45	OTHER
@@ -25842,7 +25723,6 @@ tut	45	OTHER
 bunga-bunganya	45	OTHER
 mam	45	OTHER
 aliah	45	OTHER
-mhnt	45	OTHER
 dentuman	45	OTHER
 berjalannya	45	OTHER	berjalan
 pengayun	45	OTHER
@@ -26315,17 +26195,14 @@ wortel	45	NOUN,OTHER
 kelasa	44	OTHER
 laguna	44	OTHER
 mengacarakan	44	OTHER
-garc	44	OTHER
 cot	44	OTHER
 bijan	44	NOUN,OTHER
 kenyalang	44	OTHER
-dateformat	44	OTHER
 indramayu	44	OTHER
 oncideres	44	OTHER
 umaiyah	44	OTHER
 ketidaksamaan	44	OTHER
 diolah	44	OTHER	olah
-alignbars	44	OTHER
 tagalog	44	OTHER
 presidennya	44	OTHER	presiden
 tamiang	44	OTHER
@@ -26333,7 +26210,6 @@ uta	44	OTHER
 jihlava	44	OTHER
 ration	44	OTHER
 rawas	44	OTHER
-graub	44	OTHER
 shandong	44	OTHER
 shiraz	44	OTHER
 shinhwa	44	OTHER
@@ -26391,7 +26267,6 @@ ketil	44	OTHER
 pemodelan	44	NOUN,OTHER
 anzac	44	OTHER
 meminda	44	OTHER
-havl	44	OTHER
 populasinya	44	OTHER
 nationale	44	OTHER
 telenovela	44	OTHER
@@ -26402,7 +26277,6 @@ susilo	44	OTHER
 blang	44	OTHER
 nmb	44	OTHER
 orlic	44	OTHER
-imov	44	OTHER
 perkilangan	44	OTHER
 baharunya	44	OTHER	baharu
 ionia	44	OTHER
@@ -26424,7 +26298,6 @@ autoritarian	44	OTHER
 kepanjangan	44	NOUN,OTHER
 mempertingkatkan	44	OTHER
 subkumpulan	44	OTHER
-pelh	44	OTHER
 seljuk	44	OTHER
 clare	44	OTHER
 kemaharajaan	44	OTHER
@@ -26469,7 +26342,6 @@ penerimaannya	44	OTHER	penerimaan
 alhaj	44	OTHER
 meritokrasi	44	NOUN,OTHER
 duduknya	44	OTHER	duduk
-sortable	44	OTHER
 penghuraian	44	OTHER
 sixtus	44	OTHER
 geomorfologi	44	NOUN,OTHER
@@ -26551,7 +26423,6 @@ join	44	VERB
 terbangnya	44	OTHER	terbang
 jong-il	44	OTHER
 slalom	44	OTHER
-traor	44	OTHER
 gallus	44	OTHER
 ilias	44	OTHER
 bonnet	44	OTHER
@@ -26614,7 +26485,6 @@ kx	44	OTHER
 pinisi	44	OTHER
 somchai	44	OTHER
 zuckerberg	44	OTHER
-orix	44	OTHER
 whitman	44	OTHER
 moyan	44	OTHER
 lempit	44	OTHER
@@ -26669,7 +26539,6 @@ seyfried	44	OTHER
 komaki	44	OTHER
 gobustan	44	OTHER
 kerisi	44	OTHER
-emirda	44	OTHER
 tambisan	44	OTHER
 baruq	44	OTHER
 emamzadeh	44	OTHER
@@ -26745,7 +26614,6 @@ moser	44	OTHER
 harz	44	OTHER
 emsland	44	OTHER
 kastil	44	OTHER
-rgy	44	OTHER
 kelayakannya	44	OTHER
 zoroastrianisme	44	OTHER
 filippo	44	OTHER
@@ -26900,7 +26768,6 @@ shelby	44	OTHER
 komnenos	44	OTHER
 delimawati	44	OTHER
 heider	44	OTHER
-rlitz	44	OTHER
 innisfail	44	OTHER
 filmography	44	OTHER
 adelia	44	OTHER
@@ -27000,7 +26867,6 @@ nhk	43	OTHER
 jesselton	43	OTHER
 amman	43	OTHER
 simunjan	43	OTHER
-bardata	43	OTHER
 tojo	43	OTHER
 kinase	43	OTHER
 shueisha	43	OTHER
@@ -27295,7 +27161,6 @@ timberlake	43	OTHER
 fizi	43	OTHER
 nakata	43	OTHER
 sarkozy	43	OTHER
-mqi	43	OTHER
 thiago	43	OTHER
 jean-fran	43	OTHER
 fredericksburg	43	OTHER
@@ -27310,8 +27175,6 @@ rasengan	43	OTHER
 bambusa	43	OTHER
 membikin	43	OTHER
 clitoria	43	OTHER
-forl	43	OTHER
-societ	43	OTHER
 hagiwara	43	OTHER
 yusuke	43	OTHER
 dimitri	43	OTHER
@@ -27448,7 +27311,6 @@ adolphe	43	OTHER
 mexica	43	OTHER
 viejo	43	OTHER
 parol	43	OTHER
-ceau	43	OTHER
 singtel	43	OTHER
 trt	43	OTHER
 miletus	43	OTHER
@@ -27594,7 +27456,6 @@ marlene	43	OTHER
 buffaloes	43	OTHER
 rennais	43	OTHER
 gq	43	OTHER
-operatorname	43	OTHER
 eksoplanet	43	OTHER
 stegodon	43	OTHER
 cinemagic	43	OTHER
@@ -27750,7 +27611,6 @@ phnom	42	OTHER
 kensington	42	OTHER
 sanglang	42	OTHER
 crunchyroll	42	OTHER
-scaleminor	42	OTHER
 rukia	42	OTHER
 foton	42	NOUN,OTHER
 digolongkan	42	OTHER	menggolongkan
@@ -27781,12 +27641,10 @@ croat	42	OTHER
 kesang	42	OTHER
 plo	42	OTHER
 jov	42	OTHER
-erov	42	OTHER
 plagithmysus	42	OTHER
 kependudukan	42	NOUN,OTHER
 ditonjolkan	42	OTHER	menonjolkan
 krisdayanti	42	OTHER
-ovice	42	OTHER
 palong	42	OTHER
 jef	42	OTHER
 brescia	42	OTHER
@@ -27804,7 +27662,6 @@ nguyen	42	OTHER
 anelaphus	42	OTHER
 didokumenkan	42	OTHER	mendokumenkan
 penh	42	OTHER
-backgroundcolors	42	OTHER
 stele	42	OTHER
 cairns	42	OTHER
 darreh	42	OTHER
@@ -27828,7 +27685,6 @@ jkt	42	OTHER
 vfl	42	OTHER
 diterbit	42	OTHER
 liguria	42	OTHER
-encyclop	42	OTHER
 dibersarakan	42	OTHER	membersarakan
 sz	42	OTHER
 berketinggian	42	OTHER
@@ -27851,7 +27707,6 @@ bilangannya	42	OTHER	bilangan
 universit	42	OTHER
 inteam	42	OTHER
 primera	42	OTHER
-doln	42	OTHER
 talesh	42	OTHER
 psapharochrus	42	OTHER
 fotosintesis	42	NOUN,OTHER
@@ -28120,8 +27975,6 @@ bhayangkari	42	OTHER
 sialis	42	OTHER
 turgor	42	OTHER
 karky	42	OTHER
-partiz	42	OTHER
-mestovo	42	OTHER
 labradoodle	42	OTHER
 jeong-in	42	OTHER
 psikoleptik	42	OTHER
@@ -28129,7 +27982,6 @@ biota	42	OTHER
 pancung	42	NOUN,VERB,ADJECTIVE
 perancis-prusia	42	OTHER
 mengesahkannya	42	OTHER	mengesahkan
-auvergne-rh	42	OTHER
 tati	42	OTHER
 speciosa	42	OTHER
 pemendakan	42	OTHER
@@ -28333,7 +28185,6 @@ arco	42	OTHER
 zarathustra	42	OTHER
 jarvis	42	OTHER
 adila	42	OTHER
-matth	42	OTHER
 sheena	42	OTHER
 yond	42	OTHER
 giga	42	OTHER
@@ -28525,7 +28376,6 @@ persekitarannya	41	OTHER	persekitaran
 bersirip	41	OTHER
 rc	41	OTHER
 pelantikannya	41	OTHER	pelantikan
-nchez	41	OTHER
 tebrau	41	OTHER
 generaloberst	41	OTHER
 gilan	41	OTHER
@@ -28586,7 +28436,6 @@ tersibuk	41	OTHER
 kama	41	OTHER
 oneworld	41	OTHER
 typhoon	41	OTHER
-nchengladbach	41	OTHER
 pemanjangan	41	OTHER
 venezia	41	OTHER
 penggubal	41	OTHER
@@ -28919,7 +28768,6 @@ brilhantes	41	OTHER
 pankaj	41	OTHER
 filip	41	OTHER
 kalyan	41	OTHER
-underbrace	41	OTHER
 dnipro	41	OTHER
 eizou	41	OTHER
 cetbang	41	OTHER
@@ -28937,7 +28785,6 @@ jebungan	41	OTHER
 hvo	41	OTHER
 kamakshi	41	OTHER
 koanoflagelat	41	OTHER
-ialomi	41	OTHER
 medzilaborce	41	OTHER
 ergi	41	OTHER
 sungaipenuh	41	OTHER
@@ -29014,7 +28861,6 @@ seniwati	40	OTHER
 cbd	40	OTHER
 beluran	40	OTHER
 mlad	40	OTHER
-textdata	40	OTHER
 kaps	40	OTHER
 gipuzkoa	40	OTHER
 mengklasifikasikan	40	OTHER
@@ -29052,7 +28898,6 @@ atman	40	OTHER
 campo	40	OTHER
 paser	40	OTHER
 shonen	40	OTHER
-kofu	40	OTHER
 estola	40	OTHER
 memerikan	40	OTHER
 palais	40	OTHER
@@ -29064,7 +28909,6 @@ liew	40	OTHER
 nanggroe	40	OTHER
 rokiah	40	OTHER
 zelda	40	OTHER
-vset	40	OTHER
 meshgin	40	OTHER
 hijaz	40	OTHER
 terlarut	40	OTHER
@@ -29136,7 +28980,6 @@ kaliningrad	40	OTHER
 seman	40	OTHER
 hoe	40	OTHER
 generalmajor	40	OTHER
-hradi	40	OTHER
 nagarkot	40	OTHER
 internationale	40	OTHER
 displasia	40	OTHER
@@ -29391,7 +29234,6 @@ lorong-lorong	40	OTHER
 pell	40	OTHER
 mers-cov	40	OTHER
 absurd	40	NOUN,OTHER
-rospatiale	40	OTHER
 heinkel	40	OTHER
 pidana	40	OTHER
 aai	40	OTHER
@@ -29535,7 +29377,6 @@ touto	40	OTHER
 peritoneal	40	OTHER
 anirudh	40	OTHER
 seonjo	40	OTHER
-adca	40	OTHER
 mentos	40	OTHER
 dieffenbachia	40	OTHER
 supranational	40	OTHER
@@ -29928,7 +29769,6 @@ arafat	39	OTHER
 rabai	39	OTHER
 bisaya	39	OTHER
 loong	39	OTHER
-nchen	39	OTHER
 kuark	39	OTHER
 inews	39	OTHER
 rde	39	OTHER
@@ -29951,7 +29791,6 @@ pte	39	OTHER
 hizbullah	39	OTHER
 rana	39	OTHER
 triang	39	OTHER
-hodon	39	OTHER
 mazda	39	OTHER
 marhum	39	OTHER
 tosu	39	OTHER
@@ -30033,7 +29872,6 @@ bhagavad	39	OTHER
 sergey	39	OTHER
 padilla	39	OTHER
 sylvia	39	OTHER
-nther	39	OTHER
 consadole	39	OTHER
 trebi	39	OTHER
 pengeksport	39	OTHER
@@ -30096,7 +29934,6 @@ upko	39	OTHER
 suzhou	39	OTHER
 tomomi	39	OTHER
 trna	39	OTHER
-uhersk	39	OTHER
 tioman	39	OTHER
 vaskular	39	OTHER
 lanskap	39	OTHER
@@ -30104,12 +29941,10 @@ perdananya	39	OTHER	perdana
 kemangkatannya	39	OTHER
 syor	39	OTHER
 bernardo	39	OTHER
-rgen	39	OTHER
 mandailing	39	OTHER
 samy	39	OTHER
 ikonografi	39	NOUN,OTHER
 taizong	39	OTHER
-boyac	39	OTHER
 nanggr	39	OTHER
 randwick	39	OTHER
 amamiclytus	39	OTHER
@@ -30371,7 +30206,6 @@ sumire	39	OTHER
 trampolin	39	OTHER
 blaze	39	OTHER
 amblin	39	OTHER
-footballdatabase	39	OTHER
 armee	39	OTHER
 genin	39	OTHER
 filmworks	39	OTHER
@@ -30393,7 +30227,6 @@ manon	39	OTHER
 entertainer	39	OTHER
 kaman	39	NOUN,OTHER
 tuha	39	OTHER
-ehzade	39	OTHER
 walz	39	OTHER
 offenbach	39	OTHER
 mcpherson	39	OTHER
@@ -30411,7 +30244,6 @@ chaney	39	OTHER
 kobo	39	OTHER
 balasubramaniam	39	OTHER
 markaz	39	OTHER
-font-weight	39	OTHER
 haustellum	39	OTHER
 mengkebang	39	OTHER
 ongaku	39	OTHER
@@ -30661,7 +30493,6 @@ membawahi	39	OTHER
 datum	39	NOUN,OTHER
 vastu	39	OTHER
 cimanggu	39	OTHER
-lce	39	OTHER
 dawet	39	OTHER
 sankhya	39	OTHER
 peziarah	39	OTHER
@@ -30702,7 +30533,6 @@ sendat	39	OTHER
 pocahontas	39	OTHER
 boniface	39	OTHER
 bianchi	39	OTHER
-skarsg	39	OTHER
 blenheim	39	OTHER
 maxentius	39	OTHER
 manetho	39	OTHER
@@ -30857,14 +30687,12 @@ tokusatsu	38	OTHER
 shimazu	38	OTHER
 enix	38	OTHER
 werder	38	OTHER
-umperk	38	OTHER
 trigonometri	38	NOUN,OTHER
 kehitaman	38	ADJECTIVE
 pahlavi	38	OTHER
 mitokondrion	38	OTHER
 pertindihan	38	OTHER
 silsilah	38	OTHER
-panoramio	38	OTHER
 fiat	38	OTHER
 aktres	38	NOUN,OTHER
 ketenteraannya	38	OTHER	ketenteraan
@@ -30908,7 +30736,6 @@ cort	38	OTHER
 kekhalifahan	38	OTHER
 persekolahannya	38	OTHER
 daewoo	38	OTHER
-valign	38	OTHER
 pangkatan	38	OTHER
 cecacing	38	OTHER
 supersusunan	38	OTHER
@@ -30929,7 +30756,6 @@ moutong	38	OTHER
 pengarahnya	38	OTHER
 tantra	38	OTHER
 kmart	38	OTHER
-empord	38	OTHER
 lengkok	38	OTHER
 meruncing	38	OTHER
 kamariah	38	OTHER
@@ -31015,7 +30841,6 @@ anhui	38	OTHER
 riz	38	OTHER
 tencent	38	OTHER
 grabby	38	OTHER
-communaut	38	OTHER
 relatifnya	38	OTHER	relatif
 maung	38	OTHER
 mstar	38	OTHER
@@ -31055,7 +30880,6 @@ siregar	38	OTHER
 ido	38	OTHER
 joshi	38	OTHER
 ilam	38	OTHER
-rimavsk	38	OTHER
 olenecamptus	38	OTHER
 jure	38	OTHER
 usgs	38	OTHER
@@ -31093,7 +30917,6 @@ dmitry	38	OTHER
 tionghoa	38	OTHER
 ritter	38	OTHER
 daemonorops	38	OTHER
-ampar	38	OTHER
 senbatsu	38	OTHER
 aborigin	38	OTHER
 doliops	38	OTHER
@@ -31115,7 +30938,6 @@ sebang	38	OTHER
 yuga	38	OTHER
 eurocopter	38	OTHER
 pkc	38	OTHER
-toppdom	38	OTHER
 hkt	38	OTHER
 montedio	38	OTHER
 cenderawasih	38	OTHER
@@ -31203,7 +31025,6 @@ kanselor	38	OTHER
 bakteriologi	38	OTHER
 schiller	38	OTHER
 gabriele	38	OTHER
-csongr	38	OTHER
 pekalongan	38	OTHER
 copyleft	38	OTHER
 machiavelli	38	OTHER
@@ -31360,7 +31181,6 @@ paskau	38	OTHER
 yinchuan	38	OTHER
 wavell	38	OTHER
 hidrazina	38	OTHER
-chot	38	OTHER
 bikers	38	OTHER
 heykal	38	OTHER
 kaho	38	OTHER
@@ -31421,14 +31241,12 @@ cascais	38	OTHER
 amoled	38	OTHER
 list-style-type	38	OTHER
 erzgebirgskreis	38	OTHER
-mmerda	38	OTHER
 dong-won	38	OTHER
 yeon-hee	38	OTHER
 munna	38	OTHER
 yeo-jin	38	OTHER
 soo-kyung	38	OTHER
 jafarabad	38	OTHER
-mehedin	38	OTHER
 rovigo	38	OTHER
 desisa	38	OTHER
 benzodiazepina	38	OTHER
@@ -31864,7 +31682,6 @@ hikaru	37	OTHER
 waverley	37	OTHER
 btng	37	OTHER
 hkcn	37	OTHER
-uparrow	37	OTHER
 ramsay	37	OTHER
 percambahan	37	OTHER
 mistral	37	OTHER
@@ -31885,7 +31702,6 @@ muaro	37	OTHER
 brussel	37	OTHER
 sarolangun	37	OTHER
 akrobatik	37	OTHER
-sseldorf	37	OTHER
 mayu	37	OTHER
 aizen	37	OTHER
 vranov	37	OTHER
@@ -31915,7 +31731,6 @@ magdalena	37	OTHER
 saif	37	NOUN,OTHER
 npc	37	OTHER
 kartrij	37	OTHER
-globalsecurity	37	OTHER
 oberst	37	OTHER
 jeniang	37	OTHER
 reggio	37	OTHER
@@ -31992,7 +31807,6 @@ triwarna	37	OTHER
 gamecube	37	OTHER
 asti	37	OTHER
 rokycany	37	OTHER
-liptovsk	37	OTHER
 hyllisia	37	OTHER
 berjisim	37	OTHER
 menyelenggara	37	OTHER
@@ -32073,7 +31887,6 @@ lahijan	37	OTHER
 malayer	37	OTHER
 dashtestan	37	OTHER
 hutama	37	OTHER
-svidn	37	OTHER
 tork	37	OTHER
 raksa	37	OTHER
 zedong	37	OTHER
@@ -32147,7 +31960,6 @@ julau	37	OTHER
 schott	37	OTHER
 duterte	37	OTHER
 firuzabad	37	OTHER
-dunajsk	37	OTHER
 provence	37	OTHER
 sinematik	37	OTHER
 alamiah	37	NOUN,OTHER
@@ -32185,7 +31997,6 @@ heidelberg	37	OTHER
 lice	37	OTHER
 sds	37	OTHER
 raging	37	OTHER
-wdt	37	OTHER
 pkd	37	OTHER
 kst	37	OTHER
 pekayon	37	OTHER
@@ -32204,7 +32015,6 @@ elk	37	NOUN,OTHER
 ayumi	37	OTHER
 jahrom	37	OTHER
 jtwc	37	OTHER
-aacccc	37	OTHER
 westerwaldkreis	37	OTHER
 bostanabad	37	OTHER
 necydalis	37	OTHER
@@ -32499,7 +32309,6 @@ tulcea	37	OTHER
 hwon	37	OTHER
 ornata	37	OTHER
 tandon	37	OTHER
-ndby	37	OTHER
 balap	37	OTHER
 pekong	37	OTHER
 propelan	37	OTHER
@@ -32510,7 +32319,6 @@ syatilla	37	OTHER
 stavka	37	OTHER
 takasaki	37	OTHER
 maimi	37	OTHER
-reichsf	37	OTHER
 watanuki	37	OTHER
 nyx	37	OTHER
 hee-soo	37	OTHER
@@ -32677,7 +32485,6 @@ kamboja	37	OTHER
 alka	37	OTHER
 ular-ular	37	NOUN,OTHER	ular
 grupo	37	OTHER
-sico	37	OTHER
 carney	37	OTHER
 uml	37	OTHER
 nyoman	37	OTHER
@@ -32854,7 +32661,6 @@ siklase	37	OTHER
 gliseraldehid	37	OTHER
 go-on	37	OTHER
 anw	37	OTHER
-dcdcdc	37	OTHER
 shahrulezad	37	OTHER
 dikredit	37	OTHER
 dogo	37	OTHER
@@ -32880,7 +32686,6 @@ matraville	37	OTHER
 spider-verse	37	OTHER
 uline	37	OTHER
 levotiroksina	37	OTHER
-data-sort-value	37	OTHER
 psilomerus	37	OTHER
 hespenheide	37	OTHER
 maireana	37	OTHER
@@ -32989,7 +32794,6 @@ ulrich	36	OTHER
 tegasan	36	NOUN,OTHER
 mets	36	OTHER
 saputra	36	OTHER
-saig	36	OTHER
 comcast	36	OTHER
 afarin	36	OTHER
 heterachthes	36	OTHER
@@ -33079,7 +32883,6 @@ ekumenikal	36	OTHER
 aksesi	36	OTHER
 kintamani	36	OTHER
 shaki	36	OTHER
-mky	36	OTHER
 compsibidion	36	OTHER
 dirphya	36	OTHER
 cleptometopus	36	OTHER
@@ -33106,7 +32909,6 @@ mengongsi	36	OTHER
 akari	36	OTHER
 pascoe	36	OTHER
 germi	36	OTHER
-eclav	36	OTHER
 basalt	36	OTHER
 dunkirk	36	OTHER
 minas	36	OTHER
@@ -33194,7 +32996,6 @@ rud	36	OTHER
 sint	36	OTHER
 audiovisual	36	ADJECTIVE
 terangkum	36	OTHER
-ncipe	36	OTHER
 hasnul	36	OTHER
 epitelium	36	NOUN,OTHER
 zulkifly	36	OTHER
@@ -33209,7 +33010,6 @@ sikkim	36	OTHER
 kitakyushu	36	OTHER
 blockchain	36	OTHER
 khojavend	36	OTHER
-mapframe	36	OTHER
 pug	36	OTHER
 sowme	36	OTHER
 gallipoli	36	OTHER
@@ -33228,7 +33028,6 @@ katrij	36	OTHER
 johansson	36	OTHER
 sakurai	36	OTHER
 niigaki	36	OTHER
-humenn	36	OTHER
 mikul	36	OTHER
 ekliptik	36	OTHER
 diterangi	36	OTHER	menerangi
@@ -33246,10 +33045,8 @@ hajiji	36	OTHER
 kepahiang	36	OTHER
 batubara	36	OTHER
 shenyang	36	OTHER
-ehir	36	OTHER
 projecthello	36	OTHER
 wizurai	36	OTHER
-eug	36	OTHER
 endokrin	36	OTHER
 dibentukkan	36	OTHER
 menterinya	36	OTHER
@@ -33619,13 +33416,11 @@ multiverse	36	OTHER
 yuke	36	OTHER
 type-moon	36	OTHER
 kiritsugu	36	OTHER
-hrer-ss	36	OTHER
 risako	36	OTHER
 asuna	36	OTHER
 chakraborty	36	OTHER
 pfk	36	OTHER
 pardew	36	OTHER
-troph	36	OTHER
 shroud	36	OTHER
 fify	36	OTHER
 serpong	36	OTHER
@@ -33692,7 +33487,6 @@ tbilisi	35	OTHER
 tadbiran	35	OTHER
 kazar	35	OTHER
 maktoum	35	OTHER
-kutn	35	OTHER
 edmonton	35	OTHER
 agni	35	OTHER
 eastbourne	35	OTHER
@@ -33702,7 +33496,6 @@ menon	35	OTHER
 shoten	35	OTHER
 watashi	35	OTHER
 seenplatte	35	OTHER
-gifot	35	OTHER
 pengamalan	35	OTHER
 pembagian	35	OTHER
 abb	35	OTHER
@@ -33732,7 +33525,6 @@ mecklenburgische	35	OTHER
 shamkir	35	OTHER
 cosenza	35	OTHER
 mekarsari	35	OTHER
-enec	35	OTHER
 pemilihannya	35	OTHER	pemilihan
 hindenburg	35	OTHER
 mengufuk	35	OTHER
@@ -33782,7 +33574,6 @@ britney	35	OTHER
 dijadual	35	OTHER
 agsu	35	OTHER
 padua	35	OTHER
-ffcc	35	OTHER
 seti	35	OTHER
 igf	35	OTHER
 pkcp	35	OTHER
@@ -33850,7 +33641,6 @@ pandya	35	OTHER
 piranshahr	35	OTHER
 nahavand	35	OTHER
 nisou	35	OTHER
-notoc	35	OTHER
 habitatnya	35	OTHER
 anakandanya	35	OTHER
 tertier	35	ADJECTIVE
@@ -33868,7 +33658,6 @@ jabal	35	OTHER
 tunggalnya	35	OTHER	tunggal
 formulasi	35	OTHER
 privi	35	OTHER
-ngel	35	OTHER
 elam	35	OTHER
 cremona	35	OTHER
 balearic	35	OTHER
@@ -34035,7 +33824,6 @@ penyemak	35	OTHER
 gazetir	35	NOUN,OTHER
 mojang	35	OTHER
 popstar	35	OTHER
-eeeeee	35	OTHER
 karies	35	OTHER
 udine	35	OTHER
 fizuli	35	OTHER
@@ -34070,9 +33858,7 @@ bengaluru	35	OTHER
 membiakbakakan	35	OTHER
 sukaraja	35	OTHER
 supercoppa	35	OTHER
-jask	35	OTHER
 cheshmeh	35	OTHER
-rakovn	35	OTHER
 fuman	35	OTHER
 semasanya	35	OTHER	semasa
 perlima	35	OTHER
@@ -34101,7 +33887,6 @@ akupunktur	35	OTHER
 tabalong	35	OTHER
 botanic	35	OTHER
 landau	35	OTHER
-ttingen	35	OTHER
 middleton	35	OTHER
 sheridan	35	OTHER
 cecilia	35	OTHER
@@ -34621,7 +34406,6 @@ pawan	35	OTHER
 dibawahnya	35	OTHER
 sailendra	35	OTHER
 kondor	35	OTHER
-shkod	35	OTHER
 diawetkan	35	OTHER
 shp	35	OTHER
 dilancar	35	OTHER	melancar
@@ -34660,7 +34444,6 @@ ybrs	35	OTHER
 ongkili	35	OTHER
 udara-ke-udara	35	OTHER
 rivi	35	OTHER
-concepci	35	OTHER
 warbler	35	OTHER
 amraam	35	OTHER
 novaya	35	OTHER
@@ -34669,7 +34452,6 @@ pauling	35	OTHER
 biofizik	35	NOUN,OTHER
 supiori	35	OTHER
 melan	35	OTHER
-al-ghaz	35	OTHER
 idrisiah	35	OTHER
 leviathan	35	OTHER
 gandapura	35	OTHER
@@ -34853,11 +34635,8 @@ mengen	35	OTHER
 nogizaka	35	OTHER
 munroe	35	OTHER
 pugh	35	OTHER
-spacefacts	35	OTHER
 dwibibir	35	OTHER
 nante	35	OTHER
-ffff	35	OTHER
-rritu	35	OTHER
 ranveer	35	OTHER
 fumarat	35	OTHER
 spvgg	35	OTHER
@@ -34944,7 +34723,6 @@ jmpl	34	OTHER
 bagh	34	OTHER
 pandava	34	OTHER
 gulden	34	OTHER
-rnberg	34	OTHER
 skm	34	OTHER
 flickr	34	OTHER
 animator	34	OTHER
@@ -34969,7 +34747,6 @@ glam	34	OTHER
 sawar	34	OTHER
 hering	34	OTHER
 chr	34	OTHER
-neuch	34	OTHER
 nasdaq	34	OTHER
 transisi	34	OTHER
 menitahkan	34	OTHER
@@ -34994,7 +34771,6 @@ etilena	34	OTHER
 olak	34	OTHER
 orkes	34	OTHER
 kolum	34	OTHER
-hler	34	OTHER
 intrinsik	34	OTHER
 irvine	34	OTHER
 pemvaksinan	34	OTHER
@@ -35021,7 +34797,6 @@ hungama	34	OTHER
 ouled	34	OTHER
 otc	34	OTHER
 houart	34	OTHER
-rehnski	34	OTHER
 megacyllene	34	OTHER
 salatin	34	OTHER
 pendebungaan	34	NOUN,OTHER
@@ -35088,7 +34863,6 @@ philipp	34	OTHER
 benigno	34	OTHER
 zachary	34	OTHER
 ashton	34	OTHER
-boldsymbol	34	OTHER
 hatchback	34	OTHER
 konga	34	OTHER
 devgn	34	OTHER
@@ -35126,7 +34900,6 @@ hamza	34	OTHER
 dabong	34	OTHER
 monaghan	34	OTHER
 yeltsin	34	OTHER
-ctor	34	OTHER
 pauli	34	OTHER
 haplotip	34	OTHER
 kalan	34	OTHER
@@ -35173,7 +34946,6 @@ kolonialisme	34	NOUN,OTHER
 badaruddin	34	OTHER
 mysore	34	OTHER
 perumusan	34	OTHER
-tropole	34	OTHER
 karmila	34	OTHER
 tham	34	OTHER
 dicegah	34	OTHER	mencegah
@@ -35206,22 +34978,18 @@ battlestar	34	OTHER
 mcmahon	34	OTHER
 ubisoft	34	OTHER
 rcd	34	OTHER
-efefef	34	OTHER
 roekiah	34	OTHER
 touchwiz	34	OTHER
 castilla	34	OTHER
 burong	34	OTHER
-fense	34	OTHER
 rahmad	34	OTHER
 penaakulan	34	OTHER
 kebankrapan	34	OTHER
 gyeonggi	34	OTHER
-nster	34	OTHER
 emelda	34	OTHER
 bandaranaike	34	OTHER
 bintuni	34	OTHER
 cfm	34	OTHER
-mathbb	34	OTHER
 pariwisata	34	OTHER
 ichihara	34	OTHER
 archdiocese	34	OTHER
@@ -35232,7 +35000,6 @@ melisa	34	OTHER
 avellino	34	OTHER
 chakura	34	OTHER
 tsg	34	OTHER
-agglom	34	OTHER
 fetisy	34	OTHER
 zombies	34	OTHER
 micrurus	34	OTHER
@@ -35379,7 +35146,6 @@ pemadang	34	OTHER
 contador	34	OTHER
 tynwald	34	OTHER
 bennington	34	OTHER
-nigsberg	34	OTHER
 sayumi	34	OTHER
 liong	34	OTHER
 karapas	34	OTHER
@@ -35489,7 +35255,6 @@ pemeringkatan	34	OTHER
 beralamat	34	OTHER
 livingstone	34	OTHER
 mengekspresikan	34	OTHER
-glise	34	OTHER
 dickinson	34	OTHER
 madeira	34	OTHER
 penaiktarafan	34	OTHER
@@ -35837,7 +35602,6 @@ all-american	34	OTHER
 caramel	34	OTHER
 fukumura	34	OTHER
 gabo	34	OTHER
-ccccff	34	OTHER
 eski	34	OTHER
 sumner	34	OTHER
 woolloomooloo	34	OTHER
@@ -35866,7 +35630,6 @@ yoon-ah	34	OTHER
 cilamaya	34	OTHER
 hyun-sung	34	OTHER
 sesok	34	OTHER
-faberg	34	OTHER
 na-ra	34	OTHER
 ornithoptera	34	OTHER
 schuldiner	34	OTHER
@@ -35956,7 +35719,6 @@ bassis	34	OTHER
 alg	34	OTHER
 kaw	34	ADJECTIVE
 helmholtz	34	OTHER
-olmek	34	OTHER
 tei	34	OTHER
 aurangabad	34	OTHER
 reog	34	OTHER
@@ -36207,7 +35969,6 @@ mathur	34	OTHER
 kehna	34	OTHER
 bibir-gigi	34	OTHER
 repackage	34	OTHER
-ystok	34	OTHER
 heist	34	OTHER
 beylik	34	OTHER
 glitch	34	OTHER
@@ -36219,7 +35980,6 @@ young-jae	34	OTHER
 mandu	34	OTHER
 sokollu	34	OTHER
 faralyna	34	OTHER
-fremm	34	OTHER
 duran	34	OTHER
 jagdgeschwader	34	OTHER
 tweed	34	OTHER
@@ -36228,7 +35988,6 @@ pinneberg	34	OTHER
 freycinetia	34	OTHER
 ortak	34	OTHER
 teramo	34	OTHER
-rkheim	34	OTHER
 tolima	34	OTHER
 hassi	34	OTHER
 sorghum	34	OTHER
@@ -36255,7 +36014,6 @@ nam-gil	34	OTHER
 jung-hee	34	OTHER
 bucha	34	OTHER
 waregem	34	OTHER
-karvin	34	OTHER
 tjonat	34	OTHER
 yi-kyung	34	OTHER
 sun-woo	34	OTHER
@@ -36350,7 +36108,6 @@ helenistik	33	OTHER
 rhein	33	OTHER
 gda	33	OTHER
 shinawatra	33	OTHER
-zmir	33	OTHER
 gambus	33	OTHER
 shahrukh	33	OTHER
 rabi	33	OTHER
@@ -36671,7 +36428,6 @@ maziah	33	OTHER
 arf	33	OTHER
 ateisme	33	OTHER
 tergabung	33	OTHER
-biblioth	33	OTHER
 cromok	33	OTHER
 tvet	33	OTHER
 mochi	33	OTHER
@@ -36691,7 +36447,6 @@ tohoku	33	OTHER
 middlesbrough	33	OTHER
 evangelion	33	OTHER
 penerjunan	33	OTHER
-cdots	33	OTHER
 yakovlev	33	OTHER
 moray	33	OTHER
 honneur	33	OTHER
@@ -36740,7 +36495,6 @@ jementah	33	OTHER
 bandingan	33	NOUN,OTHER
 layla	33	OTHER
 vyasa	33	OTHER
-montr	33	OTHER
 ferreira	33	OTHER
 burnett	33	OTHER
 indragiri	33	OTHER
@@ -36792,7 +36546,6 @@ berembang	33	OTHER
 tomo	33	OTHER
 dimangkinkan	33	OTHER	memangkinkan
 andra	33	OTHER
-neburg	33	OTHER
 noord	33	OTHER
 pejera	33	OTHER
 kani	33	OTHER
@@ -36950,7 +36703,6 @@ vezirk	33	OTHER
 chicoreus	33	OTHER
 prachatice	33	OTHER
 minicipal	33	OTHER
-ubov	33	OTHER
 penyusuan	33	OTHER
 huguenot	33	OTHER
 mpa	33	OTHER
@@ -37014,7 +36766,6 @@ volodymyr	33	OTHER
 lhota	33	OTHER
 neftchala	33	OTHER
 salento	33	OTHER
-krej	33	OTHER
 mispila	33	OTHER
 fasa-fasa	33	NOUN,OTHER	fasa
 bhumi	33	OTHER
@@ -37102,7 +36853,6 @@ brenner	33	OTHER
 manama	33	OTHER
 bulgar	33	OTHER
 mandatnya	33	OTHER
-medell	33	OTHER
 bakon	33	OTHER
 flensburg	33	OTHER
 pasli	33	OTHER
@@ -37297,7 +37047,6 @@ illa	33	OTHER
 ucop	33	OTHER
 illawarra	33	OTHER
 blanchard	33	OTHER
-sident	33	OTHER
 manunggal	33	OTHER
 georgios	33	OTHER
 farrah	33	OTHER
@@ -37362,7 +37111,6 @@ perlman	33	OTHER
 sistani	33	OTHER
 perrier	33	OTHER
 setsuna	33	OTHER
-tahya	33	OTHER
 patek	33	OTHER
 ambilalih	33	OTHER
 prithviraj	33	OTHER
@@ -37530,7 +37278,6 @@ epigrafi	33	OTHER
 cgm	33	OTHER
 smyrna	33	OTHER
 behistun	33	OTHER
-zmit	33	OTHER
 pembunyian	33	OTHER
 kaunda	33	OTHER
 mendedahkannya	33	OTHER	mendedahkan
@@ -37677,7 +37424,6 @@ alli	33	OTHER
 ordnans	33	OTHER
 chhatrapati	33	OTHER
 sepp	33	OTHER
-fallschirmj	33	OTHER
 belgia	33	OTHER
 sendang	33	OTHER
 kauman	33	OTHER
@@ -37818,7 +37564,6 @@ kalecik	33	OTHER
 spiritbox	33	OTHER
 whedon	33	OTHER
 mittelsachsen	33	OTHER
-kyffh	33	OTHER
 sang-ho	33	OTHER
 momoa	33	OTHER
 ernida	33	OTHER
@@ -37898,10 +37643,8 @@ partement	32	OTHER
 olt	32	OTHER
 altai	32	OTHER
 megawatt	32	OTHER
-rrez	32	OTHER
 pane	32	OTHER
 pjn	32	OTHER
-rard	32	OTHER
 penerbitnya	32	OTHER
 evergreen	32	OTHER
 akueduk	32	OTHER
@@ -37923,7 +37666,6 @@ sharur	32	OTHER
 clichy	32	OTHER
 sukamulya	32	OTHER
 marguerite	32	OTHER
-douard	32	OTHER
 rosenberg	32	OTHER
 valens	32	OTHER
 diistilahkan	32	OTHER	mengistilahkan
@@ -37938,7 +37680,6 @@ rentap	32	OTHER
 kaifeng	32	OTHER
 vijayanagara	32	OTHER
 basra	32	OTHER
-rkiye	32	OTHER
 monotip	32	OTHER
 suan	32	OTHER
 edmond	32	OTHER
@@ -37994,7 +37735,6 @@ mustapa	32	OTHER
 kediktatoran	32	OTHER
 tasman	32	OTHER
 durban	32	OTHER
-ttir	32	OTHER
 alborz	32	OTHER
 falkon	32	OTHER
 cartwright	32	OTHER
@@ -38053,7 +37793,6 @@ aosta	32	OTHER
 saingannya	32	OTHER	saingan
 otago	32	OTHER
 nde	32	OTHER
-ikta	32	OTHER
 shikai	32	OTHER
 litigasi	32	OTHER
 baratdaya	32	OTHER
@@ -38193,7 +37932,6 @@ requiem	32	OTHER
 nicola	32	OTHER
 vincenzo	32	OTHER
 pemfosforilan	32	OTHER
-avalokite	32	OTHER
 mayuri	32	OTHER
 sabinov	32	OTHER
 stropkov	32	OTHER
@@ -38241,7 +37979,6 @@ perrin	32	OTHER
 niels	32	OTHER
 arief	32	OTHER
 convair	32	OTHER
-beyonc	32	OTHER
 pengepala	32	OTHER
 yasuda	32	OTHER
 gotha	32	OTHER
@@ -38282,7 +38019,6 @@ bayreuth	32	OTHER
 bonaire	32	OTHER
 storting	32	OTHER
 sion	32	OTHER
-zquez	32	OTHER
 huzaimy	32	OTHER
 riyadi	32	OTHER
 bst	32	OTHER
@@ -38326,7 +38062,6 @@ ukong	32	OTHER
 azeri	32	OTHER
 najaf	32	OTHER
 garibaldi	32	OTHER
-stanbul	32	OTHER
 oseania	32	OTHER
 adindanya	32	OTHER
 gastropod	32	OTHER
@@ -38424,13 +38159,11 @@ pemerintahnya	32	OTHER
 pembetungan	32	OTHER
 fungsian	32	NOUN,OTHER
 homecoming	32	OTHER
-lvaro	32	OTHER
 qajar	32	OTHER
 gaelik	32	OTHER
 pembeza	32	OTHER
 guerra	32	OTHER
 norlia	32	OTHER
-webarchive	32	OTHER
 onkologi	32	NOUN,OTHER
 chawla	32	OTHER
 shimonoseki	32	OTHER
@@ -38442,7 +38175,6 @@ presidensi	32	OTHER
 stew	32	OTHER
 penajam	32	OTHER
 talha	32	OTHER
-lightblue	32	OTHER
 hf	32	OTHER
 lenggeng	32	OTHER
 maznah	32	OTHER
@@ -38548,7 +38280,6 @@ umberto	32	OTHER
 antalya	32	OTHER
 mahan	32	OTHER
 farinks	32	OTHER
-taish	32	OTHER
 joaquin	32	OTHER
 yunan	32	NOUN,OTHER
 soffi	32	OTHER
@@ -38731,7 +38462,6 @@ petempatan-petempatan	32	NOUN,OTHER	petempatan
 durjana	32	NOUN,OTHER
 falseto	32	OTHER
 taishan	32	OTHER
-pusk	32	OTHER
 puducherry	32	OTHER
 makran	32	OTHER
 shoki	32	OTHER
@@ -38798,7 +38528,6 @@ al-rasyid	32	OTHER
 versinya	32	OTHER
 reichskommissariat	32	OTHER
 jslc	32	OTHER
-clav	32	OTHER
 jangkang	32	VERB
 noboa	32	OTHER
 capit	32	OTHER
@@ -39042,8 +38771,6 @@ tambat	32	OTHER	menambat
 figueroa	32	OTHER
 ebs	32	OTHER
 cobham	32	OTHER
-rli	32	OTHER
-vysok	32	OTHER
 roze	32	OTHER
 dimple	32	OTHER
 vibo	32	OTHER
@@ -39054,7 +38781,6 @@ dufferin	32	OTHER
 gerc	32	OTHER
 roselan	32	OTHER
 calw	32	OTHER
-saint-m	32	OTHER
 seungri	32	OTHER
 hee-jung	32	OTHER
 greenway	32	OTHER
@@ -39062,7 +38788,6 @@ kidzania	32	OTHER
 limenitidinae	32	OTHER
 mesirologi	32	OTHER
 cobos	32	OTHER
-arnovica	32	OTHER
 fisu	32	OTHER
 whoscall	32	OTHER
 chrystie	32	OTHER
@@ -39180,7 +38905,6 @@ mistisisme	32	OTHER
 alexandru	32	OTHER
 covasna	32	OTHER
 cfb	32	OTHER
-gaud	32	OTHER
 calatrava	32	OTHER
 tanu	32	OTHER
 naser	32	OTHER
@@ -39473,7 +39197,6 @@ artvin	32	OTHER
 andin	32	OTHER
 tories	32	OTHER
 alb-donau	32	OTHER
-userkreis	32	OTHER
 portico	32	OTHER
 itzy	32	OTHER
 talagasari	32	OTHER
@@ -39575,7 +39298,6 @@ vh	31	OTHER
 jururakam	31	OTHER
 menstrim	31	OTHER
 kalisari	31	OTHER
-seiy	31	OTHER
 sait	31	OTHER
 kataller	31	OTHER
 pulogadung	31	OTHER
@@ -39586,7 +39308,6 @@ tazeh	31	OTHER
 astathes	31	OTHER
 hypsioma	31	OTHER
 prasyarat	31	OTHER
-lyc	31	OTHER
 ditebalkan	31	OTHER
 autokratik	31	OTHER
 indicus	31	OTHER
@@ -39609,7 +39330,6 @@ tumpuannya	31	OTHER
 legiun	31	OTHER
 rashdan	31	OTHER
 bario	31	OTHER
-cellspacing	31	OTHER
 nder	31	OTHER
 hyksos	31	OTHER
 alta	31	OTHER
@@ -39632,7 +39352,6 @@ benzena	31	NOUN,OTHER
 mcgregor	31	OTHER
 diruntuhkan	31	OTHER	meruntuhkan
 kursif	31	OTHER
-manek	31	OTHER
 pej	31	OTHER
 tx	31	OTHER
 penyegerakan	31	OTHER
@@ -39781,7 +39500,6 @@ medvedev	31	OTHER
 ikonoklasme	31	OTHER
 prev	31	OTHER
 nihilisme	31	OTHER
-osnabr	31	OTHER
 baibars	31	OTHER
 koeswoyo	31	OTHER
 starmer	31	OTHER
@@ -39851,7 +39569,6 @@ kemangi	31	OTHER
 alamsyah	31	OTHER
 dnmm	31	OTHER
 mengagak	31	OTHER
-angoul	31	OTHER
 hauts-de-france	31	OTHER
 normale	31	OTHER
 yaris	31	OTHER
@@ -39925,7 +39642,6 @@ mendam	31	OTHER
 dcns	31	OTHER
 tni-al	31	OTHER
 suliman	31	OTHER
-gjirokast	31	OTHER
 unrwa	31	OTHER
 lancelot	31	OTHER
 aberdeenshire	31	OTHER
@@ -40080,7 +39796,6 @@ seon	31	OTHER
 fugitive	31	OTHER
 serangoon	31	OTHER
 isham	31	OTHER
-dangi	31	OTHER
 penerjemah	31	OTHER
 daiichi	31	OTHER
 ewa	31	OTHER
@@ -40144,7 +39859,6 @@ katsumi	31	OTHER
 kirarin	31	OTHER
 oblivion	31	OTHER
 jae-ho	31	OTHER
-korvettenkapit	31	OTHER
 selian	31	OTHER
 berkarayatan	31	OTHER
 rusk	31	OTHER
@@ -40435,7 +40149,6 @@ tuntas	30	OTHER
 citations	30	OTHER
 sahak	30	OTHER
 manat	30	OTHER
-ncia	30	OTHER
 torrent	30	OTHER
 tulun	30	OTHER
 pelanggan-pelanggan	30	NOUN,OTHER	pelanggan
@@ -40521,7 +40234,6 @@ izwandy	30	OTHER
 nava	30	OTHER
 ocn	30	OTHER
 tracie	30	OTHER
-jaur	30	OTHER
 taksi	30	OTHER
 sasaran-sasaran	30	NOUN,OTHER	sasaran
 kueh	30	OTHER
@@ -40597,12 +40309,10 @@ marmont	30	OTHER
 fernand	30	OTHER
 fluminense	30	OTHER
 fulton	30	OTHER
-shinz	30	OTHER
 assisi	30	OTHER
 nishio	30	OTHER
 marduk	30	OTHER
 esarhaddon	30	OTHER
-brunswick-l	30	OTHER
 sloane	30	OTHER
 mecklenburg	30	OTHER
 dizi	30	OTHER
@@ -40716,7 +40426,6 @@ kerrigan	30	OTHER
 gunungsari	30	OTHER
 tembangau	30	OTHER
 ortenaukreis	30	OTHER
-unterallg	30	OTHER
 khvajeh	30	OTHER
 dactylolabis	30	OTHER
 dialeurolonga	30	OTHER
@@ -40724,7 +40433,6 @@ hye-jung	30	OTHER
 bandcamp	30	OTHER
 tae-joon	30	OTHER
 jin-joo	30	OTHER
-kovce	30	OTHER
 bedlington	30	OTHER
 cikadu	30	OTHER
 cisaat	30	OTHER
@@ -40958,7 +40666,6 @@ azeez	30	OTHER
 pano	30	OTHER
 shaheed	30	OTHER
 bushmaster	30	OTHER
-border-collapse	30	OTHER
 officinalis	30	OTHER
 berujung	30	OTHER
 abalone	30	NOUN,OTHER
@@ -41153,7 +40860,6 @@ korkuteli	30	OTHER
 seginim	30	OTHER
 semurup	30	OTHER
 yukinaga	30	OTHER
-rkisch-oderland	30	OTHER
 tisfun	30	OTHER
 syisyah	30	OTHER
 yoo-kyung	30	OTHER
@@ -41187,7 +40893,6 @@ duncanius	30	OTHER
 stanwatkinsius	30	OTHER
 anoploderomorpha	30	OTHER
 elacomia	30	OTHER
-nisson	30	OTHER
 goyangan	30	OTHER
 mempunyainya	30	OTHER
 cuacanya	30	OTHER
@@ -41332,7 +41037,6 @@ bpg	29	OTHER
 menyanggah	29	OTHER
 sobre	29	OTHER
 mapuche	29	OTHER
-ntara	29	OTHER
 rumelia	29	OTHER
 poey	29	OTHER
 saxo	29	OTHER
@@ -41357,7 +41061,6 @@ sveriges	29	OTHER
 tepe	29	OTHER
 malatya	29	OTHER
 formaliti	29	OTHER
-shtml	29	OTHER
 konklusif	29	OTHER
 spad	29	OTHER
 generasi-generasi	29	OTHER
@@ -41376,7 +41079,6 @@ hdb	29	OTHER
 mandin	29	OTHER
 awam-swasta	29	OTHER
 randai	29	OTHER
-zabur	29	OTHER
 lunisolar	29	OTHER
 bicaranya	29	OTHER	bicara
 mdec	29	OTHER
@@ -41393,7 +41095,6 @@ sihamoni	29	OTHER
 tribhuvan	29	OTHER
 flaks	29	OTHER
 karakalpakstan	29	OTHER
-leyman	29	OTHER
 nuit	29	OTHER
 swazi	29	OTHER
 myung-bak	29	OTHER
@@ -41421,7 +41122,6 @@ reo	29	OTHER
 bersilat	29	OTHER
 foix	29	OTHER
 salom	29	OTHER
-djenn	29	OTHER
 novena	29	OTHER
 higashi	29	OTHER
 selenggaraan	29	OTHER
@@ -41472,7 +41172,6 @@ gulfstream	29	OTHER
 puente	29	OTHER
 leith	29	OTHER
 hasliza	29	OTHER
-ppell	29	OTHER
 etat	29	OTHER
 yoshio	29	OTHER
 kuncoro	29	OTHER
@@ -41580,7 +41279,6 @@ rosenthal	29	OTHER
 konstantinos	29	OTHER
 balmer	29	OTHER
 tolentino	29	OTHER
-karad	29	OTHER
 enola	29	OTHER
 josei	29	OTHER
 django	29	OTHER
@@ -41605,7 +41303,6 @@ cpsu	29	OTHER
 harjo	29	OTHER
 vfx	29	OTHER
 bimo	29	OTHER
-saint-r	29	OTHER
 akuma	29	OTHER
 saiyuki	29	OTHER
 shaivisme	29	OTHER
@@ -41732,7 +41429,6 @@ subreddit	29	OTHER
 cseries	29	OTHER
 ga-eun	29	OTHER
 tae-soo	29	OTHER
-lenchon	29	OTHER
 infoboxes	29	OTHER
 rarobi	29	OTHER
 monn	29	OTHER
@@ -41740,7 +41436,6 @@ ardhanarishvara	29	OTHER
 steud	29	OTHER
 shattuck	29	OTHER
 termus	29	OTHER
-uniformis	29	OTHER
 periboeum	29	OTHER
 eriphus	29	OTHER
 alcidion	29	OTHER
@@ -41824,7 +41519,6 @@ mateen	29	OTHER
 rubiaceae	29	OTHER
 antasari	29	OTHER
 balikan	29	OTHER
-pegu	29	OTHER
 pelican	29	OTHER
 disuap	29	OTHER	menyuap
 rufescens	29	OTHER
@@ -42093,7 +41787,6 @@ curia	29	OTHER
 ciq	29	OTHER
 xavi	29	OTHER
 diallo	29	OTHER
-chlo	29	OTHER
 araz	29	OTHER
 mikel	29	OTHER
 gbagbo	29	OTHER
@@ -42167,7 +41860,6 @@ belmonte	29	OTHER
 aaryan	29	OTHER
 neckar	29	OTHER
 fei-hung	29	OTHER
-displaystyle	29	OTHER
 susup	29	VERB
 rizuan	29	OTHER
 jsc	29	OTHER
@@ -42227,7 +41919,6 @@ bayah	29	OTHER
 lna	29	OTHER
 dastan	29	OTHER
 vengadesan	29	OTHER
-bozdo	29	OTHER
 tonya	29	OTHER
 qayamat	29	OTHER
 tokyu	29	OTHER
@@ -42247,7 +41938,6 @@ pengagregat	29	OTHER
 tasty	29	OTHER
 siratus	29	OTHER
 ki-joon	29	OTHER
-tiavnica	29	OTHER
 dekarboksilase	29	OTHER
 bolonka	29	OTHER
 brugmansia	29	OTHER
@@ -42331,7 +42021,6 @@ modul-modul	28	OTHER
 selada	28	OTHER
 picard	28	OTHER
 duit-duit	28	NOUN,OTHER	duit
-abdull	28	OTHER
 loca	28	OTHER
 glabra	28	OTHER
 sebak	28	OTHER
@@ -42526,7 +42215,6 @@ pembasuh	28	OTHER
 sponge	28	OTHER
 penjodoh	28	OTHER
 fg	28	OTHER
-jangsu	28	OTHER
 pendeta-pendeta	28	OTHER
 sinidol	28	OTHER
 supermarine	28	OTHER
@@ -42611,7 +42299,6 @@ dawama	28	OTHER
 bionik	28	OTHER
 winslow	28	OTHER
 duvall	28	OTHER
-hrerbunker	28	OTHER
 boleyn	28	OTHER
 mamadou	28	OTHER
 tomasz	28	OTHER
@@ -42663,7 +42350,6 @@ cottbus	28	OTHER
 smriti	28	OTHER
 haridwar	28	OTHER
 round-robin	28	OTHER
-gusm	28	OTHER
 nasrallah	28	OTHER
 leighton	28	OTHER
 perpindahannya	28	OTHER
@@ -42742,7 +42428,6 @@ stimson	28	OTHER
 esperanza	28	OTHER
 seung-jae	28	OTHER
 ampisilin	28	OTHER
-wolfenb	28	OTHER
 podkarpacie	28	OTHER
 haniza	28	OTHER
 pfam	28	OTHER
@@ -42781,7 +42466,6 @@ shakhbuz	28	OTHER
 idiopati	28	OTHER
 purwadadi	28	OTHER
 paseh	28	OTHER
-nleutnant	28	OTHER
 vikander	28	OTHER
 fromis	28	OTHER
 jae-min	28	OTHER
@@ -43024,7 +42708,6 @@ mulberi	28	OTHER
 nika	28	OTHER
 awangku	28	OTHER
 memperbetulkan	28	OTHER
-opold	28	OTHER
 sogokan	28	OTHER
 pemberantasan	28	OTHER
 salas	28	OTHER
@@ -43103,7 +42786,6 @@ rembia	28	OTHER
 kemilau	28	OTHER
 lindy	28	OTHER
 cirrus	28	OTHER
-ppingen	28	OTHER
 enjin-enjin	28	NOUN,OTHER	enjin
 heyne	28	OTHER
 gagnep	28	OTHER
@@ -43178,7 +42860,6 @@ grizzly	28	OTHER
 ffg	28	OTHER
 penida	28	OTHER
 minin	28	OTHER
-elebi	28	OTHER
 kyocera	28	OTHER
 garong	28	OTHER
 arkhangelsk	28	OTHER
@@ -43510,7 +43191,6 @@ kristal-astro	27	OTHER
 lutheranisme	27	OTHER
 hohenstaufen	27	OTHER
 menormalkan	27	OTHER
-nter	27	OTHER
 hku	27	OTHER
 satyajit	27	OTHER
 briefing	27	OTHER
@@ -43698,7 +43378,6 @@ sampo	27	OTHER
 berjilid	27	OTHER
 notakaki	27	OTHER
 sinode	27	OTHER
-squez	27	OTHER
 macromedia	27	OTHER
 vd	27	OTHER
 peminang	27	OTHER
@@ -43770,7 +43449,6 @@ dpa	27	OTHER
 unga	27	OTHER
 potretnya	27	OTHER	potret
 junus	27	OTHER
-rner	27	OTHER
 treonina	27	OTHER
 jebus	27	OTHER
 rpk	27	OTHER
@@ -43898,7 +43576,6 @@ sakaguchi	27	OTHER
 telepati	27	OTHER
 atherton	27	OTHER
 limp	27	OTHER
-textstyle	27	OTHER
 halina	27	OTHER
 benchmark	27	OTHER
 grafem	27	OTHER
@@ -43946,7 +43623,6 @@ tbg	27	OTHER
 dworkin	27	OTHER
 darulnuman	27	OTHER
 esztergom	27	OTHER
-lightsteelblue	27	OTHER
 narrandera	27	OTHER
 bettany	27	OTHER
 terkontaminasi	27	OTHER
@@ -43961,11 +43637,9 @@ abiansemal	27	OTHER
 bantar	27	OTHER
 bonsang	27	OTHER
 mi-young	27	OTHER
-ostallg	27	OTHER
 unstrut-hainich	27	OTHER
 chang-min	27	OTHER
 yi-hyun	27	OTHER
-thory	27	OTHER
 supriya	27	OTHER
 protoss	27	OTHER
 bogner	27	OTHER
@@ -45057,7 +44731,6 @@ kaun	26	OTHER
 menikahkan	26	OTHER
 gabby	26	OTHER
 penggaya	26	OTHER
-padding-left	26	OTHER
 suwandi	26	OTHER
 budhi	26	OTHER
 keisha	26	OTHER
@@ -45074,7 +44747,6 @@ slugger	26	OTHER
 vlog	26	OTHER
 carmona	26	OTHER
 rantarou	26	OTHER
-chsische	26	OTHER
 mys	26	OTHER
 unforgettable	26	OTHER
 tae-ho	26	OTHER
@@ -45163,7 +44835,6 @@ rexha	26	OTHER
 gurab	26	OTHER
 shin-young	26	OTHER
 soo-ho	26	OTHER
-akele	26	OTHER
 capgemini	26	OTHER
 smosh	26	OTHER
 chaetodontidae	26	OTHER
@@ -45320,7 +44991,6 @@ ekstradisi	25	OTHER
 skyscraper	25	OTHER
 mtr	25	OTHER
 horthy	25	OTHER
-zolt	25	OTHER
 lungi	25	OTHER
 encarta	25	OTHER
 quasimodo	25	OTHER
@@ -45615,8 +45285,6 @@ sundari	25	OTHER
 kunis	25	OTHER
 lipton	25	OTHER
 pryor	25	OTHER
-tefan	25	OTHER
-phine	25	OTHER
 chopper	25	OTHER
 anti-semitik	25	OTHER
 decius	25	OTHER
@@ -45758,7 +45426,6 @@ lakeland	25	OTHER
 al-sisi	25	OTHER
 hallelujah	25	OTHER
 junjun	25	OTHER
-anakkale	25	OTHER
 ramdev	25	OTHER
 udom	25	OTHER
 litologi	25	OTHER
@@ -45988,7 +45655,6 @@ gilgit-baltistan	25	OTHER
 thal	25	OTHER
 ilfov	25	OTHER
 atlet-atlet	25	OTHER
-stica	25	OTHER
 brics	25	OTHER
 kapi	25	OTHER
 tercapainya	25	OTHER	capai
@@ -46257,7 +45923,6 @@ dipasteur	25	OTHER
 eckhart	25	OTHER
 permatasari	25	OTHER
 qh	25	OTHER
-rgensen	25	OTHER
 sequeira	25	OTHER
 necker	25	OTHER
 damietta	25	OTHER
@@ -46331,7 +45996,6 @@ trx	25	OTHER
 nzh	25	OTHER
 shahdan	25	OTHER
 pentathlon	25	OTHER
-imagefile	25	OTHER
 gallardo	25	OTHER
 pra-facelift	25	OTHER
 bremer	25	OTHER
@@ -46394,7 +46058,6 @@ sedaka	25	OTHER
 moonton	25	OTHER
 shinra	25	OTHER
 impmon	25	OTHER
-rbara	25	OTHER
 sacro	25	OTHER
 mahmudi	25	OTHER
 tempuran	25	OTHER
@@ -46457,7 +46120,6 @@ kerambitan	25	OTHER
 ngok	25	ADJECTIVE
 eyza	25	OTHER
 cikupa	25	OTHER
-gazipa	25	OTHER
 bulelengkab	25	OTHER
 potsdam-mittelmark	25	OTHER
 holzminden	25	OTHER
@@ -46625,8 +46287,6 @@ westfalen	24	OTHER
 afd	24	OTHER
 armas	24	OTHER
 gabor	24	OTHER
-ndor	24	OTHER
-sson	24	OTHER
 perpustakaannya	24	OTHER
 bersempadankan	24	OTHER
 latium	24	OTHER
@@ -46882,7 +46542,6 @@ cordelia	24	OTHER
 lopeng	24	OTHER
 dibidas	24	OTHER	membidas
 shindo	24	OTHER
-neas	24	OTHER
 scenic	24	OTHER
 loyor	24	OTHER
 memperkecilkan	24	OTHER
@@ -47136,7 +46795,6 @@ nikai	24	OTHER
 villanova	24	OTHER
 bolosan	24	OTHER
 dahme-spreewald	24	OTHER
-unsortable	24	OTHER
 pemeri	24	OTHER
 genelia	24	OTHER
 geetha	24	OTHER
@@ -47329,7 +46987,6 @@ pasaran-pasaran	24	NOUN,OTHER	pasaran
 belvedere	24	OTHER
 dahsyatnya	24	OTHER	dahsyat
 manaus	24	OTHER
-maranh	24	OTHER
 rito	24	OTHER
 odo	24	OTHER
 sbub	24	OTHER
@@ -47339,7 +46996,6 @@ sebenar-benarnya	24	OTHER
 merunding	24	OTHER
 kumasi	24	OTHER
 lantau	24	OTHER
-zsef	24	OTHER
 babilonia	24	OTHER
 risorgimento	24	OTHER
 meloni	24	OTHER
@@ -47352,14 +47008,12 @@ petroliam	24	OTHER
 aotearoa	24	OTHER
 eropahnya	24	OTHER
 naira	24	OTHER
-bokm	24	OTHER
 akershus	24	OTHER
 pemudah	24	OTHER
 haleem	24	OTHER
 berperwakilan	24	OTHER
 lolong	24	OTHER
 sekerat	24	OTHER
-phet	24	OTHER
 mien	24	OTHER
 dikilang	24	OTHER	mengilang
 lancet	24	OTHER
@@ -47413,7 +47067,6 @@ mandopop	24	OTHER
 imago	24	OTHER
 biliard	24	OTHER
 maba	24	OTHER
-rbaycan	24	OTHER
 tymoshenko	24	OTHER
 noli	24	OTHER
 khadam	24	OTHER
@@ -47636,7 +47289,6 @@ delacour	24	OTHER
 tertembak	24	OTHER
 flavin	24	OTHER
 alit	24	OTHER
-kiral	24	OTHER
 joo-sang	24	OTHER
 gotik	24	OTHER
 chelsia	24	OTHER
@@ -47666,8 +47318,6 @@ davutoglu	24	OTHER
 gianluigi	24	OTHER
 selkirk	24	OTHER
 ji-sung	24	OTHER
-ss-brigadef	24	OTHER
-znik	24	OTHER
 masayoshi	24	OTHER
 farizal	24	OTHER
 venkata	24	OTHER
@@ -47762,7 +47412,6 @@ rausyanfikir	24	OTHER
 plumbon	24	OTHER
 sistik	24	OTHER
 lyoko	24	OTHER
-alav	24	OTHER
 gisela	24	OTHER
 kasdim	24	OTHER
 tami	24	OTHER
@@ -47855,14 +47504,12 @@ ender	24	OTHER
 kanister	24	OTHER
 corleone	24	OTHER
 linde	24	OTHER
-fregattenkapit	24	OTHER
 ostholstein	24	OTHER
 mendahara	24	OTHER
 kyun	24	OTHER
 cami	24	OTHER
 scum	24	OTHER
 palmar	24	OTHER
-beltr	24	OTHER
 walliams	24	OTHER
 lierna	24	OTHER
 archana	24	OTHER
@@ -47888,7 +47535,6 @@ cleat	24	OTHER
 lebakwangi	24	OTHER
 sumberjaya	24	OTHER
 lagaan	24	OTHER
-weltfussball	24	OTHER
 mehboob	24	OTHER
 arqom	24	OTHER
 uswatun	24	OTHER
@@ -48043,7 +47689,6 @@ anor	23	OTHER
 skopnya	23	OTHER
 xilem	23	NOUN,OTHER
 mempesona	23	OTHER
-diterran	23	OTHER
 silu	23	OTHER
 berzanji	23	OTHER
 jilbab	23	OTHER
@@ -48222,7 +47867,6 @@ sprache	23	OTHER
 sagil	23	OTHER
 psd	23	OTHER
 waterfall	23	OTHER
-terj	23	OTHER
 dilewatkan	23	OTHER	melewatkan
 minal	23	OTHER
 bersaingan	23	OTHER
@@ -48345,7 +47989,6 @@ belgrano	23	OTHER
 unpa	23	OTHER
 oblonga	23	OTHER
 brunnea	23	OTHER
-idli	23	OTHER
 chhota	23	OTHER
 jui	23	OTHER
 heke	23	OTHER
@@ -48362,7 +48005,6 @@ tks	23	OTHER
 deret	23	OTHER
 menyabung	23	OTHER
 anggi	23	OTHER
-gyi	23	OTHER
 numa	23	OTHER
 pamol	23	OTHER
 thwaites	23	OTHER
@@ -48475,7 +48117,6 @@ vikar	23	OTHER
 clever	23	OTHER
 aikawa	23	OTHER
 kankei	23	OTHER
-imagin	23	OTHER
 entropion	23	OTHER
 peneuteran	23	OTHER
 dicelupkan	23	OTHER	mencelupkan
@@ -48637,7 +48278,6 @@ carioca	23	OTHER
 chippendale	23	OTHER
 gandhinagar	23	OTHER
 gum-gum	23	OTHER
-chud	23	OTHER
 shouichirou	23	OTHER
 periya	23	OTHER
 eava	23	OTHER
@@ -48671,7 +48311,6 @@ sonozaki	23	OTHER
 autofokus	23	OTHER
 traitor	23	OTHER
 rahi	23	OTHER
-setminus	23	OTHER
 kedegeneratan	23	OTHER
 leticia	23	OTHER
 olm	23	OTHER
@@ -48713,7 +48352,6 @@ zaril	23	OTHER
 jung-ah	23	OTHER
 myung-soo	23	OTHER
 jiwon	23	OTHER
-nky	23	OTHER
 dabangg	23	OTHER
 raveena	23	OTHER
 penakup	23	OTHER
@@ -48721,8 +48359,6 @@ bemisia	23	OTHER
 jong-suk	23	OTHER
 kurokami	23	OTHER
 nagiichi	23	OTHER
-ss-obergruppenf	23	OTHER
-ferencv	23	OTHER
 rajkummar	23	OTHER
 zootopia	23	OTHER
 seppala	23	OTHER
@@ -48832,7 +48468,6 @@ pragmatisme	23	OTHER
 literalnya	23	OTHER	literal
 neo-konfusian	23	OTHER
 zahirnya	23	OTHER	zahir
-therav	23	OTHER
 memutarbelitkan	23	OTHER
 arami	23	OTHER
 masnawi	23	OTHER
@@ -48905,7 +48540,6 @@ lingkungannya	23	OTHER	lingkungan
 poniatowski	23	OTHER
 beja	23	OTHER
 bernadotte	23	OTHER
-teborg	23	OTHER
 cff	23	OTHER
 gotthard	23	OTHER
 frisch	23	OTHER
@@ -48964,7 +48598,6 @@ persatuannya	23	OTHER
 phys	23	OTHER
 moyog	23	OTHER
 sayf	23	OTHER
-ntico	23	OTHER
 dinilaikan	23	OTHER
 polyplectron	23	OTHER
 kebiru-biruan	23	OTHER
@@ -49252,7 +48885,6 @@ saldana	23	OTHER
 khaleeda	23	OTHER
 briand	23	OTHER
 eugenius	23	OTHER
-necho	23	OTHER
 pueh	23	OTHER
 chios	23	OTHER
 narbonne	23	OTHER
@@ -49292,7 +48924,6 @@ undertaker	23	OTHER
 listings	23	OTHER
 supergirl	23	OTHER
 neotropika	23	OTHER
-quipe	23	OTHER
 bengkang	23	OTHER
 seta	23	OTHER
 mcg	23	OTHER
@@ -49302,7 +48933,6 @@ japonicus	23	OTHER
 superoksida	23	OTHER
 wisteria	23	OTHER
 simson	23	OTHER
-cccccc	23	OTHER
 buyut	23	NOUN,OTHER
 astria	23	OTHER
 ratnasari	23	OTHER
@@ -49322,7 +48952,6 @@ dix	23	OTHER
 rolly	23	OTHER
 muhamed	23	OTHER
 toshio	23	OTHER
-qquad	23	OTHER
 pierson	23	OTHER
 gosei	23	OTHER
 cockatoo	23	OTHER
@@ -49338,10 +48967,8 @@ buick	23	OTHER
 epipremnum	23	OTHER
 cart	23	OTHER
 scorpene	23	OTHER
-kkinen	23	OTHER
 mamanda	23	OTHER
 emre	23	OTHER
-rinc	23	OTHER
 sweety	23	OTHER
 lwin	23	OTHER
 urga	23	OTHER
@@ -49374,7 +49001,6 @@ anjana	23	OTHER
 nergal	23	OTHER
 cassio	23	OTHER
 edd	23	OTHER
-textrm	23	OTHER
 dunham	23	OTHER
 wonhyo	23	OTHER
 ozil	23	OTHER
@@ -49396,7 +49022,6 @@ cafu	23	OTHER
 tjoa	23	OTHER
 diclonius	23	OTHER
 ayang	23	OTHER
-padding-right	23	OTHER
 kornis	23	OTHER
 babysitter	23	OTHER
 citeureup	23	OTHER
@@ -49495,9 +49120,7 @@ bambel	23	OTHER
 olmo	23	OTHER
 neith	23	OTHER
 kekeria	23	OTHER
-nzburg	23	OTHER
 uhut	23	OTHER
-aabat	23	OTHER
 agarwal	23	OTHER
 rspsr	23	OTHER
 arbaaz	23	OTHER
@@ -49699,7 +49322,6 @@ giatmara	22	OTHER
 argentum	22	OTHER
 tucum	22	OTHER
 salta	22	OTHER
-nberg	22	OTHER
 saxe-coburg	22	OTHER
 potos	22	OTHER
 dimantapkan	22	OTHER	memantapkan
@@ -49707,7 +49329,6 @@ didudukinya	22	OTHER	menduduki
 ruse	22	OTHER
 solatnya	22	OTHER	solat
 cabangan	22	OTHER
-lland	22	OTHER
 tsing	22	OTHER
 mab	22	OTHER
 china-india	22	OTHER
@@ -49719,7 +49340,6 @@ geoje	22	OTHER
 huluan	22	OTHER
 kapampangan	22	OTHER
 piast	22	OTHER
-wojty	22	OTHER
 modenis	22	OTHER
 codrington	22	OTHER
 castilia	22	OTHER
@@ -49995,7 +49615,6 @@ hagemaru	22	OTHER
 timbulan	22	OTHER
 waal	22	OTHER
 menggamit	22	OTHER
-ngsh	22	OTHER
 disihir	22	OTHER
 menghalaunya	22	OTHER	menghalau
 aidc	22	OTHER
@@ -50033,7 +49652,6 @@ debby	22	OTHER
 swatch	22	OTHER
 friedrichshafen	22	OTHER
 redmayne	22	OTHER
-piqu	22	OTHER
 choudhary	22	OTHER
 saffi	22	OTHER
 beji	22	OTHER
@@ -50052,7 +49670,6 @@ artabanus	22	OTHER
 pul	22	OTHER
 eber	22	OTHER
 keasyikan	22	OTHER
-cksburg	22	OTHER
 frazer	22	OTHER
 emy	22	OTHER
 sinop	22	OTHER
@@ -50063,7 +49680,6 @@ honeycomb	22	OTHER
 diposkan	22	OTHER
 hartman	22	OTHER
 bodi	22	OTHER
-researchgate	22	OTHER
 intermedius	22	OTHER
 kumiko	22	OTHER
 mikami	22	OTHER
@@ -50286,7 +49902,6 @@ exige	22	OTHER
 lini	22	OTHER
 vitas	22	OTHER
 portage	22	OTHER
-teaux	22	OTHER
 visser	22	OTHER
 viana	22	OTHER
 vnukovo	22	OTHER
@@ -50309,7 +49924,6 @@ ligure	22	OTHER
 jpkk	22	OTHER
 yantai	22	OTHER
 uelzen	22	OTHER
-inac	22	OTHER
 khalfan	22	OTHER
 mundu	22	OTHER
 beelzemon	22	OTHER
@@ -50334,7 +49948,6 @@ sog	22	OTHER
 ienobu	22	OTHER
 processions	22	OTHER
 elbe-elster	22	OTHER
-n-grabfeld	22	OTHER
 straubing-bogen	22	OTHER
 marakau	22	OTHER
 hre	22	OTHER
@@ -50347,7 +49960,6 @@ burengan	22	OTHER
 gautham	22	OTHER
 sang-min	22	OTHER
 kiii	22	OTHER
-boumerd	22	OTHER
 bataillon	22	OTHER
 aqmar	22	OTHER
 gwanghaegun	22	OTHER
@@ -50489,7 +50101,6 @@ mikhael	22	OTHER
 sitc	22	OTHER
 membilang	22	VERB
 dirangkumkan	22	OTHER	merangkumkan
-poincar	22	OTHER
 courant	22	OTHER
 perancisnya	22	OTHER
 tercerahkan	22	OTHER
@@ -50503,7 +50114,6 @@ gesta	22	OTHER
 idiom	22	OTHER
 dikodifikasikan	22	OTHER
 pan-afrika	22	OTHER
-cuauht	22	OTHER
 e-hailing	22	OTHER
 gek	22	OTHER
 eger	22	OTHER
@@ -50672,7 +50282,6 @@ kath	22	OTHER
 asyairah	22	OTHER
 dicapainya	22	OTHER	mencapai
 membalik	22	OTHER
-ccffff	22	OTHER
 menetak	22	OTHER
 kroon	22	OTHER
 menanganinya	22	OTHER	menangani
@@ -50948,7 +50557,6 @@ staley	22	OTHER
 rka	22	OTHER
 pachinko	22	OTHER
 fazurina	22	OTHER
-noss	22	OTHER
 laver	22	OTHER
 digraf	22	OTHER
 ahmadiyya	22	OTHER
@@ -51001,7 +50609,6 @@ waode	22	OTHER
 batna	22	OTHER
 dakshina	22	OTHER
 al-qazwini	22	OTHER
-sessh	22	OTHER
 nayaka	22	OTHER
 s-bahn	22	OTHER
 vasyl	22	OTHER
@@ -51086,7 +50693,6 @@ vashem	22	OTHER
 loin	22	OTHER
 burrows	22	OTHER
 mortensen	22	OTHER
-maracan	22	OTHER
 pixie	22	OTHER
 irin	22	OTHER
 vle	22	OTHER
@@ -51160,7 +50766,6 @@ const	22	OTHER
 tabukan	22	OTHER
 cuddalore	22	OTHER
 poso-tojo	22	OTHER
-bermensch	22	OTHER
 se-kyung	22	OTHER
 luitenant	22	OTHER
 siber-buli	22	OTHER
@@ -51422,7 +51027,6 @@ pergudangan	21	OTHER
 lichtenstein	21	OTHER
 jurnal-jurnal	21	OTHER
 orden	21	OTHER
-darkblue	21	OTHER
 bate	21	OTHER
 plastronnya	21	OTHER
 monographs	21	OTHER
@@ -51762,7 +51366,6 @@ spirited	21	OTHER
 shinkai	21	OTHER
 brodsky	21	OTHER
 karla	21	OTHER
-niinist	21	OTHER
 meknes	21	OTHER
 lavra	21	OTHER
 hinckley	21	OTHER
@@ -51879,7 +51482,6 @@ orp	21	OTHER
 ugo	21	OTHER
 pineda	21	OTHER
 filho	21	OTHER
-rton	21	OTHER
 melania	21	OTHER
 co-founder	21	OTHER
 joh	21	OTHER
@@ -52032,7 +51634,6 @@ wasior	21	OTHER
 kutawaringin	21	OTHER
 takakuni	21	OTHER
 lawar	21	OTHER
-rrach	21	OTHER
 sriaman	21	OTHER
 ameena	21	OTHER
 kebulu	21	OTHER
@@ -52080,7 +51681,6 @@ hulasu	21	OTHER
 chaharbagh	21	OTHER
 hyrule	21	OTHER
 sumy	21	OTHER
-jelavi	21	OTHER
 mi-ra	21	OTHER
 uftian	21	OTHER
 mi-rae	21	OTHER
@@ -52342,7 +51942,6 @@ punggur	20	OTHER
 phishing	20	OTHER
 guillemard	20	OTHER
 rmc	20	OTHER
-externaldata	20	OTHER
 isolasi	20	OTHER
 mabul	20	OTHER
 tautan	20	OTHER
@@ -52399,7 +51998,6 @@ kebidanan	20	OTHER
 niamey	20	OTHER
 pritzker	20	OTHER
 littoralis	20	OTHER
-guimar	20	OTHER
 leukosit	20	OTHER
 organofosfat	20	OTHER
 croce	20	OTHER
@@ -52491,7 +52089,6 @@ darien	20	OTHER
 fuku	20	OTHER
 prasetya	20	OTHER
 armitage	20	OTHER
-powderblue	20	OTHER
 pengkomersilan	20	OTHER
 fertigasi	20	OTHER
 balsam	20	OTHER
@@ -52503,7 +52100,6 @@ knip	20	OTHER
 cock	20	OTHER
 kurgan	20	OTHER
 raban	20	OTHER
-itemid	20	OTHER
 tebingan	20	OTHER
 oja	20	OTHER
 glomerulus	20	OTHER
@@ -52541,7 +52137,6 @@ dearborn	20	OTHER
 humphry	20	OTHER
 jsp	20	OTHER
 kedudukan-kedudukan	20	OTHER
-dhy	20	OTHER
 miti	20	OTHER
 redzwan	20	OTHER
 lyudmila	20	OTHER
@@ -52593,7 +52188,6 @@ perbungaannya	20	OTHER
 oj	20	OTHER
 coronel	20	OTHER
 pengucilan	20	OTHER
-eichst	20	OTHER
 misionari	20	OTHER
 comm	20	OTHER
 oligosakarida	20	NOUN,OTHER
@@ -53165,8 +52759,6 @@ temboknya	20	OTHER	tembok
 varman	20	OTHER
 kekapis	20	OTHER
 bourges	20	OTHER
-waldseem	20	OTHER
-chamb	20	OTHER
 tenggek	20	OTHER
 acapella	20	OTHER
 rabiatul	20	OTHER
@@ -53359,7 +52951,6 @@ kesasteria	20	OTHER
 museveni	20	OTHER
 funafuti	20	OTHER
 gori	20	OTHER
-jabu	20	OTHER
 cuepacs	20	OTHER
 thiokol	20	OTHER
 andal	20	ADJECTIVE
@@ -53369,7 +52960,6 @@ merafak	20	OTHER
 brahmanda	20	OTHER
 repubblica	20	OTHER
 sarji	20	OTHER
-cker	20	OTHER
 kenas	20	OTHER
 kehairanan	20	NOUN,OTHER
 expatriate	20	OTHER
@@ -53384,7 +52974,6 @@ bangkalan	20	OTHER
 al-salatin	20	OTHER
 isak	20	OTHER
 julok	20	OTHER
-ulim	20	OTHER
 sujak	20	OTHER
 gooi	20	OTHER
 rawit	20	OTHER
@@ -53436,7 +53025,6 @@ bersangkut	20	OTHER
 bercukur	20	OTHER
 terbunuhnya	20	OTHER	bunuh
 gram-positif	20	OTHER
-volap	20	OTHER
 gliserin	20	OTHER
 brigjen	20	OTHER
 pemejalwapan	20	OTHER
@@ -53553,7 +53141,6 @@ kotamobagu	20	OTHER
 valencian	20	OTHER
 kestrel	20	OTHER
 menelurkan	20	OTHER
-saint-exup	20	OTHER
 enicurus	20	OTHER
 asl	20	OTHER
 pejuangnya	20	OTHER
@@ -53704,7 +53291,6 @@ ziema	20	OTHER
 dimahukan	20	OTHER
 mccaf	20	OTHER
 gilliam	20	OTHER
-rburgring	20	OTHER
 kosuke	20	OTHER
 konjiki	20	OTHER
 tsukihime	20	OTHER
@@ -53738,7 +53324,6 @@ ayano	20	OTHER
 tomohisa	20	OTHER
 miteiru	20	OTHER
 dihedral	20	OTHER
-rnberger	20	OTHER
 asimo	20	OTHER
 kung-fu	20	OTHER
 teriyaki	20	OTHER
@@ -53949,7 +53534,6 @@ muhafazah	20	OTHER
 prim	20	OTHER
 pagalungan	20	OTHER
 coonabarabran	20	OTHER
-ss-gruppenf	20	OTHER
 hanau	20	OTHER
 forchheim	20	OTHER
 heeres	20	OTHER
@@ -54222,7 +53806,6 @@ modernisme	19	OTHER
 wafel	19	OTHER
 ayacucho	19	OTHER
 seca	19	OTHER
-valpara	19	OTHER
 adh	19	OTHER
 barranquilla	19	OTHER
 timur-tengah	19	OTHER
@@ -54264,7 +53847,6 @@ amerigo	19	OTHER
 seperlima	19	OTHER
 menyerikan	19	OTHER
 hsr	19	OTHER
-skyblue	19	OTHER
 fitzinger	19	OTHER
 marginata	19	OTHER
 cyclemys	19	OTHER
@@ -54353,7 +53935,6 @@ obote	19	OTHER
 jinja	19	OTHER
 ermieyati	19	OTHER
 proporsional	19	OTHER
-ncio	19	OTHER
 sayeed	19	OTHER
 gapor	19	OTHER
 sauni	19	OTHER
@@ -54546,7 +54127,6 @@ spe	19	OTHER
 aip	19	OTHER
 nigrescens	19	OTHER
 moji	19	OTHER
-tter	19	OTHER
 galleon	19	OTHER
 niles	19	OTHER
 gull	19	OTHER
@@ -54558,7 +54138,6 @@ rusady	19	OTHER
 lic	19	OTHER
 atk	19	OTHER
 gumanti	19	OTHER
-ronautique	19	OTHER
 nurseri	19	OTHER
 mengayunkan	19	OTHER
 darrell	19	OTHER
@@ -54631,7 +54210,6 @@ uht	19	OTHER
 maram	19	OTHER
 stampede	19	OTHER
 bmb	19	OTHER
-czi	19	OTHER
 rodos	19	OTHER
 kasuma	19	OTHER
 tkb	19	OTHER
@@ -54867,7 +54445,6 @@ yakutia	19	OTHER
 surendra	19	OTHER
 mamet	19	OTHER
 lippi	19	OTHER
-rakiti	19	OTHER
 yel	19	OTHER
 badli	19	OTHER
 nanba	19	OTHER
@@ -54906,7 +54483,6 @@ pengeksponenan	19	OTHER
 mitsu	19	OTHER
 ryanggang	19	OTHER
 empiris	19	OTHER
-guaid	19	OTHER
 bishnupur	19	OTHER
 slovensk	19	OTHER
 sinners	19	OTHER
@@ -54916,7 +54492,6 @@ homodimer	19	OTHER
 cuesta	19	OTHER
 starostin	19	OTHER
 hapoel	19	OTHER
-ndido	19	OTHER
 kauh	19	OTHER
 nagao	19	OTHER
 dvm	19	OTHER
@@ -54947,7 +54522,6 @@ treyarch	19	OTHER
 kegg	19	OTHER
 dohak	19	OTHER
 starflyer	19	OTHER
-blingen	19	OTHER
 puyang	19	OTHER
 hirani	19	OTHER
 amala	19	OTHER
@@ -54983,7 +54557,6 @@ mujahirin	19	NOUN,OTHER
 trampil	19	OTHER
 jarmo	19	OTHER
 ambleside	19	OTHER
-reflist	19	OTHER
 daearh	19	OTHER
 rangin	19	OTHER
 kinmochi	19	OTHER
@@ -54992,7 +54565,6 @@ janan	19	OTHER
 colo-colo	19	OTHER
 kemejan	19	OTHER
 appula	19	OTHER
-hldorf	19	OTHER
 helmstedt	19	OTHER
 in-woo	19	OTHER
 nahaba	19	OTHER
@@ -55009,7 +54581,6 @@ dystopian	19	OTHER
 jesup	19	OTHER
 han-na	19	OTHER
 charmosyna	19	OTHER
-qaraba	19	OTHER
 soron	19	OTHER
 avtar	19	OTHER
 namakkal	19	OTHER
@@ -55019,7 +54590,6 @@ jongno-gu	19	OTHER
 cigalontang	19	OTHER
 semtex	19	OTHER
 dashcam	19	OTHER
-kamenn	19	OTHER
 agnia	19	OTHER
 kalika	19	OTHER
 goli	19	OTHER
@@ -55204,7 +54774,6 @@ sax	19	OTHER
 ajin	19	OTHER
 addison-wesley	19	OTHER
 fawwaz	19	OTHER
-higua	19	OTHER
 resonan	19	OTHER
 dinamisme	19	OTHER
 terpukau	19	OTHER
@@ -55247,14 +54816,12 @@ eksportnya	19	OTHER	eksport
 ondol	19	OTHER
 muhajir	19	OTHER
 cajamarca	19	OTHER
-bki	19	OTHER
 antonescu	19	OTHER
 banca	19	OTHER
 bloemfontein	19	OTHER
 ndebele	19	OTHER
 nuba	19	OTHER
 lindgren	19	OTHER
-gruy	19	OTHER
 frye	19	OTHER
 ez-zor	19	OTHER
 psikososial	19	OTHER
@@ -55482,7 +55049,6 @@ tekek	19	OTHER
 concordance	19	OTHER
 pleret	19	OTHER
 montferrat	19	OTHER
-ngd	19	OTHER
 ejektif	19	OTHER
 bertuturan	19	OTHER
 rabbinik	19	OTHER
@@ -55813,7 +55379,6 @@ prokuplje	19	OTHER
 fenn	19	OTHER
 boyar	19	OTHER
 sakup	19	OTHER
-caff	19	OTHER
 sweat	19	OTHER
 mobarakeh	19	OTHER
 singham	19	OTHER
@@ -55827,7 +55392,6 @@ genrenya	19	OTHER	genre
 zid	19	OTHER
 eunuch	19	OTHER
 lisda	19	OTHER
-bner	19	OTHER
 adkins	19	OTHER
 ivanhoe	19	OTHER
 berungis	19	OTHER
@@ -55875,7 +55439,6 @@ yu-shin	19	OTHER
 allg	19	OTHER
 dard	19	OTHER
 relasi	19	OTHER
-lde	19	OTHER
 tirani	19	OTHER
 hailey	19	OTHER
 valls	19	OTHER
@@ -55941,7 +55504,6 @@ daijin	19	OTHER
 yavuz	19	OTHER
 voivodeship	19	OTHER
 mashiro	19	OTHER
-hamgy	19	OTHER
 bijin	19	OTHER
 d-max	19	OTHER
 giamatti	19	OTHER
@@ -56011,7 +55573,6 @@ kledek	19	OTHER
 ick	19	OTHER
 regione	19	OTHER
 hazri	19	OTHER
-jfalu	19	OTHER
 sikl	19	OTHER
 encanto	19	OTHER
 melgar	19	OTHER
@@ -56336,7 +55897,6 @@ menurunkannya	18	OTHER	menurunkan
 tadeusz	18	OTHER
 tertuanya	18	OTHER	tua
 walvis	18	OTHER
-rden	18	OTHER
 pippi	18	OTHER
 pelariannya	18	OTHER
 albula	18	OTHER
@@ -56390,7 +55950,6 @@ konsumer	18	OTHER
 kemendor	18	OTHER
 pematah	18	OTHER
 oboe	18	OTHER
-nggu	18	OTHER
 rebat	18	OTHER
 tzu-ying	18	OTHER
 rdi	18	OTHER
@@ -56444,7 +56003,6 @@ memperlambat	18	OTHER
 kusa	18	OTHER
 rakshasa	18	OTHER
 unita	18	OTHER
-louren	18	OTHER
 luau	18	OTHER
 antun	18	OTHER
 jis	18	OTHER
@@ -56527,7 +56085,6 @@ kori	18	OTHER
 kilobait	18	OTHER
 amorf	18	OTHER
 stowe	18	OTHER
-drugbank	18	OTHER
 viviana	18	OTHER
 jeffrydin	18	OTHER
 warnada	18	OTHER
@@ -56577,7 +56134,6 @@ lotion	18	OTHER
 disterilkan	18	OTHER
 waldemar	18	OTHER
 skuamus	18	OTHER
-cimeti	18	OTHER
 artem	18	OTHER
 sokrates	18	OTHER
 tbc	18	OTHER
@@ -56823,7 +56379,6 @@ afs	18	OTHER
 brienne	18	OTHER
 wabash	18	OTHER
 melencongkan	18	OTHER
-alcal	18	OTHER
 daiki	18	OTHER
 capitoline	18	OTHER
 rutte	18	OTHER
@@ -57006,7 +56561,6 @@ szechuan	18	OTHER
 sommer	18	OTHER
 buttowski	18	OTHER
 tru	18	OTHER
-rcules	18	OTHER
 majors	18	OTHER
 sipa	18	OTHER
 abt	18	OTHER
@@ -57107,7 +56661,6 @@ giralda	18	OTHER
 orientalisme	18	OTHER
 sills	18	OTHER
 jud	18	OTHER
-chter	18	OTHER
 ihr	18	OTHER
 claudine	18	OTHER
 barto	18	OTHER
@@ -57196,7 +56749,6 @@ muchus	18	OTHER
 kotta	18	OTHER
 schurr	18	OTHER
 byst	18	OTHER
-dzyrzec	18	OTHER
 jamaicensis	18	OTHER
 delvin	18	OTHER
 mantilla	18	OTHER
@@ -57256,7 +56808,6 @@ periodontium	18	OTHER
 hyun-joon	18	OTHER
 margahayu	18	OTHER
 rapak	18	OTHER
-saint-f	18	OTHER
 aurich	18	OTHER
 bentheim	18	OTHER
 bussi	18	OTHER
@@ -57308,9 +56859,7 @@ hyun-jae	18	OTHER
 eun-ha	18	OTHER
 tenjo	18	OTHER
 mequinenza	18	OTHER
-oberf	18	OTHER
 rajapalayam	18	OTHER
-ichov	18	OTHER
 lete	18	OTHER
 bercawak	18	OTHER
 palio	18	OTHER
@@ -57360,7 +56909,6 @@ keberpancaran	18	OTHER
 esarhadon	18	OTHER
 gomishan	18	OTHER
 papparich	18	OTHER
-ltj	18	OTHER
 eunwoo	18	OTHER
 laxmikant-pyarelal	18	OTHER
 ph-pkr	18	OTHER
@@ -57479,7 +57027,6 @@ piedras	18	OTHER
 pemimpi	18	OTHER
 stag	18	OTHER
 paris-saclay	18	OTHER
-s-rouen	18	OTHER
 comt	18	OTHER
 disaingi	18	OTHER	menyaingi
 hainaut	18	OTHER
@@ -57660,7 +57207,6 @@ ridip	18	OTHER
 tabin	18	OTHER
 temminckii	18	OTHER
 sugi	18	OTHER
-ibr	18	OTHER
 kompleksnya	18	OTHER
 faure	18	OTHER
 idiopatik	18	OTHER
@@ -57841,16 +57387,13 @@ wasps	18	OTHER
 mucronata	18	OTHER
 sawah-sawah	18	OTHER
 griffithii	18	OTHER
-tenochtitl	18	OTHER
 memakaikan	18	OTHER
 asleep	18	OTHER
 kegemparan	18	OTHER
-ngzh	18	OTHER
 badau	18	OTHER
 wasa	18	OTHER
 nazianzus	18	OTHER
 kirkpatrick	18	OTHER
-michoac	18	OTHER
 memeluknya	18	OTHER	memeluk
 tejada	18	OTHER
 mendocino	18	OTHER
@@ -58014,7 +57557,6 @@ dorsey	18	OTHER
 geta	18	OTHER
 tereshchenko	18	OTHER
 leite	18	OTHER
-milutinovi	18	OTHER
 jeopardy	18	OTHER
 sirhan	18	OTHER
 mahinda	18	OTHER
@@ -58161,7 +57703,6 @@ pakit	18	OTHER
 sesma	18	OTHER
 babang	18	OTHER
 kastrato	18	OTHER
-tten	18	OTHER
 ayin	18	OTHER
 dudu	18	OTHER
 suphanburi	18	OTHER
@@ -58177,7 +57718,6 @@ sheinafia	18	OTHER
 mullen	18	OTHER
 pendarab	18	OTHER
 pelesapan	18	OTHER
-longrightarrow	18	OTHER
 koma-koma	18	OTHER
 mensudut	18	OTHER
 aloe	18	OTHER
@@ -58237,7 +57777,6 @@ ogc	18	OTHER
 geotapak	18	OTHER
 kaingaran	18	OTHER
 ventrikular	18	OTHER
-giment	18	OTHER
 rukongai	18	OTHER
 photogenic	18	OTHER
 rengkung	18	OTHER
@@ -58348,7 +57887,6 @@ young-ji	18	OTHER
 lpb	18	OTHER
 osment	18	OTHER
 ampersan	18	OTHER
-behl	18	OTHER
 randhir	18	OTHER
 rowing	18	OTHER
 vitantonio	18	OTHER
@@ -58388,7 +57926,6 @@ suzzanna	18	OTHER
 lyana	18	OTHER
 grisha	18	OTHER
 janusz	18	OTHER
-tokrzyskie	18	OTHER
 nagy	18	OTHER
 al-rayyan	18	OTHER
 fandango	18	OTHER
@@ -58504,8 +58041,6 @@ brookesia	18	OTHER
 sikha	18	OTHER
 huzair	18	OTHER
 urue	18	OTHER
-ss-standartenf	18	OTHER
-ss-oberf	18	OTHER
 compagno	18	OTHER
 aralyn	18	OTHER
 epn	18	OTHER
@@ -58517,7 +58052,6 @@ klod	18	OTHER
 nusapenida	18	OTHER
 sindanglaya	18	OTHER
 keeshond	18	OTHER
-ffcccc	18	OTHER
 arjasari	18	OTHER
 cicadas	18	OTHER
 cibungbulang	18	OTHER
@@ -58662,7 +58196,6 @@ didapatinya	17	OTHER	mendapati
 exchequer	17	OTHER
 brumaire	17	OTHER
 kubisme	17	OTHER
-caball	17	OTHER
 bertunas	17	OTHER
 muntiacus	17	OTHER
 tsukuyomi	17	OTHER
@@ -58790,7 +58323,6 @@ fuerte	17	OTHER
 tenggaranya	17	OTHER	tenggara
 kongsian	17	OTHER
 lambungan	17	NOUN,OTHER
-portugu	17	OTHER
 bueno	17	OTHER
 iramanya	17	OTHER
 estad	17	OTHER
@@ -58901,7 +58433,6 @@ equidae	17	OTHER
 raheem	17	OTHER
 lga	17	OTHER
 limassol	17	OTHER
-kabor	17	OTHER
 maneaba	17	OTHER
 xxv	17	OTHER
 perlaksanaannya	17	OTHER	perlaksanaan
@@ -58917,7 +58448,6 @@ dinukilkan	17	OTHER
 laterit	17	OTHER
 anyelir	17	OTHER
 tavares	17	OTHER
-emaj	17	OTHER
 edarannya	17	OTHER
 foe	17	OTHER
 mencalonkannya	17	OTHER	mencalonkan
@@ -59039,14 +58569,12 @@ rengasdengklok	17	OTHER
 sjarifuddin	17	OTHER
 berhentinya	17	OTHER	berhenti
 godean	17	OTHER
-dand	17	OTHER
 assaat	17	OTHER
 farok	17	OTHER
 bil-bil	17	OTHER
 perkatan	17	OTHER
 perlapan	17	OTHER
 kadhal	17	OTHER
-tendard	17	OTHER
 menggaru	17	OTHER
 sanatorium	17	OTHER
 senireka	17	OTHER
@@ -59306,7 +58834,6 @@ tetrarki	17	OTHER
 psammetichus	17	OTHER
 pythia	17	OTHER
 walad	17	OTHER
-tzen	17	OTHER
 revere	17	OTHER
 karnal	17	OTHER
 cassander	17	OTHER
@@ -59338,7 +58865,6 @@ frankfurter	17	OTHER
 kehampiran	17	NOUN,OTHER
 berhelai-helai	17	OTHER
 dikimpal	17	OTHER
-lothl	17	OTHER
 calormen	17	OTHER
 wordsworth	17	OTHER
 aksan	17	OTHER
@@ -59386,8 +58912,6 @@ mazin	17	OTHER
 gyan	17	OTHER
 fanzine	17	OTHER
 samuri	17	OTHER
-chembox	17	OTHER
-verifiedrevid	17	OTHER
 incubus	17	OTHER
 sfa	17	OTHER
 pemancit	17	OTHER
@@ -59445,7 +58969,6 @@ ranieri	17	OTHER
 gojira	17	OTHER
 putra-lrt	17	OTHER
 unef	17	OTHER
-tjens	17	OTHER
 neurosis	17	OTHER
 farrow	17	OTHER
 ubong	17	OTHER
@@ -59488,7 +59011,6 @@ discuss	17	VERB
 piraminks	17	OTHER
 berhiasan	17	OTHER
 tegan	17	OTHER
-bubl	17	OTHER
 yaacub	17	OTHER
 marineford	17	OTHER
 riddick	17	OTHER
@@ -59603,7 +59125,6 @@ pengokot	17	OTHER
 iol	17	OTHER
 kusunoki	17	OTHER
 sakae	17	OTHER
-ningen	17	OTHER
 donburi	17	OTHER
 varga	17	OTHER
 desam	17	OTHER
@@ -59693,8 +59214,6 @@ bunbury	17	OTHER
 emmen	17	OTHER
 epe	17	OTHER
 sopra	17	OTHER
-mtland	17	OTHER
-hvi	17	OTHER
 nfa	17	OTHER
 aminat	17	OTHER
 tka	17	OTHER
@@ -59723,7 +59242,6 @@ admir	17	OTHER
 alumini	17	OTHER
 puso	17	OTHER
 guilherme	17	OTHER
-tillon	17	OTHER
 elt	17	OTHER
 sherwani	17	OTHER
 alon	17	OTHER
@@ -59749,7 +59267,6 @@ hanak	17	OTHER
 tufanbeyli	17	OTHER
 sengupta	17	OTHER
 megha	17	OTHER
-krtel	17	OTHER
 hyams	17	OTHER
 ggt	17	OTHER
 lehrman	17	OTHER
@@ -59765,7 +59282,6 @@ ganchong	17	OTHER
 botafogo	17	OTHER
 macaw	17	OTHER
 sukapura	17	OTHER
-oberallg	17	OTHER
 tirschenreuth	17	OTHER
 sereal	17	OTHER
 yuva	17	OTHER
@@ -59909,7 +59425,6 @@ chaya	17	OTHER
 siya	17	OTHER
 dharmaraja	17	OTHER
 mesosfera	17	OTHER
-gional	17	OTHER
 origines	17	OTHER
 hystrix	17	OTHER
 mikrosaat	17	OTHER
@@ -59974,9 +59489,7 @@ raff	17	OTHER
 diskrit	17	OTHER
 faj	17	OTHER
 chambre	17	OTHER
-bourgogne-franche-comt	17	OTHER
 rambouillet	17	OTHER
-sotteville-l	17	OTHER
 kerdas	17	OTHER
 packer	17	OTHER
 assyakirin	17	OTHER
@@ -60043,7 +59556,6 @@ ucb	17	OTHER
 putera-puteranya	17	OTHER
 scheldt	17	OTHER
 merckx	17	OTHER
-rshavn	17	OTHER
 comecon	17	OTHER
 patricio	17	OTHER
 congreso	17	OTHER
@@ -60057,7 +59569,6 @@ sorbia	17	OTHER
 cpp	17	OTHER
 lereng-lereng	17	OTHER
 disubsidi	17	OTHER
-nch	17	OTHER
 eksistensial	17	OTHER
 fumarol	17	OTHER
 disetempatkan	17	OTHER
@@ -60215,7 +59726,6 @@ jayewardene	17	OTHER
 basotho	17	OTHER
 bridgetown	17	OTHER
 mariel	17	OTHER
-vladim	17	OTHER
 aeruginosa	17	OTHER
 serval	17	OTHER
 racal	17	OTHER
@@ -60235,7 +59745,6 @@ distraction	17	OTHER
 frelimo	17	OTHER
 mascarene	17	OTHER
 diulang-ulang	17	OTHER
-articleid	17	OTHER
 ketirisan	17	OTHER
 menghoskan	17	OTHER
 rpf	17	OTHER
@@ -60351,7 +59860,6 @@ learjet	17	OTHER
 agadir	17	OTHER
 bombalai	17	OTHER
 mempengaruhinya	17	OTHER	mempengaruhi
-printf	17	OTHER
 hellespont	17	OTHER
 menghadang	17	OTHER
 daisi	17	NOUN,OTHER
@@ -60363,7 +59871,6 @@ warlords	17	OTHER
 misiones	17	OTHER
 memotivasi	17	OTHER
 gottlob	17	OTHER
-forall	17	OTHER
 tsunayoshi	17	OTHER
 tsunoda	17	OTHER
 doktoral	17	OTHER
@@ -60623,7 +60130,6 @@ braddock	17	OTHER
 celso	17	OTHER
 inggeris-saxon	17	OTHER
 kon-tiki	17	OTHER
-lmecid	17	OTHER
 nieto	17	OTHER
 yamoussoukro	17	OTHER
 hye-bin	17	OTHER
@@ -60709,7 +60215,6 @@ abung	17	OTHER
 numerik	17	OTHER
 notte	17	OTHER
 thinker	17	OTHER
-neufch	17	OTHER
 mautnya	17	OTHER	maut
 qahtan	17	OTHER
 sahri	17	OTHER
@@ -60794,7 +60299,6 @@ transduser	17	OTHER
 jeune	17	OTHER
 abjad-abjad	17	NOUN,OTHER	abjad
 junichi	17	OTHER
-ziers	17	OTHER
 impedans	17	NOUN,OTHER
 nikotinamida	17	OTHER
 asetoasetat	17	OTHER
@@ -60882,7 +60386,6 @@ fallax	17	OTHER
 gerritsen	17	OTHER
 pendebat	17	OTHER
 simla	17	OTHER
-zdemir	17	OTHER
 ische	17	OTHER
 uminari	17	OTHER
 monteith	17	OTHER
@@ -61004,7 +60507,6 @@ penggalangan	17	OTHER
 jasmina	17	OTHER
 fasia	17	OTHER
 yuusuke	17	OTHER
-ldots	17	OTHER
 kachuusha	17	OTHER
 ikoma	17	OTHER
 hermeneutik	17	OTHER
@@ -61047,7 +60549,6 @@ kalaha	17	OTHER
 paar	17	OTHER
 weakest	17	OTHER
 fists	17	OTHER
-ukasz	17	OTHER
 catopsilia	17	OTHER
 margulis	17	OTHER
 sajat	17	OTHER
@@ -61063,7 +60564,6 @@ ichabod	17	OTHER
 daruma	17	OTHER
 cristata	17	OTHER
 kebor	17	OTHER
-kenky	17	OTHER
 benutan	17	OTHER
 tajan	17	OTHER
 ncc	17	OTHER
@@ -61074,7 +60574,6 @@ varadkar	17	OTHER
 cassano	17	OTHER
 lca	17	OTHER
 pemaksa	17	OTHER
-moravsk	17	OTHER
 carrousel	17	OTHER
 alcs	17	OTHER
 zv	17	OTHER
@@ -61146,8 +60645,6 @@ penjimat	17	OTHER
 benzaiten	17	OTHER
 kopyor	17	OTHER
 aichach-friedberg	17	OTHER
-tting	17	OTHER
-chstadt	17	OTHER
 pfaffenhofen	17	OTHER
 acerbi	17	OTHER
 saint-antoine	17	OTHER
@@ -61191,7 +60688,6 @@ sojangi	17	OTHER
 bayadh	17	OTHER
 shiroma	17	OTHER
 saywho	17	OTHER
-fven	17	OTHER
 jubai	17	OTHER
 nyctereutes	17	OTHER
 cheirogaleus	17	OTHER
@@ -61346,7 +60842,6 @@ dodoi	16	OTHER
 glasiologi	16	OTHER
 borda	16	OTHER
 chimborazo	16	OTHER
-access-date	16	OTHER
 lautan-lautan	16	NOUN,OTHER	lautan
 louis-philippe	16	OTHER
 piton	16	OTHER
@@ -61482,7 +60977,6 @@ argentinas	16	OTHER
 kargonya	16	OTHER
 isar	16	OTHER
 tuen	16	OTHER
-nsson	16	OTHER
 qazvin	16	OTHER
 mehrabad	16	OTHER
 otomobil	16	OTHER
@@ -61655,7 +61149,6 @@ autopilot	16	OTHER
 marquette	16	OTHER
 durch	16	OTHER
 pengiktirafannya	16	OTHER	pengiktirafan
-quez	16	OTHER
 stearns	16	OTHER
 inge	16	OTHER
 lilongwe	16	OTHER
@@ -61728,7 +61221,6 @@ dibiasakan	16	OTHER	membiasakan
 kecintaannya	16	OTHER	kecintaan
 rujukan-rujukan	16	NOUN,OTHER	rujukan
 weymouth	16	OTHER
-epit	16	OTHER
 indoktrinasi	16	OTHER
 keanekaragaman	16	OTHER
 dirotan	16	OTHER	merotan
@@ -61838,7 +61330,6 @@ kittel	16	OTHER
 substansial	16	OTHER
 shalihin	16	OTHER
 azry	16	OTHER
-ibrahimovi	16	OTHER
 okuma	16	OTHER
 paket-paket	16	OTHER
 hakama	16	OTHER
@@ -61997,7 +61488,6 @@ bda	16	OTHER
 seranta	16	OTHER
 gpm	16	OTHER
 epolet	16	OTHER
-inline	16	OTHER
 dsa	16	OTHER
 policeman	16	OTHER
 ajibarang	16	OTHER
@@ -62111,7 +61601,6 @@ foxy	16	OTHER
 hushairy	16	OTHER
 kontroversinya	16	OTHER
 runut-runut	16	OTHER
-linedata	16	OTHER
 matagi	16	OTHER
 chipotle	16	OTHER
 tiffin	16	OTHER
@@ -62268,7 +61757,6 @@ montrose	16	OTHER
 keon	16	OTHER
 tais	16	OTHER
 ayez	16	OTHER
-rrem	16	OTHER
 toowoomba	16	OTHER
 abdan	16	OTHER
 zuhri	16	OTHER
@@ -62291,10 +61779,8 @@ petya	16	OTHER
 wissenschaft	16	OTHER
 tarsier	16	OTHER
 pengoperasiannya	16	OTHER
-evol	16	OTHER
 redcliffe	16	OTHER
 taleb	16	OTHER
-dscf	16	OTHER
 acutipennis	16	OTHER
 makyong	16	OTHER
 macgregor	16	OTHER
@@ -62315,7 +61801,6 @@ strap	16	OTHER
 curi-curi	16	OTHER
 arborophila	16	OTHER
 tppa	16	OTHER
-bezd	16	OTHER
 lupo	16	OTHER
 dismas	16	OTHER
 ponder	16	OTHER
@@ -62326,12 +61811,10 @@ lahaina	16	OTHER
 thoracica	16	OTHER
 shriya	16	OTHER
 hiroo	16	OTHER
-national-football-teams	16	OTHER
 ko-akademik	16	OTHER
 praveen	16	OTHER
 egerton	16	OTHER
 parkland	16	OTHER
-delbr	16	OTHER
 conger	16	OTHER
 dybala	16	OTHER
 terjahan	16	OTHER
@@ -62493,7 +61976,6 @@ fant	16	OTHER
 antiproton	16	OTHER
 paju	16	OTHER
 heidekreis	16	OTHER
-dharz	16	OTHER
 cinemascope	16	OTHER
 jcr	16	OTHER
 shahardin	16	OTHER
@@ -62514,7 +61996,6 @@ cotillard	16	OTHER
 belorussia	16	OTHER
 perwila	16	OTHER
 skyguard	16	OTHER
-hachik	16	OTHER
 reiki	16	OTHER
 quince	16	OTHER
 gradi	16	OTHER
@@ -62524,20 +62005,16 @@ munisipalitas	16	OTHER
 vltavou	16	OTHER
 jast	16	OTHER
 peele	16	OTHER
-borj	16	OTHER
 sertik	16	OTHER
-tersloh	16	OTHER
 rionegro	16	OTHER
 siniawan	16	OTHER
 saibatin	16	OTHER
 paleocene	16	OTHER
 rall	16	OTHER
 shep	16	OTHER
-nytimes	16	OTHER
 archiv	16	OTHER
 assaadah	16	OTHER
 himani	16	OTHER
-bergstra	16	OTHER
 rapha	16	OTHER
 karoot	16	OTHER
 yunalis	16	OTHER
@@ -62578,10 +62055,8 @@ insigne	16	OTHER
 ads-b	16	OTHER
 vivio	16	OTHER
 zeenat	16	OTHER
-aszczykowski	16	OTHER
 sahung	16	OTHER
 herbig	16	OTHER
-stroke-width	16	OTHER
 mengkawang	16	OTHER
 meratifikasikan	16	OTHER
 jianghu	16	OTHER
@@ -62592,7 +62067,6 @@ pimping	16	OTHER
 takechiyo	16	OTHER
 raisen	16	OTHER
 gargano	16	OTHER
-rstenfeldbruck	16	OTHER
 goyer	16	OTHER
 zahn	16	OTHER
 waiz	16	OTHER
@@ -62653,7 +62127,6 @@ xara	16	OTHER
 tahltan	16	OTHER
 brakisefali	16	OTHER
 khenchela	16	OTHER
-milinkovi	16	OTHER
 bronchiseptica	16	OTHER
 sint-truiden	16	OTHER
 banjarangkan	16	OTHER
@@ -62694,7 +62167,6 @@ sohu	16	OTHER
 witsel	16	OTHER
 springboard	16	OTHER
 chang-hoon	16	OTHER
-alhano	16	OTHER
 dulquer	16	OTHER
 teamwidth	16	OTHER
 tippeligaen	16	OTHER
@@ -62748,7 +62220,6 @@ fosfatidilinositol	16	OTHER
 utaite	16	OTHER
 ciptagelar	16	OTHER
 mccorvey	16	OTHER
-mathsf	16	OTHER
 tenofovir	16	OTHER
 kotsky	16	OTHER
 kelaup	16	OTHER
@@ -62863,7 +62334,6 @@ aromanya	16	OTHER
 dulcis	16	OTHER
 beduk	16	OTHER
 cyme	16	OTHER
-sahag	16	OTHER
 jangkahayat	16	OTHER
 infark	16	OTHER
 ovale	16	OTHER
@@ -62911,7 +62381,6 @@ kelor	16	OTHER
 ritual-ritual	16	NOUN,OTHER	ritual
 vannes	16	OTHER
 amboise	16	OTHER
-teauroux	16	OTHER
 argenteuil	16	OTHER
 redbridge	16	OTHER
 alsatian	16	OTHER
@@ -63022,7 +62491,6 @@ penghambaan	16	OTHER
 pathom	16	OTHER
 melimpahi	16	OTHER
 antakya	16	OTHER
-dolmabah	16	OTHER
 reas	16	OTHER
 sumter	16	OTHER
 penghalangan	16	OTHER
@@ -63086,9 +62554,7 @@ rupat	16	OTHER
 mataraman	16	OTHER
 pakubuwono	16	OTHER
 skanderbeg	16	OTHER
-lezh	16	OTHER
 ekstraktif	16	OTHER
-eljko	16	OTHER
 lahoud	16	OTHER
 mengutuknya	16	OTHER	mengutuk
 vigilance	16	OTHER
@@ -63139,7 +62605,6 @@ agile	16	OTHER
 yudistira	16	OTHER
 duryodana	16	OTHER
 alkisah	16	OTHER
-assun	16	OTHER
 netball	16	OTHER
 hussite	16	OTHER
 procopius	16	OTHER
@@ -63411,7 +62876,6 @@ balthazar	16	OTHER
 tenggala	16	OTHER
 horoskop	16	OTHER
 belitong	16	OTHER
-mathcal	16	OTHER
 hamper	16	OTHER
 diaduk	16	OTHER
 lembek	16	OTHER
@@ -63603,7 +63067,6 @@ raimondo	16	OTHER
 peda	16	OTHER
 balotelli	16	OTHER
 rustica	16	OTHER
-hammarskj	16	OTHER
 qutuz	16	OTHER
 musee	16	OTHER
 eretria	16	OTHER
@@ -63737,7 +63200,6 @@ paulsen	16	OTHER
 winifred	16	OTHER
 matsushima	16	OTHER
 jnn	16	OTHER
-kioku	16	OTHER
 daioh	16	OTHER
 tegami	16	OTHER
 postwoman	16	OTHER
@@ -63838,7 +63300,6 @@ flait	16	OTHER
 lungsin	16	OTHER
 stavropol	16	OTHER
 skuner	16	OTHER
-brankovi	16	OTHER
 sariah	16	OTHER
 norreen	16	OTHER
 atasha	16	OTHER
@@ -63895,7 +63356,6 @@ swades	16	OTHER
 idiots	16	OTHER
 jugam	16	OTHER
 caritas	16	OTHER
-ngeles	16	OTHER
 tjoei	16	OTHER
 mcfarlane	16	OTHER
 regalia	16	OTHER
@@ -63983,7 +63443,6 @@ cruella	16	OTHER
 hetfield	16	OTHER
 kelso	16	OTHER
 paes	16	OTHER
-gya	16	OTHER
 alinskie	16	OTHER
 balaban	16	OTHER
 piola	16	OTHER
@@ -64097,7 +63556,6 @@ rosneft	16	OTHER
 kfar	16	OTHER
 xiaoming	16	OTHER
 halofit	16	OTHER
-cfrac	16	OTHER
 cattrall	16	OTHER
 athabaska	16	OTHER
 dorsum	16	OTHER
@@ -64142,7 +63600,6 @@ merawang	16	OTHER
 mashable	16	OTHER
 soo-mi	16	OTHER
 kumun	16	OTHER
-nalo	16	OTHER
 assyairiyah	16	OTHER
 palmeriam	16	OTHER
 markatin	16	OTHER
@@ -64155,7 +63612,6 @@ sepaku	16	OTHER
 ostprignitz-ruppin	16	OTHER
 zollernalbkreis	16	OTHER
 ebersberg	16	OTHER
-erlangen-h	16	OTHER
 steinfurt	16	OTHER
 necropolis	16	OTHER
 teitan	16	OTHER
@@ -64465,13 +63921,11 @@ diperanakkan	15	OTHER	memperanakkan
 bersunat	15	OTHER
 definisinya	15	OTHER
 jksm	15	OTHER
-atid	15	OTHER
 radionuklid	15	OTHER
 isme	15	OTHER
 boucher	15	OTHER
 biruni	15	OTHER
 proto-melayu	15	OTHER
-saraca	15	OTHER
 bersetentangan	15	OTHER
 yule	15	OTHER
 fonotaktik	15	OTHER
@@ -64560,14 +64014,12 @@ anugerahnya	15	OTHER
 operanya	15	OTHER
 ermita	15	OTHER
 subkawasan	15	OTHER
-kesfeh	15	OTHER
 ngos	15	OTHER
 geiser	15	OTHER
 timurlang	15	OTHER
 chehel	15	OTHER
 khoisan	15	OTHER
 sardegna	15	OTHER
-honn	15	OTHER
 coex	15	OTHER
 cyrene	15	OTHER
 distrito	15	OTHER
@@ -64579,13 +64031,11 @@ bahay	15	OTHER
 lusatia	15	OTHER
 jazan	15	OTHER
 botanik	15	OTHER
-ppen-geiger	15	OTHER
 lorca	15	OTHER
 umkhonto	15	OTHER
 tswana	15	OTHER
 gordimer	15	OTHER
 pembiayaannya	15	OTHER
-lagerl	15	OTHER
 helvetia	15	OTHER
 fondue	15	OTHER
 hurri	15	OTHER
@@ -64729,7 +64179,6 @@ trianon	15	OTHER
 polifiletik	15	OTHER
 psk	15	OTHER
 brava	15	OTHER
-embal	15	OTHER
 keterpencilan	15	OTHER
 schelde	15	OTHER
 rst	15	OTHER
@@ -64914,7 +64363,6 @@ haywood	15	OTHER
 araba	15	OTHER
 yod	15	OTHER
 variasi-variasi	15	NOUN,OTHER	variasi
-anxi	15	OTHER
 geluncuran	15	OTHER
 hungari	15	OTHER
 stalemate	15	OTHER
@@ -64948,7 +64396,6 @@ jayakatwang	15	OTHER
 menander	15	OTHER
 lovejoy	15	OTHER
 appleby	15	OTHER
-ngch	15	OTHER
 noche	15	OTHER
 adharma	15	OTHER
 bartolome	15	OTHER
@@ -65049,7 +64496,6 @@ saintis-saintis	15	OTHER
 maujud	15	OTHER
 lenz	15	OTHER
 digerudi	15	OTHER	menggerudi
-itek	15	OTHER
 grimmauld	15	OTHER
 selabak	15	OTHER
 menyembahkan	15	OTHER
@@ -65160,7 +64606,6 @@ celtics	15	OTHER
 verdes	15	OTHER
 transrapid	15	OTHER
 litvinenko	15	OTHER
-nosuke	15	OTHER
 anggika	15	OTHER
 carlina	15	OTHER
 wiggins	15	OTHER
@@ -65203,7 +64648,6 @@ furius	15	OTHER
 kesumat	15	OTHER
 menerpa	15	OTHER
 osmani	15	OTHER
-ophile	15	OTHER
 biddle	15	OTHER
 massimiliano	15	OTHER
 huntly	15	OTHER
@@ -65378,7 +64822,6 @@ naraku	15	OTHER
 belasnya	15	OTHER
 conceicao	15	OTHER
 pelaihari	15	OTHER
-lisabeth	15	OTHER
 lumia	15	OTHER
 ibrahimi	15	OTHER
 kyung-won	15	OTHER
@@ -65390,7 +64833,6 @@ tweedie	15	OTHER
 dijolok	15	OTHER	menjolok
 misbah	15	OTHER
 fantine	15	OTHER
-rgio	15	OTHER
 zuhair	15	OTHER
 baldur	15	OTHER
 xaver	15	OTHER
@@ -65475,7 +64917,6 @@ wurm	15	OTHER
 abbie	15	OTHER
 juhan	15	OTHER
 genevi	15	OTHER
-hans-j	15	OTHER
 nunn	15	OTHER
 izuru	15	OTHER
 moke	15	OTHER
@@ -65493,7 +64934,6 @@ sudhir	15	OTHER
 nirmal	15	OTHER
 asx	15	OTHER
 afidah	15	OTHER
-hlke	15	OTHER
 citah	15	OTHER
 nyang	15	OTHER
 joesoef	15	OTHER
@@ -65559,7 +64999,6 @@ summon	15	OTHER
 teleport	15	OTHER
 taisuke	15	OTHER
 altona	15	OTHER
-uluda	15	OTHER
 utsukushii	15	OTHER
 jacek	15	OTHER
 dacheng	15	OTHER
@@ -65590,7 +65029,6 @@ subtempoh	15	OTHER
 banarsidass	15	OTHER
 georgette	15	OTHER
 coster	15	OTHER
-onard	15	OTHER
 polyana	15	OTHER
 kagura	15	OTHER
 superlatif	15	OTHER
@@ -65762,7 +65200,6 @@ sincik	15	OTHER
 kiheitai	15	OTHER
 kuizm	15	OTHER
 stevan	15	OTHER
-joveti	15	OTHER
 petre	15	OTHER
 datan	15	OTHER
 maje	15	OTHER
@@ -65787,8 +65224,6 @@ castellar	15	OTHER
 emmendingen	15	OTHER
 freyung-grafenau	15	OTHER
 waldeck-frankenberg	15	OTHER
-mansfeld-s	15	OTHER
-rigord	15	OTHER
 simha	15	OTHER
 bulaq	15	OTHER
 cinerascens	15	OTHER
@@ -65856,8 +65291,6 @@ namwon	15	OTHER
 do-kyung	15	OTHER
 chlum	15	OTHER
 tky	15	OTHER
-dlouh	15	OTHER
-ejov	15	OTHER
 rudraksha	15	OTHER
 bracke	15	OTHER
 schipperke	15	OTHER
@@ -65894,7 +65327,6 @@ salawu	15	OTHER
 sindangagung	15	OTHER
 pleurodira	15	OTHER
 tanggeung	15	OTHER
-umlija	15	OTHER
 prijepolje	15	OTHER
 evci	15	OTHER
 piridoksal	15	OTHER
@@ -65911,7 +65343,6 @@ kuh-e	15	OTHER
 ye-na	15	OTHER
 mignolet	15	OTHER
 sadio	15	OTHER
-superta	15	OTHER
 kebiskopan	15	OTHER
 farage	15	OTHER
 ziege	15	OTHER
@@ -66007,7 +65438,6 @@ gaurotina	15	OTHER
 gnathostrangalia	15	OTHER
 pseudotypocerus	15	OTHER
 kahinah	15	OTHER
-danilovi	15	OTHER
 kelce	15	OTHER
 kesko	15	OTHER
 starukhin	15	OTHER
@@ -66198,7 +65628,6 @@ rila	14	OTHER
 hasri	14	OTHER
 roskilde	14	OTHER
 menaklukinya	14	OTHER	menakluki
-ntgen	14	OTHER
 wernher	14	OTHER
 peminggiran	14	OTHER
 movimiento	14	OTHER
@@ -66362,7 +65791,6 @@ afro-ecuador	14	OTHER
 pra-hispanik	14	OTHER
 eloy	14	OTHER
 zelaya	14	OTHER
-nghu	14	OTHER
 unincorporated	14	OTHER
 mencerdaskan	14	OTHER
 taukeh	14	OTHER
@@ -66516,7 +65944,6 @@ katharina	14	OTHER
 rohaniwan	14	OTHER
 pelikan	14	OTHER
 tersedut	14	OTHER
-tekirda	14	OTHER
 hipposideros	14	OTHER
 visayan	14	OTHER
 al-ali	14	OTHER
@@ -66555,7 +65982,6 @@ engle	14	OTHER
 pendengarannya	14	OTHER
 patennya	14	OTHER
 ramaswamy	14	OTHER
-rterbuch	14	OTHER
 rinehart	14	OTHER
 menjimat	14	OTHER
 solidus	14	OTHER
@@ -66779,7 +66205,6 @@ telco	14	OTHER
 pengajuan	14	OTHER
 epson	14	OTHER
 atraksi	14	OTHER
-jien	14	OTHER
 trish	14	OTHER
 italics	14	OTHER
 alania	14	OTHER
@@ -66994,11 +66419,9 @@ shibusawa	14	OTHER
 kegerunan	14	OTHER
 handa	14	OTHER
 toshiki	14	OTHER
-uokalani	14	OTHER
 jinsei	14	OTHER
 keo	14	OTHER
 beulah	14	OTHER
-volution	14	OTHER
 cenozoic	14	OTHER
 badarayana	14	OTHER
 vasistha	14	OTHER
@@ -67009,7 +66432,6 @@ laetus	14	OTHER
 burmeister	14	OTHER
 habash	14	OTHER
 revisionisme	14	OTHER
-nguez	14	OTHER
 nipa	14	OTHER
 freaky	14	OTHER
 hockenheim	14	OTHER
@@ -67254,7 +66676,6 @@ lavrov	14	OTHER
 meitantei	14	OTHER
 sithambaram	14	OTHER
 marton	14	OTHER
-leymaniye	14	OTHER
 posavina	14	OTHER
 taliaferro	14	OTHER
 kinney	14	OTHER
@@ -67282,7 +66703,6 @@ aklan	14	OTHER
 juq	14	OTHER
 geforce	14	OTHER
 viacomcbs	14	OTHER
-zempl	14	OTHER
 koyasu	14	OTHER
 anatoliy	14	OTHER
 educator	14	OTHER
@@ -67329,7 +66749,6 @@ mullin	14	OTHER
 ranmaru	14	OTHER
 hegseth	14	OTHER
 moms	14	OTHER
-trinit	14	OTHER
 bongan	14	OTHER
 stubbs	14	OTHER
 sauerkraut	14	OTHER
@@ -67410,7 +66829,6 @@ lucemon	14	OTHER
 izuna	14	OTHER
 pazaryeri	14	OTHER
 erul	14	OTHER
-kahramanmara	14	OTHER
 betania	14	OTHER
 orthopedic	14	OTHER
 pesimisme	14	OTHER
@@ -67435,11 +66853,9 @@ vov	14	OTHER
 nunung	14	OTHER
 pakeer	14	OTHER
 aziziye	14	OTHER
-lnar	14	OTHER
 hanoud	14	OTHER
 lepu	14	OTHER
 suboti	14	OTHER
-bergstr	14	OTHER
 agapornis	14	OTHER
 jayo	14	OTHER
 aardman	14	OTHER
@@ -67448,7 +66864,6 @@ cantika	14	OTHER
 debai	14	OTHER
 tempilang	14	OTHER
 sakhawat	14	OTHER
-namak	14	OTHER
 naidaijin	14	OTHER
 parenggean	14	OTHER
 kizm	14	OTHER
@@ -67540,7 +66955,6 @@ hyung-sik	14	OTHER
 kheragarh	14	OTHER
 headland	14	OTHER
 castrillo	14	OTHER
-andir	14	OTHER
 filiformis	14	OTHER
 jizerou	14	OTHER
 aiza	14	OTHER
@@ -67566,7 +66980,6 @@ sodonghilir	14	OTHER
 wongratana	14	OTHER
 topola	14	OTHER
 atira	14	OTHER
-stdinchi	14	OTHER
 rabdomiolisis	14	OTHER
 dizaj	14	OTHER
 sareyn	14	OTHER
@@ -67819,7 +67232,6 @@ athar	14	OTHER
 muktabar	14	OTHER
 mujaddid	14	OTHER
 prosedur-prosedur	14	OTHER
-line-height	14	OTHER
 tanwin	14	OTHER
 beberap	14	OTHER
 kukur	14	OTHER	mengukur
@@ -67831,7 +67243,6 @@ philosophie	14	OTHER
 ablatif	14	ADJECTIVE
 kitabullah	14	OTHER
 renan	14	OTHER
-vreux	14	OTHER
 urbaine	14	OTHER
 calvi	14	OTHER
 vimy	14	OTHER
@@ -68131,7 +67542,6 @@ snipe	14	OTHER
 theori	14	OTHER
 senopati	14	OTHER
 borba	14	OTHER
-lyi	14	OTHER
 carbide	14	OTHER
 bermusafir	14	OTHER
 mengerjakannya	14	OTHER	mengerjakan
@@ -68416,7 +67826,6 @@ kanyon	14	OTHER
 perancis-kanada	14	OTHER
 rashtriya	14	OTHER
 dewaraja	14	OTHER
-aerom	14	OTHER
 asat	14	OTHER
 ataturk	14	OTHER
 sabena	14	OTHER
@@ -68598,14 +68007,12 @@ madoff	14	OTHER
 murtadza	14	OTHER
 leterme	14	OTHER
 kuszczak	14	OTHER
-eyjafjallaj	14	OTHER
 pompadour	14	OTHER
 lapu-lapu	14	OTHER
 yousaf	14	OTHER
 bezaan	14	OTHER
 lampard	14	OTHER
 lavs	14	OTHER
-copiap	14	OTHER
 hazare	14	OTHER
 nerpa	14	OTHER
 giggs	14	OTHER
@@ -68655,7 +68062,6 @@ maling	14	OTHER
 thewlis	14	OTHER
 diorientasikan	14	OTHER	mengorientasikan
 kibble	14	OTHER
-mendon	14	OTHER
 tibu	14	OTHER
 rosier	14	OTHER
 hurry	14	OTHER
@@ -68706,7 +68112,6 @@ dier	14	OTHER
 shammi	14	OTHER
 batchelor	14	OTHER
 espreso	14	OTHER
-glottolog	14	OTHER
 fenrir	14	OTHER
 keayuan	14	OTHER
 shahriza	14	OTHER
@@ -68809,7 +68214,6 @@ ditiupkan	14	OTHER	meniupkan
 passer	14	OTHER
 rhine-ruhr	14	OTHER
 ratha	14	OTHER
-santar	14	OTHER
 contessa	14	OTHER
 wikisumber	14	OTHER
 barzani	14	OTHER
@@ -68827,7 +68231,6 @@ dibolos	14	OTHER
 murtagh	14	OTHER
 gush	14	OTHER
 aharon	14	OTHER
-andaluc	14	OTHER
 merrie	14	OTHER
 mengejutkannya	14	OTHER	mengejutkan
 membaham	14	OTHER
@@ -69016,7 +68419,6 @@ rivanno	14	OTHER
 adif	14	OTHER
 ezza	14	OTHER
 lfs	14	OTHER
-rbe	14	OTHER
 khalkhin	14	OTHER
 msh	14	OTHER
 guilmon	14	OTHER
@@ -69072,7 +68474,6 @@ nib	14	OTHER
 kutcher	14	OTHER
 pokphand	14	OTHER
 rosemila	14	OTHER
-rdal	14	OTHER
 ngp	14	OTHER
 ilena	14	OTHER
 rosemarie	14	OTHER
@@ -69185,7 +68586,6 @@ fz	14	OTHER
 melankolia	14	OTHER
 kishino	14	OTHER
 graveyard	14	OTHER
-odot	14	OTHER
 eosinofil	14	OTHER
 guro	14	OTHER
 arndt	14	OTHER
@@ -69201,7 +68601,6 @@ gudrun	14	OTHER
 beersheba	14	OTHER
 rotblat	14	OTHER
 doenia	14	OTHER
-worldfootball	14	OTHER
 okm	14	OTHER
 wendel	14	OTHER
 kantha	14	OTHER
@@ -69331,7 +68730,6 @@ kertamukti	14	OTHER
 suresnes	14	OTHER
 kedaung	14	OTHER
 tanba	14	OTHER
-ukurova	14	OTHER
 anamur	14	OTHER
 mima	14	OTHER
 sderot	14	OTHER
@@ -69439,9 +68837,6 @@ omkara	14	OTHER
 komkor	14	OTHER
 flavolineata	14	OTHER
 elice	14	OTHER
-rybn	14	OTHER
-lesn	14	OTHER
-vky	14	OTHER
 phonographic	14	OTHER
 vicinus	14	OTHER
 marthae	14	OTHER
@@ -69676,7 +69071,6 @@ disusukan	13	OTHER	menyusukan
 memendek	13	OTHER
 dikromat	13	OTHER
 melambaikan	13	OTHER
-birut	13	OTHER
 hutannya	13	OTHER	hutan
 kejinggaan	13	OTHER
 liger	13	OTHER
@@ -69830,7 +69224,6 @@ kewizuraian	13	OTHER
 empanada	13	OTHER
 muharraq	13	OTHER
 walloon	13	OTHER
-marqu	13	OTHER
 caxias	13	OTHER
 dinasionalisasikan	13	OTHER	menasionalisasikan
 sukulen	13	OTHER
@@ -69852,7 +69245,6 @@ ktx	13	OTHER
 zapatista	13	OTHER
 mixtec	13	OTHER
 borno	13	OTHER
-rnson	13	OTHER
 liaquat	13	OTHER
 amistad	13	OTHER
 callao	13	OTHER
@@ -69860,8 +69252,6 @@ llosa	13	OTHER
 calabarzon	13	OTHER
 dianeksasi	13	OTHER
 gomu	13	OTHER
-stochowa	13	OTHER
-zamo	13	OTHER
 perancis-sepanyol	13	OTHER
 csb	13	OTHER
 setswana	13	OTHER
@@ -70015,7 +69405,6 @@ dipatuk	13	OTHER	patuk
 diperas	13	OTHER	memeras
 dinara	13	OTHER
 marcomanni	13	OTHER
-rtsj	13	OTHER
 andrus	13	OTHER
 melagakan	13	OTHER
 ericaceae	13	OTHER
@@ -70153,7 +69542,6 @@ tembuni	13	OTHER
 pengklorinan	13	OTHER
 sludge	13	OTHER
 snowden	13	OTHER
-timoth	13	OTHER
 skuarden	13	OTHER
 berpulang	13	OTHER
 yeshiva	13	OTHER
@@ -70547,7 +69935,6 @@ tupper	13	OTHER
 asahara	13	OTHER
 festspielhaus	13	OTHER
 overtur	13	OTHER
-nemanji	13	OTHER
 anin	13	OTHER
 syainie	13	OTHER
 diekstradisi	13	OTHER
@@ -70639,7 +70026,6 @@ anwardi	13	OTHER
 leachate	13	OTHER
 jhon	13	OTHER
 kero	13	OTHER
-akir	13	OTHER
 barangannya	13	OTHER	barangan
 kautsar	13	OTHER
 siprus	13	OTHER
@@ -70688,7 +70074,6 @@ loba	13	OTHER
 multicultural	13	OTHER
 beveridge	13	OTHER
 shaarani	13	OTHER
-rnik	13	OTHER
 olivaceus	13	OTHER
 watchedfields	13	OTHER
 eiichiro	13	OTHER
@@ -70748,13 +70133,11 @@ changeman	13	OTHER
 berpencen	13	OTHER
 yuuichi	13	OTHER
 ishizuka	13	OTHER
-houphou	13	OTHER
 samal	13	OTHER
 synthpop	13	OTHER
 chimney	13	OTHER
 menggadai	13	OTHER
 hibbert	13	OTHER
-jica	13	OTHER
 saguna	13	OTHER
 kerahiban	13	OTHER
 anggraini	13	OTHER
@@ -71064,7 +70447,6 @@ keladak	13	OTHER
 oed	13	OTHER
 daffy	13	OTHER
 karelian	13	OTHER
-saint-p	13	OTHER
 mustaine	13	OTHER
 zagora	13	OTHER
 perstriman	13	OTHER
@@ -71079,7 +70461,6 @@ optus	13	OTHER
 musai	13	OTHER
 usotsuki	13	OTHER
 dfb-ligapokal	13	OTHER
-bystr	13	OTHER
 piawaian-piawaian	13	OTHER
 hajimaru	13	OTHER
 maleae	13	OTHER
@@ -71217,14 +70598,12 @@ lasky	13	OTHER
 saison	13	OTHER
 shamshul	13	OTHER
 zacatecas	13	OTHER
-ovsk	13	OTHER
 lotnicze	13	OTHER
 sakramen-sakramen	13	OTHER
 kangarli	13	OTHER
 auflage	13	OTHER
 urey	13	OTHER
 ullambana	13	OTHER
-ostr	13	OTHER
 osteoblas	13	OTHER
 patia	13	OTHER
 bucaramanga	13	OTHER
@@ -71317,7 +70696,6 @@ curugbitung	13	OTHER
 kaduhejo	13	OTHER
 balaraja	13	OTHER
 jatiwaringin	13	OTHER
-thelred	13	OTHER
 thb	13	OTHER
 karpuzlu	13	OTHER
 yozgat	13	OTHER
@@ -71368,7 +70746,6 @@ neu-ulm	13	OTHER
 saalekreis	13	OTHER
 gulbarga	13	OTHER
 gaudi	13	OTHER
-saint-s	13	OTHER
 neontologi	13	OTHER
 nuraiza	13	OTHER
 christof	13	OTHER
@@ -71474,7 +70851,6 @@ min-a	13	OTHER
 chang-eui	13	OTHER
 baturaden	13	OTHER
 lcu	13	OTHER
-anov	13	OTHER
 groenendael	13	OTHER
 dvaraka	13	OTHER
 sleuth	13	OTHER
@@ -71517,7 +70893,6 @@ pagerageung	13	OTHER
 pondoksalam	13	OTHER
 bangtan	13	OTHER
 jagodina	13	OTHER
-knja	13	OTHER
 loznica	13	OTHER
 trstenik	13	OTHER
 metiltransferase	13	OTHER
@@ -71538,7 +70913,6 @@ smit-mcphee	13	OTHER
 zuliana	13	OTHER
 benicio	13	OTHER
 doodles	13	OTHER
-sturmbannf	13	OTHER
 keegan-michael	13	OTHER
 yoon-joo	13	OTHER
 bucek	13	OTHER
@@ -71659,7 +71033,6 @@ eudianodes	13	OTHER
 atapattu	13	OTHER
 liravi-ye	13	OTHER
 changlei	13	OTHER
-noeditsection	13	OTHER
 grantha	13	OTHER
 padukan	13	OTHER	memadukan
 dibakukan	13	OTHER
@@ -71787,7 +71160,6 @@ seine-et-oise	13	OTHER
 multimodal	13	OTHER
 massy	13	OTHER
 paoli	13	OTHER
-collectivit	13	OTHER
 chemins	13	OTHER
 quiche	13	OTHER
 verdon	13	OTHER
@@ -71797,7 +71169,6 @@ hezel	13	OTHER
 asnawi	13	OTHER
 plenary	13	OTHER
 bertuhan	13	OTHER
-hme	13	OTHER
 ketikanya	13	OTHER	ketika
 atie	13	OTHER
 trombone	13	OTHER
@@ -71865,7 +71236,6 @@ bansko	13	OTHER
 kast	13	OTHER
 canute	13	OTHER
 valdemar	13	OTHER
-gting	13	OTHER
 frederiksen	13	OTHER
 mogensen	13	OTHER
 wiracarita	13	OTHER
@@ -71938,7 +71308,6 @@ diserata	13	OTHER
 auksin	13	OTHER
 razzaq	13	OTHER
 derbar	13	OTHER
-bke	13	OTHER
 flavivirus	13	OTHER
 bites	13	OTHER
 antikoagulan	13	OTHER
@@ -71988,7 +71357,6 @@ neum	13	OTHER
 travnik	13	OTHER
 prijedor	13	OTHER
 dwipartisan	13	OTHER
-tland	13	OTHER
 vds	13	OTHER
 berimigrasi	13	OTHER
 kekagumannya	13	OTHER
@@ -72061,7 +71429,6 @@ cama	13	OTHER
 durvasa	13	OTHER
 kambodia	13	OTHER
 kre	13	OTHER
-plenkovi	13	OTHER
 daugava	13	OTHER
 morain	13	OTHER
 seifert	13	OTHER
@@ -72069,9 +71436,7 @@ mengobarkan	13	OTHER
 suur	13	OTHER
 kanter	13	OTHER
 pengunyahan	13	OTHER
-democr	13	OTHER
 larga	13	OTHER
-rdenas	13	OTHER
 anse	13	OTHER
 dene	13	OTHER
 menambak	13	OTHER
@@ -72093,7 +71458,6 @@ paigc	13	OTHER
 ruru	13	OTHER
 tanna	13	OTHER
 allenby	13	OTHER
-chler	13	OTHER
 kesiapan	13	OTHER
 pkms	13	OTHER
 anti-lompat	13	OTHER
@@ -72217,7 +71581,6 @@ geroda	13	OTHER
 gni	13	OTHER
 basung	13	OTHER
 legislasi	13	OTHER
-rnten	13	OTHER
 kandu	13	OTHER
 kelawang	13	OTHER
 persidangan-persidangan	13	NOUN,OTHER	persidangan
@@ -72504,7 +71867,6 @@ binjul	13	OTHER
 retiro	13	OTHER
 deruan	13	OTHER
 tangerin	13	OTHER
-raux	13	OTHER
 ancienne	13	OTHER
 platform-platform	13	OTHER
 sorrel	13	OTHER
@@ -72604,7 +71966,6 @@ naji	13	OTHER
 yushu	13	OTHER
 shimabara	13	OTHER
 yaobang	13	OTHER
-ngke	13	OTHER
 pankhurst	13	OTHER
 evra	13	OTHER
 heures	13	OTHER
@@ -72616,7 +71977,6 @@ unamid	13	OTHER
 pencerobohannya	13	OTHER
 brearley	13	OTHER
 ripken	13	OTHER
-luftstreitkr	13	OTHER
 jiuquan	13	OTHER
 giroud	13	OTHER
 nevado	13	OTHER
@@ -72804,7 +72164,6 @@ ninomiya	13	OTHER
 ayase	13	OTHER
 kankuro	13	OTHER
 kroma	13	OTHER
-t-boigny	13	OTHER
 kiernan	13	OTHER
 kayama	13	OTHER
 longue	13	OTHER
@@ -72888,7 +72247,6 @@ gisele	13	OTHER
 sukiman	13	OTHER
 kotick	13	OTHER
 deke	13	OTHER
-piau	13	OTHER
 haruyan	13	OTHER
 smoot	13	OTHER
 jasman	13	OTHER
@@ -72906,7 +72264,6 @@ ponniyin	13	OTHER
 metrolink	13	OTHER
 fmsr	13	OTHER
 hardwick	13	OTHER
-rger	13	OTHER
 fuyang	13	OTHER
 shahila	13	OTHER
 phillippe	13	OTHER
@@ -73050,7 +72407,6 @@ seidel	13	OTHER
 mckinney	13	OTHER
 trapattoni	13	OTHER
 sriti	13	OTHER
-iphig	13	OTHER
 mireille	13	OTHER
 akrilonitril	13	OTHER
 savouri	13	OTHER
@@ -73124,7 +72480,6 @@ apsley	13	OTHER
 tofi	13	OTHER
 osechi	13	OTHER
 diundur	13	OTHER	mengundur
-rhead	13	OTHER
 kkakdugi	13	OTHER
 tokachi	13	OTHER
 kamome	13	OTHER
@@ -73278,7 +72633,6 @@ s-hertogenbosch	13	OTHER
 litv	13	OTHER
 pog	13	OTHER
 roscommon	13	OTHER
-constituci	13	OTHER
 politico	13	OTHER
 casanare	13	OTHER
 risaralda	13	OTHER
@@ -73427,7 +72781,6 @@ wunsiedel	13	OTHER
 jembiah	13	OTHER
 umbok	13	OTHER
 saint-sauveur	13	OTHER
-tenois	13	OTHER
 enac	13	OTHER
 jkn	13	OTHER
 pecora	13	OTHER
@@ -73531,7 +72884,6 @@ sadabad	13	OTHER
 lundberg	13	OTHER
 chiribaya	13	OTHER
 malines	13	OTHER
-nska	13	OTHER
 penudingan	13	OTHER
 kalsitonin	13	OTHER
 weskot	13	OTHER
@@ -73543,7 +72895,6 @@ jrt	13	OTHER
 kasang	13	OTHER
 neth	13	OTHER
 bangodua	13	OTHER
-cariu	13	OTHER
 oakblue	13	OTHER
 cigasong	13	OTHER
 pataruman	13	OTHER
@@ -73576,9 +72927,7 @@ brus	13	OTHER
 ivanjica	13	OTHER
 toshav	13	OTHER
 triptamina	13	OTHER
-chemspiderid	13	OTHER
 chebi	13	OTHER
-stdinchikey	13	OTHER
 ab-e	13	OTHER
 darband	13	OTHER
 khalifeh	13	OTHER
@@ -73616,7 +72965,6 @@ nostratic	13	OTHER
 miuccia	13	OTHER
 dobara	13	OTHER
 do-yoon	13	OTHER
-krivokapi	13	OTHER
 min-sang	13	OTHER
 sung-kyun	13	OTHER
 dong-hwi	13	OTHER
@@ -73643,7 +72991,6 @@ emtek	13	OTHER
 sidem	13	OTHER
 jatiya	13	OTHER
 syahana	13	OTHER
-catholic-hierarchy	13	OTHER
 aparri	13	OTHER
 i-dle	13	OTHER
 goosefoot	13	OTHER
@@ -74043,7 +73390,6 @@ senator-senator	12	OTHER
 kosciuszko	12	OTHER
 pekerja-pekerjanya	12	OTHER
 burgenland	12	OTHER
-sterreichische	12	OTHER
 campinas	12	OTHER
 dromo	12	OTHER
 methodius	12	OTHER
@@ -74200,7 +73546,6 @@ cvl	12	OTHER
 dilupus	12	OTHER
 melembapkan	12	OTHER
 elbaradei	12	OTHER
-sterg	12	OTHER
 eretz	12	OTHER
 rombus	12	OTHER
 jolina	12	OTHER
@@ -74270,7 +73615,6 @@ raadio	12	OTHER
 azal	12	NOUN,OTHER
 sudur	12	OTHER
 kichwa	12	OTHER
-rold	12	OTHER
 kordilera	12	OTHER
 kadri	12	OTHER
 purnawijaya	12	OTHER
@@ -74286,7 +73630,6 @@ kirundi	12	OTHER
 kinyarwanda	12	OTHER
 fifo	12	OTHER
 aristides	12	OTHER
-yaound	12	OTHER
 kesultanan-kesultanan	12	OTHER
 comoro	12	OTHER
 sault	12	OTHER
@@ -74540,7 +73883,6 @@ kepupusannya	12	OTHER	kepupusan
 carnivore	12	OTHER
 burrell	12	OTHER
 mervyn	12	OTHER
-jyv	12	OTHER
 diproseskan	12	OTHER
 concilium	12	OTHER
 despotisme	12	OTHER
@@ -74696,7 +74038,6 @@ celeb	12	OTHER
 chupak	12	OTHER
 outsider	12	OTHER
 eneng	12	OTHER
-nyok	12	OTHER
 helipad	12	OTHER
 tomyam	12	OTHER
 sarek	12	OTHER
@@ -74884,7 +74225,6 @@ billiards	12	OTHER
 skie	12	OTHER
 togop	12	OTHER
 berbunga-bunga	12	OTHER
-taih	12	OTHER
 aquileia	12	OTHER
 lactantius	12	OTHER
 nicopolis	12	OTHER
@@ -74925,7 +74265,6 @@ deportiva	12	OTHER
 elektroskop	12	OTHER
 titir	12	OTHER
 andreu	12	OTHER
-rsted	12	OTHER
 persuasion	12	OTHER
 najip	12	OTHER
 harley-davidson	12	OTHER
@@ -74979,7 +74318,6 @@ ribbeck	12	OTHER
 meazza	12	OTHER
 changshan	12	OTHER
 weddings	12	OTHER
-othernames	12	OTHER
 dibencinya	12	OTHER	membenci
 horikoshi	12	OTHER
 cyberconnect	12	OTHER
@@ -74997,7 +74335,6 @@ cakah	12	OTHER
 hipopusat	12	OTHER
 tsn	12	OTHER
 cleomaceae	12	OTHER
-rolyi	12	OTHER
 pakenham	12	OTHER
 meledingkan	12	OTHER
 selfridge	12	OTHER
@@ -75091,7 +74428,6 @@ dickerson	12	OTHER
 kasarung	12	OTHER
 grinder	12	OTHER
 iwagakure	12	OTHER
-kaij	12	OTHER
 suigetsu	12	OTHER
 cabeza	12	OTHER
 baler	12	OTHER
@@ -75106,7 +74442,6 @@ baw	12	OTHER
 isopropanol	12	OTHER
 isopropil	12	OTHER
 seikat	12	OTHER
-jart	12	OTHER
 palais-royal	12	OTHER
 ahern	12	OTHER
 technorati	12	OTHER
@@ -75156,7 +74491,6 @@ sinaron	12	OTHER
 juju	12	OTHER
 elizabethtown	12	OTHER
 weigel	12	OTHER
-ngen	12	OTHER
 berselancar	12	OTHER
 asaf	12	OTHER
 acalypha	12	OTHER
@@ -75217,7 +74551,6 @@ kinnear	12	OTHER
 lauru	12	OTHER
 smara	12	OTHER
 nurfarahin	12	OTHER
-gruppenf	12	OTHER
 pajera	12	OTHER
 irony	12	OTHER
 verband	12	OTHER
@@ -75256,7 +74589,6 @@ abril	12	OTHER
 erdmann	12	OTHER
 tarrant	12	OTHER
 shimamoto	12	OTHER
-rgerschaft	12	OTHER
 bourse	12	OTHER
 fullbuster	12	OTHER
 vermillion	12	OTHER
@@ -75540,7 +74872,6 @@ ryohei	12	OTHER
 cherub	12	OTHER
 msb	12	OTHER
 doberman	12	OTHER
-saint-g	12	OTHER
 ashta	12	OTHER
 worden	12	OTHER
 sibi	12	OTHER
@@ -75560,7 +74891,6 @@ nemours	12	OTHER
 goldfields	12	OTHER
 kakadu	12	OTHER
 ardina	12	OTHER
-neuqu	12	OTHER
 hajibeyov	12	OTHER
 zentai	12	OTHER
 flyweight	12	OTHER
@@ -75614,7 +74944,6 @@ shuhaily	12	OTHER
 iwami	12	OTHER
 prieto	12	OTHER
 tabiteuea	12	OTHER
-sochaux-montb	12	OTHER
 universo	12	OTHER
 pif	12	OTHER
 halsell	12	OTHER
@@ -75705,7 +75034,6 @@ oberhavel	12	OTHER
 kronach	12	OTHER
 hersfeld-rotenburg	12	OTHER
 limburg-weilburg	12	OTHER
-rhein-hunsr	12	OTHER
 sonneberg	12	OTHER
 prades	12	OTHER
 vhp	12	OTHER
@@ -75812,7 +75140,6 @@ ju-hwan	12	OTHER
 hariharpur	12	OTHER
 man-soo	12	OTHER
 jeric	12	OTHER
-castej	12	OTHER
 bude	12	OTHER
 lipov	12	OTHER
 zaje	12	OTHER
@@ -75898,8 +75225,6 @@ metalist	12	OTHER
 evaz	12	OTHER
 mache	12	OTHER
 westerlo	12	OTHER
-orluka	12	OTHER
-mitrovi	12	OTHER
 bunyodkor	12	OTHER
 makoun	12	OTHER
 nemzeti	12	OTHER
@@ -76070,7 +75395,6 @@ itcz	12	OTHER
 eksosfera	12	OTHER
 penjajahannya	12	OTHER
 kohabitasi	12	OTHER
-soufri	12	OTHER
 proust	12	OTHER
 klasikisme	12	OTHER
 genet	12	OTHER
@@ -76257,7 +75581,6 @@ ahlam	12	OTHER
 ipi	12	OTHER
 trans-atlantik	12	OTHER
 pemburu-pemungut	12	OTHER
-nbrunn	12	OTHER
 herg	12	OTHER
 ese	12	OTHER
 huayna	12	OTHER
@@ -76275,7 +75598,6 @@ caligari	12	OTHER
 yamen	12	OTHER
 shanghainese	12	OTHER
 mentadbirnya	12	OTHER
-visegr	12	OTHER
 ksh	12	OTHER
 leksikologi	12	NOUN,OTHER
 bhimbetka	12	OTHER
@@ -76321,7 +75643,6 @@ khorat	12	OTHER
 lafazan	12	OTHER
 jsf	12	OTHER
 kurangan	12	OTHER
-beyo	12	OTHER
 perancis-amerika	12	OTHER
 cayley	12	OTHER
 wheatstone	12	OTHER
@@ -76506,7 +75827,6 @@ rutil	12	OTHER
 intipan	12	OTHER
 munusamy	12	OTHER
 diamantina	12	OTHER
-goire	12	OTHER
 energia	12	OTHER
 irbm	12	OTHER
 baily	12	OTHER
@@ -76741,7 +76061,6 @@ bersiung	12	OTHER
 diisukan	12	OTHER	mengisukan
 pilate	12	OTHER
 parana	12	OTHER
-ltimo	12	OTHER
 northport	12	OTHER
 lobos	12	OTHER
 aland	12	PROPER_NOUN
@@ -76805,7 +76124,6 @@ universala	12	OTHER
 senasib	12	OTHER
 obovata	12	OTHER
 qtv	12	OTHER
-ation	12	OTHER
 terawih	12	OTHER
 tridentine	12	OTHER
 ekumenisme	12	OTHER
@@ -77055,7 +76373,6 @@ kilotan	12	OTHER
 taizu	12	OTHER
 sauli	12	OTHER
 radamel	12	OTHER
-reichspr	12	OTHER
 decatur	12	OTHER
 tandja	12	OTHER
 gautier	12	OTHER
@@ -77258,7 +76575,6 @@ yoram	12	OTHER
 branislav	12	OTHER
 marija	12	OTHER
 mirante	12	OTHER
-alarc	12	OTHER
 conmigo	12	OTHER
 ewha	12	OTHER
 braveheart	12	OTHER
@@ -77292,7 +76608,6 @@ aguas	12	OTHER
 opo	12	OTHER
 s-class	12	OTHER
 caelum	12	OTHER
-fraternit	12	OTHER
 tve	12	OTHER
 dpts	12	OTHER
 stichting	12	OTHER
@@ -77349,7 +76664,6 @@ balagita	12	OTHER
 atkin	12	OTHER
 piorun	12	OTHER
 junub	12	OTHER
-elikhan	12	OTHER
 mgss	12	OTHER
 gembar-gembur	12	OTHER
 haddock	12	OTHER
@@ -77376,7 +76690,6 @@ okan	12	OTHER
 antiperang	12	OTHER
 dbns	12	OTHER
 kommando	12	OTHER
-rcio	12	OTHER
 marcelino	12	OTHER
 fredriksson	12	OTHER
 hoyos	12	OTHER
@@ -77419,7 +76732,6 @@ chappell	12	OTHER
 sey	12	OTHER
 kutless	12	OTHER
 anti-israel	12	OTHER
-tranger	12	OTHER
 pengontang	12	OTHER
 sekapur	12	OTHER
 mashor	12	OTHER
@@ -77583,7 +76895,6 @@ purabaya	12	OTHER
 gbob	12	OTHER
 tip-tip	12	OTHER
 taucu	12	OTHER
-endif	12	OTHER
 djojohadikusumo	12	OTHER
 behr	12	OTHER
 hakk	12	OTHER
@@ -77656,7 +76967,6 @@ youtubers	12	OTHER
 gaiman	12	OTHER
 nessarose	12	OTHER
 ohbulan	12	OTHER
-macap	12	OTHER
 froggy	12	OTHER
 chan-ho	12	OTHER
 deneve	12	OTHER
@@ -77721,7 +77031,6 @@ bergenrekan	12	OTHER
 teselasi	12	OTHER
 dagon	12	OTHER
 vong	12	OTHER
-ffdead	12	OTHER
 poyang	12	OTHER
 kelasan	12	OTHER
 aiton	12	OTHER
@@ -77828,7 +77137,6 @@ bano	12	OTHER
 souleymane	12	OTHER
 anjo	12	OTHER
 hamimi	12	OTHER
-shint	12	OTHER
 geocaching	12	OTHER
 bareback	12	OTHER
 tawawa	12	OTHER
@@ -77899,7 +77207,6 @@ sorority	12	OTHER
 miftah	12	OTHER
 khamsah	12	OTHER
 doukas	12	OTHER
-uzz	12	OTHER
 merangking	12	OTHER
 ugas	12	OTHER
 kolapis	12	OTHER
@@ -77935,13 +77242,11 @@ ricaurte	12	OTHER
 santuario	12	OTHER
 ibagu	12	OTHER
 rubina	12	OTHER
-elj	12	OTHER
 nippo	12	OTHER
 tindouf	12	OTHER
 jung-jin	12	OTHER
 sikes	12	OTHER
 scotti	12	OTHER
-sarva	12	OTHER
 shale	12	OTHER
 portofino	12	OTHER
 kohat	12	OTHER
@@ -78219,7 +77524,6 @@ sint-truidense	12	OTHER
 pallipes	12	OTHER
 ananya	12	OTHER
 imeni	12	OTHER
-mirz	12	OTHER
 xeo	12	OTHER
 penggiringan	12	OTHER
 huntaway	12	OTHER
@@ -78315,7 +77619,6 @@ dekopon	12	OTHER
 elgort	12	OTHER
 jannik	12	OTHER
 seita	12	OTHER
-sidib	12	OTHER
 pil-mo	12	OTHER
 hye-jeong	12	OTHER
 gether	12	OTHER
@@ -78646,7 +77949,6 @@ memayungi	11	OTHER
 naufara	11	OTHER
 kamuning	11	OTHER
 wajima	11	OTHER
-nazo	11	OTHER
 genx	11	OTHER
 indrawan	11	OTHER
 terpilihnya	11	OTHER	pilih
@@ -78772,7 +78074,6 @@ elektor	11	OTHER
 eminescu	11	OTHER
 al-ahsa	11	OTHER
 guadalquivir	11	OTHER
-zurbar	11	OTHER
 niz	11	OTHER
 witwatersrand	11	OTHER
 ignazio	11	OTHER
@@ -78868,7 +78169,6 @@ sekaya	11	OTHER
 pangangge	11	OTHER
 uit	11	OTHER
 mongisidi	11	OTHER
-boziz	11	OTHER
 chari	11	OTHER
 linguistiknya	11	OTHER
 illyricum	11	OTHER
@@ -78936,7 +78236,6 @@ yudhisthira	11	OTHER
 parikshit	11	OTHER
 dipopulerkan	11	OTHER
 mbasogo	11	OTHER
-ibenik	11	OTHER
 ogre	11	OTHER
 ekologinya	11	OTHER
 sudeten	11	OTHER
@@ -78963,7 +78262,6 @@ taimur	11	OTHER
 mehri	11	OTHER
 blp	11	OTHER
 olympe	11	OTHER
-guill	11	OTHER
 bunglon	11	OTHER
 komoro	11	OTHER
 borrelia	11	OTHER
@@ -78993,7 +78291,6 @@ lawai	11	OTHER
 mulok	11	OTHER
 parameswaran	11	OTHER
 mohana	11	OTHER
-mmerung	11	OTHER
 tuntunan	11	OTHER
 feodal	11	OTHER
 pelipatan	11	OTHER
@@ -79039,7 +78336,6 @@ phocas	11	OTHER
 terusan-terusan	11	OTHER
 secundus	11	OTHER
 prijono	11	OTHER
-urn	11	OTHER
 usungan	11	OTHER
 handshake	11	OTHER
 khwarazm	11	OTHER
@@ -79129,7 +78425,6 @@ berlada	11	OTHER
 oleifera	11	OTHER
 barrington	11	OTHER
 gbif	11	OTHER
-niji	11	OTHER
 ascaris	11	OTHER
 ferran	11	OTHER
 dibilas	11	OTHER
@@ -79332,7 +78627,6 @@ penunggangan	11	OTHER
 pauciflora	11	OTHER
 disetarakan	11	OTHER
 mns	11	OTHER
-ttm	11	OTHER
 multivitamin	11	OTHER
 spinosus	11	OTHER
 natar	11	OTHER
@@ -79376,7 +78670,6 @@ dikaburi	11	OTHER	mengaburi
 lepida	11	OTHER
 longirostris	11	OTHER
 flavicollis	11	OTHER
-aerol	11	OTHER
 bailout	11	OTHER
 feloni	11	OTHER
 inao	11	OTHER
@@ -79611,7 +78904,6 @@ roderic	11	OTHER
 kalou	11	OTHER
 lillard	11	OTHER
 al-ja	11	OTHER
-biha	11	OTHER
 kapodistrias	11	OTHER
 harpers	11	OTHER
 nicator	11	OTHER
@@ -79739,7 +79031,6 @@ riddell	11	OTHER
 anti-bolshevik	11	OTHER
 antihero	11	OTHER
 capiz	11	OTHER
-iburi	11	OTHER
 bengtson	11	OTHER
 thaun	11	OTHER
 shutdown	11	OTHER
@@ -79930,7 +79221,6 @@ ajaw	11	OTHER
 eban	11	OTHER
 diminimumkan	11	OTHER	meminimumkan
 nanotechnology	11	OTHER
-alfv	11	OTHER
 gunnery	11	OTHER
 fermilab	11	OTHER
 rere	11	OTHER
@@ -80024,7 +79314,6 @@ dadnapped	11	OTHER
 longo	11	OTHER
 haroon	11	OTHER
 dingane	11	OTHER
-mevl	11	OTHER
 horiuchi	11	OTHER
 kouichi	11	OTHER
 keppres	11	OTHER
@@ -80036,7 +79325,6 @@ hadziq	11	OTHER
 saroja	11	OTHER
 foolish	11	OTHER
 crawling	11	OTHER
-moloka	11	OTHER
 reykjavik	11	OTHER
 onur	11	OTHER
 lanjar	11	OTHER
@@ -80089,7 +79377,6 @@ zabrze	11	OTHER
 twenty-five	11	OTHER
 vasudevan	11	OTHER
 limpele	11	OTHER
-rightleftharpoons	11	OTHER
 supersel	11	OTHER
 vilar	11	OTHER
 kenney	11	OTHER
@@ -80112,7 +79399,6 @@ diusia	11	OTHER
 intitusi	11	OTHER
 al-syariah	11	OTHER
 puloh	11	OTHER
-rsel	11	OTHER
 subgenera	11	OTHER
 lydian	11	OTHER
 wmv	11	OTHER
@@ -80175,7 +79461,6 @@ mash-up	11	OTHER
 splendida	11	OTHER
 xn	11	OTHER
 tsukai	11	OTHER
-nescaf	11	OTHER
 foscari	11	OTHER
 belinjau	11	OTHER
 luxe	11	OTHER
@@ -80282,7 +79567,6 @@ barefoot	11	OTHER
 priscillia	11	OTHER
 mahon	11	OTHER
 dasi	11	OTHER
-djan	11	OTHER
 wyler	11	OTHER
 minnade	11	OTHER
 gilead	11	OTHER
@@ -80346,7 +79630,6 @@ dekarboksilasi	11	OTHER
 pemapar	11	OTHER
 temp	11	OTHER
 corpora	11	OTHER
-deuxi	11	OTHER
 fredericton	11	OTHER
 merigi	11	OTHER
 khb	11	OTHER
@@ -80491,7 +79774,6 @@ marechal	11	OTHER
 dyam	11	OTHER
 zhambyl	11	OTHER
 mogo	11	OTHER
-ichovice	11	OTHER
 kamenice	11	OTHER
 comodoro	11	OTHER
 tihany	11	OTHER
@@ -80632,7 +79914,6 @@ cirinten	11	OTHER
 sukadiri	11	OTHER
 borodai	11	OTHER
 suazo	11	OTHER
-ilyurt	11	OTHER
 hasankeyf	11	OTHER
 gylfie	11	OTHER
 grimble	11	OTHER
@@ -80646,7 +79927,6 @@ thevar	11	OTHER
 kule	11	OTHER
 tablatur	11	OTHER
 leptospira	11	OTHER
-sahay	11	OTHER
 mineralnye	11	OTHER
 hlen	11	OTHER
 berintergerasi	11	OTHER
@@ -80690,7 +79970,6 @@ quintal	11	OTHER
 jastina	11	OTHER
 deena	11	OTHER
 eun-chae	11	OTHER
-fourvi	11	OTHER
 duwi	11	OTHER
 transseksual	11	OTHER
 stagg	11	OTHER
@@ -80730,7 +80009,6 @@ zalfie	11	OTHER
 jsa	11	OTHER
 jinsu	11	OTHER
 prandelli	11	OTHER
-hurac	11	OTHER
 tempok	11	OTHER
 nagaswara	11	OTHER
 karthigesu	11	OTHER
@@ -80766,7 +80044,6 @@ weddell	11	OTHER
 chang-soo	11	OTHER
 jae-rim	11	OTHER
 arialun	11	OTHER
-rstenberg	11	OTHER
 kiv	11	OTHER
 vicha	11	OTHER
 ilaiyaraaja	11	OTHER
@@ -80793,7 +80070,6 @@ ryeo-won	11	OTHER
 capistrano	11	OTHER
 smaug	11	OTHER
 ramgarh	11	OTHER
-loha	11	OTHER
 goenka	11	OTHER
 seongdong	11	OTHER
 gangnam-gu	11	OTHER
@@ -80801,7 +80077,6 @@ pobla	11	OTHER
 medinilla	11	OTHER
 ersalina	11	OTHER
 rameshan	11	OTHER
-garg	11	OTHER
 rastogi	11	OTHER
 nogueira	11	OTHER
 laticauda	11	OTHER
@@ -80810,7 +80085,6 @@ pudupatti	11	OTHER
 skalice	11	OTHER
 dvory	11	OTHER
 podol	11	OTHER
-anovice	11	OTHER
 bukov	11	OTHER
 zhokhov	11	OTHER
 spinone	11	OTHER
@@ -80845,7 +80119,6 @@ cipedes	11	OTHER
 compreng	11	OTHER
 asetal	11	OTHER
 ganeas	11	OTHER
-staffelkapit	11	OTHER
 kawalu	11	OTHER
 lakbok	11	OTHER
 leuwigoong	11	OTHER
@@ -80858,7 +80131,6 @@ aleksandrovac	11	OTHER
 petrovac	11	OTHER
 suksinik	11	OTHER
 donavia	11	OTHER
-dfffdf	11	OTHER
 bursaspor	11	OTHER
 khandauli	11	OTHER
 ziveh	11	OTHER
@@ -80867,13 +80139,11 @@ khanlu	11	OTHER
 gerdeh	11	OTHER
 kureh	11	OTHER
 ali-ye	11	OTHER
-supercl	11	OTHER
 mal-e	11	OTHER
 tol-e	11	OTHER
 pish	11	OTHER
 sadeqabad	11	OTHER
 trilateral	11	OTHER
-standartenf	11	OTHER
 monir	11	OTHER
 reek	11	OTHER
 branting	11	OTHER
@@ -80906,7 +80176,6 @@ meretskov	11	OTHER
 rabiot	11	OTHER
 byobu	11	OTHER
 intricata	11	OTHER
-nardier	11	OTHER
 falkenhorst	11	OTHER
 mansart	11	OTHER
 silverchain	11	OTHER
@@ -80934,7 +80203,6 @@ parijata	11	OTHER
 byung-chul	11	OTHER
 rowoon	11	OTHER
 kasumigaoka	11	OTHER
-bbddff	11	OTHER
 jeong-woo	11	OTHER
 deewani	11	OTHER
 koeda	11	OTHER
@@ -80957,7 +80225,6 @@ poepp	11	OTHER
 navratilova	11	OTHER
 bhoothnath	11	OTHER
 nehammer	11	OTHER
-whitesmoke	11	OTHER
 parascolopsis	11	OTHER
 parachutes	11	OTHER
 macquarii	11	OTHER

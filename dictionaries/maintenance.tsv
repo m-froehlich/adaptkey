@@ -1,0 +1,27 @@
+# D-709: the maintenance rounds of every dictionary. The classes Q07 and Q26 to Q28 of quality_ledger.tsv follow from their number.
+# A round counts if it got a pack version of its own and mends what somebody noticed while typing or a speaker reported.
+# Rounds over many languages and sweeps for a class of the ledger do not count, they have their own points.
+language	date	version	topic	what
+de	2026-08-29	14	D-402	14 missing words, wrong frequencies of "natürlich", "aggressiv", "vorm", "tue", "wessen"
+de	2026-08-30	15	D-402	"Stk", "Wegerecht"
+de	2026-08-30	16	D-330	"deine" was changed to "seine"; all pronoun pairs of this kind
+de	2026-08-30	27	D-402	forms missing beside learned words, "haptisch"
+de	2026-08-30	30	D-402	"texten" with its forms
+de	2026-09-03	37	D-423	"daß" and "Strasse" removed
+de	2026-09-10	39	D-466	"Gluck" blocked "zum Glück"
+de	2026-09-12	42	D-469	"lebensmüde"
+de	2026-09-16	43	D-473	"ek" removed, "Wert" and "naja"
+de	2026-09-16	44	D-473	"dich" and "dir" were confused
+de	2026-09-17	45	D-473	"fair", "bitte", old spellings with "ß"
+de	2026-09-17	46	D-473	"fragt" and "fragte"
+de	2026-09-20	47	D-476	"Drum" became "drum"
+de	2026-09-24	48	D-480	"wer" was changed to "der"
+de	2026-11-19	52	D-545	"jetzt" too rare
+de	2026-11-28	58	D-583	"geht's" after "wie"
+de	2026-11-30	62	D-613	"Marvin" instead of "Marcin"
+de	2026-12-03	64	D-617	"Bosch" was changed to "Boesch"
+de	2026-12-07	65	D-643	"Dank" with a capital in word pairs
+de	2026-12-26	76	D-696	twelve words in today's spelling, such as "gestresste"
+de	2026-12-27	77	D-696	"Zwischenstand"
+de	2026-12-27	78	D-696	"Zwischensumme", "Bearbeitungsstand"
+de	2026-12-28	79	D-694	"LLM" too rare, commands of LaTeX removed

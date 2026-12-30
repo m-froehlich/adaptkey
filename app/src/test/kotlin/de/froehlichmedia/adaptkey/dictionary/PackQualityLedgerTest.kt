@@ -83,6 +83,22 @@ class PackQualityLedgerTest {
     }
     
     @Test
+    fun `D-709 the maintenance stages follow from the counted rounds`() {
+        val ledger = findLedger()
+        assumeTrue(ledger != null, "repo tree without dictionaries/ - ledger pin not runnable")
+        
+        val rows = ledger!!.readLines().filter { it.isNotBlank() && !it.startsWith("#") }.map { it.split("\t") }
+        val languages = rows.first().drop(6)
+        val rounds = File(ledger.parentFile, "maintenance.tsv").readLines()
+            .filter { it.isNotBlank() && !it.startsWith("#") }.drop(1).groupingBy { it.substringBefore('\t') }.eachCount()
+        assertTrue(languages.containsAll(rounds.keys), "maintenance.tsv names an unknown language: ${rounds.keys - languages.toSet()}")
+        for ((id, needed) in mapOf("Q07" to 1, "Q26" to 5, "Q27" to 15, "Q28" to 40)) {
+            val cells = languages.zip(rows.single { it.first() == id }.drop(6)).toMap()
+            assertEquals(languages.filter { (rounds[it] ?: 0) >= needed }.toSet(), cells.filterValues { it == "x" }.keys, id)
+        }
+    }
+    
+    @Test
     fun `D-598 the bundled English quality constant equals the ledger en column sum`() {
         val ledger = findLedger()
         assumeTrue(ledger != null, "repo tree without dictionaries/ - ledger pin not runnable")

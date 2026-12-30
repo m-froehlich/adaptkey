@@ -36990,3 +36990,12 @@ Was von Anfang an enthalten ist oder geprüft und für gut befunden wurde, zähl
 **Umsetzung:** `x` heißt jetzt "auf dem Stand dieser Klasse", `n` nur noch "gibt es in dieser Sprache nicht". Alle Pakete sind nach Messwerten neu gebucht
 (`ledger_check.py`, 92 Zellen). Die Punkte im Bildschirm der Sprachpakete ändern sich, die Pakete selbst nicht. Der Hinweis auf Grundqualität bleibt bei allen
 Sprachen, die ihn hatten.
+
+## §729 - D-708, D-709: Wikipedia-Relikte entfernt, Pflege zählt im Ledger (1.6.42)
+
+**Anlass:** Beim Nachmessen für D-707 fielen in 26 Wörterbüchern Reste aus Wiki-Tabellen auf. Der Nutzer wollte sie in allen Sprachen gründlich entfernt haben und
+die regelmäßige Pflege als eigenes Merkmal im Ledger.
+
+**Umsetzung:** Rund 31.700 Wörter sind entfernt: Seitencode und vor allem abgeschnittene Fremdwörter wie "rgensen". 28 Pakete und das eingebaute Englisch haben
+neue Versionen. Pflegerunden stehen in `maintenance.tsv`, daraus folgen vier Stufen im Ledger; ein Test hält beides zusammen. Einzelheiten in
+`AdaptKey-Dictionary.md`.

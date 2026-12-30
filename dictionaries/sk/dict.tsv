@@ -2822,7 +2822,6 @@ rozhodli	924	VERB	rozhodnúť
 väčšiny	924	NOUN,OTHER	väčšina
 dcérou	924	NOUN,OTHER	dcéra
 gróf	923	OTHER
-le-de-france	923	OTHER
 predstavujú	923	OTHER	predstavovať
 zmene	923	NOUN,OTHER	zmena
 nosiť	923	VERB
@@ -4871,7 +4870,6 @@ ukončená	544	OTHER	ukončený
 prešli	544	VERB	prejsť
 prebiehali	544	OTHER	prebiehať
 výhody	544	OTHER
-deux-s	544	OTHER
 technických	544	OTHER	technický
 človekom	544	NOUN,OTHER	človek
 ut	544	OTHER
@@ -17772,7 +17770,6 @@ parkovisko	129	NOUN,OTHER
 turnajom	129	NOUN,OTHER	turnaj
 skalky	129	OTHER
 mpa	129	OTHER
-text-align	129	OTHER
 limity	129	OTHER
 španielčine	129	NOUN,OTHER	španielčina
 chaosu	129	NOUN,OTHER	chaos
@@ -24245,7 +24242,6 @@ streleckej	90	ADJECTIVE	strelecký
 rúrky	90	OTHER
 hydroxidu	90	OTHER
 škvrnami	90	NOUN,OTHER	škvrna
-sports-reference	90	OTHER
 nazad	90	OTHER
 zlodejov	90	NOUN,OTHER	zlodej
 vytiahli	90	VERB	vytiahnuť
@@ -28964,7 +28960,6 @@ displeja	71	OTHER
 teste	71	OTHER
 cievne	71	OTHER
 manchestri	71	OTHER
-font-size	71	OTHER
 súčiniteľ	71	OTHER
 rozpustiť	71	OTHER
 tiahnu	71	VERB	tiahnuť
@@ -30303,7 +30298,6 @@ dopadá	67	OTHER
 dráhami	67	NOUN,OTHER	dráha
 kázeň	67	NOUN,OTHER
 spracovaná	67	OTHER	spracovaný
-re-lachaise	67	OTHER
 zamýšľal	67	OTHER
 nazvala	67	OTHER
 prameni	67	NOUN,OTHER	prameň
@@ -31296,7 +31290,6 @@ imunitnej	64	OTHER
 anémia	64	NOUN,OTHER
 lotos	64	OTHER
 paluba	64	OTHER
-hartberg-f	64	OTHER
 mohutnú	64	OTHER	mohutný
 chanel	64	OTHER
 slaný	64	ADJECTIVE
@@ -31447,7 +31440,6 @@ helenu	64	PROPER_NOUN
 batériu	64	NOUN,OTHER	batéria
 cns	64	OTHER
 kvapalinou	64	OTHER
-national-football-teams	64	OTHER
 plotom	64	OTHER
 svojími	64	OTHER
 porotu	64	OTHER
@@ -34836,7 +34828,6 @@ pokecať	56	OTHER
 porozumel	56	VERB
 prijmete	56	OTHER
 retiazku	56	OTHER
-bgcolor	55	OTHER
 štvorhra	55	OTHER
 helmicou	55	OTHER
 doubs	55	OTHER
@@ -35263,7 +35254,6 @@ vyčistite	55	OTHER
 zdvihnite	55	VERB	zdvihnúť
 zoženiete	55	OTHER
 dordogne	54	OTHER
-fffff	54	OTHER
 skladatelia	54	OTHER
 taxón	54	OTHER
 zden	54	OTHER
@@ -36184,7 +36174,6 @@ reštartovať	53	OTHER
 využi	53	OTHER
 geomorfologické	52	OTHER
 gers	52	OTHER
-mathbf	52	OTHER
 yonne	52	OTHER
 perkusie	52	OTHER
 todor	52	OTHER
@@ -39312,7 +39301,6 @@ bisei	47	OTHER
 pribratí	47	OTHER
 juhojuhovýchod	47	OTHER
 amazoňan	47	OTHER
-textbf	47	OTHER
 vestibule	47	NOUN,OTHER	vestibul
 správala	47	OTHER	správať
 bozky	47	NOUN,OTHER	bozk
@@ -39544,12 +39532,10 @@ uzdu	47	OTHER
 zaistíme	47	VERB	zaistiť
 zamiešať	47	OTHER
 kvalifikovali	46	OTHER
-korlevi	46	OTHER
 vienne	46	OTHER
 sídlami	46	NOUN,OTHER	sídlo
 medailisti	46	OTHER
 ihlancovou	46	OTHER
-mathrm	46	OTHER
 epidendrum	46	OTHER
 aveyron	46	OTHER
 konfederácia	46	OTHER
@@ -39779,7 +39765,6 @@ brixton	46	OTHER
 mramorových	46	OTHER	mramorový
 kokosové	46	OTHER
 existujúca	46	OTHER	existujúci
-lgy	46	OTHER
 napojením	46	OTHER
 zaznie	46	OTHER
 robotníkmi	46	NOUN,OTHER	robotník
@@ -41095,7 +41080,6 @@ vedeným	45	OTHER	viesť
 údel	45	OTHER
 občerstvenia	45	OTHER
 beaumont	45	OTHER
-ehir	45	OTHER
 roca	45	OTHER
 artigas	45	OTHER
 pretrvávali	45	OTHER
@@ -41460,7 +41444,6 @@ zanechajte	45	OTHER
 zaparkované	45	OTHER
 zvládam	45	OTHER
 panamerických	44	OTHER
-finist	44	OTHER
 panamerické	44	OTHER
 politička	44	NOUN,OTHER	politik
 vygenerovaný	44	OTHER
@@ -41734,7 +41717,6 @@ togliatti	44	OTHER
 bunkrov	44	OTHER
 starobylej	44	OTHER	starobylý
 znižovania	44	OTHER
-guimar	44	OTHER
 plukovníkom	44	NOUN,OTHER	plukovník
 knesetu	44	OTHER
 seleukovcov	44	OTHER
@@ -41860,7 +41842,6 @@ cerasus	44	OTHER
 ajaxu	44	OTHER
 radarovým	44	OTHER
 gaas	44	OTHER
-ssing	44	OTHER
 buffy	44	OTHER
 položkami	44	OTHER
 vittore	44	OTHER
@@ -42112,7 +42093,6 @@ krajňák	44	PROPER_NOUN
 vývojár	44	OTHER
 gilmore	44	OTHER
 urážku	44	OTHER
-tley	44	OTHER
 pohl	44	OTHER
 larsson	44	OTHER
 jody	44	OTHER
@@ -42139,7 +42119,6 @@ práporom	44	NOUN,OTHER	prápor
 početný	44	NOUN,OTHER
 kolonizáciu	44	OTHER
 múka	44	NOUN,OTHER
-rnovo	44	OTHER
 zlými	44	ADJECTIVE	zlý
 lau	44	OTHER
 popise	44	OTHER
@@ -42234,7 +42213,6 @@ automobilovom	44	ADJECTIVE	automobilový
 príbehmi	44	NOUN,OTHER	príbeh
 reaper	44	OTHER
 jsmf	44	OTHER
-rzzuschlag	44	OTHER
 konzumovať	44	OTHER
 vercelli	44	OTHER
 sériovým	44	OTHER	sériový
@@ -42604,7 +42582,6 @@ používanými	43	OTHER	používaný
 partiu	43	OTHER
 podrobené	43	OTHER	podrobený
 literatur	43	OTHER
-hél	43	OTHER
 milánskej	43	OTHER	milánsky
 poskytnutá	43	OTHER
 citoval	43	OTHER
@@ -42668,7 +42645,6 @@ parcely	43	OTHER
 včasného	43	OTHER
 poslankyne	43	OTHER
 komunálnej	43	OTHER	komunálny
-steinh	43	OTHER
 olivovej	43	OTHER	olivový
 nepoužívané	43	OTHER
 degradácia	43	OTHER
@@ -42909,7 +42885,6 @@ znepokojenie	43	OTHER
 argumentujú	43	OTHER
 johannom	43	OTHER
 sálou	43	NOUN,OTHER	sála
-nchengladbach	43	OTHER
 allianz	43	OTHER
 dovážať	43	OTHER
 obývalo	43	OTHER	obývať
@@ -43114,7 +43089,6 @@ abrahama	43	OTHER
 zlatica	43	PROPER_NOUN
 courtney	43	OTHER
 nan	43	OTHER
-radwa	43	OTHER
 stolár	43	PROPER_NOUN
 dumont	43	OTHER
 šalamúnove	43	OTHER
@@ -43505,7 +43479,6 @@ zlyhávajú	43	OTHER
 zvrátené	43	OTHER
 šialených	43	ADJECTIVE	šialený
 rn	42	OTHER
-plotdata	42	OTHER
 gilmour	42	OTHER
 brassica	42	OTHER
 zaraďované	42	OTHER
@@ -43991,7 +43964,6 @@ menzel	42	OTHER
 matyáš	42	OTHER
 andersena	42	OTHER
 bábkový	42	NOUN,OTHER
-nberg	42	OTHER
 sledovaním	42	OTHER
 existujúcim	42	OTHER	existujúci
 lodnú	42	OTHER
@@ -44182,7 +44154,6 @@ maliarky	42	OTHER
 olympijskými	42	OTHER	olympijský
 lando	42	OTHER
 thrilleri	42	OTHER
-zimonji	42	OTHER
 padákom	42	OTHER
 bossa	42	OTHER
 sekretárka	42	OTHER
@@ -44356,7 +44327,6 @@ tcr	42	OTHER
 nadstavenom	42	OTHER	nadstaviť
 brazílčan	42	OTHER
 sedany	42	OTHER
-vdots	42	OTHER
 lten-vidiek	42	OTHER
 zsp	42	OTHER
 sedisvakancia	42	OTHER
@@ -44637,7 +44607,6 @@ zdieľam	42	OTHER
 stratovulkán	41	OTHER
 polygonálnym	41	OTHER
 ebíč	41	OTHER
-gridcolor	41	OTHER
 aopk	41	OTHER
 lizénami	41	OTHER
 zaklenutý	41	OTHER
@@ -44693,7 +44662,6 @@ nadzvukové	41	OTHER
 bvp	41	OTHER
 neuskutočnili	41	OTHER	uskutočniť
 letohrádok	41	OTHER
-jeskyn	41	OTHER
 pútnický	41	NOUN,OTHER	pútnik
 ša	41	OTHER
 kupka	41	PROPER_NOUN
@@ -46036,7 +46004,6 @@ perál	40	NOUN,OTHER	perla
 anka	40	OTHER
 prekonaná	40	OTHER	prekonaný
 usadenín	40	OTHER
-balatonf	40	OTHER
 etiópskej	40	OTHER
 asymetrický	40	NOUN,ADJECTIVE
 láv	40	NOUN,OTHER	láva
@@ -46394,7 +46361,6 @@ skúsenostiam	40	OTHER
 kremli	40	OTHER
 hispánii	40	OTHER
 podujal	40	OTHER
-saarbr	40	OTHER
 mimoriadnou	40	ADJECTIVE	mimoriadny
 francúzka	40	OTHER
 galla	40	PROPER_NOUN
@@ -46477,7 +46443,6 @@ strunový	40	NOUN,OTHER	struna
 umiestnenou	40	OTHER	umiestnený
 šáhid	40	OTHER
 šamir	40	OTHER
-ciuszko	40	OTHER
 nilsson	40	OTHER
 amatér	40	OTHER
 neapolskej	40	OTHER	neapolský
@@ -46652,7 +46617,6 @@ jakovlev	40	OTHER
 dresu	40	OTHER
 celistvookrajové	40	OTHER
 martovská	40	OTHER
-vky	40	OTHER
 tuhosť	40	OTHER
 metabolity	40	OTHER
 jedenástky	40	OTHER
@@ -46876,7 +46840,6 @@ tvoriacou	39	OTHER	tvoriť
 opava	39	OTHER
 podtrieda	39	OTHER
 švédski	39	ADJECTIVE	švédsky
-teau	39	OTHER
 veľkokríža	39	OTHER
 starogr	39	OTHER
 úpätie	39	OTHER
@@ -46908,7 +46871,6 @@ orlicí	39	OTHER
 dostup	39	OTHER
 toponymii	39	OTHER
 efl	39	OTHER
-erov	39	OTHER
 predhorie	39	OTHER
 eponymické	39	OTHER
 taxóny	39	OTHER
@@ -47398,7 +47360,6 @@ tyrozín	39	OTHER
 murtal	39	OTHER
 salzburg-okolie	39	OTHER
 stredočeského	39	OTHER
-fenerbah	39	OTHER
 ondráček	39	OTHER
 užovkovité	39	OTHER
 hydronyma	39	NOUN,OTHER	hydronymum
@@ -47472,7 +47433,6 @@ kompromisu	39	OTHER
 filozofickom	39	OTHER	filozofický
 spoľahlivá	39	OTHER	spoľahlivý
 zvlnené	39	OTHER	zvlnený
-skiego	39	OTHER
 evolučný	39	NOUN,OTHER	evolúcia
 pánmi	39	NOUN,OTHER	pán
 diktatúru	39	OTHER
@@ -47849,7 +47809,6 @@ oceľového	39	ADJECTIVE	oceľový
 liana	39	PROPER_NOUN
 chzjd	39	OTHER
 misála	39	OTHER
-aspx	39	OTHER
 andante	39	OTHER
 kab	39	OTHER
 macropus	39	OTHER
@@ -48189,14 +48148,12 @@ prachatice	38	OTHER
 mkch	38	OTHER
 multišportového	38	OTHER
 fyziológiu	38	NOUN,OTHER	fyziológia
-íbram	38	OTHER
 konštantínopola	38	OTHER
 cisárstva	38	NOUN,OTHER	cisárstvo
 nadčeľaď	38	OTHER
 verlag	38	OTHER
 prieliv	38	OTHER
 grigorov	38	OTHER
-nchen	38	OTHER
 transfermarkt	38	OTHER
 štandardizovaný	38	OTHER
 zverený	38	OTHER
@@ -49456,7 +49413,6 @@ vojvodca	37	OTHER
 habsburský	37	OTHER
 severojužným	37	OTHER
 fz	37	OTHER
-pelh	37	OTHER
 reedícia	37	OTHER
 šumperk	37	OTHER
 električková	37	OTHER
@@ -49582,7 +49538,6 @@ vzájomnému	37	OTHER	vzájomný
 životopisov	37	NOUN,OTHER	životopis
 comitatus	37	OTHER
 citu	37	OTHER
-societ	37	OTHER
 pravouhlý	37	OTHER
 konanej	37	OTHER	konaný
 zobrané	37	OTHER
@@ -49730,7 +49685,6 @@ antilopy	37	OTHER
 skalnatého	37	OTHER	skalnatý
 štýloch	37	OTHER
 madre	37	OTHER
-magalh	37	OTHER
 zatopené	37	OTHER
 regulujú	37	OTHER
 pis	37	OTHER
@@ -50164,7 +50118,6 @@ tureckému	37	OTHER	turecký
 alpská	37	ADJECTIVE	alpský
 bary	37	OTHER
 funkčnou	37	OTHER	funkčný
-sterreichische	37	OTHER
 jazerná	37	OTHER
 konkurencieschopnosti	37	OTHER
 teemu	37	OTHER
@@ -50779,24 +50732,18 @@ bubeníci	36	OTHER
 korzika	36	PROPER_NOUN
 freska	36	OTHER
 encyklopédii	36	NOUN,OTHER	encyklopédia
-darkgrey	36	OTHER
 ufc	36	OTHER
-imagesize	36	OTHER
 prítoku	36	NOUN,OTHER	prítok
 apolón	36	OTHER
 grupa	36	OTHER
 barra	36	OTHER
 pardubickom	36	OTHER
 hádzanárske	36	OTHER	hádzanársky
-plotarea	36	OTHER
-timeaxis	36	OTHER
 aq	36	OTHER
 frazém	36	OTHER
 patejdl	36	OTHER
-scalemajor	36	OTHER
 nárečovo	36	OTHER
 holandskí	36	ADJECTIVE	holandský
-imov	36	OTHER
 križiackej	36	OTHER	križiacky
 osmanských	36	OTHER
 volejbalová	36	OTHER
@@ -50813,11 +50760,8 @@ posmrtne	36	OTHER
 juhoslávia	36	PROPER_NOUN
 veľvyslanci	36	OTHER
 extravilán	36	OTHER
-dateformat	36	OTHER
 praga	36	OTHER
-ejov	36	OTHER
 hydronymie	36	OTHER
-alignbars	36	OTHER
 konštantínopol	36	OTHER
 laternou	36	OTHER
 vysvätil	36	OTHER
@@ -50942,7 +50886,6 @@ odnože	36	OTHER
 skonštatoval	36	OTHER
 najvzácnejšie	36	OTHER	vzácny
 ozdoba	36	OTHER
-teaux	36	OTHER
 zbavená	36	OTHER
 dištancoval	36	OTHER
 firth	36	OTHER
@@ -51014,7 +50957,6 @@ projektmi	36	OTHER
 volaní	36	OTHER
 jerryho	36	OTHER
 nepriateľstva	36	NOUN,OTHER	nepriateľstvo
-linedata	36	OTHER
 miešajú	36	OTHER	miešať
 smiths	36	OTHER
 rozličného	36	OTHER	rozličný
@@ -51819,7 +51761,6 @@ bosorka	36	NOUN,OTHER
 keitha	36	OTHER
 bolestí	36	NOUN,OTHER	bolesť
 stéla	36	OTHER
-rdens	36	OTHER
 aps	36	OTHER
 entomology	36	OTHER
 vinutia	36	OTHER
@@ -52295,21 +52236,17 @@ bruntál	35	OTHER
 kontinentálna	35	ADJECTIVE	kontinentálny
 chomutov	35	OTHER
 hydronymom	35	NOUN,OTHER	hydronymum
-eclav	35	OTHER
 mokraď	35	OTHER
 vašo	35	OTHER
 kyjevskej	35	OTHER	kyjevský
 nešpecifikovaná	35	OTHER
 heavymetaloví	35	OTHER
-scaleminor	35	OTHER
 kánon	35	OTHER
 basgitaristi	35	OTHER
 cisári	35	NOUN,OTHER	cisár
 debutové	35	OTHER
 íb	35	OTHER
 dvojhviezda	35	OTHER
-lightgrey	35	OTHER
-bardata	35	OTHER
 ueda	35	OTHER
 raný	35	OTHER
 heidelbergensis	35	OTHER
@@ -52319,7 +52256,6 @@ bern	35	PROPER_NOUN
 segmentovo	35	OTHER
 panva	35	OTHER
 symfonický	35	OTHER
-mathbb	35	OTHER
 pontifikátu	35	OTHER
 hld	35	OTHER
 broughton	35	OTHER
@@ -53399,7 +53335,6 @@ hurukawa	35	OTHER
 šprintu	35	OTHER
 lézia	35	NOUN,OTHER
 entomologických	35	OTHER
-dling	35	OTHER
 doubravy	35	OTHER
 kričim	35	OTHER
 bacil	35	OTHER
@@ -53798,7 +53733,6 @@ malopoľskom	34	OTHER
 jednopodlažná	34	OTHER
 typová	34	OTHER
 bia	34	OTHER
-panoramio	34	OTHER
 podhorie	34	OTHER
 hádzanárok	34	OTHER
 tirolsko	34	OTHER
@@ -53810,7 +53744,6 @@ vulkanické	34	OTHER
 dvojčlenné	34	OTHER
 aneb	34	OTHER
 fínski	34	ADJECTIVE	fínsky
-lník	34	OTHER
 kaneda	34	OTHER
 departmente	34	OTHER
 juhoamerických	34	OTHER
@@ -53822,7 +53755,6 @@ halovom	34	OTHER	halový
 istván	34	OTHER
 endeavour	34	OTHER
 archeologická	34	OTHER	archeologický
-valign	34	OTHER
 kutná	34	OTHER
 apolóna	34	OTHER
 volbeat	34	OTHER
@@ -54170,7 +54102,6 @@ kobercov	34	NOUN,OTHER	koberec
 nemožná	34	OTHER	nemožný
 strunových	34	OTHER
 hanke	34	PROPER_NOUN
-nitz	34	OTHER
 mrázik	34	NOUN,OTHER	mráz
 ting	34	OTHER
 estaing	34	OTHER
@@ -54302,7 +54233,6 @@ odovzdával	34	OTHER
 elektródami	34	OTHER
 reakčný	34	OTHER
 filtrovanie	34	OTHER
-dezs	34	OTHER
 gánok	34	OTHER
 sedielko	34	OTHER
 javorové	34	ADJECTIVE	javorový
@@ -54448,7 +54378,6 @@ gáfu	34	OTHER
 fiktívni	34	OTHER	fiktívny
 dpmb	34	OTHER
 purínov	34	OTHER
-dfrac	34	OTHER
 azalea	34	OTHER
 batožinový	34	OTHER
 juhojuhozápad	34	OTHER
@@ -54741,7 +54670,6 @@ uma	34	OTHER
 spevák-skladateľ	34	OTHER
 ľupták	34	PROPER_NOUN
 spoluorganizátor	34	OTHER
-ntgen	34	OTHER
 garth	34	OTHER
 walton	34	OTHER
 daniels	34	OTHER
@@ -54760,7 +54688,6 @@ altaj	34	OTHER
 sapporo	34	OTHER
 zaistilo	34	OTHER
 definitívnej	34	OTHER	definitívny
-ndby	34	OTHER
 cisárskemu	34	ADJECTIVE	cisársky
 migráciou	34	OTHER
 medom	34	NOUN,OTHER	med
@@ -55426,7 +55353,6 @@ zavolaj	34	OTHER
 zavretá	34	OTHER
 zákerné	34	OTHER
 kliment	33	PROPER_NOUN
-vojt	33	OTHER
 firs	33	OTHER
 švajčiarski	33	OTHER	švajčiarsky
 itálie	33	OTHER
@@ -55437,7 +55363,6 @@ prefektúry	33	OTHER
 soprán	33	OTHER
 loďstvo	33	OTHER
 segmentovým	33	OTHER
-backgroundcolors	33	OTHER
 piotr	33	OTHER
 élidy	33	OTHER
 javorníkoch	33	OTHER
@@ -55538,8 +55463,6 @@ olomouckom	33	ADJECTIVE	olomoucký
 augustu	33	NOUN,OTHER	august
 qd	33	OTHER
 qe	33	OTHER
-mhnt	33	OTHER
-eug	33	OTHER
 arp	33	OTHER
 vulkánu	33	NOUN,OTHER	vulkán
 kanónom	33	OTHER
@@ -55715,7 +55638,6 @@ testamente	33	OTHER
 vyhýbanie	33	OTHER
 romanca	33	OTHER
 kung-fu	33	OTHER
-hme	33	OTHER
 delft	33	OTHER
 willi	33	OTHER
 fer	33	OTHER
@@ -55905,7 +55827,6 @@ biologička	33	NOUN,OTHER
 geto	33	OTHER
 veterinár	33	OTHER
 gruska	33	OTHER
-bechyn	33	OTHER
 dudok	33	PROPER_NOUN
 miró	33	OTHER
 holliday	33	OTHER
@@ -56208,7 +56129,6 @@ desnou	33	OTHER
 beggars	33	OTHER
 bazaltovými	33	OTHER
 gts	33	OTHER
-rburgring	33	OTHER
 luxe	33	OTHER
 čongrádskej	33	OTHER
 mtc	33	OTHER
@@ -56259,7 +56179,6 @@ väčšinového	33	OTHER	väčšinový
 imax	33	OTHER
 kancelárska	33	OTHER	kancelársky
 štandarda	33	OTHER
-ivoj	33	OTHER
 dedične	33	OTHER
 ústrednými	33	OTHER	ústredný
 telegraf	33	NOUN,OTHER
@@ -56416,7 +56335,6 @@ spôsobujúce	33	OTHER
 ašpirant	33	OTHER
 ridley	33	OTHER
 prvočísel	33	NOUN,OTHER	prvočíslo
-nigsberg	33	OTHER
 ťahali	33	OTHER	ťahať
 amis	33	OTHER
 perikles	33	OTHER
@@ -56490,7 +56408,6 @@ komunitný	33	OTHER
 vysokoškolskom	33	OTHER	vysokoškolský
 čerstvej	33	ADJECTIVE	čerstvý
 aragónsko	33	OTHER
-lland	33	OTHER
 horúcimi	33	ADJECTIVE	horúci
 bruggy	33	OTHER
 boccaccio	33	OTHER
@@ -56514,7 +56431,6 @@ yann	33	OTHER
 hrušínský	33	OTHER
 lančarič	33	PROPER_NOUN
 ljubiči	33	OTHER
-vulovi	33	OTHER
 pahorky	33	OTHER
 kandidatúre	33	OTHER
 lambeth	33	OTHER
@@ -56635,7 +56551,6 @@ romantickom	33	OTHER	romantický
 slúžny	33	OTHER
 žabokreky	33	OTHER
 beauharnais	33	OTHER
-catholic-hierarchy	33	OTHER
 seti	33	OTHER
 smolensku	33	OTHER
 syntetizovaný	33	OTHER
@@ -57264,7 +57179,6 @@ románske	32	OTHER	románsky
 parnassius	32	OTHER
 mapovacích	32	OTHER
 olympique	32	OTHER
-hrer	32	OTHER
 jablonec	32	OTHER
 rákoci	32	OTHER
 aténa	32	OTHER
@@ -57333,8 +57247,6 @@ sliezske	32	OTHER
 nesúvislý	32	OTHER
 iucn	32	OTHER
 tq	32	OTHER
-operatorname	32	OTHER
-rgen	32	OTHER
 mazovské	32	OTHER
 rumunské	32	OTHER	rumunský
 javorinka	32	OTHER
@@ -57368,7 +57280,6 @@ soundtracku	32	OTHER
 qw	32	OTHER
 giacomo	32	OTHER
 budín	32	OTHER
-rgy	32	OTHER
 danaa	32	OTHER
 qz	32	OTHER
 qg	32	OTHER
@@ -57998,7 +57909,6 @@ oiml	32	OTHER
 baton	32	OTHER
 sušice	32	OTHER
 legia	32	OTHER
-bruck-m	32	OTHER
 lq	32	OTHER
 pectoris	32	OTHER
 entomologický	32	NOUN,OTHER	entomológia
@@ -58385,7 +58295,6 @@ chick	32	OTHER
 prebiehajúca	32	OTHER	prebiehajúci
 pionier	32	OTHER
 goretti	32	OTHER
-ywiec	32	OTHER
 nariaďuje	32	OTHER
 archeológa	32	NOUN,OTHER	archeológ
 vyvinutú	32	OTHER	vyvinutý
@@ -58508,7 +58417,6 @@ turbínu	32	OTHER
 palivový	32	OTHER
 macron	32	OTHER
 hľadači	32	OTHER
-mieczys	32	OTHER
 nápadný	32	ADJECTIVE
 zopakovalo	32	OTHER	zopakovať
 kondenzáciou	32	OTHER
@@ -59924,7 +59832,6 @@ vyrezávaný	31	OTHER
 revolta	31	OTHER
 režisérovi	31	NOUN,OTHER	režisér
 príspevková	31	OTHER
-hling	31	OTHER
 autobusoch	31	NOUN,OTHER	autobus
 patrícia	31	PROPER_NOUN
 prvoligový	31	OTHER
@@ -60436,7 +60343,6 @@ galatea	31	OTHER
 leteckí	31	OTHER	letecký
 vládam	31	NOUN,OTHER	vláda
 karvaša	31	OTHER
-mézi	31	OTHER
 murada	31	OTHER
 regenti	31	OTHER
 kompaktnej	31	OTHER
@@ -60463,7 +60369,6 @@ zajko	31	OTHER
 závodník	31	OTHER
 nyc	31	OTHER
 muzikálový	31	OTHER
-shkod	31	OTHER
 víctor	31	OTHER
 mato	31	OTHER
 kondor	31	OTHER
@@ -60848,7 +60753,6 @@ východoeurópskych	31	OTHER
 spracovala	31	OTHER
 konzervatórií	31	OTHER
 gladiátor	31	NOUN,OTHER
-nner	31	OTHER
 neumanna	31	OTHER
 organickou	31	OTHER	organický
 grafová	31	OTHER
@@ -61537,7 +61441,6 @@ knihovny	31	OTHER
 ipc	31	OTHER
 sativum	31	OTHER
 futebol	31	OTHER
-skyscraperpage	31	OTHER
 kpúv	31	OTHER
 koronárnej	31	OTHER
 vkp	31	OTHER
@@ -62181,7 +62084,6 @@ kanonik	30	OTHER
 severozápadné	30	OTHER
 arménsku	30	OTHER	arménsky
 revolucionár	30	OTHER
-img	30	OTHER
 pankratiu	30	OTHER
 eq	30	OTHER
 koko	30	OTHER
@@ -62295,7 +62197,6 @@ križiacka	30	OTHER	križiacky
 yl	30	OTHER
 senzus	30	OTHER
 stúpavosť	30	OTHER
-emysl	30	OTHER
 rádom	30	OTHER
 novi	30	OTHER
 hrsg	30	OTHER
@@ -63046,7 +62947,6 @@ korelácia	30	OTHER
 connie	30	OTHER
 squamata	30	OTHER
 intermedia	30	OTHER
-erova	30	OTHER
 taz	30	OTHER
 skinheads	30	OTHER
 indukuje	30	OTHER
@@ -63805,7 +63705,6 @@ ovládacích	30	OTHER
 alergické	30	OTHER	alergický
 trombín	30	OTHER
 én	30	OTHER
-podh	30	OTHER
 maloletých	30	OTHER	maloletý
 histologicky	30	OTHER
 trash	30	OTHER
@@ -63825,7 +63724,6 @@ skúšobným	30	OTHER	skúšobný
 epizódna	30	OTHER
 szu	30	OTHER
 boby	30	OTHER
-displaystyle	30	OTHER
 dvojslovného	30	OTHER
 droba	30	OTHER
 doomsday	30	OTHER
@@ -64299,7 +64197,6 @@ perfekt	29	OTHER
 hornádskej	29	OTHER
 herectvu	29	OTHER
 síran	29	OTHER
-eliteprospects	29	OTHER
 shimizu	29	OTHER
 whois	29	OTHER
 nejv	29	OTHER
@@ -64307,9 +64204,7 @@ nejv	29	OTHER
 biológovia	29	NOUN,OTHER	biológ
 kolóniách	29	OTHER
 datované	29	OTHER	datovať
-sseldorf	29	OTHER
 skie	29	OTHER
-ldots	29	OTHER
 ivanov	29	PROPER_NOUN
 vedúcom	29	OTHER	viesť
 stavovce	29	NOUN,OTHER	stavovec
@@ -64401,7 +64296,6 @@ tottenham	29	OTHER
 ekvádor	29	PROPER_NOUN
 močiarna	29	OTHER
 aigyptos	29	OTHER
-colspan	29	OTHER
 atlantický	29	ADJECTIVE
 blažej	29	PROPER_NOUN
 atentáte	29	OTHER
@@ -64543,7 +64437,6 @@ peróna	29	OTHER
 novgorod	29	OTHER
 brazílski	29	OTHER	brazílsky
 podskupina	29	OTHER
-infobox	29	OTHER
 prad	29	OTHER
 wj	29	OTHER
 citrónovník	29	OTHER
@@ -64654,7 +64547,6 @@ arktické	29	OTHER
 zachovalá	29	OTHER	zachovalý
 reportéri	29	OTHER
 pivovary	29	OTHER
-ratibo	29	OTHER
 cimrmana	29	OTHER
 ráje	29	OTHER
 mladšom	29	OTHER	mladý
@@ -64690,7 +64582,6 @@ pohanskej	29	OTHER	pohanský
 neúspešným	29	OTHER	neúspešný
 súhrnom	29	OTHER
 nutnosťou	29	OTHER
-krzy	29	OTHER
 štrukturalizmus	29	OTHER
 chudobnými	29	ADJECTIVE	chudobný
 pištolí	29	OTHER
@@ -64864,7 +64755,6 @@ readingu	29	OTHER
 sesterským	29	OTHER	sesterský
 neuf	29	OTHER
 blokáde	29	NOUN,OTHER	blokáda
-nefeld	29	OTHER
 stoltenberg	29	OTHER
 východoázijských	29	OTHER
 menových	29	OTHER	menový
@@ -64893,7 +64783,6 @@ bielorusky	29	OTHER
 klimatická	29	OTHER
 korunných	29	OTHER	korunný
 premiéri	29	NOUN,OTHER	premiér
-nbrunn	29	OTHER
 videniu	29	OTHER
 stanovísk	29	OTHER
 trakai	29	OTHER
@@ -65058,7 +64947,6 @@ napojí	29	OTHER
 uzatvorila	29	OTHER
 vizualizácia	29	NOUN,OTHER
 šiah	29	OTHER
-hlich	29	OTHER
 leopoldína	29	OTHER
 vegetačnom	29	OTHER	vegetačný
 černová	29	OTHER
@@ -65318,7 +65206,6 @@ rebrová	29	ADJECTIVE	rebrový
 nysa	29	OTHER
 stonku	29	OTHER
 krytosemenné	29	OTHER
-cimeti	29	OTHER
 figurálna	29	OTHER
 borievky	29	OTHER
 silnejších	29	OTHER	silný
@@ -65590,7 +65477,6 @@ lyriku	29	OTHER
 spracovával	29	OTHER
 godunov	29	OTHER
 bútora	29	OTHER
-wojty	29	OTHER
 manile	29	OTHER
 blahorečenie	29	OTHER
 pinochet	29	OTHER
@@ -66095,7 +65981,6 @@ nmt	29	OTHER
 wittelsbachovci	29	OTHER
 štvorčlenná	29	OTHER
 stehna	29	OTHER
-kotromani	29	OTHER
 vrátnom	29	OTHER
 gull	29	OTHER
 kralupy	29	OTHER
@@ -66693,7 +66578,6 @@ uchádzal	28	OTHER
 simpsonovci	28	OTHER
 kaisareie	28	OTHER
 jm	28	OTHER
-rsssf	28	OTHER
 paleolitu	28	OTHER
 augustin	28	OTHER
 merkúra	28	OTHER
@@ -66724,7 +66608,6 @@ nekvalifikovalo	28	OTHER
 galie	28	OTHER
 wittenbergu	28	OTHER
 deutschen	28	OTHER
-textdata	28	OTHER
 gréčtina	28	NOUN,OTHER
 tempel	28	OTHER
 označovalo	28	OTHER	označovať
@@ -66744,7 +66627,6 @@ peloponéze	28	OTHER
 byzantskou	28	OTHER	byzantský
 azerbajdžane	28	OTHER
 pruskej	28	OTHER	pruský
-ského	28	OTHER
 dvojalbum	28	OTHER
 arcivojvodu	28	OTHER
 tuka	28	OTHER
@@ -66953,7 +66835,6 @@ zx	28	OTHER
 pepo	28	OTHER
 poháru	28	NOUN,OTHER	pohár
 romantizmus	28	OTHER
-nther	28	OTHER
 dochované	28	OTHER
 konvent	28	OTHER
 sólového	28	OTHER
@@ -67095,7 +66976,6 @@ sovietov	28	OTHER
 akropole	28	OTHER
 palkovič	28	PROPER_NOUN
 sírovej	28	OTHER
-teborg	28	OTHER
 breznica	28	OTHER
 musculus	28	OTHER
 mlok	28	OTHER
@@ -67491,7 +67371,6 @@ bobrov	28	NOUN,OTHER	bobor
 stonkou	28	OTHER
 lennox	28	OTHER
 dostupnými	28	OTHER	dostupný
-ibrahimovi	28	OTHER
 minka	28	PROPER_NOUN
 jovan	28	OTHER
 huberová	28	OTHER
@@ -67833,7 +67712,6 @@ signálne	28	OTHER
 lazisko	28	OTHER
 evakuovaný	28	OTHER
 extrakt	28	OTHER
-vészeti	28	OTHER
 žltobiele	28	OTHER
 dromaeosauridae	28	OTHER
 svalnatý	28	OTHER
@@ -67912,7 +67790,6 @@ fernald	28	OTHER
 hyrnétho	28	OTHER
 równina	28	OTHER
 plrk	28	OTHER
-ystok	28	OTHER
 výberovom	28	OTHER	výberový
 písací	28	OTHER
 vymohol	28	OTHER
@@ -68152,7 +68029,6 @@ mincovni	28	NOUN,OTHER	mincovňa
 postcard	28	OTHER
 anatólia	28	OTHER
 zara	28	OTHER
-setminus	28	OTHER
 dvojčlenná	28	OTHER
 diskutujú	28	OTHER
 roboti	28	OTHER
@@ -68316,7 +68192,6 @@ kempu	28	OTHER
 abafi	28	OTHER
 venezuelská	28	OTHER	venezuelský
 daňko	28	OTHER
-schifferm	28	OTHER
 rybí	28	NOUN,ADJECTIVE
 vrty	28	NOUN,OTHER	vrt
 severojužnom	28	OTHER
@@ -68479,7 +68354,6 @@ zrekonštruovali	28	OTHER	zrekonštruovať
 združenými	28	OTHER
 flyšu	28	OTHER
 udava	28	OTHER
-leles	28	OTHER
 rehoľu	28	OTHER
 kst	28	OTHER
 bílina	28	OTHER
@@ -68633,7 +68507,6 @@ tyrone	28	OTHER
 nastupovať	28	VERB
 koncepčné	28	OTHER
 tatko	28	OTHER
-rlitz	28	OTHER
 podolský	28	OTHER
 jurišič	28	OTHER
 moog	28	OTHER
@@ -69229,7 +69102,6 @@ sovietu	27	OTHER
 veliteľský	27	NOUN,OTHER
 apsidy	27	OTHER
 unplugged	27	OTHER
-mathcal	27	OTHER
 prúdový	27	ADJECTIVE
 tukan	27	OTHER
 zoltowski	27	OTHER
@@ -69307,7 +69179,6 @@ alžbetu	27	OTHER
 štokholmu	27	OTHER
 tankové	27	OTHER	tankový
 messerschmitt	27	OTHER
-cdots	27	OTHER
 henryk	27	OTHER
 prepise	27	OTHER
 nástupníctvo	27	OTHER
@@ -69768,7 +69639,6 @@ lužickej	27	OTHER
 kyrény	27	OTHER
 botanici	27	OTHER
 osb	27	OTHER
-nobelprize	27	OTHER
 juhoslovanskej	27	OTHER	juhoslovanský
 maltézskeho	27	OTHER
 folklorista	27	OTHER
@@ -70615,7 +70485,6 @@ glitter	27	OTHER
 tweens	27	OTHER
 wichita	27	OTHER
 anim	27	OTHER
-textstyle	27	OTHER
 booster	27	OTHER
 jyväskylä	27	OTHER
 prostredným	27	OTHER	prostredný
@@ -70634,7 +70503,6 @@ brouk	27	OTHER
 russ	27	OTHER
 paralympionici	27	OTHER
 puteaux	27	OTHER
-tzow	27	OTHER
 eisenstadt-okolie	27	OTHER
 jizery	27	OTHER
 korneuburg	27	OTHER
@@ -70817,7 +70685,6 @@ dyck	27	OTHER
 chaim	27	OTHER
 antonovič	27	OTHER
 heinrichom	27	OTHER
-sterreichischen	27	OTHER
 dokazoval	27	OTHER
 dijone	27	OTHER
 postmodernizmu	27	OTHER
@@ -70844,14 +70711,12 @@ sprisahanci	27	OTHER
 weg	27	OTHER
 fotoelektrický	27	OTHER
 candle	27	OTHER
-sterreichischer	27	OTHER
 palúdzka	27	OTHER
 požehnania	27	OTHER
 referenčnej	27	OTHER	referenčný
 uchýliť	27	OTHER
 gamba	27	OTHER
 nevhodného	27	OTHER	nevhodný
-hmen	27	OTHER
 občianskemu	27	ADJECTIVE	občiansky
 vytvorenou	27	OTHER	vytvoriť
 epiky	27	OTHER
@@ -71397,7 +71262,6 @@ lampou	27	NOUN,OTHER	lampa
 kovanie	27	OTHER
 menštruačného	27	OTHER	menštruačný
 podmáčané	27	OTHER
-ecko	27	OTHER
 utp	27	OTHER
 chránič	27	OTHER
 svarín	27	OTHER
@@ -71500,7 +71364,6 @@ transportného	27	OTHER
 campos	27	OTHER
 ormandík	27	OTHER
 smilodon	27	OTHER
-scriptstyle	27	OTHER
 troglodytes	27	OTHER
 kure	27	OTHER
 guettu	27	OTHER
@@ -72245,7 +72108,6 @@ eduardom	26	PROPER_NOUN
 dneper	26	OTHER
 vojnoví	26	OTHER	vojnový
 hmlovín	26	OTHER
-encyclop	26	OTHER
 indiánskych	26	OTHER	indiánsky
 kompiláciu	26	OTHER
 výšková	26	OTHER
@@ -72363,7 +72225,6 @@ dobytím	26	OTHER
 perzských	26	OTHER	perzský
 orchestrálne	26	OTHER	orchestrálny
 slabičné	26	ADJECTIVE	slabičný
-awski	26	OTHER
 juhozápadnú	26	OTHER	juhozápadný
 moskovské	26	OTHER	moskovský
 sveti	26	OTHER
@@ -72379,7 +72240,6 @@ yy	26	OTHER
 zrasty	26	OTHER
 wolfsburg	26	OTHER
 barrandov	26	OTHER
-zslav	26	OTHER
 britom	26	OTHER
 označovaných	26	OTHER	označovaný
 kláštorného	26	OTHER	kláštorný
@@ -72414,7 +72274,6 @@ mathieu	26	OTHER
 sopečných	26	OTHER	sopečný
 duslo	26	OTHER
 letectvom	26	OTHER
-bezd	26	OTHER
 bodovaní	26	OTHER
 alí	26	OTHER
 egyptskom	26	ADJECTIVE	egyptský
@@ -72478,9 +72337,7 @@ juri	26	OTHER
 ľubochňa	26	OTHER
 petrovice	26	OTHER
 trojtraktová	26	OTHER
-leyman	26	OTHER
 župou	26	OTHER
-tatrza	26	OTHER
 margaréty	26	NOUN,OTHER	margaréta
 hudební	26	OTHER
 psv	26	OTHER
@@ -72563,7 +72420,6 @@ békešskej	26	OTHER
 magurka	26	OTHER
 luh	26	OTHER
 dómy	26	OTHER
-wikitable	26	OTHER
 smerník	26	OTHER
 bluesoví	26	OTHER
 yh	26	OTHER
@@ -72572,7 +72428,6 @@ nominatív	26	NOUN,OTHER
 laborec	26	PROPER_NOUN
 vzdalo	26	OTHER	vzdať
 severoamerickej	26	OTHER
-etislav	26	OTHER
 kartograf	26	OTHER
 kláštoroch	26	NOUN,OTHER	kláštor
 jene	26	NOUN,OTHER	jen
@@ -72622,7 +72477,6 @@ významový	26	OTHER
 dosadený	26	OTHER
 nezachoval	26	OTHER	zachovať
 llera	26	OTHER
-ttingen	26	OTHER
 constantin	26	OTHER
 ius	26	OTHER
 dekrétu	26	OTHER
@@ -73064,7 +72918,6 @@ moai	26	OTHER
 louder	26	OTHER
 viazaní	26	OTHER	viazaný
 rozpoznateľný	26	OTHER
-barincrement	26	OTHER
 airbag	26	OTHER
 dauphine	26	OTHER
 aglomeráciu	26	NOUN,OTHER	aglomerácia
@@ -73095,7 +72948,6 @@ zabezpečenú	26	OTHER	zabezpečený
 bátoriho	26	OTHER
 bieloruština	26	NOUN,OTHER
 tešínsko	26	OTHER
-ukasz	26	OTHER
 habsburskému	26	OTHER
 burgenlande	26	OTHER
 bernharda	26	OTHER
@@ -73167,7 +73019,6 @@ arkansase	26	OTHER
 monumentálnu	26	OTHER	monumentálny
 rurikovci	26	OTHER
 požiaroch	26	NOUN,OTHER	požiar
-stanbul	26	OTHER
 búrku	26	NOUN,OTHER	búrka
 herne	26	OTHER
 prestavbami	26	NOUN,OTHER	prestavba
@@ -73552,7 +73403,6 @@ disperzia	26	OTHER
 zobrazovacích	26	OTHER
 tukoch	26	NOUN,OTHER	tuk
 interleukín	26	OTHER
-longrightarrow	26	OTHER
 cep	26	NOUN,OTHER
 premenný	26	OTHER
 externými	26	OTHER	externý
@@ -73843,7 +73693,6 @@ družinu	26	OTHER
 hercule	26	OTHER
 premenlivosti	26	OTHER
 bulgakov	26	OTHER
-ssel	26	OTHER
 maďarizácii	26	OTHER
 shropshire	26	OTHER
 evoluční	26	OTHER
@@ -74447,7 +74296,6 @@ prokuratúru	26	OTHER
 henrika	26	OTHER
 terste	26	OTHER
 manifeste	26	OTHER
-neufch	26	OTHER
 sikora	26	OTHER
 imhd	26	OTHER
 zí	26	OTHER
@@ -75322,7 +75170,6 @@ sumárny	25	OTHER
 thetis	25	OTHER
 vtáčniku	25	OTHER
 režírovala	25	OTHER	režírovať
-rstenfeld	25	OTHER
 panamerická	25	OTHER
 vyzývací	25	OTHER
 hitparádach	25	OTHER
@@ -75365,7 +75212,6 @@ ofc	25	OTHER
 podkarpatská	25	OTHER
 šindľom	25	OTHER
 starokatolícka	25	OTHER
-nter	25	OTHER
 kopčany	25	OTHER
 vltava	25	PROPER_NOUN
 benátskeho	25	OTHER	benátsky
@@ -75375,7 +75221,6 @@ dedinami	25	NOUN,OTHER	dedina
 peržanmi	25	NOUN,OTHER	peržan
 spisovný	25	OTHER
 radcom	25	OTHER
-rnberg	25	OTHER
 florián	25	PROPER_NOUN
 fraňa	25	OTHER
 vyhynuté	25	OTHER
@@ -75417,7 +75262,6 @@ jazdectva	25	OTHER
 súkvetie	25	OTHER
 datenbank	25	OTHER
 tombelli	25	OTHER
-doststeiermark	25	OTHER
 bacheleta	25	OTHER
 theléma	25	OTHER
 schltr	25	OTHER
@@ -75621,7 +75465,6 @@ amur	25	OTHER
 žalmy	25	PROPER_NOUN
 nástupníctva	25	OTHER
 zajatie	25	OTHER
-rzburg	25	OTHER
 stotožňovaný	25	OTHER
 sicílskeho	25	OTHER
 komponoval	25	OTHER
@@ -75721,7 +75564,6 @@ loyoly	25	OTHER
 bachelet	25	OTHER
 kroner	25	OTHER
 radený	25	OTHER
-nster	25	OTHER
 publicistika	25	OTHER
 albánsky	25	ADJECTIVE
 prezývaná	25	OTHER
@@ -75825,7 +75667,6 @@ ulm	25	OTHER
 šp	25	OTHER
 litvínov	25	OTHER
 čapka	25	OTHER
-purkyn	25	OTHER
 žička	25	OTHER
 kolína	25	OTHER
 dovtedajšieho	25	OTHER	dovtedajší
@@ -75917,7 +75758,6 @@ mandolína	25	NOUN,OTHER
 lud	25	OTHER
 rozprávači	25	OTHER
 gabriele	25	PROPER_NOUN
-zbyn	25	OTHER
 sultánovi	25	NOUN,OTHER	sultán
 villeneuve	25	OTHER
 sega	25	OTHER
@@ -76144,7 +75984,6 @@ slavoj	25	OTHER
 bregenz	25	OTHER
 triptych	25	OTHER
 farkas	25	PROPER_NOUN
-ské	25	OTHER
 vietnamská	25	OTHER	vietnamský
 teologickom	25	OTHER	teologický
 mauzólea	25	OTHER
@@ -76195,7 +76034,6 @@ rúfus	25	OTHER
 deutsches	25	OTHER
 hieronyma	25	OTHER
 kostolná	25	OTHER	kostolný
-ivnice	25	OTHER
 orlík	25	PROPER_NOUN
 huslisti	25	NOUN,OTHER	huslista
 nedokončená	25	OTHER
@@ -76291,7 +76129,6 @@ pevninskej	25	OTHER
 salvádor	25	PROPER_NOUN
 gibon	25	NOUN,OTHER
 jesenské	25	OTHER
-rhead	25	OTHER
 kanadským	25	OTHER	kanadský
 väisälä	25	OTHER
 waleského	25	OTHER	waleský
@@ -77109,7 +76946,6 @@ plavý	25	OTHER
 svrbenie	25	OTHER
 zošrotovaná	25	OTHER
 wielkie	25	OTHER
-browa	25	OTHER
 fylogeneticky	25	OTHER
 dvojke	25	OTHER
 dedičského	25	OTHER
@@ -77279,9 +77115,7 @@ deuce	25	OTHER
 sunderlandu	25	OTHER
 capriccio	25	OTHER
 videoklipoch	25	OTHER
-hlkreis	25	OTHER
 biberach	25	OTHER
-boissi	25	OTHER
 ronov	25	OTHER
 wels-vidiek	25	OTHER
 zadní	25	OTHER	zadný
@@ -77308,7 +77142,6 @@ tesálskeho	25	OTHER
 orgován	25	NOUN,OTHER
 iis	25	OTHER
 its-p	25	OTHER
-metal-archives	25	OTHER
 macaca	25	OTHER
 supraphonu	25	OTHER
 bondovku	25	OTHER
@@ -77384,7 +77217,6 @@ dobytku	25	OTHER
 rozpočtov	25	NOUN,OTHER	rozpočet
 harta	25	OTHER
 sčítání	25	OTHER
-tsil	25	OTHER
 misionára	25	OTHER
 saudek	25	OTHER
 scénografie	25	OTHER
@@ -77780,7 +77612,6 @@ meade	25	OTHER
 sopko	25	PROPER_NOUN
 hašovacie	25	OTHER
 špinarová	25	OTHER
-schm	25	OTHER
 allman	25	OTHER
 benassi	25	OTHER
 gatsby	25	OTHER
@@ -77895,7 +77726,6 @@ andezitového	25	OTHER
 wayna	25	OTHER
 epilepsie	25	NOUN,OTHER	epilepsia
 hradský	25	OTHER
-mpel	25	OTHER
 rušňovodič	25	NOUN,OTHER
 sigur	25	OTHER
 texaský	25	OTHER
@@ -77973,7 +77803,6 @@ rysoch	25	NOUN,OTHER	rys
 moravčíka	25	OTHER
 zbierala	25	OTHER
 robotika	25	OTHER
-rmu	25	OTHER
 inovcom	25	OTHER
 preventívnej	25	OTHER	preventívny
 lomoch	25	OTHER
@@ -78222,7 +78051,6 @@ temenom	25	NOUN,OTHER	temeno
 vybratá	25	OTHER
 čiernofigúrová	25	OTHER
 zbojský	25	OTHER
-zamo	25	OTHER
 dea	25	OTHER
 výtrusné	25	OTHER
 nahosemenných	25	OTHER
@@ -78310,7 +78138,6 @@ cicco	25	OTHER
 cbw	25	OTHER
 aratos	25	OTHER
 obhajkyňa	25	OTHER
-ebí	25	OTHER
 brimstone	25	OTHER
 singly	25	OTHER
 bolland	25	OTHER
@@ -78343,7 +78170,6 @@ frivaldszky	25	OTHER
 durankulak	25	OTHER
 sampdoria	25	OTHER
 protilodné	25	OTHER
-ional	25	OTHER
 návštevnej	25	OTHER
 sídliskovou	25	OTHER	sídliskový
 nulovaním	25	OTHER
@@ -79051,7 +78877,6 @@ kultura	24	OTHER
 kategorizácia	24	OTHER
 obliehali	24	OTHER
 castel	24	OTHER
-qquad	24	OTHER
 nezhodách	24	OTHER
 radiohead	24	OTHER
 boulogne	24	OTHER
@@ -79197,7 +79022,6 @@ petrovce	24	OTHER
 podžupan	24	OTHER
 magnitúda	24	OTHER
 bakalár	24	OTHER
-spacefacts	24	OTHER
 gravitačných	24	ADJECTIVE	gravitačný
 podbanské	24	OTHER
 callasová	24	OTHER
@@ -79245,7 +79069,6 @@ nemilosti	24	OTHER
 durch	24	OTHER
 nepárne	24	ADJECTIVE	nepárny
 mikroprocesor	24	OTHER
-forall	24	OTHER
 juhozápadný	24	OTHER
 rolách	24	OTHER
 lakros	24	OTHER
@@ -79594,7 +79417,6 @@ bradlového	24	OTHER
 natočená	24	OTHER
 ťapák	24	PROPER_NOUN
 gees	24	OTHER
-chot	24	OTHER
 osobitá	24	OTHER	osobitý
 lechi	24	OTHER
 videoklipom	24	OTHER
@@ -79763,7 +79585,6 @@ silverstone	24	OTHER
 gitarových	24	OTHER	gitarový
 neogotický	24	OTHER
 významové	24	OTHER	významový
-zdy	24	OTHER
 výsadku	24	OTHER
 uctievaná	24	OTHER	uctievaný
 uhlíkom	24	NOUN,OTHER	uhlík
@@ -79839,7 +79660,6 @@ okáli	24	OTHER
 populus	24	OTHER
 odpája	24	OTHER
 cintorínska	24	OTHER
-rrem	24	OTHER
 regentom	24	OTHER
 trhaviny	24	OTHER
 strakoš	24	OTHER
@@ -79876,10 +79696,8 @@ sardínia	24	PROPER_NOUN
 nespisovne	24	OTHER
 britskému	24	ADJECTIVE	britský
 vetví	24	OTHER
-biblioth	24	OTHER
 aurelia	24	OTHER
 autobiografické	24	OTHER	autobiografický
-hler	24	OTHER
 prírodovedci	24	OTHER
 letech	24	OTHER
 vyslanci	24	OTHER
@@ -79901,7 +79719,6 @@ prezidentskú	24	ADJECTIVE	prezidentský
 edirne	24	OTHER
 vyplával	24	OTHER
 ángel	24	OTHER
-graub	24	OTHER
 kuomintangu	24	OTHER
 iránske	24	ADJECTIVE	iránsky
 katalánsky	24	OTHER
@@ -79923,7 +79740,6 @@ makroekonómia	24	OTHER
 pľúcna	24	OTHER	pľúcny
 majoris	24	OTHER
 invázne	24	OTHER
-bner	24	OTHER
 hérakla	24	OTHER
 miniséria	24	OTHER
 odcestovala	24	OTHER
@@ -80169,7 +79985,6 @@ hegera	24	PROPER_NOUN
 siata	24	OTHER
 roi	24	OTHER
 octovej	24	ADJECTIVE	octový
-ovice	24	OTHER
 europaeus	24	OTHER
 bournemouth	24	OTHER
 winnetou	24	OTHER
@@ -80183,7 +79998,6 @@ chvostových	24	ADJECTIVE	chvostový
 vzletu	24	OTHER
 bodovou	24	OTHER	bodový
 chichibu	24	OTHER
-cklabruck	24	OTHER
 spieler	24	OTHER
 bourbonovcov	24	OTHER
 najvýznamnejšiu	24	OTHER	významný
@@ -80260,7 +80074,6 @@ predmostie	24	OTHER
 smrečiny	24	OTHER
 ffc	24	OTHER
 navedenie	24	OTHER
-ehzade	24	OTHER
 veľmajstrom	24	OTHER
 mýtický	24	OTHER
 kbit	24	OTHER
@@ -80377,9 +80190,7 @@ shader	24	OTHER
 spacelab	24	OTHER
 exd	24	OTHER
 bickel	24	OTHER
-boldsymbol	24	OTHER
 památka	24	OTHER
-rowspan	24	OTHER
 palaeoloxodon	24	OTHER
 draconarius	24	OTHER
 adreno	24	OTHER
@@ -80702,7 +80513,6 @@ jarvis	24	OTHER
 potravinovej	24	OTHER	potravinový
 brémach	24	OTHER
 josefov	24	OTHER
-spytihn	24	OTHER
 oslabených	24	OTHER	oslabený
 presiahli	24	OTHER
 uvalené	24	OTHER
@@ -80882,7 +80692,6 @@ slavomíra	24	PROPER_NOUN
 pik	24	OTHER
 lazenby	24	OTHER
 seymourová	24	OTHER
-skarsg	24	OTHER
 blatnici	24	OTHER
 gréta	24	OTHER
 janette	24	OTHER
@@ -81016,7 +80825,6 @@ jindra	24	OTHER
 uznávanie	24	OTHER
 blige	24	OTHER
 akýchsi	24	OTHER
-sokó	24	OTHER
 mainzi	24	OTHER
 plasticky	24	OTHER
 sympózií	24	OTHER
@@ -81157,7 +80965,6 @@ tragickou	24	OTHER	tragický
 zbrojovky	24	OTHER
 apoštolovi	24	OTHER
 vyšetrovacích	24	OTHER	vyšetrovací
-nagyk	24	OTHER
 gospelové	24	OTHER
 amatérski	24	OTHER
 aleji	24	OTHER
@@ -81367,7 +81174,6 @@ monique	24	OTHER
 ladení	24	OTHER	ladený
 tmavozelené	24	OTHER
 celistvookrajová	24	OTHER
-zweibr	24	OTHER
 egyes	24	OTHER
 upíri	24	NOUN,OTHER	upír
 ripňany	24	OTHER
@@ -81429,7 +81235,6 @@ aitólskeho	24	OTHER
 vinifera	24	OTHER
 šikanovania	24	NOUN,OTHER	šikanovanie
 kolekce	24	OTHER
-ndelag	24	OTHER
 väster	24	OTHER
 sínu	24	OTHER
 kardiomyopatia	24	OTHER
@@ -81811,7 +81616,6 @@ markusa	24	OTHER
 vápencového	24	OTHER	vápencový
 vymizli	24	OTHER
 vniká	24	OTHER
-stochowa	24	OTHER
 odvodňovaná	24	OTHER
 ober	24	OTHER
 milovníci	24	OTHER
@@ -82077,7 +81881,6 @@ kalinová	24	OTHER
 vzorkami	24	OTHER
 abdikovali	24	OTHER
 mincou	24	NOUN,OTHER	minca
-rkman	24	OTHER
 nadchádzajúcej	24	ADJECTIVE	nadchádzajúci
 čandraján	24	OTHER
 metodických	24	OTHER	metodický
@@ -82494,7 +82297,6 @@ boxoch	24	NOUN,OTHER	box
 vstrelil	24	OTHER
 orbitálu	24	OTHER
 novgorodská	24	OTHER
-ezno	24	OTHER
 injekciou	24	OTHER
 väznená	24	OTHER
 gelati	24	OTHER
@@ -82526,7 +82328,6 @@ popluhára	24	OTHER
 brankármi	24	NOUN,OTHER	brankár
 medy	24	NOUN,OTHER	med
 ostrów	24	OTHER
-gruy	24	OTHER
 loučná	24	OTHER
 mattersburg	24	OTHER
 tepoto	24	OTHER
@@ -83258,7 +83059,6 @@ hydrológia	23	NOUN,OTHER
 tridsaťročná	23	OTHER
 jadrovou	23	OTHER	jadrový
 hrádek	23	OTHER
-ezina	23	OTHER
 willard	23	OTHER
 protistojné	23	OTHER
 enigmy	23	OTHER
@@ -83671,7 +83471,6 @@ pedagogicky	23	OTHER
 uri	23	OTHER
 podnebím	23	OTHER
 valom	23	NOUN,OTHER	val
-textcolor	23	OTHER
 požadovalo	23	OTHER	požadovať
 vyslalo	23	OTHER	vyslať
 zaragoza	23	OTHER
@@ -83823,13 +83622,11 @@ poltón	23	OTHER
 admirals	23	OTHER
 molárna	23	OTHER
 rkk	23	OTHER
-ichov	23	OTHER
 ligová	23	OTHER	ligový
 dxe	23	OTHER
 ružovité	23	OTHER
 holvorcem	23	OTHER
 vfb	23	OTHER
-textrm	23	OTHER
 futsalovom	23	OTHER	futsalový
 losovanie	23	OTHER
 poctami	23	OTHER
@@ -83929,7 +83726,6 @@ mykén	23	OTHER
 medscape	23	OTHER
 ursae	23	OTHER
 zvetrávania	23	OTHER
-osnabr	23	OTHER
 udavy	23	OTHER
 apelatíva	23	NOUN,OTHER	apelatívum
 endgame	23	OTHER
@@ -83976,7 +83772,6 @@ prodekanom	23	OTHER
 predchodcami	23	OTHER
 arnaud	23	OTHER
 triumvirát	23	OTHER
-ení	23	OTHER
 aktivizmus	23	OTHER
 franck	23	OTHER
 sústavách	23	NOUN,OTHER	sústava
@@ -84630,7 +84425,6 @@ týždenníky	23	NOUN,OTHER	týždenník
 stredovekým	23	OTHER
 schalke	23	OTHER
 sídelné	23	OTHER	sídelný
-cker	23	OTHER
 kybernetiky	23	OTHER
 obmedzovali	23	OTHER
 bloch	23	OTHER
@@ -84750,7 +84544,6 @@ hutníctvo	23	OTHER
 spojeneckým	23	OTHER
 spojenecká	23	OTHER
 najjužnejšie	23	OTHER	južný
-rterbuch	23	OTHER
 berlínska	23	OTHER
 češtinu	23	NOUN,OTHER	čeština
 prokopa	23	PROPER_NOUN
@@ -84812,7 +84605,6 @@ spoluhláskové	23	OTHER
 uhličitanu	23	OTHER
 rotuje	23	OTHER
 transliterácia	23	OTHER
-ceau	23	OTHER
 nikaraguy	23	OTHER
 bolívar	23	OTHER
 mikko	23	OTHER
@@ -85234,7 +85026,6 @@ ponechanie	23	OTHER
 netajil	23	OTHER	tajiť
 pravoslávnom	23	OTHER	pravoslávny
 šitie	23	OTHER
-rner	23	OTHER
 výhybka	23	OTHER
 nežili	23	OTHER	žiť
 riviera	23	OTHER
@@ -85596,7 +85387,6 @@ automatizáciu	23	NOUN,OTHER	automatizácia
 alonsa	23	OTHER
 cáceres	23	OTHER
 colombe	23	OTHER
-brankovi	23	OTHER
 ládina	23	OTHER
 kamerový	23	NOUN,OTHER
 modernejší	23	ADJECTIVE	moderný
@@ -85823,7 +85613,6 @@ icarus	23	OTHER
 pohybujúceho	23	OTHER
 vyvíjajúci	23	OTHER
 vlkolak	23	NOUN,OTHER
-ownik	23	OTHER
 cim	23	OTHER
 europoslanca	23	NOUN,OTHER	europoslanec
 silvie	23	PROPER_NOUN
@@ -86039,7 +85828,6 @@ navrhnutej	23	OTHER	navrhnutý
 dehydrogenázy	23	OTHER
 chomutova	23	OTHER
 palivovú	23	OTHER	palivový
-flossenb	23	OTHER
 krstnými	23	OTHER
 parenchýmu	23	OTHER
 brorfelde	23	OTHER
@@ -86048,7 +85836,6 @@ kuko	23	OTHER
 eaff	23	OTHER
 cahiers	23	OTHER
 extropy	23	OTHER
-rztal	23	OTHER
 mississauga	23	OTHER
 pelješac	23	OTHER
 galko	23	PROPER_NOUN
@@ -86517,7 +86304,6 @@ franciscom	23	OTHER
 managua	23	PROPER_NOUN
 zátoku	23	OTHER
 palácové	23	OTHER
-rden	23	OTHER
 islandčina	23	NOUN,OTHER
 terezy	23	OTHER
 tallinnu	23	PROPER_NOUN
@@ -86611,7 +86397,6 @@ vígľašská	23	OTHER
 nesplnili	23	OTHER	splniť
 vylodilo	23	OTHER
 ihnačák	23	PROPER_NOUN
-nsson	23	OTHER
 solberg	23	OTHER
 évora	23	OTHER
 joubert	23	OTHER
@@ -86647,7 +86432,6 @@ appenzell	23	OTHER
 lesotho	23	PROPER_NOUN
 tsonga	23	OTHER
 žulové	23	OTHER
-nemanji	23	OTHER
 malcolma	23	OTHER
 naso	23	OTHER
 rufina	23	OTHER
@@ -86749,7 +86533,6 @@ nosek	23	OTHER
 jablonci	23	OTHER
 leoša	23	OTHER
 žeb	23	OTHER
-izra	23	OTHER
 pseudoplatanus	23	OTHER
 dobson	23	OTHER
 overground	23	OTHER
@@ -87202,7 +86985,6 @@ doxxbet	23	OTHER
 slučke	23	OTHER
 sonp	23	OTHER
 hamr	23	OTHER
-jonqui	23	OTHER
 letoví	23	OTHER	letový
 letovým	23	OTHER	letový
 ipac	23	OTHER
@@ -87253,7 +87035,6 @@ podješt	23	OTHER
 lhoty	23	OTHER
 linz-vidiek	23	OTHER
 marcali	23	OTHER
-podbo	23	OTHER
 saint-cyr	23	OTHER
 tapolca	23	OTHER
 thalíe	23	OTHER
@@ -87931,7 +87712,6 @@ kontinentálni	23	ADJECTIVE	kontinentálny
 módnejší	23	ADJECTIVE	módny
 najmódnejší	23	ADJECTIVE	módny
 módnemu	23	ADJECTIVE	módny
-naho	23	ADJECTIVE	nahý
 nahej	23	ADJECTIVE	nahý
 nahému	23	ADJECTIVE	nahý
 nahom	23	ADJECTIVE	nahý
@@ -88189,7 +87969,6 @@ stroskotal	22	OTHER
 meteorológ	22	OTHER
 gašparík	22	OTHER
 obložená	22	OTHER	obložený
-djurg	22	OTHER
 pagoda	22	OTHER
 digest	22	OTHER
 cumberland	22	OTHER
@@ -88202,7 +87981,6 @@ kvádrov	22	OTHER
 vítek	22	PROPER_NOUN
 metyl	22	OTHER
 roje	22	NOUN,OTHER	roj
-angoul	22	OTHER
 laténskej	22	OTHER
 tvorenú	22	OTHER	tvoriť
 repin	22	OTHER
@@ -88237,7 +88015,6 @@ hiphopové	22	OTHER
 palubných	22	OTHER
 zahájené	22	OTHER
 gddr	22	OTHER
-kitzb	22	OTHER
 betta	22	OTHER
 ibu	22	OTHER
 bakufu	22	OTHER
@@ -88290,7 +88067,6 @@ reformné	22	OTHER	reformný
 geografi	22	OTHER
 václavovi	22	PROPER_NOUN
 dizertačná	22	OTHER
-neuch	22	OTHER
 prednášala	22	OTHER
 vojenstva	22	OTHER
 rezonanciou	22	OTHER
@@ -88375,7 +88151,6 @@ dvojmiestne	22	OTHER
 zákruta	22	NOUN,OTHER
 radarov	22	OTHER
 trombóza	22	OTHER
-lten	22	OTHER
 bussi	22	OTHER
 smirnovová	22	OTHER
 typhoon	22	OTHER
@@ -88702,7 +88477,6 @@ jejich	22	OTHER
 veršovaná	22	OTHER
 stalinovi	22	OTHER
 udine	22	OTHER
-tillon	22	OTHER
 macintyre	22	OTHER
 vretenica	22	NOUN,OTHER
 husitov	22	OTHER
@@ -88791,7 +88565,6 @@ lutyšsko	22	OTHER
 rovartani	22	OTHER
 fosfátu	22	OTHER
 rázdiel	22	OTHER
-ikta	22	OTHER
 achájsky	22	OTHER
 monopostov	22	OTHER
 anfielde	22	OTHER
@@ -89083,7 +88856,6 @@ vyvíjajúce	22	OTHER
 efektívnejší	22	OTHER	efektívny
 mučeníkom	22	OTHER
 podnikateľmi	22	NOUN,OTHER	podnikateľ
-tter	22	OTHER
 používateľských	22	ADJECTIVE	používateľský
 oslepený	22	OTHER
 gandolfo	22	OTHER
@@ -89891,7 +89663,6 @@ prezlečený	22	OTHER
 časovky	22	OTHER
 chromatografie	22	NOUN,OTHER	chromatografia
 capsule	22	OTHER
-varrho	22	OTHER
 chemoterapie	22	NOUN,OTHER	chemoterapia
 aurillac	22	OTHER
 topologický	22	OTHER
@@ -89989,7 +89760,6 @@ edelénskom	22	OTHER
 pbz	22	OTHER
 truš	22	OTHER
 pchang	22	OTHER
-weltfussball	22	OTHER
 hammarby	22	OTHER
 armeniaca	22	OTHER
 seha	22	OTHER
@@ -90258,7 +90028,6 @@ monumenta	22	OTHER
 dovŕšením	22	OTHER
 humoristické	22	OTHER	humoristický
 írskymi	22	OTHER	írsky
-jagiello	22	OTHER
 nazaret	22	OTHER
 siahajúci	22	OTHER
 asociačných	22	OTHER
@@ -90918,7 +90687,6 @@ ferrare	22	OTHER
 kolagénu	22	NOUN,OTHER	kolagén
 chloroform	22	NOUN,OTHER
 pesticídy	22	OTHER
-eznice	22	OTHER
 novelizovaná	22	OTHER	novelizovaný
 rozpočtovej	22	ADJECTIVE	rozpočtový
 neznámemu	22	NOUN,ADJECTIVE	neznámy
@@ -91236,7 +91004,6 @@ ches	22	OTHER
 napájacej	22	OTHER
 druhoústovce	22	OTHER
 matie	22	OTHER
-mpia	22	OTHER
 vyhrával	22	OTHER	vyhrávať
 núnu	22	OTHER
 lmfao	22	OTHER
@@ -91304,7 +91071,6 @@ basshuntera	22	OTHER
 skaliarik	22	OTHER
 teucrium	22	OTHER
 signpost	22	OTHER
-overset	22	OTHER
 iphonu	22	OTHER
 za-ja-ce	22	OTHER
 gongylodes	22	OTHER
@@ -92017,7 +91783,6 @@ slávnemu	21	OTHER	slávny
 uvre	21	OTHER
 hanns	21	OTHER
 rde	21	OTHER
-sterreichisches	21	OTHER
 kostas	21	OTHER
 parazitických	21	OTHER
 lebens	21	OTHER
@@ -92400,8 +92165,6 @@ djembe	21	OTHER
 parmská	21	OTHER
 béreš	21	OTHER
 šakala	21	NOUN,OTHER	šakal
-gjirokast	21	OTHER
-lezh	21	OTHER
 nestabilite	21	OTHER
 trestal	21	OTHER	trestať
 andský	21	OTHER
@@ -92647,7 +92410,6 @@ poradenské	21	OTHER
 richmonde	21	OTHER
 nevery	21	OTHER
 referoval	21	OTHER
-background-color	21	OTHER
 optima	21	OTHER
 gramofónové	21	OTHER
 revitalizáciu	21	OTHER
@@ -92684,7 +92446,6 @@ novozámocké	21	OTHER	novozámocký
 kováčske	21	ADJECTIVE	kováčsky
 dražovce	21	OTHER
 pečenehovia	21	OTHER
-jastrz	21	OTHER
 nahovorila	21	OTHER
 vsetína	21	OTHER
 žalostinská	21	OTHER
@@ -92998,7 +92759,6 @@ hrávalo	21	OTHER	hrávať
 vojšín	21	OTHER
 hosťovali	21	OTHER
 vencami	21	OTHER
-nch	21	OTHER
 kreativita	21	OTHER
 zeleninová	21	OTHER
 champs	21	OTHER
@@ -93057,7 +92817,6 @@ oboroch	21	OTHER
 porúria	21	OTHER
 nadchádzajúceho	21	ADJECTIVE	nadchádzajúci
 priehradník	21	OTHER
-oxyg	21	OTHER
 streptococcus	21	OTHER
 ohniskovej	21	OTHER
 prezentovaných	21	OTHER
@@ -93082,7 +92841,6 @@ kagošima	21	OTHER
 asociovaný	21	OTHER
 memphise	21	OTHER
 ape	21	OTHER
-padding	21	OTHER
 absolventkou	21	OTHER
 srt	21	OTHER
 raroia	21	OTHER
@@ -93680,7 +93438,6 @@ udržovanie	21	OTHER
 člennou	21	OTHER
 lunárnym	21	OTHER
 vibrafón	21	OTHER
-lkenberg	21	OTHER
 forst	21	OTHER
 kennan	21	OTHER
 andrijovyč	21	OTHER
@@ -93727,7 +93484,6 @@ zajatého	21	OTHER
 jadranka	21	OTHER
 wenger	21	OTHER
 javorková	21	OTHER
-lders	21	OTHER
 ferienčík	21	OTHER
 margherita	21	OTHER
 ekvádorský	21	OTHER
@@ -93981,7 +93737,6 @@ bratríci	21	OTHER
 rotha	21	OTHER
 minerálnymi	21	OTHER	minerálny
 zoborskej	21	OTHER
-heged	21	OTHER
 kultúrno-spoločenské	21	OTHER
 ťahačov	21	OTHER
 sluchom	21	NOUN,OTHER	sluch
@@ -94203,7 +93958,6 @@ spevavý	21	OTHER
 zablokovaný	21	OTHER
 užovky	21	NOUN,OTHER	užovka
 akkadského	21	OTHER
-ziu	21	OTHER
 lavička	21	NOUN,OTHER
 brezinský	21	OTHER
 terénnej	21	OTHER
@@ -94241,7 +93995,6 @@ ceprano	21	OTHER
 eucharistická	21	OTHER	eucharistický
 tlačidlom	21	OTHER
 cvičnej	21	OTHER	cvičný
-soufri	21	OTHER
 interiérový	21	OTHER
 dohora	21	OTHER
 krajanmi	21	OTHER
@@ -94481,7 +94234,6 @@ kompiláciách	21	OTHER
 loučky	21	OTHER
 cholupy	21	OTHER
 faaite	21	OTHER
-villeneuve-l	21	OTHER
 terme	21	OTHER
 marigny	21	OTHER
 marly	21	OTHER
@@ -94518,7 +94270,6 @@ pohárové	21	ADJECTIVE	pohárový
 villou	21	OTHER
 autopilota	21	OTHER
 messim	21	OTHER
-efefef	21	OTHER
 pelety	21	OTHER
 čmfs	21	OTHER
 leucínu	21	OTHER
@@ -95175,7 +94926,6 @@ odvodili	20	OTHER
 zbieraniu	20	OTHER
 tvrdeniami	20	OTHER
 revolučnou	20	OTHER	revolučný
-bruy	20	OTHER
 vypovedaný	20	OTHER
 elektrifikáciu	20	NOUN,OTHER	elektrifikácia
 narúšajú	20	OTHER
@@ -95384,7 +95134,6 @@ belvedér	20	OTHER
 whitehall	20	OTHER
 leningradská	20	OTHER
 teroristickom	20	OTHER	teroristický
-ordó	20	OTHER
 vládnemu	20	ADJECTIVE	vládny
 palestínski	20	OTHER	palestínsky
 krasnojarsk	20	OTHER
@@ -95606,7 +95355,6 @@ bartečko	20	OTHER
 moy	20	OTHER
 zrubec	20	OTHER
 gehry	20	OTHER
-niewski	20	OTHER
 šokoval	20	OTHER
 báčskom	20	OTHER
 kapušanoch	20	OTHER
@@ -96298,7 +96046,6 @@ gó	20	OTHER
 katiu	20	OTHER
 longueville	20	OTHER
 sainte-anne	20	OTHER
-sainte-hél	20	OTHER
 tuanake	20	OTHER
 rishi	20	OTHER
 rapový	20	OTHER
@@ -96891,7 +96638,6 @@ obdarený	20	OTHER
 fixné	20	OTHER	fixný
 pobrežnom	20	OTHER	pobrežný
 huesca	20	OTHER
-niei	20	OTHER
 elene	20	PROPER_NOUN
 soares	20	OTHER
 klimko	20	OTHER
@@ -96933,7 +96679,6 @@ yukone	20	PROPER_NOUN
 trvalom	20	OTHER	trvalý
 mikaela	20	OTHER
 anja	20	OTHER
-wyszy	20	OTHER
 vyhľadávača	20	OTHER
 gaynor	20	OTHER
 steaua	20	OTHER
@@ -96978,7 +96723,6 @@ brestu	20	OTHER
 odoslali	20	OTHER
 jazdeckým	20	OTHER	jazdecký
 svr	20	OTHER
-drzej	20	OTHER
 zoskoku	20	OTHER
 hebe	20	OTHER
 snežných	20	OTHER
@@ -97392,7 +97136,6 @@ spektrometria	20	OTHER
 ito	20	OTHER
 bezáka	20	OTHER
 prévost	20	OTHER
-thér	20	OTHER
 péreza	20	OTHER
 nádejný	20	OTHER
 snad	20	OTHER
@@ -97473,7 +97216,6 @@ máriina	20	OTHER
 vlčej	20	OTHER	vlčí
 diaľkomer	20	OTHER
 rezignovala	20	OTHER
-owice	20	OTHER
 nowak	20	OTHER
 fakultatívne	20	OTHER
 bombového	20	OTHER	bombový
@@ -97738,7 +97480,6 @@ gaa	20	OTHER
 lehner	20	OTHER
 enzýmovej	20	OTHER
 lancet	20	OTHER
-montlu	20	OTHER
 hajtmanom	20	OTHER
 kondície	20	OTHER
 sanoku	20	OTHER
@@ -97791,7 +97532,6 @@ kehra	20	OTHER
 klagenfurt-vidiek	20	OTHER
 hodrušského	20	OTHER
 labské	20	OTHER
-ligni	20	OTHER
 milovice	20	OTHER
 ochoz	20	OTHER
 veliki	20	OTHER
@@ -98661,7 +98401,6 @@ kurilské	19	OTHER
 špicbergy	19	PROPER_NOUN
 priekopami	19	NOUN,OTHER	priekopa
 jednotlivú	19	OTHER	jednotlivý
-norrk	19	OTHER
 derwent	19	OTHER
 hrebenár	19	OTHER
 santos-dumont	19	OTHER
@@ -98738,7 +98477,6 @@ campagne	19	OTHER
 scenáristicky	19	OTHER
 ortoruly	19	OTHER
 vertikálnou	19	OTHER	vertikálny
-ttel	19	OTHER
 subdukcia	19	OTHER
 psovod	19	OTHER
 laureátka	19	OTHER
@@ -99423,7 +99161,6 @@ paľom	19	OTHER
 marie-anne	19	OTHER
 chanson	19	OTHER
 blau	19	OTHER
-ravensbr	19	OTHER
 vyhraté	19	OTHER
 souvenir	19	OTHER
 daniška	19	PROPER_NOUN
@@ -99517,7 +99254,6 @@ saá	19	OTHER
 theopompos	19	OTHER
 sliz	19	NOUN,OTHER
 shaker	19	OTHER
-ssow	19	OTHER
 nironic	19	OTHER
 dahlia	19	OTHER
 weeknd	19	OTHER
@@ -99882,7 +99618,6 @@ prázdnom	19	ADJECTIVE	prázdny
 aneuryzma	19	OTHER
 bádenská	19	OTHER
 sociologických	19	OTHER	sociologický
-tersloh	19	OTHER
 edel	19	OTHER
 socializmom	19	NOUN,OTHER	socializmus
 antológií	19	NOUN,OTHER	antológia
@@ -100165,7 +99900,6 @@ oeste	19	OTHER
 rišon	19	OTHER
 svetoznámych	19	OTHER	svetoznámy
 feidias	19	OTHER
-elebi	19	OTHER
 portugalcami	19	OTHER
 barma	19	OTHER
 vysídlených	19	OTHER
@@ -101130,7 +100864,6 @@ jednoročnej	19	OTHER
 represívne	19	OTHER
 stredohorí	19	OTHER
 chronicky	19	ADJECTIVE	chronický
-lkermarkt	19	OTHER
 licitačný	19	OTHER
 licituje	19	OTHER
 bridžové	19	ADJECTIVE	bridžový
@@ -102132,8 +101865,6 @@ fragmentami	18	OTHER
 svište	18	OTHER
 devätnástom	18	ADJECTIVE	devätnásty
 gniezno	18	OTHER
-awomir	18	OTHER
-rthersee	18	OTHER
 civilnou	18	OTHER	civilný
 poisťovníctve	18	OTHER
 straus	18	OTHER
@@ -102167,7 +101898,6 @@ koloniálnym	18	OTHER
 almere	18	OTHER
 protestantskou	18	OTHER
 nederlandse	18	OTHER
-zav	18	OTHER
 xena	18	OTHER
 opravár	18	OTHER
 vhodnosti	18	OTHER
@@ -102239,7 +101969,6 @@ spitz	18	OTHER
 korintskými	18	OTHER
 orientačným	18	OTHER	orientačný
 széchenyi	18	OTHER
-ruzyn	18	OTHER
 nizozemskej	18	OTHER
 rozhorel	18	OTHER
 hermitage	18	OTHER
@@ -102494,7 +102223,6 @@ míľnikov	18	OTHER
 cardinale	18	OTHER
 skrátenom	18	OTHER	skrátený
 kvetoslav	18	PROPER_NOUN
-zdzis	18	OTHER
 pied	18	OTHER
 pískanie	18	OTHER
 gula	18	PROPER_NOUN
@@ -102607,7 +102335,6 @@ breznianska	18	OTHER	brezniansky
 protikráľ	18	OTHER
 vyhlasovala	18	OTHER	vyhlasovať
 protektorom	18	OTHER
-ss-obersturmbannf	18	OTHER
 stryj	18	OTHER
 náhlou	18	ADJECTIVE	náhly
 úzus	18	OTHER
@@ -103164,7 +102891,6 @@ výtrusný	18	OTHER
 knapp	18	OTHER
 núdzovej	18	OTHER	núdzový
 delenom	18	OTHER	deliť
-szentl	18	OTHER
 mikušek	18	OTHER
 yuki	18	OTHER
 čabe	18	OTHER
@@ -103288,7 +103014,6 @@ biocenózy	18	OTHER
 tracker	18	OTHER
 hriadeľmi	18	NOUN,OTHER	hriadeľ
 uto	18	OTHER
-lky	18	OTHER
 kašľa	18	NOUN,OTHER	kašeľ
 sokolovité	18	OTHER
 birding	18	OTHER
@@ -103346,7 +103071,6 @@ montrouge	18	OTHER
 saint-rapha	18	OTHER
 saint-martin-des-champs	18	OTHER
 azy	18	OTHER
-celld	18	OTHER
 dukovany	18	OTHER
 emmental	18	OTHER
 tomaszów	18	OTHER
@@ -103392,7 +103116,6 @@ djov	18	OTHER
 midtjylland	18	OTHER
 reďkovka	18	NOUN,OTHER
 rhipidistia	18	OTHER
-lundstr	18	OTHER
 autodromo	18	OTHER
 aberdeenu	18	OTHER
 fylke	18	OTHER
@@ -103693,7 +103416,6 @@ winona	18	OTHER
 temnote	18	NOUN,OTHER	temnota
 ripper	18	OTHER
 ene	18	OTHER
-neburg	18	OTHER
 heréz	18	NOUN,OTHER	heréza
 maloletý	18	OTHER
 rovnomerného	18	OTHER	rovnomerný
@@ -103862,7 +103584,6 @@ bombe	18	NOUN,OTHER	bomba
 vdov	18	NOUN,OTHER	vdova
 starovekú	18	OTHER	staroveký
 scientológia	18	OTHER
-oplus	18	OTHER
 samovi	18	OTHER
 nezabudnuteľné	18	OTHER
 cítením	18	OTHER
@@ -104005,7 +103726,6 @@ onizuka	18	OTHER
 garajová	18	OTHER
 mourinho	18	OTHER
 garri	18	OTHER
-szyd	18	OTHER
 ute	18	OTHER
 šimun	18	OTHER
 uhríková	18	OTHER
@@ -104052,7 +103772,6 @@ zefektívnenie	18	OTHER
 rozptýlili	18	OTHER
 komerčnou	18	ADJECTIVE	komerčný
 splodiny	18	OTHER
-maracan	18	OTHER
 houghton	18	OTHER
 melrose	18	OTHER
 šimpanzy	18	NOUN,OTHER	šimpanz
@@ -104277,7 +103996,6 @@ zavedenou	18	OTHER	zavedený
 nosorožcov	18	NOUN,OTHER	nosorožec
 výšiviek	18	OTHER
 rezbárske	18	OTHER
-rkiye	18	OTHER
 jurisdikcia	18	OTHER
 olduvai	18	OTHER
 kultivované	18	ADJECTIVE	kultivovaný
@@ -105175,7 +104893,6 @@ františkov	18	PROPER_NOUN
 ešovice	18	OTHER
 jablonné	18	OTHER
 aan	18	OTHER
-rmend	18	OTHER
 marutea	18	OTHER
 ostrowski	18	OTHER
 stainz	18	OTHER
@@ -105976,7 +105693,6 @@ požitím	17	OTHER
 faidra	17	OTHER
 zvyklosťami	17	OTHER
 podvrh	17	OTHER
-nste	17	OTHER
 oisom	17	OTHER
 legitímnu	17	OTHER
 atómovým	17	ADJECTIVE	atómový
@@ -106226,7 +105942,6 @@ zmieneného	17	OTHER	zmienený
 archivované	17	OTHER
 heyerdahl	17	OTHER
 páll	17	OTHER
-llner	17	OTHER
 chana	17	OTHER
 stračina	17	PROPER_NOUN
 neilom	17	OTHER
@@ -106286,7 +106001,6 @@ bádensko	17	OTHER
 ceremoniár	17	OTHER
 bohunický	17	OTHER
 babi	17	OTHER
-notoc	17	OTHER
 mafiánskeho	17	OTHER	mafiánsky
 miros	17	OTHER
 jiráskova	17	OTHER
@@ -106336,7 +106050,6 @@ rodili	17	VERB	rodiť
 malév	17	OTHER
 cabinda	17	OTHER
 porušovali	17	OTHER
-maranh	17	OTHER
 azbest	17	NOUN,OTHER
 faktickej	17	OTHER
 afričania	17	OTHER
@@ -106694,7 +106407,6 @@ magurského	17	OTHER
 terénna	17	OTHER
 ntu	17	OTHER
 traťová	17	OTHER	traťový
-dahlstr	17	OTHER
 kazateľnicu	17	OTHER
 dvojramenné	17	OTHER
 cimbala	17	OTHER
@@ -107368,7 +107080,6 @@ hereford	17	OTHER
 agenais	17	OTHER
 mnichovo	17	OTHER
 chvojnice	17	OTHER
-stved	17	OTHER
 olbia	17	OTHER
 polička	17	OTHER
 saint-maur	17	OTHER
@@ -107459,7 +107170,6 @@ subvar	17	OTHER
 sdhc	17	OTHER
 nejsem	17	OTHER
 iecuna	17	OTHER
-cdcdcd	17	OTHER
 transilvaniei	17	OTHER
 burgaskej	17	OTHER
 barinná	17	OTHER
@@ -107882,7 +107592,6 @@ narážok	17	OTHER
 pripraveným	17	OTHER	pripravený
 caecilius	17	OTHER
 nepodporoval	17	OTHER	podporovať
-teauneuf	17	OTHER
 cárovnou	17	NOUN,OTHER	cárovná
 povýšiť	17	OTHER
 obsahovú	17	OTHER	obsahový
@@ -108051,7 +107760,6 @@ konglomerátu	17	OTHER
 nevrátilo	17	OTHER	vrátiť
 rozdelenú	17	OTHER
 margit	17	OTHER
-rinc	17	OTHER
 subsidiarity	17	OTHER
 novgorodské	17	OTHER
 smolenská	17	OTHER
@@ -108206,7 +107914,6 @@ bárdos	17	OTHER
 keramikár	17	OTHER
 blunt	17	OTHER
 hanzal	17	OTHER
-jovanovi	17	OTHER
 spasskij	17	OTHER
 viktóriin	17	OTHER
 morrisa	17	OTHER
@@ -108424,7 +108131,6 @@ pracovnému	17	OTHER	pracovný
 číslovka	17	NOUN,OTHER
 sprostredkovateľov	17	OTHER
 produktové	17	OTHER
-brno-m	17	OTHER
 vplývali	17	OTHER
 alžbetina	17	OTHER
 zmos	17	OTHER
@@ -108813,7 +108519,6 @@ akrečný	17	OTHER
 supermassive	17	OTHER
 záškrt	17	OTHER
 nezastavila	17	OTHER	zastaviť
-odzko	17	OTHER
 amalia	17	OTHER
 laurenta	17	OTHER
 zorganizovanie	17	OTHER
@@ -108921,7 +108626,6 @@ formáciami	17	OTHER
 modene	17	OTHER
 rytierovi	17	NOUN,OTHER	rytier
 permanentná	17	OTHER
-ltj	17	OTHER
 shapiro	17	OTHER
 tomcat	17	OTHER
 interoperability	17	OTHER
@@ -109091,7 +108795,6 @@ jasenia	17	OTHER
 aragónske	17	OTHER
 domínguez	17	OTHER
 regentskej	17	OTHER
-tefan	17	OTHER
 žarnay	17	OTHER
 babou	17	OTHER
 sitne	17	OTHER
@@ -109168,7 +108871,6 @@ louisovi	17	OTHER
 presunutých	17	OTHER	presunutý
 transhumanizmus	17	OTHER
 tipton	17	OTHER
-hbox	17	OTHER
 henrichovej	17	OTHER
 manipulačných	17	OTHER	manipulačný
 zaisťovanie	17	OTHER
@@ -109188,7 +108890,6 @@ ikryl	17	OTHER
 psilocybín	17	OTHER
 periférneho	17	OTHER
 kocsis	17	OTHER
-grudzi	17	OTHER
 spolujazdec	17	OTHER
 refektár	17	OTHER
 molová	17	OTHER
@@ -109298,8 +108999,6 @@ broumov	17	OTHER
 bulle	17	OTHER
 dubá	17	OTHER
 cisna	17	OTHER
-wodzis	17	OTHER
-ppingen	17	OTHER
 kanina	17	OTHER
 kauehi	17	OTHER
 klášterec	17	OTHER
@@ -109312,7 +109011,6 @@ nuits	17	OTHER
 saint-germain-l	17	OTHER
 vesoul	17	OTHER
 mackie	17	OTHER
-cinecitt	17	OTHER
 cuddyová	17	OTHER
 she-hulk	17	OTHER
 damiens	17	OTHER
@@ -110016,7 +109714,6 @@ darwinovej	16	OTHER
 detailná	16	ADJECTIVE	detailný
 belles-lettres	16	OTHER
 edt	16	OTHER
-sser	16	OTHER
 rossetti	16	OTHER
 experimentálnou	16	OTHER	experimentálny
 vážnejší	16	OTHER	vážny
@@ -110063,7 +109760,6 @@ podnecoval	16	OTHER
 predznamenáva	16	OTHER
 mazarina	16	OTHER
 konzultáciách	16	OTHER
-strau	16	OTHER
 vyznával	16	OTHER
 súrodencom	16	NOUN,OTHER	súrodenec
 presbyter	16	OTHER
@@ -110356,7 +110052,6 @@ militanti	16	OTHER
 maputo	16	PROPER_NOUN
 mirabilis	16	OTHER
 neorománskom	16	OTHER
-hafnarfj	16	OTHER
 nepatrilo	16	OTHER	patriť
 filadelfia	16	OTHER
 skanzene	16	NOUN,OTHER	skanzen
@@ -110434,7 +110129,6 @@ vives	16	OTHER
 tretiakovskej	16	OTHER
 silván	16	OTHER
 arto	16	OTHER
-lhamid	16	OTHER
 čečenský	16	ADJECTIVE
 pascualová	16	OTHER
 hlaváčková	16	OTHER
@@ -110561,10 +110255,8 @@ najskúsenejších	16	OTHER	skúsený
 umi	16	OTHER
 ocho	16	OTHER
 tancami	16	NOUN,OTHER	tanec
-rcher	16	OTHER
 suriname	16	OTHER
 riasami	16	NOUN,OTHER	riasa
-obrenovi	16	OTHER
 vystupňovala	16	OTHER
 tokelau	16	OTHER
 dánsko-nórsko	16	OTHER
@@ -110936,7 +110628,6 @@ dymových	16	OTHER
 archanjelovi	16	NOUN,OTHER	archanjel
 szczawnica	16	OTHER
 sakrálnym	16	OTHER
-ogów	16	OTHER
 zdobenú	16	OTHER
 nezamestnaní	16	OTHER	nezamestnaný
 tuberculum	16	OTHER
@@ -111187,7 +110878,6 @@ vacante	16	OTHER
 semestrov	16	OTHER
 gorlice	16	OTHER
 nowos	16	OTHER
-decki	16	OTHER
 tarnowski	16	OTHER
 sebapoškodzovanie	16	OTHER
 horel	16	VERB	horieť
@@ -111523,7 +111213,6 @@ katódou	16	OTHER
 kerstin	16	OTHER
 kolbenheyer	16	OTHER
 mem	16	OTHER
-rring	16	OTHER
 vyprázdnenie	16	OTHER
 fosforylovaný	16	OTHER
 milostnej	16	OTHER	milostný
@@ -111547,7 +111236,6 @@ borgiovci	16	OTHER
 hitzen-bohlen	16	OTHER
 vzpomínka	16	OTHER
 scénografi	16	OTHER
-nwald	16	OTHER
 pancierovými	16	OTHER
 prototypové	16	OTHER
 vychovávané	16	OTHER	vychovávaný
@@ -111601,7 +111289,6 @@ pretlakový	16	OTHER
 figurína	16	OTHER
 čatlošom	16	OTHER
 staneka	16	OTHER
-charleville-mézi	16	OTHER
 burzách	16	OTHER
 najhodnotnejšia	16	OTHER	hodnotný
 otvore	16	OTHER
@@ -111689,7 +111376,6 @@ nizina	16	OTHER
 ipoltice	16	OTHER
 elmhurst	16	OTHER
 francheville	16	OTHER
-odzki	16	OTHER
 górna	16	OTHER
 šumav	16	OTHER
 julienne	16	OTHER
@@ -111821,7 +111507,6 @@ darude	16	OTHER
 asašio	16	OTHER
 farmanová	16	OTHER
 qore	16	OTHER
-pmod	16	OTHER
 knokautoval	16	OTHER
 dodgson	16	OTHER
 chmatov	16	OTHER
@@ -111923,7 +111608,6 @@ domnelých	16	OTHER
 bezpodmienečnej	16	OTHER
 wolfgangom	16	OTHER
 hindemith	16	OTHER
-rgens	16	OTHER
 bambergu	16	OTHER
 centrál	16	OTHER
 engerau	16	OTHER
@@ -112079,7 +111763,6 @@ americano	16	OTHER
 darstellung	16	OTHER
 rozliční	16	OTHER	rozličný
 melanchólie	16	OTHER
-zki	16	OTHER
 abhandlungen	16	OTHER
 živlom	16	OTHER
 willieho	16	OTHER
@@ -112223,7 +111906,6 @@ realizátor	16	OTHER
 haliča	16	OTHER
 uplatnilo	16	OTHER	uplatniť
 uprednostňovanie	16	OTHER
-forl	16	OTHER
 classe	16	OTHER
 stl	16	OTHER
 otriasla	16	OTHER
@@ -112356,8 +112038,6 @@ mešek	16	OTHER
 obývajúcich	16	OTHER
 brezové	16	OTHER	brezový
 bociany	16	NOUN,OTHER	bocian
-warmi	16	OTHER
-obrzeg	16	OTHER
 babenbergovcov	16	OTHER
 lavín	16	NOUN,OTHER	lavína
 surrealistické	16	OTHER	surrealistický
@@ -112540,7 +112220,6 @@ cipár	16	PROPER_NOUN
 juhani	16	OTHER
 wilber	16	OTHER
 dutschke	16	OTHER
-rnson	16	OTHER
 cebu	16	OTHER
 ellsworth	16	OTHER
 hykisch	16	OTHER
@@ -113196,7 +112875,6 @@ bedrovník	16	NOUN,OTHER
 íši	16	OTHER
 zapíšeme	16	OTHER
 systematickému	16	OTHER	systematický
-hódmez	16	OTHER
 pyrotechnické	16	OTHER
 hubenie	16	OTHER
 novembrových	16	ADJECTIVE	novembrový
@@ -113446,7 +113124,6 @@ família	16	OTHER
 caroliny	16	OTHER
 klasse	16	OTHER
 zvyškový	16	NOUN,ADJECTIVE
-timr	16	OTHER
 prielezy	16	OTHER
 clonu	16	OTHER
 pojazdové	16	OTHER
@@ -113715,7 +113392,6 @@ naja	16	OTHER
 regulačného	16	OTHER	regulačný
 dimov	16	OTHER
 skeče	16	OTHER
-inowroc	16	OTHER
 brodnica	16	OTHER
 chladených	16	OTHER
 jennersdorf	16	OTHER
@@ -113758,11 +113434,9 @@ rokytnou	16	OTHER
 studnice	16	OTHER
 pokrik	16	OTHER
 valónske	16	OTHER
-ichovice	16	OTHER
 jelšový	16	NOUN,OTHER	jelša
 kovalentná	16	OTHER
 krumlova	16	OTHER
-znik	16	OTHER
 kincl	16	OTHER
 westminsteru	16	OTHER
 chaskovo	16	OTHER
@@ -113847,9 +113521,7 @@ obsluhovala	16	OTHER
 mont-de-marsan	16	OTHER
 carmelo	16	OTHER
 dolen	16	OTHER
-stonice	16	OTHER
 oléron	16	OTHER
-gosty	16	OTHER
 strzelce	16	OTHER
 owiec	16	OTHER
 wysokie	16	OTHER
@@ -113994,7 +113666,6 @@ premostený	16	OTHER
 leb	16	OTHER
 iwsa	16	OTHER
 rosmarinus	16	OTHER
-royri	16	OTHER
 justy	16	PROPER_NOUN
 brookesia	16	OTHER
 hnk	16	OTHER
@@ -114008,7 +113679,6 @@ rúrkokvetý	16	OTHER
 nekronomikon	16	OTHER
 jedlovej	16	OTHER
 cezročnom	16	OTHER
-flashscore	16	OTHER
 oiónos	16	OTHER
 ohf	16	OTHER
 hippodameie	16	OTHER
@@ -114815,7 +114485,6 @@ horatia	15	OTHER
 kalifornských	15	OTHER	kalifornský
 podpisovanie	15	OTHER
 ideovej	15	OTHER	ideový
-owacki	15	OTHER
 camelot	15	OTHER
 baskického	15	OTHER	baskický
 caballero	15	OTHER
@@ -115812,7 +115481,6 @@ okh	15	OTHER
 kostičky	15	OTHER
 hrudné	15	OTHER
 fantastike	15	OTHER
-nborn	15	OTHER
 alpinum	15	OTHER
 večernom	15	OTHER	večerný
 prenášaného	15	OTHER	prenášaný
@@ -116458,7 +116126,6 @@ jednotkovej	15	OTHER
 systémovom	15	OTHER	systémový
 evanston	15	OTHER
 medzikontinentálnej	15	OTHER
-chovice	15	OTHER
 spolupracovníčka	15	OTHER
 adaptívny	15	OTHER
 imaginárne	15	ADJECTIVE	imaginárny
@@ -116635,7 +116302,6 @@ akagi	15	OTHER
 banca	15	OTHER
 berďansk	15	OTHER
 dzin	15	OTHER
-awiec	15	OTHER
 bordes	15	OTHER
 ínov	15	OTHER
 dyjí	15	OTHER
@@ -116646,7 +116312,6 @@ dačice	15	OTHER
 eferding	15	OTHER
 piotrków	15	OTHER
 jeníkov	15	OTHER
-rky	15	OTHER
 kommagéné	15	OTHER
 konin	15	OTHER
 krušnohorská	15	OTHER
@@ -117228,7 +116893,6 @@ diskutabilná	15	OTHER
 virgilio	15	OTHER
 prinavrátiť	15	OTHER
 pamflety	15	OTHER
-tenay	15	OTHER
 satirici	15	OTHER
 rozvrstvenie	15	OTHER
 exogénne	15	OTHER
@@ -117587,7 +117251,6 @@ hnilička	15	OTHER
 chung-po	15	OTHER
 kopaní	15	OTHER	kopanie
 viktorenko	15	OTHER
-ncz	15	OTHER
 švabinský	15	OTHER
 oslobodenecká	15	OTHER
 hauck	15	OTHER
@@ -117790,10 +117453,8 @@ fujimori	15	OTHER
 anglosasov	15	OTHER
 tešedík	15	OTHER
 gluško	15	OTHER
-kowski	15	OTHER
 wolfmother	15	OTHER
 leila	15	OTHER
-odzimierz	15	OTHER
 ľahšími	15	OTHER	ľahký
 džezom	15	NOUN,OTHER	džez
 quand	15	OTHER
@@ -118115,7 +117776,6 @@ párovce	15	OTHER
 guľami	15	NOUN,OTHER	guľa
 roztrhol	15	OTHER
 ošetrené	15	OTHER
-zdu	15	OTHER
 odievania	15	OTHER
 škodových	15	OTHER
 zbrojovke	15	OTHER
@@ -118359,7 +118019,6 @@ tokugawského	15	OTHER
 klarisky	15	OTHER
 sari	15	OTHER
 plášťovciach	15	OTHER
-hrebeljanovi	15	OTHER
 jezera	15	OTHER
 archivu	15	OTHER
 mikušová	15	OTHER
@@ -119004,7 +118663,6 @@ majstrovstvám	15	OTHER
 emme	15	OTHER
 vypravený	15	OTHER
 sario	15	OTHER
-s-metz	15	OTHER
 alstrova	15	OTHER
 anaa	15	OTHER
 aratika	15	OTHER
@@ -119012,7 +118670,6 @@ bílovice	15	OTHER
 brtnice	15	OTHER
 eň	15	OTHER
 ehingen	15	OTHER
-archev	15	OTHER
 zes	15	OTHER
 jorasses	15	OTHER
 hošková	15	OTHER
@@ -119124,7 +118781,6 @@ perfecto	15	OTHER
 gúdš	15	OTHER
 klubovými	15	OTHER	klubový
 mt-lb	15	OTHER
-rightleftharpoons	15	OTHER
 fumarátu	15	OTHER
 pilfousek	15	OTHER
 tromby	15	OTHER
@@ -119934,7 +119590,6 @@ pozoruhodnými	14	OTHER	pozoruhodný
 etickú	14	ADJECTIVE	etický
 vlhka	14	OTHER
 pami	14	OTHER
-ówny	14	OTHER
 nga	14	OTHER
 nedokonalosť	14	OTHER
 obhajujú	14	OTHER
@@ -120113,7 +119768,6 @@ tiekol	14	VERB	tiecť
 nastoľuje	14	OTHER
 nepredpokladal	14	OTHER	predpokladať
 najvzdialenejších	14	OTHER	vzdialený
-nstler	14	OTHER
 hummela	14	OTHER
 francisci-rimavský	14	OTHER
 korešpondenta	14	OTHER
@@ -120297,7 +119951,6 @@ poľsko-litovským	14	OTHER
 bice	14	OTHER
 cykloturistika	14	OTHER
 rozvíjajúceho	14	OTHER
-dollfu	14	OTHER
 ťaženiu	14	OTHER
 aglomerácií	14	NOUN,OTHER	aglomerácia
 severojužnej	14	OTHER
@@ -120349,7 +120002,6 @@ constan	14	OTHER
 carmel	14	OTHER
 plání	14	OTHER
 unforgiven	14	OTHER
-teauroux	14	OTHER
 claudel	14	OTHER
 pehavý	14	ADJECTIVE
 carmet	14	OTHER
@@ -120842,7 +120494,6 @@ zariadená	14	OTHER
 medzimestská	14	OTHER
 svitava	14	OTHER
 kryptou	14	NOUN,OTHER	krypta
-nské	14	OTHER
 kvetinová	14	OTHER	kvetinový
 uvedomovanie	14	OTHER
 opismi	14	OTHER
@@ -121085,7 +120736,6 @@ početného	14	OTHER	početný
 neplánovane	14	OTHER
 patriacou	14	OTHER	patriť
 sporného	14	OTHER	sporný
-ckel	14	OTHER
 bachurne	14	OTHER
 siedlce	14	OTHER
 mednyánszky	14	OTHER
@@ -121801,7 +121451,6 @@ mraznica	14	OTHER
 vedcovi	14	NOUN,OTHER	vedec
 rosea	14	OTHER
 hofer	14	OTHER
-dzy	14	OTHER
 ginkgo	14	OTHER
 vermes	14	OTHER
 paulik	14	OTHER
@@ -122103,7 +121752,6 @@ všup	14	OTHER
 dvojnápravových	14	OTHER
 conneryho	14	OTHER
 druhoústovcov	14	OTHER
-ddot	14	OTHER
 res-sur-seine	14	OTHER
 cholet	14	OTHER
 massy	14	OTHER
@@ -122189,7 +121837,6 @@ krajinomaľbe	14	OTHER
 dopravcovi	14	OTHER
 oselná	14	OTHER
 ustálenosti	14	OTHER
-lillestr	14	OTHER
 dalyb	14	OTHER
 avellana	14	OTHER
 belgickú	14	OTHER	belgický
@@ -122263,7 +121910,6 @@ bóje	14	OTHER
 torpédoborcami	14	OTHER
 psytrance	14	OTHER
 caudata	14	OTHER
-bigl	14	OTHER
 konkurs	14	OTHER
 silene	14	OTHER
 periodos	14	OTHER
@@ -122712,10 +122358,8 @@ absurdity	14	OTHER
 bezúhonný	14	OTHER
 úhlavným	14	OTHER
 dietricha	14	OTHER
-ningh	14	OTHER
 osvojovanie	14	OTHER
 dômyselné	14	OTHER	dômyselný
-ssische	14	OTHER
 johannesom	14	OTHER
 opierajúce	14	OTHER
 einheit	14	OTHER
@@ -122955,7 +122599,6 @@ korunkou	14	OTHER
 vymizla	14	OTHER
 dohľadnej	14	OTHER
 linec	14	OTHER
-rmer	14	OTHER
 kokoschka	14	OTHER
 schlo	14	OTHER
 annemarie	14	OTHER
@@ -123298,7 +122941,6 @@ náplavy	14	OTHER
 homeľ	14	OTHER
 tordesillas	14	OTHER
 brazílskymi	14	OTHER	brazílsky
-ncia	14	OTHER
 nalodil	14	OTHER
 trindade	14	OTHER
 terciárny	14	OTHER
@@ -123416,7 +123058,6 @@ kuang-s	14	OTHER
 fierlinger	14	OTHER
 hniezdom	14	NOUN,OTHER	hniezdo
 peyton	14	OTHER
-ttler	14	OTHER
 bajčičák	14	OTHER
 robeson	14	OTHER
 izraelskými	14	OTHER	izraelský
@@ -123773,7 +123414,6 @@ praveká	14	OTHER
 propagovanie	14	OTHER
 tenisoví	14	OTHER	tenisový
 tankistov	14	OTHER
-strzy	14	OTHER
 stelesňoval	14	OTHER
 uznanou	14	OTHER	uznaný
 neživých	14	OTHER
@@ -124499,7 +124139,6 @@ podtextom	14	OTHER
 íc	14	OTHER
 sok	14	OTHER
 paličkovaná	14	OTHER
-nfeld	14	OTHER
 pušovce	14	OTHER
 drieňa	14	OTHER
 diskotéky	14	OTHER
@@ -124666,7 +124305,6 @@ rozvinie	14	OTHER
 odhodlania	14	OTHER
 channing	14	OTHER
 štipendijný	14	OTHER
-rnsk	14	OTHER
 konverguje	14	OTHER
 radisson	14	OTHER
 roswell	14	OTHER
@@ -124839,7 +124477,6 @@ bretónskeho	14	OTHER
 iniciácia	14	OTHER
 zverejní	14	OTHER	zverejniť
 kurotvaré	14	OTHER
-worldfootball	14	OTHER
 isco	14	OTHER
 menkaureho	14	OTHER
 chufua	14	OTHER
@@ -124914,9 +124551,7 @@ cerekev	14	OTHER
 životice	14	OTHER
 eauze	14	OTHER
 eibiswald	14	OTHER
-radzy	14	OTHER
 zebrzydowice	14	OTHER
-enbach	14	OTHER
 regija	14	OTHER
 heraltice	14	OTHER
 horažďovice	14	OTHER
@@ -124924,7 +124559,6 @@ hradištko	14	OTHER
 jašíkova	14	OTHER
 smrkem	14	OTHER
 villedieu	14	OTHER
-metkovi	14	OTHER
 slatinky	14	OTHER
 negovan	14	OTHER
 opočno	14	OTHER
@@ -124938,7 +124572,6 @@ vignale	14	OTHER
 vizovice	14	OTHER
 vlašim	14	OTHER
 výsluní	14	OTHER
-brzych	14	OTHER
 watertown	14	OTHER
 žlutice	14	OTHER
 lonardi	14	OTHER
@@ -124952,7 +124585,6 @@ ciao	14	OTHER
 kostovčík	14	OTHER
 dima	14	OTHER
 zvonec	14	OTHER
-zelmerl	14	OTHER
 musiq	14	OTHER
 anticipo	14	OTHER
 relapse	14	OTHER
@@ -125107,7 +124739,6 @@ sienskej	14	OTHER
 péleus	14	OTHER
 blv	14	OTHER
 navádzanú	14	OTHER
-ebec	14	OTHER
 abart	14	OTHER
 cavalier	14	OTHER
 wolverhamptonu	14	OTHER
@@ -125134,7 +124765,6 @@ championnat	14	OTHER
 kallikrates	14	OTHER
 kvitinskij	14	OTHER
 óka	14	OTHER
-hmens	14	OTHER
 osemfinálová	14	OTHER
 naturkunde	14	OTHER
 blede	14	OTHER
@@ -125146,7 +124776,6 @@ protivzdušnou	14	OTHER
 autocesta	14	OTHER
 riksdagu	14	OTHER
 vana	14	OTHER
-pavilh	14	OTHER
 svaťo	14	OTHER
 zdislavy	14	OTHER
 acris	14	OTHER
@@ -125820,7 +125449,6 @@ vyrúbané	13	OTHER
 vzácnejší	13	OTHER	vzácny
 lososy	13	NOUN,OTHER	losos
 gotthold	13	OTHER
-chner	13	OTHER
 karlheinz	13	OTHER
 hildesheime	13	OTHER
 rakúšana	13	OTHER
@@ -125859,7 +125487,6 @@ pitvu	13	OTHER
 gerty	13	OTHER
 remek	13	OTHER
 leitner	13	PROPER_NOUN
-ffer	13	OTHER
 atk	13	OTHER
 pálená	13	OTHER
 cabernet	13	OTHER
@@ -126396,7 +126023,6 @@ donského	13	OTHER
 prevažoval	13	OTHER
 mäsiari	13	NOUN,OTHER	mäsiar
 jednotnosti	13	OTHER
-dolmabah	13	OTHER
 turizme	13	NOUN,OTHER	turizmus
 chino	13	OTHER
 stavaní	13	OTHER	stavať
@@ -126592,7 +126218,6 @@ predvolebnú	13	OTHER	predvolebný
 suva	13	OTHER
 odpálenia	13	OTHER
 alenka	13	OTHER
-lidstr	13	OTHER
 régine	13	OTHER
 selänne	13	OTHER
 heck	13	OTHER
@@ -126638,7 +126263,6 @@ hrdinstva	13	NOUN,OTHER	hrdinstvo
 neblahé	13	OTHER
 plano	13	OTHER
 luiza	13	OTHER
-ndido	13	OTHER
 čiernomorské	13	OTHER
 pozostávajúcim	13	OTHER
 belgickou	13	OTHER	belgický
@@ -127197,7 +126821,6 @@ rybárpole	13	OTHER
 mikve	13	OTHER
 kollárik	13	OTHER
 majda	13	OTHER
-owicz	13	OTHER
 šikulová	13	OTHER
 horára	13	OTHER
 zasklenou	13	OTHER
@@ -127310,7 +126933,6 @@ pozastavení	13	OTHER	pozastavený
 supravodivosti	13	OTHER
 ošetrovaní	13	OTHER
 reaktoru	13	OTHER
-siey	13	OTHER
 vodopádoch	13	NOUN,OTHER	vodopád
 rastrelli	13	OTHER
 navarrskej	13	OTHER
@@ -127781,7 +127403,6 @@ aythya	13	OTHER
 gls	13	OTHER
 touha	13	OTHER
 ušný	13	NOUN,OTHER	ucho
-tiszaf	13	OTHER
 trojrozmerných	13	OTHER	trojrozmerný
 vyznačenej	13	OTHER	vyznačený
 putney	13	OTHER
@@ -127846,7 +127467,6 @@ tenkostenné	13	OTHER
 zdanili	13	OTHER
 choňkovce	13	OTHER
 chalúp	13	NOUN,OTHER	chalupa
-tzen	13	OTHER
 titusa	13	OTHER
 dolno	13	OTHER
 petronela	13	PROPER_NOUN
@@ -127978,8 +127598,6 @@ jka	13	OTHER
 zap	13	OTHER
 judson	13	OTHER
 frieda	13	OTHER
-hans-j	13	OTHER
-rster	13	OTHER
 gtd	13	OTHER
 spúšťaný	13	OTHER
 pedálu	13	OTHER
@@ -128071,7 +127689,6 @@ porovnávacích	13	OTHER	porovnávací
 pallo	13	OTHER
 leť	13	VERB	letieť
 karnátaka	13	OTHER
-cgcg	13	OTHER
 judaica	13	OTHER
 reisen	13	OTHER
 marlies	13	OTHER
@@ -128304,7 +127921,6 @@ widnicki	13	OTHER
 polkowice	13	OTHER
 kadarkút	13	OTHER
 épine	13	OTHER
-telard	13	OTHER
 mamers	13	OTHER
 montgaillard	13	OTHER
 nérac	13	OTHER
@@ -128327,7 +127943,6 @@ sarov	13	OTHER
 serri	13	OTHER
 sielnické	13	OTHER
 šlapanice	13	OTHER
-villers-l	13	OTHER
 farage	13	OTHER
 volgograde	13	OTHER
 coluche	13	OTHER
@@ -128353,7 +127968,6 @@ tuberkulózna	13	OTHER
 jednohlasným	13	OTHER
 modernizácií	13	OTHER
 artérii	13	OTHER
-teau-thierry	13	OTHER
 chlumeckého	13	OTHER
 ľavotočivý	13	OTHER
 ganglií	13	OTHER
@@ -128424,7 +128038,6 @@ museion	13	OTHER
 naložených	13	OTHER
 štvorčlenných	13	OTHER
 dauntless	13	OTHER
-blingen	13	OTHER
 irmscher	13	OTHER
 armata	13	OTHER
 štvordverový	13	OTHER
@@ -128442,7 +128055,6 @@ everytime	13	OTHER
 dužiny	13	NOUN,OTHER	dužina
 dohodca	13	OTHER
 xenotím	13	OTHER
-ddots	13	OTHER
 heindrich	13	OTHER
 zrazy	13	OTHER
 recta	13	OTHER
@@ -129022,7 +128634,6 @@ mání	13	OTHER
 váženej	13	OTHER	vážený
 odvádzala	13	OTHER
 cercle	13	OTHER
-upsk	13	OTHER
 vyjadreniach	13	OTHER
 vavrom	13	OTHER
 maslow	13	OTHER
@@ -129216,7 +128827,6 @@ dožitia	13	OTHER
 flámski	13	OTHER
 frankfurtom	13	OTHER
 mása	13	OTHER
-ppen	13	OTHER
 pesničkovej	13	OTHER
 nederland	13	OTHER
 listovou	13	OTHER	listový
@@ -129355,7 +128965,6 @@ pridruženého	13	OTHER
 čunking	13	OTHER
 mureš	13	OTHER
 szegede	13	OTHER
-sighi	13	OTHER
 šafranu	13	OTHER
 afganským	13	OTHER	afganský
 mentoring	13	OTHER
@@ -129459,7 +129068,6 @@ haverl	13	OTHER
 hausen	13	OTHER
 bartuszová	13	OTHER
 ratifikovala	13	OTHER
-rgyi	13	OTHER
 novovytvorené	13	OTHER	novovytvorený
 tripolise	13	OTHER
 kožíková	13	OTHER
@@ -129752,12 +129360,10 @@ konštantínova	13	OTHER
 linton	13	OTHER
 ustanoveniu	13	NOUN,OTHER	ustanovenie
 sergi	13	OTHER
-kremsm	13	OTHER
 sláma	13	OTHER
 iain	13	OTHER
 zaobchádzaním	13	OTHER
 rádového	13	OTHER
-zeitgen	13	OTHER
 rogge	13	OTHER
 skonsolidovať	13	OTHER
 prítomnú	13	OTHER	prítomný
@@ -129868,7 +129474,6 @@ improvizácii	13	OTHER
 kontrastnou	13	OTHER
 hardvérový	13	OTHER
 neefektívna	13	OTHER	neefektívny
-nigliche	13	OTHER
 ďurčanským	13	OTHER
 účinkujúce	13	OTHER	účinkujúci
 prežitok	13	OTHER
@@ -129996,7 +129601,6 @@ zhoršujúcej	13	OTHER
 konzultoval	13	OTHER
 dánom	13	NOUN,OTHER	dán
 nevzdá	13	OTHER	vzdať
-radziwi	13	OTHER
 vínne	13	OTHER	vínny
 korytné	13	OTHER
 harakovce	13	OTHER
@@ -130141,7 +129745,6 @@ hlohová	13	ADJECTIVE	hlohový
 nerudova	13	OTHER
 čulenova	13	OTHER
 molnára	13	PROPER_NOUN
-rger	13	OTHER
 podielal	13	OTHER
 dôslednej	13	ADJECTIVE	dôsledný
 rapanta	13	OTHER
@@ -131034,7 +130637,6 @@ klaudie	13	PROPER_NOUN
 laliberté	13	OTHER
 sláviou	13	OTHER
 kotvenie	13	OTHER
-rla	13	OTHER
 palubnú	13	OTHER
 gte	13	OTHER
 reziduá	13	OTHER
@@ -131143,20 +130745,16 @@ valenčná	13	OTHER
 vniknutiu	13	OTHER
 fermión	13	OTHER
 krotká	13	OTHER
-dzier	13	OTHER
 zaklínadlo	13	OTHER
 vedomostná	13	OTHER
 vinil	13	OTHER
 perca	13	OTHER
 furkotské	13	OTHER
 žlčník	13	NOUN,OTHER
-leftrightarrow	13	OTHER
 helmuta	13	OTHER
 karnozín	13	OTHER
-louvi	13	OTHER
 saint-savin	13	OTHER
 dafni	13	OTHER
-widnica	13	OTHER
 elche	13	OTHER
 krasnyj	13	OTHER
 kopoch	13	OTHER
@@ -131310,7 +130908,6 @@ ozero	13	OTHER
 owo	13	OTHER
 knittelfeld	13	OTHER
 gastown	13	OTHER
-czów	13	OTHER
 kouty	13	OTHER
 králíky	13	OTHER
 ižanov	13	OTHER
@@ -131319,7 +130916,6 @@ rva	13	OTHER
 montigny	13	OTHER
 chanovice	13	OTHER
 vestec	13	OTHER
-obersch	13	OTHER
 libres	13	OTHER
 popovice	13	OTHER
 prizren	13	OTHER
@@ -131330,7 +130926,6 @@ sainte-suzanne	13	OTHER
 antonino	13	OTHER
 sudice	13	OTHER
 tchaj-er-čuang	13	OTHER
-trois-rivi	13	OTHER
 emošnice	13	OTHER
 uhliarka	13	OTHER
 zádve	13	OTHER
@@ -131503,7 +131098,6 @@ zašifrované	13	OTHER
 ulman	13	OTHER
 colea	13	OTHER
 nezostúpilo	13	OTHER
-superta	13	OTHER
 koniarky	13	OTHER
 curses	13	OTHER
 smrekovicu	13	OTHER
@@ -131620,7 +131214,6 @@ aiolos	13	OTHER
 haligali	13	OTHER
 prohaska	13	OTHER
 kefír	13	NOUN,OTHER
-jalape	13	OTHER
 pradiarka	13	OTHER
 paas	13	OTHER
 fidget	13	OTHER
@@ -131629,7 +131222,6 @@ groupement	13	OTHER
 luž	13	OTHER
 poloaktívnym	13	OTHER
 mimoni	13	OTHER
-puigcerd	13	OTHER
 smackdown	13	OTHER
 aonyx	13	OTHER
 minecrafte	13	OTHER
@@ -132873,7 +132465,6 @@ allenová	12	OTHER
 risto	12	OTHER
 navarová	12	OTHER
 hadfield	12	OTHER
-paveli	12	OTHER
 mäkinen	12	OTHER
 hydrológ	12	OTHER
 tavares	12	OTHER
@@ -132906,7 +132497,6 @@ upokojili	12	OTHER	upokojiť
 záhradným	12	OTHER	záhradný
 moscou	12	OTHER
 chasapiko	12	OTHER
-lmecid	12	OTHER
 kemala	12	OTHER
 lagún	12	OTHER
 obdobnú	12	OTHER	obdobný
@@ -132923,7 +132513,6 @@ vykonávaniu	12	OTHER
 fram	12	OTHER
 uzurpoval	12	VERB	uzurpovať
 aristokratický	12	NOUN,ADJECTIVE
-resund	12	OTHER
 carlsen	12	OTHER
 trolejbusom	12	NOUN,OTHER	trolejbus
 mauzóleom	12	OTHER
@@ -133539,7 +133128,6 @@ notebookoch	12	OTHER
 rýchlejšom	12	OTHER	rýchly
 hlbokomorská	12	OTHER
 srvátka	12	NOUN,OTHER
-ss-brigadef	12	OTHER
 terešva	12	OTHER
 palanok	12	OTHER
 marma	12	OTHER
@@ -133698,7 +133286,6 @@ pavlovský	12	OTHER
 kožnej	12	OTHER
 choreografii	12	NOUN,OTHER	choreografia
 benefičných	12	OTHER
-skiej	12	OTHER
 veterným	12	OTHER	veterný
 cemjata	12	OTHER
 vydržiavať	12	OTHER
@@ -133821,7 +133408,6 @@ ar-rašíd	12	OTHER
 vzrastala	12	OTHER
 roverom	12	OTHER
 tkáčstvom	12	OTHER
-dtirol	12	OTHER
 expertka	12	OTHER
 čomaj	12	PROPER_NOUN
 hirschfeld	12	OTHER
@@ -134171,7 +133757,6 @@ povozy	12	OTHER
 koncertovaní	12	OTHER
 gottom	12	OTHER
 stevieho	12	OTHER
-browski	12	OTHER
 nied	12	OTHER
 osiek	12	OTHER
 vykoľajil	12	OTHER
@@ -134474,7 +134059,6 @@ chladiť	12	OTHER
 pecou	12	NOUN,OTHER	pec
 hospitalizovaní	12	OTHER	hospitalizovaný
 okrídlenými	12	OTHER	okrídlený
-diósgy	12	OTHER
 veduty	12	OTHER
 predjarie	12	OTHER
 humoristická	12	OTHER	humoristický
@@ -134684,7 +134268,6 @@ zúrivého	12	OTHER	zúrivý
 noctua	12	OTHER
 corts	12	OTHER
 skladateľkou	12	OTHER
-dische	12	OTHER
 pourrat	12	OTHER
 estrada	12	OTHER
 spopularizovať	12	OTHER
@@ -134695,7 +134278,6 @@ maus	12	OTHER
 meissner	12	OTHER
 molitor	12	OTHER
 hlen	12	OTHER
-nigin	12	OTHER
 hubertus	12	OTHER
 aline	12	OTHER
 vogler	12	OTHER
@@ -134709,7 +134291,6 @@ ludo	12	OTHER
 pejoratívny	12	OTHER
 eróznou	12	OTHER
 sudetská	12	ADJECTIVE	sudetský
-dsko-kozákovský	12	OTHER
 rychlebské	12	OTHER
 šošovku	12	NOUN,OTHER	šošovka
 cai	12	OTHER
@@ -134745,7 +134326,6 @@ sfm	12	OTHER
 ženba	12	OTHER
 dpoh	12	OTHER
 ztk	12	OTHER
-saint-p	12	OTHER
 andersom	12	OTHER
 daemon	12	OTHER
 hudobníčkou	12	OTHER
@@ -135038,7 +134618,6 @@ bodliaková	12	OTHER
 amont	12	OTHER
 bowery	12	OTHER
 s-lavaur	12	OTHER
-tenois	12	OTHER
 danville	12	OTHER
 kovice	12	OTHER
 novosedly	12	OTHER
@@ -135065,7 +134644,6 @@ strašecí	12	OTHER
 pekliansky	12	OTHER
 plasy	12	OTHER
 pomezí	12	OTHER
-iby	12	OTHER
 vaugirard	12	OTHER
 saint-claude	12	OTHER
 saint-cyprien	12	OTHER
@@ -135085,7 +134663,6 @@ drinopolský	12	OTHER
 kotlebovci	12	OTHER
 coronavirus	12	OTHER
 kovačevič	12	PROPER_NOUN
-lafor	12	OTHER
 tca	12	OTHER
 aiii	12	OTHER
 argema	12	OTHER
@@ -135251,11 +134828,9 @@ toxxx	12	OTHER
 elasmosaurus	12	OTHER
 odom	12	OTHER
 bathe	12	OTHER
-ss-sturmbannf	12	OTHER
 marché	12	OTHER
 vystavovateľov	12	OTHER
 olomouckých	12	ADJECTIVE	olomoucký
-stys	12	OTHER
 urbanistickým	12	OTHER	urbanistický
 pict	12	OTHER
 rnovskej	12	OTHER
@@ -135269,7 +134844,6 @@ gólové	12	OTHER	gólový
 zovretým	12	OTHER	zovretý
 vhú	12	OTHER
 besarábii	12	OTHER
-bigr	12	OTHER
 eusebio	12	OTHER
 skúšobnou	12	OTHER	skúšobný
 gxf	12	OTHER
@@ -135705,7 +135279,6 @@ schwäbisch	12	OTHER
 christentums	12	OTHER
 antifón	12	OTHER
 černyševského	12	OTHER
-ndung	12	OTHER
 brutalitou	12	NOUN,OTHER	brutalita
 materialistické	12	OTHER
 lfuk	12	OTHER
@@ -135729,7 +135302,6 @@ kardoša	12	OTHER
 réflexions	12	OTHER
 vyznačovať	12	OTHER
 elementa	12	OTHER
-s-dijon	12	OTHER
 odbojármi	12	OTHER
 ism	12	OTHER
 stredozemie	12	OTHER
@@ -136170,7 +135742,6 @@ bančej	12	OTHER
 capek	12	OTHER
 carreras	12	OTHER
 jorma	12	OTHER
-cicki	12	OTHER
 onasis	12	OTHER
 etta	12	OTHER
 plenárne	12	OTHER
@@ -136231,7 +135802,6 @@ bernská	12	OTHER
 zaujímavostiam	12	OTHER
 plaky	12	OTHER
 spata	12	OTHER
-benhavns	12	OTHER
 johannsen	12	OTHER
 wray	12	OTHER
 neďalekou	12	OTHER	neďaleký
@@ -136287,7 +135857,6 @@ obďaleč	12	OTHER
 rázcestím	12	OTHER
 kužeľový	12	OTHER
 lovcovi	12	OTHER
-rdliche	12	OTHER
 nepokúsili	12	OTHER	pokúsiť
 maurjovskej	12	OTHER
 herát	12	OTHER
@@ -136322,7 +135891,6 @@ nernst	12	OTHER
 tido	12	OTHER
 reynaldo	12	OTHER
 udet	12	OTHER
-rnstjerne	12	OTHER
 tridsaťpäť	12	OTHER
 schaller	12	OTHER
 klaudius	12	OTHER
@@ -136487,7 +136055,6 @@ dynamitu	12	NOUN,OTHER	dynamit
 cernanom	12	OTHER
 manoel	12	OTHER
 ravi	12	OTHER
-ffler	12	OTHER
 noa	12	OTHER
 feudáli	12	OTHER
 skanderbeg	12	OTHER
@@ -136555,7 +136122,6 @@ apolima	12	OTHER
 goríl	12	OTHER
 bambusových	12	ADJECTIVE	bambusový
 odsúhlasený	12	OTHER
-bokm	12	OTHER
 prepadnuté	12	OTHER	prepadnutý
 drammen	12	OTHER
 najvýkonnejších	12	OTHER	výkonný
@@ -136800,7 +136366,6 @@ oddialenie	12	OTHER
 zažalovala	12	OTHER
 brzdný	12	NOUN,OTHER	brzda
 neúplnú	12	OTHER
-zpont	12	OTHER
 ploščaď	12	OTHER
 scouts	12	OTHER
 jaku	12	OTHER
@@ -137217,7 +136782,6 @@ dopingový	12	OTHER
 procyonidae	12	OTHER
 obezite	12	OTHER
 ixodes	12	OTHER
-anov	12	OTHER
 mzdou	12	NOUN,OTHER	mzda
 šošovke	12	NOUN,OTHER	šošovka
 šupinavce	12	OTHER
@@ -137341,7 +136905,6 @@ bronzino	12	OTHER
 dufek	12	OTHER
 sučka	12	OTHER
 pergolesi	12	OTHER
-praha-ruzyn	12	OTHER
 rekordman	12	NOUN,OTHER
 holúbok	12	NOUN,OTHER	holub
 vysádzané	12	OTHER
@@ -137363,7 +136926,6 @@ boden	12	OTHER
 bavorskú	12	OTHER	bavorský
 bieta	12	OTHER
 krupka	12	OTHER
-shtml	12	OTHER
 albino	12	OTHER
 geiger	12	OTHER
 produktivite	12	OTHER
@@ -137945,7 +137507,6 @@ prenosnú	12	OTHER	prenosný
 sobibor	12	OTHER
 halás	12	PROPER_NOUN
 aponiovcov	12	OTHER
-szentgy	12	OTHER
 kútniky	12	OTHER
 gaál	12	OTHER
 chovateľských	12	OTHER
@@ -137994,7 +137555,6 @@ podcenenie	12	OTHER
 čiernovážskej	12	OTHER
 spojníc	12	OTHER
 zovreté	12	OTHER	zovretý
-hringen	12	OTHER
 nízkorozpočtových	12	OTHER
 nevyvíja	12	OTHER	vyvíjať
 rajcza	12	OTHER
@@ -138194,7 +137754,6 @@ benediktínskej	12	OTHER	benediktínsky
 animeshow	12	OTHER
 analytics	12	OTHER
 vyvedené	12	OTHER
-ldsvik	12	OTHER
 alchýmiu	12	NOUN,OTHER	alchýmia
 bránkovej	12	OTHER
 akčným	12	OTHER	akčný
@@ -138531,7 +138090,6 @@ flach	12	OTHER
 fontan	12	OTHER
 forcalquier	12	OTHER
 gainesville	12	OTHER
-czna	12	OTHER
 dza	12	OTHER
 mazowiecka	12	OTHER
 skar	12	OTHER
@@ -138609,7 +138167,6 @@ hybianska	12	OTHER
 dudová	12	OTHER
 smd	12	OTHER
 chalais	12	OTHER
-teaudun	12	OTHER
 chef-lieu	12	OTHER
 chotan	12	OTHER
 isfahánu	12	OTHER
@@ -138848,7 +138405,6 @@ mrazek	12	OTHER
 chudobin	12	OTHER
 nordschleife	12	OTHER
 justicialistickej	12	OTHER
-stevanovi	12	OTHER
 bagratovcov	12	OTHER
 diskvalifikované	12	OTHER
 modrák	12	NOUN,OTHER
@@ -138863,7 +138419,6 @@ manovi	12	OTHER
 alloclubionoides	12	OTHER
 shimojana	12	OTHER
 hashtag	12	OTHER
-ródmie	12	OTHER
 metylovou	12	OTHER
 uherík	12	OTHER
 dúhovec	12	OTHER
@@ -138889,7 +138444,6 @@ domergue	12	OTHER
 topuria	12	OTHER
 zouma	12	OTHER
 rodri	12	OTHER
-derstr	12	OTHER
 trojlaločný	12	OTHER
 úbormi	12	NOUN,OTHER	úbor
 adenostyles	12	OTHER
@@ -139978,7 +139532,6 @@ gracchus	11	OTHER
 carus	11	OTHER
 donata	11	OTHER
 foném	11	NOUN,OTHER	fonéma
-volap	11	OTHER
 ťažkosť	11	OTHER
 stručným	11	OTHER	stručný
 indickému	11	OTHER	indický
@@ -140333,7 +139886,6 @@ teplotnými	11	OTHER
 ar-rašída	11	OTHER
 rušni	11	NOUN,OTHER	rušeň
 gheorghiu-dej	11	OTHER
-nescu	11	OTHER
 kalamite	11	OTHER
 školného	11	OTHER
 švajčiarov	11	OTHER
@@ -140445,13 +139997,11 @@ pestovateľ	11	OTHER
 piqué	11	OTHER
 arup	11	OTHER
 frauwirth	11	OTHER
-rrenmatt	11	OTHER
 litviaková	11	OTHER
 francúzsko-americký	11	OTHER
 meirová	11	OTHER
 kalpana	11	OTHER
 amschel	11	OTHER
-rffy	11	OTHER
 pacini	11	OTHER
 bardem	11	OTHER
 cavalera	11	OTHER
@@ -140771,7 +140321,6 @@ zarovno	11	OTHER
 vzburami	11	OTHER
 nepretržitých	11	OTHER	nepretržitý
 zákonníky	11	OTHER
-hammarskj	11	OTHER
 bočan	11	OTHER
 norah	11	OTHER
 frantz	11	OTHER
@@ -140944,7 +140493,6 @@ imove	11	OTHER
 usídľovali	11	OTHER
 zisťovali	11	OTHER
 pozdišovská	11	OTHER
-printf	11	OTHER
 priradíme	11	OTHER
 jednorozmerné	11	OTHER
 slabina	11	NOUN,OTHER
@@ -141568,7 +141116,6 @@ príslušne	11	OTHER
 neoprávnenej	11	OTHER
 antivirus	11	OTHER
 simulátory	11	OTHER
-lesund	11	OTHER
 rozmerného	11	OTHER
 vyhlásia	11	OTHER	vyhlásiť
 vpísanej	11	OTHER
@@ -141640,7 +141187,6 @@ generalissima	11	OTHER
 schwarzschildov	11	OTHER
 fyzikálnou	11	ADJECTIVE	fyzikálny
 vzplanutí	11	OTHER
-bmod	11	OTHER
 najpravdepodobnejším	11	OTHER	pravdepodobný
 polnočnica	11	OTHER
 titulkom	11	NOUN,OTHER	titulok
@@ -141837,7 +141383,6 @@ kreslená	11	OTHER	kreslený
 grier	11	OTHER
 horešovský	11	OTHER
 branson	11	OTHER
-lazarevi	11	OTHER
 nylander	11	OTHER
 nedbala	11	OTHER	dbať
 apokalyptické	11	OTHER
@@ -141920,7 +141465,6 @@ brianovi	11	OTHER
 pestrého	11	ADJECTIVE	pestrý
 basovými	11	OTHER
 grandmaster	11	OTHER
-evol	11	OTHER
 samplov	11	OTHER
 freestylers	11	OTHER
 calyx	11	OTHER
@@ -141970,7 +141514,6 @@ triku	11	OTHER
 mazivá	11	OTHER
 zásaditom	11	ADJECTIVE	zásaditý
 cocl	11	OTHER
-stwa	11	OTHER
 vymretých	11	OTHER
 cisterciánskom	11	OTHER
 nástrojových	11	ADJECTIVE	nástrojový
@@ -142306,7 +141849,6 @@ winfrey	11	OTHER
 humóznych	11	OTHER
 laterálnej	11	OTHER
 astúrske	11	OTHER
-szendr	11	OTHER
 antonova	11	OTHER
 protipartizánskou	11	OTHER
 strakatá	11	ADJECTIVE	strakatý
@@ -142328,7 +141870,6 @@ kloptaň	11	OTHER
 praženie	11	OTHER
 flavum	11	OTHER
 lesyk	11	OTHER
-rter	11	OTHER
 alekšince	11	OTHER
 zhrubnutie	11	OTHER
 azuma	11	OTHER
@@ -142579,7 +142120,6 @@ termoregulačného	11	OTHER
 urazená	11	OTHER	urazený
 heinza	11	OTHER
 nefungovali	11	OTHER	fungovať
-ss-hauptsturmf	11	OTHER
 kybernetické	11	OTHER	kybernetický
 šikovnosti	11	NOUN,OTHER	šikovnosť
 bábkoherectvo	11	OTHER
@@ -142748,7 +142288,6 @@ martan	11	OTHER
 violino	11	OTHER
 expertnej	11	OTHER
 autizmu	11	NOUN,OTHER	autizmus
-gelland	11	OTHER
 vagónky	11	OTHER
 kynologických	11	OTHER
 konzumované	11	OTHER
@@ -142816,7 +142355,6 @@ vyrábanou	11	OTHER
 virtua	11	OTHER
 dvojjadrovým	11	OTHER
 hmatníkom	11	OTHER
-zesabony	11	OTHER
 acb	11	OTHER
 preventívnu	11	OTHER	preventívny
 grim	11	OTHER
@@ -142895,13 +142433,11 @@ arran	11	OTHER
 aumale	11	OTHER
 bréte	11	OTHER
 bax	11	OTHER
-s-valence	11	OTHER
 béžová	11	OTHER
 boisset	11	OTHER
 bonneval	11	OTHER
 bree	11	OTHER
 bujanov	11	OTHER
-buxi	11	OTHER
 castillon	11	OTHER
 excideuil	11	OTHER
 cléry	11	OTHER
@@ -142916,7 +142452,6 @@ kútočného	11	OTHER
 geoid	11	OTHER
 grodziski	11	OTHER
 lubartów	11	OTHER
-tzendorf	11	OTHER
 duchcova	11	OTHER
 hlinica	11	OTHER
 horšovský	11	OTHER
@@ -142926,7 +142461,6 @@ kbely	11	OTHER
 kerrisdale	11	OTHER
 kitsilano	11	OTHER
 žice	11	OTHER
-neuville-l	11	OTHER
 romagne	11	OTHER
 essarts	11	OTHER
 albigeois	11	OTHER
@@ -142937,7 +142471,6 @@ mohelno	11	OTHER
 caseros	11	OTHER
 nikopol	11	OTHER
 nueve	11	OTHER
-echov	11	OTHER
 périgny	11	OTHER
 péronne	11	OTHER
 íčka	11	OTHER
@@ -142953,7 +142486,6 @@ sedlišt	11	OTHER
 spinalonga	11	OTHER
 ždánice	11	OTHER
 tisová	11	OTHER
-nky	11	OTHER
 zalakaros	11	OTHER
 zábo	11	OTHER
 zámecký	11	OTHER
@@ -143013,8 +142545,6 @@ tématiku	11	OTHER
 samovrahov	11	OTHER
 tatiane	11	PROPER_NOUN
 rozenkruciánov	11	OTHER
-vertical-align	11	OTHER
-eny	11	OTHER
 dragana	11	OTHER
 sepsy	11	NOUN,OTHER	sepsa
 honorem	11	OTHER
@@ -143062,7 +142592,6 @@ rosu	11	NOUN,OTHER	rosa
 postihujúca	11	OTHER
 galerija	11	OTHER
 huňatý	11	OTHER
-ssler	11	OTHER
 návesov	11	OTHER
 olsztyne	11	OTHER
 cukornatosť	11	OTHER
@@ -143565,7 +143094,6 @@ vízami	11	OTHER
 disidentka	11	OTHER
 preorientovali	11	OTHER
 skútre	11	OTHER
-ckl	11	OTHER
 dochovanú	11	OTHER
 dovážaný	11	OTHER
 litvínova	11	OTHER
@@ -143793,7 +143321,6 @@ boehm	11	OTHER
 rimana	11	OTHER
 redigovať	11	OTHER
 sociétés	11	OTHER
-bersetzung	11	OTHER
 ašpirantom	11	OTHER
 kozmologickú	11	OTHER
 zapĺňa	11	OTHER
@@ -144021,7 +143548,6 @@ gimnázium	11	OTHER
 vrchlického	11	OTHER
 zápisníku	11	OTHER
 čsnr	11	OTHER
-pavl	11	OTHER
 deníku	11	OTHER
 legendám	11	OTHER
 litery	11	OTHER
@@ -144033,7 +143559,6 @@ désert	11	OTHER
 ailleurs	11	OTHER
 lemaire	11	OTHER
 selmy	11	OTHER
-lagerl	11	OTHER
 charizmatické	11	ADJECTIVE	charizmatický
 tradicionalizmus	11	NOUN,OTHER
 anabáza	11	OTHER
@@ -144334,7 +143859,6 @@ antrax	11	OTHER
 započítaní	11	OTHER
 juhočínskeho	11	OTHER
 extrémami	11	OTHER
-benhavn	11	OTHER
 tempu	11	OTHER
 skladajúcej	11	OTHER
 somálskej	11	OTHER	somálsky
@@ -144441,7 +143965,6 @@ lincolnom	11	OTHER
 dvojtýždenníka	11	OTHER
 zhodnotila	11	VERB	zhodnotiť
 gaya	11	OTHER
-chler	11	OTHER
 prístupovým	11	OTHER	prístupový
 greif	11	OTHER
 siakeľ	11	OTHER
@@ -144575,7 +144098,6 @@ doplnkovým	11	OTHER	doplnkový
 claes	11	OTHER
 alijev	11	OTHER
 kukal	11	OTHER
-rgensen	11	OTHER
 sanfranciskej	11	OTHER
 ikeda	11	OTHER
 ochotníčka	11	OTHER
@@ -144584,8 +144106,6 @@ fókas	11	OTHER
 dvorčák	11	OTHER
 branagh	11	OTHER
 zločineckých	11	ADJECTIVE	zločinecký
-rmet	11	OTHER
-tepelen	11	OTHER
 prekonanej	11	OTHER	prekonaný
 privítalo	11	OTHER	privítať
 angolu	11	OTHER
@@ -144747,7 +144267,6 @@ amato	11	OTHER
 vallejo	11	OTHER
 kbž	11	OTHER
 georgiu	11	PROPER_NOUN
-budisavljevi	11	OTHER
 lydie	11	OTHER
 hulík	11	OTHER
 prydz	11	OTHER
@@ -145115,7 +144634,6 @@ neutrónový	11	OTHER
 nezohľadňuje	11	OTHER	zohľadňovať
 pds	11	OTHER
 započítava	11	OTHER
-cka	11	OTHER
 radovou	11	OTHER	radový
 zachovalej	11	OTHER	zachovalý
 mongolskou	11	OTHER
@@ -145671,7 +145189,6 @@ kvantovým	11	OTHER	kvantový
 každoročnú	11	OTHER	každoročný
 oligarchovia	11	NOUN,OTHER	oligarcha
 kaiserin	11	OTHER
-namys	11	OTHER
 spoluhláskou	11	NOUN,OTHER	spoluhláska
 bieloruštine	11	NOUN,OTHER	bieloruština
 oborom	11	OTHER
@@ -146061,7 +145578,6 @@ prímesy	11	OTHER
 hneda	11	OTHER
 zelenkastá	11	OTHER
 nemocenskej	11	OTHER
-jovic	11	OTHER
 makroskopicky	11	OTHER
 salvou	11	OTHER
 apoptóza	11	OTHER
@@ -146206,7 +145722,6 @@ chlorophyta	11	OTHER
 rožteky	11	OTHER
 anglais	11	OTHER
 peleus	11	OTHER
-rnberger	11	OTHER
 guľometných	11	OTHER
 aul	11	OTHER
 enti	11	OTHER
@@ -146521,7 +146036,6 @@ baladický	11	OTHER
 mikkeli	11	OTHER
 zbierané	11	OTHER
 nvu	11	OTHER
-milankovi	11	OTHER
 volante	11	NOUN,OTHER	volant
 krásnohorský	11	OTHER
 podmanínskej	11	OTHER
@@ -146727,8 +146241,6 @@ aspera	11	OTHER
 klimatizačné	11	OTHER
 articulationes	11	OTHER
 nasadajú	11	OTHER
-vmatrix	11	OTHER
-caff	11	OTHER
 avl	11	OTHER
 devätora	11	OTHER
 rezonátor	11	OTHER
@@ -146812,7 +146324,6 @@ ayacucho	11	OTHER
 molové	11	OTHER
 reprezentační	11	OTHER	reprezentačný
 armavir	11	OTHER
-lcea	11	OTHER
 nyk	11	OTHER
 kristiansand	11	OTHER
 fjordane	11	OTHER
@@ -146846,7 +146357,6 @@ gabler	11	OTHER
 minuloročné	11	ADJECTIVE	minuloročný
 pásikavý	11	OTHER
 povoleným	11	OTHER	povolený
-odrza	11	OTHER
 acyl	11	OTHER
 zorganizuje	11	OTHER	zorganizovať
 luda	11	OTHER
@@ -146877,7 +146387,6 @@ creusot	11	OTHER
 mando	11	OTHER
 valinhos	11	OTHER
 dellinger	11	OTHER
-rtler	11	OTHER
 olympijskému	11	OTHER	olympijský
 brakické	11	OTHER
 enský	11	OTHER
@@ -146949,7 +146458,6 @@ berling	11	OTHER
 besarabská	11	OTHER
 navan	11	OTHER
 blšany	11	OTHER
-rsch	11	OTHER
 brno-malom	11	OTHER
 brumovice	11	OTHER
 bubeneč	11	OTHER
@@ -146959,7 +146467,6 @@ colombiers	11	OTHER
 comodoro	11	OTHER
 conteville	11	OTHER
 csepreg	11	OTHER
-uchów	11	OTHER
 dedošová	11	OTHER
 dobrinište	11	OTHER
 drásov	11	OTHER
@@ -146997,7 +146504,6 @@ pierrefitte	11	OTHER
 pilisv	11	OTHER
 pliska	11	OTHER
 pommiers	11	OTHER
-portim	11	OTHER
 radostín	11	OTHER
 regetovská	11	OTHER
 rochechouart	11	OTHER
@@ -147444,7 +146950,6 @@ vesdskom	11	OTHER
 beazleyho	11	OTHER
 jcb	11	OTHER
 krížneho	11	OTHER
-rloth	11	OTHER
 condors	11	OTHER
 powertrains	11	OTHER
 alderete	11	OTHER
@@ -147459,7 +146964,6 @@ tenorsaxofón	11	OTHER
 inkluzívneho	11	OTHER
 bpdu	11	OTHER
 mszmp	11	OTHER
-madrile	11	OTHER
 kubasák	11	OTHER
 acetosa	11	OTHER
 katarskom	11	OTHER
@@ -148880,7 +148384,6 @@ odporujúce	10	OTHER
 besednice	10	OTHER
 materiálnymi	10	OTHER	materiálny
 tvrdšia	10	OTHER	tvrdý
-odot	10	OTHER
 ovčiarsko	10	OTHER
 flyšovými	10	OTHER
 cyrilo-metodskej	10	OTHER
@@ -148925,7 +148428,6 @@ hongkongom	10	OTHER
 departementom	10	OTHER
 psl	10	OTHER
 butikov	10	OTHER
-kurf	10	OTHER
 národnostnou	10	OTHER	národnostný
 siahajúca	10	OTHER
 č-sr	10	OTHER
@@ -149309,7 +148811,6 @@ kolenati	10	OTHER
 heiden	10	OTHER
 alexand	10	OTHER
 munk	10	OTHER
-hlund	10	OTHER
 česko-nemecký	10	OTHER
 kučová	10	OTHER
 vitalija	10	OTHER
@@ -149362,7 +148863,6 @@ montale	10	OTHER
 tho	10	OTHER
 murínová	10	OTHER
 filmklub	10	OTHER
-pfer	10	OTHER
 salming	10	OTHER
 zmyselnosti	10	OTHER
 wmo	10	OTHER
@@ -149943,7 +149443,6 @@ vyšľachtiť	10	OTHER
 koso	10	PROPER_NOUN
 lomnickým	10	OTHER
 protektorátnej	10	OTHER
-ss-gruppenf	10	OTHER
 dvojstranné	10	OTHER
 stojanovi	10	OTHER
 felvidék	10	OTHER
@@ -150055,7 +149554,6 @@ konverzačné	10	OTHER
 nenávideného	10	OTHER	nenávidený
 vítalo	10	OTHER	vítať
 tokenov	10	OTHER
-println	10	OTHER
 interpretačného	10	OTHER
 súdených	10	OTHER
 lysina	10	NOUN,OTHER
@@ -150322,11 +149820,9 @@ ostružiny	10	OTHER
 železnička	10	NOUN,OTHER	železnica
 drezina	10	OTHER
 nezmieňujú	10	OTHER
-nyv	10	OTHER
 nerovná	10	OTHER	nerovný
 syenit	10	OTHER
 personam	10	OTHER
-geln	10	OTHER
 opracovania	10	OTHER
 skonzumovať	10	OTHER
 tetralógie	10	OTHER
@@ -150691,7 +150187,6 @@ tná	10	OTHER
 zdatného	10	OTHER	zdatný
 tarrant	10	OTHER
 olesno	10	OTHER
-awice	10	OTHER
 cézia	10	NOUN,OTHER	cézium
 okapia	10	NOUN,OTHER
 sboru	10	OTHER
@@ -151059,7 +150554,6 @@ tehlovo	10	OTHER
 raju	10	NOUN,OTHER	raj
 ornitológovia	10	OTHER
 kulíkovité	10	OTHER
-dscn	10	OTHER
 kritériový	10	OTHER
 budzogáň	10	OTHER
 notovom	10	OTHER
@@ -151488,7 +150982,6 @@ linoryt	10	OTHER
 giganotosaurus	10	OTHER
 reprodukčnom	10	OTHER	reprodukčný
 minútovým	10	OTHER	minútový
-lde	10	OTHER
 falus	10	OTHER
 dramatiky	10	OTHER
 obžinkoch	10	OTHER
@@ -151530,7 +151023,6 @@ automobilkami	10	OTHER
 aermacchi	10	OTHER
 obklopenú	10	OTHER	obklopený
 bučovice	10	OTHER
-szépm	10	OTHER
 preliatu	10	OTHER
 vypnutím	10	OTHER
 podkladové	10	OTHER
@@ -151584,7 +151076,6 @@ troya	10	OTHER
 plemenami	10	OTHER
 podsadou	10	OTHER
 hradcom	10	OTHER
-tekirda	10	OTHER
 théra	10	OTHER
 krycej	10	OTHER	krycí
 spz	10	OTHER
@@ -151872,7 +151363,6 @@ loneliness	10	OTHER
 riazanská	10	OTHER
 sachalinská	10	OTHER
 voronežská	10	OTHER
-zmir	10	OTHER
 leticia	10	OTHER
 mladiství	10	OTHER	mladistvý
 inhibovať	10	OTHER
@@ -152037,7 +151527,6 @@ letovice	10	OTHER
 liboc	10	OTHER
 limay	10	OTHER
 líšnice	10	OTHER
-wenstein	10	OTHER
 lukavec	10	OTHER
 makatea	10	OTHER
 marmande	10	OTHER
@@ -152071,7 +151560,6 @@ unhošť	10	OTHER
 urup	10	OTHER
 vinnycia	10	OTHER
 vlkovský	10	OTHER
-wolfenb	10	OTHER
 zvole	10	OTHER
 megakla	10	OTHER
 peťko	10	OTHER
@@ -152275,7 +151763,6 @@ datsun	10	OTHER
 sídlišt	10	OTHER
 zoologische	10	OTHER
 lupinus	10	OTHER
-researchgate	10	OTHER
 a-moll	10	OTHER
 západoseverozápad	10	OTHER
 poistenca	10	OTHER
@@ -152300,7 +151787,6 @@ kohort	10	OTHER
 sittard	10	OTHER
 galata	10	OTHER
 morfému	10	OTHER
-mathit	10	OTHER
 konzilien	10	OTHER
 spada	10	OTHER
 žrebu	10	NOUN,OTHER	žreb
@@ -152416,7 +151902,6 @@ lenox	10	OTHER
 montanum	10	OTHER
 stopéra	10	OTHER
 hjk	10	OTHER
-footballdatabase	10	OTHER
 pavúkom	10	NOUN,OTHER	pavúk
 sinapis	10	OTHER
 blanokrídlovcov	10	OTHER
@@ -152624,7 +152109,6 @@ filetaira	10	OTHER
 acrofan	10	OTHER
 prigožina	10	OTHER
 staviteľskí	10	OTHER
-neweide	10	OTHER
 infogate	10	OTHER
 lavanant	10	OTHER
 exaleiptron	10	OTHER
@@ -152690,7 +152174,6 @@ clézio	10	OTHER
 najprestížnejším	10	OTHER	prestížny
 bardotová	10	OTHER
 trintignant	10	OTHER
-sacré-c	10	OTHER
 nekonečnosti	10	OTHER
 podkladový	10	OTHER
 gánovciach	10	OTHER
@@ -152760,7 +152243,6 @@ inštalovala	10	OTHER
 veľkorysá	10	OTHER	veľkorysý
 otlačky	10	OTHER
 bofill	10	OTHER
-sklen	10	OTHER
 rodákmi	10	OTHER
 uskutočňovaný	10	OTHER
 feigl	10	OTHER
@@ -153049,7 +152531,6 @@ europea	10	OTHER
 elektrochemického	10	OTHER
 prisudzoval	10	OTHER
 albertov	10	PROPER_NOUN
-niglich	10	OTHER
 typológiu	10	OTHER
 akragantu	10	OTHER
 kuno	10	OTHER
@@ -153064,7 +152545,6 @@ rozpoloženie	10	OTHER
 jeny	10	NOUN,OTHER	jen
 varom	10	NOUN,OTHER	var
 rovnocennosť	10	OTHER
-nning	10	OTHER
 coimbre	10	OTHER
 librairie	10	OTHER
 souci	10	OTHER
@@ -153362,7 +152842,6 @@ vymizlo	10	OTHER
 ukoristil	10	OTHER
 getá	10	OTHER
 protinacistický	10	OTHER
-winouj	10	OTHER
 bobry	10	NOUN,OTHER	bobor
 pominuteľnosť	10	OTHER
 prusa	10	OTHER
@@ -153624,9 +153103,7 @@ dassin	10	OTHER
 clemence	10	OTHER
 sapara	10	OTHER
 šprinc	10	OTHER
-jaur	10	OTHER
 mahan	10	OTHER
-rndalen	10	OTHER
 flohr	10	OTHER
 umiestil	10	OTHER
 dláta	10	NOUN,OTHER	dláto
@@ -153768,7 +153245,6 @@ walras	10	OTHER
 haavikko	10	OTHER
 ostatníková	10	OTHER
 aljona	10	OTHER
-tipsarevi	10	OTHER
 kittel	10	OTHER
 hučková	10	OTHER
 konzolový	10	OTHER
@@ -153984,7 +153460,6 @@ crocodilus	10	OTHER
 dolnozemskí	10	OTHER
 tupou	10	ADJECTIVE	tupý
 prebiehajúcou	10	OTHER	prebiehajúci
-louren	10	OTHER
 matocha	10	OTHER
 sanh	10	OTHER
 dubecký	10	OTHER
@@ -154004,7 +153479,6 @@ beek	10	OTHER
 baye	10	OTHER
 maskovaní	10	OTHER
 ldvári	10	OTHER
-transtr	10	OTHER
 brožová	10	OTHER
 vargicová	10	OTHER
 koss	10	OTHER
@@ -154186,7 +153660,6 @@ nespamätal	10	OTHER	spamätať
 statham	10	OTHER
 menovalo	10	OTHER	menovať
 shepardom	10	OTHER
-nnrot	10	OTHER
 zjaveniach	10	OTHER
 civilistu	10	OTHER
 cvs	10	OTHER
@@ -154202,7 +153675,6 @@ chystanej	10	OTHER
 zrubov	10	OTHER
 spustol	10	OTHER
 škodovky	10	OTHER
-ostrava-m	10	OTHER
 lampami	10	NOUN,OTHER	lampa
 vylepšované	10	OTHER
 objednávateľov	10	OTHER
@@ -154595,7 +154067,6 @@ erbovej	10	OTHER
 chotármi	10	OTHER
 tiesňavami	10	OTHER
 mariáši	10	OTHER
-nnich	10	OTHER
 cvrček	10	OTHER
 upevňovania	10	OTHER
 secco	10	OTHER
@@ -154783,7 +154254,6 @@ pear	10	OTHER
 daun	10	OTHER
 radium	10	OTHER
 arctoidea	10	OTHER
-lfe	10	OTHER
 latku	10	OTHER
 escher	10	OTHER
 slezine	10	NOUN,OTHER	slezina
@@ -155205,8 +154675,6 @@ zjazvená	10	OTHER
 neohrozuje	10	OTHER	ohrozovať
 trinástka	10	OTHER
 brzesko	10	OTHER
-kowice	10	OTHER
-omice	10	OTHER
 protiteroristická	10	OTHER
 venner	10	OTHER
 kriminológia	10	OTHER
@@ -155297,11 +154765,9 @@ mcbrearty	10	OTHER
 eru	10	OTHER
 neilos	10	OTHER
 efendi	10	NOUN,OTHER
-rgovi	10	OTHER
 sabot	10	OTHER
 evanjelistom	10	OTHER
 klaňania	10	OTHER
-artcyclopedia	10	OTHER
 prostom	10	OTHER	prostý
 zaalpskej	10	OTHER
 bruges	10	OTHER
@@ -155504,7 +154970,6 @@ presakuje	10	OTHER
 zhlukoch	10	OTHER
 stechiometrický	10	OTHER
 páskované	10	OTHER
-ss-oberf	10	OTHER
 bors	10	OTHER
 apokalypsu	10	NOUN,OTHER	apokalypsa
 talkin	10	OTHER
@@ -156423,7 +155888,6 @@ pugh	10	OTHER
 normatívneho	10	OTHER	normatívny
 kynológii	10	OTHER
 prekrýval	10	OTHER
-enovice	10	OTHER
 hernými	10	OTHER	herný
 filipovho	10	OTHER
 karikatúre	10	OTHER
@@ -156433,7 +155897,6 @@ zástankyňou	10	OTHER
 ferozliatina	10	OTHER
 medializácii	10	OTHER
 mäsiarskej	10	OTHER
-estavlky	10	OTHER
 kaup	10	OTHER
 euterpe	10	OTHER
 deejay	10	OTHER
@@ -156648,7 +156111,6 @@ frauenfeld	10	OTHER
 furth	10	OTHER
 lakatnik	10	OTHER
 gleisdorf	10	OTHER
-ukowski	10	OTHER
 zamojski	10	OTHER
 damas	10	OTHER
 krasnystaw	10	OTHER
@@ -156663,8 +156125,6 @@ jedovnice	10	OTHER
 čertovho	10	OTHER
 inice	10	OTHER
 kluky	10	OTHER
-enov	10	OTHER
-ekov	10	OTHER
 kunratice	10	OTHER
 lavalette	10	OTHER
 perrier	10	OTHER
@@ -156684,7 +156144,6 @@ phan	10	OTHER
 pletený	10	VERB	pliesť
 pont-d	10	OTHER
 pont-l	10	OTHER
-ycki	10	OTHER
 pruni	10	OTHER
 íbor	10	OTHER
 puget	10	OTHER
@@ -156714,7 +156173,6 @@ zawiercie	10	OTHER
 závadská	10	OTHER
 zeja	10	OTHER
 zulte	10	OTHER
-stutis	10	OTHER
 lysikles	10	OTHER
 zazie	10	OTHER
 eporyje	10	OTHER
@@ -156756,7 +156214,6 @@ gonokoková	10	OTHER
 kouzelná	10	OTHER
 káčera	10	NOUN,OTHER	káčer
 champlin	10	OTHER
-charbonni	10	OTHER
 charmanlijska	10	OTHER
 ché	10	OTHER
 neprimeraná	10	OTHER
@@ -157062,7 +156519,6 @@ sadovský	10	OTHER
 izumi	10	OTHER
 vetvené	10	OTHER
 recidivujúce	10	OTHER
-nyve	10	OTHER
 čivava	10	NOUN,OTHER
 superhrdinských	10	OTHER
 mutt	10	OTHER
@@ -157085,7 +156541,6 @@ hajčiarik	10	OTHER
 jérusalem	10	OTHER
 allanom	10	OTHER
 vlajkonosiči	10	OTHER
-cccccc	10	OTHER
 rôznofarebných	10	OTHER
 internationaler	10	OTHER
 čongrádsko-čanádskej	10	OTHER

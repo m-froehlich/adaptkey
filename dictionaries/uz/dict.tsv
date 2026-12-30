@@ -187,7 +187,6 @@ etadi	20995	OTHER
 oldi	20958	VERB	olmoq
 amalga	20902	OTHER
 oʻsha	20902	OTHER
-vikimaʼlumotlarda	20831	OTHER
 madaniy	20800	OTHER
 klubi	20781	OTHER
 yevropa	20534	PROPER_NOUN
@@ -856,7 +855,6 @@ shaxmat	5322	NOUN,OTHER
 etiladi	5311	OTHER
 asar	5308	NOUN,OTHER
 boradi	5307	VERB	bormoq
-isbn	5298	OTHER
 qonun	5296	NOUN,OTHER
 sonli	5294	ADJECTIVE
 oʻrnatilgan	5293	OTHER
@@ -900,7 +898,6 @@ aleksandr	4983	OTHER
 partiyasi	4977	NOUN,OTHER	partiya
 kirgan	4971	VERB	kirmoq
 koreya	4968	PROPER_NOUN
-text-align	4968	OTHER
 hali	4959	OTHER
 anglatadi	4935	OTHER
 olinadi	4926	OTHER
@@ -1191,7 +1188,6 @@ olimlar	3693	OTHER
 gʻolibi	3689	OTHER
 toʻp	3689	OTHER
 sentabr	3686	OTHER
-www	3684	OTHER
 sharqda	3682	OTHER
 bordi	3681	VERB	bormoq
 kosmik	3679	OTHER
@@ -1499,7 +1495,6 @@ maʼnoni	2913	NOUN,OTHER	maʼno
 orada	2912	OTHER
 tez-tez	2909	OTHER
 dinamo	2909	OTHER
-https	2908	OTHER
 oshirdi	2905	OTHER
 daniya	2905	PROPER_NOUN
 jamiyat	2900	NOUN,OTHER
@@ -1834,7 +1829,6 @@ alisher	2327	PROPER_NOUN
 qoʻmondoni	2326	NOUN,OTHER	qoʻmondon
 don	2325	NOUN,OTHER
 ligasining	2324	OTHER
-ne-alpes	2323	OTHER
 geografiya	2321	NOUN,OTHER
 modda	2318	NOUN,OTHER
 manbalarda	2317	NOUN,OTHER	manba
@@ -2042,7 +2036,6 @@ nazorati	2076	OTHER
 tomoni	2074	OTHER
 arabcha	2071	OTHER
 gazeta	2070	OTHER
-mathbf	2070	OTHER
 sonning	2068	NOUN,OTHER	son
 janubi-gʻarbiy	2067	OTHER
 qiymati	2065	OTHER
@@ -2880,7 +2873,6 @@ texnologiyalari	1442	OTHER
 yo	1441	OTHER
 oʻrnatildi	1439	OTHER
 filmlariga	1439	NOUN,OTHER	film
-franche-comt	1439	OTHER
 vositasi	1438	OTHER
 boshdan	1437	NOUN,OTHER	bosh
 xonligi	1437	OTHER
@@ -3008,7 +3000,6 @@ etishdi	1364	OTHER
 shart	1364	NOUN,OTHER
 qabilalari	1364	NOUN,OTHER	qabila
 qirgʻogʻida	1363	OTHER
-mathrm	1363	OTHER
 profili	1362	OTHER
 tomas	1362	OTHER
 oltilik	1361	OTHER
@@ -3199,7 +3190,6 @@ figurali	1275	OTHER
 vaqtdan	1275	NOUN,OTHER	vaqt
 inqilobiy	1274	OTHER
 voqealari	1274	OTHER
-colspan	1274	OTHER
 somme	1274	OTHER
 askarlari	1273	NOUN,OTHER	askar
 hayvonot	1273	OTHER
@@ -4216,7 +4206,6 @@ aʼzolar	956	NOUN,OTHER	aʼzo
 ekanini	956	OTHER
 sir	956	NOUN,OTHER
 rasmlari	955	OTHER
-rowspan	954	OTHER
 hujayralari	954	OTHER
 baholangan	954	OTHER
 tasvirlash	953	OTHER
@@ -4328,7 +4317,6 @@ oʻyinlarini	922	NOUN,OTHER	oʻyin
 sharqida	921	OTHER
 uzatma	921	OTHER
 dordogne	921	OTHER
-ne-et-loire	920	OTHER
 hayotiga	920	NOUN,OTHER	hayot
 qul	920	NOUN,OTHER
 kasbiy	919	OTHER
@@ -4401,7 +4389,6 @@ jura	901	OTHER
 mamlakati	900	NOUN,OTHER	mamlakat
 xitoycha	900	OTHER
 notijorat	900	OTHER
-baden-w	900	OTHER
 hayotiy	899	OTHER
 yuboriladi	899	OTHER
 yuzlab	899	OTHER
@@ -4510,12 +4497,10 @@ koʻchasida	881	OTHER
 sharqshunoslik	880	NOUN,OTHER
 rais	880	NOUN,OTHER
 namuna	880	NOUN,OTHER
-es-atlantiques	880	OTHER
 shtab-kvartirasi	879	OTHER
 kurs	879	OTHER
 divizioni	879	OTHER
 hujumchisi	879	OTHER
-haute-sa	879	OTHER
 janubga	878	OTHER
 toshlar	878	NOUN,OTHER	tosh
 soniya	878	NOUN,OTHER
@@ -4651,7 +4636,6 @@ ri	849	OTHER
 minas	849	OTHER
 oʻtuvchi	848	OTHER
 nishonlash	848	OTHER
-stica	848	OTHER
 kastamonu	848	OTHER
 fizikasi	847	OTHER
 sofiya	847	OTHER
@@ -5129,7 +5113,6 @@ rektori	758	OTHER
 sul	758	OTHER
 takomillashtirish	757	OTHER
 istria	757	OTHER
-puy-de-d	757	OTHER
 kamaydi	756	OTHER
 boʻlishadi	756	OTHER
 rahbariyati	756	OTHER
@@ -5381,7 +5364,6 @@ urushlari	714	NOUN,OTHER	urush
 idishlar	714	OTHER
 boshqalarga	714	OTHER
 filmfare	714	OTHER
-textbf	714	OTHER
 qand	713	NOUN,OTHER
 zomin	713	OTHER
 imkoniyatlari	713	NOUN,OTHER	imkoniyat
@@ -6144,7 +6126,6 @@ palatasining	615	OTHER
 narx	615	OTHER
 kuchlariga	615	NOUN,OTHER	kuch
 teleserialida	615	OTHER
-deux-s	615	OTHER
 boʻyalgan	614	OTHER
 usullaridan	614	OTHER
 tong	614	NOUN,OTHER
@@ -6314,7 +6295,6 @@ kolxoz	595	NOUN,OTHER
 quloq	595	NOUN,OTHER
 kerakligi	595	OTHER
 solishtirganda	595	OTHER
-pdf	595	OTHER
 burkina-faso	595	OTHER
 qfyga	595	OTHER
 byudjet	594	OTHER
@@ -6529,7 +6509,6 @@ qarindoshlari	572	OTHER
 zot	572	OTHER
 kelishadi	572	OTHER
 koʻrinishga	572	OTHER
-img	572	OTHER
 kaliy	571	NOUN,OTHER
 ataluvchi	571	OTHER
 orenburg	571	OTHER
@@ -6712,7 +6691,6 @@ manzarali	555	OTHER
 vodiy	554	NOUN,OTHER
 yeri	554	NOUN,OTHER	yer
 kattasi	554	NOUN,OTHER	katta
-bgcolor	554	OTHER
 oʻrindagi	554	OTHER
 islomning	554	OTHER
 yaqindan	554	OTHER
@@ -6733,7 +6711,6 @@ shakllar	552	NOUN,OTHER	shakl
 parvarish	552	OTHER
 huquqlar	552	NOUN,OTHER	huquq
 olishdan	552	OTHER	olmoq
-rault	552	OTHER
 koʻrinishini	551	OTHER
 tilshunoslik	551	NOUN,OTHER
 yava	551	OTHER
@@ -6974,7 +6951,6 @@ oqimining	528	OTHER
 tashxisi	528	OTHER
 pragadan	528	OTHER
 sigir	527	NOUN,OTHER
-ppen	527	OTHER
 knyaz	527	OTHER
 rivojlanishida	527	OTHER
 yasash	527	OTHER
@@ -7570,7 +7546,6 @@ soluvchi	478	OTHER
 mohiyati	478	NOUN,OTHER	mohiyat
 jozibali	478	OTHER
 kompozitsiya	478	NOUN,OTHER
-panoramio	478	OTHER
 arxivi	478	OTHER
 liu	478	OTHER
 fantastika	478	OTHER
@@ -7721,7 +7696,6 @@ ofisi	466	OTHER
 oʻqituvchilik	466	OTHER
 bayrut	466	PROPER_NOUN
 topiladi	466	OTHER	topmoq
-doi	466	OTHER
 bez	466	OTHER
 istilosi	465	OTHER
 toʻplamlar	465	OTHER
@@ -7798,7 +7772,6 @@ institutlar	461	OTHER
 berlinda	461	OTHER
 oʻtishdan	461	OTHER
 gmbh	461	OTHER
-finist	461	OTHER
 asoslarini	460	OTHER
 paytlar	460	NOUN,OTHER	payt
 rivojlana	460	OTHER
@@ -7896,7 +7869,6 @@ saʼy-harakatlari	455	OTHER
 shoʻrva	455	OTHER
 valiahd	455	OTHER
 xo	455	OTHER
-garc	455	OTHER
 epizod	455	OTHER
 yurishlar	454	OTHER
 darslar	454	NOUN,OTHER	dars
@@ -7934,7 +7906,6 @@ beysbol	452	OTHER
 nina	452	OTHER
 tennischilar	452	OTHER
 logotipi	452	OTHER
-zce	452	OTHER
 matale	452	OTHER
 zodagonlar	451	OTHER
 sotiladigan	451	OTHER
@@ -8214,7 +8185,6 @@ iroqda	434	OTHER
 sargʻish	434	OTHER
 qutqarish	434	OTHER
 shahariga	434	NOUN,OTHER	shahar
-ndez	434	OTHER
 hodges	434	OTHER
 gʻaznaviylar	433	OTHER
 kelganda	433	OTHER	kelmoq
@@ -8495,7 +8465,6 @@ yuborishga	416	OTHER	yubormoq
 belgiyalik	416	OTHER
 xose	416	OTHER
 akr	416	OTHER
-piau	416	OTHER
 rollarini	416	OTHER
 podshosi	415	OTHER
 flotining	415	OTHER
@@ -8952,7 +8921,6 @@ tizimda	389	OTHER
 marsel	389	OTHER
 marvon	389	OTHER
 amasya	389	OTHER
-egrad	389	OTHER
 apreldagi	388	OTHER
 asoschilari	388	NOUN,OTHER	asoschi
 boʻstonliq	388	OTHER
@@ -9066,7 +9034,6 @@ suyuqlanish	383	OTHER
 mifologiyasi	383	OTHER
 feministik	383	OTHER
 musobaqasining	383	OTHER
-plze	383	OTHER
 ajralgan	382	OTHER
 qiyofasi	382	NOUN,OTHER	qiyofa
 etilishiga	382	OTHER
@@ -9302,7 +9269,6 @@ boshlovchi	372	OTHER
 urushni	372	NOUN,OTHER	urush
 oʻtishdi	372	OTHER
 nafaqadagi	372	OTHER
-maranh	372	OTHER
 baxshi	371	OTHER
 tarqoq	371	OTHER
 havzalari	371	OTHER
@@ -9488,7 +9454,6 @@ mehmonda	363	OTHER
 glyphodes	363	OTHER
 forslar	362	OTHER
 suyaklari	362	NOUN,OTHER	suyak
-background-color	362	OTHER
 mahoratini	362	NOUN,OTHER	mahorat
 sodiqov	362	OTHER
 tarjimonlar	362	NOUN,OTHER	tarjimon
@@ -9618,7 +9583,6 @@ majburiyatini	358	OTHER
 fonda	358	OTHER
 plyaj	358	OTHER
 yoʻqoladi	358	OTHER
-teau	358	OTHER
 modellik	358	OTHER
 masofaviy	358	OTHER
 oʻtishgan	357	OTHER
@@ -9653,7 +9617,6 @@ moddalari	356	NOUN,OTHER	modda
 sevilla	356	OTHER
 inoue	356	OTHER
 koʻrinishiga	356	OTHER
-graub	356	OTHER
 zanjiri	355	OTHER
 yillaridan	355	NOUN,OTHER	yil
 kamon	355	NOUN,OTHER
@@ -9869,7 +9832,6 @@ tarn	346	OTHER
 chempionatidan	346	OTHER
 qoʻriqchisi	346	OTHER
 oʻyinidan	346	NOUN,OTHER	oʻyin
-sortbottom	346	OTHER
 bosqini	345	OTHER
 baxmal	345	OTHER
 maʼbuda	345	OTHER
@@ -10255,7 +10217,6 @@ dekan	329	OTHER
 kiyish	329	OTHER
 qilganligi	329	OTHER	qilmoq
 iroqlik	329	NOUN,OTHER
-anakkale	329	OTHER
 ova	329	OTHER
 gl	329	OTHER
 terapevtik	329	OTHER
@@ -10327,7 +10288,6 @@ podpolkovnik	326	OTHER
 nikita	326	OTHER
 wei	326	OTHER
 krateri	326	OTHER
-infobox	326	OTHER
 stadionlar	326	OTHER
 tajribalari	325	NOUN,OTHER	tajriba
 rejalar	325	OTHER
@@ -10583,7 +10543,6 @@ pozitsiyasini	316	OTHER
 tunceli	316	OTHER
 kristal	316	OTHER
 finalchi	316	OTHER
-ehir	316	OTHER
 baft	316	OTHER
 xu	315	OTHER
 shaharlarni	315	NOUN,OTHER	shahar
@@ -10679,7 +10638,6 @@ langar	313	OTHER
 avtomatlashtirish	313	OTHER
 evolyutsiya	313	OTHER
 jangidan	313	OTHER
-dfrac	313	OTHER
 poritiinae	313	OTHER
 xorazmda	312	OTHER
 kollejlari	312	OTHER
@@ -11316,7 +11274,6 @@ shahriston	292	OTHER
 mashgʻul	292	ADJECTIVE
 larida	292	OTHER
 berilib	292	OTHER	bermoq
-stanbul	292	OTHER
 tereza	292	OTHER
 tarqalishini	292	OTHER
 bulutli	292	OTHER
@@ -11372,7 +11329,6 @@ kiyik	290	NOUN,OTHER
 sozlash	290	OTHER
 orxideya	290	OTHER
 piz	290	OTHER
-vyso	290	OTHER
 mashgʻulotlarni	290	OTHER
 asaka	289	OTHER
 suvlaridan	289	NOUN,OTHER	suv
@@ -11396,7 +11352,6 @@ ekspluatatsiya	289	OTHER
 dsc	289	OTHER
 kontsert	289	OTHER
 rvi	289	OTHER
-ctor	289	OTHER
 tezyurar	289	OTHER
 eramizdan	289	OTHER
 savdoni	289	OTHER
@@ -11518,7 +11473,6 @@ julio	285	OTHER
 tennischisi	285	OTHER
 emilia-romagna	285	OTHER
 vesoul	285	OTHER
-faberg	285	OTHER
 frontda	285	OTHER
 xolos	285	OTHER
 zuhra	285	PROPER_NOUN
@@ -11643,7 +11597,6 @@ bagʻdoddagi	282	OTHER
 oʻyinchisiga	282	OTHER
 nohiyasi	282	OTHER
 shaharlariturkum	282	OTHER
-bner	282	OTHER
 saltanati	281	OTHER
 bogʻlanib	281	OTHER	bogʻlamoq
 lomonosov	281	OTHER
@@ -12059,7 +12012,6 @@ sharshara	270	OTHER
 barton	270	OTHER
 chanoqqalʼa	270	OTHER
 ruminiyalik	270	OTHER
-dtirol	270	OTHER
 tocantins	270	OTHER
 barbod	269	OTHER
 yangilandi	269	OTHER
@@ -12108,7 +12060,6 @@ qoʻzgʻatuvchi	269	OTHER
 fivb	269	OTHER
 chikagodagi	269	OTHER
 ck	269	OTHER
-marker-color	269	OTHER
 akkreditatsiya	269	OTHER
 yuki	269	OTHER
 wsl	269	OTHER
@@ -12139,7 +12090,6 @@ pozitsiya	268	OTHER
 yigʻinida	268	OTHER
 ais	268	OTHER
 qatlamlar	268	OTHER
-marker-symbol	268	OTHER
 mushaklar	268	OTHER
 sisak-moslavina	268	OTHER
 epipaschiinae	268	OTHER
@@ -12166,7 +12116,6 @@ samolyotlarni	267	NOUN,OTHER	samolyot
 homila	267	OTHER
 mukofotlarini	267	OTHER
 oʻyinlardagi	267	OTHER
-issn	267	OTHER
 maqbaraning	267	OTHER
 jamiya	267	OTHER
 bosuvchi	266	OTHER
@@ -12280,7 +12229,6 @@ ibrohimov	264	OTHER
 shimoldagi	264	OTHER
 toshga	264	NOUN,OTHER	tosh
 variantlar	264	OTHER
-wikitable	264	OTHER
 qilinmaydi	264	OTHER	qilmoq
 taqsimlanadi	264	OTHER
 birjasi	264	OTHER
@@ -12352,7 +12300,6 @@ patlari	262	OTHER
 yelkanli	262	OTHER
 qoʻshimchasi	262	OTHER
 oʻtkazuvchi	262	OTHER
-featurecollection	262	OTHER
 retseptorlari	262	OTHER
 carmen	262	OTHER
 caen	262	OTHER
@@ -12791,7 +12738,6 @@ sinfini	251	NOUN,OTHER	sinf
 tajribasiga	251	NOUN,OTHER	tajriba
 arabistonida	251	OTHER
 shartnomaning	251	OTHER
-marker-size	251	OTHER
 miokard	251	OTHER
 namoyandasi	250	OTHER
 bella	250	OTHER
@@ -13168,7 +13114,6 @@ kalinin	242	OTHER
 kosonsoy	242	OTHER
 viloyatga	242	NOUN,OTHER	viloyat
 soʻzlashuvchilar	242	OTHER
-padding	242	OTHER
 geolog	242	OTHER
 mijozlari	242	OTHER
 moʻyna	242	OTHER
@@ -13536,7 +13481,6 @@ rivojlanmagan	234	OTHER
 kommunistlar	234	OTHER
 anatomiyasi	234	OTHER
 koʻpaytiriladi	234	OTHER
-url	234	OTHER
 batalyon	234	OTHER
 qaymoq	234	OTHER
 yanvarigacha	234	OTHER
@@ -13549,14 +13493,12 @@ arxitektorlar	234	OTHER
 meteorologik	234	OTHER
 zaharlanish	234	OTHER
 selo	234	OTHER
-tahya	234	OTHER
 chempionatlar	234	OTHER
 devorga	234	NOUN,OTHER	devor
 imzolagani	234	OTHER
 dizaynerlar	234	OTHER
 al-horis	234	OTHER
 girona	234	OTHER
-boldsymbol	234	OTHER
 leconte	234	OTHER
 adabiyotning	233	NOUN,OTHER	adabiyot
 sirtiga	233	OTHER
@@ -13773,7 +13715,6 @@ mahsulotlarning	228	OTHER
 tillarining	228	NOUN,OTHER	til
 imperiyasini	228	OTHER
 egallashdi	228	OTHER
-php	228	OTHER
 moʻgʻullarning	228	OTHER
 fayzobod	228	OTHER
 momaqaldiroq	228	OTHER
@@ -14079,7 +14020,6 @@ asti	222	OTHER
 pavo	222	OTHER
 premer-ligasining	222	OTHER
 istv	222	OTHER
-boyac	222	OTHER
 arbuckle	222	OTHER
 qazilmalar	221	OTHER
 darajasidan	221	OTHER
@@ -14302,7 +14242,6 @@ torf	217	OTHER
 birjasida	217	OTHER
 nizo	217	OTHER
 oʻrmonlarida	217	NOUN,OTHER	oʻrmon
-cellpadding	217	OTHER
 oʻldiriladi	217	OTHER
 ketildi	217	OTHER	ketmoq
 haqiqatda	217	NOUN,OTHER	haqiqat
@@ -14486,7 +14425,6 @@ bosadi	214	VERB	bosmoq
 avtoturargoh	214	OTHER
 musiqada	214	NOUN,OTHER	musiqa
 borliq	214	OTHER
-cellspacing	214	OTHER
 tutiladi	214	OTHER	tutmoq
 narxining	214	OTHER
 moddalardan	214	NOUN,OTHER	modda
@@ -14511,7 +14449,6 @@ belgilaydigan	214	OTHER
 formatda	214	OTHER
 qoʻshigʻida	214	OTHER
 darajalarini	214	OTHER
-rsssf	214	OTHER
 lal	214	OTHER
 snellen	214	OTHER
 eudonia	214	OTHER
@@ -14747,14 +14684,10 @@ koʻrsatishda	209	OTHER	koʻrsatmoq
 assistenti	209	OTHER
 rl	209	OTHER
 pufagi	209	OTHER
-nchen	209	OTHER
 leybli	209	OTHER
 cx	209	OTHER
 arzonroq	209	ADJECTIVE	arzon
 rangini	209	NOUN,OTHER	rang
-vertical-align	209	OTHER
-le-de-france	209	OTHER
-operatorname	209	OTHER
 oʻrnatadi	208	VERB	oʻrnatmoq
 bagʻri	208	OTHER
 tumandan	208	NOUN,OTHER	tuman
@@ -15067,7 +15000,6 @@ rotten	204	OTHER
 emi	204	OTHER
 calcio	204	OTHER
 umayya	204	OTHER
-catalu	204	OTHER
 padova	204	OTHER
 hokimiyatlarga	204	NOUN,OTHER	hokimiyat
 stavropol	203	OTHER
@@ -15202,6 +15134,14 @@ kentavr	201	OTHER
 fwww	201	OTHER
 astara	201	OTHER
 ul-uns	201	OTHER
+isbn	200	OTHER
+www	200	OTHER
+https	200	OTHER
+pdf	200	OTHER
+doi	200	OTHER
+issn	200	OTHER
+url	200	OTHER
+php	200	OTHER
 oʻsimliklarga	200	OTHER
 hunar	200	OTHER
 mahobatli	200	OTHER
@@ -15332,7 +15272,6 @@ oʻrmonda	199	NOUN,OTHER	oʻrmon
 ketganini	199	OTHER	ketmoq
 ronaldo	199	OTHER
 gaston	199	OTHER
-ngel	199	OTHER
 shaxmatchilari	199	NOUN,OTHER	shaxmatchi
 tugashiga	199	OTHER
 qoplamasi	199	OTHER
@@ -15342,7 +15281,6 @@ milano	199	OTHER
 gumbazning	199	OTHER
 koronar	199	OTHER
 zala	199	OTHER
-margin-bottom	199	OTHER
 hulst	199	OTHER
 teleradiokompaniyasi	198	OTHER
 xorazmning	198	OTHER
@@ -15445,7 +15383,6 @@ nazoratga	197	OTHER
 iqtiboslar	197	NOUN,OTHER	iqtibos
 pirs	197	OTHER
 qorni	197	NOUN,OTHER	qor
-nning	197	OTHER
 urgʻochilar	197	NOUN,OTHER	urgʻochi
 tarn-et-garonne	197	OTHER
 tehsildagi	197	OTHER
@@ -15597,7 +15534,6 @@ nimchorak	195	OTHER
 vladikavkaz	195	OTHER
 bezlar	195	OTHER
 trento	195	OTHER
-mathcal	195	OTHER
 badmintonchi	195	OTHER
 hcards	195	OTHER
 kompozitorlar	194	OTHER
@@ -16043,7 +15979,6 @@ diane	188	OTHER
 olmaganidan	188	OTHER
 jimmi	188	OTHER
 epizodi	188	OTHER
-toppdom	188	OTHER
 aralashtirish	188	VERB	aralashtirmoq
 bemorda	188	OTHER
 futbolidagi	188	OTHER
@@ -16719,7 +16654,6 @@ televizorda	178	NOUN,OTHER	televizor
 embrion	178	OTHER
 erkaklari	178	OTHER
 oklaxoma	178	OTHER
-fenerbah	178	OTHER
 kesma	178	OTHER
 qoʻshiqnavis	178	OTHER
 bryus	178	OTHER
@@ -17287,7 +17221,6 @@ samolyotda	171	NOUN,OTHER	samolyot
 lily	171	OTHER
 luisa	171	OTHER
 ofy	171	OTHER
-es-orientales	171	OTHER
 etaklari	170	OTHER
 thumbnail	170	OTHER
 berdaq	170	OTHER
@@ -17900,7 +17833,6 @@ kiyingan	164	OTHER
 tuzli	164	OTHER
 tarqatadi	164	OTHER
 ibodatxonasida	164	OTHER
-nchez	164	OTHER
 ketganligi	164	OTHER	ketmoq
 nuqson	164	NOUN,OTHER
 tanani	164	OTHER
@@ -18003,7 +17935,6 @@ barri	163	OTHER
 oʻpkaning	163	OTHER
 kompyuter-animatsion	163	OTHER
 madeleine	163	OTHER
-rdoba	163	OTHER
 javier	163	OTHER
 scolytinae	163	OTHER
 murgʻob	162	OTHER
@@ -18015,7 +17946,6 @@ shamoli	162	NOUN,OTHER	shamol
 ginnesning	162	OTHER
 eʼtiborli	162	OTHER
 azotli	162	OTHER
-font-size	162	OTHER
 bolta	162	NOUN,OTHER
 laz	162	OTHER
 midiya	162	OTHER
@@ -18072,7 +18002,6 @@ oʻquvchilarni	162	OTHER
 tamim	162	OTHER
 museo	162	OTHER
 hamyurti	162	OTHER
-chamb	162	OTHER
 munitsipalitetning	162	OTHER
 venchur	162	OTHER
 xabardorlikni	162	OTHER
@@ -18227,7 +18156,6 @@ davlatlarni	160	NOUN,OTHER	davlat
 viloyatlariga	160	NOUN,OTHER	viloyat
 latif	160	OTHER
 maxdum	160	NOUN,OTHER
-encyclop	160	OTHER
 huquqshunosi	160	NOUN,OTHER	huquqshunos
 tayyorlanib	160	OTHER
 mazmunli	160	OTHER
@@ -18439,7 +18367,6 @@ toksik	158	OTHER
 karan	158	OTHER
 yoshu	158	OTHER
 serena	158	OTHER
-rigueux	158	OTHER
 dole	158	OTHER
 fia	158	OTHER
 butterflies	158	OTHER
@@ -18657,7 +18584,6 @@ komandir	156	OTHER
 daniels	156	OTHER
 mukammallik	156	OTHER
 boʻlaklar	156	OTHER
-mathsf	156	OTHER
 taʼkidlanishicha	156	OTHER
 sotuvi	156	OTHER
 brendini	156	OTHER
@@ -18709,7 +18635,6 @@ gabsburglar	155	OTHER
 uslubni	155	NOUN,OTHER	uslub
 yonuv	155	OTHER
 koʻrsatgani	155	OTHER	koʻrsatmoq
-ldots	155	OTHER
 bibliya	155	OTHER
 ravvin	155	OTHER
 demir	155	OTHER
@@ -18963,7 +18888,6 @@ ayblovlari	152	OTHER
 transferi	152	OTHER
 spektaklidagi	152	OTHER
 aff	152	OTHER
-teborg	152	OTHER
 catamarca	152	OTHER
 valyutasi	152	OTHER
 loʻlilar	152	OTHER
@@ -19143,7 +19067,6 @@ hududlarining	150	OTHER
 kilometrlik	150	OTHER
 qoʻyadigan	150	VERB	qoʻymoq
 fizioterapiya	150	OTHER
-karab	150	OTHER
 vladivostok	150	OTHER
 hamkorlikka	150	OTHER
 sarmoyasi	150	OTHER
@@ -19257,7 +19180,6 @@ takrorlaydi	149	OTHER
 raqamni	149	NOUN,OTHER	raqam
 karnegi	149	OTHER
 maʼnoli	149	ADJECTIVE
-cdots	149	OTHER
 mixaylovna	149	OTHER
 oksidlovchi	149	OTHER
 benzol	149	OTHER
@@ -19382,7 +19304,6 @@ bogʻdagi	148	OTHER
 reyslari	148	OTHER
 saitama	148	OTHER
 terminalda	148	OTHER
-ovice	148	OTHER
 liptena	148	OTHER
 kon-metallurgiya	148	OTHER
 kundaligi	148	OTHER
@@ -19631,7 +19552,6 @@ premyer-ligasida	146	OTHER
 rafiqalari	146	OTHER
 lichinkasi	146	OTHER
 plyaji	146	OTHER
-montb	146	OTHER
 aomori	146	OTHER
 estafetada	146	OTHER
 giang	146	OTHER
@@ -19680,7 +19600,6 @@ ishonchsizlik	145	OTHER
 tashkilotlariga	145	NOUN,OTHER	tashkilot
 partiyani	145	NOUN,OTHER	partiya
 avn	145	OTHER
-rbaycan	145	OTHER
 portugalcha	145	OTHER
 toshqinlari	145	OTHER
 chjao	145	OTHER
@@ -19964,7 +19883,6 @@ lauenburg	143	OTHER
 brahim	143	OTHER
 oristano	143	OTHER
 rut	143	OTHER
-saint-l	143	OTHER
 jingalak	143	OTHER
 alay	143	OTHER
 gipertenziya	143	OTHER
@@ -20165,8 +20083,6 @@ soler	141	OTHER
 anaerob	141	OTHER
 filippinlik	141	OTHER
 rp	141	OTHER
-rendsburg-eckernf	141	OTHER
-neufch	141	OTHER
 troyan	141	OTHER
 chartres	141	OTHER
 posyolkasidagi	141	OTHER
@@ -20655,7 +20571,6 @@ iba	137	OTHER
 gallen	137	OTHER
 soissons	137	OTHER
 fazalar	137	OTHER
-borsod-aba	137	OTHER
 daniela	137	OTHER
 bingol	137	OTHER
 bessy	137	OTHER
@@ -20740,7 +20655,6 @@ universitetidir	136	OTHER
 vertolyotlar	136	NOUN,OTHER	vertolyot
 sbs	136	OTHER
 tayvandagi	136	OTHER
-hautes-pyr	136	OTHER
 rito	136	OTHER
 fariman	136	OTHER
 chirat	136	OTHER
@@ -20819,7 +20733,6 @@ oziqlanishi	135	OTHER
 nazoratchisi	135	OTHER
 amirov	135	OTHER
 chexcha	135	OTHER
-mhnt	135	OTHER
 uzaytirgan	135	OTHER
 gʻabit	135	OTHER
 emmi	135	OTHER
@@ -20926,7 +20839,6 @@ qirgʻoqda	135	OTHER
 toʻlqinning	135	OTHER
 wiltshire	135	OTHER
 xost	135	OTHER
-ffer	135	OTHER
 silvan	135	OTHER
 tennisdagi	135	OTHER
 silifke	135	OTHER
@@ -21121,7 +21033,6 @@ campos	133	OTHER
 qurilmani	133	OTHER
 retseptorlar	133	OTHER
 kontsentratsiyasi	133	OTHER
-ikta	133	OTHER
 uc	133	OTHER
 sekretsiya	133	OTHER
 qoʻlning	133	NOUN,OTHER	qoʻl
@@ -21241,7 +21152,6 @@ avranches	132	OTHER
 bayterek	132	OTHER
 syunik	132	OTHER
 unnao	132	OTHER
-j-zempl	132	OTHER
 roʻlida	132	OTHER
 pazar	132	OTHER
 lodhi	132	OTHER
@@ -22013,7 +21923,6 @@ softbank	126	OTHER
 tymoshenko	126	OTHER
 telenovellasi	126	OTHER
 deh-e	126	OTHER
-cfcfff	126	OTHER
 doufelgou	126	OTHER
 tolstov	125	OTHER
 izohlaydi	125	OTHER
@@ -22441,13 +22350,11 @@ aramco	123	OTHER
 anglashuv	123	OTHER
 tekshiruvdan	123	OTHER
 leykotsitlar	123	OTHER
-chalon-sur-sa	123	OTHER
 patsimon	123	OTHER
 depozit	123	OTHER
 shtabida	123	OTHER
 al-fadl	123	OTHER
 daria	123	OTHER
-djurg	123	OTHER
 twente	123	OTHER
 evci	123	OTHER
 era	123	VERB
@@ -22546,7 +22453,6 @@ iroqni	122	OTHER
 savona	122	OTHER
 bankni	122	OTHER
 walters	122	OTHER
-qquad	122	OTHER
 tashkilotchilar	122	OTHER
 blackpool	122	OTHER
 hora	122	OTHER
@@ -23412,7 +23318,6 @@ madaniyatlararo	116	OTHER
 izz	116	OTHER
 biotibbiyot	116	OTHER
 joanna	116	OTHER
-textrm	116	OTHER
 eshli	116	OTHER
 falkirk	116	OTHER
 loriston	116	OTHER
@@ -23938,7 +23843,6 @@ sezuvchi	113	OTHER
 hujayralariga	113	OTHER
 zanjirlari	113	OTHER
 fokus	113	OTHER
-shkod	113	OTHER
 hsbc	113	OTHER
 grimsby	113	OTHER
 bassi	113	OTHER
@@ -24154,7 +24058,6 @@ jurnalistlarga	111	OTHER
 topilmadi	111	OTHER	topmoq
 satr	111	OTHER
 ʼs	111	OTHER
-ndor	111	OTHER
 superliganing	111	OTHER
 borligiga	111	OTHER
 romanov	111	OTHER
@@ -24345,7 +24248,6 @@ mascho	111	OTHER
 lucien	111	OTHER
 eksperti	111	OTHER
 mavsumlik	111	OTHER
-lvarez	111	OTHER
 firuzobod	111	OTHER
 arxaik	110	OTHER
 minglik	110	OTHER
@@ -24578,7 +24480,6 @@ mayga	109	NOUN,OTHER	may
 verder	109	OTHER
 elchixonasiga	109	OTHER
 konstantinopolda	109	OTHER
-rgen	109	OTHER
 harakatdan	109	OTHER
 funktsiyalari	109	OTHER
 zarbadan	109	NOUN,OTHER	zarba
@@ -25185,7 +25086,6 @@ basilicata	106	OTHER
 massaj	106	OTHER
 hampton	106	OTHER
 briey	106	OTHER
-villefranche-sur-sa	106	OTHER
 libourne	106	OTHER
 regenti	106	OTHER
 xirurgiya	106	OTHER
@@ -25452,7 +25352,6 @@ ayntraxt	104	OTHER
 vahb	104	OTHER
 terlash	104	OTHER
 tegirmoni	104	OTHER
-rhein-hunsr	104	OTHER
 ck-kreis	104	OTHER
 rhein-lahn-kreis	104	OTHER
 alibaba	104	OTHER
@@ -25474,7 +25373,6 @@ iaaf	104	OTHER
 persi	104	OTHER
 bayraktar	104	OTHER
 meghan	104	OTHER
-provence-alpes-c	104	OTHER
 imishli	104	OTHER
 persson	104	OTHER
 bundesligasi	104	OTHER
@@ -25617,7 +25515,6 @@ frontlarida	103	OTHER
 shilimshiq	103	OTHER
 yuzning	103	NOUN,OTHER	yuz
 billoh	103	OTHER
-teau-salins	103	OTHER
 susana	103	OTHER
 nadia	103	OTHER
 mckinsey	103	OTHER
@@ -25929,7 +25826,6 @@ durangdan	102	OTHER
 steinburg	102	OTHER
 aminokislota	102	OTHER
 talbot	102	OTHER
-dscf	102	OTHER
 miyadagi	102	OTHER
 simptomatik	102	OTHER
 ambon	102	OTHER
@@ -26412,7 +26308,6 @@ rth	99	OTHER
 iqtidorini	99	NOUN,OTHER	iqtidor
 hinton	99	OTHER
 higgins	99	OTHER
-teau-thierry	99	OTHER
 puy-en-velay	99	OTHER
 biriktiriladi	99	OTHER
 moyak	99	OTHER
@@ -26423,7 +26318,6 @@ tsukuba	99	OTHER
 osvaldo	99	OTHER
 micha	99	OTHER
 xiaomi	99	OTHER
-dfffdf	99	OTHER
 khizi	99	OTHER
 ukmoths	99	OTHER
 dubrovnik-neretva	99	OTHER
@@ -26614,7 +26508,6 @@ www-gramedia-com	99	OTHER
 ampproject	99	OTHER
 usqp	99	OTHER
 aqkkafqarabiiacaw	99	OTHER
-schifferm	99	OTHER
 yoʻldoshlarning	99	NOUN,OTHER	yoʻldosh
 yoʻldoshlardan	99	NOUN,OTHER	yoʻldosh
 yoʻldoshidan	99	NOUN,OTHER	yoʻldosh
@@ -26723,7 +26616,6 @@ korporatsiyasiga	98	OTHER
 parijdan	98	OTHER
 maggie	98	OTHER
 edmond	98	OTHER
-xrightarrow	98	OTHER
 borealis	98	OTHER
 propaganda	98	NOUN,OTHER
 ipod	98	OTHER
@@ -27292,7 +27184,6 @@ zhejiang	95	OTHER
 clair	95	OTHER
 victoriaʼs	95	OTHER
 jarrohi	95	NOUN,OTHER	jarroh
-eug	95	OTHER
 labrador	95	OTHER
 chok	95	OTHER
 qiyinligi	95	OTHER
@@ -27471,7 +27362,6 @@ sadaqa	95	NOUN,OTHER
 allel	95	OTHER
 sushi	95	OTHER
 kalitlari	95	NOUN,OTHER	kalit
-ttingen	95	OTHER
 omir	95	OTHER
 rahbariyatiga	95	OTHER
 tizzasidagi	95	OTHER
@@ -27856,7 +27746,6 @@ vanderbilt	93	OTHER
 hornets	93	OTHER
 boshlashni	93	OTHER	boshlamoq
 darslarida	93	NOUN,OTHER	dars
-rgy	93	OTHER
 bintu	93	OTHER
 olmaganligi	93	OTHER	olmoq
 bain	93	OTHER
@@ -28050,7 +27939,6 @@ kermanshah	92	OTHER
 margot	92	OTHER
 tourning	92	OTHER
 bundesligaga	92	OTHER
-dolmabah	92	OTHER
 damallsvenskan	92	OTHER
 ishtixoniy	92	OTHER
 margan	92	OTHER
@@ -28222,10 +28110,8 @@ sigʻimga	91	OTHER
 andrei	91	OTHER
 worthington	91	OTHER
 ukraincha	91	OTHER
-joaqu	91	OTHER
 gev	91	OTHER
 oktyabridan	91	NOUN,OTHER	oktyabr
-ttel	91	OTHER
 qilinmaguncha	91	OTHER
 romanesk	91	OTHER
 kobulning	91	OTHER
@@ -28547,7 +28433,6 @@ savollarni	90	NOUN,OTHER	savol
 hissiyot	90	NOUN,OTHER
 ishontirishga	90	OTHER
 quang	90	OTHER
-zsef	90	OTHER
 sharmanda	90	OTHER
 wendy	90	OTHER
 alekseevich	90	OTHER
@@ -28794,7 +28679,6 @@ gelibolu	89	OTHER
 etayotgani	89	OTHER
 sinfdoshi	89	OTHER
 seuldagi	89	OTHER
-leyman	89	OTHER
 jangarisi	89	OTHER
 luzon	89	OTHER
 gersegovinalik	89	OTHER
@@ -28999,7 +28883,6 @@ budu	88	OTHER
 erbil	88	OTHER
 fei	88	OTHER
 vyetnamlik	88	OTHER
-mathit	88	OTHER
 pavlovna	88	OTHER
 divizionidagi	88	OTHER
 opsiyasi	88	OTHER
@@ -29138,7 +29021,6 @@ qoʻlyozmalarni	87	OTHER
 dion	87	OTHER
 patentlangan	87	OTHER
 yaratadilar	87	VERB	yaratmoq
-rard	87	OTHER
 td	87	OTHER
 tug	87	OTHER
 oʻzlashtiradi	87	OTHER
@@ -29189,7 +29071,6 @@ videosida	87	OTHER
 klapan	87	OTHER
 xavflar	87	NOUN,OTHER	xavf
 valenciano	87	OTHER
-rzburg	87	OTHER
 qabrning	87	OTHER
 nuoro	87	OTHER
 empoli	87	OTHER
@@ -29355,7 +29236,6 @@ kult	87	OTHER
 luciano	87	OTHER
 videosini	87	OTHER
 notalar	87	OTHER
-nchengladbach	87	OTHER
 shossesi	87	OTHER
 konsol	87	OTHER
 kamchiligi	87	OTHER
@@ -29381,7 +29261,6 @@ toifalar	87	NOUN,OTHER	toifa
 kolumbiyaga	87	OTHER
 salam	87	OTHER
 zahra	87	OTHER
-nberg	87	OTHER
 fluminense	87	OTHER
 shohsupaga	87	OTHER
 saray	87	OTHER
@@ -29407,12 +29286,10 @@ busan	87	OTHER
 yoon	87	OTHER
 slalomda	87	OTHER
 samanta	87	OTHER
-hammarskj	87	OTHER
 ibu	87	OTHER
 lai	87	OTHER
 prost	87	OTHER
 borneoda	87	OTHER
-norrk	87	OTHER
 chermik	87	OTHER
 jualiy	87	OTHER
 bugguide	87	OTHER
@@ -29491,7 +29368,6 @@ qozoqlari	86	NOUN,OTHER	qozoq
 taqaladigan	86	OTHER
 kalbajar	86	OTHER
 rasmlarda	86	OTHER
-rni	86	OTHER
 fuqarolikni	86	OTHER
 miqyosli	86	OTHER
 marten	86	OTHER
@@ -29596,7 +29472,6 @@ ushakov	86	OTHER
 hutchinson	86	OTHER
 roʻlini	86	OTHER
 tatu	86	OTHER
-montlu	86	OTHER
 etimologik	86	OTHER
 uelsga	86	OTHER
 xaynan	86	OTHER
@@ -29666,7 +29541,6 @@ radon	85	OTHER
 ref	85	OTHER
 operalari	85	OTHER
 egallagani	85	OTHER
-mathbb	85	OTHER
 taʼsirlardan	85	OTHER
 kanalar	85	OTHER
 sherozda	85	OTHER
@@ -30085,7 +29959,6 @@ xatolarga	83	OTHER
 konfiguratsiyasi	83	OTHER
 sertifikatlash	83	OTHER
 hizbulloh	83	OTHER
-textcolor	83	OTHER
 protokollari	83	OTHER
 samolyotlarda	83	NOUN,OTHER	samolyot
 harflarni	83	OTHER
@@ -30355,7 +30228,6 @@ eritmada	83	OTHER
 antiseptik	83	OTHER
 ishonchlilik	83	OTHER
 fayllari	83	OTHER
-qaraba	83	OTHER
 sanoatchi	83	OTHER
 sampdoriya	83	OTHER
 hellas	83	OTHER
@@ -30535,7 +30407,6 @@ varela	82	OTHER
 rejimlari	82	OTHER
 louell	82	OTHER
 qirolga	82	NOUN,OTHER	qirol
-valign	82	OTHER
 moliyalashtirgan	82	OTHER
 xatna	82	OTHER
 foydalanilganda	82	OTHER
@@ -30879,7 +30750,6 @@ lapseki	81	OTHER
 scholz	81	OTHER
 netflixning	81	OTHER
 ikeda	81	OTHER
-ndby	81	OTHER
 jind	81	OTHER
 byrrhidae	81	OTHER
 elmomorphus	81	OTHER
@@ -31043,7 +30913,6 @@ ew	80	OTHER
 erkakka	80	OTHER
 asboblarning	80	OTHER
 moslashuvchanlik	80	OTHER
-tbol	80	OTHER
 drujba	80	OTHER
 texnogen	80	OTHER
 komponentlarni	80	OTHER
@@ -31101,7 +30970,6 @@ sarikoʻl	80	OTHER
 freydning	80	OTHER
 materialga	80	OTHER
 mumbayga	80	OTHER
-andaluc	80	OTHER
 otaturkning	80	OTHER
 yodgorlikka	80	OTHER
 trier-saarburg	80	OTHER
@@ -31315,7 +31183,6 @@ koʻrganidan	79	OTHER
 cio	79	OTHER
 tiago	79	OTHER
 oyogʻining	79	OTHER
-sseldorf	79	OTHER
 mehnatdagi	79	OTHER
 entomologi	79	OTHER
 fotosuratlarni	79	OTHER
@@ -31339,7 +31206,6 @@ qaynonasi	79	OTHER
 xai	79	OTHER
 kalitni	79	NOUN,OTHER	kalit
 atrium	79	OTHER
-rnberg	79	OTHER
 valais	79	OTHER
 fermo	79	OTHER
 mehmonxonaga	79	NOUN,OTHER	mehmonxona
@@ -31350,7 +31216,6 @@ anaheim	79	OTHER
 hereford	79	OTHER
 aurillac	79	OTHER
 marmande	79	OTHER
-teauroux	79	OTHER
 uyasini	79	OTHER
 tashxisni	79	OTHER
 rasmida	79	OTHER
@@ -31859,7 +31724,6 @@ vektorlari	78	OTHER
 boulay-moselle	78	OTHER
 vindzor	78	OTHER
 vektorining	78	OTHER
-displaystyle	78	OTHER
 mushuklarning	78	NOUN,OTHER	mushuk
 lugano	78	OTHER
 trumpning	78	OTHER
@@ -31878,7 +31742,6 @@ seto	78	OTHER
 selsovet	78	OTHER
 ʼolya	78	OTHER
 cyphogastra	78	OTHER
-imurje	78	OTHER
 oscherwitz	78	OTHER
 nemoria	78	OTHER
 der	78	VERB	demoq
@@ -32026,7 +31889,6 @@ kinorejissyori	77	OTHER
 nikson	77	OTHER
 devorni	77	NOUN,OTHER	devor
 rian	77	OTHER
-zolt	77	OTHER
 osnovi	77	OTHER
 yushchenko	77	OTHER
 duragay	77	OTHER
@@ -32092,7 +31954,6 @@ doʻkonlarda	77	NOUN,OTHER	doʻkon
 rublga	77	OTHER
 erkaklik	77	NOUN,OTHER
 suzishni	77	OTHER
-nzel	77	OTHER
 gultojibarglari	77	OTHER
 zodiak	77	OTHER
 mag	77	OTHER
@@ -32312,7 +32173,6 @@ molekulasining	76	OTHER
 rch	76	OTHER
 ovozlarni	76	NOUN,OTHER	ovoz
 yondashuvlarni	76	OTHER
-ldi	76	OTHER
 raunddan	76	OTHER
 damir	76	OTHER
 mot	76	OTHER
@@ -32349,7 +32209,6 @@ logarifmik	76	OTHER
 kilab	76	OTHER
 soʻzida	76	OTHER
 epizodlarida	76	OTHER
-weinstra	76	OTHER
 litsenziyasiga	76	OTHER
 rekombinatsiya	76	OTHER
 bahoriston	76	OTHER
@@ -32460,7 +32319,6 @@ xabarchi	75	OTHER
 komediyalar	75	OTHER
 aksiyadorlari	75	OTHER
 auditorlik	75	OTHER
-plotdata	75	OTHER
 benkov	75	OTHER
 yaxshilashda	75	OTHER
 mena	75	OTHER
@@ -32638,7 +32496,6 @@ ezine	75	OTHER
 babaeski	75	OTHER
 erefliko	75	OTHER
 cinematogr	75	OTHER
-havl	75	OTHER
 telesistema	75	OTHER
 omiodes	75	OTHER
 almashdi	75	OTHER
@@ -32884,7 +32741,6 @@ rge	75	OTHER
 luriston	75	OTHER
 turbinasi	75	OTHER
 startda	75	OTHER
-kutn	75	OTHER
 epidemiologiyasi	75	OTHER
 sinusoidal	75	OTHER
 kontrastli	75	OTHER
@@ -33140,7 +32996,6 @@ ionlovchi	74	OTHER
 chennai	74	OTHER
 genotsidni	74	OTHER
 posyolkasiga	74	OTHER
-sports-reference	74	OTHER
 mexanikasida	74	OTHER
 anderlext	74	OTHER
 slahiye	74	OTHER
@@ -33167,7 +33022,6 @@ soʻfiylari	74	OTHER
 lepontin	74	OTHER
 xanti-mansiysk	74	OTHER
 anl	74	OTHER
-traor	74	OTHER
 fonseca	74	OTHER
 barty	74	OTHER
 atik	74	OTHER
@@ -33628,7 +33482,6 @@ alia	72	OTHER
 ito	72	OTHER
 clifton	72	OTHER
 biokimyogar	72	OTHER
-hrer	72	OTHER
 javhar	72	OTHER
 singapurlik	72	OTHER
 reaksiyalarda	72	NOUN,OTHER	reaksiya
@@ -33688,7 +33541,6 @@ atv	72	OTHER
 olishmagan	72	OTHER
 tuklari	72	OTHER
 mendiqara	72	OTHER
-kahramanmara	72	OTHER
 oʻquvchilarini	72	OTHER
 sekstant	72	OTHER
 majd	72	OTHER
@@ -33753,7 +33605,6 @@ starboy	72	OTHER
 symantec	72	OTHER
 wildcats	72	OTHER
 boumerd	72	OTHER
-imov	72	OTHER
 parapanamerika	72	OTHER
 xyleborinus	72	OTHER
 shakarlar	72	NOUN,OTHER	shakar
@@ -33927,7 +33778,6 @@ smithning	71	OTHER
 rojo	71	OTHER
 oʻzfa	71	OTHER
 ochiq-oydin	71	OTHER
-aspx	71	OTHER
 soc	71	OTHER
 kvartalida	71	OTHER
 jinni	71	ADJECTIVE
@@ -34030,7 +33880,6 @@ mihrimah	71	OTHER
 greuther	71	OTHER
 tsv	71	OTHER
 gaby	71	OTHER
-communaut	71	OTHER
 petrobras	71	OTHER
 gench	71	OTHER
 gauntier	71	OTHER
@@ -34300,7 +34149,6 @@ oʻyinchili	71	OTHER
 kermonshoh	71	OTHER
 mini-seriali	71	OTHER
 ummondagi	71	OTHER
-gjirokast	71	OTHER
 transfokator	71	OTHER
 arxarinskiy	71	OTHER
 smolyan	71	OTHER
@@ -34551,8 +34399,6 @@ jarohatini	70	OTHER
 qorinchalar	70	OTHER
 nig	70	OTHER
 mujer	70	OTHER
-guip	70	OTHER
-zcoa	70	OTHER
 mustafoning	70	OTHER
 karotin	70	OTHER
 tha	70	OTHER
@@ -34604,7 +34450,6 @@ amg	70	OTHER
 pings	70	OTHER
 bitcoin	70	OTHER
 barys	70	OTHER
-rdens	70	OTHER
 bourdieu	70	OTHER
 permdan	70	OTHER
 hartlepool	70	OTHER
@@ -34612,7 +34457,6 @@ saprissa	70	OTHER
 karaisal	70	OTHER
 feke	70	OTHER
 ouzou	70	OTHER
-pelh	70	OTHER
 descarpentries	70	OTHER
 hyblaeidae	70	OTHER
 variimorda	70	OTHER
@@ -34645,7 +34489,6 @@ gektarlik	69	OTHER
 qidirishga	69	OTHER
 shevasida	69	OTHER
 lahja	69	OTHER
-rkiye	69	OTHER
 qatlamga	69	OTHER
 turkon	69	OTHER
 chashmai	69	OTHER
@@ -34773,7 +34616,6 @@ relyefli	69	OTHER
 sloan	69	OTHER
 okrugini	69	NOUN,OTHER	okrug
 konidan	69	OTHER
-hler	69	OTHER
 qamalga	69	OTHER
 sonlarning	69	OTHER
 keyptaun	69	OTHER
@@ -35437,7 +35279,6 @@ mne	67	OTHER
 jasadlarini	67	NOUN,OTHER	jasad
 qirolni	67	NOUN,OTHER	qirol
 teoriya	67	OTHER
-zquez	67	OTHER
 oʻlchamidagi	67	OTHER
 jena	67	OTHER
 genomi	67	OTHER
@@ -35695,7 +35536,6 @@ littlefield	67	OTHER
 oraligʻini	67	OTHER
 leksika	67	OTHER
 malum	67	OTHER
-footballdatabase	67	OTHER
 fonologik	67	OTHER
 abb	67	OTHER
 kazimierz	67	OTHER
@@ -35784,7 +35624,6 @@ aʼzoli	67	OTHER
 alc	67	OTHER
 bra	67	OTHER
 qobiqli	67	OTHER
-rden	67	OTHER
 donnersbergkreis	67	OTHER
 mayen-koblenz	67	OTHER
 rov	67	OTHER
@@ -35807,7 +35646,6 @@ ishtar	67	OTHER
 asoratlarni	67	OTHER
 parietal	67	OTHER
 snapdragon	67	OTHER
-scriptstyle	67	OTHER
 tushirilganda	67	OTHER
 kechiktirmay	67	OTHER
 regenerativ	67	OTHER
@@ -35853,7 +35691,6 @@ osmanjik	67	OTHER
 lice	67	OTHER
 yenipazar	67	OTHER
 nuss	67	OTHER
-doln	67	OTHER
 macaria	67	OTHER
 jauja	67	OTHER
 bamafele	67	OTHER
@@ -36201,7 +36038,6 @@ bundesligasining	66	OTHER
 yifan	66	OTHER
 sitt	66	OTHER
 muzychuk	66	OTHER
-cfecec	66	OTHER
 charissa	66	OTHER
 narman	66	OTHER
 argyria	66	OTHER
@@ -36462,7 +36298,6 @@ getafe	65	OTHER
 lugʻatda	65	NOUN,OTHER	lugʻat
 payqagan	65	OTHER
 bernd	65	OTHER
-rlitz	65	OTHER
 oʻtkazilganligi	65	OTHER
 gotha	65	OTHER
 dsk	65	OTHER
@@ -36480,7 +36315,6 @@ kemer	65	OTHER
 jurnalga	65	OTHER
 armanlarni	65	OTHER
 armanlarga	65	OTHER
-teaudun	65	OTHER
 parvozda	65	NOUN,OTHER	parvoz
 alevrolit	65	OTHER
 rangining	65	NOUN,OTHER	rang
@@ -36511,7 +36345,6 @@ sergeyevna	65	OTHER
 cmos	65	OTHER
 maharaja	65	OTHER
 terminalida	65	OTHER
-rrez	65	OTHER
 bahraynlik	65	OTHER
 bilasuvar	65	OTHER
 kobayashi	65	OTHER
@@ -37098,7 +36931,6 @@ takrorlab	63	OTHER
 momentlari	63	OTHER
 direktorning	63	OTHER
 saudiyaning	63	OTHER
-worldfootball	63	OTHER
 dfl-superkubogi	63	OTHER
 ustuniga	63	OTHER
 pley-offida	63	OTHER
@@ -37163,7 +36995,6 @@ tomirlarda	63	OTHER
 bogdanov	63	OTHER
 noroziliklarga	63	NOUN,OTHER	norozilik
 kuchlanishning	63	OTHER
-navbox	63	OTHER
 oʻsmalarni	63	OTHER
 septik	63	OTHER
 mafkurasini	63	OTHER
@@ -37209,7 +37040,6 @@ tashxisli	63	OTHER
 klippers	63	OTHER
 cyber-shot	63	OTHER
 nurmi	63	OTHER
-hradi	63	OTHER
 bastelberger	63	OTHER
 blanskodan	63	OTHER
 collix	63	OTHER
@@ -37416,7 +37246,6 @@ goran	63	OTHER
 obra	63	OTHER
 bengt	63	OTHER
 schwartz	63	OTHER
-clav	63	OTHER
 corey	63	OTHER
 fristayl	63	OTHER
 tutashtiruvchi	63	OTHER
@@ -37860,7 +37689,6 @@ gʻazablantirdi	62	OTHER
 kiyadigan	62	OTHER
 donorlar	62	OTHER
 moddalarida	62	NOUN,OTHER	modda
-bestanddeelnr	62	OTHER
 kiyishlari	62	OTHER
 homiladorlikdan	62	NOUN,OTHER	homiladorlik
 raqobatli	62	OTHER
@@ -37880,7 +37708,6 @@ qasrni	62	OTHER
 chiesa	62	OTHER
 forbach	62	OTHER
 kumiri	62	OTHER
-dliche	62	OTHER
 loreto	62	OTHER
 urugʻlarini	62	OTHER
 panatinaikos	62	OTHER
@@ -37962,7 +37789,6 @@ fordning	62	OTHER
 jetour	62	OTHER
 akm	62	OTHER
 nigh	62	OTHER
-inac	62	OTHER
 xia	62	OTHER
 vna	62	OTHER
 giampaolo	62	OTHER
@@ -38088,7 +37914,6 @@ toʻldirgan	61	OTHER
 tushgach	61	OTHER
 yashasin	61	OTHER
 ordeniga	61	OTHER
-sortable	61	OTHER
 sizdan	61	OTHER
 izlagan	61	OTHER
 hisobchisi	61	OTHER
@@ -38254,7 +38079,6 @@ ahrweiler	61	OTHER
 maru	61	OTHER
 bryusseldagi	61	OTHER
 saale-orla-kreis	61	OTHER
-forl	61	OTHER
 nur-sulton	61	OTHER
 dahl	61	OTHER
 tiva	61	OTHER
@@ -38820,8 +38644,6 @@ avlodlarini	59	NOUN,OTHER	avlod
 fredrik	59	OTHER
 texnologiyalarining	59	OTHER
 geyts	59	OTHER
-imagesize	59	OTHER
-timeaxis	59	OTHER
 boʻyra	59	OTHER
 vyatka	59	OTHER
 shuayb	59	OTHER
@@ -39013,9 +38835,7 @@ ferri	59	OTHER
 demarkatsiya	59	OTHER
 oʻconnor	59	OTHER
 buyruqlarni	59	OTHER
-gabat	59	OTHER
 ota-onadan	59	OTHER
-teau-chinon	59	OTHER
 soatlarda	59	NOUN,OTHER	soat
 oʻsimtasi	59	OTHER
 tahdidlarga	59	NOUN,OTHER	tahdid
@@ -39075,7 +38895,6 @@ geyl	59	OTHER
 ishigaki	59	OTHER
 donji	59	OTHER
 maze	59	OTHER
-bajnoks	59	OTHER
 piyale	59	OTHER
 cedaw	59	OTHER
 yakkaliklar	59	OTHER
@@ -39180,7 +38999,6 @@ bosqindan	59	OTHER
 norozilikni	59	NOUN,OTHER	norozilik
 nami	59	OTHER
 sevan	59	OTHER
-plotarea	59	OTHER
 kiritilganda	59	OTHER
 vokalist	59	OTHER
 qoʻllarni	59	NOUN,OTHER	qoʻl
@@ -39368,7 +39186,6 @@ ulgurmagan	59	OTHER
 maketi	59	OTHER
 tayy	59	OTHER
 klapanlar	59	OTHER
-gica	59	OTHER
 ej	59	OTHER
 neu	59	OTHER
 neunkirchen	59	OTHER
@@ -39451,7 +39268,6 @@ eger	59	OTHER
 saimbeyli	59	OTHER
 paristech	59	OTHER
 hagia	59	OTHER
-roseng	59	OTHER
 uanl	59	OTHER
 rosenborg	59	OTHER
 mesih	59	OTHER
@@ -39461,7 +39277,6 @@ chamarajanagar	59	OTHER
 gegharkunik	59	OTHER
 suluova	59	OTHER
 jalandhardan	59	OTHER
-klju	59	OTHER
 brod-posavina	59	OTHER
 synegia	59	OTHER
 ctimene	59	OTHER
@@ -39559,7 +39374,6 @@ antitelolar	58	OTHER
 vassaliga	58	OTHER
 kamonli	58	OTHER
 rejissorlari	58	OTHER
-scalemajor	58	OTHER
 qonunlarida	58	NOUN,OTHER	qonun
 isrof	58	NOUN,OTHER
 traore	58	OTHER
@@ -39821,7 +39635,6 @@ pam	58	OTHER
 gandalf	58	OTHER
 antal	58	OTHER
 beatriz	58	OTHER
-eljezni	58	OTHER
 vites	58	OTHER
 yusufeli	58	OTHER
 yurchixin	58	OTHER
@@ -40067,7 +39880,6 @@ reaksiyalarga	57	NOUN,OTHER	reaksiya
 sif	57	OTHER
 pik	57	OTHER
 vaznining	57	NOUN,OTHER	vazn
-longrightarrow	57	OTHER
 toʻsiqlarga	57	OTHER
 nurlanishdan	57	OTHER
 zeit	57	OTHER
@@ -40075,7 +39887,6 @@ shq	57	OTHER
 jinslarni	57	OTHER
 karimda	57	OTHER
 nvidia	57	OTHER
-gridcolor	57	OTHER
 qoʻyilgani	57	OTHER	qoʻymoq
 brussel	57	OTHER
 detallarni	57	OTHER
@@ -40161,7 +39972,6 @@ pley	57	OTHER
 abituriyentlar	57	OTHER
 rj	57	OTHER
 repressiv	57	OTHER
-nster	57	OTHER
 twitch	57	OTHER
 qabrda	57	OTHER
 nashrlarini	57	OTHER
@@ -40226,7 +40036,6 @@ oʻtiradigan	57	OTHER
 oshqozonning	57	OTHER
 kostyumi	57	OTHER
 paulys	57	OTHER
-realencyclop	57	OTHER
 classischen	57	OTHER
 deir	57	OTHER
 gyunter	57	OTHER
@@ -40262,7 +40071,6 @@ al-xalifa	57	OTHER
 bondni	57	OTHER
 taekvondochilar	57	OTHER
 staalplaat	57	OTHER
-skarsg	57	OTHER
 pearce	57	OTHER
 kotayk	57	OTHER
 panamaga	57	OTHER
@@ -40598,7 +40406,6 @@ riva	56	OTHER
 panoramik	56	OTHER
 konni	56	OTHER
 grosseto	56	OTHER
-tter	56	OTHER
 albula	56	OTHER
 ustonlari	56	OTHER
 hossein	56	OTHER
@@ -40874,7 +40681,6 @@ taʼsirlanadi	55	OTHER
 masofaning	55	NOUN,OTHER	masofa
 kvadrati	55	OTHER
 baqara	55	OTHER
-dateformat	55	OTHER
 finalchisiga	55	OTHER
 alomatlarni	55	OTHER
 chetlarida	55	OTHER
@@ -40899,7 +40705,6 @@ variantda	55	OTHER
 fermionlar	55	OTHER
 paramagnit	55	OTHER
 olinish	55	OTHER	olmoq
-uparrow	55	OTHER
 ionlarining	55	OTHER
 qidiruvi	55	OTHER
 qoʻshilganligi	55	OTHER
@@ -40910,7 +40715,6 @@ tashlashda	55	OTHER
 biridagi	55	OTHER
 sir-asrorlarini	55	OTHER
 eʼtirozlar	55	NOUN,OTHER	eʼtiroz
-unsortable	55	OTHER
 kovalenko	55	OTHER
 hishomning	55	OTHER
 masjidlarni	55	NOUN,OTHER	masjid
@@ -40937,7 +40741,6 @@ singllarini	55	OTHER
 wilder	55	OTHER
 gallup	55	OTHER
 aviator	55	OTHER
-montr	55	OTHER
 izolyatsiyalangan	55	OTHER
 ogʻriqdan	55	OTHER
 qilmaslikni	55	OTHER
@@ -40961,7 +40764,6 @@ festivalini	55	OTHER
 endoplazmatik	55	OTHER
 golji	55	OTHER
 pitts	55	OTHER
-ddot	55	OTHER
 bilyard	55	OTHER
 schuster	55	OTHER
 itni	55	NOUN,OTHER	it
@@ -41013,7 +40815,6 @@ nigra	55	OTHER
 gata	55	OTHER
 patronato	55	OTHER
 calvo	55	OTHER
-osnabr	55	OTHER
 lagerdan	55	NOUN,OTHER	lager
 concejos	55	OTHER
 vogt	55	OTHER
@@ -41453,10 +41254,8 @@ as-saffoh	55	OTHER
 ichakdan	55	NOUN,OTHER	ichak
 venalar	55	OTHER
 multiterritorial	55	OTHER
-alcal	55	OTHER
 villanova	55	OTHER
 hazar	55	OTHER
-tten	55	OTHER
 kahlo	55	OTHER
 luch	55	OTHER
 c-h	55	OTHER
@@ -41505,7 +41304,6 @@ fokuslash	55	OTHER
 sahnasini	55	OTHER
 stara	55	OTHER
 mushaklarni	55	OTHER
-hlist	55	OTHER
 chuqurcha	55	OTHER
 glaukoma	55	OTHER
 nemislari	55	OTHER
@@ -41572,7 +41370,6 @@ dagmar	55	OTHER
 uilyamsga	55	OTHER
 hasina	55	OTHER
 piel	55	OTHER
-lerenga	55	OTHER
 dicle	55	OTHER
 myrmicinae	55	OTHER
 styria	55	OTHER
@@ -41873,7 +41670,6 @@ bana	54	OTHER
 wendell	54	OTHER
 baro	54	OTHER
 bernabeu	54	OTHER
-superta	54	OTHER
 spektakllarga	54	NOUN,OTHER	spektakl
 banklaridan	54	OTHER
 tishni	54	OTHER
@@ -41915,7 +41711,6 @@ mavzusidir	54	OTHER
 qondan	54	NOUN,OTHER	qon
 qon-tomir	54	OTHER
 feʼlning	54	OTHER
-guzm	54	OTHER
 mea	54	OTHER
 lʼajuntament	54	OTHER
 cabrera	54	OTHER
@@ -42005,7 +41800,6 @@ fas	54	OTHER
 yollaydi	54	OTHER
 najotkor	54	OTHER
 rhododendron	54	OTHER
-elebi	54	OTHER
 zenit-raketa	54	OTHER
 dendrobium	54	OTHER
 iaa	54	OTHER
@@ -42039,7 +41833,6 @@ jayhan	54	OTHER
 hammarby	54	OTHER
 griffioen	54	OTHER
 schmeichel	54	OTHER
-white-space	54	OTHER
 datuk	54	OTHER
 newjeans	54	OTHER
 bolvadin	54	OTHER
@@ -42123,7 +41916,6 @@ kuzatilsa	53	OTHER
 geometriyada	53	NOUN,OTHER	geometriya
 salafi	53	OTHER
 jarayonlardan	53	NOUN,OTHER	jarayon
-overset	53	OTHER
 ulusining	53	OTHER
 afsus	53	OTHER
 risolasini	53	OTHER
@@ -42356,7 +42148,6 @@ bugʻlanadi	53	OTHER
 sahnalarini	53	OTHER
 qoʻllanilayotgan	53	OTHER
 oʻyinli	53	OTHER
-guimar	53	OTHER
 twitterʼda	53	OTHER
 rka	53	OTHER
 ilmiy-metodik	53	OTHER
@@ -42501,7 +42292,6 @@ pieris	53	OTHER
 boisduval	53	OTHER
 fasoning	53	OTHER
 nsx	53	OTHER
-uhersk	53	OTHER
 thrissur	53	OTHER
 karkam	53	OTHER
 bacskiskuncounty	53	OTHER
@@ -42634,7 +42424,6 @@ farovonlikka	52	OTHER
 muallimlik	52	OTHER
 ogʻizga	52	NOUN,OTHER	ogʻiz
 merosida	52	OTHER
-xar	52	OTHER
 ufqdan	52	NOUN,OTHER	ufq
 al-qurʼon	52	OTHER
 hijratdan	52	OTHER
@@ -42736,7 +42525,6 @@ mashinist	52	OTHER
 chexoslovakiyada	52	OTHER
 frisch	52	OTHER
 ob-havoni	52	OTHER
-pusk	52	OTHER
 kundaliklari	52	OTHER
 deutsches	52	OTHER
 moh	52	OTHER
@@ -42753,7 +42541,6 @@ voyna	52	OTHER
 voyni	52	OTHER
 vakolatxonasini	52	OTHER
 natsionalnaya	52	OTHER
-nter	52	OTHER
 muse	52	OTHER
 elektrolitik	52	OTHER
 pechlarda	52	OTHER
@@ -42763,7 +42550,6 @@ zaryadni	52	OTHER
 eritmadagi	52	OTHER
 qoʻllaydigan	52	OTHER
 haydarobodda	52	OTHER
-zabur	52	OTHER
 taʼminlashdir	52	OTHER
 boʻshatilishi	52	OTHER
 qalʼalardan	52	OTHER
@@ -42800,7 +42586,6 @@ obʼyektlarning	52	OTHER
 registro	52	OTHER
 besson	52	OTHER
 puente	52	OTHER
-concepci	52	OTHER
 takrorlashga	52	OTHER
 tp	52	OTHER
 toʻmaris	52	OTHER
@@ -42858,10 +42643,8 @@ torneo	52	OTHER
 sah	52	OTHER
 ansbach	52	OTHER
 buch	52	OTHER
-tztal	52	OTHER
 alzey-worms	52	OTHER
 aril	52	OTHER
-strow	52	OTHER
 arya	52	OTHER
 medalsiz	52	OTHER
 yah	52	OTHER
@@ -42973,7 +42756,6 @@ syed	52	OTHER
 kicker	52	OTHER
 dunfermline	52	OTHER
 boe	52	OTHER
-roport	52	OTHER
 xoffenxaym	52	OTHER
 voleybolchisi	52	OTHER
 spect	52	OTHER
@@ -43188,7 +42970,6 @@ bum	51	OTHER
 zaxirasini	51	OTHER
 yomoni	51	OTHER
 qishni	51	NOUN,OTHER	qish
-grudzi	51	OTHER
 silviya	51	OTHER
 naroda	51	OTHER
 qiroati	51	OTHER
@@ -43283,7 +43064,6 @@ gapda	51	OTHER
 makedoniyaga	51	NOUN,OTHER	makedoniya
 toifasini	51	NOUN,OTHER	toifa
 jeonbuk	51	OTHER
-mapframe	51	OTHER
 tishlab	51	OTHER
 maskot	51	OTHER
 modelyer	51	OTHER
@@ -43325,10 +43105,8 @@ pines	51	OTHER
 firth	51	OTHER
 chittenden	51	OTHER
 fancy	51	OTHER
-glise	51	OTHER
 saint-jean-de-maurienne	51	OTHER
 koʻchkisi	51	OTHER
-ukurova	51	OTHER
 yoʻlakning	51	OTHER
 qamoqxonadan	51	OTHER
 modulining	51	OTHER
@@ -43404,7 +43182,6 @@ chikagoga	51	NOUN,OTHER	chikago
 kakashi	51	OTHER
 yamauchi	51	OTHER
 garet	51	OTHER
-halilhod	51	OTHER
 iain	51	OTHER
 borac	51	OTHER
 ulanishlar	51	OTHER
@@ -43425,11 +43202,9 @@ joji	51	OTHER
 kishore	51	OTHER
 voss	51	OTHER
 volid	51	OTHER
-vladim	51	OTHER
 puaro	51	OTHER
 gruner	51	OTHER
 ldp	51	OTHER
-jyv	51	OTHER
 summitpost	51	OTHER
 boydell	51	OTHER
 jakub	51	OTHER
@@ -43775,7 +43550,6 @@ kader	51	OTHER
 tiu	51	OTHER
 gagarina	51	OTHER
 takabbur	51	ADJECTIVE
-beyonc	51	OTHER
 fohishalikka	51	OTHER
 rekordlarni	51	OTHER
 rejimning	51	OTHER
@@ -44172,7 +43946,6 @@ oʻsimlikda	50	OTHER
 parchalanadigan	50	OTHER
 shir	50	OTHER
 hujayraviy	50	OTHER
-lightgrey	50	OTHER
 melon	50	OTHER
 yuborishlari	50	OTHER	yubormoq
 yorilgan	50	OTHER	yormoq
@@ -44327,7 +44100,6 @@ shaharchani	50	OTHER
 xavfidan	50	NOUN,OTHER	xavf
 thy	50	OTHER
 podshohlari	50	OTHER
-overrightarrow	50	OTHER
 ildizida	50	NOUN,OTHER	ildiz
 kechiktirishga	50	OTHER
 ekzema	50	OTHER
@@ -44428,7 +44200,6 @@ kandinsky	50	OTHER
 hochul	50	OTHER
 harrover	50	OTHER
 narsissizm	50	OTHER
-paleturquoise	50	OTHER
 plumeria	50	OTHER
 kottayam	50	OTHER
 vario-tessar	50	OTHER
@@ -44823,7 +44594,6 @@ baja	49	OTHER
 remont	49	OTHER
 arzirum	49	OTHER
 ismet	49	OTHER
-unterallg	49	OTHER
 muhojirlarining	49	OTHER
 istomin	49	OTHER
 hammurapi	49	OTHER
@@ -44966,7 +44736,6 @@ shetti	49	OTHER
 krul	49	OTHER
 feminino	49	OTHER
 uyinda	49	OTHER
-demb	49	OTHER
 yazidiylar	49	OTHER
 mewis	49	OTHER
 menchik	49	OTHER
@@ -44974,7 +44743,6 @@ sexton	49	OTHER
 sukumaran	49	OTHER
 pyh	49	OTHER
 tirunelveli	49	OTHER
-efcfff	49	OTHER
 speidel	49	OTHER
 avtopoygachilar	49	OTHER
 dryanovo	49	OTHER
@@ -45030,7 +44798,6 @@ qurol-yarogʻlar	48	OTHER
 orenburgda	48	OTHER
 havzalar	48	NOUN,OTHER	havza
 qoplanib	48	OTHER
-tarj	48	OTHER
 koʻpaytirib	48	OTHER
 internetni	48	OTHER
 evolyusiya	48	OTHER
@@ -45208,7 +44975,6 @@ mironov	48	OTHER
 mauriac	48	OTHER
 slayer	48	OTHER
 shankbone	48	OTHER
-rquez	48	OTHER
 altman	48	OTHER
 xakasiya	48	OTHER
 gru	48	OTHER
@@ -45285,7 +45051,6 @@ nevrolog	48	NOUN,OTHER
 foydalanuvchini	48	OTHER
 internazionale	48	OTHER
 hisobdagi	48	OTHER
-national-football-teams	48	OTHER
 moe	48	OTHER
 korxonani	48	NOUN,OTHER	korxona
 nazariyada	48	NOUN,OTHER	nazariya
@@ -45326,7 +45091,6 @@ isʼhoqning	48	OTHER
 yugurishi	48	OTHER	yugurmoq
 kollektorlar	48	OTHER
 konsentratsiyasiga	48	OTHER
-douard	48	OTHER
 virgo	48	OTHER
 islomchilar	48	NOUN,OTHER	islomchi
 casas	48	OTHER
@@ -45507,7 +45271,6 @@ telemarkaz	47	OTHER
 bogʻiston	47	OTHER
 aytaman	47	VERB	aytmoq
 marjonlar	47	OTHER
-kti	47	OTHER
 toshpoʻlat	47	OTHER
 botu	47	OTHER
 shunaqa	47	OTHER
@@ -46434,7 +46197,6 @@ toʻrning	46	OTHER
 tovarga	46	NOUN,OTHER	tovar
 dukkak	46	OTHER
 kartal	46	OTHER
-ztepe	46	OTHER
 acf	46	OTHER
 chetlatilganidan	46	OTHER
 taʼminlashdagi	46	OTHER
@@ -46485,7 +46247,6 @@ atmosferani	46	OTHER
 boran	46	OTHER
 allg	46	OTHER
 ebola	46	OTHER
-neburg	46	OTHER
 sinagogalar	46	OTHER
 chow	46	OTHER
 burgen	46	OTHER
@@ -46826,7 +46587,6 @@ boʻgʻozida	46	OTHER
 manilada	46	OTHER
 tuy	46	OTHER
 rodina	46	OTHER
-ngj	46	OTHER
 tangalardan	46	OTHER
 qoʻzgʻolonchilari	46	OTHER
 bosqinni	46	OTHER
@@ -46920,7 +46680,6 @@ sirtdagi	46	OTHER
 fotokimyoviy	46	OTHER
 yaltiraydi	46	OTHER
 rodiy	46	OTHER
-rli	46	OTHER
 izotermik	46	OTHER
 kasallikda	46	NOUN,OTHER	kasallik
 tenglashib	46	OTHER
@@ -47221,7 +46980,6 @@ paxtunxva	46	OTHER
 egizaklarning	46	OTHER
 shibliy	46	OTHER
 galereyaning	46	OTHER
-tekirda	46	OTHER
 yarimfinal	46	OTHER
 ustunligiga	46	OTHER
 olson	46	OTHER
@@ -47433,7 +47191,6 @@ qobulov	45	OTHER
 askarining	45	NOUN,OTHER	askar
 mamlakatdir	45	OTHER
 oʻylashdi	45	OTHER
-alignbars	45	OTHER
 gandhara	45	OTHER
 gmail	45	OTHER
 solihov	45	OTHER
@@ -47680,7 +47437,6 @@ fry	45	OTHER
 partiyasiz	45	OTHER
 azizi	45	OTHER
 moslashuvchanligi	45	OTHER
-chlo	45	OTHER
 kengaytirdilar	45	OTHER
 taʼsischilari	45	OTHER
 asoratlarga	45	OTHER
@@ -47894,7 +47650,6 @@ kgf	45	OTHER
 busch	45	OTHER
 tyananmen	45	OTHER
 aviakompaniyaga	45	OTHER
-troph	45	OTHER
 pph	45	OTHER
 goʻynuk	45	OTHER
 booz	45	OTHER
@@ -48544,7 +48299,6 @@ las-vegasda	44	OTHER
 kuh	44	OTHER
 marjasi	44	OTHER
 pug	44	OTHER
-nner	44	OTHER
 airplay	44	OTHER
 madhu	44	OTHER
 irani	44	OTHER
@@ -49073,7 +48827,6 @@ reaksiyasida	43	NOUN,OTHER	reaksiya
 kinda	43	OTHER
 tonnada	43	OTHER
 cum	43	OTHER
-kyffh	43	OTHER
 qilichni	43	NOUN,OTHER	qilich
 farqlarini	43	NOUN,OTHER	farq
 shaxsiyatning	43	NOUN,OTHER	shaxsiyat
@@ -49139,7 +48892,6 @@ zarrali	43	OTHER
 jinsidan	43	OTHER
 spektrli	43	OTHER
 gʻulja	43	OTHER
-downarrow	43	OTHER
 qozonishida	43	OTHER	qozonmoq
 jarohatlarga	43	OTHER
 integratsiyasini	43	OTHER
@@ -49198,7 +48950,6 @@ his-tuygʻularga	43	OTHER
 bfk	43	OTHER
 portfelini	43	OTHER
 forsaj	43	OTHER
-znik	43	OTHER
 vizantiyaliklarga	43	OTHER
 profissional	43	OTHER
 rihanna	43	OTHER
@@ -49207,7 +48958,6 @@ qatnovlar	43	OTHER
 chernogoriylik	43	OTHER
 witsel	43	OTHER
 brokkoli	43	OTHER
-ertu	43	OTHER
 treyler	43	OTHER
 shahrak-e	43	OTHER
 universiadaning	43	OTHER
@@ -49549,7 +49299,6 @@ ems	42	OTHER
 jasoratlari	42	OTHER
 pauza	42	OTHER
 qadriyatlarning	42	OTHER
-kovi	42	OTHER
 qizilmiya	42	OTHER
 sokrat	42	OTHER
 fikrdan	42	NOUN,OTHER	fikr
@@ -49638,7 +49387,6 @@ gernsi	42	OTHER
 sevishini	42	OTHER	sevmoq
 charmdan	42	OTHER
 dni	42	OTHER
-lvaro	42	OTHER
 ayrilib	42	OTHER
 ketganiga	42	OTHER
 isobel	42	OTHER
@@ -49730,7 +49478,6 @@ qatoridagi	42	OTHER
 taymiya	42	OTHER
 moros	42	OTHER
 markazli	42	OTHER
-ppingen	42	OTHER
 ortenaukreis	42	OTHER
 rina	42	OTHER
 ano	42	OTHER
@@ -49889,7 +49636,6 @@ salsa	42	OTHER
 ymca	42	OTHER
 carti	42	OTHER
 hallmark	42	OTHER
-ndia	42	OTHER
 tokai	42	OTHER
 candaro	42	OTHER
 gabriella	42	OTHER
@@ -50386,7 +50132,6 @@ biel	42	OTHER
 eusebio	42	OTHER
 pishirishda	42	OTHER
 jerzy	42	OTHER
-rkheim	42	OTHER
 krug	42	OTHER
 nne	42	OTHER
 diepholz	42	OTHER
@@ -51126,7 +50871,6 @@ leibnitz	41	OTHER
 otryadning	41	OTHER
 alireza	41	OTHER
 ekspozitsiyalar	41	OTHER
-quez	41	OTHER
 ryu	41	OTHER
 yotqizib	41	OTHER
 himoyachini	41	OTHER
@@ -51363,7 +51107,6 @@ jorhat	41	OTHER
 al-huff	41	OTHER
 borsod-abauj-zemplen	41	OTHER
 enkaya	41	OTHER
-jezd	41	OTHER
 chevrolat	41	OTHER
 rchynov	41	OTHER
 mardavij	41	OTHER
@@ -51769,8 +51512,6 @@ hajj	40	OTHER
 doimiydir	40	OTHER
 vitse-chempion	40	OTHER
 etilganiga	40	OTHER
-ehirspor	40	OTHER
-ankarag	40	OTHER
 paradigma	40	OTHER
 savodxonlikni	40	OTHER
 yevropeoid	40	OTHER
@@ -52614,7 +52355,6 @@ elchixonaga	39	OTHER
 chiqmasdan	39	VERB	chiqmoq
 oluvchining	39	OTHER
 bernie	39	OTHER
-rinc	39	OTHER
 penya	39	OTHER
 ales	39	OTHER
 sag	39	OTHER
@@ -52626,7 +52366,6 @@ donau-ries	39	OTHER
 reaktivlik	39	OTHER
 halqani	39	OTHER
 meklenburg	39	OTHER
-wolfenb	39	OTHER
 foydalanganlik	39	OTHER
 morte	39	OTHER
 turnirlarning	39	OTHER
@@ -52944,7 +52683,6 @@ tabaqalanish	38	OTHER
 knyazliklar	38	OTHER
 oʻtganligini	38	OTHER
 bironbir	38	OTHER
-zmir	38	OTHER
 hyuston	38	OTHER
 dengizkoʻl	38	OTHER
 kabelli	38	OTHER
@@ -53425,7 +53163,6 @@ ogliastra	38	OTHER
 laboratoriyaga	38	OTHER
 oyoq-qoʻl	38	OTHER
 xalat	38	NOUN,OTHER
-nserndorf	38	OTHER
 salohiddinning	38	OTHER
 hartberg	38	OTHER
 barglariga	38	OTHER
@@ -53526,7 +53263,6 @@ ydagi	38	OTHER
 tanzaniyadagi	38	OTHER
 inventar	38	OTHER
 vulqonning	38	NOUN,OTHER	vulqon
-liyev	38	OTHER
 kamini	38	OTHER
 trombotsitopeniya	38	OTHER
 ivishi	38	OTHER
@@ -53660,7 +53396,6 @@ townda	38	OTHER
 jarabulus	38	OTHER
 uimbldonning	38	OTHER
 redknapp	38	OTHER
-rdova	38	OTHER
 sheela	38	OTHER
 benteke	38	OTHER
 caricom	38	OTHER
@@ -54171,7 +53906,6 @@ xalifalarining	38	OTHER
 mensheviklar	38	OTHER
 buti	38	OTHER
 zer	38	OTHER
-lubna	38	OTHER
 havolasi	38	OTHER
 al-islom	38	OTHER
 hovuzning	38	NOUN,OTHER	hovuz
@@ -54187,13 +53921,11 @@ wilbur	38	OTHER
 teshaboyev	38	OTHER
 parra	38	OTHER
 cfr	38	OTHER
-ssing	38	OTHER
 schwaben	38	OTHER
 aschaffenburg	38	OTHER
 zwickau	38	OTHER
 welle	38	OTHER
 rhein	38	OTHER
-rrach	38	OTHER
 ligandlari	38	OTHER
 schwarz	38	OTHER
 ksi	38	OTHER
@@ -54387,7 +54119,6 @@ sent-jozef	38	OTHER
 nadh	38	OTHER
 mattia	38	OTHER
 aap	38	OTHER
-rkan	38	OTHER
 chantal	38	OTHER
 mashhurligining	38	OTHER
 nahin	38	OTHER
@@ -54424,7 +54155,6 @@ pashtuniston	38	OTHER
 xdrive	38	OTHER
 qalʼeh-ye	38	OTHER
 hanak	38	OTHER
-ntico	38	OTHER
 h-e	38	OTHER
 gulkina	38	OTHER
 glebova	38	OTHER
@@ -55015,7 +54745,6 @@ choyga	37	NOUN,OTHER	choy
 kemin	37	OTHER
 jamoatning	37	NOUN,OTHER	jamoat
 glukoza	37	OTHER
-beyo	37	OTHER
 oʻylamagan	37	VERB	oʻylamoq
 etmasdan	37	OTHER
 veit	37	OTHER
@@ -55047,7 +54776,6 @@ trans-kaspiy	37	OTHER
 presslab	37	OTHER
 galareya	37	OTHER
 mistelbach	37	OTHER
-ostallg	37	OTHER
 schlo	37	OTHER
 schwarzwald	37	OTHER
 imonlilar	37	OTHER
@@ -55342,7 +55070,6 @@ vergeer	37	OTHER
 herediano	37	OTHER
 petronella	37	OTHER
 alejandra	37	OTHER
-nguez	37	OTHER
 art-terapiya	37	OTHER
 huskies	37	OTHER
 paranadagi	37	OTHER
@@ -55694,7 +55421,6 @@ urugvaydagi	36	OTHER
 belgilarida	36	OTHER
 durdonalaridan	36	OTHER
 sarkar	36	OTHER
-nni	36	OTHER
 yeyishadi	36	OTHER
 doiraga	36	NOUN,OTHER	doira
 nariman	36	OTHER
@@ -55981,7 +55707,6 @@ millatchilikning	36	OTHER
 arenaning	36	OTHER
 konstantinovskiy	36	OTHER
 bogʻchasiga	36	OTHER
-lten-land	36	OTHER
 diyori	36	OTHER
 lugʻatga	36	NOUN,OTHER	lugʻat
 frazeologik	36	OTHER
@@ -56012,7 +55737,6 @@ harmon	36	OTHER
 spokane	36	OTHER
 nisbatni	36	OTHER
 communis	36	OTHER
-saint-r	36	OTHER
 olmoshi	36	OTHER
 nce	36	OTHER
 havilland	36	OTHER
@@ -56150,14 +55874,12 @@ pontianak	36	OTHER
 senday	36	OTHER
 tezlashuv	36	OTHER
 petrenko	36	OTHER
-nch	36	OTHER
 devisning	36	OTHER
 yoʻnaltirilmagan	36	OTHER
 stepanakert	36	OTHER
 shtabning	36	OTHER
 villani	36	OTHER
 chiller	36	OTHER
-rton	36	OTHER
 eʼtirozlariga	36	NOUN,OTHER	eʼtiroz
 nosozligi	36	OTHER
 miyokard	36	OTHER
@@ -56174,7 +55896,6 @@ paradoksal	36	OTHER
 kavor	36	OTHER
 chernivtsi	36	OTHER
 sohn	36	OTHER
-bibcode	36	OTHER
 horvath	36	OTHER
 doljin	36	OTHER
 akimov	36	OTHER
@@ -56269,7 +55990,6 @@ meningioma	36	OTHER
 zulte	36	OTHER
 five-seven	36	OTHER
 finalchilariga	36	OTHER
-rold	36	OTHER
 tuzun	36	OTHER
 somdev	36	OTHER
 ainge	36	OTHER
@@ -56861,7 +56581,6 @@ schulz	35	OTHER
 oʻylardi	35	OTHER
 daqiqasiga	35	NOUN,OTHER	daqiqa
 roshid	35	OTHER
-xel	35	OTHER
 erishmoqchi	35	OTHER
 diplomlar	35	OTHER
 yild	35	OTHER
@@ -56906,8 +56625,6 @@ qiyom	35	OTHER
 breisgau-hochschwarzwald	35	OTHER
 oberbayern	35	OTHER
 main-spessart	35	OTHER
-nigsberg	35	OTHER
-chsische	35	OTHER
 schweiz	35	OTHER
 hardt	35	OTHER
 oder-spree	35	OTHER
@@ -56933,8 +56650,6 @@ ela	35	OTHER
 tolaning	35	OTHER
 jilgʻa	35	OTHER
 mattersburg	35	OTHER
-hlkreis	35	OTHER
-kitzb	35	OTHER
 plazmada	35	OTHER
 nikolayevka	35	OTHER
 surselva	35	OTHER
@@ -57273,7 +56988,6 @@ podarcis	35	OTHER
 kilij	35	OTHER
 xeybar	35	OTHER
 alptakin	35	OTHER
-hodon	35	OTHER
 euphyia	35	OTHER
 psychidae	35	OTHER
 ʼfattyʼ	35	OTHER
@@ -57388,7 +57102,6 @@ bezaklardan	34	OTHER
 birliklarga	34	OTHER
 himoyalanishi	34	OTHER
 direktorlik	34	OTHER
-phane	34	OTHER
 yozaman	34	VERB	yozmoq
 muharrirligida	34	OTHER
 maxime	34	OTHER
@@ -57769,7 +57482,6 @@ utopia	34	OTHER
 quyidagini	34	OTHER
 likiya	34	OTHER
 gym	34	OTHER
-biblioth	34	OTHER
 shtatlararo	34	OTHER
 tahdidli	34	OTHER
 zaiflashuvi	34	OTHER
@@ -57828,7 +57540,6 @@ nevroz	34	OTHER
 oʻtqazgan	34	OTHER
 kataloniyalik	34	OTHER
 oʻgʻuzlarning	34	OTHER
-lerbirli	34	OTHER
 sibel	34	OTHER
 mamma	34	OTHER
 muftiylari	34	OTHER
@@ -57912,7 +57623,6 @@ ataturk	34	OTHER
 muerte	34	OTHER
 axaltaka	34	OTHER
 hande	34	OTHER
-nzburg	34	OTHER
 kirchdorf	34	OTHER
 uckermark	34	OTHER
 fedex	34	OTHER
@@ -58217,7 +57927,6 @@ ayiqlarni	34	NOUN,OTHER	ayiq
 roversda	34	OTHER
 zerde	34	OTHER
 bago	34	OTHER
-ablik	34	OTHER
 haller	34	OTHER
 popp	34	OTHER
 honzoda	34	OTHER
@@ -58900,7 +58609,6 @@ koʻrsatuvda	34	OTHER
 raqamning	34	NOUN,OTHER	raqam
 excmo	34	OTHER
 comunidad	34	OTHER
-rbara	34	OTHER
 soboridagi	34	OTHER
 mui	34	OTHER
 fim	34	OTHER
@@ -58953,7 +58661,6 @@ burrell	34	OTHER
 hollins	34	OTHER
 compagnie	34	OTHER
 podalari	34	OTHER
-auvergne-rh	34	OTHER
 mangasi	34	OTHER
 hawker	34	OTHER
 tully	34	OTHER
@@ -59245,7 +58952,6 @@ vallecano	34	OTHER
 bouchout	34	OTHER
 alajuelense	34	OTHER
 lanzini	34	OTHER
-nordsj	34	OTHER
 aqsuat	34	OTHER
 darreh-ye	34	OTHER
 kavaj	34	OTHER
@@ -59263,7 +58969,6 @@ ypg	34	OTHER
 sakkari	34	OTHER
 tirannozavr	34	OTHER
 bolnisi	34	OTHER
-spaji	34	OTHER
 gulkosachabarglari	34	OTHER
 sessue	34	OTHER
 ibe	34	OTHER
@@ -59344,7 +59049,6 @@ foniy	33	ADJECTIVE
 abdulazim	33	OTHER
 meli	33	OTHER
 elyor	33	OTHER
-namak	33	OTHER
 attraksionlar	33	OTHER
 yopilishidan	33	OTHER
 yashnagan	33	OTHER
@@ -59461,7 +59165,6 @@ bourne	33	OTHER
 novell	33	OTHER
 oʻtishining	33	OTHER
 allergen	33	OTHER
-scaleminor	33	OTHER
 aldi	33	OTHER
 gitarist	33	OTHER
 folklorda	33	OTHER
@@ -59652,7 +59355,6 @@ metallmaslar	33	OTHER
 yogʻlarni	33	NOUN,OTHER	yogʻ
 helios	33	OTHER
 boʻgʻozidan	33	OTHER
-rgensen	33	OTHER
 voronina	33	OTHER
 bajarishini	33	OTHER	bajarmoq
 vaxtang	33	OTHER
@@ -60227,7 +59929,6 @@ shtayner	33	OTHER
 shevket	33	OTHER
 amba	33	OTHER
 ncis	33	OTHER
-ibr	33	OTHER
 avtorizatsiya	33	OTHER
 meera	33	OTHER
 annika	33	OTHER
@@ -60276,7 +59977,6 @@ owid	33	OTHER
 avinash	33	OTHER
 busquets	33	OTHER
 ferre	33	OTHER
-ferencv	33	OTHER
 klassikasida	33	OTHER
 ledbetter	33	OTHER
 abela	33	OTHER
@@ -60301,7 +60001,6 @@ rubra	33	OTHER
 donchich	33	OTHER
 leominster	33	OTHER
 adamek	33	OTHER
-algiris	33	OTHER
 dischinger	33	OTHER
 malappuram	33	OTHER
 dlussky	33	OTHER
@@ -60818,7 +60517,6 @@ tashlaydilar	32	OTHER
 murabbiyning	32	NOUN,OTHER	murabbiy
 rivoyatlardan	32	OTHER
 bildirganlar	32	OTHER
-ncia	32	OTHER
 vim	32	OTHER
 nate	32	OTHER
 nottingemda	32	OTHER
@@ -60837,7 +60535,6 @@ terapevti	32	OTHER
 jarohatga	32	OTHER
 ufar	32	OTHER
 pasayishda	32	OTHER
-akir	32	OTHER
 kuylashadi	32	OTHER
 gʻavvos	32	OTHER
 schwab	32	OTHER
@@ -61360,7 +61057,6 @@ baroat	32	OTHER
 kleinning	32	OTHER
 eppo	32	OTHER
 sent-luisda	32	OTHER
-ssy	32	OTHER
 dfb-pokalning	32	OTHER
 dyp	32	OTHER
 bahu	32	OTHER
@@ -61991,7 +61687,6 @@ katalina	31	OTHER
 ayvonda	31	OTHER
 yoritgichlar	31	OTHER
 kortni	31	OTHER
-rla	31	OTHER
 qoʻshigʻidagi	31	OTHER
 tugunli	31	OTHER
 kapitalidagi	31	OTHER
@@ -62084,17 +61779,14 @@ furth	31	OTHER
 lindau	31	OTHER
 aisch	31	OTHER
 waldnaab	31	OTHER
-rnberger	31	OTHER
 shikastlaydi	31	OTHER
 nei	31	OTHER
-blingen	31	OTHER
 sigmaringen	31	OTHER
 juftlashgan	31	OTHER
 tarasova	31	OTHER
 setlarda	31	OTHER
 jinoyat-protsessual	31	OTHER
 fata	31	OTHER
-rner	31	OTHER
 keila	31	OTHER
 altes	31	OTHER
 cadore	31	OTHER
@@ -62382,7 +62074,6 @@ tikva	31	OTHER
 gvardiyaning	31	OTHER
 derbyshire	31	OTHER
 nicolae	31	OTHER
-general-mayorlar	31	OTHER
 ndar	31	OTHER
 debrecen	31	OTHER
 radionuklidlar	31	OTHER
@@ -62509,7 +62200,6 @@ kokkola	31	OTHER
 leroux	31	OTHER
 marati	31	OTHER
 botschaft	31	OTHER
-basketball-reference	31	OTHER
 metalurh	31	OTHER
 doppelmayr	31	OTHER
 ilves	31	OTHER
@@ -62536,7 +62226,6 @@ olimpiadachi	31	OTHER
 teuta	31	OTHER
 chemp	31	OTHER
 gueye	31	OTHER
-radwa	31	OTHER
 mogensen	31	OTHER
 necaxa	31	OTHER
 matsubara	31	OTHER
@@ -63020,7 +62709,6 @@ tini	30	OTHER
 repressiyaga	30	OTHER
 gelfand	30	OTHER
 prinsiplariga	30	OTHER
-darkgrey	30	OTHER
 oʻtaydigan	30	OTHER
 imomiy	30	OTHER
 nikkolo	30	OTHER
@@ -63233,7 +62921,6 @@ muʼtamid	30	OTHER
 robinsonning	30	OTHER
 salih	30	OTHER
 butparastlar	30	OTHER
-dervi	30	OTHER
 xachaturov	30	OTHER
 kinana	30	OTHER
 seds	30	OTHER
@@ -63252,7 +62939,6 @@ argentinos	30	OTHER
 seu	30	OTHER
 gigante	30	OTHER
 choyshablar	30	OTHER
-eichst	30	OTHER
 coburg	30	OTHER
 straubing-bogen	30	OTHER
 ene	30	OTHER
@@ -63274,7 +62960,6 @@ oberwart	30	OTHER
 grieskirchen	30	OTHER
 pongau	30	OTHER
 salzburg-umgebung	30	OTHER
-dling	30	OTHER
 rsa	30	OTHER
 qamishlar	30	OTHER
 janaoʻzen	30	OTHER
@@ -63429,7 +63114,6 @@ saqlovchisi	30	OTHER
 petros	30	OTHER
 gʻildirakning	30	OTHER
 koʻrayotganda	30	OTHER
-taland	30	OTHER
 yiriklaridan	30	OTHER
 durbin	30	NOUN,OTHER
 litvani	30	OTHER
@@ -63564,7 +63248,6 @@ unilever	30	OTHER
 setlik	30	OTHER
 naughty	30	OTHER
 musescore	30	OTHER
-ndido	30	OTHER
 hjk	30	OTHER
 paccar	30	OTHER
 nadal	30	OTHER
@@ -63646,7 +63329,6 @@ hin	30	OTHER
 nishida	30	OTHER
 averyanov	30	OTHER
 chichek	30	OTHER
-zdemir	30	OTHER
 oktaedral	30	OTHER
 xezer	30	OTHER
 manxettenda	30	OTHER
@@ -63722,7 +63404,6 @@ raptorsga	30	OTHER
 mima	30	OTHER
 saʼlaba	30	OTHER
 reichenbachii	30	OTHER
-karvin	30	OTHER
 shibayama	30	OTHER
 jagiellonia	30	OTHER
 clift	30	OTHER
@@ -64199,7 +63880,6 @@ monrealga	30	OTHER
 bernxard	30	OTHER
 alijonov	30	PROPER_NOUN
 wtc	30	OTHER
-bigl	30	OTHER
 xabib	30	OTHER
 venani	30	OTHER
 oqlaydi	30	OTHER
@@ -64392,7 +64072,6 @@ quinlan	30	OTHER
 strasberg	30	OTHER
 uziga	30	OTHER
 mujassamotida	30	OTHER
-ttir	30	OTHER
 qoʻshiqchiga	30	OTHER
 oʻzgartirgandan	30	OTHER
 veb-brauzer	30	OTHER
@@ -64405,7 +64084,6 @@ glan	30	OTHER
 konstantalar	30	OTHER
 mutatsiyalarning	30	OTHER
 qisqartmasidan	30	OTHER
-ngen	30	OTHER
 sexy	30	OTHER
 al-mu	30	OTHER
 muddatlarini	30	NOUN,OTHER	muddat
@@ -64453,7 +64131,6 @@ bezatib	30	OTHER
 montella	30	OTHER
 haramidagi	30	OTHER
 toshining	30	NOUN,OTHER	tosh
-sident	30	OTHER
 gav	30	OTHER
 syujetiga	30	OTHER
 bitadi	30	OTHER
@@ -64571,7 +64248,6 @@ schwandorf	30	OTHER
 schweinfurt	30	OTHER
 nordsachsen	30	OTHER
 belning	30	NOUN,OTHER	bel
-nitz	30	OTHER
 dinozavrlarning	30	OTHER
 waldshut	30	OTHER
 berlindan	30	OTHER
@@ -64610,7 +64286,6 @@ willisau	30	OTHER
 qayiqning	30	OTHER
 reyslariga	30	OTHER
 stadiondir	30	OTHER
-honv	30	OTHER
 fh	30	OTHER
 vilka	30	OTHER
 oʻrmalab	30	OTHER
@@ -65003,8 +64678,6 @@ bonanno	30	OTHER
 geforce	30	OTHER
 leonel	30	OTHER
 julin	30	OTHER
-alav	30	OTHER
-rnik	30	OTHER
 mihail	30	OTHER
 makaodagi	30	OTHER
 moray	30	OTHER
@@ -65081,7 +64754,6 @@ bassermann	30	OTHER
 martakert	30	OTHER
 wolanin	30	OTHER
 langtang	30	OTHER
-rightleftharpoons	30	OTHER
 banglapedia	30	OTHER
 borjan	30	OTHER
 sciaphila	30	OTHER
@@ -65667,7 +65339,6 @@ oʻttizga	29	OTHER
 tuzlarining	29	OTHER
 donlari	29	OTHER
 moʻyqalam	29	OTHER
-ystok	29	OTHER
 shundagina	29	OTHER
 ixtirochilari	29	OTHER
 boʻyoklar	29	OTHER
@@ -66072,7 +65743,6 @@ konferensiyaga	29	OTHER
 oʻzingizga	29	OTHER
 bonita	29	OTHER
 xarakterni	29	OTHER
-rnu	29	OTHER
 instinkt	29	OTHER
 monastiridagi	29	OTHER
 paoli	29	OTHER
@@ -66178,10 +65848,8 @@ abxaziyada	29	OTHER
 shud	29	OTHER
 bargsimon	29	OTHER
 madridliklar	29	OTHER
-quipe	29	OTHER
 maydonchalarini	29	OTHER
 kanizaklaridan	29	OTHER
-font-weight	29	OTHER
 qoʻlgan	29	OTHER
 qoʻllab-quvvatlamoqda	29	OTHER
 ruhlantiruvchi	29	OTHER
@@ -66253,7 +65921,6 @@ qilganlaridan	29	OTHER
 mussonlar	29	OTHER
 yutishiga	29	OTHER
 daya	29	OTHER
-sser	29	OTHER
 weilheim-schongau	29	OTHER
 dachau	29	OTHER
 himoyachining	29	OTHER
@@ -66278,7 +65945,6 @@ medea	29	OTHER
 minimalist	29	OTHER
 abdol	29	OTHER
 tekshiruvlardan	29	OTHER
-rding	29	OTHER
 thaya	29	OTHER
 oltinchisi	29	OTHER
 qandi	29	NOUN,OTHER	qand
@@ -66329,7 +65995,6 @@ celje	29	OTHER
 voronezh	29	OTHER
 iya	29	OTHER
 munitsipalitetdagi	29	OTHER
-thory	29	OTHER
 buss	29	OTHER
 kuchlaridagi	29	OTHER
 somuncu	29	OTHER
@@ -66643,7 +66308,6 @@ badshah	29	OTHER
 sulhni	29	OTHER
 ettore	29	OTHER
 wuhu	29	OTHER
-fishbase	29	OTHER
 sufrajist	29	OTHER
 tvning	29	OTHER
 klaustrofobiya	29	OTHER
@@ -66714,7 +66378,6 @@ yakitori	29	OTHER
 olegovna	29	OTHER
 therese	29	OTHER
 oreste	29	OTHER
-externaldata	29	OTHER
 janina	29	OTHER
 cfda	29	OTHER
 staffordshire	29	OTHER
@@ -67623,7 +67286,6 @@ templar	28	OTHER
 lum	28	OTHER
 voynu	28	OTHER
 cori	28	OTHER
-nther	28	OTHER
 delphine	28	OTHER
 guano	28	OTHER
 subʼyektlar	28	NOUN,OTHER	subʼyekt
@@ -67631,7 +67293,6 @@ boksni	28	OTHER
 klimov	28	OTHER
 muratov	28	OTHER
 busher	28	OTHER
-lker	28	OTHER
 burchni	28	OTHER
 pirofosfat	28	OTHER
 yetishmasa	28	OTHER
@@ -67932,7 +67593,6 @@ safir	28	OTHER
 kabirdagi	28	OTHER
 mundial	28	OTHER
 montiel	28	OTHER
-alag	28	OTHER
 ulla	28	OTHER
 artes	28	OTHER
 rollo	28	OTHER
@@ -67946,7 +67606,6 @@ luven	28	OTHER
 qalamchasidan	28	OTHER
 hausen	28	OTHER
 soʻqmoq	28	OTHER
-n-grabfeld	28	OTHER
 dorf	28	OTHER
 hohenzollern	28	OTHER
 erzgebirge	28	OTHER
@@ -68435,7 +68094,6 @@ raonic	28	OTHER
 lʼenfant	28	OTHER
 kitchee	28	OTHER
 safa	28	OTHER
-lland	28	OTHER
 sogndal	28	OTHER
 shaxmatdan	28	NOUN,OTHER	shaxmat
 baldivis	28	OTHER
@@ -68465,7 +68123,6 @@ popescu	28	OTHER
 qoʻrboshilik	28	OTHER
 xolmenkollen	28	OTHER
 yachiyo	28	OTHER
-ffffbf	28	OTHER
 kangri	28	OTHER
 rzr	28	OTHER
 prosopagnoziya	28	OTHER
@@ -69556,7 +69213,6 @@ yigʻa	27	OTHER
 cms	27	OTHER
 basir	27	OTHER
 qidiruvlar	27	OTHER
-bardata	27	OTHER
 vertigo	27	OTHER
 futbolkasida	27	OTHER
 plano	27	OTHER
@@ -69802,7 +69458,6 @@ dostonidagi	27	OTHER
 kislovodsk	27	OTHER
 muhtor	27	OTHER
 nosta	27	OTHER
-ankaya	27	OTHER
 denizlispor	27	OTHER
 shohida	27	OTHER
 qisqaligi	27	OTHER
@@ -69847,7 +69502,6 @@ busto	27	OTHER
 spektakldagi	27	OTHER
 esta	27	OTHER
 qoʻgʻa	27	OTHER
-tting	27	OTHER
 neukirchen	27	OTHER
 windsheim	27	OTHER
 herrmann	27	OTHER
@@ -70048,7 +69702,6 @@ kava	27	OTHER
 diafragmaning	27	OTHER
 neyropatiya	27	OTHER
 fuqarolik-huquqiy	27	OTHER
-bigr	27	OTHER
 albit	27	OTHER
 minas-jerais	27	OTHER
 dendrit	27	OTHER
@@ -70256,7 +69909,6 @@ muto	27	OTHER
 bobruisk	27	OTHER
 gʻassoniylar	27	OTHER
 mugam	27	OTHER
-biggl	27	OTHER
 jovidning	27	OTHER
 konventsiyalar	27	OTHER
 yalchin	27	OTHER
@@ -70282,7 +69934,6 @@ tac	27	OTHER
 vedat	27	OTHER
 uhdtv	27	OTHER
 laleh	27	OTHER
-milinkovi	27	OTHER
 shtaynmayer	27	OTHER
 oshxonalarining	27	OTHER
 mooy	27	OTHER
@@ -70498,7 +70149,6 @@ chigasaki	27	OTHER
 mooka	27	OTHER
 pan-pan	27	OTHER
 noorda	27	OTHER
-dezs	27	OTHER
 meymeh	27	OTHER
 blansko	27	OTHER
 forthing	27	OTHER
@@ -71665,7 +71315,6 @@ torta	26	VERB	tortmoq
 vokallar	26	OTHER
 flashback	26	OTHER
 ayblar	26	OTHER
-chessgames	26	OTHER
 savollardan	26	NOUN,OTHER	savol
 birinchilikdagi	26	OTHER
 divis	26	OTHER
@@ -72002,7 +71651,6 @@ fus	26	OTHER
 minishni	26	OTHER
 poco	26	OTHER
 kissingen	26	OTHER
-anov	26	OTHER
 shagadam	26	OTHER
 lach	26	OTHER
 rottal-inn	26	OTHER
@@ -72083,7 +71731,6 @@ aeroportlarida	26	OTHER
 aviakompaniyani	26	OTHER
 konvertori	26	OTHER
 arteta	26	OTHER
-lesparre-m	26	OTHER
 oktavadagi	26	OTHER
 qiyshaygan	26	OTHER
 elitalari	26	OTHER
@@ -72262,7 +71909,6 @@ qobiqlar	26	OTHER
 vintsimon	26	OTHER
 wilsonning	26	OTHER
 sinklinal	26	OTHER
-mirz	26	OTHER
 niyy	26	OTHER
 geologiyaning	26	OTHER
 ibodatxonalarini	26	OTHER
@@ -72363,7 +72009,6 @@ wawel	26	OTHER
 zavqlangan	26	OTHER
 maqtash	26	OTHER
 immaculata	26	OTHER
-zard	26	OTHER
 spartalik	26	OTHER
 tasmasini	26	OTHER
 mcdougall	26	OTHER
@@ -72473,7 +72118,6 @@ journ	26	OTHER
 tushirgani	26	OTHER
 qaydnomasidan	26	OTHER
 leung	26	OTHER
-dgar	26	OTHER
 klipiga	26	OTHER
 atamadan	26	NOUN,OTHER	atama
 alparslan	26	OTHER
@@ -72674,7 +72318,6 @@ abdushams	26	OTHER
 arctostaphylos	26	OTHER
 foulkes	26	OTHER
 hepworth	26	OTHER
-arnautovi	26	OTHER
 fej	26	OTHER
 yatomi	26	OTHER
 isumi	26	OTHER
@@ -72702,7 +72345,6 @@ pibimpap	26	OTHER
 matlaʼsini	26	OTHER
 va-t-taʼd	26	OTHER
 al-kirmoniy	26	OTHER
-therav	26	OTHER
 raahe	26	OTHER
 simmineh	26	OTHER
 arxaradan	26	OTHER
@@ -73416,7 +73058,6 @@ hippi	26	OTHER
 kechirganini	26	OTHER	kechirmoq
 stalincha	26	OTHER
 shaxsiyatni	26	NOUN,OTHER	shaxsiyat
-ngeles	26	OTHER
 raffaello	26	OTHER
 atrofdagilarga	26	OTHER
 modellashtirishga	26	OTHER
@@ -73533,7 +73174,6 @@ coming-of-age	26	OTHER
 chartga	26	OTHER
 yurishlarining	26	OTHER
 kechiriladi	26	OTHER	kechirmoq
-rgio	26	OTHER
 vosxod	26	OTHER
 superjet	26	OTHER
 taylorning	26	OTHER
@@ -74005,7 +73645,6 @@ neytropeniya	26	OTHER
 rakahanga	26	OTHER
 jarrohlikning	26	OTHER
 tabiiylashtirilgan	26	OTHER
-rbe	26	OTHER
 immigratsiyaga	26	OTHER
 lx	26	OTHER
 adolphe	26	OTHER
@@ -74027,7 +73666,6 @@ sechin	26	OTHER
 emf	26	OTHER
 lq	26	OTHER
 qurilganida	26	OTHER
-erif	26	OTHER
 yashagach	26	OTHER
 bonet	26	OTHER
 pala	26	OTHER
@@ -74064,7 +73702,6 @@ urbanizatsiyalashgan	26	OTHER
 tayinlangunga	26	OTHER
 buriram	26	OTHER
 koʻrayotganini	26	OTHER
-beltr	26	OTHER
 kurmet	26	OTHER
 kimiko	26	OTHER
 alcides	26	OTHER
@@ -74085,7 +73722,6 @@ k-liga	26	OTHER
 ttc	26	OTHER
 bankrotlikdan	26	OTHER
 mar-a-lago	26	OTHER
-linegrey	26	OTHER
 asb	26	OTHER
 nawa	26	OTHER
 smolarek	26	OTHER
@@ -74109,7 +73745,6 @@ ilbo	26	OTHER
 kartinasida	26	NOUN,OTHER	kartina
 ewen	26	OTHER
 kirkpatrick	26	OTHER
-nsson	26	OTHER
 muzyurak	26	OTHER
 sridevi	26	OTHER
 lilʼ	26	OTHER
@@ -74237,7 +73872,6 @@ upi	26	OTHER
 fedorovnaning	26	OTHER
 videoton	26	OTHER
 assuniya	26	OTHER
-taish	26	OTHER
 soldatova	26	OTHER
 diliff	26	OTHER
 karleton	26	OTHER
@@ -74255,14 +73889,12 @@ sinatraning	26	OTHER
 garam	26	OTHER
 baysal	26	OTHER
 datoʻ	26	OTHER
-lyi	26	OTHER
 skechers	26	OTHER
 pro-ligasining	26	OTHER
 donsga	26	OTHER
 yeon	26	OTHER
 texasgacha	26	OTHER
 nastase	26	OTHER
-lvez	26	OTHER
 gasperini	26	OTHER
 jetix	26	OTHER
 speedwayda	26	OTHER
@@ -74328,7 +73960,6 @@ geovana	26	OTHER
 wiskus	26	OTHER
 miʼ	26	OTHER
 nʼjie	26	OTHER
-lique	26	OTHER
 maruja	26	OTHER
 cieszyn	26	OTHER
 maldon	26	OTHER
@@ -74354,7 +73985,6 @@ gazin	26	OTHER
 qosmiy	26	OTHER
 shuʼayb	26	OTHER
 dukoniy	26	OTHER
-nky	26	OTHER
 bankura	26	OTHER
 vco	26	OTHER
 nomozxonlar	26	OTHER
@@ -74380,7 +74010,6 @@ masculinity	26	OTHER
 pomasia	26	OTHER
 darfeuil	26	OTHER
 hapsiferinae	26	OTHER
-zelmerl	26	OTHER
 pseudotolida	26	OTHER
 neocurtimorda	26	OTHER
 antwiki	26	OTHER
@@ -79181,7 +78810,6 @@ oʻyingacha	25	OTHER
 mehmonxonadan	25	NOUN,OTHER	mehmonxona
 malyorka	25	OTHER
 duod	25	OTHER
-bernab	25	OTHER
 yevrokubok	25	OTHER
 unvonlardan	25	NOUN,OTHER	unvon
 aksiyaning	25	OTHER
@@ -79233,7 +78861,6 @@ yuryevna	25	OTHER
 qilma	25	OTHER
 ayyosh	25	OTHER
 mashhadlik	25	OTHER
-nfeld	25	OTHER
 odamiga	25	NOUN,OTHER	odam
 toʻlamaslik	25	OTHER
 masihga	25	OTHER
@@ -79264,7 +78891,6 @@ zaro	25	OTHER
 halokatda	25	OTHER
 nakhon	25	OTHER
 aat	25	OTHER
-oberallg	25	OTHER
 steinfeld	25	OTHER
 enzkreis	25	OTHER
 neckar	25	OTHER
@@ -79584,7 +79210,6 @@ lef	25	OTHER
 impulsga	25	OTHER
 rochechouart	25	OTHER
 gazetalariga	25	OTHER
-neuch	25	OTHER
 tiananmen	25	OTHER
 dhoom	25	OTHER
 noibligiga	25	OTHER
@@ -79829,7 +79454,6 @@ tammy	25	OTHER
 bengalning	25	OTHER
 georgening	25	OTHER
 ambrolauri	25	OTHER
-oplus	25	OTHER
 oktabrya	25	OTHER
 albertadagi	25	OTHER
 zba	25	OTHER
@@ -81281,7 +80905,6 @@ tiqilgan	24	OTHER
 fargʻonacha	24	OTHER
 qozonni	24	OTHER
 reynning	24	OTHER
-saarbr	24	OTHER
 arutyunov	24	OTHER
 tayyorman	24	OTHER
 qarshisiga	24	OTHER
@@ -82392,7 +82015,6 @@ valhalla	24	OTHER
 khatlon	24	OTHER
 daenerys	24	OTHER
 amaliyotlarning	24	OTHER
-plainrowheaders	24	OTHER
 stefanie	24	OTHER
 ptah	24	OTHER
 weibo	24	OTHER
@@ -82519,7 +82141,6 @@ rcaf	24	OTHER
 fosett	24	OTHER
 austral	24	OTHER
 fotonika	24	OTHER
-jpest	24	OTHER
 salogor	24	OTHER
 pufagidagi	24	OTHER
 abdon	24	OTHER
@@ -82588,7 +82209,6 @@ dambldor	24	OTHER
 aarons	24	OTHER
 mclaglen	24	OTHER
 cowdenbeath	24	OTHER
-nderjyske	24	OTHER
 hmox	24	OTHER
 kulakov	24	OTHER
 iguania	24	OTHER
@@ -82597,7 +82217,6 @@ christiening	24	OTHER
 dogra	24	OTHER
 fitzmaurice	24	OTHER
 hsieh	24	OTHER
-rstea	24	OTHER
 schirach	24	OTHER
 benchich	24	OTHER
 fairleigh	24	OTHER
@@ -82634,7 +82253,6 @@ capgemini	24	OTHER
 bottas	24	OTHER
 xokey	24	OTHER
 sutjeska	24	OTHER
-dfdfdf	24	OTHER
 tsumagoi	24	OTHER
 akatiziya	24	OTHER
 motson	24	OTHER
@@ -84055,7 +83673,6 @@ dalasida	23	NOUN,OTHER	dala
 ejen	23	OTHER
 suzdi	23	OTHER
 hojimurod	23	OTHER
-lisabeth	23	OTHER
 multiplikator	23	OTHER
 yatsenyuk	23	OTHER
 abdulov	23	OTHER
@@ -84084,7 +83701,6 @@ gertruda	23	OTHER
 kommunistlarning	23	OTHER
 schmitz	23	OTHER
 yevropi	23	OTHER
-bergstr	23	OTHER
 ruska	23	OTHER
 bette	23	OTHER
 qorachoy-cherkasiya	23	OTHER
@@ -84478,7 +84094,6 @@ castej	23	OTHER
 qoʻrqitadi	23	OTHER
 sua	23	OTHER
 segarra	23	OTHER
-stic	23	OTHER
 cervi	23	OTHER
 cleo	23	OTHER
 moza	23	OTHER
@@ -84488,9 +84103,7 @@ oʻgʻuzxon	23	OTHER
 ciclismo	23	OTHER
 tuyey	23	OTHER
 tupidan	23	OTHER
-rstenfeldbruck	23	OTHER
 ebersberg	23	OTHER
-chstadt	23	OTHER
 xudoynazar	23	OTHER
 rems-murr-kreis	23	OTHER
 quydagi	23	OTHER
@@ -84536,7 +84149,6 @@ jamolari	23	OTHER
 shahram	23	OTHER
 niavaran	23	OTHER
 sahroning	23	OTHER
-volution	23	OTHER
 ignasio	23	OTHER
 sultonlikning	23	OTHER
 vengerlarning	23	OTHER
@@ -84834,7 +84446,6 @@ patogenezida	23	OTHER
 klim	23	OTHER
 yakubovich	23	OTHER
 ssenariyning	23	OTHER
-iroki	23	OTHER
 afgʻonlarga	23	NOUN,OTHER	afgʻon
 nektarlar	23	OTHER
 tanr	23	OTHER
@@ -85135,7 +84746,6 @@ politsiyachini	23	OTHER
 shishli	23	OTHER
 hybe	23	OTHER
 faylini	23	OTHER
-timoth	23	OTHER
 goldfinch	23	OTHER
 mateush	23	OTHER
 shruti	23	OTHER
@@ -85275,7 +84885,6 @@ darbhanga	23	OTHER
 cheikh	23	OTHER
 hydari	23	OTHER
 trissur	23	OTHER
-njan	23	OTHER
 konslageriga	23	OTHER
 quilmes	23	OTHER
 patiala	23	OTHER
@@ -85311,7 +84920,6 @@ cruzi	23	OTHER
 partyka	23	OTHER
 segezha	23	OTHER
 hufnagel	23	OTHER
-mpico	23	OTHER
 wolverines	23	OTHER
 mauresmo	23	OTHER
 yunlei	23	OTHER
@@ -85329,7 +84937,6 @@ pelikans	23	OTHER
 seltiksga	23	OTHER
 vandevege	23	OTHER
 vitality	23	OTHER
-data-ve-attributes	23	OTHER
 icehogs	23	OTHER
 dabrowski	23	OTHER
 glazgow	23	OTHER
@@ -86831,7 +86438,6 @@ cameros	22	OTHER
 aca	22	OTHER
 qaydi	22	OTHER	qamoq
 halla	22	OTHER
-garg	22	OTHER
 etrapi	22	OTHER
 boda	22	OTHER
 yoʻloʻtan	22	OTHER
@@ -86887,7 +86493,6 @@ kelishuvlariga	22	OTHER
 xit-paradlar	22	OTHER
 bundagi	22	OTHER
 baden-aargau	22	OTHER
-hli	22	OTHER
 dielsdorf	22	OTHER
 moldaviyalik	22	OTHER
 yulduzidan	22	NOUN,OTHER	yulduz
@@ -87252,7 +86857,6 @@ isteʼdodlarini	22	NOUN,OTHER	isteʼdod
 qilayotganlar	22	OTHER
 ogʻirlashtiruvchi	22	OTHER
 chisholm	22	OTHER
-uniformis	22	OTHER
 kabab	22	OTHER
 panellarini	22	OTHER
 treponema	22	OTHER
@@ -87538,7 +87142,6 @@ darb	22	OTHER
 ogohlantirishlarni	22	OTHER
 s-bahn	22	OTHER
 hamyonbop	22	OTHER
-iev	22	OTHER
 yt	22	OTHER
 nigrescens	22	OTHER
 nmez	22	OTHER
@@ -87800,7 +87403,6 @@ salihovi	22	OTHER
 umno	22	OTHER
 trochowski	22	OTHER
 frangipani	22	OTHER
-ffdf	22	OTHER
 tenryu	22	OTHER
 akagi	22	OTHER
 maneki-neko	22	OTHER
@@ -88869,7 +88471,6 @@ afk	22	OTHER
 mccarty	22	OTHER
 butsasini	22	OTHER
 madriddan	22	OTHER
-squez	22	OTHER
 yetaklab	22	OTHER
 kolba	22	OTHER
 xarakterlovchi	22	OTHER
@@ -89110,7 +88711,6 @@ boshpanalar	22	OTHER
 kommunistlarga	22	OTHER
 yigʻishi	22	OTHER
 janubining	22	OTHER
-erzs	22	OTHER
 chiqarishidan	22	OTHER
 yuqqan	22	OTHER
 figuraning	22	OTHER
@@ -89336,7 +88936,6 @@ langergans	22	OTHER
 krasovskiy	22	OTHER
 leykotsitlarning	22	OTHER
 grinberg	22	OTHER
-fense	22	OTHER
 gulqoʻrgʻon	22	OTHER
 ryo	22	OTHER
 sahifasidagi	22	OTHER
@@ -89572,7 +89171,6 @@ caracal	22	OTHER
 nib	22	OTHER
 piyodalarning	22	OTHER
 oʻrtogʻidan	22	OTHER
-biggr	22	OTHER
 nini	22	OTHER
 kirganlarida	22	OTHER
 belfastdagi	22	OTHER
@@ -89589,9 +89187,7 @@ xogvarts	22	OTHER
 chlenov	22	OTHER
 mezbonlarni	22	OTHER
 ulmer	22	OTHER
-gainsboro	22	OTHER
 mardakert	22	OTHER
-zamo	22	OTHER
 taf	22	OTHER
 chelyabinskdagi	22	OTHER
 sunak	22	OTHER
@@ -89611,7 +89207,6 @@ gudelj	22	OTHER
 yil-k	22	OTHER
 boynazarov	22	OTHER
 hodge	22	OTHER
-rterbuch	22	OTHER
 muqrin	22	OTHER
 borak	22	OTHER
 anan	22	OTHER
@@ -89673,7 +89268,6 @@ woolf	22	OTHER
 vous	22	OTHER
 kinofestivalidagi	22	OTHER
 woodman	22	OTHER
-eisb	22	OTHER
 punjabi	22	OTHER
 veb-ilovalar	22	OTHER
 snack	22	OTHER
@@ -89827,7 +89421,6 @@ lochry	22	OTHER
 bloker	22	OTHER
 buzet	22	OTHER
 al-osning	22	OTHER
-nigin	22	OTHER
 tirsagidan	22	OTHER
 lyasova	22	OTHER
 rizal	22	OTHER
@@ -91072,7 +90665,6 @@ kuchak	21	OTHER
 barchasining	21	OTHER
 backend	21	OTHER
 trast	21	OTHER
-alhano	21	OTHER
 bogʻdorchilikka	21	OTHER
 qandshakar	21	OTHER
 baxodir	21	OTHER
@@ -91445,7 +91037,6 @@ diagnostikasida	21	OTHER
 nid	21	OTHER
 tig	21	OTHER
 ekliptikaga	21	OTHER
-forall	21	OTHER
 parkka	21	OTHER
 undashi	21	OTHER
 javobga	21	NOUN,OTHER	javob
@@ -91711,7 +91302,6 @@ yoʻqotishlardan	21	OTHER
 operatorlaridan	21	OTHER
 ogʻriqlari	21	OTHER
 simni	21	OTHER
-sico	21	OTHER
 ashura	21	OTHER
 merganlik	21	OTHER
 maʼqulladilar	21	OTHER
@@ -92025,7 +91615,6 @@ monts	21	OTHER
 kamiyama	21	OTHER
 yoʻlovchining	21	OTHER
 reyslarida	21	OTHER
-marqu	21	OTHER
 brac	21	OTHER
 aqlsiz	21	OTHER
 logopediya	21	OTHER
@@ -92044,7 +91633,6 @@ natijaning	21	NOUN,OTHER	natija
 qotilliklarni	21	NOUN,OTHER	qotillik
 yotqizilib	21	OTHER
 tortning	21	OTHER
-muhte	21	OTHER
 maqolalariga	21	NOUN,OTHER	maqola
 figuralarini	21	OTHER
 rotatsion	21	OTHER
@@ -92237,7 +91825,6 @@ koʻtarilishdan	21	OTHER	koʻtarilmoq
 izotoplarini	21	OTHER
 asrashga	21	OTHER	asramoq
 notoʻgʻriligi	21	OTHER
-ssler	21	OTHER
 toʻxtashiga	21	OTHER
 tayvandan	21	OTHER
 follikulyar	21	OTHER
@@ -92288,7 +91875,6 @@ xolidni	21	OTHER
 ramakrishna	21	OTHER
 vei	21	OTHER
 portlashiga	21	OTHER
-nern	21	OTHER
 snorri	21	OTHER
 oʻchadi	21	OTHER
 chastotalarini	21	OTHER
@@ -92760,7 +92346,6 @@ tribunaga	21	OTHER
 theodorus	21	OTHER
 taligidan	21	OTHER
 freymvork	21	OTHER
-propto	21	OTHER
 garson	21	OTHER
 mayls	21	OTHER
 littlejohn	21	OTHER
@@ -92792,7 +92377,6 @@ dvb-t	21	OTHER
 nxt	21	OTHER
 slack	21	OTHER
 patriarxiyasining	21	OTHER
-louren	21	OTHER
 gorri	21	OTHER
 balay	21	OTHER
 turochak	21	OTHER
@@ -93004,7 +92588,6 @@ nigricollis	21	OTHER
 jalolvand	21	OTHER
 goolagong	21	OTHER
 kuanza	21	OTHER
-inovi	21	OTHER
 galizia	21	OTHER
 ochkosiga	21	OTHER
 bardhi	21	OTHER
@@ -93012,7 +92595,6 @@ yakuzalar	21	OTHER
 merani	21	OTHER
 tatjana	21	OTHER
 umumamerikalik	21	OTHER
-vaidi	21	OTHER
 jorgensen	21	OTHER
 sucha	21	OTHER
 coombs	21	OTHER
@@ -93025,7 +92607,6 @@ konjuh	21	OTHER
 biles	21	OTHER
 avstralaziya	21	OTHER
 magicga	21	OTHER
-erov	21	OTHER
 duginning	21	OTHER
 magloire	21	OTHER
 federica	21	OTHER
@@ -94372,7 +93953,6 @@ sharqroqda	20	OTHER
 mushketov	20	OTHER
 algoritmning	20	NOUN,OTHER	algoritm
 bajarilishiga	20	OTHER	bajarmoq
-inline	20	OTHER
 shahristonga	20	OTHER
 egallashidan	20	OTHER
 bosh-qosh	20	OTHER
@@ -94457,7 +94037,6 @@ boshqarardi	20	OTHER
 rusning	20	NOUN,OTHER	rus
 muzaffariylar	20	OTHER
 niyatda	20	OTHER
-ksel	20	OTHER
 mtdnk	20	OTHER
 transsendent	20	OTHER
 davomiyligining	20	OTHER
@@ -94774,7 +94353,6 @@ ellington	20	OTHER
 alligator	20	OTHER
 gravina	20	OTHER
 saylanishga	20	OTHER
-shtml	20	OTHER
 dushmaniga	20	NOUN,OTHER	dushman
 sogdiana	20	OTHER
 hayvoniy	20	OTHER
@@ -95155,7 +94733,6 @@ bankidagi	20	OTHER
 ignashevich	20	OTHER
 pavlyuchenko	20	OTHER
 muzeylariga	20	NOUN,OTHER	muzey
-lson	20	OTHER
 shoahmedov	20	OTHER
 chopayotgan	20	OTHER
 gij	20	OTHER
@@ -95368,7 +94945,6 @@ tallafuzi	20	OTHER
 senda	20	OTHER
 sarmiento	20	OTHER
 hijos	20	OTHER
-rler	20	OTHER
 shox-shabbasi	20	OTHER
 adebayor	20	OTHER
 auerbach	20	OTHER
@@ -95377,8 +94953,6 @@ reichenbach	20	OTHER
 steinbach	20	OTHER
 neumarkt	20	OTHER
 ple	20	OTHER
-erlangen-h	20	OTHER
-rtner	20	OTHER
 ckning	20	OTHER
 hochdorf	20	OTHER
 harbiy-maʼmuriy	20	OTHER
@@ -95390,7 +94964,6 @@ crvena	20	OTHER
 superkubokda	20	OTHER
 rhein-pfalz-kreis	20	OTHER
 lug	20	OTHER
-tersloh	20	OTHER
 primechaniya	20	OTHER
 foi	20	OTHER
 qonidagi	20	OTHER
@@ -95496,7 +95069,6 @@ tursunovich	20	OTHER
 lark	20	OTHER
 alamance	20	OTHER
 godwin	20	OTHER
-societ	20	OTHER
 sikloplar	20	OTHER
 yoʻqotganda	20	OTHER
 razyezd	20	OTHER
@@ -95594,7 +95166,6 @@ qarta	20	OTHER
 yaar	20	OTHER
 pufaklar	20	OTHER
 tashlagach	20	OTHER
-ckert	20	OTHER
 isteʼdodni	20	NOUN,OTHER	isteʼdod
 nayeli	20	OTHER
 hammaxoʻr	20	OTHER
@@ -96181,7 +95752,6 @@ tabas	20	OTHER
 mehmonxonadagi	20	OTHER
 tane	20	OTHER
 nusantara	20	OTHER
-lhan	20	OTHER
 qobiliyatlaridan	20	NOUN,OTHER	qobiliyat
 volkan	20	OTHER
 arvidsson	20	OTHER
@@ -96202,7 +95772,6 @@ lokini	20	OTHER
 jiddiyligini	20	OTHER
 toʻxtatmoqchi	20	OTHER
 morea	20	OTHER
-alfr	20	OTHER
 kazem	20	OTHER
 yarasa	20	OTHER
 qiroatini	20	OTHER
@@ -96302,7 +95871,6 @@ ilmlarida	20	OTHER
 arxivlarda	20	OTHER
 velosportchi	20	OTHER
 dipa	20	OTHER
-hlich	20	OTHER
 flagg	20	OTHER
 rotax	20	OTHER
 samrat	20	OTHER
@@ -96367,7 +95935,6 @@ magomedovich	20	OTHER
 mujaddid	20	OTHER
 titsingh	20	OTHER
 oyil	20	OTHER
-stersund	20	OTHER
 bolus	20	OTHER
 majed	20	OTHER
 etishmovchiligidan	20	OTHER
@@ -96479,7 +96046,6 @@ emina	20	OTHER
 aurangobod	20	OTHER
 thales	20	OTHER
 degu	20	OTHER
-ibenik-knin	20	OTHER
 banderaning	20	OTHER
 gvadar	20	OTHER
 aimia	20	OTHER
@@ -96491,7 +96057,6 @@ almelo	20	OTHER
 aashiqui	20	OTHER
 httu	20	OTHER
 sanchi	20	OTHER
-rgryte	20	OTHER
 atma	20	OTHER
 shaadi	20	OTHER
 azzam	20	OTHER
@@ -96653,7 +96218,6 @@ ilyalin	20	OTHER
 jamek	20	OTHER
 marseul	20	OTHER
 al-amudiy	20	OTHER
-hlmann	20	OTHER
 lamjarred	20	OTHER
 kolodner	20	OTHER
 at-tamana	20	OTHER
@@ -98652,7 +98216,6 @@ trik	19	OTHER
 haykallaridan	19	NOUN,OTHER	haykal
 ajralmaydigan	19	OTHER
 rafiqasini	19	OTHER
-textstyle	19	OTHER
 ernestine	19	OTHER
 erman	19	OTHER
 lichtenstein	19	OTHER
@@ -98702,7 +98265,6 @@ goldwyn	19	OTHER
 bistomiy	19	OTHER
 soundtrek	19	OTHER
 soʻrovnomasida	19	OTHER
-rcio	19	OTHER
 dusseldorf	19	OTHER
 yahudiyning	19	OTHER
 spilbergning	19	OTHER
@@ -99785,7 +99347,6 @@ asec	19	OTHER
 protopopov	19	OTHER
 toʻpurarlardan	19	OTHER
 pahlavi	19	OTHER
-ukari	19	OTHER
 muhokamalari	19	OTHER
 pohang	19	OTHER
 gazovik	19	OTHER
@@ -99811,12 +99372,10 @@ baxsda	19	OTHER
 pley-offiga	19	OTHER
 taobao	19	OTHER
 olimaning	19	OTHER
-buend	19	OTHER
 latvijas	19	OTHER
 aralashuvining	19	OTHER
 saeid	19	OTHER
 roskomnadzor	19	OTHER
-sterreichische	19	OTHER
 buxgalterlar	19	OTHER
 nelsonning	19	OTHER
 pem	19	OTHER
@@ -100042,7 +99601,6 @@ rugosa	19	OTHER
 balujistondagi	19	OTHER
 zvi	19	OTHER
 interleykin	19	OTHER
-aykur	19	OTHER
 qochqinlarini	19	OTHER
 grinstead	19	OTHER
 fitspatrik	19	OTHER
@@ -100129,7 +99687,6 @@ wfm	19	OTHER
 afrique	19	OTHER
 chartreux	19	OTHER
 vedernikov	19	OTHER
-vysok	19	OTHER
 leopoldina	19	OTHER
 kimmich	19	OTHER
 hormozgan	19	OTHER
@@ -100363,7 +99920,6 @@ abrus	19	OTHER
 midjourney	19	OTHER
 weissmann	19	OTHER
 chikmagalur	19	OTHER
-bmod	19	OTHER
 halkbank	19	OTHER
 ne-viru	19	OTHER
 vengriyaturkum	19	OTHER
@@ -101698,7 +101254,6 @@ oqa	18	VERB	oqmoq
 pessimizm	18	OTHER
 brutus	18	OTHER
 qurollanib	18	OTHER
-poincar	18	OTHER
 saytlariga	18	NOUN,OTHER	sayt
 chorakka	18	OTHER
 guruhlanadi	18	OTHER
@@ -102065,7 +101620,6 @@ al-quvayt	18	OTHER
 dovut	18	OTHER
 stanojevi	18	OTHER
 rusga	18	NOUN,OTHER	rus
-bdfutbol	18	OTHER
 libor	18	OTHER
 bosingwa	18	OTHER
 minho	18	OTHER
@@ -102079,7 +101633,6 @@ foydalanmaydigan	18	OTHER
 choʻllariga	18	OTHER
 hiddink	18	OTHER
 taxtali	18	OTHER
-ibenik	18	OTHER
 muzeylarning	18	NOUN,OTHER	muzey
 titaniya	18	OTHER
 tirnogʻi	18	OTHER
@@ -102308,7 +101861,6 @@ denkmal	18	OTHER
 diktaturasini	18	OTHER
 qilinishdan	18	OTHER	qilmoq
 lvovdan	18	OTHER
-sven-g	18	OTHER
 legallashtirish	18	OTHER
 dʼalba	18	OTHER
 saffet	18	OTHER
@@ -102319,7 +101871,6 @@ neuendorf	18	OTHER
 haar	18	OTHER
 yepiskopligi	18	OTHER
 schweiz-osterzgebirge	18	OTHER
-mberg	18	OTHER
 karvonsaroyning	18	OTHER
 toʻldirilmagan	18	OTHER
 alken	18	OTHER
@@ -102415,7 +101966,6 @@ lizzi	18	OTHER
 estes	18	OTHER
 gwinnett	18	OTHER
 telfair	18	OTHER
-vdots	18	OTHER
 broome	18	OTHER
 birdsall	18	OTHER
 kingsbury	18	OTHER
@@ -102654,7 +102204,6 @@ qafasiga	18	OTHER
 paresteziya	18	OTHER
 porfiriya	18	OTHER
 riboza	18	OTHER
-leftarrow	18	OTHER
 goʻzalliklar	18	NOUN,OTHER	goʻzallik
 tonozli	18	OTHER
 bolkvadze	18	OTHER
@@ -103160,7 +102709,6 @@ horvat	18	OTHER
 cirkut	18	OTHER
 idolning	18	OTHER
 qaratishini	18	OTHER
-mbapp	18	OTHER
 inspektorlar	18	OTHER
 naceri	18	OTHER
 gennadyevich	18	OTHER
@@ -103222,7 +102770,6 @@ ustonidan	18	OTHER
 krrish	18	OTHER
 ergashadilar	18	OTHER
 taklifida	18	OTHER
-niei	18	OTHER
 bilganini	18	OTHER	bilmoq
 pavlik	18	OTHER
 nds	18	OTHER
@@ -103388,7 +102935,6 @@ pecorino	18	OTHER
 sendvichlari	18	OTHER
 akkauntini	18	OTHER
 yalpizli	18	OTHER
-wikisky	18	OTHER
 soslar	18	OTHER
 banitsa	18	OTHER
 tarf	18	OTHER
@@ -103403,7 +102949,6 @@ uas	18	OTHER
 qoplamani	18	OTHER
 efrayim	18	OTHER
 lucida	18	OTHER
-efn	18	OTHER
 pfaff	18	OTHER
 provintsiyasidagi	18	OTHER
 vetnamcha	18	OTHER
@@ -103486,7 +103031,6 @@ shurahbil	18	OTHER
 deolning	18	OTHER
 bhattacharya	18	OTHER
 sapronov	18	OTHER
-ologique	18	OTHER
 qoʻllab-quvvatlashlarini	18	OTHER
 fontainebleau	18	OTHER
 huzofa	18	OTHER
@@ -103544,7 +103088,6 @@ badami	18	OTHER
 cityni	18	OTHER
 oleksandrovich	18	OTHER
 wslda	18	OTHER
-mieczys	18	OTHER
 illini	18	OTHER
 devalar	18	OTHER
 gerbdan	18	NOUN,OTHER	gerb
@@ -103720,7 +103263,6 @@ zgoba	18	OTHER
 formosanus	18	OTHER
 birsel	18	OTHER
 nass	18	OTHER
-mistyrose	18	OTHER
 kimitsu	18	OTHER
 onomichi	18	OTHER
 nayoro	18	OTHER
@@ -103777,7 +103319,6 @@ avdan	18	OTHER
 bademli	18	OTHER
 sofular	18	OTHER
 schroth	18	OTHER
-bigoplus	18	OTHER
 nurmij	18	OTHER
 yampil	18	OTHER
 adiyan	18	OTHER
@@ -103795,7 +103336,6 @@ delobel	18	OTHER
 coomes	18	OTHER
 al-andalusiy	18	OTHER
 departamentdir	18	OTHER
-sidib	18	OTHER
 as-savriy	18	OTHER
 agasse	18	OTHER
 al-azhariy	18	OTHER
@@ -104356,7 +103896,6 @@ marjonni	18	OTHER
 mustahkamlaydigan	18	OTHER
 macha	18	OTHER
 ydan	18	OTHER
-ndola	18	OTHER
 komitetiga	18	OTHER
 tomoshani	18	NOUN,OTHER	tomosha
 pop-musiqa	18	OTHER
@@ -104583,7 +104122,6 @@ ashulalarini	18	OTHER
 cnet	18	OTHER
 soʻzidir	18	OTHER
 koll	18	OTHER
-backgroundcolors	18	OTHER
 tahallusi	18	OTHER
 suhbatlarga	18	NOUN,OTHER	suhbat
 seversov	18	OTHER
@@ -105133,17 +104671,14 @@ genotsidlar	18	OTHER
 haritasini	18	OTHER
 rova	18	OTHER
 respublike	18	OTHER
-direcci	18	OTHER
 verano	18	OTHER
 rafal	18	OTHER
 bassa	18	OTHER
 bolqonobod	18	OTHER
 shimol-janub	18	OTHER
 achex	18	OTHER
-rcules	18	OTHER
 hlning	18	OTHER
 lz-wolfratshausen	18	OTHER
-chst	18	OTHER
 neuburg	18	OTHER
 waldenburg	18	OTHER
 grafligiga	18	OTHER
@@ -105162,7 +104697,6 @@ brazuca	18	OTHER
 welling	18	OTHER
 zallardan	18	OTHER
 sanoatlashtirishning	18	OTHER
-frash	18	OTHER
 kleve	18	OTHER
 leverkusenning	18	OTHER
 marianing	18	OTHER
@@ -105201,7 +104735,6 @@ klagenfurt-land	18	OTHER
 scheibbs	18	OTHER
 orth	18	OTHER
 lya-bemol	18	OTHER
-rstenfeld	18	OTHER
 riegersburg	18	OTHER
 dashtning	18	OTHER
 mart-may	18	OTHER
@@ -105305,7 +104838,6 @@ millik	18	OTHER
 etno	18	OTHER
 nepaldan	18	OTHER
 rence	18	OTHER
-saint-m	18	OTHER
 donidan	18	OTHER
 turizmiga	18	OTHER
 morphe	18	OTHER
@@ -106065,7 +105597,6 @@ behbudov	18	OTHER
 kolduell	18	OTHER
 karzayning	18	OTHER
 murabbiy-oʻqituvchi	18	OTHER
-zmit	18	OTHER
 kahloning	18	OTHER
 rorke	18	OTHER
 merligiga	18	OTHER
@@ -106107,7 +105638,6 @@ general-polkovnigi	18	OTHER
 al-halabiy	18	OTHER
 al-hajjojning	18	OTHER
 premyer-ligasiga	18	OTHER
-gyptischen	18	OTHER
 iyun-avgust	18	OTHER
 murabbiyini	18	OTHER
 shtandart	18	OTHER
@@ -106151,7 +105681,6 @@ metroga	18	OTHER
 akkauntlar	18	OTHER
 jean-michel	18	OTHER
 agentliklarini	18	OTHER
-derblom	18	OTHER
 tawakkol	18	OTHER
 mayorka	18	OTHER
 oneohtrix	18	OTHER
@@ -106414,7 +105943,6 @@ gluxov	18	OTHER
 hamet	18	OTHER
 lztr	18	OTHER
 antipsikotiklar	18	OTHER
-pagename	18	OTHER
 sellulit	18	OTHER
 nimet	18	OTHER
 qild	18	OTHER
@@ -106428,7 +105956,6 @@ siklo	18	OTHER
 dbu	18	OTHER
 afrikagacha	18	OTHER
 bundesver	18	OTHER
-ttner	18	OTHER
 courtois	18	OTHER
 hostel	18	OTHER
 daftary	18	OTHER
@@ -106501,7 +106028,6 @@ kutahya	18	OTHER
 podkastni	18	OTHER
 lontong	18	OTHER
 swinburne	18	OTHER
-horv	18	OTHER
 aleksitimiya	18	OTHER
 mirjaqip	18	OTHER
 ostend	18	OTHER
@@ -106592,7 +106118,6 @@ sohrab	18	OTHER
 abrahams	18	OTHER
 latreille	18	OTHER
 yakkalikdagi	18	OTHER
-nefeld	18	OTHER
 nane	18	OTHER
 vassell	18	OTHER
 rukiya	18	OTHER
@@ -106838,7 +106363,6 @@ shachko	18	OTHER
 ficinoning	18	OTHER
 boulgou	18	OTHER
 jargalan	18	OTHER
-rbiger	18	OTHER
 para-atletika	18	OTHER
 quokka	18	OTHER
 al-afdalning	18	OTHER
@@ -108072,7 +107596,6 @@ kayfiyatga	17	NOUN,OTHER	kayfiyat
 niyatlariga	17	OTHER
 sankt-anne	17	OTHER
 rejalashtirishdan	17	OTHER
-nderbeu	17	OTHER
 lahjasiga	17	OTHER
 arkin	17	OTHER
 nieder	17	OTHER
@@ -108635,7 +108158,6 @@ singllaridan	17	OTHER
 trash	17	OTHER
 yugura	17	VERB	yugurmoq
 etganlarga	17	OTHER
-nobelprize	17	OTHER
 smiths	17	OTHER
 hillning	17	OTHER
 pivoning	17	NOUN,OTHER	pivo
@@ -108797,7 +108319,6 @@ sharofutdinov	17	OTHER
 confederations	17	OTHER
 sayyorasidagi	17	OTHER
 radoslav	17	OTHER
-patr	17	OTHER
 yop	17	OTHER
 tatuirovkalari	17	OTHER
 lithgow	17	OTHER
@@ -108833,7 +108354,6 @@ finalchiga	17	OTHER
 manbalaridagi	17	OTHER
 oʻrganamiz	17	VERB	oʻrganmoq
 sinn	17	OTHER
-ional	17	OTHER
 badihagoʻylik	17	OTHER
 ul-avval	17	OTHER
 boʻysunmaydigan	17	OTHER
@@ -109102,7 +108622,6 @@ bodega	17	OTHER
 omborxonada	17	OTHER
 reitherman	17	OTHER
 denominaciones	17	OTHER
-asunci	17	OTHER
 antimateriya	17	OTHER
 chuqurlar	17	NOUN,OTHER	chuqur
 treblinka	17	OTHER
@@ -109142,13 +108661,11 @@ presessiya	17	OTHER
 hisoblanishgan	17	OTHER
 grana	17	OTHER
 dro	17	OTHER
-rten	17	OTHER
 lassana	17	OTHER
 buxari	17	OTHER
 tangrining	17	OTHER
 kollier	17	OTHER
 grafning	17	OTHER
-ensee	17	OTHER
 koba	17	OTHER
 sumer	17	OTHER
 payvandlanadi	17	OTHER
@@ -109176,7 +108693,6 @@ nha	17	OTHER
 habi	17	OTHER
 anisimov	17	OTHER
 kiritmoqchi	17	OTHER
-trinit	17	OTHER
 bagri	17	OTHER
 turmadi	17	OTHER
 testlarda	17	OTHER
@@ -109201,7 +108717,6 @@ kelishardi	17	OTHER
 yetakchilarning	17	OTHER
 midiyaliklar	17	OTHER
 etnotoponim	17	OTHER
-rzzuschlag	17	OTHER
 syco	17	OTHER
 directionning	17	OTHER
 sarqand	17	OTHER
@@ -109247,7 +108762,6 @@ mendocino	17	OTHER
 bemidji	17	OTHER
 currie	17	OTHER
 chippewa	17	OTHER
-lindstr	17	OTHER
 shelly	17	OTHER
 lacoste	17	OTHER
 novice	17	OTHER
@@ -109328,7 +108842,6 @@ qoragacha	17	OTHER
 xavfsizligidan	17	OTHER
 versicolor	17	OTHER
 tangalik	17	OTHER
-cfrac	17	OTHER
 shotlandcha	17	OTHER
 terlaydi	17	OTHER
 kasallanganlarning	17	OTHER
@@ -109689,7 +109202,6 @@ xatoligi	17	OTHER
 vibrio	17	OTHER
 leif	17	OTHER
 rustica	17	OTHER
-ulein	17	OTHER
 birodarligiga	17	OTHER
 fotosuratlarning	17	OTHER
 sharbatida	17	OTHER
@@ -109830,7 +109342,6 @@ psixoterapiyaning	17	OTHER
 marmarlar	17	OTHER
 elektronlarining	17	OTHER
 subfebril	17	OTHER
-rsel	17	OTHER
 oluk	17	OTHER
 islomobodning	17	OTHER
 takliflarning	17	OTHER
@@ -109971,7 +109482,6 @@ maslahatchilarining	17	OTHER
 gerrit	17	OTHER
 vygotskiy	17	OTHER
 birmadagi	17	OTHER
-chot	17	OTHER
 zoʻravonligining	17	OTHER
 vilfredo	17	OTHER
 toʻdani	17	OTHER
@@ -110234,7 +109744,6 @@ jernigan	17	OTHER
 babcock	17	OTHER
 regi	17	OTHER
 qobustan	17	OTHER
-globalsecurity	17	OTHER
 ramafosa	17	OTHER
 kotla	17	OTHER
 multiverse	17	OTHER
@@ -110330,7 +109839,6 @@ tapi	17	OTHER
 yersinia	17	OTHER
 korgun	17	OTHER
 shugʻullanishdi	17	OTHER
-ehzade	17	OTHER
 amga	17	OTHER
 parris	17	OTHER
 shafik	17	OTHER
@@ -110510,7 +110018,6 @@ erkaklardir	17	OTHER
 estoniyadan	17	NOUN,OTHER	estoniya
 elongata	17	OTHER
 willems	17	OTHER
-kofu	17	OTHER
 supersport	17	OTHER
 akixito	17	OTHER
 jangarilarga	17	OTHER
@@ -110659,7 +110166,6 @@ indianapolisdagi	17	OTHER
 xotuniya	17	OTHER
 aynishoh	17	OTHER
 turkmangaz	17	OTHER
-timac	17	OTHER
 salzburgga	17	OTHER
 bochumga	17	OTHER
 zanjeer	17	OTHER
@@ -110688,7 +110194,6 @@ bcs	17	OTHER
 sensi	17	OTHER
 sethu	17	OTHER
 arnoldi	17	OTHER
-msgodset	17	OTHER
 cheshmeh-ye	17	OTHER
 ebba	17	OTHER
 yedder	17	OTHER
@@ -110835,7 +110340,6 @@ wagu	17	OTHER
 takanashi	17	OTHER
 nobi	17	OTHER
 cordillera	17	OTHER
-sighi	17	OTHER
 yong-chol	17	OTHER
 boykova	17	OTHER
 tammam	17	OTHER
@@ -110890,12 +110394,10 @@ loyau	17	OTHER
 lfem	17	OTHER
 peckham	17	OTHER
 esbu	17	OTHER
-bansk	17	OTHER
 klidan	17	OTHER
 semenixi	17	OTHER
 saraykoʻy	17	OTHER
 tual	17	OTHER
-dovac	17	OTHER
 sogʻoniy	17	OTHER
 airesda	17	OTHER
 cairncross	17	OTHER
@@ -110935,7 +110437,6 @@ teuchezskiy	17	OTHER
 ruggeri	17	OTHER
 mazanovskiy	17	OTHER
 bundesbankning	17	OTHER
-pinz	17	OTHER
 erigeron	17	OTHER
 sokil	17	OTHER
 franklyn	17	OTHER
@@ -112934,7 +112435,6 @@ patsy	16	OTHER
 qatnashmaydigan	16	OTHER
 oʻtkazgichlarga	16	OTHER
 kesimining	16	OTHER
-nisson	16	OTHER
 haykaliga	16	NOUN,OTHER	haykal
 emfizemasi	16	OTHER
 oʻchogʻidan	16	OTHER
@@ -113233,7 +112733,6 @@ calatrava	16	OTHER
 lupi	16	OTHER
 velilla	16	OTHER
 pozuelo	16	OTHER
-textdata	16	OTHER
 zas	16	OTHER
 muras	16	OTHER
 amb	16	OTHER
@@ -113327,7 +112826,6 @@ berkitiladi	16	OTHER
 walde	16	OTHER
 stroheim	16	OTHER
 tamsweg	16	OTHER
-rnten	16	OTHER
 hojiqulov	16	OTHER
 qozonishadi	16	OTHER
 ebbs	16	OTHER
@@ -113449,7 +112947,6 @@ mens	16	OTHER
 rache	16	OTHER
 beaulieu	16	OTHER
 saint-barth	16	OTHER
-teaux	16	OTHER
 molmulk	16	OTHER
 kohgiluyeh	16	OTHER
 komiksning	16	OTHER
@@ -113989,7 +113486,6 @@ zagora	16	OTHER
 kommunikatsiyalarni	16	OTHER
 iram	16	OTHER
 esentepe	16	OTHER
-leymaniye	16	OTHER
 buyurganligi	16	OTHER	buyurmoq
 tuyulsa-da	16	OTHER
 tanazzuliga	16	NOUN,OTHER	tanazzul
@@ -114551,7 +114047,6 @@ tarjimonlarni	16	NOUN,OTHER	tarjimon
 rsx	16	OTHER
 tru	16	OTHER
 berklida	16	OTHER
-hokkaid	16	OTHER
 kiriyenko	16	OTHER
 kokpit	16	OTHER
 moslamasiga	16	OTHER
@@ -114644,7 +114139,6 @@ versiyalarning	16	OTHER
 bogot	16	OTHER
 xayn	16	OTHER
 venji	16	OTHER
-sterreichischer	16	OTHER
 khimik	16	OTHER
 zotidir	16	OTHER
 sayks	16	OTHER
@@ -114709,7 +114203,6 @@ mauna	16	OTHER
 venables	16	OTHER
 lsu	16	OTHER
 el-xatilo	16	OTHER
-nobr	16	OTHER
 lazzatlar	16	NOUN,OTHER	lazzat
 elanga	16	OTHER
 ilyinskiy	16	OTHER
@@ -114755,7 +114248,6 @@ hanyang	16	OTHER
 boshqarganida	16	OTHER
 betman	16	OTHER
 masanchi	16	OTHER
-sterreichischen	16	OTHER
 korannulen	16	OTHER
 uclouvain	16	OTHER
 universitaire	16	OTHER
@@ -114894,7 +114386,6 @@ pankaj	16	OTHER
 festiva	16	OTHER
 hanimsulton	16	OTHER
 simurq	16	OTHER
-eliteprospects	16	OTHER
 manorama	16	OTHER
 lyga	16	OTHER
 beverley	16	OTHER
@@ -115089,7 +114580,6 @@ ajloun	16	OTHER
 brnabich	16	OTHER
 hibernians	16	OTHER
 bedoya	16	OTHER
-magyarorsz	16	OTHER
 gytkj	16	OTHER
 aldier	16	OTHER
 emboliyasini	16	OTHER
@@ -115151,7 +114641,6 @@ fikriye	16	OTHER
 krimuchpedgiz	16	OTHER
 obʼyektivlashtirish	16	OTHER
 leonova	16	OTHER
-rdai	16	OTHER
 miroshkin	16	OTHER
 shohbonu	16	OTHER
 chegirmalardan	16	OTHER
@@ -115174,7 +114663,6 @@ skalat	16	OTHER
 gachin	16	OTHER
 bakso	16	OTHER
 ardeshen	16	OTHER
-slavsk	16	OTHER
 vildoza	16	OTHER
 bulancak	16	OTHER
 teshio	16	OTHER
@@ -115226,7 +114714,6 @@ usip	16	OTHER
 hilli	16	OTHER
 nurmes	16	OTHER
 bhagavati	16	OTHER
-vky	16	OTHER
 vayk	16	OTHER
 uludere	16	OTHER
 maledan	16	OTHER
