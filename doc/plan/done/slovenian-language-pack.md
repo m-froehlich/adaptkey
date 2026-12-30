@@ -1,7 +1,8 @@
 # AdaptKey — Plan: Slovenian Language Pack (D-704)
 
-**Status: OPEN — created, discussed and implemented 2026-12-29 (version 1.6.38), all values in §7. Left: the test on the phone, the push and the
-answer in the issue, all by the user.**
+**Status: DONE — created, discussed and implemented 2026-12-29 (version 1.6.38), all values in §7. Closed by the user on 2026-12-30, after the
+core round of all packs (D-711, version 1.6.47) had revised this one as well. The answer in the issue is written; the user posts it with the
+next F-Droid release.**
 
 Origin: https://github.com/m-froehlich/adaptkey/issues/21. The requester offered help in November 2026, but there is no fork, no pull
 request and no answer since 2026-11-10. So the pack is built here.
