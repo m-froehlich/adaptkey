@@ -1,6 +1,6 @@
 # AdaptKey — Plan: Number Page Apostrophe (D-717)
 
-**Status: IMPLEMENTED in 1.6.59, both parts (2026-12-31); device test pending.**
+**Status: DONE in 1.6.59, both parts; confirmed on the phone 2026-12-31, in a normal text field (long press on `!?#` opens the number page).**
 
 ## Reason
 
