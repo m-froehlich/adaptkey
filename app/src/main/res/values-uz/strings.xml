@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">AdaptKey’ni klaviaturangiz sifatida tanlang</string>
     <string name="try_it_out_hint">AdaptKey’ni sinab ko‘rish uchun shu yerga yozing</string>
     <string name="try_it_out_status_ready">AdaptKey faol — har bir sozlama bu maydonda darhol ishlaydi</string>
+    <string name="try_it_out_type_label">Maydon turi</string>
+    <string name="try_it_out_type_normal">Oddiy</string>
+    <string name="try_it_out_type_single_line">Bir qatorli</string>
+    <string name="try_it_out_type_number">Raqam</string>
+    <string name="try_it_out_type_date">Sana</string>
+    <string name="try_it_out_type_email">E-pochta</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Parol</string>
     <string name="tab_try_it_out">Sinab ko‘rish</string>
     <string name="tab_setup">Sozlash</string>
     <string name="d644_keyboard_skin_title">Klaviatura ko‘rinishi</string>

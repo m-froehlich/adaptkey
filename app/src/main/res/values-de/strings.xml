@@ -538,6 +538,14 @@
     <string name="keyboard_setup_switch_summary">AdaptKey als Tastatur auswählen</string>
     <string name="try_it_out_hint">Hier tippen, um AdaptKey auszuprobieren</string>
     <string name="try_it_out_status_ready">AdaptKey ist aktiv – jede Einstellung wirkt in diesem Feld sofort</string>
+    <string name="try_it_out_type_label">Feldtyp</string>
+    <string name="try_it_out_type_normal">Normal</string>
+    <string name="try_it_out_type_single_line">Einzeilig</string>
+    <string name="try_it_out_type_number">Zahl</string>
+    <string name="try_it_out_type_date">Datum</string>
+    <string name="try_it_out_type_email">E-Mail</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Passwort</string>
     <string name="tab_try_it_out">Ausprobieren</string>
     <string name="tab_setup">Einrichten</string>
     <string name="d644_keyboard_skin_title">Tastatur-Design</string>

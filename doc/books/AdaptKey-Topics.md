@@ -871,4 +871,6 @@ Conventions:
 
 | D-718 | Calculator Chip Cut Numbers | no result chip any more where a foreign separator, an apostrophe, `*` or `:` between two digits ended the term, as only the rest of the number or calculation was evaluated | ← Found 2026-12-31 while planning D-716 |
 
-**Next free number: D-719.** (Highest assigned: D-718.)
+| D-719 | Try-It-Out Field Types | a selection box on "Try it out" turns the field into a normal, single-line, number, date, email, URL or password field, to test how the keyboard reacts to each | ← User request 2026-12-31 |
+
+**Next free number: D-720.** (Highest assigned: D-719.)

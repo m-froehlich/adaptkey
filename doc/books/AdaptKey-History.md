@@ -37135,3 +37135,12 @@ Apostroph braucht im Popup einen Schritt nach links. In der Schweiz stehen `'` u
 
 **Vorzeichenwechsel (Entscheidung des Nutzers, 2026-12-31, zusammen mit dem Apostroph):** Langes Drücken auf Minus machte aus 1'250 ein 1'−250. Ein
 Apostroph gehört jetzt zur Zahl, wenn er direkt zwischen zwei Ziffern steht. Den Rechen-Chip hatte D-718 vorher schon behoben.
+
+## §739 - D-719: Feldtypen auf der Ausprobieren-Seite (1.6.60)
+
+**Anlass:** Der Nutzer wollte die Modi der Tastatur testen können, ohne dafür passende Felder in anderen Apps zu suchen. Zu seiner Liste (Normal, Zahl,
+Datum, E-Mail, URL) kamen Einzeilig und Passwort dazu. Telefon fehlt, weil die Tastatur es wie Zahl und Datum behandelt.
+
+**Entscheidung des Nutzers (2026-12-31):** Das Feld verhält sich genau wie in der echten Welt, also gilt auch Androids eigener Zeichenfilter. Der Test
+mit dem echten Android-Code zeigt: Ein Datumsfeld nimmt den Punkt an (31.12.2026), aber keinen Doppelpunkt. Ein Zahlenfeld nimmt auch auf einem
+deutschen Gerät nur den Punkt als Dezimaltrenner, kein Komma.

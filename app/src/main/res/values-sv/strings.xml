@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Välj AdaptKey som ditt tangentbord</string>
     <string name="try_it_out_hint">Skriv här för att prova AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey är aktivt — varje inställning gäller direkt i det här fältet</string>
+    <string name="try_it_out_type_label">Fälttyp</string>
+    <string name="try_it_out_type_normal">Normal</string>
+    <string name="try_it_out_type_single_line">En rad</string>
+    <string name="try_it_out_type_number">Tal</string>
+    <string name="try_it_out_type_date">Datum</string>
+    <string name="try_it_out_type_email">E-post</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Lösenord</string>
     <string name="tab_try_it_out">Prova</string>
     <string name="tab_setup">Konfigurera</string>
     <string name="d644_keyboard_skin_title">Tangentbordets utseende</string>

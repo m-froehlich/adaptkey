@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Виберіть AdaptKey як свою клавіатуру</string>
     <string name="try_it_out_hint">Пишіть тут, щоб спробувати AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey активна — кожне налаштування одразу діє в цьому полі</string>
+    <string name="try_it_out_type_label">Тип поля</string>
+    <string name="try_it_out_type_normal">Звичайне</string>
+    <string name="try_it_out_type_single_line">Один рядок</string>
+    <string name="try_it_out_type_number">Число</string>
+    <string name="try_it_out_type_date">Дата</string>
+    <string name="try_it_out_type_email">Ел. пошта</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Пароль</string>
     <string name="tab_try_it_out">Спробувати</string>
     <string name="tab_setup">Налаштувати</string>
     <string name="d644_keyboard_skin_title">Оформлення клавіатури</string>

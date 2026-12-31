@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Piliin ang AdaptKey bilang iyong keyboard</string>
     <string name="try_it_out_hint">Mag-type dito para subukan ang AdaptKey</string>
     <string name="try_it_out_status_ready">Aktibo ang AdaptKey — agad na gumagana sa field na ito ang bawat setting</string>
+    <string name="try_it_out_type_label">Uri ng field</string>
+    <string name="try_it_out_type_normal">Normal</string>
+    <string name="try_it_out_type_single_line">Isang linya</string>
+    <string name="try_it_out_type_number">Numero</string>
+    <string name="try_it_out_type_date">Petsa</string>
+    <string name="try_it_out_type_email">Email</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Password</string>
     <string name="tab_try_it_out">Subukan</string>
     <string name="tab_setup">I-set up</string>
     <string name="d644_keyboard_skin_title">Itsura ng keyboard</string>

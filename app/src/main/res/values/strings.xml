@@ -610,6 +610,14 @@
     <string name="keyboard_setup_switch_summary">Choose AdaptKey as your keyboard</string>
     <string name="try_it_out_hint">Type here to try AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey is active — every setting applies live in this field</string>
+    <string name="try_it_out_type_label">Field type</string>
+    <string name="try_it_out_type_normal">Normal</string>
+    <string name="try_it_out_type_single_line">Single line</string>
+    <string name="try_it_out_type_number">Number</string>
+    <string name="try_it_out_type_date">Date</string>
+    <string name="try_it_out_type_email">Email</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Password</string>
     <string name="tab_try_it_out">Try it out</string>
     <string name="tab_setup">Set up</string>
     <string name="d644_keyboard_skin_title">Keyboard skin</string>

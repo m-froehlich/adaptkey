@@ -8,12 +8,15 @@ import android.content.ComponentName
 import android.content.Intent
 import android.os.Looper
 import android.provider.Settings
+import android.text.method.PasswordTransformationMethod
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Spinner
 import android.widget.TextView
 import com.google.android.material.tabs.TabLayout
 import de.froehlichmedia.adaptkey.AdaptKeyService
@@ -241,5 +244,98 @@ class TryItOutViewRoboTest {
         
         assertTrue(IncognitoPolicy.isFlagged(field.imeOptions))
         assertEquals(0, field.inputType and EditorInfo.TYPE_TEXT_FLAG_NO_SUGGESTIONS)
+    }
+    
+    private fun typeBox(activity: SettingsActivity): Spinner = activity.findViewById(R.id.try_it_out_type)
+    
+    private fun selectType(activity: SettingsActivity, type: TryItOutFieldType) {
+        typeBox(activity).setSelection(type.ordinal)
+        idle()
+    }
+    
+    /** Puts [text] into the field through the filters Android derives from the field type, as typing does. */
+    private fun accepted(activity: SettingsActivity, type: TryItOutFieldType, text: String): String {
+        selectType(activity, type)
+        val field = field(activity)
+        field.text.clear()
+        text.forEach { field.append(it.toString()) }
+        return field.text.toString()
+    }
+    
+    @Test
+    fun `the field starts as a normal one that keeps its text`() {
+        setReady(true)
+        val activity = launch()
+        field(activity).setText("Hallo")
+        idle()
+        
+        assertEquals(TryItOutFieldType.NORMAL.ordinal, typeBox(activity).selectedItemPosition)
+        assertEquals(TryItOutFieldType.NORMAL.inputType, field(activity).inputType)
+        assertEquals("Hallo", field(activity).text.toString())
+    }
+    
+    @Test
+    fun `every type declares the field, empties it and stays incognito`() {
+        setReady(true)
+        val activity = launch()
+        val field = field(activity)
+        for (type in TryItOutFieldType.entries.drop(1) + TryItOutFieldType.NORMAL) {
+            field.setText("1")
+            selectType(activity, type)
+            
+            val normal = type == TryItOutFieldType.NORMAL
+            assertEquals(type.name, type.inputType, field.inputType)
+            assertEquals(type.name, "", field.text.toString())
+            assertEquals(type.name, !normal, field.isSingleLine)
+            assertEquals(
+                type.name,
+                if (normal) ViewGroup.LayoutParams.MATCH_PARENT else ViewGroup.LayoutParams.WRAP_CONTENT,
+                field.layoutParams.height
+            )
+            assertEquals(type.name, type == TryItOutFieldType.PASSWORD, field.transformationMethod is PasswordTransformationMethod)
+            assertTrue(type.name, IncognitoPolicy.isFlagged(field.imeOptions))
+            assertTrue(type.name, isKeyboardOpen())
+        }
+    }
+    
+    @Test
+    @Config(qualifiers = "de-rDE")
+    fun `Android itself decides which characters a number and a date accept`() {
+        setReady(true)
+        val activity = launch()
+        
+        assertEquals("31.12.2026", accepted(activity, TryItOutFieldType.DATE, "31.12.2026"))
+        assertEquals("2026-12-31", accepted(activity, TryItOutFieldType.DATE, "2026-12-31"))
+        assertEquals("1230", accepted(activity, TryItOutFieldType.DATE, "12:30"))
+        assertEquals("-12.5", accepted(activity, TryItOutFieldType.NUMBER, "-12.5"))
+        assertEquals("125", accepted(activity, TryItOutFieldType.NUMBER, "12,5"))
+        assertEquals("53", accepted(activity, TryItOutFieldType.NUMBER, "5*3"))
+    }
+    
+    @Test
+    fun `type and text survive a recreation of the screen`() {
+        setReady(true)
+        val controller = start()
+        selectType(controller.get(), TryItOutFieldType.URL)
+        field(controller.get()).setText("example.org")
+        
+        controller.recreate()
+        idle()
+        
+        val activity = controller.get()
+        assertEquals(TryItOutFieldType.URL.ordinal, typeBox(activity).selectedItemPosition)
+        assertEquals(TryItOutFieldType.URL.inputType, field(activity).inputType)
+        assertEquals("example.org", field(activity).text.toString())
+    }
+    
+    @Test
+    fun `the type cannot be chosen before AdaptKey is the current keyboard`() {
+        setReady(false)
+        val activity = launch()
+        assertFalse(typeBox(activity).isEnabled)
+        
+        setDefault(true)
+        activity.onWindowFocusChanged(true)
+        assertTrue(typeBox(activity).isEnabled)
     }
 }

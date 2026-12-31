@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Alegeți AdaptKey ca tastatură</string>
     <string name="try_it_out_hint">Scrieți aici pentru a încerca AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey este activă — fiecare setare se aplică imediat în acest câmp</string>
+    <string name="try_it_out_type_label">Tip de câmp</string>
+    <string name="try_it_out_type_normal">Normal</string>
+    <string name="try_it_out_type_single_line">Un singur rând</string>
+    <string name="try_it_out_type_number">Număr</string>
+    <string name="try_it_out_type_date">Dată</string>
+    <string name="try_it_out_type_email">E-mail</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Parolă</string>
     <string name="tab_try_it_out">Încercați</string>
     <string name="tab_setup">Configurați</string>
     <string name="d644_keyboard_skin_title">Aspectul tastaturii</string>

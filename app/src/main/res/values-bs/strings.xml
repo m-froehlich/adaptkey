@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Odaberite AdaptKey kao svoju tastaturu</string>
     <string name="try_it_out_hint">Pišite ovdje da isprobate AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey je aktivan — svaka postavka odmah djeluje u ovom polju</string>
+    <string name="try_it_out_type_label">Vrsta polja</string>
+    <string name="try_it_out_type_normal">Normalno</string>
+    <string name="try_it_out_type_single_line">Jedan red</string>
+    <string name="try_it_out_type_number">Broj</string>
+    <string name="try_it_out_type_date">Datum</string>
+    <string name="try_it_out_type_email">E-mail</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Lozinka</string>
     <string name="tab_try_it_out">Isprobavanje</string>
     <string name="tab_setup">Podešavanje</string>
     <string name="d644_keyboard_skin_title">Izgled tastature</string>

@@ -5080,6 +5080,11 @@ suggestions come from the bundled data, and a tap on the pressed incognito toggl
 exception: the extra row is not pinned, so swiping down can be tried - it closes the row, then hides the
 keyboard. A manual incognito session pins the row here as everywhere (`IncognitoPolicy.pinsRow`).
 
+**The field type** (D-719) is chosen in a box above the field: normal, single line, number, date, email, URL or password
+(`TryItOutFieldType`). Each is declared the way an ordinary app declares it, and Android's own character filter applies, so a
+number field takes no comma and no `*`. Every type but the normal one makes the field one line high. Changing the type empties
+the field and opens the keyboard; incognito stays. The app starts with the normal type.
+
 **The card above it** leads through setup (`KeyboardSetup`): enable AdaptKey in the system settings, then select
 it in the input-method picker. Until both are done the field cannot be focused. The state is re-read on resume
 and on regained window focus, as the picker is only a dialog.

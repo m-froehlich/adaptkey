@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Vyberte AdaptKey ako svoju klávesnicu</string>
     <string name="try_it_out_hint">Píšte sem a vyskúšajte AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey je aktívna — každé nastavenie sa v tomto poli prejaví okamžite</string>
+    <string name="try_it_out_type_label">Typ poľa</string>
+    <string name="try_it_out_type_normal">Normálne</string>
+    <string name="try_it_out_type_single_line">Jeden riadok</string>
+    <string name="try_it_out_type_number">Číslo</string>
+    <string name="try_it_out_type_date">Dátum</string>
+    <string name="try_it_out_type_email">E-mail</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Heslo</string>
     <string name="tab_try_it_out">Vyskúšať</string>
     <string name="tab_setup">Nastaviť</string>
     <string name="d644_keyboard_skin_title">Vzhľad klávesnice</string>

@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Pilih AdaptKey sebagai keyboard Anda</string>
     <string name="try_it_out_hint">Ketik di sini untuk mencoba AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey aktif — setiap pengaturan langsung berlaku di kolom ini</string>
+    <string name="try_it_out_type_label">Jenis kolom</string>
+    <string name="try_it_out_type_normal">Normal</string>
+    <string name="try_it_out_type_single_line">Satu baris</string>
+    <string name="try_it_out_type_number">Angka</string>
+    <string name="try_it_out_type_date">Tanggal</string>
+    <string name="try_it_out_type_email">Email</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Kata sandi</string>
     <string name="tab_try_it_out">Coba</string>
     <string name="tab_setup">Siapkan</string>
     <string name="d644_keyboard_skin_title">Tampilan keyboard</string>

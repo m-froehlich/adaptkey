@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Pilih AdaptKey sebagai papan kekunci anda</string>
     <string name="try_it_out_hint">Taip di sini untuk mencuba AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey aktif — setiap tetapan berkuat kuasa serta-merta dalam medan ini</string>
+    <string name="try_it_out_type_label">Jenis medan</string>
+    <string name="try_it_out_type_normal">Biasa</string>
+    <string name="try_it_out_type_single_line">Satu baris</string>
+    <string name="try_it_out_type_number">Nombor</string>
+    <string name="try_it_out_type_date">Tarikh</string>
+    <string name="try_it_out_type_email">E-mel</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Kata laluan</string>
     <string name="tab_try_it_out">Cuba</string>
     <string name="tab_setup">Sediakan</string>
     <string name="d644_keyboard_skin_title">Rupa papan kekunci</string>

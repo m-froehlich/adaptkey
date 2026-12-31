@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- D-671: content of TryItOutView. The field takes all the room the setup card leaves and scrolls itself. -->
+<!-- D-671: content of TryItOutView. The field takes all the room the setup card leaves and scrolls itself,
+     but is only one line high for every field type except the normal one (D-719). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -36,10 +37,34 @@
             android:visibility="gone" />
     </LinearLayout>
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/try_it_out_type"
+            android:text="@string/try_it_out_type_label"
+            android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+        <!-- Not saved by itself: TryItOutView restores the type before the field gets its text back. -->
+        <Spinner
+            android:id="@id/try_it_out_type"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:saveEnabled="false" />
+    </LinearLayout>
+
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="4dp"
         android:layout_weight="1">
 
         <EditText

@@ -6,17 +6,25 @@ package de.froehlichmedia.adaptkey.settings
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.os.Bundle
+import android.os.Parcelable
 import android.provider.Settings
 import android.util.AttributeSet
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.Spinner
 import android.widget.TextView
+import androidx.core.os.BundleCompat
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.core.widget.doAfterTextChanged
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
@@ -30,23 +38,29 @@ import de.froehlichmedia.adaptkey.onboarding.WizardStep
  *
  * The field asks for no personalized learning, so trying things out teaches the keyboard nothing. It fills the
  * tab and carries the app version as a watermark, which makes way for text that reaches it.
+ *
+ * D-719: a selection box turns the field into another kind of field, see [TryItOutFieldType].
  */
 class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : FrameLayout(context, attrs) {
     
     private val status: TextView
     private val action: Button
     private val close: View
+    private val typeBox: Spinner
     private val field: EditText
     private val version: TextView
     
     /** Whether the keyboard is to open as soon as that is possible, see [openKeyboardIfPossible]. */
     private var keyboardWanted = false
     
+    private var fieldType = TryItOutFieldType.NORMAL
+    
     init {
         inflate(context, R.layout.view_try_it_out, this)
         status = findViewById(R.id.try_it_out_status)
         action = findViewById(R.id.try_it_out_action)
         close = findViewById(R.id.try_it_out_close)
+        typeBox = findViewById(R.id.try_it_out_type)
         field = findViewById(R.id.try_it_out_field)
         version = findViewById(R.id.try_it_out_version)
         // android:imeOptions has no value for this flag.
@@ -57,6 +71,25 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
         close.setOnClickListener {
             OnboardingStore.save(context, OnboardingStore.load(context).finished())
             refresh()
+        }
+        typeBox.adapter = ArrayAdapter(
+            context,
+            android.R.layout.simple_spinner_dropdown_item,
+            TryItOutFieldType.entries.map { context.getString(it.label) }
+        )
+        typeBox.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val selected = TryItOutFieldType.entries[position]
+                // Also reported for the initial and for a restored selection.
+                if (selected != fieldType) {
+                    // The text may not fit the new type, and a password must not become readable.
+                    field.text.clear()
+                    applyFieldType(selected)
+                    openKeyboard()
+                }
+            }
+            
+            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
         }
         // Posted: the text's line layout is only up to date after the pending layout pass.
         field.doAfterTextChanged {
@@ -72,6 +105,32 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         refresh()
+    }
+    
+    /** Declares the field as [type], which also restarts the input, so that the keyboard follows at once. */
+    private fun applyFieldType(type: TryItOutFieldType) {
+        fieldType = type
+        field.inputType = type.inputType
+        field.updateLayoutParams {
+            height = if (type == TryItOutFieldType.NORMAL) ViewGroup.LayoutParams.MATCH_PARENT else ViewGroup.LayoutParams.WRAP_CONTENT
+        }
+    }
+    
+    override fun onSaveInstanceState(): Parcelable = Bundle().apply {
+        putParcelable(STATE_SUPER, super.onSaveInstanceState())
+        putString(STATE_FIELD_TYPE, fieldType.name)
+    }
+    
+    /** Runs before the field restores its own text, which therefore meets the right field type. */
+    override fun onRestoreInstanceState(state: Parcelable?) {
+        if (state !is Bundle) {
+            super.onRestoreInstanceState(state)
+            return
+        }
+        super.onRestoreInstanceState(BundleCompat.getParcelable(state, STATE_SUPER, Parcelable::class.java))
+        val type = TryItOutFieldType.entries.find { it.name == state.getString(STATE_FIELD_TYPE) } ?: return
+        applyFieldType(type)
+        typeBox.setSelection(type.ordinal)
     }
     
     /** Lets the card welcome the user to the setup wizard, or offer to continue a paused one. */
@@ -110,6 +169,7 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
         }
         action.isVisible = !ready || offersWizard
         close.isVisible = offersWizard
+        typeBox.isEnabled = ready
         if (field.isEnabled != ready) {
             field.isEnabled = ready
             field.isFocusable = ready
@@ -153,7 +213,8 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
     private fun updateVersionVisibility() {
         val layout = field.layout ?: return
         val textTop = field.totalPaddingTop
-        var covered = version.top < field.top + textTop + field.lineHeight
+        val firstLineBottom = if (fieldType == TryItOutFieldType.NORMAL) field.top + textTop + field.lineHeight else field.bottom
+        var covered = version.top < firstLineBottom
         if (!covered && field.length() > 0) {
             val versionTop = version.top - field.top - textTop + field.scrollY
             val versionBottom = version.bottom - field.top - textTop + field.scrollY
@@ -190,5 +251,10 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
                 }
             }
         }
+    }
+    
+    private companion object {
+        const val STATE_SUPER = "super"
+        const val STATE_FIELD_TYPE = "fieldType"
     }
 }

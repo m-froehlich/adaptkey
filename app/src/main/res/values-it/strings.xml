@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Scegli AdaptKey come tastiera</string>
     <string name="try_it_out_hint">Scrivi qui per provare AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey è attivo — ogni impostazione ha effetto immediato in questo campo</string>
+    <string name="try_it_out_type_label">Tipo di campo</string>
+    <string name="try_it_out_type_normal">Normale</string>
+    <string name="try_it_out_type_single_line">Una riga</string>
+    <string name="try_it_out_type_number">Numero</string>
+    <string name="try_it_out_type_date">Data</string>
+    <string name="try_it_out_type_email">E-mail</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Password</string>
     <string name="tab_try_it_out">Prova</string>
     <string name="tab_setup">Configura</string>
     <string name="d644_keyboard_skin_title">Aspetto della tastiera</string>

@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Kies AdaptKey als je toetsenbord</string>
     <string name="try_it_out_hint">Typ hier om AdaptKey te proberen</string>
     <string name="try_it_out_status_ready">AdaptKey is actief — elke instelling werkt meteen in dit veld</string>
+    <string name="try_it_out_type_label">Veldtype</string>
+    <string name="try_it_out_type_normal">Normaal</string>
+    <string name="try_it_out_type_single_line">Eén regel</string>
+    <string name="try_it_out_type_number">Getal</string>
+    <string name="try_it_out_type_date">Datum</string>
+    <string name="try_it_out_type_email">E-mail</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Wachtwoord</string>
     <string name="tab_try_it_out">Uitproberen</string>
     <string name="tab_setup">Instellen</string>
     <string name="d644_keyboard_skin_title">Uiterlijk van het toetsenbord</string>

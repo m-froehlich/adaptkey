@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Válassza az AdaptKey-t billentyűzetként</string>
     <string name="try_it_out_hint">Írjon ide az AdaptKey kipróbálásához</string>
     <string name="try_it_out_status_ready">Az AdaptKey aktív — ebben a mezőben minden beállítás azonnal érvényesül</string>
+    <string name="try_it_out_type_label">Mezőtípus</string>
+    <string name="try_it_out_type_normal">Normál</string>
+    <string name="try_it_out_type_single_line">Egysoros</string>
+    <string name="try_it_out_type_number">Szám</string>
+    <string name="try_it_out_type_date">Dátum</string>
+    <string name="try_it_out_type_email">E-mail</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Jelszó</string>
     <string name="tab_try_it_out">Kipróbálás</string>
     <string name="tab_setup">Beállítás</string>
     <string name="d644_keyboard_skin_title">Billentyűzet megjelenése</string>

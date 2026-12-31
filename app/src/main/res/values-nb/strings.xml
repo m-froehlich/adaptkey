@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Velg AdaptKey som tastatur</string>
     <string name="try_it_out_hint">Skriv her for å prøve AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey er aktivt — alle innstillinger virker med en gang i dette feltet</string>
+    <string name="try_it_out_type_label">Felttype</string>
+    <string name="try_it_out_type_normal">Normal</string>
+    <string name="try_it_out_type_single_line">Én linje</string>
+    <string name="try_it_out_type_number">Tall</string>
+    <string name="try_it_out_type_date">Dato</string>
+    <string name="try_it_out_type_email">E-post</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Passord</string>
     <string name="tab_try_it_out">Prøv</string>
     <string name="tab_setup">Konfigurer</string>
     <string name="d644_keyboard_skin_title">Tastaturutseende</string>

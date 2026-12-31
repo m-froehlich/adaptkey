@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Izvēlieties AdaptKey kā savu tastatūru</string>
     <string name="try_it_out_hint">Rakstiet šeit, lai izmēģinātu AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey ir aktīva — katrs iestatījums šajā laukā darbojas uzreiz</string>
+    <string name="try_it_out_type_label">Lauka veids</string>
+    <string name="try_it_out_type_normal">Parasts</string>
+    <string name="try_it_out_type_single_line">Viena rinda</string>
+    <string name="try_it_out_type_number">Skaitlis</string>
+    <string name="try_it_out_type_date">Datums</string>
+    <string name="try_it_out_type_email">E-pasts</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Parole</string>
     <string name="tab_try_it_out">Izmēģināt</string>
     <string name="tab_setup">Iestatīt</string>
     <string name="d644_keyboard_skin_title">Tastatūras izskats</string>

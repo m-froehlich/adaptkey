@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">AdaptKey-i klaviaturanız kimi seçin</string>
     <string name="try_it_out_hint">AdaptKey-i sınamaq üçün buraya yazın</string>
     <string name="try_it_out_status_ready">AdaptKey aktivdir — hər ayar bu sahədə dərhal tətbiq olunur</string>
+    <string name="try_it_out_type_label">Sahə növü</string>
+    <string name="try_it_out_type_normal">Normal</string>
+    <string name="try_it_out_type_single_line">Tək sətir</string>
+    <string name="try_it_out_type_number">Rəqəm</string>
+    <string name="try_it_out_type_date">Tarix</string>
+    <string name="try_it_out_type_email">E-poçt</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Parol</string>
     <string name="tab_try_it_out">Sınayın</string>
     <string name="tab_setup">Ayarlayın</string>
     <string name="d644_keyboard_skin_title">Klaviatura görünüşü</string>

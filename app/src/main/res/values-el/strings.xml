@@ -535,6 +535,14 @@
     <string name="keyboard_setup_switch_summary">Επιλέξτε το AdaptKey ως πληκτρολόγιό σας</string>
     <string name="try_it_out_hint">Πληκτρολογήστε εδώ για να δοκιμάσετε το AdaptKey</string>
     <string name="try_it_out_status_ready">Το AdaptKey είναι ενεργό — κάθε ρύθμιση εφαρμόζεται αμέσως σε αυτό το πεδίο</string>
+    <string name="try_it_out_type_label">Τύπος πεδίου</string>
+    <string name="try_it_out_type_normal">Κανονικό</string>
+    <string name="try_it_out_type_single_line">Μία γραμμή</string>
+    <string name="try_it_out_type_number">Αριθμός</string>
+    <string name="try_it_out_type_date">Ημερομηνία</string>
+    <string name="try_it_out_type_email">Email</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Κωδικός πρόσβασης</string>
     <string name="tab_try_it_out">Δοκιμή</string>
     <string name="tab_setup">Ρύθμιση</string>
     <string name="d644_keyboard_skin_title">Εμφάνιση πληκτρολογίου</string>

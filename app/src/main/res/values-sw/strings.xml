@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Chagua AdaptKey kama kibodi yako</string>
     <string name="try_it_out_hint">Andika hapa ili kujaribu AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey inatumika — kila mpangilio hufanya kazi papo hapo katika sehemu hii</string>
+    <string name="try_it_out_type_label">Aina ya sehemu</string>
+    <string name="try_it_out_type_normal">Kawaida</string>
+    <string name="try_it_out_type_single_line">Mstari mmoja</string>
+    <string name="try_it_out_type_number">Nambari</string>
+    <string name="try_it_out_type_date">Tarehe</string>
+    <string name="try_it_out_type_email">Barua pepe</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Nenosiri</string>
     <string name="tab_try_it_out">Jaribu</string>
     <string name="tab_setup">Sanidi</string>
     <string name="d644_keyboard_skin_title">Mwonekano wa kibodi</string>

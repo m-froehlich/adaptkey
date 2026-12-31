@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Valitse AdaptKey näppäimistöksesi</string>
     <string name="try_it_out_hint">Kokeile AdaptKeytä kirjoittamalla tähän</string>
     <string name="try_it_out_status_ready">AdaptKey on käytössä — jokainen asetus vaikuttaa tässä kentässä heti</string>
+    <string name="try_it_out_type_label">Kentän tyyppi</string>
+    <string name="try_it_out_type_normal">Tavallinen</string>
+    <string name="try_it_out_type_single_line">Yksirivinen</string>
+    <string name="try_it_out_type_number">Numero</string>
+    <string name="try_it_out_type_date">Päivämäärä</string>
+    <string name="try_it_out_type_email">Sähköposti</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Salasana</string>
     <string name="tab_try_it_out">Kokeile</string>
     <string name="tab_setup">Määritä</string>
     <string name="d644_keyboard_skin_title">Näppäimistön ulkoasu</string>

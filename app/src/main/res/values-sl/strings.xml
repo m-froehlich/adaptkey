@@ -485,6 +485,14 @@
     <string name="keyboard_setup_switch_summary">Izberite AdaptKey za svojo tipkovnico</string>
     <string name="try_it_out_hint">Tukaj preizkusite AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey je dejaven; vsaka nastavitev v tem polju velja takoj</string>
+    <string name="try_it_out_type_label">Vrsta polja</string>
+    <string name="try_it_out_type_normal">Običajno</string>
+    <string name="try_it_out_type_single_line">Ena vrstica</string>
+    <string name="try_it_out_type_number">Število</string>
+    <string name="try_it_out_type_date">Datum</string>
+    <string name="try_it_out_type_email">E-pošta</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Geslo</string>
     <string name="tab_try_it_out">Preizkusi</string>
     <string name="tab_setup">Nastavi</string>
     <string name="d644_keyboard_skin_title">Videz tipkovnice</string>

@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">AdaptKey\'i klavyeniz olarak seçin</string>
     <string name="try_it_out_hint">AdaptKey\'i denemek için buraya yazın</string>
     <string name="try_it_out_status_ready">AdaptKey etkin — her ayar bu alanda hemen geçerli olur</string>
+    <string name="try_it_out_type_label">Alan türü</string>
+    <string name="try_it_out_type_normal">Normal</string>
+    <string name="try_it_out_type_single_line">Tek satır</string>
+    <string name="try_it_out_type_number">Sayı</string>
+    <string name="try_it_out_type_date">Tarih</string>
+    <string name="try_it_out_type_email">E-posta</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Şifre</string>
     <string name="tab_try_it_out">Deneyin</string>
     <string name="tab_setup">Ayarlayın</string>
     <string name="d644_keyboard_skin_title">Klavye görünümü</string>

@@ -476,6 +476,14 @@
     <string name="keyboard_setup_switch_summary">Pasirinkite AdaptKey kaip savo klaviatūrą</string>
     <string name="try_it_out_hint">Rašykite čia ir išbandykite AdaptKey</string>
     <string name="try_it_out_status_ready">AdaptKey aktyvi — kiekvienas nustatymas šiame lauke pritaikomas iškart</string>
+    <string name="try_it_out_type_label">Lauko tipas</string>
+    <string name="try_it_out_type_normal">Įprastas</string>
+    <string name="try_it_out_type_single_line">Viena eilutė</string>
+    <string name="try_it_out_type_number">Skaičius</string>
+    <string name="try_it_out_type_date">Data</string>
+    <string name="try_it_out_type_email">El. paštas</string>
+    <string name="try_it_out_type_url">URL</string>
+    <string name="try_it_out_type_password">Slaptažodis</string>
     <string name="tab_try_it_out">Išbandyti</string>
     <string name="tab_setup">Nustatyti</string>
     <string name="d644_keyboard_skin_title">Klaviatūros išvaizda</string>
