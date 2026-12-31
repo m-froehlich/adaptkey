@@ -567,7 +567,9 @@ now-converged phone-style order - rather than the calculator-style `7 8 9` / `4 
 originally shipped with; the operator column (`+ − × ÷` top to bottom) and every other key's row position are
 unaffected by this mirror. The minus key's sign flips via long-press. D-498: the `÷` key's popup offers
 `/ \ ÷ :` (the backslash directly after the slash; `÷` itself stays pre-selected by value). Currency glyph
-and decimal/thousands separators are resolved from the device locale.
+and decimal/thousands separators are resolved from the device locale. D-717: the decimal separator key has the
+plain apostrophe `'` as a fixed left corner (1'250, 6'); its right corner, the release default, stays the
+thousands separator. The sign flip takes a number with `'` or `’` directly between two digits as a whole.
 
 D-674: the layer's `=` — and the number row's 0-left `=` (L-06's own corner, the door that carries this
 feature into ordinary prose fields) — is the calculator evaluation's explicit trigger now. Every commit of

@@ -57,6 +57,9 @@ object SymbolLayout {
     // Page 1's own 0 key carries # as a long-press hint - needed for fields marked as a phone number.
     private const val HASH_HINT = "#"
     
+    // D-717: the fixed left corner of page 1's decimal separator key - for Swiss amounts (1'250) and feet (6').
+    private const val APOSTROPHE_HINT = "'"
+    
     /**
      * §31: the calculator page's minus key (U+2212, not the ASCII hyphen). Exposed so
      * [KeyboardLayout.hasLongPressAction] and [de.froehlichmedia.adaptkey.AdaptKeyService]'s long-press-to-
@@ -228,13 +231,35 @@ object SymbolLayout {
             listOf(
                 Key(label = "ABC", code = KeyCode.LETTERS, weight = ABC_DECIMAL_WEIGHT),
                 charKey('0', hint = HASH_HINT, weight = CALC_DIGIT_COLUMN_WEIGHT - 2 * ABC_DECIMAL_WEIGHT),
-                charKey(format.decimalSeparator, hint = format.thousandsSeparatorHint, weight = ABC_DECIMAL_WEIGHT),
+                decimalSeparatorKey(format),
                 charKey('÷', alternatives = DIVIDE_ALTERNATIVES),
                 Key(label = "↵", code = KeyCode.ENTER, weight = CALC_COLUMN_WEIGHT)
             )
         )
         
         return result
+    }
+    
+    /**
+     * D-717: page 1's decimal separator key. Main character and right corner (the release default) follow the
+     * locale, the left corner is always the plain apostrophe. Should the thousands separator be that very
+     * apostrophe, the key keeps its single corner instead of showing the same character twice.
+     *
+     * @param format the resolved separators
+     * @return the key for row 5
+     */
+    internal fun decimalSeparatorKey(format: CalculatorLocale.Format): Key {
+        val right = format.thousandsSeparatorHint
+        if (right == APOSTROPHE_HINT) {
+            return charKey(format.decimalSeparator, hint = right, weight = ABC_DECIMAL_WEIGHT)
+        }
+        return charKey(
+            format.decimalSeparator,
+            hint = right,
+            leftHint = APOSTROPHE_HINT,
+            alternatives = listOf(APOSTROPHE_HINT, right),
+            weight = ABC_DECIMAL_WEIGHT
+        )
     }
     
     private fun catchAllRows(proportions: KeyProportions, locale: Locale): List<List<Key>> {
@@ -348,8 +373,8 @@ object SymbolLayout {
         )
     }
     
-    private fun charKey(c: Char, hint: String? = null, alternatives: List<String> = emptyList(), weight: Float = 1f): Key {
-        return Key(label = c.toString(), code = KeyCode.CHAR, char = c, hint = hint, alternatives = alternatives, weight = weight)
+    private fun charKey(c: Char, hint: String? = null, leftHint: String? = null, alternatives: List<String> = emptyList(), weight: Float = 1f): Key {
+        return Key(label = c.toString(), code = KeyCode.CHAR, char = c, hint = hint, leftHint = leftHint, alternatives = alternatives, weight = weight)
     }
     
     /** §53: a key that commits its own multi-character [label] verbatim on a plain tap ([KeyCode.TEXT]). */

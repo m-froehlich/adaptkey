@@ -37124,3 +37124,14 @@ passende Schriftzeichen fehlt auf vielen Handys, deshalb wird sie gezeichnet.
 
 **Wortspende (D-693):** Die Schwelle von 100 fehlenden Wörtern war selbst bei einer langen Liste kaum zu erreichen und zählte Namen mit, die niemand
 spenden soll. Gezählt wird jetzt nur, was die App vorauswählen würde, und ab 25 davon erscheint der Hinweis.
+
+## §738 - D-717: Apostroph auf der Zahlenseite (1.6.59)
+
+**Anlass:** Auf der Zahlenseite fehlte der Apostroph ganz, für Schweizer Beträge (1'250) und Fuß (6'). Aus dem Plan für Tablet und Querformat (D-716)
+hat der Nutzer die Zahlenseite herausgehalten, bis auf diese eine Änderung.
+
+**Umsetzung:** Die Taste mit dem Dezimaltrenner trägt links oben fest `'`. Tippen und langes Drücken mit Loslassen geben dasselbe wie vorher, der
+Apostroph braucht im Popup einen Schritt nach links. In der Schweiz stehen `'` und `’` nebeneinander, weil es verschiedene Zeichen sind.
+
+**Vorzeichenwechsel (Entscheidung des Nutzers, 2026-12-31, zusammen mit dem Apostroph):** Langes Drücken auf Minus machte aus 1'250 ein 1'−250. Ein
+Apostroph gehört jetzt zur Zahl, wenn er direkt zwischen zwei Ziffern steht. Den Rechen-Chip hatte D-718 vorher schon behoben.

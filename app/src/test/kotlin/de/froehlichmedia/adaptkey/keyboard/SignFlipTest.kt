@@ -41,6 +41,23 @@ class SignFlipTest {
     }
     
     @Test
+    fun `D-717 a number with apostrophes as thousands separators is flipped as a whole and back`() {
+        for (number in listOf("1'250", "1\u2019250", "1'250'000.50")) {
+            val negative = "${SymbolLayout.MINUS_SIGN}$number"
+            
+            assertEquals(SignFlip.Result(deleteLength = number.length, insertText = negative), SignFlip.resultFor(number))
+            assertEquals(SignFlip.Result(deleteLength = negative.length, insertText = number), SignFlip.resultFor(negative))
+        }
+    }
+    
+    @Test
+    fun `D-717 an apostrophe that is not between two digits does not belong to the number`() {
+        assertNull(SignFlip.resultFor("6'"))
+        assertEquals(SignFlip.Result(deleteLength = 3, insertText = "${SymbolLayout.MINUS_SIGN}250"), SignFlip.resultFor("'250"))
+        assertEquals(SignFlip.Result(deleteLength = 3, insertText = "${SymbolLayout.MINUS_SIGN}250"), SignFlip.resultFor("Max' 250"))
+    }
+    
+    @Test
     fun `no number directly before the caret yields no edit`() {
         assertNull(SignFlip.resultFor(""))
         assertNull(SignFlip.resultFor("Hallo"))

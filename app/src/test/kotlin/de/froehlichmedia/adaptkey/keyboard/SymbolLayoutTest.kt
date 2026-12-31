@@ -171,6 +171,43 @@ class SymbolLayoutTest {
     }
     
     @Test
+    fun `D-717 the decimal separator key carries the apostrophe left and the thousands separator right`() {
+        val expected = listOf(
+            Triple(Locale.GERMANY, ',', "."),
+            Triple(Locale.US, '.', ","),
+            Triple(Locale("de", "CH"), '.', "\u2019")
+        )
+        for ((locale, separator, thousands) in expected) {
+            val key = SymbolLayout.rows(1, locale = locale)[4][2]
+            
+            assertEquals(separator, key.char)
+            assertEquals("'", key.leftHint)
+            assertEquals(thousands, key.hint)
+            assertEquals(listOf("'", thousands), key.alternatives)
+            assertEquals(thousands, key.defaultCornerHint)
+        }
+    }
+    
+    @Test
+    fun `D-717 the decimal separator key's popup pre-selects the thousands separator`() {
+        val key = SymbolLayout.rows(1, locale = Locale.GERMANY)[4][2]
+        
+        assertTrue(HorizontalLongPressPopup.isDualCornerStraddle(key, key.alternatives))
+        val placement = HorizontalLongPressPopup.cornerRowPlacement(500f, key.alternatives, listOf(100f, 100f), 10f, 990f)
+        assertEquals(".", placement.alternatives[placement.preSelectedIndex])
+    }
+    
+    @Test
+    fun `D-717 a plain apostrophe as thousands separator is not shown twice`() {
+        val format = CalculatorLocale.resolve(Locale.US).copy(thousandsSeparatorHint = "'")
+        val key = SymbolLayout.decimalSeparatorKey(format)
+        
+        assertEquals("'", key.hint)
+        assertNull(key.leftHint)
+        assertTrue(key.alternatives.isEmpty())
+    }
+    
+    @Test
     fun `D-102 page 2 is now five rows, upgraded from a plain leftover catch-all`() {
         val rows = SymbolLayout.rows(2)
         
