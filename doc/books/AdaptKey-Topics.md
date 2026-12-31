@@ -865,4 +865,6 @@ Conventions:
 
 | D-715 | Title Icons | the app icon beside the title of the settings, the icon of a category beside its title, and a data drum instead of the cloud for backup and diagnostics | ← User request 2026-12-31 |
 
-**Next free number: D-716.** (Highest assigned: D-715.)
+| D-716 | Tablet and Landscape Layout | on wide screens the letters sit at the typing hand with a number block beside them, or the keyboard is split with a number field between the halves; no full-screen mode in landscape any more, and rows no higher than the screen allows | ← User request 2026-12-31, plan `tablet-and-landscape-layout.md` |
+
+**Next free number: D-719.** (Highest assigned: D-716; D-717 and D-718 are reserved for the apostrophe on the number page and the fix of the calculator chip.)
