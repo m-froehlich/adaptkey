@@ -804,7 +804,7 @@ its note lives under Older Rounds). Never read this section in full - locate per
 - **D-717 [Number Page Apostrophe] - IMPLEMENTED (1.6.59), device test pending:** `SymbolLayout.decimalSeparatorKey` gives the decimal separator key
   `'` as a fixed left corner, tap and release default unchanged. `SignFlip` takes apostrophes between two digits as part of the number. 1.6.59 is also
   the first version with D-718 (Calculator Chip Cut Numbers). Plan `number-page-apostrophe.md`, Spec L-07.
-- **D-719 [Try-It-Out Field Types] - IMPLEMENTED (1.6.60), device test pending:** `TryItOutFieldType` holds the seven types, `TryItOutView` applies them
+- **D-719 [Try-It-Out Field Types] - DONE (1.6.60), confirmed on the phone 2026-12-31:** `TryItOutFieldType` holds the seven types, `TryItOutView` applies them
   to the one field; the service is unchanged. 8 strings in all 33 languages. Tests: `TryItOutViewRoboTest`. No plan, Spec §57.
 - **D-714 [Settings Regrouping] - DONE (1.6.56), closed by the user 2026-12-30:** new pages `settings_personal_data.xml` and `settings_llm.xml` in
   `SettingsScreens`, ten pages now; no preference key or default changed. `LlmStatisticsText` supplies the statistics, `SettingsActivity` shows them as
