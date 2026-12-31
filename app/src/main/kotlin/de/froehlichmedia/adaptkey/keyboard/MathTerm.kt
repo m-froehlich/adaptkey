@@ -39,7 +39,9 @@ import kotlin.math.sqrt
  * "logic" and the capitalised German "Rad" reject).
  *
  * Deliberately outside the grammar (they end the walk): thousands separators and currency
- * glyphs, ASCII `*`/`&` (code contexts), any uppercase function spelling. There is no implicit
+ * glyphs, ASCII `*`/`&` (code contexts), any uppercase function spelling. D-718: where one of
+ * [TERM_BREAKERS] ends the walk directly between two digits, there is no term at all - the walk
+ * would have cut a number or a calculation in two and offered a wrong result. There is no implicit
  * detection anywhere — without a deliberate `=` nothing ever evaluates, so prose ranges
  * ("3-4", "2012-2015") never fire.
  *
@@ -79,6 +81,13 @@ object MathTerm {
     private const val DIVIDE = '÷'
     private const val PI_CHAR = 'π'
     private const val SQRT = '√'
+
+    /**
+     * D-718: foreign characters that belong to a number or a calculation when they stand directly
+     * between two digits: the other locale's decimal or the thousands separator, both apostrophes
+     * (Swiss grouping), and the ASCII spellings of times and divided by.
+     */
+    private const val TERM_BREAKERS = ".,'\u2019*:"
 
     /** The superscript digits (D-105/D-92 popups), mapped to their plain values. */
     private val SUPERSCRIPTS = mapOf(
@@ -175,7 +184,8 @@ object MathTerm {
      * the walk ([SignFlip]'s precedent). Whitespace is collected only *between* tokens; a letter
      * run joins only when it fully segments into [FUNCTION_TOKENS]; everything else (`,` `:`
      * currency glyphs, `~` `&` `|`, `*`, any other letter run) ends the walk. Returns the term's
-     * start index, or null when no token at all was collected.
+     * start index, or null when no token at all was collected or one of [TERM_BREAKERS] stands
+     * directly between two digits (D-718: no chip is better than the result of half a term).
      */
     private fun termStart(before: String, end: Int, decimalSeparator: Char): Int? {
         var i = end
@@ -205,10 +215,16 @@ object MathTerm {
                     }
                     sawToken = true
                 }
+                c in TERM_BREAKERS && isBetweenDigits(before, i - 1, end) -> return null
                 else -> return if (sawToken) i else null
             }
         }
         return if (sawToken) i else null
+    }
+
+    /** Whether the characters directly before and after [index] are digits, looking no further than [end]. */
+    private fun isBetweenDigits(before: String, index: Int, end: Int): Boolean {
+        return index > 0 && index + 1 < end && before[index - 1].isDigit() && before[index + 1].isDigit()
     }
 
     private fun isTermChar(c: Char, decimalSeparator: Char): Boolean {

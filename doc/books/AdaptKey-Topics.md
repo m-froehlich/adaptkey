@@ -867,4 +867,6 @@ Conventions:
 
 | D-716 | Tablet and Landscape Layout | on wide screens the letters sit at the typing hand with a number block beside them, or the keyboard is split with a number field between the halves; no full-screen mode in landscape any more, and rows no higher than the screen allows | ← User request 2026-12-31, plan `tablet-and-landscape-layout.md` |
 
-**Next free number: D-719.** (Highest assigned: D-716; D-717 and D-718 are reserved for the apostrophe on the number page and the fix of the calculator chip.)
+| D-718 | Calculator Chip Cut Numbers | no result chip any more where a foreign separator, an apostrophe, `*` or `:` between two digits ended the term, as only the rest of the number or calculation was evaluated | ← Found 2026-12-31 while planning D-716 |
+
+**Next free number: D-719.** (Highest assigned: D-718; D-717 is reserved for the apostrophe on the number page.)

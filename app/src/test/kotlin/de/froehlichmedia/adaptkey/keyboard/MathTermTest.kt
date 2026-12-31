@@ -264,10 +264,55 @@ class MathTermTest {
         assertEquals("13.5", MathTerm.evaluate("12.5+1=", us)?.formatted)
     }
 
+    // ---------------------------------------------------------------- D-718: numbers cut in two
+
     @Test
-    fun `a german thousands dot ends the walk and the rest evaluates`() {
-        // Documented accepted edge (plan §8): explicit tap, non-destructive.
-        assertEquals("5", MathTerm.evaluate("1.000+5=", de)?.formatted)
+    fun `the other decimal separator inside a number offers nothing`() {
+        assertNull(MathTerm.evaluate("12+3.5+2=", de))
+        assertNull(MathTerm.evaluate("3.5+2=", de))
+        assertNull(MathTerm.evaluate("12+3,5+2=", us))
+        assertNull(MathTerm.evaluate("3,5+2=", us))
+    }
+
+    @Test
+    fun `the own decimal separator in the same terms still evaluates`() {
+        assertEquals("17,5", MathTerm.evaluate("12+3,5+2=", de)?.formatted)
+        assertEquals("17.5", MathTerm.evaluate("12+3.5+2=", us)?.formatted)
+    }
+
+    @Test
+    fun `a thousands separator offers nothing`() {
+        assertNull(MathTerm.evaluate("1.000+5=", de))
+        assertNull(MathTerm.evaluate("1.234,5+1=", de))
+        assertNull(MathTerm.evaluate("1,000+5=", us))
+        assertNull(MathTerm.evaluate("1,234.5+1=", us))
+    }
+
+    @Test
+    fun `an apostrophe or a space as grouping offers nothing`() {
+        for (group in listOf("'", "\u2019", " ", "\u00a0", "\u202f")) {
+            assertNull(MathTerm.evaluate("1${group}250+1=", de))
+            assertNull(MathTerm.evaluate("1${group}250+1=", us))
+        }
+    }
+
+    @Test
+    fun `an ascii asterisk or a colon between digits offers nothing`() {
+        for (separator in listOf(de, us)) {
+            assertNull(MathTerm.evaluate("3*4+5=", separator))
+            assertNull(MathTerm.evaluate("10:2+3=", separator))
+            assertNull(MathTerm.evaluate("12:30+15=", separator))
+        }
+    }
+
+    @Test
+    fun `punctuation of the prose before a term still ends the walk`() {
+        assertEquals("7", MathTerm.evaluate("Das sind. 5+2=", de)?.formatted)
+        assertEquals("7", MathTerm.evaluate("Es war 2024. 5+2=", de)?.formatted)
+        assertEquals("7", MathTerm.evaluate("Ende.5+2=", de)?.formatted)
+        assertEquals("7", MathTerm.evaluate("Das sind, 5+2=", us)?.formatted)
+        assertEquals("7", MathTerm.evaluate("Teil 3: 5+2=", de)?.formatted)
+        assertEquals("7", MathTerm.evaluate("* 5+2=", de)?.formatted)
     }
 
     @Test

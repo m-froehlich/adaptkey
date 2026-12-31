@@ -605,6 +605,11 @@ ln and log bases, scientific notation, currency glyphs or thousands separators i
 walk), ASCII `*`/`&`, any implicit detection (without a deliberate `=` nothing ever evaluates), and any
 setting.
 
+D-718: a character that ends the walk directly between two digits offers no chip at all, if it is one of
+`.` `,` `'` `’` `*` `:`. It is part of a number or a calculation there, and evaluating only the rest gave a
+wrong result ("12+3.5+2=" with a German system region: 7; "1'250+1=": 251; "3*4+5=": 9). Punctuation of the
+prose before a term still just ends the walk ("Das sind. 5+2=" offers 7).
+
 ### L-08 - Catch-All Symbol Page
 A second symbol page always shows a digit row plus shifted symbols as a guaranteed fallback for when L-06's
 main-page number row is disabled. D-531: this page is the letters page's own `!?#` destination now (the
