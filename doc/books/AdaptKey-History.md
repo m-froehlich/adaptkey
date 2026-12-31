@@ -37077,6 +37077,14 @@ sind entfallen, alte Taps verblassen. Die Werte sind Anteile der Tastengröße, 
 seltene `z` Taps von `u` mit (3,7 auf 4,6 %). Mit jeder zweiten Korrektur verschwindet das. Ein Deckel von 0,5 senkte die Fehlgriffe dieses Tippers auf rund 2,5 %;
 das spricht für die spätere Lockerung.
 
+**Ergebnis am Gerät (Nutzer, 2026-12-31):** Er vertippt sich seltener, keine Zone ist mehr geschrumpft.
+
+**Deckel seitlich gelockert (1.6.63, M6):** Die gelernten Werte lagen auf der rechten Hälfte klar jenseits von 0,3 (`t` -0,48, `i` -0,60, `o` -0,63, `l` -0,58,
+`p` -0,55), senkrecht nur `e` knapp (0,31). Seitlich gilt deshalb jetzt der allgemeine Deckel von 0,5, zur nächsten Reihe bleibt es bei 0,3. Eine Rechnung
+mit diesen Werten ergab insgesamt wenig (je nach Streuung 0,05 bis 0,3 Prozentpunkte weniger Fehlgriffe), für `o`, `p` und `l` aber viel (etwa 9 auf 5, 7 auf 3
+und 7 auf 4 %); `u`, `r` und `h` werden um rund einen Punkt schlechter. **Bewusst in Kauf genommen:** Der Tap aus der Meldung "ich" -> "och" (x=841) ginge jetzt
+an `o`. Er lag weit rechts von der Stelle, an der `i` sonst getroffen wird.
+
 ## §735 - D-676: Zwischenablage-Verlauf mit Anheften (1.6.53)
 
 **Anlass:** Lückenanalyse vom 2026-12-21, Plan `clipboard-history-pin.md`, vor der Umsetzung am 2026-12-30 am Code geprüft.

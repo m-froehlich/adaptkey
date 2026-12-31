@@ -701,8 +701,8 @@ around the expected strike point. Its starting point is the seed of T-04's typin
   every keyboard height and key size.
 - **Only the letters page learns** (URL and email mode included). The symbol pages resolve taps by the key areas alone; their keys
   share ids with the number row and the punctuation keys, but lie elsewhere.
-- **Caps** bound the offset that is used, not the learned one: 0.5 of the key's half-size in general, 0.3 toward a neighbouring key
-  or row (§43, D-649), 0.25 from the bottom letter row toward the space bar, between Enter and Backspace, and between `m` and
+- **Caps** bound the offset that is used, not the learned one: 0.5 of the key's half-size in general, 0.3 toward a neighbouring row
+  (§43), 0.25 from the bottom letter row toward the space bar, between Enter and Backspace, and between `m` and
   Backspace.
 - **Not learned:** T-05-ambiguous taps, taps redirected to Backspace, everything in an incognito field, and everything while the
   user has switched learning off (D-474, §48). A learned tap can be taken back (`unrecord()`): by A-07's undo of a raw-coordinate

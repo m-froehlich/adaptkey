@@ -1,6 +1,7 @@
 # AdaptKey — Plan: Lernkern der Touch-Zonen vereinfachen
 
-**Status: UMGESETZT in 1.6.52 (M1 in 1.6.50), Abnahme am Gerät offen. Danach Entscheidung über M6.**
+**Status: ERLEDIGT, vom Nutzer am 2026-12-31 abgeschlossen. Umgesetzt in 1.6.52 (M1 in 1.6.50), M6 in 1.6.63. Das Lernen ist am Gerät im Hochformat
+bestätigt (seltener vertippt, keine Zone geschrumpft). Der neue Deckel, Querformat und Gesteneingabe sind am Gerät noch nicht geprüft.**
 
 Thema: D-712 (Touch Learning Core). Löst die Lernregel aus D-649 (Touch Zone Learning Rethink), D-159 (Robust Zone
 Weighting) und die Streuungs-Obergrenze aus D-656 (Touch-Zone Seed Gaps) ab. Lässt aus D-475 (Clean Learning Fix) nur das
@@ -19,7 +20,7 @@ verschlechtert, und bat um eine grundsätzliche Prüfung samt der Frage, ob die 
 - **M3:** Rückfeder und Randgewichtung entfallen. Dafür verblasst Altes: Es zählen etwa die letzten 300 Taps je Taste.
 - **M4:** Gelernt wird im Verhältnis zur Tastengröße, getrennt nach Hoch- und Querformat und nur auf der Buchstabenseite.
 - **M5:** Die Zonen starten einmalig neu vom Seed des gewählten Tippstils.
-- **M6:** Die Deckel bleiben zunächst. Der allgemeine Deckel wird erst nach der Messung am Gerät gelockert.
+- **M6:** Die Deckel bleiben zunächst. Der allgemeine Deckel wird erst nach der Messung am Gerät gelockert (seitlich 0,5 seit 1.6.63).
 - Keine neue Einstellung.
 
 ---
@@ -153,6 +154,9 @@ Persönliche Streuung brachte kaum etwas und wurde nicht übernommen. Es zählen
 | Allgemein (0,5) | bleibt | bleibt als Sicherung |
 
 Ganz ohne Deckel schnitt die Simulation bei ungenauen Tippern schlechter ab. Eine Sicherung bleibt also sinnvoll.
+
+**Entschieden am 2026-12-31 nach dem Log des Nutzers:** Seitlich gilt 0,5, denn `t`, `i`, `o`, `p`, `l`, `m` und `n` liegen bei -0,41 bis -0,63. Zur nächsten
+Reihe bleibt es bei 0,3, dort liegt nur `e` knapp darüber (0,31).
 
 ### M7: Anzeige
 

@@ -287,8 +287,8 @@ class OffsetModelTest {
     @Test
     fun `D-702 a tap in the corner of l is not taken by the apostrophe key, however the two are learned`() {
         // Geometry and tap of the reported log: the tap lies on `l`, 150 px left of the centre of the apostrophe key.
-        val l = OffsetModel.Candidate("c:l", 913.40625f, 373.5625f, 46.78125f, 64.3125f, maxRightwardOffsetFactor = 0.3, maxLeftwardOffsetFactor = 0.3)
-        val apostrophe = OffsetModel.Candidate("c:'", 1020.09375f, 373.5625f, 46.78125f, 64.3125f, maxLeftwardOffsetFactor = 0.3)
+        val l = OffsetModel.Candidate("c:l", 913.40625f, 373.5625f, 46.78125f, 64.3125f)
+        val apostrophe = OffsetModel.Candidate("c:'", 1020.09375f, 373.5625f, 46.78125f, 64.3125f)
         val a = OffsetModel.Candidate("c:a", 59.90625f, 373.5625f, 46.78125f, 64.3125f)
         val keys = listOf(a, l, apostrophe)
         

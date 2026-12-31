@@ -4053,7 +4053,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
     
     /**
      * D-039-followup: the char keys exactly as [resolveKey] scores them - [charKeyGeometry] plus every
-     * direction-specific cap (D-133/D-233/D-397/D-649). Any re-scoring of a retained tap (T-02) must use this
+     * direction-specific cap (D-133/D-233/D-397). Any re-scoring of a retained tap (T-02) must use this
      * one: without the caps a learned offset counts further than it did at tap time, so the re-scoring could
      * prefer a different key for the very same tap.
      * 
@@ -4199,99 +4199,30 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * enough to make Backspace hard to hit, the same class of problem as D-109/D-133/D-231, just on the
      * horizontal axis this time.
      *
-     * D-649: failing that, D-397's generic cap is applied to the horizontal axis as well - a char key
-     * (on the letters surface) with a genuine key sitting directly beside it gets
-     * [GENERIC_HORIZONTAL_OFFSET_FACTOR], mirroring [genericVerticalOffsetFactorFor]'s row logic on the
-     * x-axis, so no key's learned zone can drift sideways into a neighbour as far as the old 0.5
-     * isotropic cap allowed (the gap D-233's own report left open for every key except `m`).
+     * D-712: every other key has [OffsetModel.maxOffsetFactor] sideways. The generic 0.3 of D-649 cut off real habits:
+     * measured strike points of an index finger lie up to 0.6 half-widths beside the key centre.
      *
-     * @return the tighter rightward factor for `m`; failing that, D-649's generic horizontal factor
-     *         when a genuine right-hand neighbour exists; or null (meaning "use the model's own
+     * @return the tighter rightward factor for `m`, or null (meaning "use the model's own
      *         [OffsetModel.maxOffsetFactor]") otherwise
      */
     private fun rightwardOffsetFactorFor(key: Key): Double? {
         if (key.code == KeyCode.CHAR && key.char == 'm') {
             return M_BACKSPACE_OFFSET_FACTOR
         }
-        return genericHorizontalOffsetFactorFor(key, rightward = true)
+        return null
     }
 
     /**
      * D-233: Backspace gets the mirrored bound on its own learned *leftward* drift, toward `m`.
      *
-     * D-649: failing that, the same generic horizontal cap as [rightwardOffsetFactorFor] (char keys
-     * only - Backspace itself keeps the model's isotropic bound for its leftward direction beyond the
-     * D-233 special case, as before).
-     *
-     * @return the tighter leftward factor for Backspace; failing that, D-649's generic horizontal
-     *         factor when a genuine left-hand neighbour exists; or null (meaning "use the model's own
+     * @return the tighter leftward factor for Backspace, or null (meaning "use the model's own
      *         [OffsetModel.maxOffsetFactor]") otherwise
      */
     private fun leftwardOffsetFactorFor(key: Key): Double? {
         if (key.code == KeyCode.DELETE) {
             return M_BACKSPACE_OFFSET_FACTOR
         }
-        return genericHorizontalOffsetFactorFor(key, rightward = false)
-    }
-
-    /**
-     * D-649: the shared generic-cap check [rightwardOffsetFactorFor]/[leftwardOffsetFactorFor] fall
-     * through to once their own tighter, hand-confirmed special cases don't match - the horizontal
-     * mirror of D-397's [genericVerticalOffsetFactorFor]: a char key (letter or digit) on the letters
-     * surface with a genuine key sitting directly beside it in the queried direction gets
-     * [GENERIC_HORIZONTAL_OFFSET_FACTOR] instead of the model's full isotropic
-     * [OffsetModel.maxOffsetFactor], so a key's learned zone reaches less far into whichever key
-     * happens to sit next to it - on every layout this app builds, with no per-key/per-language list
-     * to maintain. The neighbour is derived from the live [keyRects] geometry (meaningful same-row
-     * vertical overlap + a gap-bounded horizontal distance), the same live-geometry derivation
-     * D-361's sticky zone uses.
-     *
-     * @param key the candidate key
-     * @param rightward which side to check for the neighbour
-     * @return [GENERIC_HORIZONTAL_OFFSET_FACTOR] when applicable, otherwise null
-     */
-    private fun genericHorizontalOffsetFactorFor(key: Key, rightward: Boolean): Double? {
-        val char = key.char
-        if (surface != InputSurface.LETTERS || key.code != KeyCode.CHAR || char == null) {
-            return null
-        }
-        return if (hasHorizontalNeighbor(key, rightward)) GENERIC_HORIZONTAL_OFFSET_FACTOR else null
-    }
-
-    /**
-     * D-649: whether a genuine key sits directly beside [key] in the queried direction - same-row
-     * (at least half the key's own height of vertical overlap, so keys of a different row never
-     * qualify even under rounding) and horizontally adjacent within [gapPx]'s own spacing plus slack
-     * for rounding. Deliberately derived from the live, currently-rendered [keyRects] rather than a
-     * hardcoded per-layout neighbour list - holds for whichever key genuinely sits next to the
-     * queried one on the active layout/surface.
-     *
-     * @param key the key to check around
-     * @param rightward true checks the right side, false the left
-     * @return true when a genuine horizontal neighbour exists on that side
-     */
-    private fun hasHorizontalNeighbor(key: Key, rightward: Boolean): Boolean {
-        val entry = keyRects.firstOrNull { it.first === key } ?: return false
-        val rect = entry.second
-        val tolerance = gapPx * 2f
-        for ((other, otherRect) in keyRects) {
-            if (other === key) {
-                continue
-            }
-            val verticalOverlap = minOf(rect.bottom, otherRect.bottom) - maxOf(rect.top, otherRect.top)
-            if (verticalOverlap <= rect.height() / 2f) {
-                continue
-            }
-            val adjacent = if (rightward) {
-                otherRect.left >= rect.right - tolerance && otherRect.left - rect.right <= tolerance
-            } else {
-                otherRect.right <= rect.left + tolerance && rect.left - otherRect.right <= tolerance
-            }
-            if (adjacent) {
-                return true
-            }
-        }
-        return false
+        return null
     }
     
     /**
@@ -4572,15 +4503,6 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // 0.5 isotropic cap. A considered starting point, not yet device-tuned, easy to retune later - same
         // precedent as every other threshold constant in this file.
         private const val GENERIC_VERTICAL_OFFSET_FACTOR = 0.3
-
-        // D-649: the generic cap for any char key (letters surface) with a genuine key directly beside
-        // it - the horizontal mirror of GENERIC_VERTICAL_OFFSET_FACTOR (D-397), closing the sideways gap
-        // the D-233 pair left open for every key except `m`/Backspace: a row's interior letter can now
-        // only drift 0.3 of its half-width toward a neighbour instead of 0.5. Same value as its vertical
-        // twin, deliberately looser than the three device-confirmed 0.25 overrides, tighter than D-109's
-        // general 0.5 isotropic cap. A considered starting point, not yet device-tuned, easy to retune
-        // later - same precedent as every other threshold constant in this file.
-        private const val GENERIC_HORIZONTAL_OFFSET_FACTOR = 0.3
 
         // D-656: the letters surface's non-char keys that join the seed set ([seedGeometry]) - every
         // deliberately aimable key except the space bar, which resolves geometrically first (D-27) and

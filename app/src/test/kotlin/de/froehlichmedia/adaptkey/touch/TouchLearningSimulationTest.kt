@@ -30,8 +30,7 @@ class TouchLearningSimulationTest {
         for ((index, row) in rows.withIndex()) {
             val unit = (1080f - gap * (row.size + 1)) / row.map { it.second }.sum()
             var left = gap
-            for ((position, key) in row.withIndex()) {
-                val (id, weight) = key
+            for ((id, weight) in row) {
                 val halfWidth = unit * weight / 2f
                 val halfHeight = (rowHeight - gap) / 2f
                 val isChar = id.startsWith("c:")
@@ -40,8 +39,8 @@ class TouchLearningSimulationTest {
                         id, left + halfWidth, gap + index * rowHeight + halfHeight, halfWidth, halfHeight,
                         maxDownwardOffsetFactor = if (index == 3) 0.25 else if (isChar && index < 3) 0.3 else null,
                         maxUpwardOffsetFactor = if (id == "ENTER") 0.25 else if (isChar && index in 1..3) 0.3 else null,
-                        maxRightwardOffsetFactor = if (id == "c:m") 0.25 else if (isChar && position < row.lastIndex) 0.3 else null,
-                        maxLeftwardOffsetFactor = if (id == "DELETE") 0.25 else if (isChar && position > 0) 0.3 else null
+                        maxRightwardOffsetFactor = if (id == "c:m") 0.25 else null,
+                        maxLeftwardOffsetFactor = if (id == "DELETE") 0.25 else null
                     )
                 )
                 left += 2 * halfWidth + gap

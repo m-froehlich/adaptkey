@@ -50,7 +50,7 @@ class TouchModelLogRoboTest {
         view.showTouchModel = true
 
         val line = lines().single { "key=c:g " in it }
-        assertTrue(line, "taps=50 raw=-0.800/0.100 used=-0.300/0.100 " in line)
+        assertTrue(line, "taps=50 raw=-0.800/0.100 used=-0.500/0.100 " in line)
         assertTrue(line, "seed=none" !in line)
         assertTrue("a key that learned nothing stands on its seed", lines().any { "key=c:h taps=0 " in it })
         assertTrue(lines().first().contains("pattern=LEFT_INDEX_FINGER surface=LETTERS form=FULL_WIDTH"))
