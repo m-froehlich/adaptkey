@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompaktowa</string>
     <string name="d681_keyboard_height_normal">Normalna</string>
     <string name="d681_keyboard_height_tall">Wysoka</string>
+    <string name="d716_split_title">Dzielona klawiatura</string>
+    <string name="d716_split_summary">Działa tylko na szerokich ekranach, np. na tablecie lub telefonie trzymanym poziomo. Automatycznie: podzielona przy pisaniu kciukami; przy pisaniu palcem wskazującym litery pozostają razem po stronie piszącej ręki, a obok nich jest blok cyfr.</string>
+    <string name="d716_split_always">Zawsze</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Czarna lista: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Tuż obok klawisza !?# dolny rząd ekranu liter niesie osobny przycisk emoji — domyślnie włączony, przełączany w ustawieniach.</string>
     <string name="d89_f53_title">Pasujące emoji podczas pisania</string>
     <string name="d89_f53_desc">Napisz „dziękuję”, a na pasku podpowiedzi pojawi się 🙏. Dotknięcie zastępuje słowo; jeśli spacja jest już wpisana, emoji zostanie dodane za słowem. Backspace przywraca zastąpione słowo. Można wyłączyć w ustawieniach.</string>
+    <string name="d89_f54_title">Układ na tablet i tryb poziomy</string>
+    <string name="d89_f54_desc">Na szerokich ekranach klawiatura dzieli się na dwie połowy dla kciuków, z polem cyfr pośrodku. Przy pisaniu palcem wskazującym litery leżą po stronie piszącej ręki, a obok nich jest blok cyfr.</string>
     <string name="d89_f45_title">Natychmiastowe symbole na kropce i przecinku</string>
     <string name="d89_f45_desc">Szybkie przesunięcie po klawiszu kropki lub przecinka od razu otwiera jego menu długiego przytrzymania — dosuń do symbolu i puść, aby go wpisać, bez wtrącania się przesuwania stron.</string>
     <string name="d89_f46_title">Pola haseł niczego się nie uczą</string>

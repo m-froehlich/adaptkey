@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.touch
 
+import de.froehlichmedia.adaptkey.keyboard.KeyboardForm
 import java.util.Random
 import kotlin.math.abs
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -64,7 +65,7 @@ class TouchLearningSimulationTest {
     private fun mistaps(pattern: TypingPattern, learns: Boolean, habitX: Double?): Double {
         val random = Random(42)
         val seeds = PatternSeed.seed(pattern, seedable, reference)
-        val model = OffsetModel().apply { activate(OffsetModel.Orientation.PORTRAIT, pattern, seedable, reference) }
+        val model = OffsetModel().apply { activate(KeyboardForm.FULL_WIDTH, pattern, seedable, reference) }
         val text = TEXT.map { char -> keys.first { it.id == if (char == ' ') "SPACE" else "c:$char" } }
         var letters = 0
         var wrong = 0

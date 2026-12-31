@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompakti</string>
     <string name="d681_keyboard_height_normal">Normaali</string>
     <string name="d681_keyboard_height_tall">Korkea</string>
+    <string name="d716_split_title">Jaettu näppäimistö</string>
+    <string name="d716_split_summary">Vaikuttaa vain leveillä näytöillä, kuten tabletilla tai vaaka-asennossa pidettävällä puhelimella. Automaattinen: jaettu peukaloilla kirjoitettaessa; etusormella kirjoitettaessa kirjaimet pysyvät yhdessä kirjoittavan käden puolella ja numerolohko on niiden vieressä.</string>
+    <string name="d716_split_always">Aina</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Musta lista: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Juuri !?#-näppäimen vieressä alin rivi kirjainsivulla kantaa erillisen emoji-painikkeen — oletuksena päällä, vaihdettavissa asetuksissa.</string>
     <string name="d89_f53_title">Sopiva emoji kirjoittaessasi</string>
     <string name="d89_f53_desc">Kirjoita ”kiitos”, ja 🙏 ilmestyy ehdotuspalkkiin. Napautus korvaa sanan; jos olet jo kirjoittanut välilyönnin, emoji lisätään sanan perään. Askelpalautin tuo korvatun sanan takaisin. Voit poistaa toiminnon käytöstä asetuksissa.</string>
+    <string name="d89_f54_title">Asettelu tabletille ja vaakanäytölle</string>
+    <string name="d89_f54_desc">Leveillä näytöillä näppäimistö jakautuu peukaloita varten kahteen puolikkaaseen, joiden välissä on numerokenttä. Etusormella kirjoitettaessa kirjaimet ovat kirjoittavan käden puolella ja numerolohko niiden vieressä.</string>
     <string name="d89_f45_title">Välittömät symbolit pisteellä ja pilkulla</string>
     <string name="d89_f45_desc">Nopea pyyhkäisy piste- tai pilkkunäppäimellä avaa heti sen pitkän painalluksen valikon — liu\'u symboliin ja nosta sormi kirjoittaaksesi sen, ilman että sivunpyyhkäisy sekaantuu.</string>
     <string name="d89_f46_title">Salasanakentät eivät opi mitään</string>

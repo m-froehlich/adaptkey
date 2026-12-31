@@ -37157,3 +37157,19 @@ deutschen Gerät. Eine App kann das ändern, sagt es der Tastatur aber nicht.
 **Umsetzung:** In Zahlen-, Telefon- und Datumsfeldern schreibt Minus den Bindestrich. Das Komma wird in Zahlenfeldern erst geschrieben; steht danach
 derselbe Text vor dem Cursor, folgt der Punkt. So behalten Felder, die ein Komma annehmen, ihr Komma. Der Tausendertrenner wird nie ersetzt, sonst
 würde aus 1,250 in den USA 1.250. Außerdem kommt in Zahlenfeldern kein Leerzeichen mehr zwischen Komma und Ziffer, wenn die Tastatursprache Englisch ist.
+
+## §741 - D-716: Layout für Tablet und Querformat (1.6.62)
+
+**Anlass:** Im Querformat verdeckte die Tastatur die App, weil Android dort ein eigenes Textfeld zeigte, und auf Tablets wurden die Tasten über 120 dp
+breit. Die geteilte Tastatur und der Zahlenblock neben den Buchstaben sind Ideen des Nutzers.
+
+**Entscheidungen des Nutzers (2026-12-31):** Geteilt für Daumen, schmal an der Tipphand für den Zeigefinger, dazu eine Einstellung, die das Teilen erzwingt
+oder verhindert. Der Zahlenblock ersetzt die Zahlenreihe und hat unten Punkt, 0 und Komma, weil sonst der Punkt für Datumsangaben fehlt. Die Chip-Leiste
+liegt in der schmalen Form nur über den Buchstaben. Der Aufbau der Zahlenseite bleibt.
+
+**Festlegungen bei der Umsetzung:** Punkt und Komma im Block haben denselben langen Druck wie die normalen. `:` `-` `/` bleiben auch auf den Zahlen- und
+Sonderzeichenseiten stehen und verschwinden nur unter einem Panel und beim Korrekturlesen. Eine Navigationsleiste oder Kamera an der Seite verkleinert
+die Tastatur. Die Seite "Ausprobieren" öffnet die Tastatur jetzt auch im Querformat von selbst, außer auf Bildschirmen unter 480 dp Höhe.
+
+**Geprüft:** Tests für alle Layouts, Tippmuster und Breiten von 600 bis 1600 dp, gerenderte Bilder und künstliche Wischwege über das Zahlenfeld hinweg. Ein
+Gerät oder Emulator stand nicht zur Verfügung.

@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Compact</string>
     <string name="d681_keyboard_height_normal">Normal</string>
     <string name="d681_keyboard_height_tall">Tall</string>
+    <string name="d716_split_title">Hating keyboard</string>
+    <string name="d716_split_summary">May epekto lang sa malalapad na screen, gaya ng tablet o teleponong nakahiga. Awtomatiko: hati kapag hinlalaki ang ginagamit; kapag hintuturo, magkakasama ang mga titik sa gilid ng kamay na nagta-type, na may bloke ng numero sa tabi.</string>
+    <string name="d716_split_always">Palagi</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Blacklist: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Sa tabi mismo ng !?# key, ang pinakailalim na hanay ng letters page ay may nakalaang emoji button — naka-on bilang default, naisasara sa settings.</string>
     <string name="d89_f53_title">Ang katugmang emoji habang nagta-type</string>
     <string name="d89_f53_desc">I-type ang “salamat” at lalabas ang 🙏 sa suggestion bar. Pinapalitan ng pagtapik ang salita; kung na-type mo na ang space, idinaragdag ang emoji sa likod ng salita. Ibinabalik ng Backspace ang napalitang salita. Maaaring i-off sa settings.</string>
+    <string name="d89_f54_title">Layout para sa tablet at landscape</string>
+    <string name="d89_f54_desc">Sa malalapad na screen, nahahati ang keyboard sa dalawa para sa mga hinlalaki, na may mga numero sa gitna. Kapag hintuturo ang ginagamit, nasa gilid ng kamay na nagta-type ang mga titik, na may bloke ng numero sa tabi.</string>
     <string name="d89_f45_title">Agad-agad na simbolo sa period at comma</string>
     <string name="d89_f45_desc">Mabilis na swipe sa period o comma key ay agad bumubukas sa long-press popup nito — dumulusong sa isang simbolo at itaas ang daliri para ma-type, nang hindi umiingit ang page swipe.</string>
     <string name="d89_f46_title">Ang mga password field ay hindi natututo ng ano man</string>

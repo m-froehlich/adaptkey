@@ -697,7 +697,7 @@ around the expected strike point. Its starting point is the seed of T-04's typin
 - **Learning step:** every tap counts the same and moves the strike point by `1 / (min(n, 300) + 25)` of its distance, `n` being
   the key's taps plus the 25 the seed counts as. A few stray taps hardly move a zone, a habit wins over the seed, and old taps
   fade after about 300 newer ones.
-- **Stored as fractions** of the key's half-width and half-height, separately for portrait and landscape, so the offsets hold for
+- **Stored as fractions** of the key's half-width and half-height, separately for each form of the keyboard (D-716), so the offsets hold for
   every keyboard height and key size.
 - **Only the letters page learns** (URL and email mode included). The symbol pages resolve taps by the key areas alone; their keys
   share ids with the number row and the punctuation keys, but lie elsewhere.
@@ -4947,8 +4947,8 @@ preset.multiplier` - a pure geometry change everything downstream follows for fr
 laid-out key rects, the T-03 seeds (they rebuild from the rects at runtime, D-656), the T-06
 visualisation, D-260's rowHeightPx-fraction space extension and `glideKeyGeometry`'s live-rect
 centres (the service's cached `glideLayout` snapshot is taken per stroke session, so a height change
-flows into the next stroke by construction). The same multiplier applies in both orientations (no
-orientation-specific geometry code exists anywhere).
+flows into the next stroke by construction). The same multiplier applies in both orientations; on a
+wide keyboard the preset is the upper limit, as the rows also depend on the height of the screen (D-716).
 
 **Deliberately untouched - the defining slim-scope cut.** The touch model needs nothing: T-03's
 zones and caps are fractions of the key's own size (the D-235 principle; the D-109/D-133/D-231/D-233
@@ -5079,7 +5079,7 @@ into a settings screen open "Set up"; the menu entry leaves a sub-screen that is
 
 **The field** is an outlined box that fills the tab and scrolls its text. It brings up the real keyboard with
 every current setting: opening the app or switching to the tab focuses it and opens the keyboard, and so does
-selecting AdaptKey in the picker. In landscape, where the keyboard may take the whole screen, it waits for a
+selecting AdaptKey in the picker. On a phone held sideways, i.e. in landscape below 480 dp of height, it waits for a
 tap; a keyboard the user has closed stays closed on return from another app. The field sets
 `IME_FLAG_NO_PERSONALIZED_LEARNING`, so it is an ordinary incognito field (P-07): nothing is learned, the
 suggestions come from the bundled data, and a tap on the pressed incognito toggle shows the personal ones. One
@@ -5155,6 +5155,36 @@ replaces the last word of a full bar.
 as at a sentence start. It does not count towards the automatic switch and has no undo, like every word chip.
 
 **Never:** autocorrect from the second language, one ranking of both dictionaries, word pairs across languages.
+
+---
+
+## 60. Tablet and Landscape Layout (D-716) [Tablet and Landscape Layout]
+
+What counts is the width the keyboard can use, not whether the device is a tablet. Below 600 dp nothing differs from a phone held upright. From
+600 dp on the typing style (T-04) and the setting "Split keyboard" (`d716_split_keyboard`, default Automatic) decide on the form:
+
+| Typing style | Automatic | Always | Never |
+|---|---|---|---|
+| two thumbs, not chosen | split | split | narrow, centred, block at the right |
+| one thumb | split | split | narrow at the hand's side |
+| index finger | narrow at the hand's side | split | narrow at the hand's side |
+
+- **Narrow:** letters at most 600 dp wide, beside them, 16 dp apart, a number block with columns of 56 dp. Suggestion bar, autofill bar and extra
+  row keep to the letters, because the most likely suggestion is the leftmost one. The keys `:` `-` `/` lie beside the bar above the block. They
+  write like any other key but learn no touch zone.
+- **Split:** halves of at most 300 dp at the edges, all letters of a half equally wide, a space bar in each half, the bar across the whole width. The
+  number field lies in the middle, from 1100 dp on at the right half, where a thumb still reaches it. Where each row is split is fixed per layout.
+- **Number block and number field** have the rows `123`, `456`, `789` and `. 0 ,` in every language. They replace the number row and are there even
+  if it is switched off (C-09), as they cost no height. The digits keep the number row's long press, full stop and comma theirs.
+- **Gaps:** a tap between letters and block (14 to 24 dp apart when split) or beside the keyboard writes nothing, and a tap near a letter never
+  means a digit or the other way round.
+- **Row height:** low enough for keyboard and bar to leave half of the screen to the app, but at least 40 dp (36 dp on pages with five rows) and at
+  most the preset (D-681). The extra row is no higher than a row of letters.
+- **Number and symbol pages** are unchanged and take the width of letters and block, or at most 790 dp in the middle when split. Emoji and clipboard
+  panel take the whole width.
+- **Touch zones** are learned per form. What was learned upright counts for the full width, what was learned in landscape before is dropped. The
+  seeds are counted from the edge of the letters and leave the block out, so the letters have the same zones on either side.
+- **No full-screen mode:** Android's own text field above the keyboard, which hid the app in landscape, no longer appears.
 
 ---
 

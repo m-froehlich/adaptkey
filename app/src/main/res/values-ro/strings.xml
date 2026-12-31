@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Compactă</string>
     <string name="d681_keyboard_height_normal">Normală</string>
     <string name="d681_keyboard_height_tall">Înaltă</string>
+    <string name="d716_split_title">Tastatură împărțită</string>
+    <string name="d716_split_summary">Are efect numai pe ecrane late, cum ar fi o tabletă sau un telefon ținut orizontal. Automat: împărțită la tastarea cu degetele mari; cu arătătorul, literele rămân împreună în partea mâinii care tastează, cu un bloc numeric alături.</string>
+    <string name="d716_split_always">Întotdeauna</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Listă neagră: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Chiar lângă tasta !?# rândul de jos al paginii de litere poartă un buton emoji dedicat — activ în mod implicit, comutabil în setări.</string>
     <string name="d89_f53_title">Emoji-ul potrivit în timp ce scrii</string>
     <string name="d89_f53_desc">Scrie „mulțumesc” și 🙏 apare în bara de sugestii. O atingere înlocuiește cuvântul; dacă ai scris deja spațiul, emoji-ul este adăugat după cuvânt. Backspace readuce cuvântul înlocuit. Se poate dezactiva din setări.</string>
+    <string name="d89_f54_title">Aspect pentru tablete și mod orizontal</string>
+    <string name="d89_f54_desc">Pe ecranele late, tastatura se împarte în două jumătăți pentru degetele mari, cu un câmp numeric între ele. La tastarea cu arătătorul, literele se află în partea mâinii care tastează, cu un bloc numeric alături.</string>
     <string name="d89_f45_title">Simboluri instant pe punct și virgulă</string>
     <string name="d89_f45_desc">O glisare rapidă pe tasta punctului sau a virgulei îi deschide imediat meniul de apăsare lungă — alunecă până la un simbol și ridică degetul ca să-l scrie, fără ca glisarea de pagină să se amestece.</string>
     <string name="d89_f46_title">Câmpurile de parolă nu învață nimic</string>

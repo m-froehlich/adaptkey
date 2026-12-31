@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.touch
 
+import de.froehlichmedia.adaptkey.keyboard.KeyboardForm
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
@@ -13,7 +14,7 @@ class MistapCorrectionTrackerTest {
     private val tracker = MistapCorrectionTracker()
     private var now = 1_000L
 
-    private fun tap(id: String) = MistapCorrectionTracker.Tap(id, OffsetModel.LearnedTap(OffsetModel.Orientation.PORTRAIT, id, 0.02, 0.1, 0.2))
+    private fun tap(id: String) = MistapCorrectionTracker.Tap(id, OffsetModel.LearnedTap(KeyboardForm.FULL_WIDTH, id, 0.02, 0.1, 0.2))
 
     private fun type(id: String): MistapCorrectionTracker.Tap? {
         now += 200L

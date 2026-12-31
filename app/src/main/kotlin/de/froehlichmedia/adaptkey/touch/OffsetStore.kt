@@ -5,13 +5,14 @@ package de.froehlichmedia.adaptkey.touch
 
 import android.content.Context
 import android.content.SharedPreferences
+import de.froehlichmedia.adaptkey.keyboard.KeyboardForm
 import org.json.JSONArray
 import org.json.JSONObject
 
 /**
  * Persists an {@link OffsetModel}'s aggregated statistics across sessions (T-03).
  *
- * Per orientation and key, the number of learned taps and the learned offset are stored as a compact JSON blob in
+ * Per keyboard form and key, the number of learned taps and the learned offset are stored as a compact JSON blob in
  * {@link android.content.SharedPreferences}, surviving app restarts. The seeds are derived from the typing pattern again.
  */
 object OffsetStore {
@@ -21,6 +22,9 @@ object OffsetStore {
     
     // D-712: offsets in pixels with a learned zone size. Deliberately not converted, they were skewed by the old learning rule.
     private const val KEY_OLD_STATS = "stats"
+    
+    // D-716: the offsets were kept per screen orientation before. Those for landscape are dropped, as their keys no longer exist.
+    private const val OLD_PORTRAIT = "PORTRAIT"
     
     private const val KEY_PATTERN = "typing_pattern"
     
@@ -51,8 +55,9 @@ object OffsetStore {
         runCatching {
             val stored = JSONObject(json)
             model.restore(
-                OffsetModel.Orientation.entries.associateWith { orientation ->
-                    val keys = stored.optJSONObject(orientation.name) ?: JSONObject()
+                KeyboardForm.entries.associateWith { form ->
+                    val old = if (form == KeyboardForm.FULL_WIDTH) stored.optJSONObject(OLD_PORTRAIT) else null
+                    val keys = stored.optJSONObject(form.name) ?: old ?: JSONObject()
                     keys.keys().asSequence().associateWith { id ->
                         val array = keys.getJSONArray(id)
                         OffsetModel.Stat(count = array.getLong(0), offsetX = array.getDouble(1), offsetY = array.getDouble(2))
@@ -71,12 +76,12 @@ object OffsetStore {
      */
     fun save(context: Context, model: OffsetModel) {
         val stored = JSONObject()
-        for ((orientation, stats) in model.snapshot()) {
+        for ((form, stats) in model.snapshot()) {
             val keys = JSONObject()
             for ((id, stat) in stats) {
                 keys.put(id, JSONArray().put(stat.count).put(stat.offsetX).put(stat.offsetY))
             }
-            stored.put(orientation.name, keys)
+            stored.put(form.name, keys)
         }
         prefs(context)
             .edit()

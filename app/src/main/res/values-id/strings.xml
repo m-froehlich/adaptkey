@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompak</string>
     <string name="d681_keyboard_height_normal">Normal</string>
     <string name="d681_keyboard_height_tall">Tinggi</string>
+    <string name="d716_split_title">Keyboard terpisah</string>
+    <string name="d716_split_summary">Hanya berpengaruh pada layar lebar, seperti tablet atau ponsel yang dipegang mendatar. Otomatis: terpisah untuk mengetik dengan ibu jari; dengan jari telunjuk, huruf tetap menyatu di sisi tangan yang mengetik, dengan blok angka di sampingnya.</string>
+    <string name="d716_split_always">Selalu</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Daftar hitam: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Tepat di samping tombol !?# baris paling bawah halaman huruf memuat tombol emoji khusus — aktif secara bawaan, dapat diubah di pengaturan.</string>
     <string name="d89_f53_title">Emoji yang cocok saat mengetik</string>
     <string name="d89_f53_desc">Ketik “makasih” dan 🙏 muncul di bilah saran. Ketukan mengganti kata; jika spasi sudah diketik, emoji ditambahkan di belakang kata. Backspace mengembalikan kata yang diganti. Dapat dimatikan di pengaturan.</string>
+    <string name="d89_f54_title">Tata letak untuk tablet dan lanskap</string>
+    <string name="d89_f54_desc">Di layar lebar, keyboard terbagi menjadi dua bagian untuk ibu jari, dengan bidang angka di tengahnya. Saat mengetik dengan jari telunjuk, huruf berada di sisi tangan yang mengetik, dengan blok angka di sampingnya.</string>
     <string name="d89_f45_title">Simbol instan pada titik dan koma</string>
     <string name="d89_f45_desc">Geseran cepat pada tombol titik atau koma langsung membuka popup tekan-lamanya — geser ke simbol dan angkat jari untuk mengetiknya, tanpa geseran halaman ikut campur.</string>
     <string name="d89_f46_title">Kolom kata sandi tidak mempelajari apa pun</string>

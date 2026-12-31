@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompaktní</string>
     <string name="d681_keyboard_height_normal">Normální</string>
     <string name="d681_keyboard_height_tall">Vysoká</string>
+    <string name="d716_split_title">Rozdělená klávesnice</string>
+    <string name="d716_split_summary">Projeví se jen na širokých displejích, například na tabletu nebo telefonu drženém na šířku. Automaticky: rozdělená pro psaní palci; při psaní ukazováčkem zůstávají písmena pohromadě u píšící ruky a vedle nich je číselný blok.</string>
+    <string name="d716_split_always">Vždy</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Černá listina: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Hned vedle klávesy !?# nese dolní řada stránky písmen vlastní tlačítko emoji — výchozí zapnuté, přepnutelné v nastaveních.</string>
     <string name="d89_f53_title">Vhodné emoji při psaní</string>
     <string name="d89_f53_desc">Napište „děkuji“ a v liště návrhů se objeví 🙏. Klepnutím nahradí slovo; pokud jste už napsali mezeru, vloží se místo toho za slovo. Backspace nahrazené slovo vrátí. Lze vypnout v nastavení.</string>
+    <string name="d89_f54_title">Rozložení pro tablety a zobrazení na šířku</string>
+    <string name="d89_f54_desc">Na širokých displejích se klávesnice rozdělí na dvě poloviny pro palce s číselným polem mezi nimi. Při psaní ukazováčkem leží písmena u píšící ruky a vedle nich je číselný blok.</string>
     <string name="d89_f45_title">Okamžité symboly na tečce a čárce</string>
     <string name="d89_f45_desc">Rychlé přejetí po klávese tečky nebo čárky hned otevře její dlouhé podržení — dosuňte na symbol a zvedněte prst, ať se napíše, bez toho, aby se do toho pletlo překlápění stránek.</string>
     <string name="d89_f46_title">Pole hesel se nic neučí</string>

@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompaktna</string>
     <string name="d681_keyboard_height_normal">Normalna</string>
     <string name="d681_keyboard_height_tall">Visoka</string>
+    <string name="d716_split_title">Podijeljena tipkovnica</string>
+    <string name="d716_split_summary">Djeluje samo na širokim zaslonima, npr. na tabletu ili telefonu okrenutom vodoravno. Automatski: podijeljena za tipkanje palčevima; pri tipkanju kažiprstom slova ostaju zajedno uz ruku kojom se tipka, s blokom brojeva pokraj njih.</string>
+    <string name="d716_split_always">Uvijek</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Crna lista: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Odmah uz tipku !?# donji redak stranice slova nosi posebno dugme emotikona — zadano uključeno, promjenjivo u postavkama.</string>
     <string name="d89_f53_title">Odgovarajući emoji dok pišete</string>
     <string name="d89_f53_desc">Upišite „hvala“ i 🙏 se pojavi u traci s prijedlozima. Dodir zamjenjuje riječ; ako ste već upisali razmak, emoji se dodaje iza riječi. Backspace vraća zamijenjenu riječ. Može se isključiti u postavkama.</string>
+    <string name="d89_f54_title">Raspored za tablete i vodoravni prikaz</string>
+    <string name="d89_f54_desc">Na širokim zaslonima tipkovnica se dijeli na dvije polovice za palčeve, s poljem brojeva između njih. Pri tipkanju kažiprstom slova umjesto toga leže uz ruku kojom se tipka, s blokom brojeva pokraj njih.</string>
     <string name="d89_f45_title">Trenutačni simboli na točki i zarezu</string>
     <string name="d89_f45_desc">Brz potez po tipci točke ili zareza odmah otvara njezin izbornik dugog pritiska — dovedite do simbola i pustite da se utipka, bez miješanja poteza stranica.</string>
     <string name="d89_f46_title">Polja lozinki ništa ne uče</string>

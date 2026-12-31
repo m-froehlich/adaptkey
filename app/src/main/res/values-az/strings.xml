@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompakt</string>
     <string name="d681_keyboard_height_normal">Normal</string>
     <string name="d681_keyboard_height_tall">Hündün</string>
+    <string name="d716_split_title">Bölünmüş klaviatura</string>
+    <string name="d716_split_summary">Yalnız planşet və ya yan tutulan telefon kimi geniş ekranlarda təsir edir. Avtomatik: baş barmaqlarla yazarkən bölünür; şəhadət barmağı ilə yazarkən hərflər yazan əlin yanında birlikdə qalır, yanında rəqəm bloku olur.</string>
+    <string name="d716_split_always">Həmişə</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Qara siyahı: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Tam !?# düyməsinin yanında hərflər səhifəsinin alt sırası xüsusi emoji düyməsi daşıyır — standart olaraq açıq, tənzimləmələrdə dəyişdirilə bilər.</string>
     <string name="d89_f53_title">Yazarkən uyğun emoji</string>
     <string name="d89_f53_desc">“Salam” yazın və təklif panelində 👋 görünəcək. Toxunduqda sözü əvəz edir; boşluğu artıq yazmısınızsa, emoji sözün arxasına əlavə olunur. Backspace əvəz edilmiş sözü geri qaytarır. Tənzimləmələrdə söndürülə bilər.</string>
+    <string name="d89_f54_title">Planşet və üfüqi rejim üçün düzüm</string>
+    <string name="d89_f54_desc">Geniş ekranlarda klaviatura baş barmaqlar üçün iki yarıya bölünür, aralarında rəqəm sahəsi olur. Şəhadət barmağı ilə yazarkən isə hərflər yazan əlin yanında, rəqəm bloku onların yanında yerləşir.</string>
     <string name="d89_f45_title">Nöqtə və vergüldə dərhal simvollar</string>
     <string name="d89_f45_desc">Nöqtə və ya vergül düyməsində sürətli sürüşdürmə onun uzun basma pəncərəsini dərhal açır — simvola doğru sürüşdürün və yazması üçün barmağınızı qaldırın; səhifə sürüşdürməsi araya girməsin.</string>
     <string name="d89_f46_title">Şifrə sahələri heç nə öyrənmir</string>

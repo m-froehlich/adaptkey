@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Compacte</string>
     <string name="d681_keyboard_height_normal">Normale</string>
     <string name="d681_keyboard_height_tall">Haute</string>
+    <string name="d716_split_title">Clavier scindé</string>
+    <string name="d716_split_summary">N\'a d\'effet que sur les écrans larges, comme une tablette ou un téléphone tenu à l\'horizontale. Automatique : scindé pour la saisie avec les pouces ; avec l\'index, les lettres restent groupées du côté de la main qui écrit, avec un pavé numérique à côté.</string>
+    <string name="d716_split_always">Toujours</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Liste noire : %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Juste à côté de la touche !?# la rangée du bas de la page lettres porte un bouton émoji dédié — activé par défaut, modifiable dans les paramètres.</string>
     <string name="d89_f53_title">L\'emoji adapté pendant la saisie</string>
     <string name="d89_f53_desc">Tapez « merci » et 🙏 apparaît dans la barre de suggestions. Un appui remplace le mot ; si vous avez déjà tapé l\'espace, l\'emoji s\'ajoute derrière. Backspace fait revenir un mot remplacé. Désactivable dans les paramètres.</string>
+    <string name="d89_f54_title">Disposition pour tablette et mode paysage</string>
+    <string name="d89_f54_desc">Sur les écrans larges, le clavier se scinde en deux moitiés pour les pouces, avec des chiffres au milieu. Pour la saisie avec l\'index, les lettres se placent du côté de la main qui écrit, avec un pavé numérique à côté.</string>
     <string name="d89_f45_title">Symboles instantanés sur point et virgule</string>
     <string name="d89_f45_desc">Un balayage rapide sur la touche point ou virgule ouvre aussitôt son pop-up d\'appui long — glissez sur un symbole et levez le doigt pour le taper, sans que le balayage de page ne s\'en mêle.</string>
     <string name="d89_f46_title">Les champs de mot de passe n\'apprennent rien</string>

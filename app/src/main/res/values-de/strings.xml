@@ -461,6 +461,9 @@
     <string name="d681_keyboard_height_compact">Kompakt</string>
     <string name="d681_keyboard_height_normal">Normal</string>
     <string name="d681_keyboard_height_tall">Hoch</string>
+    <string name="d716_split_title">Geteilte Tastatur</string>
+    <string name="d716_split_summary">Wirkt nur auf breiten Bildschirmen, etwa auf einem Tablet oder einem quer gehaltenen Handy. Automatisch: geteilt beim Tippen mit den Daumen; beim Tippen mit dem Zeigefinger bleiben die Buchstaben zusammen an der Tipphand, mit einem Zahlenblock daneben.</string>
+    <string name="d716_split_always">Immer</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Blacklist: %1$s</string>
@@ -587,6 +590,8 @@
     <string name="d89_f44_desc">Direkt neben der !?#-Taste trägt die unterste Reihe der Buchstabenseite einen eigenen Emoji-Knopf - standardmäßig an, in den Einstellungen schaltbar.</string>
     <string name="d89_f53_title">Beim Tippen das passende Emoji</string>
     <string name="d89_f53_desc">Tippe „danke“, und 🙏 erscheint in der Vorschlagsleiste. Antippen ersetzt das Wort; hast du das Leerzeichen schon getippt, kommt das Emoji stattdessen dahinter. Backspace holt ein ersetztes Wort zurück. In den Einstellungen abschaltbar.</string>
+    <string name="d89_f54_title">Layout für Tablet und Querformat</string>
+    <string name="d89_f54_desc">Auf breiten Bildschirmen teilt sich die Tastatur in zwei Hälften für die Daumen, mit einem Zahlenfeld dazwischen. Beim Tippen mit dem Zeigefinger liegen die Buchstaben stattdessen an der Tipphand, mit einem Zahlenblock daneben.</string>
     <string name="d89_f45_title">Sofort-Symbole auf Punkt und Komma</string>
     <string name="d89_f45_desc">Ein kurzer Wisch auf der Punkt- oder Komma-Taste öffnet sofort ihr Long-Press-Popup - auf ein Symbol ziehen und loslassen schreibt es, ohne dass der Seiten-Wisch dazwischenkommt.</string>
     <string name="d89_f46_title">Passwortfelder lernen nichts</string>

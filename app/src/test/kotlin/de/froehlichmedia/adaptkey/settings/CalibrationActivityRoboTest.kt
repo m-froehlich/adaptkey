@@ -10,6 +10,7 @@ import android.widget.Button
 import androidx.appcompat.app.AlertDialog
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.keyboard.AdaptKeyboardView
+import de.froehlichmedia.adaptkey.keyboard.KeyboardForm
 import de.froehlichmedia.adaptkey.onboarding.WizardStep
 import de.froehlichmedia.adaptkey.touch.OffsetModel
 import de.froehlichmedia.adaptkey.touch.OffsetStore
@@ -78,7 +79,7 @@ class CalibrationActivityRoboTest {
     fun `OK closes the screen without touching an existing style or its learned zones`() {
         val context = RuntimeEnvironment.getApplication()
         val learned = OffsetModel()
-        learned.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:a" to OffsetModel.Stat(50L, offsetX = 0.3, offsetY = 0.0))))
+        learned.restore(mapOf(KeyboardForm.FULL_WIDTH to mapOf("c:a" to OffsetModel.Stat(50L, offsetX = 0.3, offsetY = 0.0))))
         OffsetStore.save(context, learned)
         OffsetStore.saveDetectedPattern(context, TypingPattern.RIGHT_THUMB)
         val calibration = Robolectric.buildActivity(CalibrationActivity::class.java).setup().get()
@@ -125,7 +126,7 @@ class CalibrationActivityRoboTest {
     fun `moving on in the wizard keeps touch zones learned without a style`() {
         val context = RuntimeEnvironment.getApplication()
         val learned = OffsetModel()
-        learned.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:a" to OffsetModel.Stat(50L, offsetX = 0.3, offsetY = 0.0))))
+        learned.restore(mapOf(KeyboardForm.FULL_WIDTH to mapOf("c:a" to OffsetModel.Stat(50L, offsetX = 0.3, offsetY = 0.0))))
         OffsetStore.save(context, learned)
         val calibration = Robolectric.buildActivity(CalibrationActivity::class.java, wizardIntent()).setup().get()
         

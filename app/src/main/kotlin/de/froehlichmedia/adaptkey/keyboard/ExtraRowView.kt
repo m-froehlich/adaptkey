@@ -276,6 +276,24 @@ class ExtraRowView @JvmOverloads constructor(
     private val endButtons = listOf(menuButton, llmToggleButton, glideToggleButton)
     
     private val content = FrameLayout(context)
+    
+    /** The row is never higher than this; a wide keyboard on a low screen has lower rows (D-716). */
+    var maxHeightPx: Int = Int.MAX_VALUE
+        set(value) {
+            if (field == value) {
+                return
+            }
+            field = value
+            content.layoutParams = content.layoutParams.apply { height = openHeightPx }
+            if (isOpen && heightAnimator == null) {
+                layoutParams = layoutParams.apply { height = openHeightPx }
+            }
+        }
+    
+    /** The height of the open row. */
+    private val openHeightPx: Int
+        get() = dp(ROW_HEIGHT_DP).coerceAtMost(maxHeightPx)
+    
     private var heightAnimator: ValueAnimator? = null
     
     // D-144: downward-swipe-to-dismiss state, mirroring SuggestionBarView's own D-144 handling and
@@ -452,7 +470,7 @@ class ExtraRowView @JvmOverloads constructor(
         }
         isOpen = true
         visibility = View.VISIBLE
-        animateHeight(from = 0, to = dp(ROW_HEIGHT_DP)) {}
+        animateHeight(from = 0, to = openHeightPx) {}
     }
     
     /**
@@ -465,7 +483,7 @@ class ExtraRowView @JvmOverloads constructor(
             return
         }
         isOpen = false
-        animateHeight(from = dp(ROW_HEIGHT_DP), to = 0) {
+        animateHeight(from = openHeightPx, to = 0) {
             visibility = View.GONE
             onClosed()
         }
@@ -501,7 +519,7 @@ class ExtraRowView @JvmOverloads constructor(
             if (heightAnimator == null) {
                 return 0
             }
-            val target = if (isOpen) dp(ROW_HEIGHT_DP) else 0
+            val target = if (isOpen) openHeightPx else 0
             return target - (layoutParams?.height ?: 0)
         }
     

@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompaktiškas</string>
     <string name="d681_keyboard_height_normal">Įprastas</string>
     <string name="d681_keyboard_height_tall">Aukštas</string>
+    <string name="d716_split_title">Padalyta klaviatūra</string>
+    <string name="d716_split_summary">Veikia tik plačiuose ekranuose, pvz., planšetėje arba gulsčiai laikomame telefone. Automatiškai: padalyta rašant nykščiais; rašant smiliumi raidės lieka kartu prie rašančios rankos, o šalia jų – skaičių blokas.</string>
+    <string name="d716_split_always">Visada</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Juodasis sąrašas: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Iškart šalia !?# klavišo apatinė raidžių puslapio eilė neša atskirą jaustukų mygtuką — pagal nutylėjimą įjungtas, perjungiamas nustatymuose.</string>
     <string name="d89_f53_title">Tinkamas emoji rašant</string>
     <string name="d89_f53_desc">Parašykite „ačiū“ ir pasiūlymų juostoje pasirodys 🙏. Palietus jis pakeičia žodį; jei tarpą jau įvedėte, emoji įterpiamas už žodžio. Backspace grąžina pakeistą žodį. Galima išjungti nustatymuose.</string>
+    <string name="d89_f54_title">Išdėstymas planšetėms ir gulsčiam ekranui</string>
+    <string name="d89_f54_desc">Plačiuose ekranuose klaviatūra nykščiams padalijama į dvi puses, tarp jų – skaičių laukas. Rašant smiliumi raidės yra prie rašančios rankos, o šalia jų – skaičių blokas.</string>
     <string name="d89_f45_title">Akimirkiniai simboliai ant taško ir kablelio</string>
     <string name="d89_f45_desc">Greitas brūkšnas per taško ar kablelio klavišą iškart atveria jo ilgo paspaudimo meniu — pribrukite iki simbolio ir pakelkite pirštą, kad jis įrašytų, be puslapių brūkšnų kišimosi.</string>
     <string name="d89_f46_title">Slaptažodžių laukai nieko nesimoko</string>

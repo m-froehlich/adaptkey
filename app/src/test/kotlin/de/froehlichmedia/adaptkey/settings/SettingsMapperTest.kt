@@ -13,6 +13,7 @@ import de.froehlichmedia.adaptkey.keyboard.BottomInsetMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
 import de.froehlichmedia.adaptkey.keyboard.KeyboardHeightPreset
+import de.froehlichmedia.adaptkey.keyboard.SplitMode
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
 import de.froehlichmedia.adaptkey.suggestion.SuggestionConfig
 import de.froehlichmedia.adaptkey.theme.KeyboardSkin
@@ -308,6 +309,15 @@ class SettingsMapperTest {
             assertEquals(preset, SettingsMapper.toAdaptSettings(RawSettings(keyboardHeightKey = preset.key)).keyboardHeight)
         }
         assertEquals(KeyboardHeightPreset.NORMAL, SettingsMapper.toAdaptSettings(RawSettings(keyboardHeightKey = "garbage")).keyboardHeight)
+    }
+    
+    @Test
+    fun `D-716 splitMode resolves the stored key, defaulting to automatic`() {
+        assertEquals(SplitMode.AUTOMATIC, SettingsMapper.toAdaptSettings(RawSettings()).splitMode)
+        assertEquals(SplitMode.AUTOMATIC, AdaptSettings().splitMode)
+        for (mode in SplitMode.entries) {
+            assertEquals(mode, SettingsMapper.toAdaptSettings(RawSettings(splitModeKey = mode.key)).splitMode)
+        }
     }
     
     @Test

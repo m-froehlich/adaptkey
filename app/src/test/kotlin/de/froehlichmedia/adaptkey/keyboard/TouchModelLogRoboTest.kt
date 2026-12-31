@@ -33,7 +33,7 @@ class TouchModelLogRoboTest {
         view.layout(0, 0, 1080, view.measuredHeight)
         view.typingPattern = TypingPattern.LEFT_INDEX_FINGER
         view.offsetModel = OffsetModel().apply {
-            restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:g" to OffsetModel.Stat(50L, offsetX = -0.8, offsetY = 0.1))))
+            restore(mapOf(KeyboardForm.FULL_WIDTH to mapOf("c:g" to OffsetModel.Stat(50L, offsetX = -0.8, offsetY = 0.1))))
         }
         DiagnosticLog.enabled = true
     }
@@ -53,7 +53,7 @@ class TouchModelLogRoboTest {
         assertTrue(line, "taps=50 raw=-0.800/0.100 used=-0.300/0.100 " in line)
         assertTrue(line, "seed=none" !in line)
         assertTrue("a key that learned nothing stands on its seed", lines().any { "key=c:h taps=0 " in it })
-        assertTrue(lines().first().contains("pattern=LEFT_INDEX_FINGER surface=LETTERS orientation=PORTRAIT"))
+        assertTrue(lines().first().contains("pattern=LEFT_INDEX_FINGER surface=LETTERS form=FULL_WIDTH"))
     }
 
     @Test

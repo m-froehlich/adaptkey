@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Compacta</string>
     <string name="d681_keyboard_height_normal">Normal</string>
     <string name="d681_keyboard_height_tall">Alta</string>
+    <string name="d716_split_title">Teclado dividido</string>
+    <string name="d716_split_summary">Solo tiene efecto en pantallas anchas, como una tableta o un teléfono en horizontal. Automático: dividido para escribir con los pulgares; con el índice, las letras quedan juntas del lado de la mano que escribe, con un bloque numérico al lado.</string>
+    <string name="d716_split_always">Siempre</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Lista negra: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Justo al lado de la tecla !?# la fila inferior de la página de letras lleva un botón de emojis dedicado — activado por defecto, conmutable en los ajustes.</string>
     <string name="d89_f53_title">El emoji adecuado mientras escribes</string>
     <string name="d89_f53_desc">Escribe «gracias» y aparece 🙏 en la barra de sugerencias. Al tocarlo, sustituye la palabra; si ya has escrito el espacio, se añade detrás. Backspace recupera una palabra sustituida. Se puede desactivar en los ajustes.</string>
+    <string name="d89_f54_title">Disposición para tabletas y horizontal</string>
+    <string name="d89_f54_desc">En pantallas anchas, el teclado se divide en dos mitades para los pulgares, con un campo numérico en medio. Al escribir con el índice, las letras quedan del lado de la mano que escribe, con un bloque numérico al lado.</string>
     <string name="d89_f45_title">Símbolos instantáneos en punto y coma</string>
     <string name="d89_f45_desc">Un deslizamiento rápido sobre la tecla del punto o la coma abre su emergente de pulsación larga al instante — desliza hasta un símbolo y levanta el dedo para escribirlo, sin que el deslizamiento de página se interponga.</string>
     <string name="d89_f46_title">Los campos de contraseña no aprenden nada</string>

@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.touch
 
+import de.froehlichmedia.adaptkey.keyboard.KeyboardForm
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -21,7 +22,7 @@ class OffsetModelTest {
     
     /** A model that learned the given offsets in portrait. */
     private fun modelWith(vararg stats: Pair<String, OffsetModel.Stat>): OffsetModel {
-        return OffsetModel().apply { restore(mapOf(OffsetModel.Orientation.PORTRAIT to stats.toMap())) }
+        return OffsetModel().apply { restore(mapOf(KeyboardForm.FULL_WIDTH to stats.toMap())) }
     }
     
     @Test
@@ -54,7 +55,7 @@ class OffsetModelTest {
         val left = candidate("c:l", 100f, 100f)
         val far = candidate("c:f", 900f, 100f)
         val model = OffsetModel()
-        model.activate(OffsetModel.Orientation.PORTRAIT, TypingPattern.LEFT_INDEX_FINGER, listOf(left, far))
+        model.activate(KeyboardForm.FULL_WIDTH, TypingPattern.LEFT_INDEX_FINGER, listOf(left, far))
         val seed = model.seedFor("c:f")!!
         assertTrue(seed.meanDx < 0.0)
         assertEquals(seed.meanDx to seed.meanDy, model.offsetFor("c:f", 50f, 50f))
@@ -68,7 +69,7 @@ class OffsetModelTest {
     fun `D-712 the size of a zone is never learned`() {
         val model = OffsetModel()
         val neighbour = candidate("c:n", 210f, 100f)
-        model.activate(OffsetModel.Orientation.PORTRAIT, TypingPattern.TWO_THUMBS, listOf(key, neighbour))
+        model.activate(KeyboardForm.FULL_WIDTH, TypingPattern.TWO_THUMBS, listOf(key, neighbour))
         val before = model.spreadFor("c:k", 50f, 50f)
         
         repeat(3000) { model.record(key, x = 100f + it % 3, y = 100f) }
@@ -96,12 +97,12 @@ class OffsetModelTest {
         val model = OffsetModel()
         model.record(key, x = 120f, y = 100f)
         
-        model.activate(OffsetModel.Orientation.LANDSCAPE, TypingPattern.UNKNOWN, listOf(key))
+        model.activate(KeyboardForm.NARROW, TypingPattern.UNKNOWN, listOf(key))
         assertNull(model.statFor("c:k"))
         model.record(key, x = 80f, y = 100f)
         assertTrue(model.statFor("c:k")!!.offsetX < 0.0)
         
-        model.activate(OffsetModel.Orientation.PORTRAIT, TypingPattern.UNKNOWN, listOf(key))
+        model.activate(KeyboardForm.FULL_WIDTH, TypingPattern.UNKNOWN, listOf(key))
         assertTrue(model.statFor("c:k")!!.offsetX > 0.0)
         assertEquals(2L, model.totalSamples)
     }
@@ -124,12 +125,12 @@ class OffsetModelTest {
     @Test
     fun `an unknown pattern has no seeds and an empty geometry changes nothing`() {
         val model = OffsetModel()
-        model.activate(OffsetModel.Orientation.PORTRAIT, TypingPattern.TWO_THUMBS, listOf(key))
+        model.activate(KeyboardForm.FULL_WIDTH, TypingPattern.TWO_THUMBS, listOf(key))
         model.activate(null, TypingPattern.UNKNOWN, emptyList())
-        assertEquals(OffsetModel.Orientation.PORTRAIT, model.orientation)
+        assertEquals(KeyboardForm.FULL_WIDTH, model.form)
         assertEquals(0.65 * 50, model.seedFor("c:k")!!.stdDevX, 1e-9)
         
-        model.activate(OffsetModel.Orientation.PORTRAIT, TypingPattern.UNKNOWN, listOf(key))
+        model.activate(KeyboardForm.FULL_WIDTH, TypingPattern.UNKNOWN, listOf(key))
         assertNull(model.seedFor("c:k"))
         assertEquals(0.6 * 50, model.spreadFor("c:k", 50f, 50f).first, 1e-9)
     }
@@ -186,7 +187,7 @@ class OffsetModelTest {
     fun `unrecord finds the orientation the tap was learned in`() {
         val model = OffsetModel()
         val tap = model.record(key, x = 120f, y = 100f)
-        model.activate(OffsetModel.Orientation.LANDSCAPE, TypingPattern.UNKNOWN, listOf(key))
+        model.activate(KeyboardForm.NARROW, TypingPattern.UNKNOWN, listOf(key))
         
         model.unrecord(tap)
         
@@ -278,7 +279,7 @@ class OffsetModelTest {
         val delete = candidate("DELETE", 810f, 0f)
         val home = candidate("c:y", 100f, 0f)
         val model = OffsetModel()
-        model.activate(OffsetModel.Orientation.PORTRAIT, TypingPattern.LEFT_INDEX_FINGER, listOf(home, m, delete), listOf(home, m))
+        model.activate(KeyboardForm.FULL_WIDTH, TypingPattern.LEFT_INDEX_FINGER, listOf(home, m, delete), listOf(home, m))
         
         assertEquals("DELETE", model.resolve(listOf(home, m, delete), x = 765f, y = 0f)?.id)
     }
@@ -293,7 +294,7 @@ class OffsetModelTest {
         
         for (pattern in TypingPattern.entries.filter { it != TypingPattern.UNKNOWN }) {
             val model = modelWith("c:l" to OffsetModel.Stat(500L, 0.6, 0.0), "c:'" to OffsetModel.Stat(100L, -2.0, 0.0))
-            model.activate(OffsetModel.Orientation.PORTRAIT, pattern, keys)
+            model.activate(KeyboardForm.FULL_WIDTH, pattern, keys)
             
             assertEquals("c:l", model.resolve(keys, x = 870.4004f, y = 424.5996f)?.id, pattern.name)
             assertEquals("c:'", model.resolve(keys, x = 1020f, y = 373f)?.id, pattern.name)

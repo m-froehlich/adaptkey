@@ -131,6 +131,7 @@ import de.froehlichmedia.adaptkey.glide.GlidePoint
 import de.froehlichmedia.adaptkey.glide.GlideRecognizer
 import de.froehlichmedia.adaptkey.glide.GlideTrace
 import de.froehlichmedia.adaptkey.keyboard.AdaptKeyboardView
+import de.froehlichmedia.adaptkey.keyboard.BlockBarView
 import de.froehlichmedia.adaptkey.keyboard.AlternativeScript
 import de.froehlichmedia.adaptkey.keyboard.BackspaceRepeat
 import de.froehlichmedia.adaptkey.keyboard.BottomInsetPolicy
@@ -141,6 +142,8 @@ import de.froehlichmedia.adaptkey.keyboard.InlineSuggestionsBarView
 import de.froehlichmedia.adaptkey.keyboard.InputSurface
 import de.froehlichmedia.adaptkey.keyboard.Key
 import de.froehlichmedia.adaptkey.keyboard.KeyCode
+import de.froehlichmedia.adaptkey.keyboard.InputRootLayout
+import de.froehlichmedia.adaptkey.keyboard.KeyboardArrangement
 import de.froehlichmedia.adaptkey.keyboard.KeyboardContainer
 import de.froehlichmedia.adaptkey.keyboard.LayoutKind
 import de.froehlichmedia.adaptkey.keyboard.LayoutRegistry
@@ -319,6 +322,9 @@ class AdaptKeyService : InputMethodService() {
     // height standing empty whenever inlineSuggestionsBar took over the slot. Now toggled together with
     // inlineSuggestionsBar wherever that field is (see onInlineSuggestionsResponse/resetInlineSuggestions).
     private var suggestionRow: LinearLayout? = null
+    
+    /** D-716: the keys above the number block of a wide keyboard. */
+    private var blockBar: BlockBarView? = null
     // D-267: sits to the right of suggestionBar (see onCreateInputView) - VISIBLE only while the bar shows
     // the clipboard chips it clears, see setSuggestionBarItems().
     private var clearClipboardButtonView: View? = null
@@ -353,7 +359,7 @@ class AdaptKeyService : InputMethodService() {
     // change) so a delayed takeover (see that function's own KDoc) can recognise it has been superseded by a
     // newer call and quietly no-op, without needing a tracked Runnable reference to cancel.
     private var inlineSuggestionsGeneration = 0
-    private var inputRoot: LinearLayout? = null
+    private var inputRoot: InputRootLayout? = null
     
     // The skin choice + night mode the current input view was last painted with (null = not yet).
     private var appliedSkinKey: Pair<KeyboardSkin, Boolean>? = null
@@ -1410,7 +1416,10 @@ class AdaptKeyService : InputMethodService() {
                 // above for why comparing against the raw, un-subtracted inset here was wrong. D-486: the
                 // shared resolveBottomInset() keeps the two in step.
                 val expectedBottom = (resolveBottomInset(insets).totalPx - lastAppliedSpaceExtensionPx).coerceAtLeast(0)
-                if (root.paddingTop != expectedTop || root.paddingBottom != expectedBottom) {
+                val sides = sideInsets(insets)
+                if (root.paddingTop != expectedTop || root.paddingBottom != expectedBottom ||
+                    root.paddingLeft != sides.left || root.paddingRight != sides.right
+                ) {
                     diag(
                         "AdaptKey",
                         "windowInsetsRecheck: stale padding corrected - top ${root.paddingTop}->$expectedTop, " +
@@ -2138,8 +2147,7 @@ class AdaptKeyService : InputMethodService() {
         // While the proofreading panel is stacked above the keyboard, the whole input view is forced to the screen
         // height (root minimumHeight) and the panel takes all the space above the keys (weight 1); when hidden, the
         // root collapses to the keyboard.
-        val root = LinearLayout(this)
-        root.orientation = LinearLayout.VERTICAL
+        val root = InputRootLayout(this, view)
         // D-53: the keyboard container's popup overflow must also escape the root, so it can overlap the
         // suggestion bar row (the keyboard is drawn after the bar, so its popup lands on top of it).
         root.clipChildren = false
@@ -2242,8 +2250,19 @@ class AdaptKeyService : InputMethodService() {
         val barHeight = (SUGGESTION_BAR_HEIGHT_DP * resources.displayMetrics.density).toInt()
         root.addView(proofread, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
         root.addView(row, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0))
-        root.addView(suggestionRow, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, barHeight))
-        root.addView(inlineBar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, barHeight))
+        // D-716: whichever bar is shown shares its row with the keys above the number block.
+        val blockKeys = BlockBarView(this) { key -> onBlockBarKey(key) }
+        blockBar = blockKeys
+        val barSlot = FrameLayout(this)
+        barSlot.clipChildren = false
+        barSlot.clipToPadding = false
+        for (barView in listOf(suggestionRow, inlineBar, blockKeys)) {
+            barSlot.addView(barView, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, barHeight, Gravity.LEFT))
+        }
+        root.addView(barSlot, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+        root.lettersOnly = listOf(row, suggestionRow, inlineBar)
+        root.extraRow = row
+        root.blockBar = blockKeys
         root.addView(container, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         stretchInputView(proofreading != null)
         
@@ -2284,6 +2303,18 @@ class AdaptKeyService : InputMethodService() {
         return wrapper
     }
     
+    /** D-716: a key above the number block goes the way of every other key, but it has no touch zone to learn. */
+    private fun onBlockBarKey(key: Key) {
+        val view = keyboardView ?: return
+        view.playKeyFeedback()
+        view.onKeyListener?.onKey(key, 0f, 0f, AmbiguityResult(TapAmbiguity.NONE), null)
+    }
+    
+    /** D-716: the keys above the number block are shown while the keys are, and while there is a bar beside them. */
+    private fun showBlockBar() {
+        inputRoot?.blockBarAllowed = proofreading == null && !surface.isPanel
+    }
+    
     /** Stretches the input view to the screen height for a panel above the keyboard, or lets it wrap the keyboard. */
     private fun stretchInputView(isStretched: Boolean) {
         inputRoot?.let { root ->
@@ -2296,10 +2327,7 @@ class AdaptKeyService : InputMethodService() {
         }
     }
     
-    /**
-     * Whether the IME window is kept at full height ([applyStableWindowLayout]): true outside the
-     * fullscreen (extract) mode once the input view exists.
-     */
+    /** Whether the IME window is kept at full height ([applyStableWindowLayout]): true once the input view exists. */
     private var stableWindowActive = false
     private var inputWrapper: FrameLayout? = null
     private val insetsLocation = IntArray(2)
@@ -2310,6 +2338,12 @@ class AdaptKeyService : InputMethodService() {
         applyStableWindowLayout()
     }
     
+    /**
+     * D-716: never. On a low screen Android would otherwise put a text field of its own above the keyboard and hide the app, on
+     * tablets as well. The keyboard keeps low enough by itself instead, see [KeyboardArrangement.rowHeight].
+     */
+    override fun onEvaluateFullscreenMode(): Boolean = false
+    
     override fun updateFullscreenMode() {
         super.updateFullscreenMode()
         applyStableWindowLayout()
@@ -2319,12 +2353,12 @@ class AdaptKeyService : InputMethodService() {
      * Keeps the IME window at a constant full height with the keyboard bottom-aligned in a transparent
      * wrapper, so page/tab/extra-row height changes only re-lay out our own views instead of resizing the
      * window on every change (and every animation frame). [onComputeInsets] reports the visible keyboard
-     * top to the host and limits touches to it. The fullscreen extract mode keeps the platform layout.
+     * top to the host and limits touches to it.
      */
     private fun applyStableWindowLayout() {
         val win = window?.window ?: return
         val wrapper = inputWrapper ?: return
-        val stable = STABLE_WINDOW_HEIGHT && !isFullscreenMode
+        val stable = STABLE_WINDOW_HEIGHT
         val height = if (stable) ViewGroup.LayoutParams.MATCH_PARENT else ViewGroup.LayoutParams.WRAP_CONTENT
         if (stable && win.attributes.height != ViewGroup.LayoutParams.MATCH_PARENT) {
             win.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
@@ -2417,7 +2451,8 @@ class AdaptKeyService : InputMethodService() {
         // subtraction instead of permanently disagreeing with it - see that field's own comment.
         lastAppliedSpaceExtensionPx = appliedExtensionPx
         val bottomInset = (inset.totalPx - appliedExtensionPx).coerceAtLeast(0)
-        view.setPadding(0, topInsetPaddingFor(insets), 0, bottomInset)
+        val sides = sideInsets(insets)
+        view.setPadding(sides.left, topInsetPaddingFor(insets), sides.right, bottomInset)
         logBottomInsets(insets, inset, appliedExtensionPx, bottomInset)
     }
     
@@ -2439,6 +2474,11 @@ class AdaptKeyService : InputMethodService() {
         val statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars())
         val cutout = insets.getInsets(WindowInsetsCompat.Type.displayCutout())
         return maxOf(statusBars.top, cutout.top)
+    }
+    
+    /** D-716: what a navigation bar or a camera cutout takes from the sides while the device is held sideways. */
+    private fun sideInsets(insets: WindowInsetsCompat): androidx.core.graphics.Insets {
+        return insets.getInsets(WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.displayCutout())
     }
     
     private fun resolveBottomInset(insets: WindowInsetsCompat): BottomInsetPolicy.Result {
@@ -2585,6 +2625,7 @@ class AdaptKeyService : InputMethodService() {
             view.dictationEnabled = s.enterDictation && !isPasswordField
             view.showAltHints = s.showAltHints
             view.heightPreset = s.keyboardHeight // D-681: Compact/Normal/Tall over the base row height
+            view.splitMode = s.splitMode // D-716
             // D-92: the calculator page's currency/decimal-separator keys follow the device's system
             // locale (not the active keyboard alphabet - German and Greek never disagree on either point).
             view.systemLocale = resources.configuration.locales.get(0)
@@ -2646,6 +2687,7 @@ class AdaptKeyService : InputMethodService() {
         emojiPanel?.applySkin(skin)
         proofreadPanel?.applySkin(skin)
         clipboardPanel?.applySkin(skin)
+        blockBar?.applySkin(skin)
         for (button in listOfNotNull(clearClipboardButtonView, cancelEmojiSearchButtonView, clipboardPeekButtonView)) {
             (button.background as? GradientDrawable)?.setColor(skin.barButtonBackground)
             val frame = button as? ViewGroup ?: continue
@@ -6806,6 +6848,7 @@ class AdaptKeyService : InputMethodService() {
     
     private fun setSurfaceNow(next: InputSurface, forward: Boolean, targetSymbolPage: Int) {
         surface = next
+        showBlockBar()
         extraRowMenu?.dismiss()
         val page = if (next == InputSurface.SYMBOLS) targetSymbolPage else 1
         if (!next.isPanel) {
@@ -7415,7 +7458,7 @@ class AdaptKeyService : InputMethodService() {
         val start = SystemClock.uptimeMillis()
         val bounds = Rect(0, 0, row.width, row.height)
         wrapper.offsetDescendantRectToMyCoords(row, bounds)
-        menu.show(extraRowMenuItems(), bounds.bottom, SkinResolver.resolve(settings.keyboardSkin, this))
+        menu.show(extraRowMenuItems(), bounds.bottom, if (row.width > 0) bounds.right else wrapper.width, SkinResolver.resolve(settings.keyboardSkin, this))
         diag("AdaptKey") { "openExtraRowMenu: tookMs=${SystemClock.uptimeMillis() - start}" }
     }
     
@@ -7740,6 +7783,7 @@ class AdaptKeyService : InputMethodService() {
     /** Gives the panel all the room, or shares it with the keyboard while a word is being typed; without a panel everything as usual. */
     private fun layOutForProofreading() {
         val current = proofreading
+        showBlockBar()
         proofreadPanel?.visibility = if (current != null) View.VISIBLE else View.GONE
         keyboardContainer?.visibility = if (current == null || current.editing != null) View.VISIBLE else View.GONE
         suggestionRow?.visibility = if (current == null) View.VISIBLE else View.GONE

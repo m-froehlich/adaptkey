@@ -197,8 +197,9 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
             return
         }
         keyboardWanted = false
-        // In landscape the keyboard may take the whole screen, covering card and tabs.
-        if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+        // On a phone held sideways the keyboard leaves no room for card and tabs.
+        val screen = resources.configuration
+        if (screen.orientation == Configuration.ORIENTATION_LANDSCAPE && screen.screenHeightDp < MIN_LANDSCAPE_HEIGHT_DP) {
             return
         }
         field.requestFocus()
@@ -254,6 +255,9 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
     }
     
     private companion object {
+        /** From this height on there is room for keyboard, card and tabs in landscape. */
+        const val MIN_LANDSCAPE_HEIGHT_DP = 480
+        
         const val STATE_SUPER = "super"
         const val STATE_FIELD_TYPE = "fieldType"
     }

@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompakt</string>
     <string name="d681_keyboard_height_normal">Normál</string>
     <string name="d681_keyboard_height_tall">Magas</string>
+    <string name="d716_split_title">Osztott billentyűzet</string>
+    <string name="d716_split_summary">Csak széles képernyőn van hatása, például táblagépen vagy fektetve tartott telefonon. Automatikus: hüvelykujjas gépelésnél osztott; mutatóujjal gépelve a betűk együtt maradnak a gépelő kéznél, mellettük számblokkal.</string>
+    <string name="d716_split_always">Mindig</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Feketelista: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Közvetlenül a !?# gomb mellett az alsó sor egy dedikált emoji-gombot visel — alapból bekapcsolva, a beállításokban kapcsolható.</string>
     <string name="d89_f53_title">A megfelelő emoji gépelés közben</string>
     <string name="d89_f53_desc">Írd be, hogy „köszönöm”, és a 🙏 megjelenik a javaslatsávban. Koppintásra lecseréli a szót; ha a szóközt már beírtad, az emoji a szó mögé kerül. A Backspace visszahozza a lecserélt szót. A beállításokban kikapcsolható.</string>
+    <string name="d89_f54_title">Elrendezés táblagépre és fekvő módra</string>
+    <string name="d89_f54_desc">Széles képernyőn a billentyűzet két félre válik a hüvelykujjaknak, köztük egy számmezővel. Mutatóujjal gépelve a betűk a gépelő kéznél vannak, mellettük számblokkal.</string>
     <string name="d89_f45_title">Azonnali szimbólumok a pontra és vesszőre</string>
     <string name="d89_f45_desc">Egy gyors söprés a pont vagy vessző gombján azonnal megnyitja annak hosszú nyomásos menüjét — csússzon egy szimbólumig, és emelje fel az ujját, hogy beíródjon, anélkül, hogy az oldalváltó söprés közbejárna.</string>
     <string name="d89_f46_title">A jelszómezők semmit sem tanulnak</string>

@@ -121,6 +121,19 @@
         <item>tall</item>
     </string-array>
 
+    <!-- D-716 split keyboard (label / stored value); the values are SplitMode's own keys. -->
+    <string-array name="d716_split_labels">
+        <item>@string/d486_mode_auto</item>
+        <item>@string/d716_split_always</item>
+        <item>@string/d515_apostrophe_key_mode_never</item>
+    </string-array>
+
+    <string-array name="d716_split_values">
+        <item>automatic</item>
+        <item>always</item>
+        <item>never</item>
+    </string-array>
+
     <!-- Keyboard skin (label / stored value); the values are KeyboardSkin's own keys. -->
     <string-array name="d644_keyboard_skin_labels">
         <item>@string/d644_keyboard_skin_original</item>

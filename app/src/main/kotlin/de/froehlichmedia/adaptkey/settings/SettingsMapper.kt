@@ -15,6 +15,7 @@ import de.froehlichmedia.adaptkey.keyboard.BottomInsetMode
 import de.froehlichmedia.adaptkey.keyboard.CombinedKeyMode
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
 import de.froehlichmedia.adaptkey.keyboard.KeyboardHeightPreset
+import de.froehlichmedia.adaptkey.keyboard.SplitMode
 import de.froehlichmedia.adaptkey.language.ForeignWordLevel
 import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.keyboard.KeyboardLayout
@@ -96,6 +97,8 @@ data class RawSettings(
     val bottomInsetModeKey: String? = null,
     /** D-681: the stored keyboard-height preset key, or null while it has never been written. */
     val keyboardHeightKey: String? = null,
+    /** D-716: when to split a wide keyboard, null while it has never been written. */
+    val splitModeKey: String? = null,
     /**
      * Where the apostrophe key is shown: the stored mode string, or null while it has never been written.
      * When non-null it wins over [legacyShowApostropheKey] (see [SettingsMapper.toApostropheKeyMode]).
@@ -446,6 +449,7 @@ object SettingsMapper {
             backspaceRepeatSpeedPercent = BackspaceRepeat.speedPercentFromKey(raw.backspaceRepeatSpeedKey),
             bottomInsetMode = BottomInsetMode.fromKey(raw.bottomInsetModeKey),
             keyboardHeight = KeyboardHeightPreset.fromKey(raw.keyboardHeightKey),
+            splitMode = SplitMode.fromKey(raw.splitModeKey),
             apostropheKeyMode = toApostropheKeyMode(raw),
             showBottomRowEmojiKey = raw.showBottomRowEmojiKey,
             enterDictation = raw.enterDictation,

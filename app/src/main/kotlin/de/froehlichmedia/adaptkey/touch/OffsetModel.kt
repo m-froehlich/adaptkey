@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.touch
 
+import de.froehlichmedia.adaptkey.keyboard.KeyboardForm
 import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
@@ -16,9 +17,9 @@ import kotlin.math.min
  *
  * - **Learning step:** a tap moves the learned offset by `1 / (min(n, [MEMORY_TAPS]) + [SEED_MASS])` of its distance, where
  *   `n` starts at [SEED_MASS]. A few stray taps hardly move a zone, a habit wins over the seed, and old taps fade.
- * - **Fractions:** offsets are stored as fractions of the key's half-width and half-height, separately per [Orientation], so
- *   they hold for every keyboard height and key size.
- * - **Pages that do not learn:** with no active orientation (the symbol pages) taps are resolved by the key areas alone.
+ * - **Fractions:** offsets are stored as fractions of the key's half-width and half-height, separately per [KeyboardForm]
+ *   (D-716), so they hold for every keyboard height and key size.
+ * - **Pages that do not learn:** with no active form (the symbol pages) taps are resolved by the key areas alone.
  * - **Caps** (D-109/D-133/D-231/D-233/D-397): the offset used for a key is bounded, the learned one is not.
  *
  * The class is free of Android dependencies; persistence is delegated to [OffsetStore].
@@ -26,12 +27,6 @@ import kotlin.math.min
  * @property maxOffsetFactor the offset used for a key is capped to this fraction of its half-size
  */
 class OffsetModel(val maxOffsetFactor: Double = DEFAULT_MAX_OFFSET_FACTOR) {
-    
-    /** The screen orientations with their own learned offsets. */
-    enum class Orientation {
-        PORTRAIT,
-        LANDSCAPE
-    }
     
     /**
      * What was learned for one key.
@@ -60,13 +55,13 @@ class OffsetModel(val maxOffsetFactor: Double = DEFAULT_MAX_OFFSET_FACTOR) {
     /**
      * A tap that was learned, as [unrecord] needs it to take the tap back.
      *
-     * @property orientation the orientation the tap was learned for
+     * @property form the form the tap was learned for
      * @property id the id of the key the tap was given to
      * @property step the share of the distance the learned offset moved by
      * @property offsetX the tap relative to the key centre, as a fraction of the half-width
      * @property offsetY the tap relative to the key centre, as a fraction of the half-height
      */
-    data class LearnedTap(val orientation: Orientation, val id: String, val step: Double, val offsetX: Double, val offsetY: Double)
+    data class LearnedTap(val form: KeyboardForm, val id: String, val step: Double, val offsetX: Double, val offsetY: Double)
     
     /**
      * A candidate key with the geometry needed to score and record a tap.
@@ -90,19 +85,19 @@ class OffsetModel(val maxOffsetFactor: Double = DEFAULT_MAX_OFFSET_FACTOR) {
         val maxLeftwardOffsetFactor: Double? = null
     )
     
-    private val stats = Orientation.entries.associateWith { HashMap<String, Stat>() }
+    private val stats = KeyboardForm.entries.associateWith { HashMap<String, Stat>() }
     
     /** The seeds of the keys currently shown; never persisted, always derived again (see [activate]). */
     private var seeds: Map<String, Seed> = emptyMap()
     
-    /** The orientation being typed in, or null on a page that does not learn. */
-    var orientation: Orientation? = Orientation.PORTRAIT
+    /** The form being typed on, or null on a page that does not learn. */
+    var form: KeyboardForm? = KeyboardForm.FULL_WIDTH
         private set
     
     private val activeStats: HashMap<String, Stat>?
-        get() = orientation?.let { stats.getValue(it) }
+        get() = form?.let { stats.getValue(it) }
     
-    /** The number of taps learned, over all keys and orientations. */
+    /** The number of taps learned, over all keys and forms. */
     val totalSamples: Long
         get() = stats.values.sumOf { keys -> keys.values.sumOf { it.count } }
     
@@ -110,22 +105,22 @@ class OffsetModel(val maxOffsetFactor: Double = DEFAULT_MAX_OFFSET_FACTOR) {
      * Prepares the model for the keys currently shown. Called whenever the model, the typing style or the layout changes.
      * An empty [geometry] (the view is not laid out yet) changes nothing.
      *
-     * @param orientation the orientation to use and learn for, or null for a page that does not learn
+     * @param form the form to use and learn for, or null for a page that does not learn
      * @param pattern the chosen typing style; [TypingPattern.UNKNOWN] has no seeds, zones then start at the key centre
      * @param geometry every seedable key
      * @param referenceGeometry the char keys, from which the seed derives its reference sizes (D-656)
      */
-    fun activate(orientation: Orientation?, pattern: TypingPattern, geometry: List<Candidate>, referenceGeometry: List<Candidate> = geometry) {
+    fun activate(form: KeyboardForm?, pattern: TypingPattern, geometry: List<Candidate>, referenceGeometry: List<Candidate> = geometry) {
         if (geometry.isEmpty() || referenceGeometry.isEmpty()) {
             return
         }
-        this.orientation = orientation
-        seeds = if (orientation == null) emptyMap() else PatternSeed.seed(pattern, geometry, referenceGeometry)
+        this.form = form
+        seeds = if (form == null) emptyMap() else PatternSeed.seed(pattern, geometry, referenceGeometry)
     }
     
     /**
      * @param id the key id
-     * @return what was learned for the key in the active orientation, or null when nothing was
+     * @return what was learned for the key in the active form, or null when nothing was
      */
     fun statFor(id: String): Stat? = activeStats?.get(id)
     
@@ -196,14 +191,14 @@ class OffsetModel(val maxOffsetFactor: Double = DEFAULT_MAX_OFFSET_FACTOR) {
      * @return the tap to pass to [unrecord] should it turn out to be a mistap, or null when this page does not learn
      */
     fun record(key: Candidate, x: Float, y: Float): LearnedTap? {
-        val active = orientation ?: return null
+        val active = form ?: return null
         val halfWidth = max(key.halfWidth, 1f)
         val halfHeight = max(key.halfHeight, 1f)
         val count = statFor(key.id)?.count ?: 0L
         val (dx, dy) = offsetFor(key.id, halfWidth, halfHeight)
         val before = Stat(count, dx / halfWidth, dy / halfHeight)
         val tap = LearnedTap(
-            orientation = active,
+            form = active,
             id = key.id,
             step = 1.0 / (min(SEED_MASS + count, MEMORY_TAPS) + SEED_MASS),
             offsetX = ((x - key.centerX) / halfWidth).toDouble(),
@@ -227,7 +222,7 @@ class OffsetModel(val maxOffsetFactor: Double = DEFAULT_MAX_OFFSET_FACTOR) {
         if (tap == null) {
             return
         }
-        val keys = stats.getValue(tap.orientation)
+        val keys = stats.getValue(tap.form)
         val stat = keys[tap.id] ?: return
         if (stat.count <= 1L) {
             keys.remove(tap.id)
@@ -305,18 +300,18 @@ class OffsetModel(val maxOffsetFactor: Double = DEFAULT_MAX_OFFSET_FACTOR) {
             .sortedByDescending { it.second }
     }
     
-    /** @return everything learned, per orientation and key id */
-    fun snapshot(): Map<Orientation, Map<String, Stat>> = stats.mapValues { it.value.toMap() }
+    /** @return everything learned, per form and key id */
+    fun snapshot(): Map<KeyboardForm, Map<String, Stat>> = stats.mapValues { it.value.toMap() }
     
     /**
      * Replaces everything learned with [data].
      *
-     * @param data what was learned, per orientation and key id
+     * @param data what was learned, per form and key id
      */
-    fun restore(data: Map<Orientation, Map<String, Stat>>) {
-        for ((orientation, keys) in stats) {
+    fun restore(data: Map<KeyboardForm, Map<String, Stat>>) {
+        for ((form, keys) in stats) {
             keys.clear()
-            keys.putAll(data[orientation].orEmpty())
+            keys.putAll(data[form].orEmpty())
         }
     }
     

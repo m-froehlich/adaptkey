@@ -98,6 +98,8 @@ class CalibrationActivity : SettingsScreenActivity() {
         // charKeyGeometry() below and PatternSeed never seeds them at all - the live keyboard shows the
         // number row by default (C-09), so most users would otherwise get zero digit-row calibration.
         keyboard.showNumberRow = true
+        // D-716: on a wide screen the zones belong to another form of the keyboard, which depends on the style as well.
+        keyboard.splitMode = settings.splitMode
         keyboard.showTouchModel = true
         
         patternButtons[TypingPattern.TWO_THUMBS] = findViewById(R.id.calibration_two_thumbs)

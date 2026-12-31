@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Padat</string>
     <string name="d681_keyboard_height_normal">Normal</string>
     <string name="d681_keyboard_height_tall">Tinggi</string>
+    <string name="d716_split_title">Papan kekunci berpisah</string>
+    <string name="d716_split_summary">Hanya berkesan pada skrin lebar, seperti tablet atau telefon yang dipegang melintang. Automatik: berpisah untuk menaip dengan ibu jari; dengan jari telunjuk, huruf kekal bersama di sisi tangan yang menaip, dengan blok nombor di sebelahnya.</string>
+    <string name="d716_split_always">Sentiasa</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Senarai hitam: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Tepat di sebelah kekunci !?# baris paling bawah halaman huruf membawa butang emoji khusus — hidup secara lalai, boleh ditukar dalam tetapan.</string>
     <string name="d89_f53_title">Emoji yang sepadan semasa menaip</string>
     <string name="d89_f53_desc">Taip “tahniah” dan 🎉 muncul dalam bar cadangan. Ketikan menggantikan perkataan; jika ruang sudah ditaip, emoji ditambah di belakang perkataan. Backspace mengembalikan perkataan yang diganti. Boleh dimatikan dalam tetapan.</string>
+    <string name="d89_f54_title">Susun atur untuk tablet dan landskap</string>
+    <string name="d89_f54_desc">Pada skrin lebar, papan kekunci terbahagi kepada dua bahagian untuk ibu jari, dengan medan nombor di antaranya. Apabila menaip dengan jari telunjuk, huruf berada di sisi tangan yang menaip, dengan blok nombor di sebelahnya.</string>
     <string name="d89_f45_title">Simbol segera pada titik dan koma</string>
     <string name="d89_f45_desc">Leretan pantas pada kekunci titik atau koma membuka popup tekan-lamanya serta-merta — leret ke satu simbol dan angkat jari untuk menaipnya, tanpa leretan halaman ikut campur.</string>
     <string name="d89_f46_title">Medan kata laluan tidak mempelajari apa-apa</string>

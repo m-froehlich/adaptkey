@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompakt</string>
     <string name="d681_keyboard_height_normal">Normal</string>
     <string name="d681_keyboard_height_tall">Uzun</string>
+    <string name="d716_split_title">Bölünmüş klavye</string>
+    <string name="d716_split_summary">Yalnızca tablet veya yatay tutulan telefon gibi geniş ekranlarda etkilidir. Otomatik: başparmaklarla yazarken bölünür; işaret parmağıyla yazarken harfler yazan elin tarafında bir arada kalır, yanında da bir sayı bloğu bulunur.</string>
+    <string name="d716_split_always">Her zaman</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Kara liste: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Tam !?# tuşunun yanında harfler sayfasının alt satırı adanmış bir emoji düğmesi taşır — varsayılan olarak açık, ayarlardan kapatılabilir.</string>
     <string name="d89_f53_title">Yazarken uygun emoji</string>
     <string name="d89_f53_desc">“Teşekkürler” yazın, öneri çubuğunda 🙏 görünür. Dokununca kelimenin yerine geçer; boşluğu zaten yazdıysanız emoji kelimenin arkasına eklenir. Backspace, değiştirilen kelimeyi geri getirir. Ayarlardan kapatılabilir.</string>
+    <string name="d89_f54_title">Tablet ve yatay mod düzeni</string>
+    <string name="d89_f54_desc">Geniş ekranlarda klavye başparmaklar için iki yarıya ayrılır, arada bir sayı alanı bulunur. İşaret parmağıyla yazarken ise harfler yazan elin tarafında, yanlarında bir sayı bloğuyla yer alır.</string>
     <string name="d89_f45_title">Nokta ve virgülde anında semboller</string>
     <string name="d89_f45_desc">Nokta ya da virgül tuşunda hızlı bir kaydırma, onun uzun basış penceresini anında açar — sembol üzerine kaydırın ve yazması için parmağınızı kaldırın; sayfa kaydırması araya girmesin.</string>
     <string name="d89_f46_title">Parola alanları hiçbir şey öğrenmez</string>

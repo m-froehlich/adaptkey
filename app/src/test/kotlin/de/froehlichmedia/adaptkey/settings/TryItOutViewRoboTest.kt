@@ -205,6 +205,15 @@ class TryItOutViewRoboTest {
     }
     
     @Test
+    @Config(qualifiers = "w1280dp-h800dp-land")
+    fun `on a tablet the keyboard opens by itself in landscape as well (D-716)`() {
+        setReady(true)
+        launch()
+        
+        assertTrue(isKeyboardOpen())
+    }
+    
+    @Test
     @Config(qualifiers = "land")
     fun `in landscape the keyboard waits for a tap`() {
         setReady(true)

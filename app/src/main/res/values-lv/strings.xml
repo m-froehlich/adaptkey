@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompaktais</string>
     <string name="d681_keyboard_height_normal">Parastais</string>
     <string name="d681_keyboard_height_tall">Augstais</string>
+    <string name="d716_split_title">Dalīta tastatūra</string>
+    <string name="d716_split_summary">Ietekmē tikai platus ekrānus, piemēram, planšetdatoru vai horizontāli turētu tālruni. Automātiski: dalīta, rakstot ar īkšķiem; rakstot ar rādītājpirkstu, burti paliek kopā pie rakstošās rokas, un blakus ir ciparu bloks.</string>
+    <string name="d716_split_always">Vienmēr</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Melnais saraksts: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Tieši blakus !?# taustiņam apakšējā burtu lapas rinda nes atsevišķu emocijzīmju pogu — pēc noklusējuma ieslēgta, pārslēdzama iestatījumos.</string>
     <string name="d89_f53_title">Atbilstošā emocijzīme rakstot</string>
     <string name="d89_f53_desc">Uzrakstiet “paldies”, un ieteikumu joslā parādās 🙏. Pieskaroties tā aizstāj vārdu; ja atstarpe jau ievadīta, emocijzīme tiek pievienota aiz vārda. Backspace atgriež aizstāto vārdu. Var izslēgt iestatījumos.</string>
+    <string name="d89_f54_title">Izkārtojums planšetdatoram un ainavas režīmam</string>
+    <string name="d89_f54_desc">Platos ekrānos tastatūra īkšķiem sadalās divās daļās, starp kurām ir ciparu lauks. Rakstot ar rādītājpirkstu, burti atrodas pie rakstošās rokas, un blakus tiem ir ciparu bloks.</string>
     <string name="d89_f45_title">Tūlītēji simboli uz punkta un komata</string>
     <string name="d89_f45_desc">Ātra vilkšana pa punkta vai komata taustiņu uzreiz atver tā ilgspiešanas izvēlni — virzieties līdz simbolam un paceliet pirkstu, lai tas uzrakstās, bez lappušu vilkšanas iejaukšanās.</string>
     <string name="d89_f46_title">Paroles lauki neko nemācās</string>

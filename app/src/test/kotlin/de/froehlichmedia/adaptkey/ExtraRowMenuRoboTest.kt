@@ -198,7 +198,7 @@ class ExtraRowMenuRoboTest {
     fun `the menu fits a keyboard that is lower than the menu needs`() {
         layOutWindow(800)
         val lineHeight = 48
-        menu.show(List(3) { ExtraRowMenuView.Item("⚙", "Settings", null) { } }, 790, SkinResolver.original(service))
+        menu.show(List(3) { ExtraRowMenuView.Item("⚙", "Settings", null) { } }, 790, 1080, SkinResolver.original(service))
         layOutWindow(800)
         assertEquals(800 - 4 - 3 * lineHeight, menu.getChildAt(0).top)
         assertTrue(menu.getChildAt(0).bottom <= 800)

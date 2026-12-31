@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.touch
 
+import de.froehlichmedia.adaptkey.keyboard.KeyboardForm
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertThrows
@@ -70,7 +71,7 @@ class AmbiguityBandsTest {
     fun `the offset model shifts nearest-letter inference toward the learned mean`() {
         // n learns a systematic leftward offset; its compensated centre moves from 350 toward 300.
         val model = OffsetModel()
-        model.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:n" to OffsetModel.Stat(50L, offsetX = -1.6, offsetY = 0.0))))
+        model.restore(mapOf(KeyboardForm.FULL_WIDTH to mapOf("c:n" to OffsetModel.Stat(50L, offsetX = -1.6, offsetY = 0.0))))
 
         assertEquals('b', bands.nearestLetter(290f, letters, null))
         assertEquals('n', bands.nearestLetter(290f, letters, model))
@@ -81,7 +82,7 @@ class AmbiguityBandsTest {
         // b learns a downward offset; the lower-band threshold moves from 237.5 toward 250, so a tap
         // at y = 240 that was space-ambiguous without the model becomes unambiguous with it.
         val model = OffsetModel()
-        model.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:b" to OffsetModel.Stat(50L, offsetX = 0.0, offsetY = 0.6))))
+        model.restore(mapOf(KeyboardForm.FULL_WIDTH to mapOf("c:b" to OffsetModel.Stat(50L, offsetX = 0.0, offsetY = 0.6))))
 
         assertEquals(TapAmbiguity.SPACE_AMBIGUOUS, bands.classify("c:b", 250f, 240f, letters, space, null).kind)
         assertEquals(TapAmbiguity.NONE, bands.classify("c:b", 250f, 240f, letters, space, model).kind)

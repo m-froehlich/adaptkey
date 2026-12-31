@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Compatta</string>
     <string name="d681_keyboard_height_normal">Normale</string>
     <string name="d681_keyboard_height_tall">Alta</string>
+    <string name="d716_split_title">Tastiera divisa</string>
+    <string name="d716_split_summary">Ha effetto solo su schermi larghi, come un tablet o un telefono tenuto in orizzontale. Automatico: divisa per scrivere con i pollici; con l\'indice le lettere restano unite dalla parte della mano che scrive, con un blocco numerico accanto.</string>
+    <string name="d716_split_always">Sempre</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Lista nera: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Proprio accanto al tasto !?# la riga in basso della pagina delle lettere porta un pulsante emoji dedicato — attivo per impostazione predefinita, disattivabile nelle impostazioni.</string>
     <string name="d89_f53_title">L\'emoji giusta mentre scrivi</string>
     <string name="d89_f53_desc">Scrivi «grazie» e 🙏 appare nella barra dei suggerimenti. Un tocco sostituisce la parola; se hai già digitato lo spazio, l\'emoji viene aggiunta dietro. Backspace ripristina una parola sostituita. Disattivabile nelle impostazioni.</string>
+    <string name="d89_f54_title">Layout per tablet e orizzontale</string>
+    <string name="d89_f54_desc">Sugli schermi larghi la tastiera si divide in due metà per i pollici, con un campo numerico in mezzo. Scrivendo con l\'indice, le lettere si trovano invece dalla parte della mano che scrive, con un blocco numerico accanto.</string>
     <string name="d89_f45_title">Simboli istantanei su punto e virgola</string>
     <string name="d89_f45_desc">Uno scorrimento rapido sul tasto del punto o della virgola apre all\'istante il suo popup a pressione lunga — scorri fino a un simbolo e solleva il dito per scriverlo, senza che lo scorrimento di pagina si metta di mezzo.</string>
     <string name="d89_f46_title">I campi password non imparano nulla</string>

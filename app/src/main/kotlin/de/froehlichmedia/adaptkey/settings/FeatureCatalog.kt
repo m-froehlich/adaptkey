@@ -98,6 +98,8 @@ object FeatureCatalog {
             // D-661: the persistent number row reframed around the part that is actually a
             // choice: the row is there by default, the settings can hide it.
             Entry(R.string.d89_f07_title, R.string.d89_f07_desc),
+            // D-716: 46 entries became 47.
+            Entry(R.string.d89_f54_title, R.string.d89_f54_desc),
             Entry(R.string.d89_f11_title, R.string.d89_f11_desc),
             Entry(R.string.d89_f26_title, R.string.d89_f26_desc),
             Entry(R.string.d89_f21_title, R.string.d89_f21_desc),

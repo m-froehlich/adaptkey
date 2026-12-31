@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompaktne</string>
     <string name="d681_keyboard_height_normal">Tavaline</string>
     <string name="d681_keyboard_height_tall">Kõrge</string>
+    <string name="d716_split_title">Poolitatud klaviatuur</string>
+    <string name="d716_split_summary">Mõjub ainult laiadel ekraanidel, näiteks tahvelarvutis või külili hoitavas telefonis. Automaatne: pöialdega tippimisel poolitatud; nimetissõrmega tippides jäävad tähed kokku tippiva käe juurde ja nende kõrval on numbriplokk.</string>
+    <string name="d716_split_always">Alati</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Must nimekiri: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Otse !?#-klahvi kõrval kannab tähtede lehe alumine rida eraldiseisvat emoji-nuppu — vaikimisi sisse, lülitatav seadetes.</string>
     <string name="d89_f53_title">Sobiv emoji kirjutamise ajal</string>
     <string name="d89_f53_desc">Kirjuta „aitäh“ ja soovitusteribale ilmub 🙏. Puudutus asendab sõna; kui tühik on juba kirjutatud, lisatakse emoji hoopis sõna järele. Backspace toob asendatud sõna tagasi. Seadetes väljalülitatav.</string>
+    <string name="d89_f54_title">Paigutus tahvelarvutile ja rõhtpaigutusele</string>
+    <string name="d89_f54_desc">Laiadel ekraanidel jaguneb klaviatuur pöialde jaoks kaheks pooleks, mille vahel on numbriväli. Nimetissõrmega tippides asuvad tähed tippiva käe juures ja nende kõrval on numbriplokk.</string>
     <string name="d89_f45_title">Kohesed sümbolid punktil ja komal</string>
     <string name="d89_f45_desc">Kiire pühkimine punkti- või komaklahvil avab koheselt selle pikkvajutuse menüü — libista sümbolini ja tõsta sõrm, et see kirjutataks, ilma et lehepuhkimine segaks.</string>
     <string name="d89_f46_title">Salasõnaväljad ei õpi midagi</string>

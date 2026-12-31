@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Fupi</string>
     <string name="d681_keyboard_height_normal">Wastani</string>
     <string name="d681_keyboard_height_tall">Mrefu</string>
+    <string name="d716_split_title">Kibodi iliyogawanywa</string>
+    <string name="d716_split_summary">Huathiri skrini pana pekee, kama kompyuta kibao au simu iliyoshikwa kwa mlalo. Kiotomatiki: hugawanywa unapoandika kwa vidole gumba; kwa kidole cha shahada, herufi hubaki pamoja upande wa mkono unaoandika, na kizuizi cha nambari kando yake.</string>
+    <string name="d716_split_always">Kila wakati</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Orodha nyeusi: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Karibu na kitufe cha !?# safu ya chini ya ukurasa wa herufi inabeba kitufe maalum cha emoji — kimewashwa kwa chaguo-msingi, kinabadilishwa katika mipangilio.</string>
     <string name="d89_f53_title">Emoji inayofaa unapoandika</string>
     <string name="d89_f53_desc">Andika “asante” na 🙏 itaonekana kwenye upau wa mapendekezo. Mguso hubadilisha neno; ikiwa tayari umeandika nafasi, emoji huongezwa nyuma ya neno. Backspace hurudisha neno lililobadilishwa. Inaweza kuzimwa kwenye mipangilio.</string>
+    <string name="d89_f54_title">Mpangilio wa kompyuta kibao na mlalo</string>
+    <string name="d89_f54_desc">Kwenye skrini pana, kibodi hugawanyika katika nusu mbili kwa ajili ya vidole gumba, na sehemu ya nambari katikati. Unapoandika kwa kidole cha shahada, herufi huwa upande wa mkono unaoandika, na kizuizi cha nambari kando yake.</string>
     <string name="d89_f45_title">Alama za papara kwenye nukta na koma</string>
     <string name="d89_f45_desc">Kusogeza haraka kwenye kitufe cha nukta au koma kinafungua mara moja menyu yake ya kubonyeza kwa muda — sogeza hadi alama na kuinua kidole ili iandikwe, bila kusogeza kwa ukurasa kujishughulisha.</string>
     <string name="d89_f46_title">Sehemu za nywila hazijifunzi chochote</string>

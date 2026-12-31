@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Compacta</string>
     <string name="d681_keyboard_height_normal">Normal</string>
     <string name="d681_keyboard_height_tall">Alta</string>
+    <string name="d716_split_title">Teclado dividido</string>
+    <string name="d716_split_summary">Só tem efeito em ecrãs largos, como um tablet ou um telefone na horizontal. Automático: dividido para escrever com os polegares; com o indicador, as letras ficam juntas do lado da mão que escreve, com um bloco numérico ao lado.</string>
+    <string name="d716_split_always">Sempre</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Lista de bloqueio: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Bem ao lado da tecla !?# a fileira de baixo da página de letras carrega um botão de emojis dedicado — ligado por predefinição, alternável nas configurações.</string>
     <string name="d89_f53_title">O emoji certo enquanto escreve</string>
     <string name="d89_f53_desc">Escreva “obrigado” e 🙏 aparece na barra de sugestões. Um toque substitui a palavra; se já escreveu o espaço, o emoji é adicionado a seguir. O Backspace recupera uma palavra substituída. Pode ser desativado nas definições.</string>
+    <string name="d89_f54_title">Disposição para tablets e modo horizontal</string>
+    <string name="d89_f54_desc">Em ecrãs largos, o teclado divide-se em duas metades para os polegares, com um campo numérico no meio. Ao escrever com o indicador, as letras ficam do lado da mão que escreve, com um bloco numérico ao lado.</string>
     <string name="d89_f45_title">Símbolos instantâneos no ponto e na vírgula</string>
     <string name="d89_f45_desc">Um deslize rápido na tecla do ponto ou da vírgula abre seu balão de pressão longa na hora — deslize até um símbolo e levante o dedo para digitá-lo, sem que o deslize de página atravesse o caminho.</string>
     <string name="d89_f46_title">Campos de senha não aprendem nada</string>

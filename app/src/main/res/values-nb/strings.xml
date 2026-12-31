@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompakt</string>
     <string name="d681_keyboard_height_normal">Normal</string>
     <string name="d681_keyboard_height_tall">Høy</string>
+    <string name="d716_split_title">Delt tastatur</string>
+    <string name="d716_split_summary">Virker bare på brede skjermer, for eksempel et nettbrett eller en telefon som holdes liggende. Automatisk: delt når du skriver med tomlene; med en pekefinger holdes bokstavene samlet ved skrivehånden, med en tallblokk ved siden av.</string>
+    <string name="d716_split_always">Alltid</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Svarteliste: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Rett ved siden av !?#-tasten bærer nederste rad på bokstavsiden en dedikert emojiknapp — på som standard, kan slås av i innstillingene.</string>
     <string name="d89_f53_title">Den passende emojien mens du skriver</string>
     <string name="d89_f53_desc">Skriv «takk», så vises 🙏 i forslagslinjen. Et trykk erstatter ordet; har du allerede skrevet mellomrommet, settes emojien inn bak ordet i stedet. Backspace henter tilbake et erstattet ord. Kan slås av i innstillingene.</string>
+    <string name="d89_f54_title">Oppsett for nettbrett og liggende format</string>
+    <string name="d89_f54_desc">På brede skjermer deles tastaturet i to halvdeler for tomlene, med et tallfelt imellom. Skriver du med en pekefinger, ligger bokstavene i stedet ved skrivehånden, med en tallblokk ved siden av.</string>
     <string name="d89_f45_title">Umiddelbare symboler på punktum og komma</string>
     <string name="d89_f45_desc">Et raskt sveip på punktum- eller kommatasten åpner umiddelbart dets lange-trykk-meny — sveip hen til et symbol og løft fingeren for å skrive det, uten at sidesveipet blander seg.</string>
     <string name="d89_f46_title">Passordfelt lærer ingenting</string>

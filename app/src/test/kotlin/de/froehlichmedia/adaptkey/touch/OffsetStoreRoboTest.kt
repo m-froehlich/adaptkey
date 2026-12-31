@@ -3,6 +3,7 @@
 
 package de.froehlichmedia.adaptkey.touch
 
+import de.froehlichmedia.adaptkey.keyboard.KeyboardForm
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
@@ -39,14 +40,25 @@ class OffsetStoreRoboTest {
     }
     
     @Test
-    fun `what was learned survives per orientation`() {
+    fun `what was learned survives per keyboard form`() {
         val model = OffsetModel()
         model.record(key, x = 60f, y = 45f)
-        model.activate(OffsetModel.Orientation.LANDSCAPE, TypingPattern.UNKNOWN, listOf(key))
+        model.activate(KeyboardForm.NARROW, TypingPattern.UNKNOWN, listOf(key))
         repeat(2) { model.record(key, x = 40f, y = 55f) }
         
         OffsetStore.save(context, model)
         
+        assertEquals(model.snapshot(), OffsetStore.load(context).snapshot())
+    }
+    
+    @Test
+    fun `what was learned upright stays, what was learned in landscape goes (D-716)`() {
+        OffsetStore.prefs(context).edit().putString("offsets", """{"PORTRAIT":{"c:a":[7,0.25,-0.5]},"LANDSCAPE":{"c:b":[9,0.1,0.1]}}""").commit()
+        
+        val model = OffsetStore.load(context)
+        assertEquals(mapOf("c:a" to OffsetModel.Stat(7L, 0.25, -0.5)), model.snapshot()[KeyboardForm.FULL_WIDTH])
+        assertEquals(7L, model.totalSamples)
+        OffsetStore.save(context, model)
         assertEquals(model.snapshot(), OffsetStore.load(context).snapshot())
     }
     

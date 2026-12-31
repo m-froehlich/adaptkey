@@ -437,6 +437,9 @@
     <string name="d681_keyboard_height_compact">Nizka</string>
     <string name="d681_keyboard_height_normal">Običajna</string>
     <string name="d681_keyboard_height_tall">Visoka</string>
+    <string name="d716_split_title">Deljena tipkovnica</string>
+    <string name="d716_split_summary">Učinkuje samo na širokih zaslonih, na primer na tablici ali ležeče držanem telefonu. Samodejno: deljena pri tipkanju s palcema; pri tipkanju s kazalcem črke ostanejo skupaj ob roki, ki tipka, poleg njih pa je številčni blok.</string>
+    <string name="d716_split_always">Vedno</string>
     <string name="d506_pack_base_notice">Opomba: jezikovni paketi rastejo v krogih; nemški jih je prestal največ. Paket, ki mu še manjkajo osrednje izboljšave popravkov, ima tukaj oznako osnovne kakovosti, opomba pa se pokaže takoj po namestitvi. Manjkajoče besede ter napačni ali neželeni popravki so običajno posledica podatkov v paketu, ne same aplikacije. Če kateri jezik dobro poznate, lahko pomagate izboljšati njegov paket (glejte navodila za sodelovanje v repozitoriju projekta).</string>
     <string name="d602_pack_base_label">Osnovno</string>
     <string name="d601_imported_base_notice">Nameščeno v osnovni kakovosti: ta paket še ne vsebuje vseh najnovejših izboljšav popravkov (nemški paket jih). Napake so običajno posledica podatkov v paketu, ne aplikacije. Če lahko pomagate, glejte navodila za sodelovanje v repozitoriju projekta.</string>
@@ -455,6 +458,8 @@
     <string name="d89_f44_desc">Tik ob tipki !?# je v spodnji vrstici strani s črkami posebna tipka za emodžije. Privzeto je vklopljena, izklopite pa jo lahko v nastavitvah.</string>
     <string name="d89_f53_title">Ustrezen emodži med tipkanjem</string>
     <string name="d89_f53_desc">Natipkajte „hvala“ in v vrstici s predlogi se pokaže 🙏. Dotik nadomesti besedo; če ste presledek že vnesli, se emodži doda za besedo. Vračalka nadomeščeno besedo vrne. Izklopite lahko v nastavitvah.</string>
+    <string name="d89_f54_title">Razporeditev za tablice in ležeči prikaz</string>
+    <string name="d89_f54_desc">Na širokih zaslonih se tipkovnica razdeli na dve polovici za palca, med njima pa je številčno polje. Pri tipkanju s kazalcem so črke ob roki, ki tipka, poleg njih pa je številčni blok.</string>
     <string name="d89_f45_title">Takojšnji simboli na piki in vejici</string>
     <string name="d89_f45_desc">Hiter poteg po tipki za piko ali vejico takoj odpre okno s simboli. Zdrsnite na simbol in dvignite prst, da ga vnesete; menjava strani s potegom pri tem ne moti.</string>
     <string name="d89_f46_title">Polja za geslo se ničesar ne naučijo</string>

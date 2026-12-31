@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompakt</string>
     <string name="d681_keyboard_height_normal">Normal</string>
     <string name="d681_keyboard_height_tall">Hög</string>
+    <string name="d716_split_title">Delat tangentbord</string>
+    <string name="d716_split_summary">Har bara effekt på breda skärmar, till exempel en surfplatta eller en telefon som hålls liggande. Automatiskt: delat när du skriver med tummarna; med ett pekfinger hålls bokstäverna ihop vid skrivhanden, med ett sifferblock bredvid.</string>
+    <string name="d716_split_always">Alltid</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Svartlista: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Rätt bredvid !?#-tangenten bär nedersta raden på bokstavssidan en dedikerad emojiknapp — på som standard, växlingsbar i inställningarna.</string>
     <string name="d89_f53_title">Den passande emojin medan du skriver</string>
     <string name="d89_f53_desc">Skriv ”tack” så visas 🙏 i förslagsfältet. Ett tryck ersätter ordet; har du redan skrivit mellanslaget infogas emojin bakom ordet i stället. Backspace tar tillbaka ett ersatt ord. Kan stängas av i inställningarna.</string>
+    <string name="d89_f54_title">Layout för surfplatta och liggande läge</string>
+    <string name="d89_f54_desc">På breda skärmar delas tangentbordet i två halvor för tummarna, med ett sifferfält emellan. När du skriver med ett pekfinger ligger bokstäverna i stället vid skrivhanden, med ett sifferblock bredvid.</string>
     <string name="d89_f45_title">Omedelbara symboler på punkt och komma</string>
     <string name="d89_f45_desc">Ett snabbt svep på punkt- eller kommatangenten öppnar omedelbart dess långtrycksmeny — svep fram till en symbol och lyft fingret för att skriva den, utan att sidsvapet lägger sig i.</string>
     <string name="d89_f46_title">Lösenordsfält lär sig ingenting</string>

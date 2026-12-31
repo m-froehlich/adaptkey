@@ -53,7 +53,7 @@ class HorizontalCapRoboTest {
         val halfWidth = halfWidthOf(view, ":g")
 
         val model = OffsetModel()
-        model.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:g" to OffsetModel.Stat(50L, offsetX = 2.0, offsetY = 0.0))))
+        model.restore(mapOf(KeyboardForm.FULL_WIDTH to mapOf("c:g" to OffsetModel.Stat(50L, offsetX = 2.0, offsetY = 0.0))))
         view.offsetModel = model
 
         val adjusted = view.glideKeyGeometry().centerOf('g')!!
@@ -68,7 +68,7 @@ class HorizontalCapRoboTest {
         val halfWidth = halfWidthOf(view, ":m")
 
         val model = OffsetModel()
-        model.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:m" to OffsetModel.Stat(50L, offsetX = 2.0, offsetY = 0.0))))
+        model.restore(mapOf(KeyboardForm.FULL_WIDTH to mapOf("c:m" to OffsetModel.Stat(50L, offsetX = 2.0, offsetY = 0.0))))
         view.offsetModel = model
 
         val adjusted = view.glideKeyGeometry().centerOf('m')!!
@@ -83,7 +83,7 @@ class HorizontalCapRoboTest {
         val halfWidth = halfWidthOf(view, ":q")
 
         val model = OffsetModel()
-        model.restore(mapOf(OffsetModel.Orientation.PORTRAIT to mapOf("c:q" to OffsetModel.Stat(50L, offsetX = -2.0, offsetY = 0.0))))
+        model.restore(mapOf(KeyboardForm.FULL_WIDTH to mapOf("c:q" to OffsetModel.Stat(50L, offsetX = -2.0, offsetY = 0.0))))
         view.offsetModel = model
 
         val adjusted = view.glideKeyGeometry().centerOf('q')!!

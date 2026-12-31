@@ -107,22 +107,24 @@ class ExtraRowMenuView(context: Context) : FrameLayout(context) {
     }
     
     /**
-     * Opens the menu at the right edge, or moves it up where the keyboard is too low for it.
+     * Opens the menu at the right end of the button's row, or moves it up where the keyboard is too low for it.
      *
      * @param items the lines from top to bottom
      * @param anchorBottom the lower edge of the three-dot button's row, in this view's coordinates
+     * @param anchorRight the right end of that row
      * @param skin the colours
      */
-    fun show(items: List<Item>, anchorBottom: Int, skin: Skin) {
+    fun show(items: List<Item>, anchorBottom: Int, anchorRight: Int, skin: Skin) {
         removeAllViews()
         val card = cardOf(items, skin)
         val margin = dp(MARGIN_DP)
         val params = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END)
-        // Not this view's own height: hidden views are not laid out, so it is 0 before the menu opens for the first time.
-        val available = (parent as? View)?.height ?: height
+        // Not this view's own size: hidden views are not laid out, so it is 0 before the menu opens for the first time.
+        val parentView = parent as? View ?: this
+        val available = parentView.height
         params.topMargin = anchorBottom.coerceAtMost(available - margin - items.size * dp(ITEM_HEIGHT_DP)).coerceAtLeast(0)
         params.marginStart = margin
-        params.marginEnd = margin
+        params.marginEnd = margin + (parentView.width - anchorRight).coerceAtLeast(0)
         addView(card, params)
         visibility = View.VISIBLE
     }

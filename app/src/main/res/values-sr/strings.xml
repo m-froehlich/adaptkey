@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Компактна</string>
     <string name="d681_keyboard_height_normal">Нормална</string>
     <string name="d681_keyboard_height_tall">Висока</string>
+    <string name="d716_split_title">Подељена тастатура</string>
+    <string name="d716_split_summary">Делује само на широким екранима, нпр. на таблету или телефону окренутом водоравно. Аутоматски: подељена за куцање палчевима; при куцању кажипрстом слова остају заједно код руке којом се куца, са блоком бројева поред њих.</string>
+    <string name="d716_split_always">Увек</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Црна листа: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Одмах уз тастер !?# доњи ред стране слова носи посебно дугме емотикона — подразумевано укључено, променљиво у подешавањима.</string>
     <string name="d89_f53_title">Одговарајући емођи док куцате</string>
     <string name="d89_f53_desc">Укуцајте „хвала“ и 🙏 се појави у траци са предлозима. Додир замењује реч; ако сте већ укуцали размак, емођи се додаје иза речи. Backspace враћа замењену реч. Може се искључити у подешавањима.</string>
+    <string name="d89_f54_title">Распоред за таблете и водоравни приказ</string>
+    <string name="d89_f54_desc">На широким екранима тастатура се дели на две половине за палчеве, са пољем бројева између њих. При куцању кажипрстом слова леже код руке којом се куца, са блоком бројева поред њих.</string>
     <string name="d89_f45_title">Мгновени симболи на тачки и зарезу</string>
     <string name="d89_f45_desc">Брз потез по тастеру тачке или зареза одмах отвара његов мени дугог притиска — доведите до симбола и пустите да га откуцате, без мешања потеза страна.</string>
     <string name="d89_f46_title">Поља лозинки ништа не уче</string>

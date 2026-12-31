@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Kompakt</string>
     <string name="d681_keyboard_height_normal">Normal</string>
     <string name="d681_keyboard_height_tall">Høj</string>
+    <string name="d716_split_title">Delt tastatur</string>
+    <string name="d716_split_summary">Har kun virkning på brede skærme, f.eks. en tablet eller en telefon, der holdes vandret. Automatisk: delt, når du skriver med tommelfingrene; med en pegefinger bliver bogstaverne samlet ved skrivehånden med en talblok ved siden af.</string>
+    <string name="d716_split_always">Altid</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Sortliste: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Lige ved siden af !?#-tasten bærer nederste række af bogstavsiden en dedikeret emojiknap — slået til som standard, kan slås fra i indstillingerne.</string>
     <string name="d89_f53_title">Den passende emoji, mens du skriver</string>
     <string name="d89_f53_desc">Skriv “tak”, og 🙏 vises i forslagslinjen. Et tryk erstatter ordet; har du allerede skrevet mellemrummet, indsættes emojien bag ordet i stedet. Backspace henter et erstattet ord tilbage. Kan slås fra i indstillingerne.</string>
+    <string name="d89_f54_title">Layout til tablets og liggende format</string>
+    <string name="d89_f54_desc">På brede skærme deles tastaturet i to halvdele til tommelfingrene med et talfelt imellem. Skriver du med en pegefinger, ligger bogstaverne i stedet ved skrivehånden med en talblok ved siden af.</string>
     <string name="d89_f45_title">Øjeblikkelige symboler på punkt og komma</string>
     <string name="d89_f45_desc">Et hurtigt stryg på punkt- eller kommatasten åbner straks dets lange-tryk-popup — stryg hen på et symbol og løft fingeren for at skrive det, uden at sidestryget blander sig.</string>
     <string name="d89_f46_title">Adgangskodefelter lærer ingenting</string>

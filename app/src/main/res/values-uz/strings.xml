@@ -399,6 +399,9 @@
     <string name="d681_keyboard_height_compact">Ixcham</string>
     <string name="d681_keyboard_height_normal">Oddiy</string>
     <string name="d681_keyboard_height_tall">Baland</string>
+    <string name="d716_split_title">Bo‘lingan klaviatura</string>
+    <string name="d716_split_summary">Faqat planshet yoki yonboshlatib ushlangan telefon kabi keng ekranlarda ta’sir qiladi. Avtomatik: bosh barmoqlar bilan yozganda bo‘linadi; ko‘rsatkich barmoq bilan yozganda harflar yozayotgan qo‘l tomonida birga qoladi, yonida raqamlar bloki bo‘ladi.</string>
+    <string name="d716_split_always">Har doim</string>
 
     <!-- D-488: blacklist confirmation chip, its reject zone, and per-entry provenance (drafts). -->
     <string name="suggestion_blacklist_confirm_label">Qora roʻyxat: %1$s</string>
@@ -525,6 +528,8 @@
     <string name="d89_f44_desc">Aynan !?# tugmasi yonida harflar sahifasining pastki qatori alohida emoji tugmasini olib yuradi — standart bo‘yicha yoqilgan, sozlamalardan almashtiriladi.</string>
     <string name="d89_f53_title">Yozish paytida mos emoji</string>
     <string name="d89_f53_desc">“Rahmat” deb yozing, takliflar panelida 🙏 paydo bo‘ladi. Bosilsa, so‘zni almashtiradi; bo‘sh joy allaqachon yozilgan bo‘lsa, emoji so‘z ortiga qo‘shiladi. Backspace almashtirilgan so‘zni qaytaradi. Sozlamalarda o‘chirish mumkin.</string>
+    <string name="d89_f54_title">Planshet va yotiq holat uchun joylashuv</string>
+    <string name="d89_f54_desc">Keng ekranlarda klaviatura bosh barmoqlar uchun ikki yarmiga bo‘linadi, ular orasida raqamlar maydoni bo‘ladi. Ko‘rsatkich barmoq bilan yozganda harflar yozayotgan qo‘l tomonida, yonida raqamlar bloki bilan joylashadi.</string>
     <string name="d89_f45_title">Nuqta va vergulda zudlik bilan belgilar</string>
     <string name="d89_f45_desc">Nuqta yoki vergul tugmasida tez surish uning uzoq bosish oynasini zud bilan ochadi — belgigacha suring va yozishi uchun barmog‘ingizni ko‘taring; sahifa surishi aralashmasin.</string>
     <string name="d89_f46_title">Parol maydonlari hech narsani o‘rganmaydi</string>

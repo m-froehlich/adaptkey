@@ -557,6 +557,9 @@
     <string name="d681_keyboard_height_compact">Compact</string>
     <string name="d681_keyboard_height_normal">Normal</string>
     <string name="d681_keyboard_height_tall">Tall</string>
+    <string name="d716_split_title">Split keyboard</string>
+    <string name="d716_split_summary">Only matters on wide screens, such as a tablet or a phone held sideways. Automatic: split for typing with your thumbs; for an index finger the letters stay together at the typing hand, with a number block beside them.</string>
+    <string name="d716_split_always">Always</string>
     <string name="d506_pack_base_notice">Note: language packs grow in rounds - the German pack has been through the most of them. A pack that is still missing core correction improvements shows its base-quality label here, and the notice appears right after installing it. Missing words, wrong or unwanted corrections usually come from the pack\'s data, not from the app itself. If you know a language well, you can help improve its pack (see the contribution guide in the project repository).</string>
     <string name="d602_pack_base_label">Basic</string>
     <string name="d601_imported_base_notice">Installed at base quality: this pack does not yet include all the latest correction improvements (the German pack does). Glitches usually come from the pack\'s data, not from the app - see the contribution guide in the project repository if you can help.</string>
@@ -578,6 +581,8 @@
     <string name="d89_f44_desc">Right beside the !?# key, the letters page\'s bottom row carries a dedicated emoji button — on by default, switchable in settings.</string>
     <string name="d89_f53_title">The matching emoji as you type</string>
     <string name="d89_f53_desc">Type “thanks” and 🙏 appears in the suggestion bar. A tap replaces the word; if you have already typed the space, the emoji goes behind the word instead. Backspace brings a replaced word back. Can be switched off in the settings.</string>
+    <string name="d89_f54_title">Layout for tablets and landscape</string>
+    <string name="d89_f54_desc">On wide screens the keyboard splits into two halves for your thumbs, with a number field between them. When you type with an index finger, the letters lie at the typing hand instead, with a number block beside them.</string>
     <string name="d89_f45_title">Instant symbols on period and comma</string>
     <string name="d89_f45_desc">A quick swipe on the period or comma key opens its long-press popup at once — slide onto a symbol and lift to type it, without the page-swipe getting in the way.</string>
     <string name="d89_f46_title">Password fields learn nothing</string>

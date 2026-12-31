@@ -7,7 +7,6 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.content.Context
-import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
@@ -451,21 +450,61 @@ class AdaptKeyboardView @JvmOverloads constructor(
     var typingPattern: TypingPattern = TypingPattern.UNKNOWN
         set(value) {
             field = value
+            rearrange()
             activateOffsetModel()
         }
+    
+    /** D-716: when a wide keyboard is split; null always keeps the full width, whatever room there is. */
+    var splitMode: SplitMode? = null
+        set(value) {
+            if (field == value) {
+                return
+            }
+            field = value
+            rearrange()
+        }
+    
+    private var arrangement = KeyboardArrangement.of(0f, TypingPattern.UNKNOWN, null)
+    
+    private val isFullWidth: Boolean
+        get() = arrangement.form == KeyboardForm.FULL_WIDTH
+    
+    /**
+     * D-716: chooses form and places for a width. [onMeasure] does so by itself; whoever lays out something beside the keyboard can
+     * do it before.
+     *
+     * @param widthPx the width the keyboard is going to get
+     *
+     * @return the arrangement, in dp
+     */
+    fun arrangeFor(widthPx: Int): KeyboardArrangement {
+        val before = arrangement.form
+        arrangement = KeyboardArrangement.of(widthPx / resources.displayMetrics.density, typingPattern, splitMode)
+        if (arrangement.form != before) {
+            rows = rowsFor(surface, symbolPage)
+        }
+        return arrangement
+    }
+    
+    private fun rearrange() {
+        val before = arrangement
+        if (width > 0 && arrangeFor(width) != before) {
+            rebuildRows()
+        }
+    }
 
     /**
      * Prepares [offsetModel] for the keys currently shown. Only the letters surface (incl. URL and email) learns and has
      * seeds: the keys of the symbol pages share their ids with the number row and the punctuation keys, but lie elsewhere and
      * have other sizes (D-712). The seeds cover every key a user deliberately aims for, with the char keys as reference (D-656).
+     * They are derived from the reach of the hand and therefore counted from the edge of the letters (D-716).
      */
     private fun activateOffsetModel() {
-        val orientation = when {
-            surface != InputSurface.LETTERS -> null
-            resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE -> OffsetModel.Orientation.LANDSCAPE
-            else -> OffsetModel.Orientation.PORTRAIT
-        }
-        offsetModel?.activate(orientation, typingPattern, seedGeometry(), charKeyGeometry())
+        val form = if (surface == InputSurface.LETTERS) arrangement.form else null
+        val lettersLeft = dp(arrangement.letters.left)
+        val seedable = seedGeometry().map { it.copy(centerX = it.centerX - lettersLeft) }
+        val reference = charKeyGeometry().map { it.copy(centerX = it.centerX - lettersLeft) }
+        offsetModel?.activate(form, typingPattern, seedable, reference)
     }
     
     var shifted: Boolean = false
@@ -578,9 +617,10 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * flag), same D-397 row caps (the [RowGeometry] call sites read this too), same T-03 geometry to
      * learn digit strikes against. [InputSurface.SYMBOLS] ignores C-09 either way (its pages always
      * carry their digit rows), so only [rowsFor]'s letters branch consults this.
+     * D-716: a wide keyboard has its number block instead.
      */
     private val effectiveShowNumberRow: Boolean
-        get() = showNumberRow || numberRowRevealed
+        get() = isFullWidth && (showNumberRow || numberRowRevealed)
     
     /** Which layout is drawn (L-03): the letter view or the numeric/symbol layer. */
     var surface: InputSurface = InputSurface.LETTERS
@@ -886,8 +926,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
     /**
      * D-681: the active keyboard height preset (Compact/Normal/Tall = 85/100/115 % of the base row
      * height). The preset is a pure geometry change - the rows' *content* is identical at every
-     * height, so the setter re-derives [rowHeightPx] and lets [rebuildRows]'s rect pass plus the
-     * relayout carry it (the same shape as the D-55 spacing setters, which also only move geometry).
+     * height, so the setter lets [rebuildRows]'s rect pass plus the relayout carry it (the same shape as the D-55 spacing setters, which also only move geometry).
      * Everything downstream follows automatically: onMeasure, the laid-out rects, the T-03 seeds
      * (they rebuild from the rects, D-656), the T-06 visualisation, D-260's rowHeightPx-fraction
      * extension and [glideKeyGeometry]'s live-rect centres.
@@ -898,7 +937,6 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 return
             }
             field = value
-            rowHeightPx = baseRowHeightPx * value.multiplier
             rebuildRows()
             requestLayout()
             invalidate()
@@ -1272,7 +1310,24 @@ class AdaptKeyboardView @JvmOverloads constructor(
     // the base scaled by the active height preset's multiplier (1.0 at Normal, so today's math is
     // unchanged). Only the preset key is stored, never any derived px (the D-301 lesson).
     private val baseRowHeightPx = dp(BASE_ROW_HEIGHT_DP)
-    private var rowHeightPx = baseRowHeightPx
+    
+    /** D-716: [heightPreset]'s height, or less where a wide keyboard would leave too little of the screen to the app. */
+    private val rowHeightPx: Float
+        get() = rowHeightFor(rows.size, extraSpacingPx())
+    
+    /** D-716: the height the extra row may take so that it does not get higher than the letters. */
+    val lettersRowHeightPx: Float
+        get() = rowHeightFor(LETTER_PAGE_ROWS, dp(extraSpaceAboveSpaceRowDp.toFloat()))
+    
+    private fun rowHeightFor(rowCount: Int, extraSpacingPx: Float): Float {
+        val chosen = baseRowHeightPx * heightPreset.multiplier
+        if (isFullWidth) {
+            return chosen
+        }
+        val metrics = resources.displayMetrics
+        val density = metrics.density
+        return dp(KeyboardArrangement.rowHeight(arrangement.form, rowCount, extraSpacingPx / density, metrics.heightPixels / density, chosen / density))
+    }
     // D-21 (§13): a few px of cell padding between keys (Gboard-like) so they read as separate keys.
     private val gapPx = dp(5f)
     private var keyRadiusPx = dp(6f)
@@ -1550,7 +1605,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * decide whether the resize should happen before or after the slide).
      */
     private fun rowsFor(targetSurface: InputSurface, targetSymbolPage: Int): List<List<Key>> {
-        return when (targetSurface) {
+        val pageRows = when (targetSurface) {
             // G-01/D-314: the letter surface is the Greek alphabet, French AZERTY, or the Latin QWERTZ/
             // QWERTY layout (D-106 stage 1's own y/z-swap variant flag).
             // The apostrophe key (QWERTY/QWERTZ/AZERTY only) follows [apostropheKeyMode].
@@ -1571,10 +1626,12 @@ class AdaptKeyboardView @JvmOverloads constructor(
             // The panels are separate views; these surfaces are never actually drawn.
             InputSurface.EMOJI, InputSurface.CLIPBOARD -> emptyList()
         }
+        return if (isFullWidth || targetSurface != InputSurface.LETTERS) pageRows else WideKeyLayout.rows(pageRows, arrangement.form)
     }
     
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val width = MeasureSpec.getSize(widthMeasureSpec)
+        arrangeFor(width)
         val height = (rows.size * rowHeightPx + gapPx + extraSpacingPx()).toInt() + paddingTop + paddingBottom
         setMeasuredDimension(width, height)
     }
@@ -1586,8 +1643,10 @@ class AdaptKeyboardView @JvmOverloads constructor(
     
     private fun layoutKeys(totalWidth: Int) {
         keyRects.clear()
-        val left = paddingLeft.toFloat()
-        val usableWidth = totalWidth - paddingLeft - paddingRight
+        val left = if (isFullWidth) paddingLeft.toFloat() else dp(arrangement.pages.left)
+        val usableWidth = if (isFullWidth) (totalWidth - paddingLeft - paddingRight).toFloat() else dp(arrangement.pages.width)
+        val wideKeys = if (isFullWidth || surface != InputSurface.LETTERS) null else WideKeyLayout.place(rows, arrangement, layoutKind)
+        val rowHeightPx = rowHeightPx
         // D-86: anchored to the bottom (just above paddingBottom), not the top - see switchPage() for why:
         // whenever this view's current height doesn't (yet) match what `rows` needs (a page switch mid-
         // slide), the bottom-most row (typically space/enter) stays pinned to its usual position and any
@@ -1598,19 +1657,25 @@ class AdaptKeyboardView @JvmOverloads constructor(
         val contentHeight = rows.size * rowHeightPx + gapPx + extraSpacingPx()
         var top = height - paddingBottom - contentHeight + gapPx
         
-        for (row in rows) {
+        for ((index, row) in rows.withIndex()) {
             // D-55: extra gap directly above the space/enter row.
             if (isSpaceRow(row)) {
                 top += dp(extraSpaceAboveSpaceRowDp.toFloat())
             }
-            val totalWeight = row.sumOf { it.weight.toDouble() }.toFloat()
-            val unit = (usableWidth - gapPx * (row.size + 1)) / totalWeight
-            var x = left + gapPx
-            for (key in row) {
-                val keyWidth = unit * key.weight
-                val rect = RectF(x, top, x + keyWidth, top + rowHeightPx - gapPx)
-                keyRects.add(key to rect)
-                x += keyWidth + gapPx
+            if (wideKeys != null) {
+                for ((key, keyLeft, keyWidth) in wideKeys[index]) {
+                    keyRects.add(key to RectF(dp(keyLeft), top, dp(keyLeft + keyWidth), top + rowHeightPx - gapPx))
+                }
+            } else {
+                val totalWeight = row.sumOf { it.weight.toDouble() }.toFloat()
+                val unit = (usableWidth - gapPx * (row.size + 1)) / totalWeight
+                var x = left + gapPx
+                for (key in row) {
+                    val keyWidth = unit * key.weight
+                    val rect = RectF(x, top, x + keyWidth, top + rowHeightPx - gapPx)
+                    keyRects.add(key to rect)
+                    x += keyWidth + gapPx
+                }
             }
             top += rowHeightPx
             // D-55: extra gap directly below the number row.
@@ -2675,7 +2740,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
         invalidate()
         // T-05: classify the raw contact point into the space/letter ambiguity bands - checked
         // before recording (D-109) so an ambiguous tap never trains the resolved key's model below.
-        pendingAmbiguity = ambiguityBands.classify(key.id, x, y, bottomLetterBoxes(), spaceBox(), offsetModel)
+        pendingAmbiguity = ambiguityBands.classify(key.id, x, y, bottomLetterBoxes(), spaceBox(x), offsetModel)
         // T-03: feed the confirmed tap back into the personal offset model.
         // D-109: never for an ambiguous tap (T-05) - it might genuinely have meant the *other* key
         // (space vs. a bottom-row letter, or vice versa), so training the resolved key on it risks
@@ -3027,7 +3092,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
     private fun beginCursorControlLiftGrace() {
         cursorControlGraceActive = true
         longPressHandler.postDelayed(cursorControlGraceRunnable, CursorControlGesture.LIFT_GRACE_MS)
-        val spaceRect = spaceBox()
+        val spaceRect = spaceBox(cursorControlCrosshairX)
         val targetX = spaceRect?.centerX ?: cursorControlCrosshairX
         val targetY = spaceRect?.let { (it.top + it.bottom) / 2f } ?: cursorControlCrosshairY
         val startX = cursorControlCrosshairX
@@ -3372,6 +3437,11 @@ class AdaptKeyboardView @JvmOverloads constructor(
         }
     }
     
+    /** D-716: the feedback of an ordinary key, for the keys beside the suggestion bar. */
+    fun playKeyFeedback() {
+        playKeyFeedback(HapticTier.KEY_PRESS)
+    }
+    
     /**
      * D-451: fires when the L-05 alternatives popup itself opens, confirming the long-press the same way an
      * ordinary key touch does - [HapticTier.POPUP_OPEN] plays [HapticTier.KEY_PRESS]'s own click effect (see
@@ -3568,7 +3638,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
         if (!DiagnosticLog.active) {
             return
         }
-        logTouch("touchModel: pattern=$typingPattern surface=$surface orientation=${model.orientation} width=$width height=$height")
+        logTouch("touchModel: pattern=$typingPattern surface=$surface form=${model.form} width=$width height=$height")
         for ((key, rect) in keyRects) {
             val seed = model.seedFor(key.id)
             val stat = model.statFor(key.id)
@@ -3747,7 +3817,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
         val required = SwipeThreshold.requiredTravelPx(
             keyCode = key.code,
             direction = direction,
-            keyboardWidthPx = width,
+            keyboardWidthPx = if (isFullWidth) width else dp(arrangement.lettersWidth).toInt(),
             fieldSwipeThresholdPx = fieldSwipeThresholdPx,
             spaceSwipeThresholdPx = spaceSwipeThresholdPx,
             perKeySwipeThresholdPx = perKeySwipeThresholdPx,
@@ -3855,9 +3925,13 @@ class AdaptKeyboardView @JvmOverloads constructor(
             .map { (key, rect) -> KeyBox(key.id, key.char, rect.left, rect.top, rect.right, rect.bottom) }
     }
     
-    private fun spaceBox(): KeyBox? {
-        val match = keyRects.firstOrNull { (key, _) -> key.code == KeyCode.SPACE } ?: return null
-        val (key, rect) = match
+    /** The space bar nearest to [x]; a split keyboard has two (D-716). */
+    private fun spaceNear(x: Float): Pair<Key, RectF>? {
+        return keyRects.filter { (key, _) -> key.code == KeyCode.SPACE }.minByOrNull { (_, rect) -> abs(rect.centerX() - x) }
+    }
+    
+    private fun spaceBox(x: Float): KeyBox? {
+        val (key, rect) = spaceNear(x) ?: return null
         return KeyBox(key.id, key.char, rect.left, rect.top, rect.right, rect.bottom)
     }
     
@@ -3867,17 +3941,18 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * ends the mode without committing, exactly the pre-D-508 behaviour.
      */
     private fun spaceKeyForCommit(): Key? {
-        return keyRects.firstOrNull { (key, _) -> key.code == KeyCode.SPACE }?.first
+        return spaceNear(downX)?.first
     }
     
     /**
-     * Geometry of the char keys, for typing-pattern detection (T-04). Empty until the view is laid out.
+     * Geometry of the char keys, for typing-pattern detection (T-04). Empty until the view is laid out. The number block of a wide
+     * keyboard is left out (D-716), as it would shift the zones of the letters.
      * 
      * @return one [OffsetModel.Candidate] per char key, with the centre and half-size in view pixels
      */
     fun charKeyGeometry(): List<OffsetModel.Candidate> {
         return keyRects
-            .filter { (key, _) -> key.code == KeyCode.CHAR }
+            .filter { (key, _) -> key.code == KeyCode.CHAR && !key.isBlockKey }
             .map { (key, rect) -> OffsetModel.Candidate(key.id, rect.centerX(), rect.centerY(), rect.width() / 2f, rect.height() / 2f) }
     }
     
@@ -3986,7 +4061,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
      */
     fun charResolveCandidates(): List<OffsetModel.Candidate> {
         return keyRects
-            .filter { (key, _) -> key.code == KeyCode.CHAR }
+            .filter { (key, _) -> key.code == KeyCode.CHAR && !key.isBlockKey }
             .map { (key, rect) -> resolveCandidateFor(key, rect) }
     }
     
@@ -4110,6 +4185,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
         val char = key.char
         if (surface != InputSurface.LETTERS || key.code != KeyCode.CHAR || char == null) {
             return null
+        }
+        if (key.isBlockKey) {
+            return GENERIC_VERTICAL_OFFSET_FACTOR
         }
         return if (hasNeighborRow(char)) GENERIC_VERTICAL_OFFSET_FACTOR else null
     }
@@ -4351,7 +4429,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 val nowMs = SystemClock.uptimeMillis()
                 val stickyHit = keyRects.firstOrNull { (key, rect) ->
                     val fraction = stickyBackspaceZone.fractionFor(key.code == KeyCode.ENTER, nowMs, backspaceStickyDelayMs)
-                    key.code != KeyCode.DELETE && fraction > 0f && isWithinBackspaceStickyZone(backspaceEntry.second, rect, fraction, x, y)
+                    // D-716: the number block is no neighbour, it lies across the dead strip.
+                    key.code != KeyCode.DELETE && !key.isBlockKey && fraction > 0f && isWithinBackspaceStickyZone(backspaceEntry.second, rect, fraction, x, y)
                 }
                 if (stickyHit != null) {
                     return ResolvedKey(backspaceEntry.first, backspaceEntry.second, redirectedFrom = (regular ?: stickyHit).first.id)
@@ -4361,11 +4440,27 @@ class AdaptKeyboardView @JvmOverloads constructor(
         return regular?.let { ResolvedKey(it.first, it.second) }
     }
     
+    /**
+     * D-716: the keys a tap can mean. At full width that is every key. A wide keyboard has gaps and room beside it where a tap means
+     * nothing, and a tap near a letter never means a key of the number block or the other way round.
+     */
+    private fun keysInReach(x: Float, y: Float): List<Pair<Key, RectF>> {
+        if (isFullWidth) {
+            return keyRects
+        }
+        val reachY = gapPx + dp(maxOf(extraSpaceAboveSpaceRowDp, extraSpaceBelowNumberRowDp).toFloat())
+        val tapY = y.coerceIn(keyRects.first().second.top, keyRects.last().second.bottom)
+        val (touched, _) = keyRects.firstOrNull { (_, rect) ->
+            x >= rect.left - gapPx && x <= rect.right + gapPx && tapY >= rect.top - reachY && tapY <= rect.bottom + reachY
+        } ?: return emptyList()
+        return keyRects.filter { (key, _) -> key.isBlockKey == touched.isBlockKey }
+    }
+    
     /** The key a tap goes to without the special treatment of the space bar and of Backspace. */
     private fun resolveRegularKey(x: Float, y: Float): Pair<Key, RectF>? {
         val model = offsetModel
         if (model != null) {
-            val candidates = keyRects.map { (key, rect) -> resolveCandidateFor(key, rect) }
+            val candidates = keysInReach(x, y).map { (key, rect) -> resolveCandidateFor(key, rect) }
             val chosen = model.resolve(candidates, x, y)
             if (chosen != null) {
                 val match = keyRects.firstOrNull { it.first.id == chosen.id }
@@ -4445,6 +4540,9 @@ class AdaptKeyboardView @JvmOverloads constructor(
         
         // D-681: the base row height in dp - the multiplier-free Normal size the height presets scale.
         private const val BASE_ROW_HEIGHT_DP = 54f
+        
+        /** The rows of the letters page without a number row. */
+        private const val LETTER_PAGE_ROWS = 4
         
         // The bottom letter keys that sit directly above the space bar (T-05 ambiguity zone).
         private val BOTTOM_ROW_LETTERS = setOf('c', 'v', 'b', 'n', 'm', 'x')

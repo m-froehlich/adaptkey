@@ -65,6 +65,8 @@ enum class KeyCode {
  *           URL/email keys). The special-characters page's currency key is a §53 [KeyCode.TEXT] key
  *           but an ordinary symbol key in role, so it opts out and paints like any character key.
  * @property weight relative horizontal weight within its row; drives the configurable key proportions (L-02 / L-04, C-01)
+ * @property idSuffix D-716: tells a key apart from another one with the same character on the same page, see [BLOCK_SUFFIX] and
+ *           [RIGHT_SUFFIX]; empty for every other key
  */
 data class Key(
     val label: String,
@@ -75,8 +77,13 @@ data class Key(
     val alternatives: List<String> = emptyList(),
     val alternatingPopup: Boolean = false,
     val specialStyling: Boolean = true,
-    val weight: Float = 1f
+    val weight: Float = 1f,
+    val idSuffix: String = ""
 ) {
+    
+    /** D-716: whether the key belongs to the number block of a wide keyboard. */
+    val isBlockKey: Boolean
+        get() = idSuffix == BLOCK_SUFFIX
     
     /**
      * D-509 corner model: the glyph a plain long-press release commits - the RIGHT corner ([hint]) when
@@ -98,5 +105,14 @@ data class Key(
             code == KeyCode.CHAR && char != null -> "c:$char"
             code == KeyCode.TEXT -> "t:$label"
             else -> code.name
-        }
+        } + idSuffix
+    
+    companion object {
+        
+        /** The keys of the number block. */
+        const val BLOCK_SUFFIX = "@block"
+        
+        /** The space bar of the right half. */
+        const val RIGHT_SUFFIX = "@right"
+    }
 }

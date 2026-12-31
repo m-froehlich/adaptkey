@@ -95,6 +95,15 @@
             android:entryValues="@array/d681_keyboard_height_values"
             android:defaultValue="normal" />
 
+        <!-- D-716: when the keyboard is split into halves; without effect below 600 dp of width. -->
+        <ListPreference
+            android:key="d716_split_keyboard"
+            android:title="@string/d716_split_title"
+            android:summary="@string/d716_split_summary"
+            android:entries="@array/d716_split_labels"
+            android:entryValues="@array/d716_split_values"
+            android:defaultValue="automatic" />
+
         <de.froehlichmedia.adaptkey.settings.AdaptSeekBarPreference
             android:key="d55_space_below_number_row"
             android:title="@string/d55_below_title"
