@@ -151,6 +151,7 @@ import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
 import de.froehlichmedia.adaptkey.keyboard.HapticTier
 import de.froehlichmedia.adaptkey.keyboard.CalculatorLocale
 import de.froehlichmedia.adaptkey.keyboard.MathTerm
+import de.froehlichmedia.adaptkey.keyboard.NumericFieldInput
 import de.froehlichmedia.adaptkey.keyboard.SignFlip
 import de.froehlichmedia.adaptkey.keyboard.SpaceUpdateMarker
 import de.froehlichmedia.adaptkey.keyboard.SymbolLayout
@@ -6408,6 +6409,9 @@ class AdaptKeyService : InputMethodService() {
         )
     }
     
+    /** The current field's declared `inputType`, or [InputType.TYPE_NULL] without a field. */
+    private fun fieldInputType(): Int = currentInputEditorInfo?.inputType ?: InputType.TYPE_NULL
+    
     /**
      * §31: flips the sign of the number immediately before the caret - long-pressing the calculator's
      * minus key. Does nothing if there is no number directly before the caret. See [SignFlip] for the
@@ -6415,7 +6419,7 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun flipSignBeforeCaret(ic: InputConnection) {
         val before = ic.getTextBeforeCursor(MAX_CONTEXT_LOOKBACK, 0)?.toString() ?: return
-        val result = SignFlip.resultFor(before) ?: return
+        val result = SignFlip.resultFor(before, NumericFieldInput.signFor(fieldInputType())) ?: return
         ic.deleteSurroundingText(result.deleteLength, 0)
         ic.commitText(result.insertText, 1)
     }
@@ -8445,6 +8449,28 @@ class AdaptKeyService : InputMethodService() {
         return null
     }
     
+    /** The decimal separator of the system region, as on the number page's key. */
+    private fun decimalSeparator(): Char = CalculatorLocale.resolve(resources.configuration.locales.get(0)).decimalSeparator
+    
+    /**
+     * D-720: writes the region's decimal [separator] into a number field. Most number fields take only the full
+     * stop, whatever the region, and silently drop anything else; which ones do is not declared anywhere. So the
+     * field is asked: if the text before the caret is unchanged afterwards, the full stop follows.
+     * 
+     * Deliberately without a batch edit, as some editors (Jetpack Compose) apply a batch only at its end and
+     * would still report the old text here.
+     * 
+     * @param ic the current input connection
+     * @param separator the decimal separator of the system region, not the full stop
+     */
+    private fun commitDecimalSeparator(ic: InputConnection, separator: Char) {
+        val before = ic.getTextBeforeCursor(MAX_CONTEXT_LOOKBACK, 0)?.toString()
+        finalizeAndCommit(ic, separator.toString())
+        if (before != null && ic.getTextBeforeCursor(MAX_CONTEXT_LOOKBACK, 0)?.toString() == before) {
+            finalizeAndCommit(ic, ".")
+        }
+    }
+    
     /**
      * D-416: commits a punctuation (or leading-digit) delimiter under the **deferred** auto-space model - no
      * space is ever inserted eagerly. Instead, "is a space (and, for `.`/`!`/`?`, a capital) pending right
@@ -8486,6 +8512,22 @@ class AdaptKeyService : InputMethodService() {
      * @param replacesSelection D-699: whether [raw] replaces a selection, in front of which no space is pending
      */
     private fun handlePunctuationDelimiter(ic: InputConnection, raw: Char, replacesSelection: Boolean = false) {
+        val fieldType = fieldInputType()
+        val fieldChar = NumericFieldInput.charFor(raw, fieldType)
+        if (fieldChar != raw) {
+            handlePunctuationDelimiter(ic, fieldChar, replacesSelection)
+            return
+        }
+        if (raw != '.' && NumericFieldInput.isNumber(fieldType) && raw == decimalSeparator()) {
+            commitDecimalSeparator(ic, raw)
+            return
+        }
+        // D-720: a separator in a number field never ends a sentence, so no space is owed in front of the next digit,
+        // whatever the typing language's own decimal separator is.
+        if (raw.isDigit() && NumericFieldInput.isNumber(fieldType)) {
+            finalizeAndCommit(ic, raw.toString())
+            return
+        }
         if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField) {
             finalizeAndCommit(ic, raw.toString())
             return
@@ -12006,8 +12048,7 @@ class AdaptKeyService : InputMethodService() {
             renderCalcEvalChip(existing, anchor)
             return true
         }
-        val decimalSeparator = CalculatorLocale.resolve(resources.configuration.locales.get(0)).decimalSeparator
-        val evaluation = MathTerm.evaluate(before, decimalSeparator) ?: return false
+        val evaluation = MathTerm.evaluate(before, decimalSeparator()) ?: return false
         val chip = if (evaluation.formatted != null) {
             CalcEvalChip(evaluation.term, evaluation.formatted, null)
         } else {

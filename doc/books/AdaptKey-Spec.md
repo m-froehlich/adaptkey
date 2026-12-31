@@ -571,6 +571,12 @@ and decimal/thousands separators are resolved from the device locale. D-717: the
 plain apostrophe `'` as a fixed left corner (1'250, 6'); its right corner, the release default, stays the
 thousands separator. The sign flip takes a number with `'` or `’` directly between two digits as a whole.
 
+D-720: in number, phone and date fields the minus key writes the plain hyphen `-`, as Android's filters drop the typographic
+`−` there; the sign flip uses the hyphen in number fields only, as in a phone number or a date it is a separator. In a number
+field the region's decimal separator is written first, and if the field drops it, the full stop follows, so the comma key
+always gives a decimal point the field accepts. The thousands separator is never replaced: where the field drops it, as with the Swiss apostrophe, 1'250 becomes 1250. No space is ever put in front of a
+digit in a number field. A field that takes the comma at first and removes it later on its own cannot be recognised.
+
 D-674: the layer's `=` — and the number row's 0-left `=` (L-06's own corner, the door that carries this
 feature into ordinary prose fields) — is the calculator evaluation's explicit trigger now. Every commit of
 a bare `=` runs through one handler that first commits the character verbatim (nothing is ever withheld; a
@@ -5082,7 +5088,7 @@ keyboard. A manual incognito session pins the row here as everywhere (`Incognito
 
 **The field type** (D-719) is chosen in a box above the field: normal, single line, number, date, email, URL or password
 (`TryItOutFieldType`). Each is declared the way an ordinary app declares it, and Android's own character filter applies, so a
-number field takes no comma and no `*`. Every type but the normal one makes the field one line high. Changing the type empties
+number field takes no `*`, and the comma key gives a full stop there (D-720). Every type but the normal one makes the field one line high. Changing the type empties
 the field and opens the keyboard; incognito stays. The app starts with the normal type.
 
 **The card above it** leads through setup (`KeyboardSetup`): enable AdaptKey in the system settings, then select

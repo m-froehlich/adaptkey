@@ -33,9 +33,10 @@ object SignFlip {
      * Computes the sign-flip edit for the text [before] the caret.
      *
      * @param before the committed text directly before the caret
+     * @param minus D-720: the minus sign the field takes, see [NumericFieldInput.signFor]
      * @return the edit to apply, or null when there is no number directly before the caret
      */
-    fun resultFor(before: CharSequence): Result? {
+    fun resultFor(before: CharSequence, minus: Char = SymbolLayout.MINUS_SIGN): Result? {
         var start = before.length
         while (start > 0 && belongsToNumber(before, start - 1)) {
             start--
@@ -44,10 +45,10 @@ object SignFlip {
         if (digits.isEmpty()) {
             return null
         }
-        return if (start > 0 && before[start - 1] == SymbolLayout.MINUS_SIGN) {
+        return if (start > 0 && before[start - 1] == minus) {
             Result(deleteLength = digits.length + 1, insertText = digits)
         } else {
-            Result(deleteLength = digits.length, insertText = "${SymbolLayout.MINUS_SIGN}$digits")
+            Result(deleteLength = digits.length, insertText = "$minus$digits")
         }
     }
 }

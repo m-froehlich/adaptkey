@@ -806,6 +806,9 @@ its note lives under Older Rounds). Never read this section in full - locate per
   the first version with D-718 (Calculator Chip Cut Numbers). Plan `number-page-apostrophe.md`, Spec L-07.
 - **D-719 [Try-It-Out Field Types] - DONE (1.6.60), confirmed on the phone 2026-12-31:** `TryItOutFieldType` holds the seven types, `TryItOutView` applies them
   to the one field; the service is unchanged. 8 strings in all 33 languages. Tests: `TryItOutViewRoboTest`. No plan, Spec §57.
+- **D-720 [Number Field Input] - DONE (1.6.61), confirmed on the phone 2026-12-31:** `NumericFieldInput` picks the hyphen for number, phone and date fields,
+  `SignFlip` gets the minus as a parameter, `commitDecimalSeparator` in `AdaptKeyService` falls back to the full stop when the field drops the comma.
+  Tests: `NumericFieldRoboTest` with real `EditText` fields. No plan, Spec L-07.
 - **D-714 [Settings Regrouping] - DONE (1.6.56), closed by the user 2026-12-30:** new pages `settings_personal_data.xml` and `settings_llm.xml` in
   `SettingsScreens`, ten pages now; no preference key or default changed. `LlmStatisticsText` supplies the statistics, `SettingsActivity` shows them as
   rows; `Tier3ModelActivity` shows the introduction only when it was not opened from the settings page. 1.6.56: it names the model from the

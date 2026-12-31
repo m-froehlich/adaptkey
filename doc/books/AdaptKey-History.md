@@ -37144,3 +37144,16 @@ Datum, E-Mail, URL) kamen Einzeilig und Passwort dazu. Telefon fehlt, weil die T
 **Entscheidung des Nutzers (2026-12-31):** Das Feld verhält sich genau wie in der echten Welt, also gilt auch Androids eigener Zeichenfilter. Der Test
 mit dem echten Android-Code zeigt: Ein Datumsfeld nimmt den Punkt an (31.12.2026), aber keinen Doppelpunkt. Ein Zahlenfeld nimmt auch auf einem
 deutschen Gerät nur den Punkt als Dezimaltrenner, kein Komma.
+
+## §740 - D-720: Minus und Komma in Zahlenfeldern (1.6.61)
+
+**Anlass:** Der Nutzer meldete, dass langes Drücken auf Minus das Vorzeichen nicht mehr dreht, dass Minus in Zahlenfeldern tot ist und dass sich dort
+kein Komma eingeben lässt.
+
+**Ursache:** Die Zahlenseite schreibt das typografische Minus (U+2212). Androids Filter für Zahlenfelder nimmt nur den Bindestrich und verwirft alles
+andere ohne Meldung, beim Tippen wie beim Vorzeichenwechsel. Ebenso nimmt er in der Voreinstellung nur den Punkt als Dezimaltrenner, auch auf einem
+deutschen Gerät. Eine App kann das ändern, sagt es der Tastatur aber nicht.
+
+**Umsetzung:** In Zahlen-, Telefon- und Datumsfeldern schreibt Minus den Bindestrich. Das Komma wird in Zahlenfeldern erst geschrieben; steht danach
+derselbe Text vor dem Cursor, folgt der Punkt. So behalten Felder, die ein Komma annehmen, ihr Komma. Der Tausendertrenner wird nie ersetzt, sonst
+würde aus 1,250 in den USA 1.250. Außerdem kommt in Zahlenfeldern kein Leerzeichen mehr zwischen Komma und Ziffer, wenn die Tastatursprache Englisch ist.

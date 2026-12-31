@@ -873,4 +873,6 @@ Conventions:
 
 | D-719 | Try-It-Out Field Types | a selection box on "Try it out" turns the field into a normal, single-line, number, date, email, URL or password field, to test how the keyboard reacts to each | ← User request 2026-12-31 |
 
-**Next free number: D-720.** (Highest assigned: D-719.)
+| D-720 | Number Field Input | in number fields minus and the sign flip write the hyphen Android accepts, and the comma key gives a full stop where the field drops the comma | ← User report 2026-12-31 |
+
+**Next free number: D-721.** (Highest assigned: D-720.)
