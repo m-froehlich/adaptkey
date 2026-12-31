@@ -40,7 +40,7 @@ import kotlin.math.sqrt
  *
  * Deliberately outside the grammar (they end the walk): thousands separators and currency
  * glyphs, ASCII `*`/`&` (code contexts), any uppercase function spelling. D-718: where one of
- * [TERM_BREAKERS] ends the walk directly between two digits, there is no term at all - the walk
+ * [TERM_BREAKERS] ends the walk between two digits, there is no term at all - the walk
  * would have cut a number or a calculation in two and offered a wrong result. There is no implicit
  * detection anywhere — without a deliberate `=` nothing ever evaluates, so prose ranges
  * ("3-4", "2012-2015") never fire.
@@ -83,8 +83,8 @@ object MathTerm {
     private const val SQRT = '√'
 
     /**
-     * D-718: foreign characters that belong to a number or a calculation when they stand directly
-     * between two digits: the other locale's decimal or the thousands separator, both apostrophes
+     * D-718: foreign characters that belong to a number or a calculation when they stand between
+     * two digits (see [splitsCalculation] for spaces around them): the other locale's decimal or the thousands separator, both apostrophes
      * (Swiss grouping), and the ASCII spellings of times and divided by.
      */
     private const val TERM_BREAKERS = ".,'\u2019*:"
@@ -185,7 +185,7 @@ object MathTerm {
      * run joins only when it fully segments into [FUNCTION_TOKENS]; everything else (`,` `:`
      * currency glyphs, `~` `&` `|`, `*`, any other letter run) ends the walk. Returns the term's
      * start index, or null when no token at all was collected or one of [TERM_BREAKERS] stands
-     * directly between two digits (D-718: no chip is better than the result of half a term).
+     * between two digits (D-718: no chip is better than the result of half a term).
      */
     private fun termStart(before: String, end: Int, decimalSeparator: Char): Int? {
         var i = end
@@ -215,17 +215,34 @@ object MathTerm {
                     }
                     sawToken = true
                 }
-                c in TERM_BREAKERS && isBetweenDigits(before, i - 1, end) -> return null
+                c in TERM_BREAKERS && splitsCalculation(before, i - 1, end) -> return null
                 else -> return if (sawToken) i else null
             }
         }
         return if (sawToken) i else null
     }
 
-    /** Whether the characters directly before and after [index] are digits, looking no further than [end]. */
-    private fun isBetweenDigits(before: String, index: Int, end: Int): Boolean {
-        return index > 0 && index + 1 < end && before[index - 1].isDigit() && before[index + 1].isDigit()
+    /**
+     * Whether the character of [TERM_BREAKERS] at [index] stands between two digits, looking no
+     * further than [end]. Spaces around it are allowed for `*`, and for `:` only on both sides, as
+     * "Teil 3: 5+2=" is prose. A line break never counts as a space: "* 5+2=" may be a list item.
+     */
+    private fun splitsCalculation(before: String, index: Int, end: Int): Boolean {
+        var left = index - 1
+        while (left >= 0 && isInlineSpace(before[left])) left--
+        var right = index + 1
+        while (right < end && isInlineSpace(before[right])) right++
+        if (left < 0 || right >= end || !before[left].isDigit() || !before[right].isDigit()) return false
+        val spaceBefore = left < index - 1
+        val spaceAfter = right > index + 1
+        return when (before[index]) {
+            '*' -> true
+            ':' -> spaceBefore == spaceAfter
+            else -> !spaceBefore && !spaceAfter
+        }
     }
+
+    private fun isInlineSpace(c: Char): Boolean = c.isWhitespace() && c != '\n' && c != '\r'
 
     private fun isTermChar(c: Char, decimalSeparator: Char): Boolean {
         return c.isDigit() || c == decimalSeparator || c == '+' || c == MINUS_SIGN || c == '-' ||

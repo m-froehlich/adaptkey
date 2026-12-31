@@ -306,6 +306,14 @@ class MathTermTest {
     }
 
     @Test
+    fun `spaces around an asterisk or on both sides of a colon change nothing`() {
+        assertNull(MathTerm.evaluate("3 * 4+5=", de))
+        assertNull(MathTerm.evaluate("3* 4+5=", de))
+        assertNull(MathTerm.evaluate("3 *4+5=", de))
+        assertNull(MathTerm.evaluate("10 : 2+3=", de))
+    }
+
+    @Test
     fun `punctuation of the prose before a term still ends the walk`() {
         assertEquals("7", MathTerm.evaluate("Das sind. 5+2=", de)?.formatted)
         assertEquals("7", MathTerm.evaluate("Es war 2024. 5+2=", de)?.formatted)
@@ -313,6 +321,7 @@ class MathTermTest {
         assertEquals("7", MathTerm.evaluate("Das sind, 5+2=", us)?.formatted)
         assertEquals("7", MathTerm.evaluate("Teil 3: 5+2=", de)?.formatted)
         assertEquals("7", MathTerm.evaluate("* 5+2=", de)?.formatted)
+        assertEquals("7", MathTerm.evaluate("Punkt 3\n* 5+2=", de)?.formatted)
     }
 
     @Test
