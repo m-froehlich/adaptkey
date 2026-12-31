@@ -1,6 +1,6 @@
 # AdaptKey — Plan: Layout für Tablet und Querformat
 
-**Status: UMGESETZT am 2026-12-31 (1.6.62), offen sind die Prüfungen am Gerät aus Abschnitt 6.**
+**Status: FERTIG in 1.6.62; vom Nutzer am 2026-12-31 abgeschlossen. Am Handy im Querformat in der schmalen Form bestätigt, die übrigen Gerätepunkte aus Abschnitt 6 (vor allem geteilt und Tablet) sind ungeprüft.**
 
 Thema: D-716 (Tablet and Landscape Layout).
 
