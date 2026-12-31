@@ -7,6 +7,7 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.ColorFilter
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.graphics.drawable.Drawable
@@ -22,6 +23,8 @@ import androidx.core.content.res.ResourcesCompat
  * Tinted to [android.R.attr.textColorSecondary] to match the muted, monochrome look Android's own Settings
  * icons use - deliberately not participating in [setTint]/[android.graphics.drawable.Drawable.DrawableContainer]-
  * style tint lists, since every call site here is a fixed, standalone icon, never swapped at runtime.
+ *
+ * [DRUM] is the one symbol that is drawn instead of taken from a font, as the character for it is missing on many phones.
  *
  * @param glyph the single character (or short character sequence, e.g. one code point plus a variation
  *        selector) to draw, centred within this drawable's own bounds
@@ -44,6 +47,10 @@ class GlyphIconDrawable(context: Context, private val glyph: String, sizeDp: Flo
         // D-361-followup (v2): widened from 0.75f alongside sizeDp - the same "too small" report.
         textSize = sizePx * 0.9f
         textAlign = Paint.Align.CENTER
+        if (glyph == DRUM) {
+            style = Paint.Style.STROKE
+            strokeWidth = sizePx * 0.07f
+        }
     }
     // D-361-followup (v3): a wide glyph string (e.g. a two-flag "language switch" icon, or a single
     // naturally-wide character) would otherwise overflow this drawable's own square bounds sideways - Canvas
@@ -59,7 +66,31 @@ class GlyphIconDrawable(context: Context, private val glyph: String, sizeDp: Flo
         }
     }
     
+    /** A data storage drum: the lid, the outline and two bands. */
+    private fun drawDrum(canvas: Canvas) {
+        val left = bounds.exactCenterX() - sizePx * 0.32f
+        val right = bounds.exactCenterX() + sizePx * 0.32f
+        val lid = bounds.exactCenterY() - sizePx * 0.27f
+        val height = sizePx * 0.54f
+        val curve = sizePx * 0.12f
+        val path = Path()
+        path.addOval(left, lid - curve, right, lid + curve, Path.Direction.CW)
+        for (band in 1..3) {
+            val y = lid + height * band / 3
+            path.addArc(left, y - curve, right, y + curve, 0f, 180f)
+        }
+        path.moveTo(left, lid)
+        path.lineTo(left, lid + height)
+        path.moveTo(right, lid)
+        path.lineTo(right, lid + height)
+        canvas.drawPath(path, paint)
+    }
+    
     override fun draw(canvas: Canvas) {
+        if (glyph == DRUM) {
+            drawDrum(canvas)
+            return
+        }
         val bounds = bounds
         val cx = bounds.exactCenterX()
         val cy = bounds.exactCenterY() - textBounds.exactCenterY()
@@ -78,6 +109,10 @@ class GlyphIconDrawable(context: Context, private val glyph: String, sizeDp: Flo
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
     
     companion object {
+        
+        /** Data stored on the device. */
+        const val DRUM = "⛁"
+        
         private const val MAX_WIDTH_FRACTION = 0.95f
     }
 }

@@ -3085,7 +3085,7 @@ if the word is only that (OTHER does not count). In languages other than German,
 further inside ("TK", "iPhone") are left alone. An "Aa" button beside the field switches the first letter; from then on, or once the
 user has typed in the field, the categories no longer change it. Nothing is stored before Save.
 
-D-693: once at least 100 learned words of a language are missing in its dictionary and were not shared before, a circled exclamation
+D-693: once at least 25 learned words of a language would be ticked for sharing (see below), a circled exclamation
 mark appears beside the export button. It explains the request, then lists these words for selection. Possible names (category name,
 a capital that is not a German noun's), words with digits and words shared before are not ticked; anything that looks like an address
 is not listed. The selection is copied, one word per line with its categories, in alphabetical order, without frequencies, and
@@ -5057,7 +5057,9 @@ The settings app consists of two tabs. **"Try it out"** is the start tab, **"Set
 hierarchy with its sub-screens and search; the long sub-screens are divided by headings (D-672), which the search
 results name in their path. Logins, contacts and the clipboard history share the sub-screen "Personal Data", and the mini-LLM has
 one of its own with its switches, introduction and statistics; the screen for downloading and removing the model lies behind it (D-714).
-That screen names the installed model as its file names itself (`GgufInfo`), with its size and the memory it takes: the file size plus 40 %. The settings entry in the extra row's menu and every deep link
+That screen names the installed model as its file names itself (`GgufInfo`), with its size and the memory it takes: the file size plus 40 %.
+The title carries the app icon on the root page and the icon of the list on a sub-screen (D-715). Backup and diagnostics have a data drum,
+drawn by `GlyphIconDrawable`; no icon shows a cloud, as nothing ever goes into one. The settings entry in the extra row's menu and every deep link
 into a settings screen open "Set up"; the menu entry leaves a sub-screen that is open there as it is.
 
 **The field** is an outlined box that fills the tab and scrolls its text. It brings up the real keyboard with

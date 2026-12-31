@@ -799,6 +799,8 @@ its note lives under Older Rounds). Never read this section in full - locate per
   left of the suggestion bar, `showFieldModeButtons` in `AdaptKeyService` the one place that shows them. `ExtraRowMenuView` is the menu behind the
   three dots, a layer in the keyboard's own window. The extra row no longer opens by itself in login and URL fields, gaps 7 dp. 6 new strings x 33
   locales, `d89_f21_desc` and `d89_f26_desc` reworded. Tests: `ExtraRowMenuRoboTest`, `ExtraRowViewRoboTest`. Plan `extra-row-cleanup.md`, Spec §14.
+- **D-715 [Title Icons] - DONE (1.6.58), confirmed on the phone 2026-12-31:** `SettingsActivity.titleIcon` sets the toolbar's logo, `GlyphIconDrawable.DRUM`
+  is drawn instead of taken from a font. Along with it D-693 (Word Donation): the threshold is 25 words the app would tick, instead of 100 missing ones.
 - **D-714 [Settings Regrouping] - DONE (1.6.56), closed by the user 2026-12-30:** new pages `settings_personal_data.xml` and `settings_llm.xml` in
   `SettingsScreens`, ten pages now; no preference key or default changed. `LlmStatisticsText` supplies the statistics, `SettingsActivity` shows them as
   rows; `Tier3ModelActivity` shows the introduction only when it was not opened from the settings page. 1.6.56: it names the model from the

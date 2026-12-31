@@ -535,7 +535,7 @@ class LearnedWordsActivity : SettingsScreenActivity() {
         adapter.notifyDataSetChanged()
         emptyView.visibility = if (words.isEmpty()) TextView.VISIBLE else TextView.GONE
         val shared = WordDonation.shared(this, language)
-        val asks = !WordDonation.isDeclined(this) && store.hasWordForms() && WordDonation.isWorthAsking(donationCandidates(shared), shared)
+        val asks = !WordDonation.isDeclined(this) && store.hasWordForms() && WordDonation.isWorthAsking(donationCandidates(shared))
         findViewById<View>(R.id.learned_words_donation_button).visibility = if (asks) View.VISIBLE else View.GONE
     }
     

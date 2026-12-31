@@ -12,6 +12,8 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.LayerDrawable
 import android.os.Build
 import android.os.Bundle
 import android.text.Spannable
@@ -35,6 +37,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.widget.PopupMenu
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.FragmentManager
@@ -68,6 +71,7 @@ import de.froehlichmedia.adaptkey.language.SecondLanguage
 import de.froehlichmedia.adaptkey.onboarding.WizardStep
 import de.froehlichmedia.adaptkey.touch.OffsetStore
 import de.froehlichmedia.adaptkey.touch.TypingPattern
+import kotlin.math.roundToInt
 
 /**
  * Settings entry point for the configurable parameters (C-01 … C-09).
@@ -152,10 +156,34 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         tabs.selectTab(tabs.getTabAt(TAB_SETUP))
     }
     
-    /** Title, up arrow and search follow the shown tab and, on the setup tab, the shown screen. */
+    /** The app icon in the shape the launcher gives it, or the icon the shown screen has in the list. */
+    private fun titleIcon(screen: SettingsScreen?): Drawable? {
+        if (screen != null) {
+            return GlyphIconDrawable(this, screen.glyph, SCREEN_ICON_DP)
+        }
+        val icon = AppCompatResources.getDrawable(this, R.mipmap.ic_launcher) ?: return null
+        val size = dp(APP_ICON_DP)
+        return LayerDrawable(arrayOf(icon)).apply {
+            setLayerSize(0, size, size)
+            // Without an arrow, the toolbar takes the title's margin out of its own inset, which leaves no gap.
+            setLayerInsetEnd(0, dp(ICON_GAP_DP))
+        }
+    }
+    
+    private fun dp(value: Float): Int = (value * resources.displayMetrics.density).roundToInt()
+    
+    /** Makes up for the width the icon takes, so that a title has as much room as without it. */
+    private fun setUpToolbar() {
+        toolbar.titleMarginStart = dp(ICON_GAP_DP)
+        toolbar.contentInsetStartWithNavigation = dp(56f)
+        toolbar.setContentInsetsRelative(toolbar.contentInsetStart, dp(4f))
+    }
+    
+    /** Title, icon, up arrow and search follow the shown tab and, on the setup tab, the shown screen. */
     private fun updateToolbar() {
         val screen = shownScreen.takeIf { isSetupShown }
         title = getString(screen?.titleRes ?: R.string.settings_title)
+        toolbar.logo = titleIcon(screen)
         supportActionBar?.setDisplayHomeAsUpEnabled(screen != null)
         searchItem?.isVisible = isSetupShown && screen == null
     }
@@ -201,6 +229,8 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         // D-483: the manifest label (= launcher label) is the plain app name, so the screen's own title is
         // set here.
         title = getString(R.string.settings_title)
+        setUpToolbar()
+        toolbar.logo = titleIcon(null)
         onBackPressedDispatcher.addCallback(this, closeSearchOnBack)
         onBackPressedDispatcher.addCallback(this, leaveOnBack)
         tabs = findViewById(R.id.settings_tabs)
@@ -421,6 +451,12 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         // The tab's position in activity_settings.xml; the start tab is the first one.
         private const val TAB_SETUP = 1
         
+        private const val APP_ICON_DP = 32f
+        private const val ICON_GAP_DP = 12f
+        
+        /** A little smaller than in the list, so that it does not crowd the arrow and the title. */
+        private const val SCREEN_ICON_DP = 24f
+        
         /** @return an intent opening [screen] (above the root page), scrolled to [preferenceKey] if given */
         fun intentFor(context: Context, screen: SettingsScreen, preferenceKey: String? = null): Intent =
             Intent(context, SettingsActivity::class.java)
@@ -599,7 +635,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 "c05_blacklist" to "✗",
                 "d177_learned_words" to "🎓", // v3: was ✒ - the user's own "Akademiker-Hut" request
                 "d142_credentials" to "⚿",
-                "d278_backup" to "☁",
+                "d278_backup" to GlyphIconDrawable.DRUM,
                 "d_diag_log" to "☰",
                 "d89_feature_overview" to "ℹ",
                 // D-361-followup (v3): a plain setting, not a sub-screen entry - the user asked for it by
@@ -616,7 +652,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 // Category headers (v3) - PreferenceCategory is a Preference too, and its own Material
                 // layout already reserves the identical icon-frame column. The other topics' glyphs now
                 // sit on their root entries (SettingsScreens).
-                "cat_backup_group" to "☁",
+                "cat_backup_group" to GlyphIconDrawable.DRUM,
                 "cat_diagnostics_group" to "☰"
             ).forEach { (key, glyph) ->
                 findPreference<Preference>(key)?.icon = GlyphIconDrawable(requireContext(), glyph)

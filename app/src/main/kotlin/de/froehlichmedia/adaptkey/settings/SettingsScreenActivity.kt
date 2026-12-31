@@ -55,6 +55,10 @@ abstract class SettingsScreenActivity : AppCompatActivity() {
     
     private var wizardNext: Button? = null
     
+    /** The bar at the top, available once the layout is set. */
+    protected lateinit var toolbar: MaterialToolbar
+        private set
+    
     /** Called when the user moves on from this screen's wizard step, before the next one opens. */
     protected open fun onWizardNext() = Unit
     
@@ -105,7 +109,7 @@ abstract class SettingsScreenActivity : AppCompatActivity() {
     
     override fun setContentView(layoutResID: Int) {
         val content = layoutInflater.inflate(layoutResID, null)
-        val toolbar = MaterialToolbar(this)
+        toolbar = MaterialToolbar(this)
         val barHeight = actionBarHeightPx()
         
         val screen = LinearLayout(this)

@@ -4,10 +4,15 @@
 package de.froehlichmedia.adaptkey.settings
 
 import android.content.Intent
+import android.graphics.drawable.LayerDrawable
+import android.view.View
+import android.view.ViewGroup
 import androidx.appcompat.app.ActionBar
+import androidx.core.view.children
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceManager
+import com.google.android.material.appbar.MaterialToolbar
 import de.froehlichmedia.adaptkey.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -18,6 +23,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import kotlin.math.roundToInt
 
 /** The settings hierarchy: root entries, navigation, and that the split lost no preference. */
 @RunWith(RobolectricTestRunner::class)
@@ -192,6 +198,33 @@ class SettingsHierarchyRoboTest {
         assertEquals(activity.getString(R.string.settings_title), activity.supportActionBar!!.title.toString())
         assertEquals(0, activity.supportActionBar!!.displayOptions and ActionBar.DISPLAY_HOME_AS_UP)
         assertTrue(!activity.isFinishing)
+    }
+    
+    /** D-715. */
+    @Test
+    fun `the title carries the app icon on the root and the icon of the list on a screen`() {
+        val controller = Robolectric.buildActivity(SettingsActivity::class.java).setup()
+        val activity = controller.get()
+        fun logo() = (activity.window.decorView as ViewGroup).let { root ->
+            generateSequence(listOf<View>(root)) { level -> level.flatMap { (it as? ViewGroup)?.children?.toList().orEmpty() }.ifEmpty { null } }
+                .flatten().filterIsInstance<MaterialToolbar>().single().logo
+        }
+        val density = context.resources.displayMetrics.density
+        assertTrue(logo() is LayerDrawable)
+        assertEquals((32 * density).roundToInt(), logo()!!.intrinsicHeight)
+        controller.newIntent(SettingsActivity.intentFor(context, SettingsScreens.LAYOUT))
+        shownFragment(activity)
+        assertTrue(logo() is GlyphIconDrawable)
+        assertEquals((24 * density).toInt(), logo()!!.intrinsicWidth)
+        assertTrue(activity.onSupportNavigateUp())
+        shownFragment(activity)
+        assertTrue(logo() is LayerDrawable)
+    }
+    
+    /** D-715: a cloud promised the one thing this app does not have. */
+    @Test
+    fun `no screen has a cloud for an icon`() {
+        assertTrue(SettingsScreens.all.none { "☁" in it.glyph })
     }
     
     @Test

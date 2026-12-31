@@ -19,8 +19,8 @@ import java.util.Locale
  */
 object WordDonation {
     
-    /** From this many words on that are missing in the dictionary and not shared yet, the Learned Words editor asks for them. */
-    const val MIN_WORDS = 100
+    /** From this many words on that are selected at first, so new and unlikely to be private, the Learned Words editor asks for them. */
+    const val MIN_WORDS = 25
     
     /** GitHub cuts an issue at 65,536 characters; the rest of the form needs some of them. */
     private const val MAX_CHARS = 60_000
@@ -62,12 +62,10 @@ object WordDonation {
     
     /**
      * @param candidates the result of [candidates]
-     * @param shared the lower-cased words shared before
      *
      * @return whether there are enough new words to ask for them
      */
-    fun isWorthAsking(candidates: List<Candidate>, shared: Set<String>): Boolean =
-        candidates.count { it.entry.word.lowercase() !in shared } >= MIN_WORDS
+    fun isWorthAsking(candidates: List<Candidate>): Boolean = candidates.count { it.ticked } >= MIN_WORDS
     
     /**
      * @param entries the selected words

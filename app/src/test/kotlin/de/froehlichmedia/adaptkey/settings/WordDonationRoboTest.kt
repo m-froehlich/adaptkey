@@ -110,9 +110,10 @@ class WordDonationRoboTest {
     
     @Test
     fun theMarkNeedsEnoughMissingWordsAndARevisedDictionary() {
-        seed(98)
+        // One name is missing as well, but names are not what the app asks for.
+        seed(24)
         assertEquals(View.GONE, mark(open()).visibility)
-        seed(99)
+        seed(25)
         assertEquals(View.VISIBLE, mark(open()).visibility)
     }
     

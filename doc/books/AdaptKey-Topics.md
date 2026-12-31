@@ -863,4 +863,6 @@ Conventions:
 
 | D-714 | Settings Regrouping | the mini-LLM and the personal data (logins, contacts, clipboard history) get settings pages of their own; the statistics and the introduction of the mini-LLM move up to its page; "Dictionary" becomes "Languages & Dictionary"; the switches for the verbatim and the emoji chip move to the suggestion bar's group | ← User request 2026-12-30, plan `settings-regrouping.md` |
 
-**Next free number: D-715.** (Highest assigned: D-714.)
+| D-715 | Title Icons | the app icon beside the title of the settings, the icon of a category beside its title, and a data drum instead of the cloud for backup and diagnostics | ← User request 2026-12-31 |
+
+**Next free number: D-716.** (Highest assigned: D-715.)

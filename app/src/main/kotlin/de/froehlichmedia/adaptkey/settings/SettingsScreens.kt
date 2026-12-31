@@ -96,7 +96,7 @@ object SettingsScreens {
     )
     val BACKUP_DIAGNOSTICS = SettingsScreen(
         "screen_backup_diagnostics", R.xml.settings_backup_diagnostics, R.string.settings_screen_backup_diagnostics_title,
-        R.string.settings_screen_backup_diagnostics_summary, "☁"
+        R.string.settings_screen_backup_diagnostics_summary, GlyphIconDrawable.DRUM
     )
     val INFO = SettingsScreen(
         "screen_info", R.xml.settings_info, R.string.cat_info,

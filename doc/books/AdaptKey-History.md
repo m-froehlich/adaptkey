@@ -37115,3 +37115,12 @@ seine Quantisierung nicht. Beides steht im Kopf der GGUF-Datei. Der Arbeitsspeic
 
 **Nachtrag in 1.6.57 (Nutzer, 2026-12-30):** Alle internen Codes sind aus den Texten der App entfernt (A-04, C-19, D-16, D-32, D-55, D-507, D-554, D-614,
 K-01, L-04, L-06), in allen 33 Sprachen; `UiLocaleConsistencyTest` verhindert neue. Die Zuordnung steht weiter in den String-Namen und in der Doku.
+
+## §737 - D-715: Icons in der Titelzeile, und eine niedrigere Schwelle für die Wortspende (1.6.58)
+
+**Entscheidungen des Nutzers (2026-12-31):** Neben "AdaptKey Settings" steht das App-Icon (32 dp), neben dem Titel einer Kategorie ihr Icon aus der Liste
+(24 dp). Die Wolke bei "Sicherung & Diagnose" war bedenklich, denn eine Cloud-Anbindung gibt es gerade nicht; dort steht jetzt eine Datentonne. Das
+passende Schriftzeichen fehlt auf vielen Handys, deshalb wird sie gezeichnet.
+
+**Wortspende (D-693):** Die Schwelle von 100 fehlenden Wörtern war selbst bei einer langen Liste kaum zu erreichen und zählte Namen mit, die niemand
+spenden soll. Gezählt wird jetzt nur, was die App vorauswählen würde, und ab 25 davon erscheint der Hinweis.
