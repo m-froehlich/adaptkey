@@ -809,6 +809,8 @@ its note lives under Older Rounds). Never read this section in full - locate per
 - **D-720 [Number Field Input] - DONE (1.6.61), confirmed on the phone 2026-12-31:** `NumericFieldInput` picks the hyphen for number, phone and date fields,
   `SignFlip` gets the minus as a parameter, `commitDecimalSeparator` in `AdaptKeyService` falls back to the full stop when the field drops the comma.
   Tests: `NumericFieldRoboTest` with real `EditText` fields. No plan, Spec L-07.
+- **D-721 [Singular Beside Plural] - DONE (1.6.64), closed by the user 2026-12-31:** `CasusEngine.Choice.keepsWord` keeps a typed noun's other
+  number behind the right form, thresholds `MIN_NUMBER_LEAD` and `MIN_LEARNED_NUMBER_LEAD`. Full record in History §742.
 - **D-716 [Tablet and Landscape Layout] - DONE (1.6.62), closed by the user 2026-12-31; narrow and split form confirmed on the phone in landscape, not tried on a tablet:** `KeyboardArrangement` (Android-free) chooses the form by width,
   typing style and `SplitMode` and holds all sizes, `WideKeyLayout` adds the number block and the second space bar and places the keys,
   `InputRootLayout` keeps the rows above to the letters. `OffsetModel` learns per `KeyboardForm`. Checked with unit and Robolectric tests, rendered

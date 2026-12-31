@@ -52,6 +52,9 @@ class CasusEngine private constructor(
         }
     }
     
+    /** The right form of a word; [keepsWord] if the word itself fits almost as well in the other number ("die Zahl", "die Zahlen"). */
+    private class Choice(val form: WordForm, val keepsWord: Boolean)
+    
     /** Whether a reading is worth considering at all. */
     private fun isUsual(form: WordForm): Boolean =
         FormPatterns.RARE !in form.lexeme.features && form.lexeme.partOfSpeech != PROPER_NOUN && usualCells(listOf(form)).isNotEmpty()
@@ -84,7 +87,7 @@ class CasusEngine private constructor(
         private val followerKeys = followers.mapTo(HashSet()) { it.lowercase() }
         
         /** The words looked up so far; a word that stays as it is has no form. */
-        private val known = ConcurrentHashMap<String, Optional<WordForm>>()
+        private val known = ConcurrentHashMap<String, Optional<Choice>>()
         
         /**
          * @param scores one score per entry of [nounForms]
@@ -125,24 +128,25 @@ class CasusEngine private constructor(
          * The best cell of a noun. The probe word of its own gender counts most; the others help where that one is undecided
          * ("Ich helfe den Nachbarn") or where its forms look alike ("den Jungen").
          */
-        private fun nounForm(word: String, lexeme: Lexeme, forms: List<WordForm>, scores: Map<String, Float>): String? {
-            val gender = lexeme.features intersect GENDERS
+        private fun nounForm(word: String, reading: WordForm, forms: List<WordForm>, scores: Map<String, Float>): Choice? {
+            val gender = reading.lexeme.features intersect GENDERS
             val cells = usualCells(forms).filter { it.features.any { f -> f in CASES } }
             // Nouns made of adjectives ("der Bekannte", "ein Bekannter") are declined like them: strong without an article.
             val declined = if (determiners.isEmpty()) cells.filter { !contradict(it.features, STRONG) } else cells
             // Nothing fits after "des" if the noun is feminine; then the word stays as it is.
             val possible = declined.filter { allowed(it.features + gender) }
-            formUsedHere(possible)?.let { return it }
             val own = nounProbes.firstOrNull { it.features.any { f -> f in gender } }
             fun score(cell: Cell): Int = rounded(nounProbes.sumOf { it.score(cell.features, scores) * if (it === own) 1.0 else OTHER_PROBES_WEIGHT })
-            val best = possible.maxByOrNull(::score) ?: return null
+            fun choice(text: String, keepsWord: Boolean = false) = Choice(reading.copy(text = text), keepsWord)
+            val used = formUsedHere(possible)
             if (keepsOtherForms) {
+                val best = possible.maxByOrNull(::score) ?: return null
                 val offered = possible.filter { it.text == word }.maxOfOrNull(::score)
-                if (offered != null && score(best) - offered < MIN_LEAD) {
-                    return word
-                }
+                return choice(if (offered != null && score(best) - offered < MIN_LEAD) word else best.text)
             }
-            return best.text
+            val best = possible.filter { used == null || it.text == used }.maxByOrNull(::score) ?: return null
+            val lead = if (isLearned) MIN_LEARNED_NUMBER_LEAD else MIN_NUMBER_LEAD
+            return choice(best.text, possible.any { it.text == word && it.text != best.text && differInNumber(it.features, best.features) && score(best) - score(it) < lead })
         }
         
         /** The form of an adjective that has all functions of the best form of the probe word, in the degree it has already. */
@@ -158,7 +162,7 @@ class CasusEngine private constructor(
         }
         
         /** A learned noun the form layer does not know. Everything else keeps its form: "deswegen" is no kind of "Wegen". */
-        private fun findUnknown(word: String): WordForm? {
+        private fun findUnknown(word: String): Choice? {
             val scores = nounScores ?: return null
             if (families == null || store.learnedCasingOf(word) != word) {
                 return null
@@ -168,10 +172,10 @@ class CasusEngine private constructor(
                 return null
             }
             val family = families.of(word) ?: return null
-            return nounForm(word, family.reading.lexeme, family.forms, scores)?.let { family.reading.copy(text = it) }
+            return nounForm(word, family.reading, family.forms, scores)
         }
         
-        private fun find(word: String): WordForm? {
+        private fun find(word: String): Choice? {
             if (store.readingsOf(word) == WordFormsResult.UnknownWord) {
                 return findUnknown(word)
             }
@@ -186,11 +190,11 @@ class CasusEngine private constructor(
                     val gender = reading.lexeme.features intersect GENDERS
                     usualCells(store.formsOf(reading.lexeme)).any { allowed(it.features + gender) }
                 } ?: lemmas.first()
-                return nounForm(word, reading.lexeme, store.formsOf(reading.lexeme), scores)?.let { reading.copy(text = it) }
+                return nounForm(word, reading, store.formsOf(reading.lexeme), scores)
             }
             if (lemmas.isNotEmpty() && lemmas.all { it.lexeme.partOfSpeech == ADJECTIVE && isDeclined(it) }) {
                 val scores = adjectiveScores ?: return null
-                return adjectiveForm(lemmas.first(), scores)?.let { lemmas.first().copy(text = it) }
+                return adjectiveForm(lemmas.first(), scores)?.let { Choice(lemmas.first().copy(text = it), keepsWord = false) }
             }
             return null
         }
@@ -222,11 +226,14 @@ class CasusEngine private constructor(
          *
          * @return the right form, or null if the word stays as it is
          */
-        fun rightForm(word: String): WordForm? = known.getOrPut(word) { Optional.ofNullable(find(word)) }.orElse(null)
+        fun rightForm(word: String): WordForm? = choiceFor(word)?.form
+        
+        private fun choiceFor(word: String): Choice? = known.getOrPut(word) { Optional.ofNullable(find(word)) }.orElse(null)
         
         /**
-         * Puts the suggestions into the right form. Every word family is offered once, in its best place. In a language that keeps
-         * the other forms, the right one is placed before them instead, and predictions stay as they are.
+         * Puts the suggestions into the right form. Every word family is offered once, in its best place. Only while typing, a
+         * suggestion that fits almost as well in the other number stays after the right form: "die Zahlen", then "die Zahl".
+         * In a language that keeps the other forms, the right one is placed before them instead, and predictions stay as they are.
          * An acronym always stays, with the right form after it: "llm" typed after "für" offers "LLM", then "LLMs".
          *
          * @param suggestions the suggestions, the best one first
@@ -247,7 +254,8 @@ class CasusEngine private constructor(
                 if (!keepsOtherForms && Acronym.isAcronymish(suggestion.word)) {
                     result.putIfAbsent(suggestion.word.lowercase(), suggestion)
                 }
-                val right = rightForm(suggestion.word)
+                val choice = choiceFor(suggestion.word)
+                val right = choice?.form
                 val fits = right != null && (right.text.startsWith(typed, ignoreCase = true) || right.lexeme.lemma.startsWith(typed, ignoreCase = true))
                 val word = if (right != null && fits) right.text else suggestion.word
                 val key = word.lowercase()
@@ -257,7 +265,7 @@ class CasusEngine private constructor(
                         changes[key] = suggestion.word
                     }
                 }
-                if (keepsOtherForms) {
+                if (keepsOtherForms || typed.isNotEmpty() && choice?.keepsWord == true) {
                     result.putIfAbsent(suggestion.word.lowercase(), suggestion)
                 }
             }
@@ -382,6 +390,12 @@ class CasusEngine private constructor(
         /** D-698: so much better (in thousandths) than the offered form another one has to be to be placed before it. Measured, see the plan. */
         private const val MIN_LEAD = 2000
         
+        /** D-721: a noun in the other number is only dropped if the best form is so much better (in thousandths). Measured, see the spec. */
+        private const val MIN_NUMBER_LEAD = 2000
+        
+        /** The same for the user's own texts, where a thousand stands for one noun. */
+        private const val MIN_LEARNED_NUMBER_LEAD = 8000
+        
         /** A context is clear if so many different nouns agree, and so many more than would for another form. Measured, see the plan. */
         private const val MIN_LEARNED_NOUNS = 3
         private const val MIN_LEARNED_SHARE = 0.9
@@ -391,8 +405,10 @@ class CasusEngine private constructor(
         private const val MIN_WITHOUT_NOUN = 8
         private const val MAX_FOLLOWERS = 100
         
+        private val NUMBERS = setOf("SG", "PL", "DU")
+        
         /** Two functions exclude each other if they differ within one of these groups. */
-        private val GROUPS = listOf(GENDERS, CASES, setOf("SG", "PL", "DU"), setOf("WEAK", "MIX", "STR"))
+        private val GROUPS = listOf(GENDERS, CASES, NUMBERS, setOf("WEAK", "MIX", "STR"))
         
         /** The words directly before the next one, without punctuation in between. */
         private val LAST_WORDS = Regex("[\\p{L}\\p{M}'’ -]*$")
@@ -404,6 +420,8 @@ class CasusEngine private constructor(
                 inA.isNotEmpty() && inB.isNotEmpty() && (inA intersect inB).isEmpty()
             }
         }
+        
+        private fun differInNumber(a: Set<String>, b: Set<String>): Boolean = (a intersect NUMBERS) != (b intersect NUMBERS)
         
         /** Equal scores must stay equal in spite of the rounding of floating-point numbers. */
         private fun rounded(score: Double): Int = (score * 1000).roundToInt()

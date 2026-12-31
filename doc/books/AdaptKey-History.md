@@ -37181,3 +37181,18 @@ die Tastatur. Die Seite "Ausprobieren" öffnet die Tastatur jetzt auch im Querfo
 
 **Geprüft:** Tests für alle Layouts, Tippmuster und Breiten von 600 bis 1600 dp, gerenderte Bilder und künstliche Wischwege über das Zahlenfeld hinweg. Ein
 Gerät oder Emulator stand nicht zur Verfügung.
+
+## §742 - D-721: Singular neben Plural beim Tippen (1.6.64)
+
+**Anlass:** Der Nutzer meldete, dass bei "Das ist die Zah" nur "Zahlen" als Chip übrig bleibt, obwohl "Zahl" feminin ist und genauso passt.
+
+**Ursache:** Der Artikel ließ beide Formen zu, aber `CasusEngine` behielt je Wortfamilie nur die beste, auch bei winzigem Vorsprung. Dazu kommt eine
+Verzerrung: Nach "die" passen "Mann", "Kind" und "Kunde" nur im Plural und ziehen das Ergebnis mit ihrem Gewicht von 0,15 dorthin, in den neun Testsätzen
+mit "die" um 0,4 bis 1,55.
+
+**Umsetzung:** Beim Tippen bleibt die vorgeschlagene Form im anderen Numerus hinter der besten stehen, wenn der Artikel sie zulässt und der Vorsprung unter 2
+liegt. Gemessen an 407 Sätzen mit den gespeicherten Scores: Die richtige Form fehlt noch 3-mal statt 6-mal, dafür gibt es insgesamt 29 zusätzliche Chips, davon 19 unnötige.
+Für die eigenen Texte des Nutzers gibt es keine Messdaten; dort gilt ein Vorsprung von acht Nomen, gewählt wie die Grenze, ab der kein Nomen mehr erwartet wird.
+Vorhersagen ohne getippten Buchstaben zeigen weiter eine Form, weil die Plätze knapp sind.
+
+**Nicht geändert:** Die Verzerrung selbst. Die anderen Probewörter werden für "Ich helfe den Nachbarn" gebraucht.

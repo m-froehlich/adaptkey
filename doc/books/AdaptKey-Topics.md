@@ -875,4 +875,6 @@ Conventions:
 
 | D-720 | Number Field Input | in number fields minus and the sign flip write the hyphen Android accepts, and the comma key gives a full stop where the field drops the comma | ← User report 2026-12-31 |
 
-**Next free number: D-721.** (Highest assigned: D-720.)
+| D-721 | Singular Beside Plural | while a noun is typed, the mini-LLM's choice no longer drops the other number if the article allows both and the lead is small: "die Zah" offers "Zahlen" and "Zahl" | ← User report 2026-12-31 |
+
+**Next free number: D-722.** (Highest assigned: D-721.)

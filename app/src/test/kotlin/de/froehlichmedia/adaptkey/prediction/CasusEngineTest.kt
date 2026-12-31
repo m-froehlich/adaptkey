@@ -130,7 +130,46 @@ class CasusEngineTest {
         assertEquals(listOf("Kinder"), answer("Ich sehe das", "Mann").words("Kinde", "Kinder"))
         assertEquals(listOf("Kind"), answer("Ich sehe das", "Mann").words("Kin", "Kinder"))
         // The vowel may change, the user is still typing the base form.
-        assertEquals(listOf("Häuser"), answer("Dort stehen drei", "Männer").words("Hau", "Haus"))
+        assertEquals(listOf("Häuser", "Haus"), answer("Dort stehen drei", "Männer").words("Hau", "Haus"))
+    }
+    
+    /** An answer for a text after which the model prefers "Frauen" to "Frau" by the given lead. */
+    private fun pluralAnswer(text: String, lead: Float): CasusEngine.Answer {
+        val engine = engine()
+        val scores = mapOf("Frauen" to 0f, "Frau" to -lead, "Männer" to 0f, "Mann" to -lead, "Kinder" to 0f, "Kind" to -lead, "Kunden" to 0f, "Kunde" to -lead)
+        return engine.questionFor(text).withNouns(engine.nounForms.map { scores[it] ?: -9f })
+    }
+    
+    @Test
+    fun `while typing, singular and plural are both offered if the article allows both`() {
+        val answer = pluralAnswer("Das ist die", 0.5f)
+        assertEquals(listOf("Zahlen", "Zahl"), answer.words("Zah", "Zahl", "Zahlen"))
+        assertEquals(listOf("Zahlen", "Zahl"), answer.words("Zah", "Zahl"))
+        // Only what the model has brought in is marked.
+        assertEquals(mapOf("zahlen" to "Zahl"), answer.apply(listOf(Suggestion("Zahl", 1.0)), "Zah").second)
+        assertEquals(emptyMap<String, String>(), answer.apply(listOf(Suggestion("Zahl", 2.0), Suggestion("Zahlen", 1.0)), "Zah").second)
+        // A predicted word takes one place only.
+        assertEquals(listOf("Zahlen"), answer.words("", "Zahl", "Zahlen"))
+    }
+    
+    @Test
+    fun `the other number is dropped if the model is sure or the article excludes it`() {
+        assertEquals(listOf("Zahlen"), pluralAnswer("Das sind die", 4f).words("Zah", "Zahl", "Zahlen"))
+        // "die" allows no singular of a masculine noun.
+        assertEquals(listOf("Hunde"), pluralAnswer("Das ist die", 0.5f).words("Hun", "Hund", "Hunde"))
+    }
+    
+    @Test
+    fun `few words of the user do not drop the other number`() {
+        val plurals = listOf("Bücher", "Kinder", "Hunde", "Häuser", "Tage", "Männer", "Bilder", "Tische", "Bäume", "Berge")
+        val few = engineAfter("mag die" to plurals.take(4))
+        assertEquals(listOf("Zahlen", "Zahl"), checkNotNull(few.learnedAnswer(few.questionFor("Ich mag die"))).words("Zah", "Zahl"))
+        val many = engineAfter("mag die" to plurals)
+        assertEquals(listOf("Zahlen"), checkNotNull(many.learnedAnswer(many.questionFor("Ich mag die"))).words("Zah", "Zahl"))
+        // The same after exactly this noun in the plural.
+        val used = engineAfter("mag die" to listOf("Zahlen"))
+        val answer = used.questionFor("Ich mag die").withNouns(used.nounForms.map { if (it == "Frau") 0f else -1f })
+        assertEquals(listOf("Zahlen", "Zahl"), answer.words("Zah", "Zahl", "Zahlen"))
     }
     
     @Test

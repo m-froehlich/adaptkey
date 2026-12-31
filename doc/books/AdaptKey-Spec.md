@@ -4863,6 +4863,11 @@ That is every language but German and the six with many cases below; in ten othe
   this, and nothing is stored: a better dictionary replaces the derivation by itself.
 - **One suggestion per word family**, in the right form and in the best place of the family. Acronyms are the exception: the offered form
   stays, and the right one follows it ("für llm" offers "LLM", then "LLMs").
+- **Singular beside plural** (D-721): while a noun is typed, a suggested form in the other number stays behind the right one if the
+  article allows it and the right one leads by less than 2 ("die Zah" offers "Zahlen" and "Zahl"). After "die" the probe words "Mann",
+  "Kind" and "Kunde" fit in the plural only, which shifts the result toward the plural by up to 1.55. If the answer comes from the user's
+  own texts, the lead has to be eight nouns; a form written there before comes first, but does not drop the other one either.
+  Predictions still take one place per word family.
 - **When it is asked:** once at every word end, except at a sentence start. The bar stands at once; the words change in their
   places when the answer arrives. The same answer serves the completions of the next word. Whoever taps into a word triggers one
   question about the text before it as soon as the caret has rested for a moment; typing on in the word keeps it. While a finger
