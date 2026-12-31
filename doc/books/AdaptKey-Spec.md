@@ -608,7 +608,8 @@ setting.
 D-718: a character that ends the walk directly between two digits offers no chip at all, if it is one of
 `.` `,` `'` `’` `*` `:`. It is part of a number or a calculation there, and evaluating only the rest gave a
 wrong result ("12+3.5+2=" with a German system region: 7; "1'250+1=": 251; "3*4+5=": 9). Spaces around a `*` or on
-both sides of a `:` make no difference ("3 * 4+5=", "10 : 2+3="), a line break does. Punctuation of the
+both sides of a `:` make no difference ("3 * 4+5=", "10 : 2+3="), a line break does. For `*` it is enough that a
+value ends before it ("2*(3+4)=", "(1+2)*3+4="). Punctuation of the
 prose before a term still just ends the walk ("Das sind. 5+2=" and "Teil 3: 5+2=" offer 7).
 
 ### L-08 - Catch-All Symbol Page

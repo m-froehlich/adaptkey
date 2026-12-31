@@ -314,6 +314,17 @@ class MathTermTest {
     }
 
     @Test
+    fun `an asterisk beside a parenthesis or another value offers nothing`() {
+        assertNull(MathTerm.evaluate("2*(3+4)=", de))
+        assertNull(MathTerm.evaluate("(1+2)*3+4=", de))
+        assertNull(MathTerm.evaluate("(1+2) * (3+4)=", de))
+        assertNull(MathTerm.evaluate("5²*2+1=", de))
+        assertNull(MathTerm.evaluate("50%*200+1=", de))
+        assertNull(MathTerm.evaluate("2*√9=", de))
+        assertNull(MathTerm.evaluate("3*-4+5=", de))
+    }
+
+    @Test
     fun `punctuation of the prose before a term still ends the walk`() {
         assertEquals("7", MathTerm.evaluate("Das sind. 5+2=", de)?.formatted)
         assertEquals("7", MathTerm.evaluate("Es war 2024. 5+2=", de)?.formatted)

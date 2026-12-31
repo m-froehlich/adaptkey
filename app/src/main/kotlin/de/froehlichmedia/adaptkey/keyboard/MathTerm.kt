@@ -224,22 +224,25 @@ object MathTerm {
 
     /**
      * Whether the character of [TERM_BREAKERS] at [index] stands between two digits, looking no
-     * further than [end]. Spaces around it are allowed for `*`, and for `:` only on both sides, as
-     * "Teil 3: 5+2=" is prose. A line break never counts as a space: "* 5+2=" may be a list item.
+     * further than [end]. For `*` it is enough that a value ends before it ("2*(3+4)", "(1+2)*3").
+     * Spaces around it are allowed for `*`, and for `:` only on both sides, as "Teil 3: 5+2=" is
+     * prose. A line break never counts as a space: "* 5+2=" may be a list item.
      */
     private fun splitsCalculation(before: String, index: Int, end: Int): Boolean {
         var left = index - 1
         while (left >= 0 && isInlineSpace(before[left])) left--
+        if (before[index] == '*') return left >= 0 && endsValue(before[left])
         var right = index + 1
         while (right < end && isInlineSpace(before[right])) right++
         if (left < 0 || right >= end || !before[left].isDigit() || !before[right].isDigit()) return false
         val spaceBefore = left < index - 1
         val spaceAfter = right > index + 1
-        return when (before[index]) {
-            '*' -> true
-            ':' -> spaceBefore == spaceAfter
-            else -> !spaceBefore && !spaceAfter
-        }
+        return if (before[index] == ':') spaceBefore == spaceAfter else !spaceBefore && !spaceAfter
+    }
+
+    /** Whether [c] can be the last character of a value: a digit, a closing parenthesis, π or a postfix. */
+    private fun endsValue(c: Char): Boolean {
+        return c.isDigit() || c == ')' || c == PI_CHAR || c == '%' || c == '°' || SUPERSCRIPTS.containsKey(c)
     }
 
     private fun isInlineSpace(c: Char): Boolean = c.isWhitespace() && c != '\n' && c != '\r'
