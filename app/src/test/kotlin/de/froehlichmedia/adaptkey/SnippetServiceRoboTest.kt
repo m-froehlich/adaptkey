@@ -174,7 +174,7 @@ class SnippetServiceRoboTest {
         assertNull(snippetChip())
         type("r")
         assertEquals(SuggestionController.Kind.SNIPPET, chips().first().kind)
-        assertEquals("Main Street 1", chips().first().text)
+        assertEquals("✎ Main Street 1…", chips().first().text)
         call("showSuggestions")
         assertNotNull(snippetChip())
         type("e")
@@ -196,7 +196,7 @@ class SnippetServiceRoboTest {
         type(" my")
         call("commitLongPressSymbol", connection, "_", KeyCode.CHAR)
         type("adr")
-        assertEquals("Side Street 2", snippetChip()?.text)
+        assertEquals("✎ Side Street 2", snippetChip()?.text)
     }
     
     @Test

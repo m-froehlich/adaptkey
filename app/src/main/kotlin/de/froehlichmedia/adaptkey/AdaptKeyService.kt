@@ -11868,7 +11868,7 @@ class AdaptKeyService : InputMethodService() {
         // cleared before the deferred refreshSuggestions re-enters, so this never shows alongside real
         // results, nor lingers after the search is done).
         // D-677: the text snippet comes first of all, as it is the only exact match the user has defined.
-        val snippetChip = composingSnippet()?.let { SuggestionController.DisplayItem(it.preview, SuggestionController.Kind.SNIPPET, "") }
+        val snippetChip = composingSnippet()?.let { SuggestionController.DisplayItem(it.chipLabel, SuggestionController.Kind.SNIPPET, "") }
         val withForeign = listOfNotNull(snippetChip) + withEmojiChip(withSecondLanguage(withCompound))
         val withLoading = if (withForeign.isEmpty() && expensiveSuggestionPending) {
             listOf(SuggestionController.DisplayItem(text = "…", kind = SuggestionController.Kind.LOADING, word = ""))
@@ -13304,7 +13304,7 @@ class AdaptKeyService : InputMethodService() {
                     clearComposing()
                     previousWord = null
                     previousPreviousWord = null
-                    notifySuggestionAccepted(snippet.preview)
+                    notifySuggestionAccepted(snippet.chipLabel)
                     undoTyped = shortcut
                     undoCommitted = snippet.expansion
                     undoDelimiter = ""

@@ -34,4 +34,17 @@ class SnippetTest {
         val long = Snippet("adr", "x".repeat(100), 0L, 0L).preview
         assertTrue(long.length < 30 && long.endsWith("…"), long)
     }
+    
+    @Test
+    fun `the chip shows the start of the text and whether there is more`() {
+        fun label(expansion: String) = Snippet("adr", expansion, 0L, 0L).chipLabel
+        assertEquals("✎ Viele Grüße", label("Viele Grüße"))
+        assertEquals("✎ Viele Grüße", label("Viele  Grüße\n"))
+        assertEquals("✎ Hauptstraße 1…", label("Hauptstraße 1\n12345 Berlin"))
+        assertEquals("✎ Mit freundlichen…", label("Mit freundlichen Grüßen"))
+        assertEquals("✎ sechzehn Zeichen", label("sechzehn Zeichen"))
+        assertEquals("✎ https://example.…", label("https://example.com/a/long/path"))
+        assertEquals("✎ a Donaudampfschi…", label("a Donaudampfschifffahrt"))
+        assertEquals("✎ 123456789012345…", label("123456789012345🐶🐶"))
+    }
 }

@@ -5268,7 +5268,8 @@ languages, are never cleaned up, and travel with a backup (§21).
 
 - **Shortcut:** 2 to 24 letters, digits or underscores, starting with a letter; case does not matter. One text per shortcut, up to 500 characters,
   several lines allowed. Saving over another snippet asks first.
-- **Chip:** while the word being typed is exactly a shortcut, a chip with the first line of the text stands in front of all suggestions. It is gone
+- **Chip:** while the word being typed is exactly a shortcut, a chip stands in front of all suggestions. It is marked with "✎" and shows at most 16 characters
+  of the first line, cut between words where possible; "…" means that more will be inserted than is shown. It is gone
   with the next letter, a space or any punctuation. Nothing is ever inserted without the tap.
 - **Tap:** replaces the word with the text exactly as saved. No space is added, as a full stop or a new line often follows, and the last
   word of the text is not taken up again: a space behind it neither corrects nor learns it. Backspace takes it back like an autocorrection (A-07),

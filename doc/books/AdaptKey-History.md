@@ -37365,3 +37365,12 @@ hinter dem Bindestrich gar nicht. Wer den Anmeldemodus am Satzanfang von Hand ei
 Extra-Zeile über ihre Knöpfe hinaus; alle Zeichen wachsen nun nur noch bis 26 dp mit. Bei normaler Schriftgröße ändert sich dort nichts.
 
 **Geprüft:** Eine Zeile und volle Höhe im Knopf bei 1-, 1,5- und 2-facher Schrift, Bilder im hellen und dunklen Skin. Vom Nutzer am selben Tag auf dem Handy bestätigt.
+
+## §754 - D-677: Textbausteine in der Leiste erkennbar (1.6.76)
+
+**Anlass:** Der Chip eines Textbausteins sah aus wie jeder andere Vorschlag, und bei mehrzeiligen Texten fehlte der Hinweis, dass mehr kommt.
+
+**Entscheidungen des Nutzers (2027-01-01):** Ein "✎" davor statt Kursivschrift oder eigener Farbe. "…" nur, wenn mehr eingefügt wird, als der Chip zeigt.
+Höchstens etwa 16 Zeichen statt 24.
+
+**Geprüft:** Beschriftung und Kürzung, Chip im echten Service. Vom Nutzer am selben Tag auf dem Handy bestätigt.
