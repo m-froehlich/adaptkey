@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Baharu: AdaptKey kini boleh menyemak teks. Ketuk untuk maklumat lanjut.</string>
     <string name="d725_tip_typing">✨ Baharu: Mini-LLM membantu anda menaip. Ketuk untuk maklumat lanjut.</string>
     <string name="d725_model_proofread">AdaptKey memerlukan Mini-LLM untuk semakan teks.</string>
+    <string name="d677_title">Petikan teks</string>
+    <string name="d677_manage">Urus petikan teks</string>
+    <string name="d677_summary">Taip singkatan dan ketik cadangan untuk memasukkan teks yang lebih panjang, seperti alamat anda.</string>
+    <string name="d677_empty">Belum ada petikan teks.</string>
+    <string name="d677_no_match">Tiada padanan.</string>
+    <string name="d677_add">Tambah petikan teks</string>
+    <string name="d677_edit">Edit petikan teks</string>
+    <string name="d677_search">Cari</string>
+    <string name="d677_shortcut">Singkatan, cth. “adr”</string>
+    <string name="d677_expansion">Teks untuk dimasukkan</string>
+    <string name="d677_shortcut_invalid">2 hingga 24 huruf, digit atau garis bawah, bermula dengan huruf</string>
+    <string name="d677_replace_title">“%1$s” sudah wujud. Gantikan?</string>
+    <string name="d677_replace">Gantikan</string>
+    <string name="d677_tip_snippet_chip">✨ Singkatan telah menjadi teks anda. Tekan Backspace dua kali dengan pantas untuk membuat asal.</string>
+    <string name="d89_f55_title">Petikan teks</string>
+    <string name="d89_f55_desc">Simpan teks panjang di bawah singkatan, seperti “adr” untuk alamat anda. Sebaik sahaja anda menaip singkatan itu, teks muncul di bar cadangan; teks hanya dimasukkan apabila anda mengetiknya.</string>
 </resources>
 

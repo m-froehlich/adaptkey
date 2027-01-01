@@ -10,6 +10,8 @@ import de.froehlichmedia.adaptkey.dictionary.DictionaryLoader
 import de.froehlichmedia.adaptkey.dictionary.SqliteDictionaryStore
 import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.settings.SettingsStore
+import de.froehlichmedia.adaptkey.snippet.Snippet
+import de.froehlichmedia.adaptkey.snippet.SnippetStore
 
 /**
  * D-278: gathers the current device's [BackupBundle] (§21) - the Android-facing counterpart to the pure
@@ -25,13 +27,13 @@ object BackupExporter {
      */
     fun export(context: Context): BackupBundle {
         return bundle(
-            context, SettingsStore.exportableSettings(context), CredentialStore.all(context),
+            context, SettingsStore.exportableSettings(context), CredentialStore.all(context), SnippetStore.all(context),
             DictionaryLoader.loadStores(context).mapValues { (_, store) -> section(store) }
         )
     }
     
     /**
-     * D-689: a backup of one language only, without settings and credentials, so that importing it later changes nothing else.
+     * D-689: a backup of one language only, without settings, credentials and snippets, so that importing it later changes nothing else.
      *
      * @param context any valid context
      * @param language an installed language
@@ -39,7 +41,7 @@ object BackupExporter {
      * @return the bundle; [BackupImporter] reads it like a full one
      */
     fun exportLanguage(context: Context, language: Language): BackupBundle {
-        return bundle(context, emptyMap(), emptyList(), mapOf(language to languageSection(context, language)))
+        return bundle(context, emptyMap(), emptyList(), emptyList(), mapOf(language to languageSection(context, language)))
     }
     
     /**
@@ -71,7 +73,8 @@ object BackupExporter {
     }
     
     private fun bundle(
-        context: Context, settings: Map<String, Any>, credentials: List<CredentialEntry>, languages: Map<Language, LanguageSection>
+        context: Context, settings: Map<String, Any>, credentials: List<CredentialEntry>, snippets: List<Snippet>,
+        languages: Map<Language, LanguageSection>
     ): BackupBundle {
         return BackupBundle(
             formatVersion = BackupBundle.CURRENT_FORMAT_VERSION,
@@ -79,6 +82,7 @@ object BackupExporter {
             exportedAtEpochMillis = System.currentTimeMillis(),
             settings = settings,
             credentials = credentials,
+            snippets = snippets,
             languages = languages
         )
     }

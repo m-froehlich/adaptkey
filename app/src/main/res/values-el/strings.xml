@@ -693,5 +693,21 @@
     <string name="d725_tip_proofread">✨ Νέο: το AdaptKey μπορεί πλέον να διορθώνει κείμενα. Πάτησε για περισσότερα.</string>
     <string name="d725_tip_typing">✨ Νέο: το μίνι-LLM βοηθά στην πληκτρολόγηση. Πάτησε για περισσότερα.</string>
     <string name="d725_model_proofread">Για τη διόρθωση κειμένου το AdaptKey χρειάζεται το μίνι-LLM.</string>
+    <string name="d677_title">Αποσπάσματα κειμένου</string>
+    <string name="d677_manage">Διαχείριση αποσπασμάτων</string>
+    <string name="d677_summary">Πληκτρολόγησε μια συντομογραφία και πάτησε την πρόταση για να εισαγάγεις ένα μεγαλύτερο κείμενο, π.χ. τη διεύθυνσή σου.</string>
+    <string name="d677_empty">Δεν υπάρχουν ακόμη αποσπάσματα κειμένου.</string>
+    <string name="d677_no_match">Κανένα αποτέλεσμα.</string>
+    <string name="d677_add">Προσθήκη αποσπάσματος</string>
+    <string name="d677_edit">Επεξεργασία αποσπάσματος</string>
+    <string name="d677_search">Αναζήτηση</string>
+    <string name="d677_shortcut">Συντομογραφία, π.χ. «adr»</string>
+    <string name="d677_expansion">Κείμενο προς εισαγωγή</string>
+    <string name="d677_shortcut_invalid">2 έως 24 γράμματα, ψηφία ή κάτω παύλες, με γράμμα στην αρχή</string>
+    <string name="d677_replace_title">Το «%1$s» υπάρχει ήδη. Αντικατάσταση;</string>
+    <string name="d677_replace">Αντικατάσταση</string>
+    <string name="d677_tip_snippet_chip">✨ Η συντομογραφία έγινε το κείμενό σου. Πάτησε γρήγορα δύο φορές το Backspace για αναίρεση.</string>
+    <string name="d89_f55_title">Αποσπάσματα κειμένου</string>
+    <string name="d89_f55_desc">Αποθήκευσε μεγαλύτερα κείμενα με μια συντομογραφία, π.χ. «adr» για τη διεύθυνσή σου. Μόλις πληκτρολογήσεις τη συντομογραφία, το κείμενο εμφανίζεται στη γραμμή προτάσεων· εισάγεται μόνο όταν το πατήσεις.</string>
 </resources>
 

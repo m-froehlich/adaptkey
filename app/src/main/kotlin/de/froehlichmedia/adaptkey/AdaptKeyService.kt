@@ -207,6 +207,8 @@ import de.froehlichmedia.adaptkey.settings.LanguagePacksActivity
 import de.froehlichmedia.adaptkey.settings.SettingsActivity
 import de.froehlichmedia.adaptkey.settings.SettingsStore
 import de.froehlichmedia.adaptkey.settings.Tier3ModelActivity
+import de.froehlichmedia.adaptkey.snippet.Snippet
+import de.froehlichmedia.adaptkey.snippet.SnippetStore
 import de.froehlichmedia.adaptkey.suggestion.Acronym
 import de.froehlichmedia.adaptkey.suggestion.AmbiguousCasingPlacement
 import de.froehlichmedia.adaptkey.suggestion.BlacklistConfirmation
@@ -1111,6 +1113,9 @@ class AdaptKeyService : InputMethodService() {
     // (never the whole token - an ordinary dictionary/diacritic/split correction is never a touch-
     // resolution error) can be un-trained on undo. Null whenever the correction was not raw-coordinate-based.
     private var undoRawCorrection: OffsetModel.LearnedTap? = null
+    
+    /** D-677: the text last inserted for a shortcut in this field; see [isBehindInsertedSnippet]. */
+    private var insertedSnippet = ""
     
     // D-403/D-359: armed by performAutocorrectUndo() with the exact text just reverted to - the very next
     // finalizeAndCommit() call for a matching token bypasses every correction mechanism (diacritic
@@ -3253,6 +3258,7 @@ class AdaptKeyService : InputMethodService() {
         capsMode = capsModeFor(info)
         clearUndo()
         revertSuppressedWord = null
+        insertedSnippet = ""
         keyboardView?.shifted = false
         // D-491: a fresh field must not inherit the previous field's manual-press guard - the new field's
         // own initial position derivation (onStartInputView's armShiftForNextWord, then its debounced
@@ -3769,6 +3775,14 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
+     * D-677: whether the caret stands right behind an inserted text snippet. Its last word is not taken up again there, or the next space
+     * would correct and learn it. A letter typed right behind it does continue the word.
+     */
+    private fun isBehindInsertedSnippet(ic: InputConnection): Boolean {
+        return insertedSnippet.isNotEmpty() && ic.getTextBeforeCursor(insertedSnippet.length, 0)?.toString() == insertedSnippet
+    }
+    
+    /**
      * D-455: in a `reclaimOnCaretMoveSuppressed` field (Gemini), [scheduleReclaimAndChipRefresh] never
      * schedules the ordinary [reclaimWordAtCaretRunnable] - the composing-region reclaim (WordExtent-based,
      * mutates the document's own composing span) must stay suppressed there (D-351: the cursor-handle-drag
@@ -3855,7 +3869,9 @@ class AdaptKeyService : InputMethodService() {
                 // and killed every double-space pair (log-confirmed: 183 ms between the presses, the
                 // second fell through as ordinary).
                 lastSpaceWriteTime = 0L
-                reclaimSurroundingWord(ic, tap = null)
+                if (fromDoubleShift || !isBehindInsertedSnippet(ic)) {
+                    reclaimSurroundingWord(ic, tap = null)
+                }
             }
             if (composing.isEmpty()) {
                 return
@@ -8684,6 +8700,23 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
+     * D-677: the text snippet the word being typed stands for. Snippets are personal, so incognito fields do not read them; the fields
+     * without ordinary suggestions do not offer them either.
+     *
+     * @return the snippet whose shortcut is exactly the composing token, or null
+     */
+    private fun composingSnippet(): Snippet? {
+        if (composing.isEmpty() || incognitoEffective || isPasswordField || loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField) {
+            return null
+        }
+        // "5adr" is not the shortcut "adr": a leading digit is committed on its own.
+        if (tokenContextBefore.lastOrNull()?.isLetterOrDigit() == true) {
+            return null
+        }
+        return SnippetStore.find(this, composing.toString())
+    }
+    
+    /**
      * Finalises the composing token. First the retroactive token-repair rules are tried: a merge back
      * onto a preceding spurious letter-ambiguous space (A-06), then a split at a space-ambiguous tap or
      * a fully missed space (A-05). Failing those, the pending autocorrect and the capitalisation
@@ -8842,6 +8875,14 @@ class AdaptKeyService : InputMethodService() {
         // can never protect anything beyond this one next commit.
         val revertConfirmed = typed == revertSuppressedWord
         revertSuppressedWord = null
+        // D-677: what stands for a text snippet is kept as typed and not learned. The context ends here, so that the next word
+        // neither merges with the shortcut nor learns a pair with the word before it.
+        if (composingSnippet() != null) {
+            hyphenChain.clear()
+            previousWord = null
+            previousPreviousWord = null
+            return commitVerbatim(ic, delimiter, learn = false)
+        }
         // G-05 / D-263: a word-end Shift made this token's own casing explicit; commit it exactly as
         // composed, bypassing autocorrect, capitalisation (§6) and single-word correction — the user has
         // hand-finished it. This does NOT bypass A-05 split, though: a case lock only speaks to the FIRST
@@ -9852,9 +9893,11 @@ class AdaptKeyService : InputMethodService() {
         // intact. When allowConsumedDelimiter is true, fall back to verifying just undoCommitted alone,
         // and delete/commit without the delimiter (it was already removed by the first tap — re-adding
         // it would contradict the user's deliberate single-Backspace deletion).
+        // D-677: behind a text snippet there is no delimiter, so the first tap took the last character of the text itself.
+        val remaining = if (undoDelimiter.isEmpty()) undoCommitted.dropLast(1) else undoCommitted
         val delimiterConsumed = allowConsumedDelimiter && !tailPresent &&
-            undoDelimiter.isNotEmpty() &&
-            ic.getTextBeforeCursor(undoCommitted.length, 0)?.toString() == undoCommitted
+            remaining.isNotEmpty() &&
+            ic.getTextBeforeCursor(remaining.length, 0)?.toString() == remaining
         if (!tailPresent && !delimiterConsumed) {
             // The caret is not actually where the window assumes - moved away since it was armed (a tap
             // elsewhere), or the document changed unexpectedly underneath it. Reverting blindly here would
@@ -9862,7 +9905,7 @@ class AdaptKeyService : InputMethodService() {
             clearUndo()
             return false
         }
-        val deleteLen = if (delimiterConsumed) undoCommitted.length else undoCommitted.length + undoDelimiter.length
+        val deleteLen = if (delimiterConsumed) remaining.length else undoCommitted.length + undoDelimiter.length
         val commitText = if (delimiterConsumed) typed else typed + undoDelimiter
         // D-289: captured before anything below ever touches previousWord/previousPreviousWord - a B-03
         // compound-chip acceptance never advanced either field in the first place (see
@@ -10006,7 +10049,7 @@ class AdaptKeyService : InputMethodService() {
             if (!duringRepeat) {
                 scheduleComposingPreviewRefresh(text)
             }
-            val split = if (!duringRepeat && composingPreviewFor == text) composingPreview.split else null
+            val split = if (!duringRepeat && composingPreviewFor == text && composingSnippet() == null) composingPreview.split else null
             // D-242: the plain whole-word highlight (unlike the split preview just above, which needs an
             // exact text match - applying stale span ranges to a since-changed-length token risks a real
             // out-of-bounds/misplaced-span bug, not just a stale-looking display) now tolerates a
@@ -10500,6 +10543,10 @@ class AdaptKeyService : InputMethodService() {
         // above. Checked before the A-03 dictionary lookup so no store query runs for it at all.
         if ('_' in input) {
             clearSuggestions()
+            // D-677: except for the text snippet it may stand for.
+            if (composingSnippet() != null) {
+                showSuggestions()
+            }
             return
         }
         // A-03: pick the dictionary for the recent context; a confidently foreign context holds autocorrect
@@ -10656,8 +10703,10 @@ class AdaptKeyService : InputMethodService() {
         // D-352: also shown whenever autoSplitMode is explicitly CHIP_ONLY, independent of the global
         // autocorrect toggle - composingPreview.split is already null when autoSplitMode is OFF (see
         // composingPreviewRunnable's own needsSplit gate), so no separate OFF exclusion is needed here.
+        // D-677: a shortcut is committed as typed, so nothing may announce a correction of it.
+        val isSnippet = composingSnippet() != null
         val autocorrectSplitChip = if (
-            !duringRepeat &&
+            !duringRepeat && !isSnippet &&
             (!settings.autocorrectEnabled || settings.autoSplitMode == AutoSplitMode.CHIP_ONLY) &&
             composingPreviewFor == input
         ) {
@@ -10716,7 +10765,7 @@ class AdaptKeyService : InputMethodService() {
         // expensive search this investigation already deferred.
         // D-452 (temporary diagnostic): see ambiguousCasingMs's own note above.
         val pendingStartedAt = SystemClock.uptimeMillis()
-        val pending = if (duringRepeat) {
+        val pending = if (duringRepeat || isSnippet) {
             null
         } else {
             // D-111 / D-112: run the eventual committed form through the same §6 capitalisation
@@ -11669,7 +11718,9 @@ class AdaptKeyService : InputMethodService() {
         // real results (or an empty bar) once the deferred search completes (expensiveSuggestionPending is
         // cleared before the deferred refreshSuggestions re-enters, so this never shows alongside real
         // results, nor lingers after the search is done).
-        val withForeign = withEmojiChip(withSecondLanguage(withCompound))
+        // D-677: the text snippet comes first of all, as it is the only exact match the user has defined.
+        val snippetChip = composingSnippet()?.let { SuggestionController.DisplayItem(it.preview, SuggestionController.Kind.SNIPPET, "") }
+        val withForeign = listOfNotNull(snippetChip) + withEmojiChip(withSecondLanguage(withCompound))
         val withLoading = if (withForeign.isEmpty() && expensiveSuggestionPending) {
             listOf(SuggestionController.DisplayItem(text = "…", kind = SuggestionController.Kind.LOADING, word = ""))
         } else {
@@ -13088,6 +13139,34 @@ class AdaptKeyService : InputMethodService() {
                 armShiftForNextWord(ic)
             }
             
+            // D-677: replaces the shortcut with its text. Like a COMPOUND tap it can be taken back by Backspace, and nothing is learned.
+            // The context ends here, as the next word does not follow the word before the shortcut.
+            SuggestionController.Kind.SNIPPET -> {
+                val snippet = composingSnippet()
+                if (snippet != null) {
+                    val shortcut = composing.toString()
+                    // No space behind it: the text is finished as saved, and often a full stop or a new line follows.
+                    ic.commitText(snippet.expansion, 1)
+                    insertedSnippet = snippet.expansion
+                    clearComposing()
+                    previousWord = null
+                    previousPreviousWord = null
+                    notifySuggestionAccepted(snippet.preview)
+                    undoTyped = shortcut
+                    undoCommitted = snippet.expansion
+                    undoDelimiter = ""
+                    undoWasSplit = false
+                    undoWasCompound = true
+                    undoWasFusion = false
+                    undoLearnRecords = emptyList()
+                    undoRawCorrection = null
+                    maybeArmFeatureTip(FeatureTipId.SNIPPETS, getString(R.string.d677_tip_snippet_chip))
+                    showNextWordPredictions()
+                    pendingSuggestionSpace = false
+                    armShiftForNextWord(ic)
+                }
+            }
+            
             // D-404-followup: accepts one of ambiguousCasingChips()'s own dual-casing chips - item.word
             // already carries its own deliberately forced casing (see that function's own KDoc for why it
             // must never be re-run through capitalisation.capitalise(), which would derive a different
@@ -13849,6 +13928,9 @@ class AdaptKeyService : InputMethodService() {
         if (reclaimPossibleCacheEcho == selectionEchoSerial && reclaimPossibleCacheMutation == editorIpc.mutations) {
             return reclaimPossibleCacheValue
         }
+        if (isBehindInsertedSnippet(ic)) {
+            return false
+        }
         // Only the characters directly at the caret decide, so a one-character window suffices.
         val snapshot = readEditorSnapshot(ic, 1, 1, needOffset = false)
         val result = if (snapshot == null) {
@@ -14307,7 +14389,8 @@ class AdaptKeyService : InputMethodService() {
             SuggestionController.Kind.COMPOUND,
             SuggestionController.Kind.AMBIGUOUS_CASE,
             SuggestionController.Kind.SECOND_LANGUAGE,
-            SuggestionController.Kind.EMOJI_CHIP
+            SuggestionController.Kind.EMOJI_CHIP,
+            SuggestionController.Kind.SNIPPET
         )
         
         // D-401-followup: the text-window size lineBoundsFor()/adjacentLineStart() request

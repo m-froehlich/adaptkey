@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Új: az AdaptKey már korrektúrázni is tud. Koppints a részletekért.</string>
     <string name="d725_tip_typing">✨ Új: a mini-LLM segít a gépelésben. Koppints a részletekért.</string>
     <string name="d725_model_proofread">A korrektúrához az AdaptKeynek szüksége van a mini-LLM-re.</string>
+    <string name="d677_title">Szövegrészletek</string>
+    <string name="d677_manage">Szövegrészletek kezelése</string>
+    <string name="d677_summary">Írj be egy rövidítést, és koppints a javaslatra egy hosszabb szöveg, például a címed beszúrásához.</string>
+    <string name="d677_empty">Még nincs szövegrészlet.</string>
+    <string name="d677_no_match">Nincs találat.</string>
+    <string name="d677_add">Szövegrészlet hozzáadása</string>
+    <string name="d677_edit">Szövegrészlet szerkesztése</string>
+    <string name="d677_search">Keresés</string>
+    <string name="d677_shortcut">Rövidítés, pl. „adr”</string>
+    <string name="d677_expansion">Beszúrandó szöveg</string>
+    <string name="d677_shortcut_invalid">2–24 betű, számjegy vagy aláhúzás, betűvel kezdve</string>
+    <string name="d677_replace_title">„%1$s” már létezik. Lecseréled?</string>
+    <string name="d677_replace">Csere</string>
+    <string name="d677_tip_snippet_chip">✨ A rövidítésből a te szöveged lett. Visszavonáshoz nyomd meg kétszer gyorsan a Backspace-t.</string>
+    <string name="d89_f55_title">Szövegrészletek</string>
+    <string name="d89_f55_desc">Ments el hosszabb szövegeket egy rövidítéssel, például „adr” a címedhez. Amint beírod a rövidítést, a szöveg megjelenik a javaslatsávban; csak akkor kerül be, ha rákoppintasz.</string>
 </resources>
 

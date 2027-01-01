@@ -624,4 +624,20 @@
     <string name="d725_tip_proofread">✨ Novo: AdaptKey zdaj zna pregledati besedilo. Dotaknite se za več.</string>
     <string name="d725_tip_typing">✨ Novo: mini LLM pomaga pri tipkanju. Dotaknite se za več.</string>
     <string name="d725_model_proofread">Za pregled besedila AdaptKey potrebuje mini LLM.</string>
+    <string name="d677_title">Besedilni odlomki</string>
+    <string name="d677_manage">Upravljanje besedilnih odlomkov</string>
+    <string name="d677_summary">Vnesite okrajšavo in se dotaknite predloga, da vstavite daljše besedilo, na primer svoj naslov.</string>
+    <string name="d677_empty">Ni še besedilnih odlomkov.</string>
+    <string name="d677_no_match">Ni zadetkov.</string>
+    <string name="d677_add">Dodaj besedilni odlomek</string>
+    <string name="d677_edit">Uredi besedilni odlomek</string>
+    <string name="d677_search">Išči</string>
+    <string name="d677_shortcut">Okrajšava, npr. »adr«</string>
+    <string name="d677_expansion">Besedilo za vstavljanje</string>
+    <string name="d677_shortcut_invalid">Od 2 do 24 črk, števk ali podčrtajev, na začetku črka</string>
+    <string name="d677_replace_title">»%1$s« že obstaja. Želite zamenjati?</string>
+    <string name="d677_replace">Zamenjaj</string>
+    <string name="d677_tip_snippet_chip">✨ Okrajšava je postala vaše besedilo. Za razveljavitev dvakrat hitro pritisnite vračalko.</string>
+    <string name="d89_f55_title">Besedilni odlomki</string>
+    <string name="d89_f55_desc">Shranite daljša besedila pod okrajšavo, na primer »adr« za svoj naslov. Takoj ko vnesete okrajšavo, se besedilo prikaže v vrstici s predlogi; vstavi se šele, ko se ga dotaknete.</string>
 </resources>

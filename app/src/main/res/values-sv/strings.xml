@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Nytt: AdaptKey kan nu korrekturläsa. Tryck för mer.</string>
     <string name="d725_tip_typing">✨ Nytt: Mini-LLM hjälper dig att skriva. Tryck för mer.</string>
     <string name="d725_model_proofread">AdaptKey behöver Mini-LLM för korrekturläsning.</string>
+    <string name="d677_title">Textsnuttar</string>
+    <string name="d677_manage">Hantera textsnuttar</string>
+    <string name="d677_summary">Skriv en förkortning och tryck på förslaget för att infoga en längre text, till exempel din adress.</string>
+    <string name="d677_empty">Inga textsnuttar än.</string>
+    <string name="d677_no_match">Inga träffar.</string>
+    <string name="d677_add">Lägg till textsnutt</string>
+    <string name="d677_edit">Redigera textsnutt</string>
+    <string name="d677_search">Sök</string>
+    <string name="d677_shortcut">Förkortning, t.ex. ”adr”</string>
+    <string name="d677_expansion">Text som infogas</string>
+    <string name="d677_shortcut_invalid">2 till 24 bokstäver, siffror eller understreck, först en bokstav</string>
+    <string name="d677_replace_title">”%1$s” finns redan. Ersätta?</string>
+    <string name="d677_replace">Ersätt</string>
+    <string name="d677_tip_snippet_chip">✨ Förkortningen har blivit din text. Tryck snabbt två gånger på Backsteg för att ångra.</string>
+    <string name="d89_f55_title">Textsnuttar</string>
+    <string name="d89_f55_desc">Spara längre texter under en förkortning, till exempel ”adr” för din adress. Så snart du skriver förkortningen visas texten i förslagsraden; den infogas först när du trycker på den.</string>
 </resources>
 

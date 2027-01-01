@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Nauja: AdaptKey dabar gali tikrinti tekstą. Bakstelėkite, jei norite sužinoti daugiau.</string>
     <string name="d725_tip_typing">✨ Nauja: Mini-LLM padeda rašyti. Bakstelėkite, jei norite sužinoti daugiau.</string>
     <string name="d725_model_proofread">Teksto tikrinimui AdaptKey reikia Mini-LLM.</string>
+    <string name="d677_title">Teksto fragmentai</string>
+    <string name="d677_manage">Tvarkyti teksto fragmentus</string>
+    <string name="d677_summary">Įveskite santrumpą ir palieskite pasiūlymą, kad įterptumėte ilgesnį tekstą, pvz., savo adresą.</string>
+    <string name="d677_empty">Teksto fragmentų dar nėra.</string>
+    <string name="d677_no_match">Nieko nerasta.</string>
+    <string name="d677_add">Pridėti teksto fragmentą</string>
+    <string name="d677_edit">Redaguoti teksto fragmentą</string>
+    <string name="d677_search">Ieškoti</string>
+    <string name="d677_shortcut">Santrumpa, pvz., „adr“</string>
+    <string name="d677_expansion">Įterpiamas tekstas</string>
+    <string name="d677_shortcut_invalid">Nuo 2 iki 24 raidžių, skaitmenų ar pabraukimo brūkšnių, pradžioje raidė</string>
+    <string name="d677_replace_title">„%1$s“ jau yra. Pakeisti?</string>
+    <string name="d677_replace">Pakeisti</string>
+    <string name="d677_tip_snippet_chip">✨ Santrumpa virto jūsų tekstu. Norėdami atšaukti, greitai dukart paspauskite Backspace.</string>
+    <string name="d89_f55_title">Teksto fragmentai</string>
+    <string name="d89_f55_desc">Išsaugokite ilgesnius tekstus su santrumpa, pvz., „adr“ savo adresui. Vos įvedus santrumpą, tekstas pasirodo pasiūlymų juostoje; jis įterpiamas tik jį palietus.</string>
 </resources>
 

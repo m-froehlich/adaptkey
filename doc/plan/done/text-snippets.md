@@ -1,7 +1,8 @@
 # AdaptKey — Plan: Text Snippets (user-defined shortcut → expansion chips, D-677)
 
-**Status: OPEN — plan created 2026-12-22 (D-677), revised 2027-01-01 after a check against the
-code. Nothing implemented yet — awaiting the user's go.**
+**Status: DONE — plan created 2026-12-22 (D-677), revised 2027-01-01 after a check against the
+code, built in 1.6.69 and refined in 1.6.70 the same day (no space behind the text, whole text in
+the list). Confirmed on the phone and closed by the user 2027-01-01.**
 
 The revision moved the trigger from "after the delimiter" to "while the shortcut is being typed":
 the delimiter gate of the first version is never reached by a typed word (§1/1). Code is named by
@@ -68,7 +69,7 @@ The user's explicit calls are quoted in §2; everything else is the round's agre
    incognito-effective field mode (D-669 (Incognito Flag Compliance + Manual Incognito
    Toggle)) are exactly the two suppression gates this feature needs.
 7. **D-369 (Chip Space Does Not Grow)** enumerates the chip kinds its no-growth rule covers
-   (`doc/books/AdaptKey-Spec.md` §41) — the new Kind joins that enumeration.
+   (`doc/books/AdaptKey-Spec.md` §41) — the new Kind is the exception, it never adds a space.
 8. **Protection from autocorrect has a model**: D-225 (Reclaim-Backspace Design Implemented) commits a token containing `_` through
    `commitVerbatim( learn = false )` before any correction is computed.
 
@@ -127,13 +128,14 @@ the round's scope.
 
 ### 3.3 The tap (expansion commit)
 
-- `commitText(expansion + trailing space)` replaces the composing token. The snippet is looked up
-  again from the composing text at tap time; without a match the tap does nothing. The trailing
-  space comes from `suggestionTrailingSpace()`, i.e. D-369 (Chip Space Does Not Grow).
+- `commitText(expansion)` replaces the composing token. The snippet is looked up
+  again from the composing text at tap time; without a match the tap does nothing. **No
+  space follows** (user call 2027-01-01): the text is finished, unlike a word. Its last word is not
+  reclaimed either, or the next space would correct and learn it.
 - **Verbatim** (§2 call 3): no §6, no acronym restore, no casing transform. Multi-line expansions
   commit with their `\n`.
-- **Undo**: the tap arms the **A-07 undo window** in the COMPOUND shape: an immediate Backspace
-  brings the typed shortcut back, and it is not learned as a word.
+- **Undo**: the tap arms the **A-07 undo window** in the COMPOUND shape: Backspace, by default
+  pressed twice quickly (D-348 (Double-Tap Backspace Revert)), brings the typed shortcut back, and it is not learned as a word.
 - **Nothing is learned**, neither the shortcut nor the expansion's words. The word context
   (`previousWord`, `previousPreviousWord`) is cleared, so that the next word does not learn a pair
   with the word before the snippet.
@@ -207,7 +209,8 @@ the round's scope.
 
 - **One feature tip**: `FeatureTipId.SNIPPETS`, armed at the **first tap** on a snippet chip, chip
   string `d677_tip_snippet_chip`. Not at the first showing: an active tip takes over the whole bar
-  and would hide the very chip it explains. The tip names the undo by Backspace.
+  and would hide the very chip it explains. The tip names the undo: Backspace twice quickly, the default
+  of D-348 (Double-Tap Backspace Revert).
 - **One catalog entry** (D-661 (Feature Overview Categories)'s shape, "Typing & comfort"
   section): one more than at the time of the work (47 on 2027-01-01).
 - **All new strings** (editor screen ~10, settings entry 2, tip 1, catalog 2) go into **every
@@ -221,9 +224,8 @@ the round's scope.
 - **SnippetStore**: upsert / duplicate-fold replace / delete / validation; snapshot refresh.
 - **Service level**: the chip appears with the shortcut's last letter, survives a late mini-LLM
   answer and disappears with the next letter or a space; it also shows for a shortcut with `_`; the
-  tap commits the expansion with the trailing-space rule (and no space before hugging punctuation
-  or a hyphen); undo brings the shortcut back; nothing is learned, no word pair across the snippet
-  either; a shortcut commits uncorrected, unsplit and unlearned; suppression in password, login,
+  tap commits the expansion without a space, and what follows does not change its last word;
+  undo brings the shortcut back; nothing is learned, no word pair across the snippet either; a shortcut commits uncorrected, unsplit and unlearned; suppression in password, login,
   URL and incognito-effective fields; verbatim commit.
 - **Backup**: v4 round-trip with upsert semantics; a v3 file without the section imports
   clean; the v4 shape refusal on the older reader path (codec level).

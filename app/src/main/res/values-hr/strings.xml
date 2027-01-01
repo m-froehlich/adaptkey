@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Novo: AdaptKey sada može lektorirati tekst. Dodirni za više.</string>
     <string name="d725_tip_typing">✨ Novo: Mini-LLM pomaže pri tipkanju. Dodirni za više.</string>
     <string name="d725_model_proofread">Za lekturu AdaptKey treba Mini-LLM.</string>
+    <string name="d677_title">Tekstni isječci</string>
+    <string name="d677_manage">Upravljaj tekstnim isječcima</string>
+    <string name="d677_summary">Upišite kraticu i dodirnite prijedlog da umetnete dulji tekst, npr. svoju adresu.</string>
+    <string name="d677_empty">Još nema tekstnih isječaka.</string>
+    <string name="d677_no_match">Nema rezultata.</string>
+    <string name="d677_add">Dodaj tekstni isječak</string>
+    <string name="d677_edit">Uredi tekstni isječak</string>
+    <string name="d677_search">Pretraži</string>
+    <string name="d677_shortcut">Kratica, npr. „adr”</string>
+    <string name="d677_expansion">Tekst za umetanje</string>
+    <string name="d677_shortcut_invalid">2 do 24 slova, znamenke ili podvlake, na početku slovo</string>
+    <string name="d677_replace_title">„%1$s” već postoji. Zamijeniti?</string>
+    <string name="d677_replace">Zamijeni</string>
+    <string name="d677_tip_snippet_chip">✨ Kratica je zamijenjena vašim tekstom. Brzo dvaput pritisnite Backspace da to poništite.</string>
+    <string name="d89_f55_title">Tekstni isječci</string>
+    <string name="d89_f55_desc">Spremite dulje tekstove pod kraticom, npr. „adr” za svoju adresu. Čim upišete kraticu, tekst se pojavi u traci s prijedlozima; umeće se tek kad ga dodirnete.</string>
 </resources>
 

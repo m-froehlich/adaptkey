@@ -752,5 +752,22 @@
     <string name="d725_tip_proofread">✨ New: AdaptKey can proofread now. Tap for more.</string>
     <string name="d725_tip_typing">✨ New: the mini-LLM helps you type. Tap for more.</string>
     <string name="d725_model_proofread">AdaptKey needs the mini-LLM for proofreading.</string>
+    <!-- D-677: the text snippets: their editor, the tip and the entry in the feature overview. -->
+    <string name="d677_title">Text snippets</string>
+    <string name="d677_manage">Manage text snippets</string>
+    <string name="d677_summary">Type a short form and tap the chip to insert a longer text, such as your address.</string>
+    <string name="d677_empty">No text snippets yet.</string>
+    <string name="d677_no_match">No matches.</string>
+    <string name="d677_add">Add text snippet</string>
+    <string name="d677_edit">Edit text snippet</string>
+    <string name="d677_search">Search</string>
+    <string name="d677_shortcut">Short form, e.g. “adr”</string>
+    <string name="d677_expansion">Text to insert</string>
+    <string name="d677_shortcut_invalid">2 to 24 letters, digits or underscores, starting with a letter</string>
+    <string name="d677_replace_title">“%1$s” already exists. Replace it?</string>
+    <string name="d677_replace">Replace</string>
+    <string name="d677_tip_snippet_chip">✨ The short form has become your text. Press Backspace twice quickly to undo it.</string>
+    <string name="d89_f55_title">Text snippets</string>
+    <string name="d89_f55_desc">Save longer texts under a short form, such as “adr” for your address. As soon as you type the short form, the text appears in the suggestion bar; it is only inserted when you tap it.</string>
 </resources>
 

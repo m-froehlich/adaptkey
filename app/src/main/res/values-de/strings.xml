@@ -696,5 +696,21 @@
     <string name="d725_tip_proofread">✨ Neu: AdaptKey kann jetzt Korrektur lesen. Tippen für mehr.</string>
     <string name="d725_tip_typing">✨ Neu: Das Mini-LLM hilft beim Tippen. Tippen für mehr.</string>
     <string name="d725_model_proofread">Zum Korrekturlesen braucht AdaptKey das Mini-LLM.</string>
+    <string name="d677_title">Textbausteine</string>
+    <string name="d677_manage">Textbausteine verwalten</string>
+    <string name="d677_summary">Tippe ein Kürzel und dann auf den Chip, um einen längeren Text einzufügen, zum Beispiel deine Adresse.</string>
+    <string name="d677_empty">Noch keine Textbausteine.</string>
+    <string name="d677_no_match">Keine Treffer.</string>
+    <string name="d677_add">Textbaustein hinzufügen</string>
+    <string name="d677_edit">Textbaustein bearbeiten</string>
+    <string name="d677_search">Suchen</string>
+    <string name="d677_shortcut">Kürzel, z. B. „adr“</string>
+    <string name="d677_expansion">Einzufügender Text</string>
+    <string name="d677_shortcut_invalid">2 bis 24 Buchstaben, Ziffern oder Unterstriche, am Anfang ein Buchstabe</string>
+    <string name="d677_replace_title">„%1$s“ gibt es schon. Ersetzen?</string>
+    <string name="d677_replace">Ersetzen</string>
+    <string name="d677_tip_snippet_chip">✨ Aus dem Kürzel ist dein Text geworden. Drücke zweimal schnell die Rücktaste, um es rückgängig zu machen.</string>
+    <string name="d89_f55_title">Textbausteine</string>
+    <string name="d89_f55_desc">Speichere längere Texte unter einem Kürzel, zum Beispiel „adr“ für deine Adresse. Sobald du das Kürzel tippst, erscheint der Text in der Vorschlagsleiste; eingefügt wird er erst, wenn du ihn antippst.</string>
 </resources>
 

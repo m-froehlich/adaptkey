@@ -811,6 +811,10 @@ its note lives under Older Rounds). Never read this section in full - locate per
   Tests: `NumericFieldRoboTest` with real `EditText` fields. No plan, Spec L-07.
 - **D-721 [Singular Beside Plural] - DONE (1.6.64), closed by the user 2026-12-31:** `CasusEngine.Choice.keepsWord` keeps a typed noun's other
   number behind the right form, thresholds `MIN_NUMBER_LEAD` and `MIN_LEARNED_NUMBER_LEAD`. Full record in History §742.
+- **D-677 [Text Snippets] - DONE (1.6.70), confirmed on the phone and closed by the user 2027-01-01:** package `snippet`: `Snippet` holds the rules, `SnippetStore` a file of its own;
+  editor `SnippetsActivity`. `AdaptKeyService.composingSnippet()` decides about chip (`Kind.SNIPPET`), tap and the protection from correction. Backup
+  format 4, tip `SNIPPETS`, catalog entry f55. Tests: `SnippetTest`, `SnippetStoreRoboTest`, `SnippetsActivityRoboTest`, `SnippetServiceRoboTest`,
+  `BackupExporterImporterRoboTest`. Plan `text-snippets.md`, History §747.
 - **D-725 [Mini-LLM Promotion] - DONE (1.6.68), accepted by the user 2027-01-01:** `LlmPromotion` decides and remembers the end, `LlmAbilities` says what
   a language gains, `ProofreadLanguages` took the file check out of the service; card in `TryItOutView`, tip `LLM_PROMOTION` in `GestureTipQueue`.
   Tests: `LlmPromotionRoboTest`, `LlmPromotionServiceRoboTest`, `TryItOutViewRoboTest`, `GestureTipQueueTest`. Plan `llm-promotion.md`, History §746.

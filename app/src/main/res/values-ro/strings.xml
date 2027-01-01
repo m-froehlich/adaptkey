@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Nou: AdaptKey poate acum să corecteze texte. Atinge pentru detalii.</string>
     <string name="d725_tip_typing">✨ Nou: Mini-LLM te ajută la scris. Atinge pentru detalii.</string>
     <string name="d725_model_proofread">Pentru corectură, AdaptKey are nevoie de Mini-LLM.</string>
+    <string name="d677_title">Fragmente de text</string>
+    <string name="d677_manage">Gestionează fragmentele de text</string>
+    <string name="d677_summary">Scrie o prescurtare și atinge sugestia pentru a insera un text mai lung, de exemplu adresa ta.</string>
+    <string name="d677_empty">Încă nu există fragmente de text.</string>
+    <string name="d677_no_match">Niciun rezultat.</string>
+    <string name="d677_add">Adaugă un fragment de text</string>
+    <string name="d677_edit">Editează fragmentul de text</string>
+    <string name="d677_search">Caută</string>
+    <string name="d677_shortcut">Prescurtare, de ex. „adr”</string>
+    <string name="d677_expansion">Textul de inserat</string>
+    <string name="d677_shortcut_invalid">Între 2 și 24 de litere, cifre sau liniuțe de subliniere, începând cu o literă</string>
+    <string name="d677_replace_title">„%1$s” există deja. Înlocuiești?</string>
+    <string name="d677_replace">Înlocuiește</string>
+    <string name="d677_tip_snippet_chip">✨ Prescurtarea a devenit textul tău. Apasă rapid de două ori Backspace pentru a anula.</string>
+    <string name="d89_f55_title">Fragmente de text</string>
+    <string name="d89_f55_desc">Salvează texte mai lungi sub o prescurtare, de exemplu „adr” pentru adresa ta. De îndată ce o scrii, textul apare în bara de sugestii; este inserat doar când îl atingi.</string>
 </resources>
 

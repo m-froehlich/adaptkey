@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Nyt: AdaptKey kan nu læse korrektur. Tryk for mere.</string>
     <string name="d725_tip_typing">✨ Nyt: Mini-LLM hjælper dig med at skrive. Tryk for mere.</string>
     <string name="d725_model_proofread">AdaptKey skal bruge Mini-LLM til korrekturlæsning.</string>
+    <string name="d677_title">Tekststykker</string>
+    <string name="d677_manage">Administrer tekststykker</string>
+    <string name="d677_summary">Skriv en forkortelse, og tryk på forslaget for at indsætte en længere tekst, f.eks. din adresse.</string>
+    <string name="d677_empty">Ingen tekststykker endnu.</string>
+    <string name="d677_no_match">Ingen resultater.</string>
+    <string name="d677_add">Tilføj tekststykke</string>
+    <string name="d677_edit">Rediger tekststykke</string>
+    <string name="d677_search">Søg</string>
+    <string name="d677_shortcut">Forkortelse, f.eks. “adr”</string>
+    <string name="d677_expansion">Tekst, der indsættes</string>
+    <string name="d677_shortcut_invalid">2 til 24 bogstaver, tal eller understregninger, først et bogstav</string>
+    <string name="d677_replace_title">“%1$s” findes allerede. Erstat?</string>
+    <string name="d677_replace">Erstat</string>
+    <string name="d677_tip_snippet_chip">✨ Forkortelsen er blevet til din tekst. Tryk hurtigt to gange på Tilbage for at fortryde.</string>
+    <string name="d89_f55_title">Tekststykker</string>
+    <string name="d89_f55_desc">Gem længere tekster under en forkortelse, f.eks. “adr” for din adresse. Så snart du skriver forkortelsen, vises teksten i forslagslinjen; den indsættes først, når du trykker på den.</string>
 </resources>
 

@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Bago: kaya na ng AdaptKey na magwasto ng teksto. I-tap para sa higit pa.</string>
     <string name="d725_tip_typing">✨ Bago: tinutulungan ka ng mini-LLM sa pagta-type. I-tap para sa higit pa.</string>
     <string name="d725_model_proofread">Kailangan ng AdaptKey ang mini-LLM para sa pagwawasto ng teksto.</string>
+    <string name="d677_title">Mga text snippet</string>
+    <string name="d677_manage">Pamahalaan ang mga text snippet</string>
+    <string name="d677_summary">Mag-type ng pinaikling anyo at tapikin ang mungkahi para ilagay ang mas mahabang text, gaya ng address mo.</string>
+    <string name="d677_empty">Wala pang text snippet.</string>
+    <string name="d677_no_match">Walang tugma.</string>
+    <string name="d677_add">Magdagdag ng text snippet</string>
+    <string name="d677_edit">I-edit ang text snippet</string>
+    <string name="d677_search">Maghanap</string>
+    <string name="d677_shortcut">Pinaikling anyo, hal. “adr”</string>
+    <string name="d677_expansion">Text na ilalagay</string>
+    <string name="d677_shortcut_invalid">2 hanggang 24 na letra, numero o underscore, nagsisimula sa letra</string>
+    <string name="d677_replace_title">Mayroon nang “%1$s”. Palitan?</string>
+    <string name="d677_replace">Palitan</string>
+    <string name="d677_tip_snippet_chip">✨ Naging text mo ang pinaikling anyo. Pindutin nang dalawang beses nang mabilis ang Backspace para i-undo ito.</string>
+    <string name="d89_f55_title">Mga text snippet</string>
+    <string name="d89_f55_desc">I-save ang mahahabang text sa ilalim ng pinaikling anyo, gaya ng “adr” para sa address mo. Pagka-type mo nito, lalabas ang text sa suggestion bar; ilalagay lang ito kapag tinapik mo.</string>
 </resources>
 

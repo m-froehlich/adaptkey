@@ -10,6 +10,7 @@ import de.froehlichmedia.adaptkey.dictionary.PendingBlacklistEntry
 import de.froehlichmedia.adaptkey.dictionary.TrigramEntry
 import de.froehlichmedia.adaptkey.dictionary.WordEntry
 import de.froehlichmedia.adaptkey.language.Language
+import de.froehlichmedia.adaptkey.snippet.Snippet
 
 /**
  * D-278: the full export/import bundle (§21) - everything AdaptKey has personally learned or the user has
@@ -31,6 +32,7 @@ import de.froehlichmedia.adaptkey.language.Language
  *           screen's own display order - deliberately excludes the diagnostics-logging toggle and the
  *           one-time K-01 calibration-offer flag (D-304)
  * @property credentials every learned username/email entry ([de.froehlichmedia.adaptkey.credential.CredentialStore])
+ * @property snippets the text snippets (D-677)
  * @property languages per-language personal data, keyed by the language it belongs to
  */
 data class BackupBundle(
@@ -39,6 +41,7 @@ data class BackupBundle(
     val exportedAtEpochMillis: Long,
     val settings: Map<String, Any>,
     val credentials: List<CredentialEntry>,
+    val snippets: List<Snippet> = emptyList(),
     val languages: Map<Language, LanguageSection>
 ) {
     
@@ -53,9 +56,10 @@ data class BackupBundle(
          * v3 (D-606): each language section additionally carries its casing-scoped blacklist
          * (`casingBlacklist`, the exact rejected surfaces) - an older build rejects a v3 file the same
          * clean way, while this build still reads v1/v2 (the missing section decodes as empty, the
-         * established optional-shape pattern the v1 blacklist strings already follow).
+         * established optional-shape pattern the v1 blacklist strings already follow). v4 (D-677): the text
+         * snippets; older files simply have none.
          */
-        const val CURRENT_FORMAT_VERSION = 3
+        const val CURRENT_FORMAT_VERSION = 4
     }
 }
 
@@ -72,7 +76,7 @@ data class BackupBundle(
  * @property pendingBlacklist every still-pending provisional-blacklist mark (G-04/W-01)
  * @property casingBlacklist every D-606 casing-scoped rejection of this language (the exact surfaces the
  *           "Groß gelernt: X" chip's drag-down vetoed) - optional in the decode path so a v1/v2 file's
- *           missing section reads as empty; v3 (this build) always writes it
+ *           missing section reads as empty; written since v3
  */
 data class LanguageSection(
     val learnedWords: List<WordEntry>,

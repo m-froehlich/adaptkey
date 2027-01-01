@@ -3539,7 +3539,7 @@ user request).
 
 ### Y-01 - Export / Import (D-278)
 A dedicated Settings screen exports every genuinely personal piece of state - every configurable parameter
-(§20), the saved username/email store (§12/P-02), and each installed language's own learned-word overlay
+(§20), the saved username/email store (§12/P-02), the text snippets (§61), and each installed language's own learned-word overlay
 (W-01), learned bigrams/trigrams (S-07), user-added blacklist entries (A-04), and still-pending provisional-
 blacklist marks (G-04/W-01) - into a single JSON file, and imports one back in. Deliberately excludes the
 bundled dictionary/bigram data and bundled/pre-1996-spelling blacklist entries (A-04): those already ship
@@ -3554,6 +3554,9 @@ an already-pending word look freshly marked, which would delay G-04's expiry win
 parameter (§20) is the one exception where "import" and "overwrite" are the same operation, since a single-
 valued preference has no meaningful separate merge behaviour - the imported value simply wins, exactly as if
 the user had changed it themselves in Settings.
+
+Text snippets (D-677) are the other exception: an imported snippet replaces the one with the same shortcut, all others stay. The file format is
+version 4 since then; files of versions 1 to 3 simply have none.
 
 A language section only ever exists in an *exported* file for a language the exporting device actually had
 installed at export time. On *import*, that section is only applied if the *importing* device currently has
@@ -4301,6 +4304,8 @@ what already follows:
   space in between them.
 - **A hyphen (B-01)** - reclaiming a segment of an already-typed hyphen-compound (e.g. fixing a typo in
   `"Rhein"` within `"Rhein-Main-Gebiet"`) must not grow a space into the middle of the compound.
+
+Text snippets (§61) never get a space.
 
 A closing quote is deliberately excluded, consistent with D-370's own resolution (open/close-quote
 disambiguation was judged not worth the added complexity there) - not reopened here.
@@ -5227,6 +5232,26 @@ What counts is the width the keyboard can use, not whether the device is a table
 - **Touch zones** are learned per form. What was learned upright counts for the full width, what was learned in landscape before is dropped. The
   seeds are counted from the edge of the letters and leave the block out, so the letters have the same zones on either side.
 - **No full-screen mode:** Android's own text field above the keyboard, which hid the app in landscape, no longer appears.
+
+---
+
+## 61. Text Snippets (D-677) [Text Snippets]
+
+The user saves a longer text under a shortcut, such as "adr" for an address, under "Personal data" > "Text snippets". Snippets apply to all
+languages, are never cleaned up, and travel with a backup (§21).
+
+- **Shortcut:** 2 to 24 letters, digits or underscores, starting with a letter; case does not matter. One text per shortcut, up to 500 characters,
+  several lines allowed. Saving over another snippet asks first.
+- **Chip:** while the word being typed is exactly a shortcut, a chip with the first line of the text stands in front of all suggestions. It is gone
+  with the next letter, a space or any punctuation. Nothing is ever inserted without the tap.
+- **Tap:** replaces the word with the text exactly as saved. No space is added, as a full stop or a new line often follows, and the last
+  word of the text is not taken up again: a space behind it neither corrects nor learns it. Backspace takes it back like an autocorrection (A-07),
+  which by default means pressing it twice quickly. Neither the shortcut nor the words of the text are learned, and the next word forms no pair with
+  the word before the snippet.
+- **The shortcut itself** is kept as typed: no correction, split or merge, no automatic capital, no learning. This holds without the tap as well.
+- **Not available** in password, login and web address fields, while an email address is typed, and in incognito fields, where the shortcut is an
+  ordinary word.
+- The first tap brings a tip that explains how to take it back.
 
 ---
 

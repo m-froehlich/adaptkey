@@ -641,6 +641,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                 "c05_blacklist" to "✗",
                 "d177_learned_words" to "🎓", // v3: was ✒ - the user's own "Akademiker-Hut" request
                 "d142_credentials" to "⚿",
+                "d677_snippets" to "✎",
                 "d278_backup" to GlyphIconDrawable.DRUM,
                 "d_diag_log" to "☰",
                 "d89_feature_overview" to "ℹ",

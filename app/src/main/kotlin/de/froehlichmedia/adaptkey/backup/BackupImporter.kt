@@ -12,6 +12,7 @@ import de.froehlichmedia.adaptkey.dictionary.SqliteDictionaryStore
 import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.settings.SettingsChangeHistory
 import de.froehlichmedia.adaptkey.settings.SettingsStore
+import de.froehlichmedia.adaptkey.snippet.SnippetStore
 
 /**
  * D-278: applies a decoded [BackupBundle] to this device (§21), the Android-facing counterpart to the pure
@@ -54,6 +55,7 @@ object BackupImporter {
         // values, so the history starts clean instead.
         SettingsChangeHistory.clear()
         CredentialStore.restoreAll(context, bundle.credentials)
+        SnippetStore.restoreAll(context, bundle.snippets)
         val installed = DictionaryLoader.activeLanguages(context).toSet()
         val imported = ArrayList<Language>()
         val skipped = ArrayList<Language>()

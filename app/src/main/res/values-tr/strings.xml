@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Yeni: AdaptKey artık metin düzeltebiliyor. Daha fazlası için dokunun.</string>
     <string name="d725_tip_typing">✨ Yeni: Mini-LLM yazmanıza yardımcı olur. Daha fazlası için dokunun.</string>
     <string name="d725_model_proofread">AdaptKey, metin düzeltme için Mini-LLM’ye ihtiyaç duyar.</string>
+    <string name="d677_title">Metin parçaları</string>
+    <string name="d677_manage">Metin parçalarını yönet</string>
+    <string name="d677_summary">Adresiniz gibi daha uzun bir metin eklemek için bir kısaltma yazıp öneriye dokunun.</string>
+    <string name="d677_empty">Henüz metin parçası yok.</string>
+    <string name="d677_no_match">Eşleşme yok.</string>
+    <string name="d677_add">Metin parçası ekle</string>
+    <string name="d677_edit">Metin parçasını düzenle</string>
+    <string name="d677_search">Ara</string>
+    <string name="d677_shortcut">Kısaltma, ör. “adr”</string>
+    <string name="d677_expansion">Eklenecek metin</string>
+    <string name="d677_shortcut_invalid">2 ila 24 harf, rakam veya alt çizgi; harfle başlamalı</string>
+    <string name="d677_replace_title">“%1$s” zaten var. Değiştirilsin mi?</string>
+    <string name="d677_replace">Değiştir</string>
+    <string name="d677_tip_snippet_chip">✨ Kısaltma, metninize dönüştü. Geri almak için Geri Sil tuşuna hızlıca iki kez basın.</string>
+    <string name="d89_f55_title">Metin parçaları</string>
+    <string name="d89_f55_desc">Uzun metinleri bir kısaltmayla kaydedin, örneğin adresiniz için “adr”. Kısaltmayı yazar yazmaz metin öneri çubuğunda görünür; yalnızca dokunduğunuzda eklenir.</string>
 </resources>
 

@@ -37261,3 +37261,23 @@ unwichtig, und man erfährt sie früh genug.
 Usbekisch haben nichts vom Mini-LLM, dort wirbt AdaptKey nicht dafür.
 
 **Geprüft:** Bedingung, Kartentext je Sprache, Vorrang von Einrichtung und Assistent, Tipp und Tap im echten Service.
+
+## §747 - D-677: Textbausteine (1.6.69, 1.6.70)
+
+**Anlass:** Lücke aus der Gap-Analyse vom 2026-12-21: längere Texte wie die Adresse über ein Kürzel einfügen.
+
+**Plan vor der Umsetzung korrigiert:** Der Chip sollte nach dem Leerzeichen kommen, an der Stelle, die auch Uhrzeiten und Rechnungen bedient. Dort kommt
+ein getipptes Wort aber nie vorbei, und die Autokorrektur hätte das Kürzel vorher ersetzen können. Der Chip steht nun da, solange das Wort genau das
+Kürzel ist, und das Kürzel wird weder korrigiert noch gelernt.
+
+**Entscheidungen des Nutzers (2027-01-01):** Nur als Chip, nie automatisch. Sein Vorschlag, den Chip erst nach 500 ms zu zeigen, damit er beim Tippen von
+"Adresse" nicht kurz bei "adr" aufblitzt, wurde verworfen: Er hätte die Vorschläge genau dann verschoben, wenn man einen davon antippen will.
+
+**Gefunden:** Rückgängig machen braucht in der Voreinstellung zweimal Backspace (D-348), deshalb sagt es der Tipp so. Ein offenes Bindestrich-Wort endet
+mit dem Kürzel, sonst hätte das nächste Wort es zu einem erfundenen Kompositum geschlossen.
+
+**Geprüft:** Regeln, Speicher, Editor, Backup, Chip, Tap, Rückgängig, Schutz des Kürzels und gesperrte Felder im echten Service.
+
+**Rückmeldung vom Handy (2027-01-01), 1.6.70:** Die Chips funktionieren einwandfrei. Das Leerzeichen hinter dem Text störte und ist weg: Ein Baustein ist
+fertiger Text, kein Wort. Ohne Leerzeichen hätte die Tastatur das letzte Wort wieder aufgenommen und beim nächsten Leerzeichen korrigiert und gelernt,
+das verhindert `isBehindInsertedSnippet`. Die Liste der Textbausteine zeigt nun den ganzen Text in einer Zeile, mit "↵" für Zeilenumbrüche. Vom Nutzer am selben Tag bestätigt.

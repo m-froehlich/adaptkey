@@ -210,7 +210,11 @@ class SuggestionController(private val config: SuggestionConfig) {
         
         /** D-682: the emoji of the word at the caret, see [EmojiChipPlacement]. Inserted by the service, never ranked; a tap replaces an
          * unfinished word and puts the emoji behind a finished one. */
-        EMOJI_CHIP
+        EMOJI_CHIP,
+        
+        /** D-677: the text snippet whose shortcut is exactly the word being typed. Inserted by the service in front of everything, never
+         * ranked; a tap replaces the word with the text and learns nothing. [DisplayItem.word] stays empty, because taps are logged. */
+        SNIPPET
     }
     
     /**

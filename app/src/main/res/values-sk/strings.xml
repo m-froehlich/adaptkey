@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Nové: AdaptKey už vie robiť korektúru textu. Klepnite pre viac informácií.</string>
     <string name="d725_tip_typing">✨ Nové: Mini-LLM pomáha pri písaní. Klepnite pre viac informácií.</string>
     <string name="d725_model_proofread">Na korektúru potrebuje AdaptKey Mini-LLM.</string>
+    <string name="d677_title">Textové skratky</string>
+    <string name="d677_manage">Spravovať textové skratky</string>
+    <string name="d677_summary">Napíšte skratku a ťuknutím na návrh vložte dlhší text, napríklad svoju adresu.</string>
+    <string name="d677_empty">Zatiaľ žiadne textové skratky.</string>
+    <string name="d677_no_match">Nič sa nenašlo.</string>
+    <string name="d677_add">Pridať textovú skratku</string>
+    <string name="d677_edit">Upraviť textovú skratku</string>
+    <string name="d677_search">Hľadať</string>
+    <string name="d677_shortcut">Skratka, napr. „adr“</string>
+    <string name="d677_expansion">Vkladaný text</string>
+    <string name="d677_shortcut_invalid">2 až 24 písmen, číslic alebo podčiarkovníkov, na začiatku písmeno</string>
+    <string name="d677_replace_title">„%1$s“ už existuje. Nahradiť?</string>
+    <string name="d677_replace">Nahradiť</string>
+    <string name="d677_tip_snippet_chip">✨ Zo skratky sa stal váš text. Ak to chcete vrátiť, rýchlo dvakrát stlačte Backspace.</string>
+    <string name="d89_f55_title">Textové skratky</string>
+    <string name="d89_f55_desc">Uložte si dlhšie texty pod skratkou, napríklad „adr“ pre svoju adresu. Len čo skratku napíšete, text sa objaví na lište návrhov; vloží sa, až keď naň ťuknete.</string>
 </resources>
 

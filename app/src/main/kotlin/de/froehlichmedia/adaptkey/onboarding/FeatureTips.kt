@@ -68,6 +68,9 @@ enum class FeatureTipId {
     /** D-682: the first emoji offered for a typed word. Armed when it is shown, like [SECOND_LANGUAGE]. */
     EMOJI_CHIP,
     
+    /** D-677: the first text snippet inserted. Armed at the tap, as the tip would otherwise hide the very chip it explains. */
+    SNIPPETS,
+    
     /**
      * D-632: the first swipe-opened period/comma alt popup - the instant-popup gesture itself is the
      * trigger (both of the view's swipe-open sites report it, the mid-stroke open and the fast-flick

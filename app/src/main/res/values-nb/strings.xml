@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Nytt: AdaptKey kan nå lese korrektur. Trykk for mer.</string>
     <string name="d725_tip_typing">✨ Nytt: Mini-LLM hjelper deg å skrive. Trykk for mer.</string>
     <string name="d725_model_proofread">AdaptKey trenger Mini-LLM til korrekturlesing.</string>
+    <string name="d677_title">Tekstbiter</string>
+    <string name="d677_manage">Administrer tekstbiter</string>
+    <string name="d677_summary">Skriv en forkortelse og trykk på forslaget for å sette inn en lengre tekst, for eksempel adressen din.</string>
+    <string name="d677_empty">Ingen tekstbiter ennå.</string>
+    <string name="d677_no_match">Ingen treff.</string>
+    <string name="d677_add">Legg til tekstbit</string>
+    <string name="d677_edit">Rediger tekstbit</string>
+    <string name="d677_search">Søk</string>
+    <string name="d677_shortcut">Forkortelse, f.eks. «adr»</string>
+    <string name="d677_expansion">Tekst som settes inn</string>
+    <string name="d677_shortcut_invalid">2 til 24 bokstaver, sifre eller understreker, først en bokstav</string>
+    <string name="d677_replace_title">«%1$s» finnes allerede. Erstatte?</string>
+    <string name="d677_replace">Erstatt</string>
+    <string name="d677_tip_snippet_chip">✨ Forkortelsen er blitt til teksten din. Trykk raskt to ganger på Tilbake for å angre.</string>
+    <string name="d89_f55_title">Tekstbiter</string>
+    <string name="d89_f55_desc">Lagre lengre tekster under en forkortelse, for eksempel «adr» for adressen din. Så snart du skriver forkortelsen, vises teksten i forslagslinjen; den settes først inn når du trykker på den.</string>
 </resources>
 

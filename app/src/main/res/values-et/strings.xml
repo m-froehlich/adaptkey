@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Uus: AdaptKey oskab nüüd korrektuuri lugeda. Lisateabe saamiseks puuduta.</string>
     <string name="d725_tip_typing">✨ Uus: Mini-LLM aitab kirjutada. Lisateabe saamiseks puuduta.</string>
     <string name="d725_model_proofread">Korrektuuri jaoks vajab AdaptKey Mini-LLM-i.</string>
+    <string name="d677_title">Tekstijupid</string>
+    <string name="d677_manage">Halda tekstijuppe</string>
+    <string name="d677_summary">Kirjuta lühend ja puuduta soovitust, et lisada pikem tekst, näiteks oma aadress.</string>
+    <string name="d677_empty">Tekstijuppe veel pole.</string>
+    <string name="d677_no_match">Vasteid pole.</string>
+    <string name="d677_add">Lisa tekstijupp</string>
+    <string name="d677_edit">Muuda tekstijuppi</string>
+    <string name="d677_search">Otsi</string>
+    <string name="d677_shortcut">Lühend, nt „adr“</string>
+    <string name="d677_expansion">Lisatav tekst</string>
+    <string name="d677_shortcut_invalid">2 kuni 24 tähte, numbrit või allkriipsu, alguses täht</string>
+    <string name="d677_replace_title">„%1$s“ on juba olemas. Kas asendada?</string>
+    <string name="d677_replace">Asenda</string>
+    <string name="d677_tip_snippet_chip">✨ Lühendist sai sinu tekst. Tagasivõtmiseks vajuta kiiresti kaks korda Tagasilüket.</string>
+    <string name="d89_f55_title">Tekstijupid</string>
+    <string name="d89_f55_desc">Salvesta pikemad tekstid lühendi alla, näiteks „adr“ oma aadressi jaoks. Kohe, kui lühendi kirjutad, ilmub tekst soovituste ribale; see lisatakse alles siis, kui seda puudutad.</string>
 </resources>
 

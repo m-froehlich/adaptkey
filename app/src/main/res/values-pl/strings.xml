@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Nowość: AdaptKey potrafi teraz robić korektę tekstu. Dotknij, aby dowiedzieć się więcej.</string>
     <string name="d725_tip_typing">✨ Nowość: Mini-LLM pomaga w pisaniu. Dotknij, aby dowiedzieć się więcej.</string>
     <string name="d725_model_proofread">Do korekty AdaptKey potrzebuje Mini-LLM.</string>
+    <string name="d677_title">Fragmenty tekstu</string>
+    <string name="d677_manage">Zarządzaj fragmentami tekstu</string>
+    <string name="d677_summary">Wpisz skrót i dotknij podpowiedzi, aby wstawić dłuższy tekst, na przykład swój adres.</string>
+    <string name="d677_empty">Brak fragmentów tekstu.</string>
+    <string name="d677_no_match">Brak wyników.</string>
+    <string name="d677_add">Dodaj fragment tekstu</string>
+    <string name="d677_edit">Edytuj fragment tekstu</string>
+    <string name="d677_search">Szukaj</string>
+    <string name="d677_shortcut">Skrót, np. „adr”</string>
+    <string name="d677_expansion">Wstawiany tekst</string>
+    <string name="d677_shortcut_invalid">Od 2 do 24 liter, cyfr lub podkreśleń, na początku litera</string>
+    <string name="d677_replace_title">„%1$s” już istnieje. Zastąpić?</string>
+    <string name="d677_replace">Zastąp</string>
+    <string name="d677_tip_snippet_chip">✨ Skrót zmienił się w Twój tekst. Aby to cofnąć, szybko naciśnij dwa razy Backspace.</string>
+    <string name="d89_f55_title">Fragmenty tekstu</string>
+    <string name="d89_f55_desc">Zapisuj dłuższe teksty pod skrótem, na przykład „adr” dla swojego adresu. Gdy tylko wpiszesz skrót, tekst pojawi się na pasku podpowiedzi; zostanie wstawiony dopiero po dotknięciu.</string>
 </resources>
 

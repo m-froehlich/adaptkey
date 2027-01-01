@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Jaunums: AdaptKey tagad var pārbaudīt tekstu. Pieskaries, lai uzzinātu vairāk.</string>
     <string name="d725_tip_typing">✨ Jaunums: Mini-LLM palīdz rakstīt. Pieskaries, lai uzzinātu vairāk.</string>
     <string name="d725_model_proofread">Teksta pārbaudei AdaptKey ir nepieciešams Mini-LLM.</string>
+    <string name="d677_title">Teksta fragmenti</string>
+    <string name="d677_manage">Pārvaldīt teksta fragmentus</string>
+    <string name="d677_summary">Ierakstiet saīsinājumu un pieskarieties ieteikumam, lai ievietotu garāku tekstu, piemēram, savu adresi.</string>
+    <string name="d677_empty">Vēl nav teksta fragmentu.</string>
+    <string name="d677_no_match">Nekas nav atrasts.</string>
+    <string name="d677_add">Pievienot teksta fragmentu</string>
+    <string name="d677_edit">Rediģēt teksta fragmentu</string>
+    <string name="d677_search">Meklēt</string>
+    <string name="d677_shortcut">Saīsinājums, piem., “adr”</string>
+    <string name="d677_expansion">Ievietojamais teksts</string>
+    <string name="d677_shortcut_invalid">2 līdz 24 burti, cipari vai pasvītras, sākumā burts</string>
+    <string name="d677_replace_title">“%1$s” jau pastāv. Vai aizstāt?</string>
+    <string name="d677_replace">Aizstāt</string>
+    <string name="d677_tip_snippet_chip">✨ Saīsinājums kļuva par jūsu tekstu. Lai to atsauktu, ātri divreiz nospiediet Atpakaļdzēsi.</string>
+    <string name="d89_f55_title">Teksta fragmenti</string>
+    <string name="d89_f55_desc">Saglabājiet garākus tekstus ar saīsinājumu, piemēram, “adr” savai adresei. Tiklīdz ierakstāt saīsinājumu, teksts parādās ieteikumu joslā; tas tiek ievietots tikai tad, kad tam pieskaraties.</string>
 </resources>
 

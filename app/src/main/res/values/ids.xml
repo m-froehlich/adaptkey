@@ -4,4 +4,6 @@
     <item name="wizard_step" type="id" />
     <item name="wizard_next" type="id" />
     <item name="wizard_close" type="id" />
+    <item name="snippet_shortcut" type="id" />
+    <item name="snippet_expansion" type="id" />
 </resources>

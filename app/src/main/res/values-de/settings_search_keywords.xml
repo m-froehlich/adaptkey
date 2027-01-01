@@ -33,6 +33,7 @@
         <item>d224_save_credentials|Anmeldung, Login, Benutzername, E-Mail, merken, speichern</item>
         <item>d191_contacts_suggestions_enabled|Kontakte, Adressbuch, E-Mail, Personen, Berechtigung</item>
         <item>d191_contact_names_enabled|Namen, Kontakte, Adressbuch, Personen, Eigennamen, Großschreibung</item>
+        <item>d677_snippets|Textbausteine, Kürzel, Abkürzungen, Vorlagen, Schnelltext, Adresse, Signatur</item>
         <item>d676_clipboard_history|Zwischenablage, Clipboard, kopieren, einfügen, Verlauf, anheften</item>
         <item>d676_clipboard_history_retention|Zwischenablage, Clipboard, kopieren, Verlauf, vergessen, Stunden, Tage</item>
 

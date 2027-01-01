@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Yeni: AdaptKey artıq mətni yoxlaya bilir. Ətraflı məlumat üçün toxunun.</string>
     <string name="d725_tip_typing">✨ Yeni: Mini-LLM yazmağa kömək edir. Ətraflı məlumat üçün toxunun.</string>
     <string name="d725_model_proofread">Mətn yoxlaması üçün AdaptKey-ə Mini-LLM lazımdır.</string>
+    <string name="d677_title">Mətn şablonları</string>
+    <string name="d677_manage">Mətn şablonlarını idarə et</string>
+    <string name="d677_summary">Qısaltma yazın və ünvanınız kimi daha uzun mətni daxil etmək üçün təklifə toxunun.</string>
+    <string name="d677_empty">Hələ mətn şablonu yoxdur.</string>
+    <string name="d677_no_match">Uyğun nəticə yoxdur.</string>
+    <string name="d677_add">Mətn şablonu əlavə et</string>
+    <string name="d677_edit">Mətn şablonunu redaktə et</string>
+    <string name="d677_search">Axtar</string>
+    <string name="d677_shortcut">Qısaltma, məs. “adr”</string>
+    <string name="d677_expansion">Daxil ediləcək mətn</string>
+    <string name="d677_shortcut_invalid">2-24 hərf, rəqəm və ya alt xətt; hərflə başlamalıdır</string>
+    <string name="d677_replace_title">“%1$s” artıq mövcuddur. Əvəz edilsin?</string>
+    <string name="d677_replace">Əvəz et</string>
+    <string name="d677_tip_snippet_chip">✨ Qısaltma mətninizlə əvəz olundu. Geri qaytarmaq üçün Backspace-i sürətlə iki dəfə basın.</string>
+    <string name="d89_f55_title">Mətn şablonları</string>
+    <string name="d89_f55_desc">Uzun mətnləri qısaltma ilə yadda saxlayın, məsələn, ünvanınız üçün “adr”. Qısaltmanı yazan kimi mətn təklif panelində görünür; yalnız ona toxunduqda daxil edilir.</string>
 </resources>
 

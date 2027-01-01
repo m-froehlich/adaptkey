@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Ново: AdaptKey сада може да лекторише текст. Додирните за више.</string>
     <string name="d725_tip_typing">✨ Ново: Мини-LLM помаже при куцању. Додирните за више.</string>
     <string name="d725_model_proofread">За лектуру је AdaptKey-у потребан Мини-LLM.</string>
+    <string name="d677_title">Исечци текста</string>
+    <string name="d677_manage">Управљај исечцима текста</string>
+    <string name="d677_summary">Унесите скраћеницу и додирните предлог да бисте уметнули дужи текст, на пример своју адресу.</string>
+    <string name="d677_empty">Још нема исечака текста.</string>
+    <string name="d677_no_match">Нема резултата.</string>
+    <string name="d677_add">Додај исечак текста</string>
+    <string name="d677_edit">Уреди исечак текста</string>
+    <string name="d677_search">Претражи</string>
+    <string name="d677_shortcut">Скраћеница, нпр. „adr“</string>
+    <string name="d677_expansion">Текст за уметање</string>
+    <string name="d677_shortcut_invalid">2 до 24 слова, цифре или доње црте, на почетку слово</string>
+    <string name="d677_replace_title">„%1$s“ већ постоји. Заменити?</string>
+    <string name="d677_replace">Замени</string>
+    <string name="d677_tip_snippet_chip">✨ Скраћеница је замењена вашим текстом. Брзо двапут притисните Backspace да то опозовете.</string>
+    <string name="d89_f55_title">Исечци текста</string>
+    <string name="d89_f55_desc">Сачувајте дуже текстове под скраћеницом, на пример „adr“ за своју адресу. Чим унесете скраћеницу, текст се појави на траци са предлозима; умеће се тек када га додирнете.</string>
 </resources>
 

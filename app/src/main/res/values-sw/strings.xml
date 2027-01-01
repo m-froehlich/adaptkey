@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Mpya: AdaptKey sasa inaweza kusahihisha maandishi. Gusa kwa maelezo zaidi.</string>
     <string name="d725_tip_typing">✨ Mpya: Mini-LLM inakusaidia kuandika. Gusa kwa maelezo zaidi.</string>
     <string name="d725_model_proofread">AdaptKey inahitaji Mini-LLM kwa usahihishaji wa maandishi.</string>
+    <string name="d677_title">Vipande vya maandishi</string>
+    <string name="d677_manage">Dhibiti vipande vya maandishi</string>
+    <string name="d677_summary">Andika kifupisho kisha gusa pendekezo ili kuweka maandishi marefu, kama vile anwani yako.</string>
+    <string name="d677_empty">Bado hakuna vipande vya maandishi.</string>
+    <string name="d677_no_match">Hakuna matokeo.</string>
+    <string name="d677_add">Ongeza kipande cha maandishi</string>
+    <string name="d677_edit">Hariri kipande cha maandishi</string>
+    <string name="d677_search">Tafuta</string>
+    <string name="d677_shortcut">Kifupisho, k.m. “adr”</string>
+    <string name="d677_expansion">Maandishi ya kuweka</string>
+    <string name="d677_shortcut_invalid">Herufi, tarakimu au mistari ya chini 2 hadi 24, ikianza na herufi</string>
+    <string name="d677_replace_title">“%1$s” tayari ipo. Ungependa kubadilisha?</string>
+    <string name="d677_replace">Badilisha</string>
+    <string name="d677_tip_snippet_chip">✨ Kifupisho kimekuwa maandishi yako. Bonyeza Backspace mara mbili haraka ili kutendua.</string>
+    <string name="d89_f55_title">Vipande vya maandishi</string>
+    <string name="d89_f55_desc">Hifadhi maandishi marefu kwa kifupisho, kama vile “adr” kwa anwani yako. Mara tu unapoandika kifupisho, maandishi huonekana kwenye upau wa mapendekezo; huwekwa tu unapoyagusa.</string>
 </resources>
 

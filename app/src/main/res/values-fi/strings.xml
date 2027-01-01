@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Uutta: AdaptKey osaa nyt oikolukea. Lue lisää napauttamalla.</string>
     <string name="d725_tip_typing">✨ Uutta: Mini-LLM auttaa kirjoittamisessa. Lue lisää napauttamalla.</string>
     <string name="d725_model_proofread">AdaptKey tarvitsee oikolukuun Mini-LLM:n.</string>
+    <string name="d677_title">Tekstikatkelmat</string>
+    <string name="d677_manage">Hallitse tekstikatkelmia</string>
+    <string name="d677_summary">Kirjoita lyhenne ja napauta ehdotusta, niin voit lisätä pidemmän tekstin, kuten osoitteesi.</string>
+    <string name="d677_empty">Ei vielä tekstikatkelmia.</string>
+    <string name="d677_no_match">Ei osumia.</string>
+    <string name="d677_add">Lisää tekstikatkelma</string>
+    <string name="d677_edit">Muokkaa tekstikatkelmaa</string>
+    <string name="d677_search">Hae</string>
+    <string name="d677_shortcut">Lyhenne, esim. ”adr”</string>
+    <string name="d677_expansion">Lisättävä teksti</string>
+    <string name="d677_shortcut_invalid">2–24 kirjainta, numeroa tai alaviivaa, alussa kirjain</string>
+    <string name="d677_replace_title">”%1$s” on jo olemassa. Korvataanko?</string>
+    <string name="d677_replace">Korvaa</string>
+    <string name="d677_tip_snippet_chip">✨ Lyhenne muuttui tekstiksesi. Kumoa painamalla Askelpalautinta nopeasti kahdesti.</string>
+    <string name="d89_f55_title">Tekstikatkelmat</string>
+    <string name="d89_f55_desc">Tallenna pitkiä tekstejä lyhenteellä, esimerkiksi ”adr” osoitteellesi. Heti kun kirjoitat lyhenteen, teksti ilmestyy ehdotuspalkkiin; se lisätään vasta, kun napautat sitä.</string>
 </resources>
 

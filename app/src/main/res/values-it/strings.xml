@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Novità: ora AdaptKey può correggere i testi. Tocca per saperne di più.</string>
     <string name="d725_tip_typing">✨ Novità: il mini-LLM ti aiuta a scrivere. Tocca per saperne di più.</string>
     <string name="d725_model_proofread">Per la correzione del testo AdaptKey ha bisogno del mini-LLM.</string>
+    <string name="d677_title">Frammenti di testo</string>
+    <string name="d677_manage">Gestisci i frammenti di testo</string>
+    <string name="d677_summary">Scrivi un\'abbreviazione e tocca il suggerimento per inserire un testo più lungo, come il tuo indirizzo.</string>
+    <string name="d677_empty">Ancora nessun frammento di testo.</string>
+    <string name="d677_no_match">Nessun risultato.</string>
+    <string name="d677_add">Aggiungi frammento di testo</string>
+    <string name="d677_edit">Modifica frammento di testo</string>
+    <string name="d677_search">Cerca</string>
+    <string name="d677_shortcut">Abbreviazione, ad es. “adr”</string>
+    <string name="d677_expansion">Testo da inserire</string>
+    <string name="d677_shortcut_invalid">Da 2 a 24 lettere, cifre o trattini bassi, con una lettera all\'inizio</string>
+    <string name="d677_replace_title">“%1$s” esiste già. Sostituire?</string>
+    <string name="d677_replace">Sostituisci</string>
+    <string name="d677_tip_snippet_chip">✨ L\'abbreviazione è diventata il tuo testo. Premi Backspace due volte in fretta per annullare.</string>
+    <string name="d89_f55_title">Frammenti di testo</string>
+    <string name="d89_f55_desc">Salva testi lunghi sotto un\'abbreviazione, come “adr” per il tuo indirizzo. Appena la scrivi, il testo appare nella barra dei suggerimenti; viene inserito solo se lo tocchi.</string>
 </resources>
 

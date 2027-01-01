@@ -76,6 +76,12 @@
             android:label="@string/d142_credentials_title"
             android:exported="false" />
 
+        <!-- Text snippets editor (D-677), launched from the settings screen. -->
+        <activity
+            android:name=".settings.SnippetsActivity"
+            android:label="@string/d677_title"
+            android:exported="false" />
+
         <!-- D-237: typing-style picker (K-01) and touch-zone visualisation (D-24) merged into one screen -
              offered on first launch and reachable any time from the settings screen. -->
         <activity

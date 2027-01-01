@@ -14,6 +14,7 @@ import de.froehlichmedia.adaptkey.dictionary.PendingBlacklistEntry
 import de.froehlichmedia.adaptkey.dictionary.TrigramEntry
 import de.froehlichmedia.adaptkey.dictionary.WordEntry
 import de.froehlichmedia.adaptkey.language.Language
+import de.froehlichmedia.adaptkey.snippet.SnippetStore
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -33,6 +34,7 @@ object BackupJsonCodec {
     private const val FIELD_EXPORTED_AT = "exportedAtEpochMillis"
     private const val FIELD_SETTINGS = "settings"
     private const val FIELD_CREDENTIALS = "credentials"
+    private const val FIELD_SNIPPETS = "snippets"
     private const val FIELD_LANGUAGES = "languages"
     
     private const val FIELD_VALUE = "value"
@@ -68,6 +70,7 @@ object BackupJsonCodec {
         root.put(FIELD_EXPORTED_AT, bundle.exportedAtEpochMillis)
         root.put(FIELD_SETTINGS, encodeSettings(bundle.settings))
         root.put(FIELD_CREDENTIALS, encodeCredentials(bundle.credentials))
+        root.put(FIELD_SNIPPETS, SnippetStore.encode(bundle.snippets))
         root.put(FIELD_LANGUAGES, encodeLanguages(bundle.languages))
         return root.toString(2)
     }
@@ -85,6 +88,7 @@ object BackupJsonCodec {
                 exportedAtEpochMillis = root.optLong(FIELD_EXPORTED_AT, 0L),
                 settings = decodeSettings(root.getJSONObject(FIELD_SETTINGS)),
                 credentials = decodeCredentials(root.getJSONArray(FIELD_CREDENTIALS)),
+                snippets = root.optJSONArray(FIELD_SNIPPETS)?.let { SnippetStore.decode(it) }.orEmpty(),
                 languages = decodeLanguages(root.getJSONObject(FIELD_LANGUAGES))
             )
         }.getOrNull()

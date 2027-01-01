@@ -36,6 +36,19 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory android:key="cat_snippets_group" android:title="@string/d677_title">
+
+        <Preference
+            android:key="d677_snippets"
+            android:title="@string/d677_manage"
+            android:summary="@string/d677_summary">
+            <intent
+                android:targetPackage="de.froehlichmedia.adaptkey"
+                android:targetClass="de.froehlichmedia.adaptkey.settings.SnippetsActivity" />
+        </Preference>
+
+    </PreferenceCategory>
+
     <PreferenceCategory android:key="cat_clipboard_group" android:title="@string/cat_clipboard">
 
         <SwitchPreferenceCompat

@@ -17,6 +17,8 @@ import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
 import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.keyboard.KeyProportions
 import de.froehlichmedia.adaptkey.settings.SettingsStore
+import de.froehlichmedia.adaptkey.snippet.Snippet
+import de.froehlichmedia.adaptkey.snippet.SnippetStore
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -72,6 +74,32 @@ class BackupExporterImporterRoboTest {
         assertEquals(777L, blacklisted.addedAtMillis)
         assertEquals(6, SettingsStore.prefs(context).getInt(SettingsStore.KEY_MAX_SUGGESTIONS, -1))
         assertEquals(2L, CredentialStore.all(context).single().frequency)
+    }
+    
+    @Test
+    fun snippetsSurviveTheRoundTripAndAnImportKeepsTheOthers() {
+        val context = RuntimeEnvironment.getApplication()
+        SnippetStore.put(context, "adr", "Main Street 1\nSpringfield", 5L)
+        val json = BackupJsonCodec.encode(BackupExporter.export(context))
+        SnippetStore.put(context, "ADR", "changed", 6L)
+        SnippetStore.put(context, "sig", "Kind regards", 7L)
+        
+        BackupImporter.import(context, requireNotNull(BackupJsonCodec.decode(json)))
+        
+        assertEquals(Snippet("adr", "Main Street 1\nSpringfield", 5L, 5L), SnippetStore.find(context, "adr"))
+        assertEquals("Kind regards", SnippetStore.find(context, "sig")?.expansion)
+        InstalledLanguagesStore.add(context, Language.GERMAN)
+        assertTrue(BackupExporter.exportLanguage(context, Language.GERMAN).snippets.isEmpty())
+    }
+    
+    @Test
+    fun aVersion3FileWithoutSnippetsLeavesThemAlone() {
+        val context = RuntimeEnvironment.getApplication()
+        SnippetStore.put(context, "adr", "Main Street 1", 5L)
+        val bundle = BackupJsonCodec.decode("""{"formatVersion":3,"settings":{},"credentials":[],"languages":{}}""")
+        
+        assertFalse(BackupImporter.import(context, requireNotNull(bundle)).formatTooNew)
+        assertEquals(1, SnippetStore.all(context).size)
     }
     
     @Test

@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Yangi: AdaptKey endi matnni tekshira oladi. Batafsil ma’lumot uchun bosing.</string>
     <string name="d725_tip_typing">✨ Yangi: Mini-LLM yozishga yordam beradi. Batafsil ma’lumot uchun bosing.</string>
     <string name="d725_model_proofread">Matnni tekshirish uchun AdaptKey’ga Mini-LLM kerak.</string>
+    <string name="d677_title">Matn parchalari</string>
+    <string name="d677_manage">Matn parchalarini boshqarish</string>
+    <string name="d677_summary">Manzilingiz kabi uzunroq matnni kiritish uchun qisqartmani yozing va taklifni bosing.</string>
+    <string name="d677_empty">Hozircha matn parchalari yo‘q.</string>
+    <string name="d677_no_match">Hech narsa topilmadi.</string>
+    <string name="d677_add">Matn parchasini qo‘shish</string>
+    <string name="d677_edit">Matn parchasini tahrirlash</string>
+    <string name="d677_search">Qidirish</string>
+    <string name="d677_shortcut">Qisqartma, masalan, “adr”</string>
+    <string name="d677_expansion">Kiritiladigan matn</string>
+    <string name="d677_shortcut_invalid">2–24 ta harf, raqam yoki pastki chiziq, harf bilan boshlanadi</string>
+    <string name="d677_replace_title">“%1$s” allaqachon bor. Almashtirilsinmi?</string>
+    <string name="d677_replace">Almashtirish</string>
+    <string name="d677_tip_snippet_chip">✨ Qisqartma matningizga aylandi. Bekor qilish uchun Backspace’ni tez ikki marta bosing.</string>
+    <string name="d89_f55_title">Matn parchalari</string>
+    <string name="d89_f55_desc">Uzun matnlarni qisqartma bilan saqlang, masalan, manzilingiz uchun “adr”. Qisqartmani yozishingiz bilan matn takliflar panelida paydo bo‘ladi; u faqat bosganingizda kiritiladi.</string>
 </resources>
 

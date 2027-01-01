@@ -634,5 +634,21 @@
     <string name="d725_tip_proofread">✨ Нове: AdaptKey тепер уміє перевіряти текст. Торкніться, щоб дізнатися більше.</string>
     <string name="d725_tip_typing">✨ Нове: міні-LLM допомагає під час набору. Торкніться, щоб дізнатися більше.</string>
     <string name="d725_model_proofread">Для перевірки тексту AdaptKey потрібна міні-LLM.</string>
+    <string name="d677_title">Фрагменти тексту</string>
+    <string name="d677_manage">Керувати фрагментами тексту</string>
+    <string name="d677_summary">Введіть скорочення й натисніть підказку, щоб вставити довший текст, наприклад свою адресу.</string>
+    <string name="d677_empty">Фрагментів тексту ще немає.</string>
+    <string name="d677_no_match">Нічого не знайдено.</string>
+    <string name="d677_add">Додати фрагмент тексту</string>
+    <string name="d677_edit">Змінити фрагмент тексту</string>
+    <string name="d677_search">Пошук</string>
+    <string name="d677_shortcut">Скорочення, напр. «adr»</string>
+    <string name="d677_expansion">Текст для вставлення</string>
+    <string name="d677_shortcut_invalid">Від 2 до 24 літер, цифр або підкреслень, на початку літера</string>
+    <string name="d677_replace_title">«%1$s» уже існує. Замінити?</string>
+    <string name="d677_replace">Замінити</string>
+    <string name="d677_tip_snippet_chip">✨ Скорочення перетворилося на ваш текст. Щоб скасувати, швидко натисніть Backspace двічі.</string>
+    <string name="d89_f55_title">Фрагменти тексту</string>
+    <string name="d89_f55_desc">Зберігайте довгі тексти під скороченням, наприклад «adr» для своєї адреси. Щойно ви введете скорочення, текст з’явиться на панелі підказок; він вставляється, лише якщо на нього натиснути.</string>
 </resources>
 

@@ -100,6 +100,8 @@ object FeatureCatalog {
             Entry(R.string.d89_f07_title, R.string.d89_f07_desc),
             // D-716: 46 entries became 47.
             Entry(R.string.d89_f54_title, R.string.d89_f54_desc),
+            // D-677: 47 entries became 48.
+            Entry(R.string.d89_f55_title, R.string.d89_f55_desc),
             Entry(R.string.d89_f11_title, R.string.d89_f11_desc),
             Entry(R.string.d89_f26_title, R.string.d89_f26_desc),
             Entry(R.string.d89_f21_title, R.string.d89_f21_desc),
