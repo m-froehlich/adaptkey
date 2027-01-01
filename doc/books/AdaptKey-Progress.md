@@ -516,6 +516,10 @@ in every prompt.
 - **Still open:**
   - The next release: tag it and follow the RELEASE RECIPE above - F-Droid picks up new tags automatically
     (`AutoUpdateMode: Version`, `UpdateCheckMode: Tags`), no new MR needed.
+  - **The next release notes must say** (empty this list after the release):
+    - D-733 (No Cloud Backup): Android's cloud backup no longer contains anything of AdaptKey, so nothing comes back by itself after a
+      reinstallation; export first. The direct transfer to a new device still takes the data along.
+    - D-712 (Touch Learning Core): all learned touch zones start again once.
   - Optional cleanup, not urgent: the stray local-only tags `backup-before-bigram-fix-20260906`, `v1.0.24`
     and the superseded `v1.2.46` were never pushed and are invisible to F-Droid; delete or keep, no effect.
   - `de-DE` screenshots - RESOLVED (2026-09-17): recovered byte-identical from git history (`00a9cc6~1`,

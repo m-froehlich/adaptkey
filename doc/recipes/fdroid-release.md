@@ -54,7 +54,9 @@ erfordern (aktuell: GitLab-Kommentare an fdroiddata / Pipeline-Re-Runs dort).
    und der objcopy-Schritt in der Link-Regel muessen stehen bleiben.** APK sichern unter
    `build/release-v<versionName>/AdaptKey.apk`.
 6. **GitHub-Release:** Neu: `gh release create v<versionName> build/release-v<versionName>/AdaptKey.apk
-   --title "AdaptKey <versionName>" --verify-tag` (Notes: Kurzsummary der Runde). Existiert das
+   --title "AdaptKey <versionName>" --verify-tag` (Notes: Kurzsummary der Runde).
+   In die Notes gehört außerdem alles aus der Liste "The next release notes must say" in AdaptKey-Progress.md > Release Channels >
+   Still open; die Liste nach dem Release leeren. Existiert das
    Release schon (Reparaturfall wie Issue #14): `gh release upload v<versionName>
    build/release-v<versionName>/AdaptKey.apk --clobber`. Der Asset-Name muss EXAKT `AdaptKey.apk`
    sein.
