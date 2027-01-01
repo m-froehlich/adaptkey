@@ -37374,3 +37374,15 @@ Extra-Zeile über ihre Knöpfe hinaus; alle Zeichen wachsen nun nur noch bis 26 
 Höchstens etwa 16 Zeichen statt 24.
 
 **Geprüft:** Beschriftung und Kürzung, Chip im echten Service. Vom Nutzer am selben Tag auf dem Handy bestätigt.
+
+## §755 - D-733: Nichts in Androids Cloud-Backup (1.6.77)
+
+**Anlass:** `allowBackup` war ohne Ausschlussregeln an. Damit konnten Benutzernamen, Textbausteine, gelernte Wörter und Blacklist im Cloud-Backup landen.
+Beim Zwischenablage-Verlauf (D-676) war das aufgefallen und als eigene Frage offen geblieben.
+
+**Entscheidung des Nutzers (2027-01-01):** Nichts kommt in die Cloud, alles darf in die Direktübertragung auf ein neues Gerät.
+
+**Verworfen:** Nur einzelne Daten auszuschließen. Gelernte Wörter und Blacklist liegen in derselben Datenbank wie das Wörterbuch, und Regeln gelten nur für
+ganze Dateien. `allowBackup="false"` trennt die beiden Wege nicht zuverlässig.
+
+**Geprüft:** Die Regeln nennen alle Speicherbereiche. Auf dem Handy noch offen: beide Wege, und was mit schon vorhandenen Cloud-Backups geschieht.

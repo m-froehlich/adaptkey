@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Zapisz wszystkie ustawienia, zapisane nazwy użytkownika/e-maile i nauczone wyrazy w pliku albo przywróć je z pliku.</string>
     <string name="d278_title">Kopia zapasowa i przywracanie</string>
     <string name="d278_intro">Eksport zapisuje ustawienia, zapisane nazwy użytkownika/e-maile, nauczone wyrazy i czarną listę wyrazów w jednym pliku. Import scala wcześniej wyeksportowany plik z powrotem - istniejące dane na tym urządzeniu nigdy nie są zastępowane, tylko uzupełniane. Dane językowe są importowane tylko dla pakietu językowego, który już tu zainstalowano.</string>
+    <string name="d733_cloud_note">AdaptKey nie przekazuje żadnych swoich danych do kopii zapasowej Androida w chmurze. Po ponownej instalacji aplikacji nic nie wraca samo, dlatego najpierw wykonaj eksport. Podczas konfigurowania nowego urządzenia bezpośredni transfer ze starego może przenieść także twoje dane.</string>
     <string name="d278_export_button">Eksportuj</string>
     <string name="d278_import_button">Importuj</string>
     <string name="d278_export_success">Kopia zapasowa zapisana.</string>

@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Mentsd el az összes beállítást, a mentett felhasználóneveket/e-mail-címeket és a megtanult szavakat egy fájlba, vagy állítsd vissza őket egy fájlból.</string>
     <string name="d278_title">Biztonsági mentés és visszaállítás</string>
     <string name="d278_intro">Az exportálás egyetlen fájlba menti a beállításaidat, a mentett felhasználóneveket/e-mail-címeket, a megtanult szavakat és a szavak tiltólistáját. Az importálás egy korábban exportált fájlt olvaszt vissza - az eszközön meglévő adatokat soha nem cseréli le, csak kiegészíti. A nyelvi adatok csak egy itt már telepített nyelvi csomaghoz importálódnak.</string>
+    <string name="d733_cloud_note">Az AdaptKey semmilyen adatát nem engedi az Android felhőalapú biztonsági mentésébe. Az alkalmazás újratelepítése után semmi sem jön vissza magától, ezért előbb exportálj. Új eszköz beállításakor a régiről való közvetlen átvitel magával viheti az adataidat.</string>
     <string name="d278_export_button">Exportálás</string>
     <string name="d278_import_button">Importálás</string>
     <string name="d278_export_success">Biztonsági mentés elmentve.</string>

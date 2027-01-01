@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Sla alle instellingen, opgeslagen gebruikersnamen/e-mailadressen en geleerde woorden op in een bestand, of herstel ze uit een bestand.</string>
     <string name="d278_title">Back-up en herstel</string>
     <string name="d278_intro">Exporteren slaat je instellingen, opgeslagen gebruikersnamen/e-mailadressen, geleerde woorden en de zwarte woordenlijst op in één bestand. Importeren voegt een eerder geëxporteerd bestand weer samen - bestaande gegevens op dit apparaat worden nooit vervangen, alleen aangevuld. Taalgegevens worden alleen geïmporteerd voor een taalpakket dat je hier al hebt geïnstalleerd.</string>
+    <string name="d733_cloud_note">AdaptKey houdt al zijn gegevens buiten de cloudback-up van Android. Na het opnieuw installeren van de app komt niets vanzelf terug, dus exporteer eerst. Als je een nieuw apparaat instelt, kan de directe overdracht vanaf het oude je gegevens meenemen.</string>
     <string name="d278_export_button">Exporteren</string>
     <string name="d278_import_button">Importeren</string>
     <string name="d278_export_success">Back-up opgeslagen.</string>

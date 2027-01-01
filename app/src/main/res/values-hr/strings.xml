@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Spremite sve postavke, spremljena korisnička imena/e-adrese i naučene riječi u datoteku ili ih vratite iz datoteke.</string>
     <string name="d278_title">Sigurnosna kopija i vraćanje</string>
     <string name="d278_intro">Izvoz sprema vaše postavke, spremljena korisnička imena/e-adrese, naučene riječi i crnu listu riječi u jednu datoteku. Uvoz ponovno spaja prethodno izvezenu datoteku - postojeći podaci na ovom uređaju nikad se ne zamjenjuju, samo dopunjuju. Jezični podaci uvoze se samo za jezični paket koji ste već instalirali ovdje.</string>
+    <string name="d733_cloud_note">AdaptKey sve svoje podatke drži izvan Androidove sigurnosne kopije u oblaku. Nakon ponovne instalacije ništa se ne vraća samo od sebe, zato najprije izvezite podatke. Pri postavljanju novog uređaja izravni prijenos sa starog može prenijeti i vaše podatke.</string>
     <string name="d278_export_button">Izvezi</string>
     <string name="d278_import_button">Uvezi</string>
     <string name="d278_export_success">Sigurnosna kopija spremljena.</string>

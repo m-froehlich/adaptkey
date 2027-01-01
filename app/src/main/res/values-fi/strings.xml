@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Tallenna kaikki asetukset, tallennetut käyttäjätunnukset/sähköpostiosoitteet ja opitut sanat tiedostoon tai palauta ne tiedostosta.</string>
     <string name="d278_title">Varmuuskopiointi ja palautus</string>
     <string name="d278_intro">Vienti tallentaa asetuksesi, tallennetut käyttäjätunnukset/sähköpostiosoitteet, opitut sanat ja sanojen estolistan yhteen tiedostoon. Tuonti yhdistää aiemmin viedyn tiedoston takaisin - tämän laitteen olemassa olevia tietoja ei koskaan korvata, vain täydennetään. Kielitiedot tuodaan vain kielipaketille, jonka olet jo asentanut tänne.</string>
+    <string name="d733_cloud_note">AdaptKey pitää kaikki tietonsa poissa Androidin pilvivarmuuskopiosta. Sovelluksen uudelleenasennuksen jälkeen mikään ei palaudu itsestään, joten vie tiedot ensin. Kun otat uuden laitteen käyttöön, suora siirto vanhasta laitteesta voi tuoda tietosi mukana.</string>
     <string name="d278_export_button">Vie</string>
     <string name="d278_import_button">Tuo</string>
     <string name="d278_export_success">Varmuuskopio tallennettu.</string>

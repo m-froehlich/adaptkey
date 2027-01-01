@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Hifadhi mipangilio yote, majina ya mtumiaji/barua pepe zilizohifadhiwa na maneno yaliyojifunzwa kwenye faili, au yarejeshe kutoka kwenye faili.</string>
     <string name="d278_title">Hifadhi nakala na urejeshaji</string>
     <string name="d278_intro">Kuhamisha huhifadhi mipangilio yako, majina ya mtumiaji/barua pepe zilizohifadhiwa, maneno yaliyojifunzwa na orodha ya kukataza maneno kwenye faili moja. Kuingiza huunganisha tena faili iliyohamishwa awali - data iliyopo kwenye kifaa hiki haibadilishwi kamwe, huongezwa tu. Data ya lugha huingizwa tu kwa kifurushi cha lugha ulichokisakinisha tayari hapa.</string>
+    <string name="d733_cloud_note">AdaptKey haiweki data yake yoyote kwenye hifadhi rudufu ya wingu ya Android. Baada ya kusakinisha programu upya, hakuna kinachorudi chenyewe, kwa hivyo hamisha kwanza. Unapoweka kifaa kipya, uhamishaji wa moja kwa moja kutoka kifaa cha zamani unaweza kuleta data yako.</string>
     <string name="d278_export_button">Hamisha</string>
     <string name="d278_import_button">Ingiza</string>
     <string name="d278_export_success">Nakala imehifadhiwa.</string>

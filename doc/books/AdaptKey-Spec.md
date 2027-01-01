@@ -3610,6 +3610,21 @@ Stored and transmitted as plain, unencrypted JSON, by explicit user decision: a 
 not considered sensitive enough to warrant it, and password values are never stored by this app in the first
 place regardless of this setting (P-02). Copied texts can be passwords, so the clipboard history (V-05) is never part of the file, and neither are the apps remembered for the code mode (§62).
 
+### Y-02 - Android's Own Backup (D-733)
+Nothing of AdaptKey goes into Android's cloud backup, not even the settings (user decision, 2027-01-01): usernames, text snippets and learned
+words in a cloud contradict the offline promise. The direct transfer to a new device takes everything along, because the user starts it and
+it replaces the manual export.
+
+| Android | Cloud | Direct transfer |
+|---|---|---|
+| 12 and newer | nothing | everything |
+| 9 to 11 | nothing | everything |
+| 8 | nothing | nothing, as it cannot tell the two apart |
+
+Neither way takes what lies in `noBackupFilesDir`: the clipboard history (V-05) and the apps remembered for the code mode (§62). `allowBackup`
+stays on, because switching it off does not reliably separate the two ways. A backup program that presents itself as a direct transfer gets
+the data; where it puts them is up to its user. The backup screen says that nothing comes back by itself after a reinstallation.
+
 ---
 
 ## 22. Language Pack Update Safety (D-334) [Language Pack Update Safety]

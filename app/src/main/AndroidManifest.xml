@@ -21,8 +21,11 @@
         </intent>
     </queries>
 
+    <!-- D-733: allowBackup stays on for the direct transfer to a new device; the two rule files keep everything out of the cloud. -->
     <application
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"

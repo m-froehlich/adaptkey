@@ -538,6 +538,7 @@
     <string name="d278_pref_summary">Save all settings, saved usernames/emails, and learned words to a file, or restore them from one.</string>
     <string name="d278_title">Backup &amp; restore</string>
     <string name="d278_intro">Export saves your settings, saved usernames/emails, learned words, and word blacklist to a single file. Import merges a previously exported file back in - existing data on this device is never replaced, only added to. Language data is only imported for a language pack you already have installed here.</string>
+    <string name="d733_cloud_note">AdaptKey keeps all its data out of Android\'s cloud backup. After reinstalling the app nothing comes back by itself, so export first. When you set up a new device, the direct transfer from the old one can bring your data along.</string>
     <string name="d278_export_button">Export</string>
     <string name="d278_import_button">Import</string>
     <string name="d278_export_success">Backup saved.</string>

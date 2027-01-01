@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Uložte všechna nastavení, uložená uživatelská jména/e-maily a naučená slova do souboru, nebo je z něj obnovte.</string>
     <string name="d278_title">Záloha a obnovení</string>
     <string name="d278_intro">Export uloží vaše nastavení, uložená uživatelská jména/e-maily, naučená slova a černou listinu slov do jediného souboru. Import znovu sloučí dříve exportovaný soubor - existující data v tomto zařízení se nikdy nenahrazují, jen doplňují. Jazyková data se importují jen pro jazykový balíček, který tu už máte nainstalovaný.</string>
+    <string name="d733_cloud_note">AdaptKey nedává žádná svá data do cloudové zálohy Androidu. Po přeinstalování aplikace se proto nic samo neobnoví, takže nejdřív proveďte export. Při nastavování nového zařízení může vaše data převést přímý přenos ze starého.</string>
     <string name="d278_export_button">Exportovat</string>
     <string name="d278_import_button">Importovat</string>
     <string name="d278_export_success">Záloha uložena.</string>

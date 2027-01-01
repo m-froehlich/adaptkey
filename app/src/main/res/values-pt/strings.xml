@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Salve todas as configurações, os nomes de usuário/e-mails salvos e as palavras aprendidas em um arquivo, ou restaure-os a partir de um.</string>
     <string name="d278_title">Backup e restauração</string>
     <string name="d278_intro">Exportar salva as suas configurações, os nomes de usuário/e-mails salvos, as palavras aprendidas e a lista de bloqueio de palavras em um único arquivo. Importar reintegra um arquivo exportado antes - os dados existentes neste dispositivo nunca são substituídos, só acrescentados. Os dados de idioma só são importados para um pacote de idioma que você já tenha instalado aqui.</string>
+    <string name="d733_cloud_note">O AdaptKey mantém todos os seus dados fora do backup do Android na nuvem. Depois de reinstalar o app, nada volta sozinho, então exporte antes. Ao configurar um novo dispositivo, a transferência direta do antigo pode levar os seus dados.</string>
     <string name="d278_export_button">Exportar</string>
     <string name="d278_import_button">Importar</string>
     <string name="d278_export_success">Backup salvo.</string>

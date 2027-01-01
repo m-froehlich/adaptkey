@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Tüm ayarları, kayıtlı kullanıcı adlarını/e-postaları ve öğrenilen sözcükleri bir dosyaya kaydet ya da bir dosyadan geri yükle.</string>
     <string name="d278_title">Yedekleme ve geri yükleme</string>
     <string name="d278_intro">Dışa aktarma; ayarlarını, kayıtlı kullanıcı adlarını/e-postalarını, öğrenilen sözcükleri ve sözcük kara listesini tek bir dosyaya kaydeder. İçe aktarma, daha önce dışa aktarılmış bir dosyayı geri birleştirir - bu cihazdaki mevcut veriler asla değiştirilmez, yalnızca eklenir. Dil verileri yalnızca burada zaten yüklü olan bir dil paketi için içe aktarılır.</string>
+    <string name="d733_cloud_note">AdaptKey hiçbir verisini Android\'in bulut yedeğine koymaz. Uygulamayı yeniden yükledikten sonra hiçbir şey kendiliğinden geri gelmez, bu yüzden önce dışa aktar. Yeni bir cihaz kurarken eski cihazdan doğrudan aktarım verilerini de taşıyabilir.</string>
     <string name="d278_export_button">Dışa aktar</string>
     <string name="d278_import_button">İçe aktar</string>
     <string name="d278_export_success">Yedek kaydedildi.</string>

@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Simpan semua tetapan, nama pengguna/e-mel yang disimpan dan perkataan yang dipelajari ke fail, atau pulihkan daripada fail.</string>
     <string name="d278_title">Sandaran &amp; pemulihan</string>
     <string name="d278_intro">Eksport menyimpan tetapan anda, nama pengguna/e-mel yang disimpan, perkataan yang dipelajari dan senarai hitam perkataan ke satu fail. Import menggabungkan semula fail yang diekspor sebelum ini - data sedia ada pada peranti ini tidak pernah diganti, hanya ditambah. Data bahasa hanya diimport untuk pek bahasa yang sudah anda pasang di sini.</string>
+    <string name="d733_cloud_note">AdaptKey tidak memasukkan sebarang datanya ke dalam sandaran awan Android. Selepas aplikasi dipasang semula, tiada apa yang kembali dengan sendirinya, jadi eksport dahulu. Semasa anda menyediakan peranti baharu, pemindahan terus daripada peranti lama boleh membawa data anda.</string>
     <string name="d278_export_button">Eksport</string>
     <string name="d278_import_button">Import</string>
     <string name="d278_export_success">Sandaran disimpan.</string>

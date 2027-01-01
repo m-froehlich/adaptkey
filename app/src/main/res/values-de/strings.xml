@@ -442,6 +442,7 @@
     <string name="d278_pref_summary">Alle Einstellungen, gespeicherten Benutzernamen/E-Mail-Adressen und gelernten Wörter in eine Datei sichern oder daraus wiederherstellen.</string>
     <string name="d278_title">Sicherung &amp; Wiederherstellung</string>
     <string name="d278_intro">Der Export sichert deine Einstellungen, gespeicherten Benutzernamen/E-Mail-Adressen, gelernten Wörter und die Wort-Blacklist in einer einzigen Datei. Der Import fügt eine zuvor exportierte Datei zusammen - vorhandene Daten auf diesem Gerät werden dabei nie ersetzt, nur ergänzt. Sprachdaten werden nur für ein hier bereits installiertes Sprachpaket importiert.</string>
+    <string name="d733_cloud_note">AdaptKey hält alle seine Daten aus Androids Cloud-Backup heraus. Nach einer Neuinstallation kommt deshalb nichts von selbst zurück, also exportiere vorher. Beim Einrichten eines neuen Geräts kann die direkte Übertragung vom alten deine Daten mitnehmen.</string>
     <string name="d278_export_button">Exportieren</string>
     <string name="d278_import_button">Importieren</string>
     <string name="d278_export_success">Sicherung gespeichert.</string>

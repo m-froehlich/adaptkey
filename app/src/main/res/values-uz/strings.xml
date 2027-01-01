@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Barcha sozlamalar, saqlangan foydalanuvchi nomlari/e-pochtalar va o‘rganilgan so‘zlarni faylga saqlang yoki fayldan tiklang.</string>
     <string name="d278_title">Zaxira nusxa va tiklash</string>
     <string name="d278_intro">Eksport sozlamalaringizni, saqlangan foydalanuvchi nomlari/e-pochtalarni, o‘rganilgan so‘zlarni va so‘zlar qora ro‘yxatini bitta faylga saqlaydi. Import avval eksport qilingan faylni qayta birlashtiradi - bu qurilmadagi mavjud ma’lumotlar hech qachon almashtirilmaydi, faqat to‘ldiriladi. Til ma’lumotlari faqat shu yerda allaqachon o‘rnatgan til paketingiz uchun import qilinadi.</string>
+    <string name="d733_cloud_note">AdaptKey hech qanday ma’lumotini Android’ning bulutdagi zaxira nusxasiga qo‘ymaydi. Ilova qayta o‘rnatilgandan keyin hech narsa o‘z-o‘zidan qaytmaydi, shuning uchun avval eksport qiling. Yangi qurilmani sozlashda eskisidan to‘g‘ridan-to‘g‘ri ko‘chirish ma’lumotlaringizni ham olib o‘tishi mumkin.</string>
     <string name="d278_export_button">Eksport</string>
     <string name="d278_import_button">Import</string>
     <string name="d278_export_success">Zaxira nusxa saqlandi.</string>

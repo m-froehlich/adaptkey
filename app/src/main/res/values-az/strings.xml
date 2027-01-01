@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Bütün parametrləri, saxlanmış istifadəçi adlarını/e-poçtları və öyrənilmiş sözləri fayla saxlayın və ya fayldan bərpa edin.</string>
     <string name="d278_title">Ehtiyat nüsxə və bərpa</string>
     <string name="d278_intro">İxrac parametrlərinizi, saxlanmış istifadəçi adlarını/e-poçtları, öyrənilmiş sözləri və söz qara siyahısını bir fayla saxlayır. İdxal əvvəl ixrac edilmiş faylı yenidən birləşdirir - bu cihazdakı mövcud məlumatlar heç vaxt əvəz olunmur, yalnız əlavə edilir. Dil məlumatları yalnız burada artıq quraşdırdığınız dil paketi üçün idxal edilir.</string>
+    <string name="d733_cloud_note">AdaptKey bütün məlumatlarını Android-in bulud ehtiyat nüsxəsindən kənarda saxlayır. Tətbiqi yenidən quraşdırdıqdan sonra heç nə öz-özünə qayıtmır, ona görə əvvəlcə ixrac edin. Yeni cihazı qurarkən köhnə cihazdan birbaşa köçürmə məlumatlarınızı da apara bilər.</string>
     <string name="d278_export_button">İxrac</string>
     <string name="d278_import_button">İdxal</string>
     <string name="d278_export_success">Ehtiyat nüsxə saxlanıldı.</string>

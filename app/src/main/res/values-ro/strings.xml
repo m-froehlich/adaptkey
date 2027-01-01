@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Salvează toate setările, numele de utilizator/e-mailurile salvate și cuvintele învățate într-un fișier, sau restaurează-le dintr-unul.</string>
     <string name="d278_title">Copie de rezervă și restaurare</string>
     <string name="d278_intro">Exportul salvează setările, numele de utilizator/e-mailurile salvate, cuvintele învățate și lista neagră de cuvinte într-un singur fișier. Importul îmbină înapoi un fișier exportat anterior - datele existente pe acest dispozitiv nu sunt niciodată înlocuite, doar completate. Datele de limbă sunt importate doar pentru un pachet de limbă pe care îl ai deja instalat aici.</string>
+    <string name="d733_cloud_note">AdaptKey își ține toate datele în afara copiei de rezervă Android din cloud. După reinstalarea aplicației nimic nu revine de la sine, așa că exportă mai întâi. Când configurezi un dispozitiv nou, transferul direct de pe cel vechi îți poate aduce și datele.</string>
     <string name="d278_export_button">Exportă</string>
     <string name="d278_import_button">Importă</string>
     <string name="d278_export_success">Copia de rezervă a fost salvată.</string>

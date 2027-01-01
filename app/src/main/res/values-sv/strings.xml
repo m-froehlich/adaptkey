@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Spara alla inställningar, sparade användarnamn/e-postadresser och inlärda ord i en fil, eller återställ dem från en.</string>
     <string name="d278_title">Säkerhetskopiering och återställning</string>
     <string name="d278_intro">Export sparar dina inställningar, sparade användarnamn/e-postadresser, inlärda ord och ordsvartlistan i en enda fil. Import slår ihop en tidigare exporterad fil igen - befintliga data på den här enheten ersätts aldrig, bara kompletteras. Språkdata importeras bara för ett språkpaket du redan har installerat här.</string>
+    <string name="d733_cloud_note">AdaptKey håller alla sina data utanför Androids säkerhetskopia i molnet. Efter en ominstallation kommer inget tillbaka av sig självt, så exportera först. När du konfigurerar en ny enhet kan den direkta överföringen från den gamla ta med dina data.</string>
     <string name="d278_export_button">Exportera</string>
     <string name="d278_import_button">Importera</string>
     <string name="d278_export_success">Säkerhetskopian sparad.</string>

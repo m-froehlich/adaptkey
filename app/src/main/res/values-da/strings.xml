@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Gem alle indstillinger, gemte brugernavne/e-mailadresser og lærte ord i en fil, eller gendan dem fra en.</string>
     <string name="d278_title">Sikkerhedskopiering og gendannelse</string>
     <string name="d278_intro">Eksport gemmer dine indstillinger, gemte brugernavne/e-mailadresser, lærte ord og ordsortlisten i én enkelt fil. Import fletter en tidligere eksporteret fil ind igen - eksisterende data på denne enhed erstattes aldrig, kun suppleres. Sprogdata importeres kun for en sprogpakke, du allerede har installeret her.</string>
+    <string name="d733_cloud_note">AdaptKey holder alle sine data ude af Androids sikkerhedskopi i skyen. Når appen er geninstalleret, kommer intet tilbage af sig selv, så eksportér først. Når du konfigurerer en ny enhed, kan den direkte overførsel fra den gamle tage dine data med.</string>
     <string name="d278_export_button">Eksportér</string>
     <string name="d278_import_button">Importér</string>
     <string name="d278_export_success">Sikkerhedskopi gemt.</string>

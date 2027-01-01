@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Enregistrer tous les paramètres, identifiants et e-mails enregistrés et mots appris dans un fichier, ou les restaurer à partir d\'un fichier.</string>
     <string name="d278_title">Sauvegarde et restauration</string>
     <string name="d278_intro">L\'exportation enregistre vos paramètres, vos identifiants et e-mails enregistrés, vos mots appris et votre liste noire de mots dans un seul fichier. L\'importation fusionne de nouveau un fichier exporté auparavant - les données existantes sur cet appareil ne sont jamais remplacées, seulement complétées. Les données de langue ne sont importées que pour un pack de langue déjà installé ici.</string>
+    <string name="d733_cloud_note">AdaptKey garde toutes ses données hors de la sauvegarde cloud d\'Android. Après une réinstallation, rien ne revient tout seul : exportez donc d\'abord. Lors de la configuration d\'un nouvel appareil, le transfert direct depuis l\'ancien peut emporter vos données.</string>
     <string name="d278_export_button">Exporter</string>
     <string name="d278_import_button">Importer</string>
     <string name="d278_export_success">Sauvegarde enregistrée.</string>

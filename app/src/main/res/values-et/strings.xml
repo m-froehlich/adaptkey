@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Salvesta kõik seaded, salvestatud kasutajanimed/e-posti aadressid ja õpitud sõnad faili või taasta need failist.</string>
     <string name="d278_title">Varundamine ja taastamine</string>
     <string name="d278_intro">Eksport salvestab sinu seaded, salvestatud kasutajanimed/e-posti aadressid, õpitud sõnad ja sõnade musta nimekirja ühte faili. Import liidab varem eksporditud faili tagasi - selle seadme olemasolevaid andmeid ei asendata kunagi, neid ainult täiendatakse. Keeleandmed imporditakse ainult keelepaketi jaoks, mille oled siin juba installinud.</string>
+    <string name="d733_cloud_note">AdaptKey hoiab kõik oma andmed Androidi pilvevarundusest väljas. Pärast rakenduse uuesti installimist ei tule midagi iseenesest tagasi, seega ekspordi enne. Uue seadme seadistamisel võib otseülekanne vanast seadmest su andmed kaasa võtta.</string>
     <string name="d278_export_button">Ekspordi</string>
     <string name="d278_import_button">Impordi</string>
     <string name="d278_export_success">Varukoopia salvestatud.</string>

@@ -811,6 +811,9 @@ its note lives under Older Rounds). Never read this section in full - locate per
   Tests: `NumericFieldRoboTest` with real `EditText` fields. No plan, Spec L-07.
 - **D-721 [Singular Beside Plural] - DONE (1.6.64), closed by the user 2026-12-31:** `CasusEngine.Choice.keepsWord` keeps a typed noun's other
   number behind the right form, thresholds `MIN_NUMBER_LEAD` and `MIN_LEARNED_NUMBER_LEAD`. Full record in History §742.
+- **D-733 [No Cloud Backup] - DONE (1.6.77), not yet tried on the phone:** `data_extraction_rules.xml` for Android 12 and newer, `backup_rules.xml` in `xml-v28`
+  for 9 to 11 and in `xml` for 8. Note on the backup screen in all 33 languages. Belongs into the release notes, because nothing comes back by itself
+  after a reinstallation any more. Tests: `AndroidBackupRulesTest`. No plan, Spec Y-02, History §755.
 - **D-732 [LLM Button Sign] - DONE (1.6.75), confirmed on the phone and closed by the user 2027-01-01:** `LlmSign` draws the letters, `ExtraRowView.glyphSizePx` limits the signs of
   the extra row and of `FieldModeButton`. Tests: `ExtraRowViewRoboTest`. No plan, Spec §14, History §753.
 - **D-731 [Verbatim Fields Stay Verbatim] - DONE (1.6.75), confirmed on the phone and closed by the user 2027-01-01:** `shouldMaterializeSpace` and `captureTokenContext` in

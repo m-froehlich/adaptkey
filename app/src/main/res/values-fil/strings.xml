@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">I-save ang lahat ng setting, mga naka-save na username/email, at mga natutunang salita sa isang file, o ibalik ang mga ito mula sa isa.</string>
     <string name="d278_title">Backup at pagbabalik</string>
     <string name="d278_intro">Ang pag-export ay nagse-save ng mga setting mo, mga naka-save na username/email, mga natutunang salita, at word blacklist sa isang file. Ang pag-import ay muling pinagsasama ang naunang na-export na file - ang umiiral na data sa device na ito ay hindi kailanman pinapalitan, dinaragdagan lang. Ang data ng wika ay ini-import lang para sa language pack na naka-install na rito.</string>
+    <string name="d733_cloud_note">Hindi isinasama ng AdaptKey ang anumang data nito sa cloud backup ng Android. Pagkatapos i-install muli ang app, walang kusang babalik, kaya mag-export muna. Kapag nagse-set up ka ng bagong device, maaaring madala ng direktang paglipat mula sa luma ang data mo.</string>
     <string name="d278_export_button">I-export</string>
     <string name="d278_import_button">I-import</string>
     <string name="d278_export_success">Na-save ang backup.</string>

@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Simpan semua pengaturan, nama pengguna/email tersimpan, dan kata yang dipelajari ke berkas, atau pulihkan dari berkas.</string>
     <string name="d278_title">Cadangan &amp; pemulihan</string>
     <string name="d278_intro">Ekspor menyimpan pengaturan, nama pengguna/email tersimpan, kata yang dipelajari, dan daftar hitam kata Anda ke satu berkas. Impor menggabungkan kembali berkas yang diekspor sebelumnya - data yang ada di perangkat ini tidak pernah diganti, hanya ditambah. Data bahasa hanya diimpor untuk paket bahasa yang sudah terpasang di sini.</string>
+    <string name="d733_cloud_note">AdaptKey tidak menyertakan data apa pun dalam cadangan cloud Android. Setelah aplikasi dipasang ulang, tidak ada yang kembali dengan sendirinya, jadi ekspor dulu. Saat Anda menyiapkan perangkat baru, transfer langsung dari perangkat lama dapat membawa data Anda.</string>
     <string name="d278_export_button">Ekspor</string>
     <string name="d278_import_button">Impor</string>
     <string name="d278_export_success">Cadangan disimpan.</string>

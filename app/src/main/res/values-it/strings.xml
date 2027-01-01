@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Salva tutte le impostazioni, i nomi utente/e-mail salvati e le parole apprese in un file, o ripristinali da uno.</string>
     <string name="d278_title">Backup e ripristino</string>
     <string name="d278_intro">L\'esportazione salva le impostazioni, i nomi utente/e-mail salvati, le parole apprese e la lista nera delle parole in un unico file. L\'importazione reintegra un file esportato in precedenza - i dati esistenti su questo dispositivo non vengono mai sostituiti, solo integrati. I dati di lingua vengono importati solo per un pacchetto lingua già installato qui.</string>
+    <string name="d733_cloud_note">AdaptKey tiene tutti i suoi dati fuori dal backup di Android nel cloud. Dopo una reinstallazione nulla torna da solo, quindi prima esporta. Quando configuri un nuovo dispositivo, il trasferimento diretto da quello vecchio può portare con sé i tuoi dati.</string>
     <string name="d278_export_button">Esporta</string>
     <string name="d278_import_button">Importa</string>
     <string name="d278_export_success">Backup salvato.</string>

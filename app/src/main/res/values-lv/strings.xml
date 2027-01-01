@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Saglabājiet visus iestatījumus, saglabātos lietotājvārdus/e-pasta adreses un apgūtos vārdus failā vai atjaunojiet tos no faila.</string>
     <string name="d278_title">Dublēšana un atjaunošana</string>
     <string name="d278_intro">Eksports saglabā jūsu iestatījumus, saglabātos lietotājvārdus/e-pasta adreses, apgūtos vārdus un vārdu melno sarakstu vienā failā. Imports atkal apvieno iepriekš eksportētu failu - esošie dati šajā ierīcē nekad netiek aizstāti, tikai papildināti. Valodas dati tiek importēti tikai valodu pakotnei, ko jau esat šeit instalējis.</string>
+    <string name="d733_cloud_note">AdaptKey visus savus datus patur ārpus Android mākoņa dublējuma. Pēc lietotnes atkārtotas instalēšanas nekas neatgriežas pats no sevis, tāpēc vispirms eksportējiet. Iestatot jaunu ierīci, tiešā pārsūtīšana no vecās var paņemt līdzi arī jūsu datus.</string>
     <string name="d278_export_button">Eksportēt</string>
     <string name="d278_import_button">Importēt</string>
     <string name="d278_export_success">Dublējums saglabāts.</string>

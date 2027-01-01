@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Išsaugokite visus nustatymus, išsaugotus naudotojų vardus/el. pašto adresus ir išmoktus žodžius faile arba atkurkite juos iš failo.</string>
     <string name="d278_title">Atsarginė kopija ir atkūrimas</string>
     <string name="d278_intro">Eksportas išsaugo jūsų nustatymus, išsaugotus naudotojų vardus/el. pašto adresus, išmoktus žodžius ir žodžių juodąjį sąrašą viename faile. Importas vėl sujungia anksčiau eksportuotą failą - esami šio įrenginio duomenys niekada nepakeičiami, tik papildomi. Kalbos duomenys importuojami tik jau čia įdiegtam kalbos paketui.</string>
+    <string name="d733_cloud_note">AdaptKey visus savo duomenis laiko už „Android“ atsarginės kopijos debesyje ribų. Iš naujo įdiegus programą niekas negrįžta savaime, todėl pirmiausia eksportuokite. Nustatant naują įrenginį, tiesioginis perkėlimas iš senojo gali perkelti ir jūsų duomenis.</string>
     <string name="d278_export_button">Eksportuoti</string>
     <string name="d278_import_button">Importuoti</string>
     <string name="d278_export_success">Atsarginė kopija išsaugota.</string>

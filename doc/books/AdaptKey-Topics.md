@@ -893,5 +893,6 @@ Conventions:
 | D-730 | Key Assignment Editor (Deferred) | DEFERRED 2027-01-01 by the user, plan `key-assignment-editor.md`: a visual editor for the long-press characters; every special character can be moved or removed, language letters keep their places and take precedence | ← GitHub issue 41, D-727/D-728 |
 | D-731 | Verbatim Fields Stay Verbatim | web address, login and password fields no longer get a space after a comma, a capital after a hyphen, or the automatic capital armed before the login mode was switched on | ← Found 2027-01-01 while building D-729 |
 | D-732 | LLM Button Sign | "LLM" is drawn as an icon that never wraps, and the signs of the extra row and the field switches stop growing with the system font where the button ends | ← User request 2027-01-01, found while building D-729 |
+| D-733 | No Cloud Backup | Android's own backup takes nothing of AdaptKey into the cloud, while the direct transfer to a new device takes everything; the backup screen says so | ← Found and decided by the user 2027-01-01, ← D-676 |
 
-**Next free number: D-733.** (Highest assigned: D-732.)
+**Next free number: D-734.** (Highest assigned: D-733.)

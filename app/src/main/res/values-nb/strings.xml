@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Lagre alle innstillinger, lagrede brukernavn/e-postadresser og innlærte ord i en fil, eller gjenopprett dem fra en.</string>
     <string name="d278_title">Sikkerhetskopiering og gjenoppretting</string>
     <string name="d278_intro">Eksport lagrer innstillingene, lagrede brukernavn/e-postadresser, innlærte ord og ordsvartelisten i én enkelt fil. Import slår sammen en tidligere eksportert fil igjen - eksisterende data på denne enheten erstattes aldri, bare utvides. Språkdata importeres bare for en språkpakke du allerede har installert her.</string>
+    <string name="d733_cloud_note">AdaptKey holder alle dataene sine utenfor Androids sikkerhetskopi i skyen. Etter en ny installasjon kommer ingenting tilbake av seg selv, så eksporter først. Når du setter opp en ny enhet, kan direkte overføring fra den gamle ta med dataene dine.</string>
     <string name="d278_export_button">Eksporter</string>
     <string name="d278_import_button">Importer</string>
     <string name="d278_export_success">Sikkerhetskopien lagret.</string>

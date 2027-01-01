@@ -380,6 +380,7 @@
     <string name="d278_pref_summary">Guarda todos los ajustes, los usuarios y correos guardados y las palabras aprendidas en un archivo, o restáuralos desde uno.</string>
     <string name="d278_title">Copia de seguridad y restauración</string>
     <string name="d278_intro">Exportar guarda tus ajustes, los usuarios y correos guardados, las palabras aprendidas y la lista negra de palabras en un solo archivo. Importar vuelve a integrar un archivo exportado antes - los datos existentes en este dispositivo nunca se reemplazan, solo se amplían. Los datos de idioma solo se importan para un paquete de idioma que ya tengas instalado aquí.</string>
+    <string name="d733_cloud_note">AdaptKey mantiene todos sus datos fuera de la copia de seguridad de Android en la nube. Tras reinstalar la app, nada vuelve por sí solo, así que exporta antes. Al configurar un dispositivo nuevo, la transferencia directa desde el antiguo puede llevarse tus datos.</string>
     <string name="d278_export_button">Exportar</string>
     <string name="d278_import_button">Importar</string>
     <string name="d278_export_success">Copia de seguridad guardada.</string>
