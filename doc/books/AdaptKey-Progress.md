@@ -811,6 +811,9 @@ its note lives under Older Rounds). Never read this section in full - locate per
   Tests: `NumericFieldRoboTest` with real `EditText` fields. No plan, Spec L-07.
 - **D-721 [Singular Beside Plural] - DONE (1.6.64), closed by the user 2026-12-31:** `CasusEngine.Choice.keepsWord` keeps a typed noun's other
   number behind the right form, thresholds `MIN_NUMBER_LEAD` and `MIN_LEARNED_NUMBER_LEAD`. Full record in History §742.
+- **D-723 [Word Pairs Keep Spelling] - DONE (1.6.66), not yet confirmed on the phone:** columns `spelling` and `rival` in both learned n-gram tables,
+  rules in `NgramSpelling`, evidence from `AdaptKeyService.typedSpelling` and `recasedLastWord`, `Suggestion.isSpelled` keeps the capitals on screen.
+  Tests: `NgramSpellingRoboTest`, `ForeignNameAndAcronymRoboTest`. No plan, full record in History §744.
 - **D-722 [Foreign Names and Acronyms] - DONE (1.6.65), not yet confirmed on the phone:** `DictionarySuggestionProvider.foreignCasing` gives a next
   word the spelling of another installed language, `RawCoordinateCorrection.isProtected` keeps words in capitals. Tests:
   `ForeignNameAndAcronymRoboTest`. No plan, full record in History §743.

@@ -13,6 +13,7 @@ import android.view.inputmethod.EditorInfo
 import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
 import de.froehlichmedia.adaptkey.dictionary.PendingLearnStore
+import de.froehlichmedia.adaptkey.dictionary.SpellingEvidence
 import de.froehlichmedia.adaptkey.dictionary.WordEntry
 import de.froehlichmedia.adaptkey.emoji.EmojiDatasetLoader
 import de.froehlichmedia.adaptkey.keyboard.Key
@@ -196,7 +197,7 @@ class SecondLanguageServiceRoboTest {
             enter(level)
             call("selectActiveDictionary", "das ")
             assertTrue(field("dictionaryStore") !== english)
-            call("learnWord", "already")
+            call("learnWord", "already", SpellingEvidence.TYPED)
             assertEquals(level.name, count, PendingLearnStore.count(service, "already"))
         }
     }

@@ -15,6 +15,7 @@ import de.froehlichmedia.adaptkey.diagnostics.DiagnosticLog
 import de.froehlichmedia.adaptkey.dictionary.DictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.PendingLearnStore
+import de.froehlichmedia.adaptkey.dictionary.SpellingEvidence
 import de.froehlichmedia.adaptkey.dictionary.WordEntry
 import de.froehlichmedia.adaptkey.emoji.EmojiDatasetLoader
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
@@ -283,7 +284,7 @@ class ProofreadServiceRoboTest {
         inject(AdaptKeyService::class.java, "previousPreviousWord", null)
         inject(AdaptKeyService::class.java, "dictionaryStore", (field("stores") as Map<*, *>)[Language.GERMAN])
         listOf("Kinder", "Kindern", "und", "den").forEach { store.putWord(WordEntry(it, 1000L)) }
-        listOf("Wir", "gehen", "mit", "den", "Kinder", "und", "dem", "Wrnde").forEach { call("learnWord", it) }
+        listOf("Wir", "gehen", "mit", "den", "Kinder", "und", "dem", "Wrnde").forEach { call("learnWord", it, SpellingEvidence.TYPED) }
     }
     
     @Test

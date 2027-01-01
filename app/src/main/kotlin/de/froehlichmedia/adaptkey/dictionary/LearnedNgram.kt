@@ -12,5 +12,6 @@ package de.froehlichmedia.adaptkey.dictionary
  *
  * @property count the row's own reinforcement count
  * @property lastTouched epoch millis of the most recent write to this entry
+ * @property spelling D-723: how the user spells the last word here, or null if not known
  */
-data class LearnedNgram(val count: Long, val lastTouched: Long)
+data class LearnedNgram(val count: Long, val lastTouched: Long, val spelling: String? = null)

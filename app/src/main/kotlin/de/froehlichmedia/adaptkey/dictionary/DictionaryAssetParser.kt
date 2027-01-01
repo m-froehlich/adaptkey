@@ -24,8 +24,8 @@ import java.io.Reader
  */
 object DictionaryAssetParser {
     
-    /** A parsed bigram row. */
-    data class Bigram(val previousWord: String, val word: String, val count: Long)
+    /** A parsed bigram row. D-723: [spelling] is how the user spells [word] here; only a learned row can have one. */
+    data class Bigram(val previousWord: String, val word: String, val count: Long, val spelling: String? = null)
     
     /**
      * Parses word entries from the raw asset text.

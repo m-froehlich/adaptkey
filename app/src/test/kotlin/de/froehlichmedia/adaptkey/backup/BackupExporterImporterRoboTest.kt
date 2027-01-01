@@ -11,6 +11,7 @@ import de.froehlichmedia.adaptkey.dictionary.BlacklistEntry
 import de.froehlichmedia.adaptkey.dictionary.BlacklistOrigin
 import de.froehlichmedia.adaptkey.dictionary.DictionaryLoader
 import de.froehlichmedia.adaptkey.dictionary.PendingBlacklistEntry
+import de.froehlichmedia.adaptkey.dictionary.SpellingEvidence
 import de.froehlichmedia.adaptkey.dictionary.SqliteDictionaryStore
 import de.froehlichmedia.adaptkey.language.InstalledLanguagesStore
 import de.froehlichmedia.adaptkey.language.Language
@@ -71,6 +72,25 @@ class BackupExporterImporterRoboTest {
         assertEquals(777L, blacklisted.addedAtMillis)
         assertEquals(6, SettingsStore.prefs(context).getInt(SettingsStore.KEY_MAX_SUGGESTIONS, -1))
         assertEquals(2L, CredentialStore.all(context).single().frequency)
+    }
+    
+    @Test
+    fun spellingsOfWordPairsSurviveTheExportImportRoundTrip() {
+        val context = RuntimeEnvironment.getApplication()
+        InstalledLanguagesStore.add(context, Language.GERMAN)
+        val germanStore = SqliteDictionaryStore(context, DictionaryLoader.databaseName(Language.GERMAN))
+        // D-723
+        germanStore.learnContext("Republic", "Trade", "bei", SpellingEvidence.TYPED)
+        germanStore.learnContext("haus", "das", null)
+        val json = BackupJsonCodec.encode(BackupExporter.export(context))
+        repeat(2) { germanStore.unlearnContext("Republic", "Trade", "bei") }
+        assertEquals(null, germanStore.spellingAfter("bei", "Trade", "republic"))
+        
+        BackupImporter.import(context, requireNotNull(BackupJsonCodec.decode(json)))
+        
+        assertEquals("Republic", germanStore.spellingAfter(null, "Trade", "republic"))
+        assertEquals("Republic", germanStore.trigramWithTimestamp("bei", "Trade", "republic")?.spelling)
+        assertEquals(null, germanStore.spellingAfter(null, "das", "haus"))
     }
     
     @Test

@@ -879,4 +879,6 @@ Conventions:
 
 | D-722 | Foreign Names and Acronyms | a next word only another installed language knows is offered in that language's spelling ("Trade" -> "Republic"); a word typed in capitals is no longer replaced because of where the taps landed ("FSA" -> "GSA") | ← User report 2027-01-01 |
 
-**Next free number: D-723.** (Highest assigned: D-722.)
+| D-723 | Word Pairs Keep Spelling | learned bigrams and trigrams store how the user writes their last word, so a word that is usually lower case is offered with its capital inside a name ("Trade Republic", "die Grünen") | ← User proposal 2027-01-01 |
+
+**Next free number: D-724.** (Highest assigned: D-723.)

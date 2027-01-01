@@ -52,6 +52,7 @@ object BackupJsonCodec {
     private const val FIELD_PREVIOUS_WORD = "previousWord"
     private const val FIELD_PREVIOUS_PREVIOUS_WORD = "previousPreviousWord"
     private const val FIELD_COUNT = "count"
+    private const val FIELD_SPELLING = "spelling"
     private const val FIELD_TIMESTAMP = "timestampMillis"
     private const val FIELD_ORIGIN = "origin"
     private const val FIELD_ADDED_AT = "addedAtMillis"
@@ -171,6 +172,8 @@ object BackupJsonCodec {
             bigramObj.put(FIELD_PREVIOUS_WORD, bigram.previousWord)
             bigramObj.put(FIELD_WORD, bigram.word)
             bigramObj.put(FIELD_COUNT, bigram.count)
+            // D-723: optional like the lemma above.
+            bigram.spelling?.let { bigramObj.put(FIELD_SPELLING, it) }
             bigrams.put(bigramObj)
         }
         obj.put(FIELD_LEARNED_BIGRAMS, bigrams)
@@ -181,6 +184,7 @@ object BackupJsonCodec {
             trigramObj.put(FIELD_PREVIOUS_WORD, trigram.previousWord)
             trigramObj.put(FIELD_WORD, trigram.word)
             trigramObj.put(FIELD_COUNT, trigram.count)
+            trigram.spelling?.let { trigramObj.put(FIELD_SPELLING, it) }
             trigrams.put(trigramObj)
         }
         obj.put(FIELD_LEARNED_TRIGRAMS, trigrams)
@@ -217,6 +221,9 @@ object BackupJsonCodec {
         return obj
     }
     
+    /** D-723: null in files of older versions; a value that is not a spelling of the word is ignored. */
+    private fun spellingIn(ngram: JSONObject): String? = ngram.optString(FIELD_SPELLING, "").takeIf { it.isNotEmpty() && it.equals(ngram.getString(FIELD_WORD), ignoreCase = true) }
+    
     private fun decodeSection(obj: JSONObject): LanguageSection {
         val words = obj.getJSONArray(FIELD_LEARNED_WORDS)
         val learnedWords = (0 until words.length()).map { i ->
@@ -238,7 +245,8 @@ object BackupJsonCodec {
         val learnedBigrams = (0 until bigrams.length()).map { i ->
             val bigramObj = bigrams.getJSONObject(i)
             DictionaryAssetParser.Bigram(
-                bigramObj.getString(FIELD_PREVIOUS_WORD), bigramObj.getString(FIELD_WORD), bigramObj.getLong(FIELD_COUNT)
+                bigramObj.getString(FIELD_PREVIOUS_WORD), bigramObj.getString(FIELD_WORD), bigramObj.getLong(FIELD_COUNT),
+                spellingIn(bigramObj)
             )
         }
         val trigrams = obj.getJSONArray(FIELD_LEARNED_TRIGRAMS)
@@ -248,7 +256,8 @@ object BackupJsonCodec {
                 trigramObj.getString(FIELD_PREVIOUS_PREVIOUS_WORD),
                 trigramObj.getString(FIELD_PREVIOUS_WORD),
                 trigramObj.getString(FIELD_WORD),
-                trigramObj.getLong(FIELD_COUNT)
+                trigramObj.getLong(FIELD_COUNT),
+                spellingIn(trigramObj)
             )
         }
         val blacklistArray = obj.getJSONArray(FIELD_BLACKLIST)

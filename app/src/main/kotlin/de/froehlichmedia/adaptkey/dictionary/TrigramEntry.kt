@@ -13,10 +13,12 @@ package de.froehlichmedia.adaptkey.dictionary
  * @property previousWord the word immediately before [word] (lower-cased key, as stored)
  * @property word the predicted word (lower-cased key, as stored)
  * @property count the learned occurrence count
+ * @property spelling D-723: how the user spells [word] here, or null if not known
  */
 data class TrigramEntry(
     val previousPreviousWord: String,
     val previousWord: String,
     val word: String,
-    val count: Long
+    val count: Long,
+    val spelling: String? = null
 )

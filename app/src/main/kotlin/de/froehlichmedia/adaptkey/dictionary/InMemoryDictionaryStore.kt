@@ -40,6 +40,8 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
     // SqliteDictionaryStore's own learned_bigrams/learned_trigrams `last_touched` columns.
     private val learnedBigramTouch = HashMap<String, Long>()
     private val learnedTrigramTouch = HashMap<String, Long>()
+    // D-723: by bigram and trigram key; the two never collide, as their number of words differs.
+    private val spellings = HashMap<String, NgramSpelling>()
     private val generation = java.util.concurrent.atomic.AtomicLong()
     // D-688: the form layer, null without one.
     private var formPatterns: FormPatterns? = null
@@ -111,10 +113,12 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
         previousWord: String?,
         previousPreviousWord: String?,
         seedFrequency: Long,
-        categoryHint: PartOfSpeech?
+        categoryHint: PartOfSpeech?,
+        spelling: SpellingEvidence
     ): Unit = write {
         val key = word.lowercase()
         val existing = learned[key]
+        val familiar = listOfNotNull(existing?.word, unigrams[key]?.word)
         // D-264: a fresh learned entry uses the casing actually typed/committed, not the bundled entry's
         // own (if any) - letting a deliberately different-cased spelling (e.g. a preferred all-caps
         // acronym) become the one that wins in entryOf()/unigramsByPrefix() merges, instead of being
@@ -153,16 +157,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
             linkExistingInflectionsTo(key)
         }
         learnedTouch[key] = clock()
-        if (previousWord != null) {
-            val bigramKey = bigramKey(previousWord, word)
-            learnedBigrams[bigramKey] = (learnedBigrams[bigramKey] ?: 0L) + 1L
-            learnedBigramTouch[bigramKey] = clock()
-            if (previousPreviousWord != null) {
-                val trigramKey = trigramKey(previousPreviousWord, previousWord, word)
-                learnedTrigrams[trigramKey] = (learnedTrigrams[trigramKey] ?: 0L) + 1L
-                learnedTrigramTouch[trigramKey] = clock()
-            }
-        }
+        addContext(word, previousWord, previousPreviousWord, spelling, familiar)
     }
     
     /**
@@ -180,17 +175,32 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
         }
     }
     
-    override fun learnContext(word: String, previousWord: String?, previousPreviousWord: String?): Unit = write {
+    override fun learnContext(word: String, previousWord: String?, previousPreviousWord: String?, spelling: SpellingEvidence): Unit = write {
         // D-327: only the n-gram context, never the unigram - see the interface KDoc.
-        if (previousWord != null) {
-            val bigramKey = bigramKey(previousWord, word)
-            learnedBigrams[bigramKey] = (learnedBigrams[bigramKey] ?: 0L) + 1L
-            learnedBigramTouch[bigramKey] = clock()
-            if (previousPreviousWord != null) {
-                val trigramKey = trigramKey(previousPreviousWord, previousWord, word)
-                learnedTrigrams[trigramKey] = (learnedTrigrams[trigramKey] ?: 0L) + 1L
-                learnedTrigramTouch[trigramKey] = clock()
-            }
+        addContext(word, previousWord, previousPreviousWord, spelling, listOfNotNull(learnedCasingOf(word), bundledCasingOf(word)))
+    }
+    
+    private fun addContext(word: String, previousWord: String?, previousPreviousWord: String?, evidence: SpellingEvidence, familiar: List<String>) {
+        if (previousWord == null) {
+            return
+        }
+        val bigramKey = bigramKey(previousWord, word)
+        learnedBigrams[bigramKey] = (learnedBigrams[bigramKey] ?: 0L) + 1L
+        learnedBigramTouch[bigramKey] = clock()
+        val inBigram = spellings[bigramKey] ?: NgramSpelling.UNKNOWN
+        spellings[bigramKey] = inBigram.after(word, evidence, familiar)
+        if (previousPreviousWord != null) {
+            val trigramKey = trigramKey(previousPreviousWord, previousWord, word)
+            learnedTrigrams[trigramKey] = (learnedTrigrams[trigramKey] ?: 0L) + 1L
+            learnedTrigramTouch[trigramKey] = clock()
+            spellings[trigramKey] = (spellings[trigramKey] ?: NgramSpelling.UNKNOWN).after(word, evidence, inBigram.word?.let(::listOf) ?: familiar)
+        }
+    }
+    
+    override fun decideSpelling(word: String, previousWord: String): Unit = write {
+        val pair = bigramKey(previousWord, word)
+        for (key in learnedBigrams.keys.filter { it == pair } + learnedTrigrams.keys.filter { it.endsWith(BIGRAM_SEPARATOR + pair) }) {
+            spellings[key] = NgramSpelling(word)
         }
     }
     
@@ -217,8 +227,10 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
             if (count <= 0L) {
                 learnedBigrams.remove(bigramKey)
                 learnedBigramTouch.remove(bigramKey)
+                spellings.remove(bigramKey)
             } else {
                 learnedBigrams[bigramKey] = count
+                spellings.computeIfPresent(bigramKey) { _, spelling -> spelling.without(word) }
                 learnedBigramTouch[bigramKey] = clock()
             }
             if (previousPreviousWord != null) {
@@ -227,8 +239,10 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
                 if (trigramCount <= 0L) {
                     learnedTrigrams.remove(trigramKey)
                     learnedTrigramTouch.remove(trigramKey)
+                    spellings.remove(trigramKey)
                 } else {
                     learnedTrigrams[trigramKey] = trigramCount
+                    spellings.computeIfPresent(trigramKey) { _, spelling -> spelling.without(word) }
                     learnedTrigramTouch[trigramKey] = clock()
                 }
             }
@@ -322,7 +336,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
     override fun learnedBigramWithTimestamp(previousWord: String, word: String): LearnedNgram? {
         val key = bigramKey(previousWord, word)
         val count = learnedBigrams[key] ?: return null
-        return LearnedNgram(count, learnedBigramTouch[key] ?: 0L)
+        return LearnedNgram(count, learnedBigramTouch[key] ?: 0L, spellings[key]?.word)
     }
     
     // D-603-followup: the guaranteed bundled remainder in nextWords()' learned-priority cut -
@@ -372,7 +386,7 @@ class InMemoryDictionaryStore(private val clock: () -> Long = { System.currentTi
     override fun trigramWithTimestamp(previousPreviousWord: String, previousWord: String, word: String): LearnedNgram? {
         val key = trigramKey(previousPreviousWord, previousWord, word)
         val count = learnedTrigrams[key] ?: return null
-        return LearnedNgram(count, learnedTrigramTouch[key] ?: 0L)
+        return LearnedNgram(count, learnedTrigramTouch[key] ?: 0L, spellings[key]?.word)
     }
     
     override fun nextWordsTrigram(previousPreviousWord: String, previousWord: String, limit: Int): List<String> {

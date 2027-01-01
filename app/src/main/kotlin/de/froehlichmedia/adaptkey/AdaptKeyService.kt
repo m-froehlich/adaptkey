@@ -105,6 +105,7 @@ import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.LearnedWordExpirySweep
 import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
 import de.froehlichmedia.adaptkey.dictionary.PendingLearnStore
+import de.froehlichmedia.adaptkey.dictionary.SpellingEvidence
 import de.froehlichmedia.adaptkey.dictionary.SplitResult
 import de.froehlichmedia.adaptkey.dictionary.SqliteDictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.TokenRepair
@@ -7892,7 +7893,7 @@ class AdaptKeyService : InputMethodService() {
     
     private fun moveContext(old: LearnRecord, new: ProofreadLearning.InContext) {
         // A word that is still being counted has no word sequence yet.
-        if (old.outcome != LearnOutcome.PENDING) {
+        if (old.outcome != LearnOutcome.PENDING || old.isPendingInContext) {
             queueDictionaryWrite(old.word) {
                 it.unlearnContext(old.word, old.previousWord, old.previousPreviousWord)
                 it.learnContext(old.word, new.previous, new.beforePrevious)
@@ -7911,7 +7912,12 @@ class AdaptKeyService : InputMethodService() {
     private fun giveBack(record: LearnRecord) {
         when {
             record.isContextOnly -> queueDictionaryWrite(record.word) { it.learnContext(record.word, record.previousWord, record.previousPreviousWord) }
-            record.outcome == LearnOutcome.PENDING -> PendingLearnStore.increment(this, record.word)
+            record.outcome == LearnOutcome.PENDING -> {
+                PendingLearnStore.increment(this, record.word)
+                if (record.isPendingInContext) {
+                    queueDictionaryWrite(record.word) { it.learnContext(record.word, record.previousWord, record.previousPreviousWord) }
+                }
+            }
             record.outcome != LearnOutcome.SKIPPED -> queueDictionaryWrite(record.word) { it.learn(record.word, record.previousWord, record.previousPreviousWord) }
         }
     }
@@ -7920,7 +7926,7 @@ class AdaptKeyService : InputMethodService() {
         previousWord = word.previous
         previousPreviousWord = word.beforePrevious
         tokenSentenceStart = word.previous == null
-        return learnWord(word.word)
+        return learnWord(word.word, SpellingEvidence.TYPED)
     }
     
     private fun learnContextOf(word: ProofreadLearning.InContext): LearnRecord? {
@@ -9209,6 +9215,12 @@ class AdaptKeyService : InputMethodService() {
         // still caught here.
         diag("AdaptKeyJitter") { "finalizeAndCommit: typed=\"$typed\" -> finalWord=\"$finalWord\" delimiter=\"$delimiter\"" }
         
+        val recased = if (finalWord == typed) recasedLastWord(ic, typed) else null
+        val spelling = when {
+            recased != null -> SpellingEvidence.DECIDED
+            finalWord == typed -> typedSpelling(typed)
+            else -> SpellingEvidence.NONE
+        }
         val commitAnchor = composingAnchor
         val commitFollowerKnown = tokenEndFollowerKnown
         ic.setComposingText(finalWord, 1)
@@ -9223,7 +9235,12 @@ class AdaptKeyService : InputMethodService() {
             val reclaimNoOp = commitFollowerKnown && lastCommitted != null && !WordExtent.isWordChar(lastCommitted)
             caretLedger.record(commitAnchor + committedLength, SystemClock.uptimeMillis(), editorIpc.mutations, reclaimNoOp)
         }
-        val learnRecord = learnWord(finalWord)
+        if (recased != null) {
+            previousWord = recased.previous
+            previousPreviousWord = recased.beforePrevious
+        }
+        val learnRecord = learnWord(finalWord, spelling)
+        recased?.previous?.let { decideSpelling(finalWord, it) }
         
         if (finalWord != typed) {
             undoTyped = typed
@@ -9438,7 +9455,7 @@ class AdaptKeyService : InputMethodService() {
         resetWordEndShift()
         ic.commitText(delimiter, 1)
         if (learn) {
-            learnWord(word)
+            learnWord(word, SpellingEvidence.DECIDED)
         }
         clearUndo()
         // D-43: predict the next word instead of leaving the bar blank.
@@ -11755,15 +11772,17 @@ class AdaptKeyService : InputMethodService() {
                 continue
             }
             val lower = word.replaceFirstChar { it.lowercaseChar() }
-            val upper = word.replaceFirstChar { it.uppercaseChar() }
+            val upper = if (candidate.isSpelled) word else word.replaceFirstChar { it.uppercaseChar() }
             if (key == input.lowercase()) {
                 val alternate = if (input.first().isUpperCase()) lower else upper
                 chips += SuggestionController.DisplayItem(
                     text = alternate, kind = SuggestionController.Kind.AMBIGUOUS_CASE, word = alternate
                 )
             } else {
-                chips += SuggestionController.DisplayItem(text = lower, kind = SuggestionController.Kind.AMBIGUOUS_CASE, word = lower)
-                chips += SuggestionController.DisplayItem(text = upper, kind = SuggestionController.Kind.AMBIGUOUS_CASE, word = upper)
+                // D-723: the user's own spelling leads.
+                for (casing in if (candidate.isSpelled) listOf(upper, lower) else listOf(lower, upper)) {
+                    chips += SuggestionController.DisplayItem(text = casing, kind = SuggestionController.Kind.AMBIGUOUS_CASE, word = casing)
+                }
             }
         }
         return chips
@@ -12193,7 +12212,9 @@ class AdaptKeyService : InputMethodService() {
         val previousPreviousWord: String?,
         val outcome: LearnOutcome,
         // D-673: SKIPPED, but the words before it were learned all the same.
-        val isContextOnly: Boolean = false
+        val isContextOnly: Boolean = false,
+        // D-723: PENDING, but the words before it were learned already, as only the casing is new.
+        val isPendingInContext: Boolean = false
     )
     
     /** D-673: what has been learned in this field so far, and in which dictionary; never stored. */
@@ -12316,7 +12337,13 @@ class AdaptKeyService : InputMethodService() {
         dictionaryWriter.submit(listOf(word)) { store.inWriteTransaction { write(store) } }
     }
     
-    private fun learnWord(word: String?): LearnRecord {
+    /**
+     * @param word the committed word
+     * @param spelling D-723: what its casing says about how the user spells it here; nothing if it comes from a suggestion or a rule
+     *
+     * @return what was learned
+     */
+    private fun learnWord(word: String?, spelling: SpellingEvidence = SpellingEvidence.NONE): LearnRecord {
         // D-669: the incognito read/write shield - nothing from a flagged (or otherwise
         // learning-suppressed) field ever reaches the store. A SKIPPED record is the exact outcome an
         // unlearnable word produces, so the A-07 undo machinery downstream sees a shape it already
@@ -12381,7 +12408,7 @@ class AdaptKeyService : InputMethodService() {
             // records only the bigram/trigram, not the unigram, so the Learned Words editor stays clean; a
             // blacklisted word's context is never recorded, mirroring learn()'s own caller-side guard.
             if (!dictionaryStore.isBlacklisted(word)) {
-                queueDictionaryWrite(word) { it.learnContext(word, context, contextContext) }
+                queueDictionaryWrite(word) { it.learnContext(word, context, contextContext, spelling) }
                 isContextOnly = true
             }
             LearnOutcome.SKIPPED
@@ -12423,7 +12450,7 @@ class AdaptKeyService : InputMethodService() {
             // and German orthography agrees with the new learnings - a substantivised anglicism ("der
             // Download", "das Meeting") is capitalised. One retype of the pair after the update seeds the
             // entry: the casing of past typings was never stored anywhere (bigrams carry fold keys only).
-            queueDictionaryWrite(word) { it.learnContext(word, context, contextContext) }
+            queueDictionaryWrite(word) { it.learnContext(word, context, contextContext, spelling) }
             isContextOnly = true
             LearnOutcome.SKIPPED
         } else if (dictionaryStore.isCasingBlacklisted(word)) {
@@ -12443,7 +12470,7 @@ class AdaptKeyService : InputMethodService() {
             // all), or an already-established differently-cased override of a bundled one - reinforce it
             // directly; learn() itself keeps that entry's own already-established casing fixed regardless
             // of this exact call's casing (see its own KDoc).
-            queueDictionaryWrite(word) { it.learn(word, context, contextContext, categoryHint = categoryHint) }
+            queueDictionaryWrite(word) { it.learn(word, context, contextContext, categoryHint = categoryHint, spelling = spelling) }
             LearnOutcome.LEARNED
         } else if (isPendingBlacklistRecurrence(word)) {
             // D-177 / D-488: this exact word was provisionally forgotten (G-04 drag-to-trash, or the
@@ -12457,7 +12484,7 @@ class AdaptKeyService : InputMethodService() {
             // through the ordinary learn path below - the user keeps typing their word normally, and a
             // reject/ignore clears the stale mark together with the chip.
             armBlacklistConfirmDuringCommit(word)
-            promoteOrCountPending(word, context, contextContext, categoryHint)
+            promoteOrCountPending(word, context, contextContext, categoryHint, spelling)
         } else if (dictionaryStore.isBlacklisted(word)) {
             // D-253: an already permanently blacklisted word (typically from the isPendingBlacklistRecurrence
             // escalation just above, an earlier commit) must never be allowed to count back up through the
@@ -12468,12 +12495,17 @@ class AdaptKeyService : InputMethodService() {
             PendingLearnStore.clear(this, word)
             LearnOutcome.SKIPPED
         } else {
-            promoteOrCountPending(word, context, contextContext, categoryHint)
+            promoteOrCountPending(word, context, contextContext, categoryHint, spelling)
         }
         // D-246: shift the two-word trigram context in lockstep, oldest value first.
         previousPreviousWord = previousWord
         previousWord = word
-        val record = LearnRecord(word, context, contextContext, outcome, isContextOnly)
+        // D-723: a known word in a casing of its own is no typo, so its context counts from the first time on.
+        val isPendingInContext = outcome == LearnOutcome.PENDING && bundledCasing != null
+        if (isPendingInContext) {
+            queueDictionaryWrite(word) { it.learnContext(word, context, contextContext, spelling) }
+        }
+        val record = LearnRecord(word, context, contextContext, outcome, isContextOnly, isPendingInContext)
         rememberForBackspaceUnlearn(record)
         noteFieldLearning(record)
         // D-488: this commit counts toward the pending confirmation chip's yield threshold (two commits
@@ -12494,12 +12526,13 @@ class AdaptKeyService : InputMethodService() {
         word: String,
         context: String?,
         contextContext: String?,
-        categoryHint: PartOfSpeech?
+        categoryHint: PartOfSpeech?,
+        spelling: SpellingEvidence
     ): LearnOutcome {
         val pendingCount = PendingLearnStore.increment(this, word)
         if (pendingCount >= learnThresholdFor(word)) {
             queueDictionaryWrite(word) {
-                it.learn(word, context, contextContext, seedFrequency = pendingCount.toLong(), categoryHint = categoryHint)
+                it.learn(word, context, contextContext, seedFrequency = pendingCount.toLong(), categoryHint = categoryHint, spelling = spelling)
             }
             PendingLearnStore.clear(this, word)
             // D-606: a promotion whose surface is the §6-shaped capitalization of a bundled word the
@@ -12711,7 +12744,12 @@ class AdaptKeyService : InputMethodService() {
             // same way; only the chip over it differed.
             LearnOutcome.LEARNED, LearnOutcome.PROMOTED, LearnOutcome.PROMOTED_CAPS_CONFIRM ->
                 queueDictionaryWrite(record.word) { it.unlearn(record.word, record.previousWord, record.previousPreviousWord) }
-            LearnOutcome.PENDING -> PendingLearnStore.decrement(this, record.word)
+            LearnOutcome.PENDING -> {
+                PendingLearnStore.decrement(this, record.word)
+                if (record.isPendingInContext) {
+                    queueDictionaryWrite(record.word) { it.unlearnContext(record.word, record.previousWord, record.previousPreviousWord) }
+                }
+            }
         }
     }
     
@@ -12821,7 +12859,7 @@ class AdaptKeyService : InputMethodService() {
         val contextContext = context?.let { learningContext(previousPreviousWord) }
         // D-404: see learnWord()'s own identical categoryHint reasoning.
         val categoryHint = if (word.first().isUpperCase() && !tokenSentenceStart) PartOfSpeech.NOUN else null
-        queueDictionaryWrite(word) { it.learn(word, context, contextContext, categoryHint = categoryHint) }
+        queueDictionaryWrite(word) { it.learn(word, context, contextContext, categoryHint = categoryHint, spelling = SpellingEvidence.TYPED) }
         PendingLearnStore.clear(this, word)
         previousPreviousWord = previousWord
         previousWord = word
@@ -12884,6 +12922,7 @@ class AdaptKeyService : InputMethodService() {
                 // whitespace/'-'/space-eating punctuation already follows, so the kept word never glues
                 // or doubles a separator.
                 val trailingSpace = suggestionTrailingSpace(ic)
+                val spelling = typedSpelling(typed)
                 ic.finishComposingText()
                 if (trailingSpace.isNotEmpty()) {
                     ic.commitText(trailingSpace, 1)
@@ -12891,7 +12930,7 @@ class AdaptKeyService : InputMethodService() {
                 clearComposing()
                 controller.declineAutocorrect()
                 // S-06: repeated verbatim confirmation is a learning signal (cf. B-03).
-                learnWord(typed)
+                learnWord(typed, spelling)
                 // D-617: the verbatim word landed directly after an open hyphen exactly like a
                 // manually typed close would ("Trogata-" + verbatim-kept "Team" reads
                 // "Trogata-Team" in the field) - the chain closes with it, never leaking into a
@@ -13931,6 +13970,7 @@ class AdaptKeyService : InputMethodService() {
                 // behaviour above is D-646's own confirmed semantics and stays untouched.
                 if (!incognitoEffective) {
                     migrateLearnedCasing(preFlip, composing.toString())
+                    contextInText(ic, composing.toString())?.previous?.let { decideSpelling(composing.toString(), it) }
                 }
                 maybeArmCaseChangeTip()
             }
@@ -13972,6 +14012,43 @@ class AdaptKeyService : InputMethodService() {
             store.inWriteTransaction { CaseLearningMigration.migrate(store, oldWord, newWord) }
         }
         diag("AdaptKeyDict", "case-learning-migration queued: \"$oldWord\" -> \"$newWord\"")
+    }
+    
+    /** D-723: the casing just chosen for [word] holds from now on after the words before it. */
+    private fun decideSpelling(word: String, previous: String) {
+        if (!learningSuppressed) {
+            queueDictionaryWrite(word) { it.decideSpelling(word, previous) }
+        }
+    }
+    
+    /** The composing [word] with the words that stand before it in the text, which are not always the last ones committed. */
+    private fun contextInText(ic: InputConnection, word: String): ProofreadLearning.InContext? {
+        val before = ic.getTextBeforeCursor(MAX_CONTEXT_LOOKBACK, 0)?.toString()?.dropLast(composingCursor) ?: return null
+        return ProofreadLearning.inContext(before + word, before.length)
+    }
+    
+    /**
+     * D-723: whether [typed] replaces the word committed last by the same one in another casing. That is a correction by hand and as
+     * clear as a double shift; [previousWord] still is the word replaced, not the one before it.
+     *
+     * @return the word in its real context, or null if it is an ordinary word
+     */
+    private fun recasedLastWord(ic: InputConnection, typed: String): ProofreadLearning.InContext? {
+        val last = previousWord
+        if (last == null || last == typed || !last.equals(typed, ignoreCase = true)) {
+            return null
+        }
+        return contextInText(ic, typed)?.takeIf { it.previous != null && !it.previous.equals(last, ignoreCase = true) }
+    }
+    
+    /**
+     * D-723: whether the casing of the word being committed is the user's. It is not at the start of a sentence, where the field
+     * asks for capitals, and in a text written in capitals throughout. Ask before the composing text is cleared.
+     */
+    private fun typedSpelling(typed: String): SpellingEvidence {
+        val isShouting = keyboardView?.capsLock == true && Acronym.isAcronym(typed) && previousWord?.let(Acronym::isAcronym) == true
+        val isFieldCasing = capsMode != CapsMode.NONE && !fieldMandateOverridden
+        return if (tokenSentenceStart || tokenAutoCapital || isFieldCasing || isShouting) SpellingEvidence.NONE else SpellingEvidence.TYPED
     }
     
     private fun resetWordEndShift() {

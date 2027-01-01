@@ -127,7 +127,18 @@ class DictionarySuggestionProvider(
         val ranked = boostExactAcronymSibling(token, candidates.values)
             .filter { it.word !in pinnedWords }
             .sortedByDescending { it.score }
+            .take(maxCandidates)
+            .map { if (bundledOnly) it else spelledAsLearned(it, previousWord, previousPreviousWord) }
+            .filter { it.word !in pinnedWords }
+            .distinctBy { it.word }
         return (pinned + ranked).take(maxCandidates)
+    }
+    
+    /** D-723: [suggestion] in the user's own spelling after the previous words, if there is one. */
+    private fun spelledAsLearned(suggestion: Suggestion, previousWord: String?, previousPreviousWord: String?): Suggestion {
+        val spelling = previousWord?.takeUnless { it.isBlank() }?.let { store.spellingAfter(previousPreviousWord, it, suggestion.word) } ?: return suggestion
+        // Lower case stays open to the rules for capitals, e.g. after an explicit Shift.
+        return suggestion.copy(word = spelling, isSpelled = spelling.any { it.isUpperCase() })
     }
     
     /**
@@ -994,7 +1005,8 @@ class DictionarySuggestionProvider(
                 // lowercase wkey over the deliberately learned "World". With no bundled entry there is no
                 // corpus rival, so the learned surface is the only casing evidence there is - personal-only
                 // evidence in exactly D-617's own sense, one branch earlier.
-                Suggestion(resolveContinuationSurface(previousWord, word, bundledOnly), value)
+                val surface = Suggestion(resolveContinuationSurface(previousWord, word, bundledOnly), value)
+                if (bundledOnly) surface else spelledAsLearned(surface, previousWord, previousPreviousWord)
             }
     }
     
@@ -1007,6 +1019,7 @@ class DictionarySuggestionProvider(
      * with no bundled entry at all the learned surface is the only casing evidence there is (D-629).
      * D-722: with neither, another language's spelling counts ("Trade" -> "Republic"); a foreign word typed
      * in its own spelling is never learned (D-494), so there is no learned surface to find.
+     * D-723: all this only holds as long as the n-gram has no spelling of its own, see [spelledAsLearned].
      * Serves the next-word window directly and the M1 model candidates through
      * [resolveSurfaceForNextWord]'s override.
      *

@@ -86,6 +86,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         ensureLearnedUserEditedColumn(db)
         ensureBigramLastTouchedColumn(db)
         ensureTrigramLastTouchedColumn(db)
+        ensureSpellingColumns(db)
         ensureBlacklistProvenanceColumns(db)
         // Loaded at open (the stores are opened off the main thread), so the first lookup never queries.
         blacklistKeys()
@@ -370,6 +371,23 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             database.setTransactionSuccessful()
         } finally {
             database.endTransaction()
+        }
+    }
+    
+    /**
+     * D-723: adds the columns of [NgramSpelling] to both learned n-gram tables. Older rows have no spelling; nothing recorded it.
+     */
+    private fun ensureSpellingColumns(database: SQLiteDatabase) {
+        for (table in listOf(TABLE_LEARNED_BIGRAMS, TABLE_LEARNED_TRIGRAMS)) {
+            val columns = database.rawQuery("PRAGMA table_info($table)", null).use { cursor ->
+                val nameIndex = cursor.getColumnIndex("name")
+                generateSequence { if (cursor.moveToNext()) cursor.getString(nameIndex) else null }.toSet()
+            }
+            for (column in listOf("spelling", "rival")) {
+                if (column !in columns) {
+                    database.execSQL("ALTER TABLE $table ADD COLUMN $column TEXT")
+                }
+            }
         }
     }
     
@@ -830,7 +848,8 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         previousWord: String?,
         previousPreviousWord: String?,
         seedFrequency: Long,
-        categoryHint: PartOfSpeech?
+        categoryHint: PartOfSpeech?,
+        spelling: SpellingEvidence
     ) {
         // D-177: always the learned table, regardless of whether word is also a bundled entry - reinforcing
         // an already-bundled word (e.g. "der") adds/updates a small personal overlay here rather than ever
@@ -838,6 +857,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         // both sources back together for ranking, so personalisation still works exactly as before from the
         // caller's perspective.
         val existing = learnedEntryOf(word)
+        val familiar = listOfNotNull(existing?.word, bundledEntryOf(word)?.word)
         // D-264: a fresh learned entry uses the casing actually typed/committed, not the bundled entry's
         // own (if any) - letting a deliberately different-cased spelling (e.g. a preferred all-caps
         // acronym) become the one that wins in entryOf()/unigramsByPrefix() merges, instead of being
@@ -878,20 +898,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             // "Hund" learned afterwards).
             linkExistingInflectionsTo(canonical)
         }
-        if (previousWord != null) {
-            putBigramInternal(
-                TABLE_LEARNED_BIGRAMS, previousWord, word, learnedBigramFrequency(previousWord, word) + 1L,
-                lastTouched = System.currentTimeMillis()
-            )
-            // D-246: S-07 trigram support - personal-only, so only ever written here, never seeded.
-            if (previousPreviousWord != null) {
-                putTrigramInternal(
-                    previousPreviousWord, previousWord, word,
-                    trigramFrequency(previousPreviousWord, previousWord, word) + 1L,
-                    lastTouched = System.currentTimeMillis()
-                )
-            }
-        }
+        addContext(word, previousWord, previousPreviousWord, spelling, familiar)
     }
     
     /**
@@ -964,22 +971,72 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         noteWrite()
     }
     
-    override fun learnContext(word: String, previousWord: String?, previousPreviousWord: String?) {
-        // D-327: only the n-gram context, never the unigram - mirrors learn()'s own n-gram block exactly,
-        // omitting only the putWordInternal(TABLE_LEARNED, ...) above. See the interface KDoc.
-        if (previousWord != null) {
-            putBigramInternal(
-                TABLE_LEARNED_BIGRAMS, previousWord, word, learnedBigramFrequency(previousWord, word) + 1L,
-                lastTouched = System.currentTimeMillis()
-            )
-            if (previousPreviousWord != null) {
-                putTrigramInternal(
-                    previousPreviousWord, previousWord, word,
-                    trigramFrequency(previousPreviousWord, previousWord, word) + 1L,
-                    lastTouched = System.currentTimeMillis()
-                )
-            }
+    override fun learnContext(word: String, previousWord: String?, previousPreviousWord: String?, spelling: SpellingEvidence) {
+        // D-327: only the n-gram context, never the unigram. See the interface KDoc.
+        addContext(word, previousWord, previousPreviousWord, spelling, listOfNotNull(learnedEntryOf(word)?.word, bundledEntryOf(word)?.word))
+    }
+    
+    private fun addContext(word: String, previousWord: String?, previousPreviousWord: String?, evidence: SpellingEvidence, familiar: List<String>) {
+        if (previousWord == null) {
+            return
         }
+        val now = System.currentTimeMillis()
+        val inBigram = bigramSpelling(previousWord, word)
+        putBigramInternal(
+            TABLE_LEARNED_BIGRAMS, previousWord, word, learnedBigramFrequency(previousWord, word) + 1L,
+            lastTouched = now, spelling = inBigram.after(word, evidence, familiar)
+        )
+        // D-246: S-07 trigram support - personal-only, so only ever written here, never seeded.
+        if (previousPreviousWord != null) {
+            putTrigramInternal(
+                previousPreviousWord, previousWord, word,
+                trigramFrequency(previousPreviousWord, previousWord, word) + 1L,
+                trigramSpelling(previousPreviousWord, previousWord, word).after(word, evidence, inBigram.word?.let(::listOf) ?: familiar),
+                lastTouched = now
+            )
+        }
+    }
+    
+    private fun bigramSpelling(previousWord: String, word: String): NgramSpelling {
+        return spellingIn("$TABLE_LEARNED_BIGRAMS WHERE prevkey = ? AND wkey = ?", previousWord, word)
+    }
+    
+    private fun trigramSpelling(previousPreviousWord: String, previousWord: String, word: String): NgramSpelling {
+        return spellingIn("$TABLE_LEARNED_TRIGRAMS WHERE w1key = ? AND w2key = ? AND wkey = ?", previousPreviousWord, previousWord, word)
+    }
+    
+    private fun spellingIn(source: String, vararg words: String): NgramSpelling {
+        db.rawQuery("SELECT spelling, rival FROM $source", words.map { it.lowercase() }.toTypedArray()).use { cursor ->
+            return if (cursor.moveToFirst()) NgramSpelling(cursor.getString(0), cursor.getString(1)) else NgramSpelling.UNKNOWN
+        }
+    }
+    
+    override fun decideSpelling(word: String, previousWord: String) {
+        val pair = arrayOf(previousWord.lowercase(), word.lowercase())
+        val decided = ContentValues().apply {
+            put("spelling", word)
+            putNull("rival")
+        }
+        db.update(TABLE_LEARNED_BIGRAMS, decided, "prevkey = ? AND wkey = ?", pair)
+        db.update(TABLE_LEARNED_TRIGRAMS, decided, "w2key = ? AND wkey = ?", pair)
+        noteWrite()
+    }
+    
+    /**
+     * D-723: follows a casing corrected in the Learned Words editor in all n-grams that hold the old one.
+     *
+     * @param oldCasing the spelling so far
+     * @param newCasing the corrected spelling of the same word
+     */
+    fun recaseSpellings(oldCasing: String, newCasing: String) {
+        val values = ContentValues().apply {
+            put("spelling", newCasing)
+            putNull("rival")
+        }
+        for (table in listOf(TABLE_LEARNED_BIGRAMS, TABLE_LEARNED_TRIGRAMS)) {
+            db.update(table, values, "wkey = ? AND spelling = ?", arrayOf(oldCasing.lowercase(), oldCasing))
+        }
+        noteWrite()
     }
     
     override fun unlearn(word: String, previousWord: String?, previousPreviousWord: String?) {
@@ -1008,7 +1065,10 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
                 db.delete(TABLE_LEARNED_BIGRAMS, "prevkey = ? AND wkey = ?", arrayOf(previousWord.lowercase(), word.lowercase()))
                 noteWrite()
             } else {
-                putBigramInternal(TABLE_LEARNED_BIGRAMS, previousWord, word, count, lastTouched = System.currentTimeMillis())
+                putBigramInternal(
+                    TABLE_LEARNED_BIGRAMS, previousWord, word, count,
+                    lastTouched = System.currentTimeMillis(), spelling = bigramSpelling(previousWord, word).without(word)
+                )
             }
             if (previousPreviousWord != null) {
                 val trigramCount = trigramFrequency(previousPreviousWord, previousWord, word) - 1L
@@ -1021,6 +1081,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
                 } else {
                     putTrigramInternal(
                         previousPreviousWord, previousWord, word, trigramCount,
+                        trigramSpelling(previousPreviousWord, previousWord, word).without(word),
                         lastTouched = System.currentTimeMillis()
                     )
                 }
@@ -1158,16 +1219,15 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     
     /**
      * D-278: every learned bigram row, for the backup/export feature (§21). Keys are already lower-cased,
-     * exactly as [nextWords] itself reads them - canonical casing is resolved elsewhere, not carried by the
-     * bigram tables.
+     * exactly as [nextWords] itself reads them; the user's casing is in [DictionaryAssetParser.Bigram.spelling] (D-723).
      * 
      * @return every row of [TABLE_LEARNED_BIGRAMS], in no particular order
      */
     fun learnedBigramEntries(): List<DictionaryAssetParser.Bigram> {
         val result = ArrayList<DictionaryAssetParser.Bigram>()
-        db.rawQuery("SELECT prevkey, wkey, count FROM $TABLE_LEARNED_BIGRAMS", null).use { cursor ->
+        db.rawQuery("SELECT prevkey, wkey, count, spelling FROM $TABLE_LEARNED_BIGRAMS", null).use { cursor ->
             while (cursor.moveToNext()) {
-                result.add(DictionaryAssetParser.Bigram(cursor.getString(0), cursor.getString(1), cursor.getLong(2)))
+                result.add(DictionaryAssetParser.Bigram(cursor.getString(0), cursor.getString(1), cursor.getLong(2), cursor.getString(3)))
             }
         }
         return result
@@ -1180,9 +1240,9 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
      */
     fun learnedTrigramEntries(): List<TrigramEntry> {
         val result = ArrayList<TrigramEntry>()
-        db.rawQuery("SELECT w1key, w2key, wkey, count FROM $TABLE_LEARNED_TRIGRAMS", null).use { cursor ->
+        db.rawQuery("SELECT w1key, w2key, wkey, count, spelling FROM $TABLE_LEARNED_TRIGRAMS", null).use { cursor ->
             while (cursor.moveToNext()) {
-                result.add(TrigramEntry(cursor.getString(0), cursor.getString(1), cursor.getString(2), cursor.getLong(3)))
+                result.add(TrigramEntry(cursor.getString(0), cursor.getString(1), cursor.getString(2), cursor.getLong(3), cursor.getString(4)))
             }
         }
         return result
@@ -1282,10 +1342,15 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
      * @param previousWord the bigram's context word, exactly as exported
      * @param word the predicted word, exactly as exported
      * @param countDelta the exported count to add
+     * @param spelling D-723: the exported spelling, or null; one this store already has stays
      */
-    fun restoreLearnedBigram(previousWord: String, word: String, countDelta: Long) {
+    fun restoreLearnedBigram(previousWord: String, word: String, countDelta: Long, spelling: String? = null) {
         val count = learnedBigramFrequency(previousWord, word) + countDelta
-        putBigramInternal(TABLE_LEARNED_BIGRAMS, previousWord, word, count, lastTouched = System.currentTimeMillis())
+        val existing = bigramSpelling(previousWord, word)
+        putBigramInternal(
+            TABLE_LEARNED_BIGRAMS, previousWord, word, count,
+            lastTouched = System.currentTimeMillis(), spelling = if (existing.word == null) NgramSpelling(spelling) else existing
+        )
     }
     
     /**
@@ -1296,10 +1361,15 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
      * @param previousWord the trigram's own second context word, exactly as exported
      * @param word the predicted word, exactly as exported
      * @param countDelta the exported count to add
+     * @param spelling D-723: the exported spelling, or null; one this store already has stays
      */
-    fun restoreLearnedTrigram(previousPreviousWord: String, previousWord: String, word: String, countDelta: Long) {
+    fun restoreLearnedTrigram(previousPreviousWord: String, previousWord: String, word: String, countDelta: Long, spelling: String? = null) {
         val count = trigramFrequency(previousPreviousWord, previousWord, word) + countDelta
-        putTrigramInternal(previousPreviousWord, previousWord, word, count, lastTouched = System.currentTimeMillis())
+        val existing = trigramSpelling(previousPreviousWord, previousWord, word)
+        putTrigramInternal(
+            previousPreviousWord, previousWord, word, count,
+            if (existing.word == null) NgramSpelling(spelling) else existing, lastTouched = System.currentTimeMillis()
+        )
     }
     
     override fun markPendingBlacklist(word: String, timestampMillis: Long) {
@@ -1409,13 +1479,13 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     
     override fun learnedBigramWithTimestamp(previousWord: String, word: String): LearnedNgram? {
         db.rawQuery(
-            "SELECT count, last_touched FROM $TABLE_LEARNED_BIGRAMS WHERE prevkey = ? AND wkey = ?",
+            "SELECT count, last_touched, spelling FROM $TABLE_LEARNED_BIGRAMS WHERE prevkey = ? AND wkey = ?",
             arrayOf(previousWord.lowercase(), word.lowercase())
         ).use { cursor ->
             if (!cursor.moveToFirst()) {
                 return null
             }
-            return LearnedNgram(cursor.getLong(0), cursor.getLong(1))
+            return LearnedNgram(cursor.getLong(0), cursor.getLong(1), cursor.getString(2))
         }
     }
     
@@ -1514,13 +1584,13 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     
     override fun trigramWithTimestamp(previousPreviousWord: String, previousWord: String, word: String): LearnedNgram? {
         db.rawQuery(
-            "SELECT count, last_touched FROM $TABLE_LEARNED_TRIGRAMS WHERE w1key = ? AND w2key = ? AND wkey = ?",
+            "SELECT count, last_touched, spelling FROM $TABLE_LEARNED_TRIGRAMS WHERE w1key = ? AND w2key = ? AND wkey = ?",
             arrayOf(previousPreviousWord.lowercase(), previousWord.lowercase(), word.lowercase())
         ).use { cursor ->
             if (!cursor.moveToFirst()) {
                 return null
             }
-            return LearnedNgram(cursor.getLong(0), cursor.getLong(1))
+            return LearnedNgram(cursor.getLong(0), cursor.getLong(1), cursor.getString(2))
         }
     }
     
@@ -2098,7 +2168,8 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         noteWrite()
     }
     
-    private fun putBigramInternal(table: String, previousWord: String, word: String, count: Long, lastTouched: Long? = null) {
+    /** Replaces the whole row; [spelling] has to be handed on for the learned table and is null for the bundled one, which has none. */
+    private fun putBigramInternal(table: String, previousWord: String, word: String, count: Long, lastTouched: Long? = null, spelling: NgramSpelling? = null) {
         val values = ContentValues().apply {
             put("prevkey", previousWord.lowercase())
             put("wkey", word.lowercase())
@@ -2107,6 +2178,10 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             // passes lastTouched, mirroring putWordInternal's identical null-means-omit convention.
             if (lastTouched != null) {
                 put("last_touched", lastTouched)
+            }
+            if (spelling != null) {
+                put("spelling", spelling.word)
+                put("rival", spelling.rival)
             }
         }
         db.insertWithOnConflict(table, null, values, SQLiteDatabase.CONFLICT_REPLACE)
@@ -2118,6 +2193,7 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
         previousWord: String,
         word: String,
         count: Long,
+        spelling: NgramSpelling,
         lastTouched: Long? = null
     ) {
         val values = ContentValues().apply {
@@ -2125,6 +2201,8 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
             put("w2key", previousWord.lowercase())
             put("wkey", word.lowercase())
             put("count", count)
+            put("spelling", spelling.word)
+            put("rival", spelling.rival)
             if (lastTouched != null) {
                 put("last_touched", lastTouched)
             }

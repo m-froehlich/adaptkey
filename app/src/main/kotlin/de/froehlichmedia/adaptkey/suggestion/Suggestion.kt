@@ -15,9 +15,11 @@ package de.froehlichmedia.adaptkey.suggestion
  *           position stabilisation and S-04's score-only re-sort. The score still matters within the
  *           pinned group (it is the same n-gram ranking `nextWordSuggestions()` uses, so the pinned
  *           order equals the blank-slate prediction order filtered down to prefix matches).
+ * @property isSpelled D-723: [word] has the capitals the user gives it after the previous words; they are kept as they are
  */
 data class Suggestion(
     val word: String,
     val score: Double,
-    val pinned: Boolean = false
+    val pinned: Boolean = false,
+    val isSpelled: Boolean = false
 )

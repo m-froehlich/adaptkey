@@ -10,6 +10,9 @@ import android.text.Selection
 import android.view.View
 import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.ExtractedText
+import android.view.inputmethod.ExtractedTextRequest
+import android.view.inputmethod.SurroundingText
 import de.froehlichmedia.adaptkey.dictionary.InMemoryDictionaryStore
 import de.froehlichmedia.adaptkey.dictionary.PartOfSpeech
 import de.froehlichmedia.adaptkey.dictionary.PendingLearnStore
@@ -43,6 +46,22 @@ import java.util.concurrent.ExecutorService
 @Config(sdk = [34])
 class ForeignNameAndAcronymRoboTest {
     
+    private class Editor : BaseInputConnection(View(RuntimeEnvironment.getApplication()), true) {
+        
+        override fun getSurroundingText(before: Int, after: Int, flags: Int): SurroundingText {
+            val start = Selection.getSelectionStart(editable)
+            val end = Selection.getSelectionEnd(editable)
+            val from = (start - before).coerceAtLeast(0)
+            return SurroundingText(editable!!.substring(from, (end + after).coerceAtMost(editable!!.length)), start - from, end - from, from)
+        }
+        
+        override fun getExtractedText(request: ExtractedTextRequest?, flags: Int): ExtractedText = ExtractedText().apply {
+            text = editable.toString()
+            selectionStart = Selection.getSelectionStart(editable)
+            selectionEnd = Selection.getSelectionEnd(editable)
+        }
+    }
+    
     private val german = InMemoryDictionaryStore()
     private val english = InMemoryDictionaryStore()
     private lateinit var service: AdaptKeyService
@@ -73,7 +92,7 @@ class ForeignNameAndAcronymRoboTest {
             View.MeasureSpec.makeMeasureSpec(1200, View.MeasureSpec.AT_MOST)
         )
         root.layout(0, 0, root.measuredWidth, root.measuredHeight)
-        connection = BaseInputConnection(View(RuntimeEnvironment.getApplication()), true)
+        connection = Editor()
         inject(InputMethodService::class.java, "mStartedInputConnection", connection)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(5))
         val info = EditorInfo()
@@ -127,6 +146,70 @@ class ForeignNameAndAcronymRoboTest {
         assertTrue("${chips()}", "Republic" in chips())
         type("re")
         assertTrue("${chips()}", "Republic" in chips())
+    }
+    
+    private fun backspace(times: Int) {
+        repeat(times) {
+            call("handleKey", Key("", KeyCode.DELETE), 0f, 0f, AmbiguityResult(TapAmbiguity.NONE), null)
+            val caret = Selection.getSelectionEnd(connection.editable)
+            service.onUpdateSelection(0, 0, caret, caret, -1, -1)
+        }
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+    }
+    
+    @Test
+    fun `D-723 - the spelling belongs to the word pair`() {
+        german.putWord(WordEntry("republic", 5000L, setOf(PartOfSpeech.OTHER)))
+        repeat(2) { type("ich habe das bei Trade Republic ") }
+        type("ich habe das bei Trade ")
+        assertEquals("${chips()}", "Republic", chips().first { it.equals("republic", ignoreCase = true) })
+        type("re")
+        assertTrue("${chips()}", "Republic" in chips())
+        backspace(2)
+        type("ich stelle den re")
+        // The capital is learned for the word as well by now, but does not lead here.
+        assertEquals("${chips()}", "republic", chips().first { it.equals("republic", ignoreCase = true) })
+    }
+    
+    @Test
+    fun `D-723 - a tapped chip does not confirm its own spelling`() {
+        german.putWord(WordEntry("republic", 5000L, setOf(PartOfSpeech.OTHER)))
+        repeat(2) { type("bei Trade republic ") }
+        type("bei Trade ")
+        val item = (field("lastPushedSuggestionItems") as List<*>).map { it as SuggestionController.DisplayItem }.first { it.word == "republic" }
+        type("Republic ")
+        repeat(3) {
+            type("bei Trade ")
+            call("onSuggestionClicked", item)
+        }
+        type("bei Trade Republic ")
+        awaitWrites()
+        assertEquals("Republic", german.spellingAfter(null, "trade", "republic"))
+    }
+    
+    @Test
+    fun `D-723 - a word corrected by hand counts for the word before it`() {
+        german.putWord(WordEntry("republic", 5000L, setOf(PartOfSpeech.OTHER)))
+        type("das bei Trade republic ")
+        awaitWrites()
+        assertEquals("republic", german.spellingAfter(null, "trade", "republic"))
+        backspace(9)
+        type("Republic ")
+        awaitWrites()
+        assertEquals("das bei Trade Republic ", connection.editable.toString())
+        assertEquals("Republic", german.spellingAfter(null, "trade", "republic"))
+    }
+    
+    @Test
+    fun `D-723 - a casing changed by double shift holds at once`() {
+        german.putWord(WordEntry("republic", 5000L, setOf(PartOfSpeech.OTHER)))
+        type("das bei Trade republic ")
+        backspace(1)
+        call("toggleWordStartImmediate", field("keyboardView"))
+        awaitWrites()
+        assertEquals("das bei Trade Republic", connection.editable.toString())
+        assertEquals("Republic", german.spellingAfter("bei", "trade", "republic"))
+        assertEquals(0L, german.learnedBigramFrequency("republic", "republic"))
     }
     
     @Test

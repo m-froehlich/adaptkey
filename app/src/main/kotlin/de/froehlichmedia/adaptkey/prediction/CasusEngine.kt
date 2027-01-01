@@ -260,7 +260,7 @@ class CasusEngine private constructor(
                 val word = if (right != null && fits) right.text else suggestion.word
                 val key = word.lowercase()
                 if (key !in result) {
-                    result[key] = if (word == suggestion.word) suggestion else suggestion.copy(word = word)
+                    result[key] = if (word == suggestion.word || suggestion.isSpelled && key == suggestion.word.lowercase()) suggestion else suggestion.copy(word = word, isSpelled = false)
                     if (key !in offered && !isLearned && key !in followerKeys) {
                         changes[key] = suggestion.word
                     }

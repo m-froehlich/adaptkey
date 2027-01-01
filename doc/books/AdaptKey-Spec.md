@@ -1722,6 +1722,19 @@ other installed language that knows it best, from a frequency of 50 on: "Trade" 
 stored in lower case, and a foreign word typed in its own spelling is not learned (D-494), so no other source has the capital.
 A spelling learned by the user still comes first.
 
+D-723: **a learned bigram or trigram stores how the user spells its last word** (`NgramSpelling`), and this spelling comes before every
+dictionary and the learned words, in predictions as well as for the completions of a typed prefix; the trigram counts before the bigram.
+Everything above about the casing of a continuation only holds as long as the n-gram has no spelling, as with all rows from before 1.6.66.
+
+- **What counts:** the word as typed. A tapped chip, a glide, a correction and a capital set by a rule say nothing; neither does the
+  start of a sentence, a field that asks for capitals, or a text in capitals throughout.
+- **Change:** a spelling known for the word, or any spelling of an unknown word, is taken over at once. A different one has to be typed
+  twice in a row. A double shift, or deleting the word and typing it again in another casing, decides at once, for all trigrams of the pair too.
+- **First time:** a dictionary word in a casing of its own records its word pair from the first time on, no longer only once the casing is learned.
+- **Typing is never changed:** the spelling only affects suggestions. One without capitals stays open to the rules for capitals, e.g. after Shift.
+- A casing rejected by the user (D-606) is not offered, one corrected in the Learned Words editor is taken over, and the backup carries it as
+  the optional field `spelling`. Incognito fields do not see it.
+
 **D-503-followup: after a function word there is no pinning at all (Variant B, the left-side gate).** The
 pinning above is switched off entirely whenever the *previous* word is one of the active language's own
 function words - articles, determiners, prepositions, conjunctions - resolved via the `LanguageRules` seam

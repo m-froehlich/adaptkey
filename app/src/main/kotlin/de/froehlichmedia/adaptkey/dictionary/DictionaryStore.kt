@@ -125,13 +125,15 @@ interface DictionaryStore {
      *        both directions - [word] linked to an already-learned base, or an already-learned word linked
      *        back to [word] as its own base - never a guessed write, only ever a link between two words
      *        already present in the learned lexicon.
+     * @param spelling D-723: what the casing of [word] says about its spelling after the words before it
      */
     fun learn(
         word: String,
         previousWord: String?,
         previousPreviousWord: String? = null,
         seedFrequency: Long = 1L,
-        categoryHint: PartOfSpeech? = null
+        categoryHint: PartOfSpeech? = null,
+        spelling: SpellingEvidence = SpellingEvidence.NONE
     )
     
     /**
@@ -147,8 +149,33 @@ interface DictionaryStore {
      * @param previousWord the word committed immediately before, or null (no bigram to record when null)
      * @param previousPreviousWord the word committed two positions before, or null (ignored unless
      *        [previousWord] is also given - a trigram needs both)
+     * @param spelling D-723: what the casing of [word] says about its spelling after the words before it
      */
-    fun learnContext(word: String, previousWord: String?, previousPreviousWord: String? = null)
+    fun learnContext(word: String, previousWord: String?, previousPreviousWord: String? = null, spelling: SpellingEvidence = SpellingEvidence.NONE)
+    
+    /**
+     * D-723: the user has changed the casing of a word already learned in its context. The new one holds at once, also for trigrams
+     * of the same pair after other words. Counts stay as they are, and n-grams not learned yet are not created.
+     *
+     * @param word the word in its new casing
+     * @param previousWord the word before it
+     */
+    fun decideSpelling(word: String, previousWord: String)
+    
+    /**
+     * D-723: how the user spells [word] after the words before it; the trigram counts before the bigram. A spelling the user has
+     * rejected (D-606) does not count.
+     *
+     * @param previousPreviousWord the word two positions before, or null
+     * @param previousWord the word before it
+     * @param word the word in any casing
+     *
+     * @return the spelling, or null if none is known
+     */
+    fun spellingAfter(previousPreviousWord: String?, previousWord: String, word: String): String? {
+        return (previousPreviousWord?.let { trigramWithTimestamp(it, previousWord, word)?.spelling }
+            ?: learnedBigramWithTimestamp(previousWord, word)?.spelling)?.takeUnless(::isCasingBlacklisted)
+    }
     
     /**
      * Reverses exactly one prior [learn] observation of [word] (A-07 undo of a rejected

@@ -363,7 +363,8 @@ class SuggestionController(private val config: SuggestionConfig) {
                         word = word,
                         // D-503: the pinned flag rides through to the renderable entry so the host can
                         // exempt it from the mid-word casing re-derivation (canonical casing wins).
-                        pinned = candidatesByWord[word]?.pinned == true
+                        // D-723: so does the user's own spelling.
+                        pinned = candidatesByWord[word]?.let { it.pinned || it.isSpelled } == true
                     )
                 )
             }

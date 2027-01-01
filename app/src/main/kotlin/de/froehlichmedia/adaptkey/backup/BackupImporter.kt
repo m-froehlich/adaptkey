@@ -75,10 +75,10 @@ object BackupImporter {
             store.restoreLearnedWord(entry.word, entry.frequency, entry.partsOfSpeech, entry.lemma)
         }
         section.learnedBigrams.forEach { bigram ->
-            store.restoreLearnedBigram(bigram.previousWord, bigram.word, bigram.count)
+            store.restoreLearnedBigram(bigram.previousWord, bigram.word, bigram.count, bigram.spelling)
         }
         section.learnedTrigrams.forEach { trigram ->
-            store.restoreLearnedTrigram(trigram.previousPreviousWord, trigram.previousWord, trigram.word, trigram.count)
+            store.restoreLearnedTrigram(trigram.previousPreviousWord, trigram.previousWord, trigram.word, trigram.count, trigram.spelling)
         }
         // D-488: provenance travels with the entry. A v2 record keeps its true origin and timestamp; a
         // v1 word (unknown origin here) becomes BACKUP_IMPORT with the import moment - that much is

@@ -392,6 +392,7 @@ class LearnedWordsActivity : SettingsScreenActivity() {
             // [Button] already does automatically), Forget the neutral one; Cancel (negative) is untouched.
             .setPositiveButton(R.string.learned_words_save_action) { _, _ ->
                 store.recaseLearnedWord(entry.word, editText.text.toString())
+                store.recaseSpellings(entry.word, editText.text.toString())
                 val selectedCategories = categoryCheckboxes.filterValues { it.isChecked }.keys
                 store.setLearnedCategories(entry.word, selectedCategories)
                 val lemmaSelection = lemmaSpinner.selectedItemPosition

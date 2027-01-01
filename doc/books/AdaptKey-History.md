@@ -37214,3 +37214,21 @@ aus D-494 bleibt, damit die gelernten Wörter nicht mit englischen Namen volllau
 bleibt auch bei der Tippposition stehen. Kleines "fsa" wird nur noch bei eindeutigem Tippen zu einer Abkürzung.
 
 **Geprüft:** Beide Fälle im echten Service mit den Häufigkeiten der echten Wörterbücher nachgestellt; die Tests schlagen ohne die Änderung fehl.
+
+## §744 - D-723: Wortpaare merken sich die Schreibweise (1.6.66)
+
+**Anlass:** D-722 löste "Trade Republic" nur, weil das englische Wörterbuch "Republic" zufällig groß führt. Der Nutzer wandte ein, dass das bei anderen
+Wörtern nicht hilft, und schlug vor, die Schreibweise in den Bigrammen abzulegen: Ein sonst kleines Wort ist dort oft Teil eines Namens.
+
+**Entscheidungen des Nutzers (2027-01-01):** Bigramme und Trigramme speichern die Schreibweise des letzten Wortes, sie geht allen Wörterbüchern vor. Eine
+abweichende gilt erst nach zweimal Tippen, nach Doppel-Shift sofort. Angetippte Vorschläge zählen nicht, sonst bestätigt sich ein falscher selbst.
+Getipptes wird nicht verändert. Für alte Paare ohne Schreibweise gelten die bisherigen Regeln samt D-722.
+
+**Festlegungen bei der Umsetzung:** Löschen und in anderer Schreibweise neu tippen zählt wie Doppel-Shift. Dabei galt bisher das gelöschte Wort als
+Vorgänger ("republic Republic"), jetzt das echte aus dem Text. Ein bekanntes Wort in neuer Schreibweise merkt sich sein Wortpaar schon beim ersten Mal,
+sonst wären es drei Male gewesen. Nach Artikeln stehen Folgewörter nicht fest vorn, deshalb gilt die Schreibweise auch für normale Vorschläge.
+
+**Nicht geändert:** Mitten im Satz groß getippte Wörter lernt die App weiterhin auch allgemein (D-439); an anderer Stelle stehen dann beide
+Schreibweisen zur Wahl, die kleine zuerst.
+
+**Geprüft:** Regeln in beiden Speichern, Umbau einer alten Datenbank, Backup, und die Abläufe im echten Service.
