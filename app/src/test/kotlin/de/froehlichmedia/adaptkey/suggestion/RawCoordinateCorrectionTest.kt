@@ -76,6 +76,9 @@ class RawCoordinateCorrectionTest {
         assertTrue(RawCoordinateCorrection.isProtected("gestelzt", "gestellt", provider))
         assertFalse(RawCoordinateCorrection.isProtected("due", "die", provider))
         assertFalse(RawCoordinateCorrection.isProtected("ivh", "ich", provider))
+        // D-722
+        assertTrue(RawCoordinateCorrection.isProtected("FSA", "GSA", provider))
+        assertFalse(RawCoordinateCorrection.isProtected("Ivh", "Ich", provider))
     }
     
     @Test

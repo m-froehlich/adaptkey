@@ -1846,6 +1846,22 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
+     * D-722: looks up how the other installed languages spell a word; the one that knows it best decides.
+     *
+     * @param language the language whose own store is left out
+     * @param stores the installed languages' stores
+     *
+     * @return the lookup, which answers null for a word no other language knows as an established one
+     */
+    private fun foreignCasingFor(language: Language, stores: Map<Language, DictionaryStore>): (String) -> String? {
+        val others = stores.filterKeys { it != language }.values
+        return { word ->
+            others.filter { it.bundledCasingOf(word) != null && it.frequencyOf(word) >= CorrectionConfidence.VETO_FOREIGN_FREQUENCY }
+                .maxByOrNull { it.frequencyOf(word) }?.bundledCasingOf(word)
+        }
+    }
+    
+    /**
      * Points the dictionary pipeline at [newStores]: builds a provider and a capitalisation engine per
      * language and bootstraps the active-language views onto English - the one language
      * [DictionaryLoader.BUNDLED_LANGUAGES] guarantees is always present; [selectActiveDictionary] corrects
@@ -1880,7 +1896,8 @@ class AdaptKeyService : InputMethodService() {
             DictionarySuggestionProvider(
                 store, config.maxSuggestions * 2, autocorrectAggressiveness,
                 LanguageRulesRegistry.rulesFor(language), diacriticFoldingFor(language),
-                keyboardProximity = KeyboardProximityRegistry.forLayoutKind(LayoutRegistry.kindFor(language))
+                keyboardProximity = KeyboardProximityRegistry.forLayoutKind(LayoutRegistry.kindFor(language)),
+                foreignCasing = foreignCasingFor(language, newStores)
             )
         }
         engines = contactNameStores.mapValues { (language, store) -> CapitalisationEngine(store, CasingRulesRegistry.rulesFor(language)) }
@@ -2563,7 +2580,8 @@ class AdaptKeyService : InputMethodService() {
                         // fell back to the QWERTZ default after any suggestion/autocorrect settings change,
                         // so a Greek/Serbian/other-layout session's fuzzy neighbours and correction costs
                         // were computed with German key adjacency until the stores were reinstalled.
-                        keyboardProximity = KeyboardProximityRegistry.forLayoutKind(LayoutRegistry.kindFor(language))
+                        keyboardProximity = KeyboardProximityRegistry.forLayoutKind(LayoutRegistry.kindFor(language)),
+                        foreignCasing = foreignCasingFor(language, stores)
                     )
                 }
                 // Re-point the active provider onto English (always present); selectActiveDictionary
@@ -9353,10 +9371,12 @@ class AdaptKeyService : InputMethodService() {
             .firstOrNull { provider.isKnownWord(it.word) } ?: return null
         val typedIsProtected = RawCoordinateCorrection.isProtected(typed, match.word, provider)
         val prefixShiftsAway = CorrectionConfidence.prefixShiftsAway(typed.lowercase(), match.word.lowercase())
-        val applies = RawCoordinateCorrection.mayApply(match, typedIsProtected, prefixShiftsAway, settings.autocorrectAggressiveness.autoApplyThreshold)
+        // D-722: an acronym is no better guess than the unknown word itself ("fsa" -> "GSA"), unless the tap speaks for it.
+        val isAcronym = dictionaryStore.entryOf(match.word)?.let { Acronym.isAcronym(it.word) } == true
+        val applies = RawCoordinateCorrection.mayApply(match, typedIsProtected, prefixShiftsAway || isAcronym, settings.autocorrectAggressiveness.autoApplyThreshold)
         diag("AdaptKeyJitter") {
             "rawCoordinateCorrection: typed=\"$typed\" candidate=\"${match.word}\" gap=${match.gap} " +
-                "typedIsProtected=$typedIsProtected prefixShiftsAway=$prefixShiftsAway applies=$applies"
+                "typedIsProtected=$typedIsProtected prefixShiftsAway=$prefixShiftsAway isAcronym=$isAcronym applies=$applies"
         }
         return if (applies) match.word else null
     }

@@ -55,6 +55,8 @@ import kotlin.math.pow
  *           existing caller that does not pass one explicitly keeps this class's historical behaviour
  *           unchanged; [de.froehlichmedia.adaptkey.AdaptKeyService] is the one production caller that
  *           resolves and passes the value matching the actually active layout.
+ * @property foreignCasing D-722: the spelling another installed language has for a lower-cased word, or null. Asked for a
+ *           continuation this language's store holds no spelling of: [DictionaryStore] keeps n-grams in lower case only.
  */
 class DictionarySuggestionProvider(
     private val store: DictionaryStore,
@@ -63,7 +65,8 @@ class DictionarySuggestionProvider(
     private val languageRules: LanguageRules = GermanRules,
     private val diacriticFolding: DiacriticFolding = NoOpDiacriticFolding,
     private val now: () -> Long = { System.currentTimeMillis() },
-    private val keyboardProximity: KeyboardProximity = KeyboardProximityQwertz
+    private val keyboardProximity: KeyboardProximity = KeyboardProximityQwertz,
+    private val foreignCasing: (String) -> String? = { null }
 ) : SuggestionProvider {
     
     // D-558: the competitor gate's one-entry memo (see competingLowercaseWord()'s own KDoc). The deferred
@@ -1002,6 +1005,8 @@ class DictionarySuggestionProvider(
      * spelling is the neutral form only where the bundled corpus owns the continuation; a learned
      * entry's deliberately typed surface wins where the personal tables carry it alone (D-617), and
      * with no bundled entry at all the learned surface is the only casing evidence there is (D-629).
+     * D-722: with neither, another language's spelling counts ("Trade" -> "Republic"); a foreign word typed
+     * in its own spelling is never learned (D-494), so there is no learned surface to find.
      * Serves the next-word window directly and the M1 model candidates through
      * [resolveSurfaceForNextWord]'s override.
      *
@@ -1021,7 +1026,7 @@ class DictionarySuggestionProvider(
         val learnedSurface = store.learnedCasingOf(wkey)
         return when {
             bundledSurface == null && learnedSurface != null -> learnedSurface
-            bundledSurface == null -> word
+            bundledSurface == null -> foreignCasing(wkey) ?: word
             learnedSurface == null || learnedSurface == bundledSurface -> bundledSurface
             store.bundledBigramFrequency(previousWord, wkey) > 0L -> bundledSurface
             else -> learnedSurface

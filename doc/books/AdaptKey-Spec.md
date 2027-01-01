@@ -677,6 +677,10 @@ with the model's general 0.5 offset cap, while the original resolution had used 
 ones, so the same tap could go to another key. Both now score the same candidates
 (`AdaptKeyboardView.charResolveCandidates`), and a non-negative gap has become rare.
 
+D-722: **a word typed in capitals is never replaced here either** (§40) - `"FSA"` silently became `"GSA"`, which the German
+dictionary knows with a frequency of 8. In lower case, an acronym as the target needs the same evidence as a changed prefix, so an
+ordinary gap no longer turns `"fsa"` into `"GSA"`.
+
 ### T-04 - Typing Style (Explicit Selection, Load-Bearing for T-03)
 The typing style is **not** auto-detected from taps - it is chosen explicitly in the setup wizard or the settings
 (K-01) from an ordered list: Both Thumbs, Right Thumb, Left Thumb, Right Index, Left Index (ordered by
@@ -1712,6 +1716,11 @@ itself (`canonicalWordFor()`), never re-derived from the typed prefix - both at 
 (the two mid-word `capitalise()` re-derivations skip pinned entries). The typed prefix only selects the
 partner; it says nothing about its casing (D-440's prediction principle, extended from the empty-
 composing case), so "Liebe gr" offers and commits "Grüße".
+
+D-722: a continuation the active language knows neither from its dictionary nor from the learned words takes the spelling of the
+other installed language that knows it best, from a frequency of 50 on: "Trade" offers "Republic", not "republic". Word pairs are
+stored in lower case, and a foreign word typed in its own spelling is not learned (D-494), so no other source has the capital.
+A spelling learned by the user still comes first.
 
 **D-503-followup: after a function word there is no pinning at all (Variant B, the left-side gate).** The
 pinning above is switched off entirely whenever the *previous* word is one of the active language's own

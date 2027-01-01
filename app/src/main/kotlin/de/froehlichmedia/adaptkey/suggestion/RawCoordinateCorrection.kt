@@ -88,6 +88,7 @@ object RawCoordinateCorrection {
      * A-01: whether [typed] is a real word that [candidate] may not replace. autocorrectFor enforces the same, but
      * returns null for a protected word just like for "no correction found" - this fallback must not take that as
      * "try harder". A known word loses its protection only (§44) if it is dramatically rarer than [candidate].
+     * D-722: a word typed in capitals ([Acronym.isAcronym]) always stays, known or not ("FSA" was replaced by "GSA").
      * 
      * @param typed the token as typed
      * @param candidate the known word that would replace it
@@ -96,6 +97,9 @@ object RawCoordinateCorrection {
      * @return true when [typed] has to stay
      */
     fun isProtected(typed: String, candidate: String, provider: SuggestionProvider): Boolean {
+        if (Acronym.isAcronym(typed)) {
+            return true
+        }
         return if (provider.isKnownWord(typed)) !provider.shouldOverrideKnownWord(typed, candidate) else provider.isUsualForm(typed)
     }
     

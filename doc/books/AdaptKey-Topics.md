@@ -877,4 +877,6 @@ Conventions:
 
 | D-721 | Singular Beside Plural | while a noun is typed, the mini-LLM's choice no longer drops the other number if the article allows both and the lead is small: "die Zah" offers "Zahlen" and "Zahl" | ← User report 2026-12-31 |
 
-**Next free number: D-722.** (Highest assigned: D-721.)
+| D-722 | Foreign Names and Acronyms | a next word only another installed language knows is offered in that language's spelling ("Trade" -> "Republic"); a word typed in capitals is no longer replaced because of where the taps landed ("FSA" -> "GSA") | ← User report 2027-01-01 |
+
+**Next free number: D-723.** (Highest assigned: D-722.)

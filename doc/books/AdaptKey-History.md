@@ -37196,3 +37196,21 @@ Für die eigenen Texte des Nutzers gibt es keine Messdaten; dort gilt ein Vorspr
 Vorhersagen ohne getippten Buchstaben zeigen weiter eine Form, weil die Plätze knapp sind.
 
 **Nicht geändert:** Die Verzerrung selbst. Die anderen Probewörter werden für "Ich helfe den Nachbarn" gebraucht.
+
+## §743 - D-722: Fremde Namen und Abkürzungen (1.6.65)
+
+**Anlass:** Der Nutzer meldete, dass nach "Trade" hartnäckig "republic" statt "Republic" vorgeschlagen wird und dass aus "FSA" (Freistellungsauftrag)
+still "GSA" wird, ohne dass die App die Korrektur lernt.
+
+**Ursache "republic":** Wortpaare stehen kleingeschrieben in der Datenbank, die Schreibweise kommt aus dem Wörterbuch oder den gelernten Wörtern. Das
+deutsche Wörterbuch kennt "Republic" nicht, das englische schon, und zwar groß. Ein fremdes Wort in seiner eigenen Schreibweise lernt die App
+absichtlich nicht (D-494, D-629b), also fehlte jede Quelle für das große R. "MSCI World" ging, weil das englische "world" klein ist.
+
+**Ursache "GSA":** Den Schutz für Großgeschriebenes (§40) hatte nur die Korrektur nach Schreibweise, nicht die nach Tippposition (D-39). "GSA" steht
+im deutschen Wörterbuch mit Häufigkeit 8. Weil jedes Mal "GSA" geschrieben wurde, kam "FSA" nie auf die zwei Male, die zum Lernen nötig sind.
+
+**Umsetzung:** Kennt die aktive Sprache keine Schreibweise, gilt die der anderen installierten Sprache, die das Wort am häufigsten führt. Die Sperre
+aus D-494 bleibt, damit die gelernten Wörter nicht mit englischen Namen volllaufen; vorhandene Wortpaare wirken dadurch sofort. Großgeschriebenes
+bleibt auch bei der Tippposition stehen. Kleines "fsa" wird nur noch bei eindeutigem Tippen zu einer Abkürzung.
+
+**Geprüft:** Beide Fälle im echten Service mit den Häufigkeiten der echten Wörterbücher nachgestellt; die Tests schlagen ohne die Änderung fehl.
