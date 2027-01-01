@@ -14,6 +14,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
+import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
 import de.froehlichmedia.adaptkey.theme.Skin
 import de.froehlichmedia.adaptkey.theme.SkinResolver
 
@@ -33,7 +34,7 @@ class FieldModeButton(context: Context, glyph: CharSequence, description: String
     private val face = TextView(context).apply {
         text = glyph
         gravity = Gravity.CENTER
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
+        setTextSize(TypedValue.COMPLEX_UNIT_PX, ExtraRowView.glyphSizePx(context))
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }
     

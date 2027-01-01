@@ -7,7 +7,6 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.content.Context
-import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.util.TypedValue
@@ -256,9 +255,7 @@ class ExtraRowView @JvmOverloads constructor(
     private val glideToggleButton = buttonFor(GLIDE_ICON, R.string.d516_glide_typing_title) { onGlideToggleClick?.onGlideToggleClick() }
     
     // D-694: the mini-LLM's switch, labelled in letters because no glyph says it, and in the amber of the words it changes.
-    private val llmToggleButton = buttonFor(LLM_LABEL, R.string.c06_model_title) { onLlmToggleClick?.onLlmToggleClick() }.apply {
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-        setTypeface(typeface, Typeface.BOLD)
+    private val llmToggleButton = buttonFor(LlmSign.text(context), R.string.c06_model_title) { onLlmToggleClick?.onLlmToggleClick() }.apply {
         setTextColor(llmTextColor(false))
     }
     
@@ -584,12 +581,12 @@ class ExtraRowView @JvmOverloads constructor(
         return if (isLight) context.getColor(R.color.llm_button_text_on_light) else skin.barTier3Text
     }
     
-    private fun buttonFor(glyph: String, onClick: () -> Unit): TextView {
+    private fun buttonFor(glyph: CharSequence, onClick: () -> Unit): TextView {
         return TextView(context).apply {
             text = glyph
             gravity = Gravity.CENTER
             setTextColor(skin.extraRowButtonText)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f)
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, glyphSizePx(context))
             background = buttonBackground(false)
             isClickable = true
             setOnClickListener { onClick() }
@@ -599,7 +596,7 @@ class ExtraRowView @JvmOverloads constructor(
     /**
      * D-669: [buttonFor] with a TalkBack content description, as the glyph is the sole visual.
      */
-    private fun buttonFor(glyph: String, descriptionRes: Int, onClick: () -> Unit): TextView {
+    private fun buttonFor(glyph: CharSequence, descriptionRes: Int, onClick: () -> Unit): TextView {
         return buttonFor(glyph, onClick).apply {
             contentDescription = context.getString(descriptionRes)
         }
@@ -658,6 +655,14 @@ class ExtraRowView @JvmOverloads constructor(
     
     companion object {
         
+        /** D-732: the size of a button's sign. It follows the user's font size only as far as the button, which does not grow, has room. */
+        internal fun glyphSizePx(context: Context): Float {
+            val metrics = context.resources.displayMetrics
+            return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 22f, metrics).coerceAtMost(MAX_GLYPH_DP * metrics.density)
+        }
+        
+        private const val MAX_GLYPH_DP = 26
+        
         /** The row's open height in dp, matching the suggestion bar's own height. */
         const val ROW_HEIGHT_DP = 44
         
@@ -683,9 +688,6 @@ class ExtraRowView @JvmOverloads constructor(
         
         private const val PROOFREAD_ICON = "📝"
         private const val CLIPBOARD_ICON = "📋"
-        
-        /** D-694: the same in every language. */
-        private const val LLM_LABEL = "LLM"
         
         /** D-729: the mode button while no mode is on. */
         internal const val MODES_ICON = "🎭"

@@ -811,6 +811,8 @@ its note lives under Older Rounds). Never read this section in full - locate per
   Tests: `NumericFieldRoboTest` with real `EditText` fields. No plan, Spec L-07.
 - **D-721 [Singular Beside Plural] - DONE (1.6.64), closed by the user 2026-12-31:** `CasusEngine.Choice.keepsWord` keeps a typed noun's other
   number behind the right form, thresholds `MIN_NUMBER_LEAD` and `MIN_LEARNED_NUMBER_LEAD`. Full record in History §742.
+- **D-732 [LLM Button Sign] - DONE (1.6.75), confirmed on the phone and closed by the user 2027-01-01:** `LlmSign` draws the letters, `ExtraRowView.glyphSizePx` limits the signs of
+  the extra row and of `FieldModeButton`. Tests: `ExtraRowViewRoboTest`. No plan, Spec §14, History §753.
 - **D-731 [Verbatim Fields Stay Verbatim] - DONE (1.6.75), confirmed on the phone and closed by the user 2027-01-01:** `shouldMaterializeSpace` and `captureTokenContext` in
   `AdaptKeyService` ask `isVerbatimField`, `rearmShiftForFieldMode` follows the login and URL switches. Tests: `VerbatimFieldRoboTest`. No plan, Spec §11
   and §12, History §752.

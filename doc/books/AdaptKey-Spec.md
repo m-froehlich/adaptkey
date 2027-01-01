@@ -3316,7 +3316,7 @@ close the row.
 **Buttons (D-713, D-729).** Functions are on the left, what switches a mode is on the right. From the left: the emoji panel (no setting
 gates it - opening the panel is described under L-03), proofreading where the text can be proofread (D-673), and the clipboard history
 while there is one (V-05, D-676). From the right: the three-dot menu, the mode button, the mini-LLM and glide typing. Where the row is too
-narrow for all buttons, the gaps shrink.
+narrow for all buttons, the gaps shrink. The signs follow the system font size only as far as the button has room (D-732).
 
 - **Mode button (D-729)** opens a menu like that of the three dots, with a check mark at what is on: incognito (§12, P-07), code mode, and
   code mode for this app (§62). It shows 🎭 while nothing is on; otherwise it looks pressed and shows 🕵️ for incognito, also together with
@@ -3324,7 +3324,7 @@ narrow for all buttons, the gaps shrink.
 - **Incognito (D-669)** shows on the mode button whenever it is effective, whatever its origin (the platform flag also opens the row). The
   row is pinned open meanwhile, as the button's menu is the only off-switch (the swipe-down close steps out of its way; except in the
   app's own try-it-out field, §57). Switching it off closes the row after a short visible beat, so that the change on the button registers.
-- **LLM (D-694)** switches the mini-LLM (C-06); without an installed model a tap opens the model screen.
+- **LLM (D-694)** switches the mini-LLM (C-06), its letters drawn as an icon that never wraps (D-732); without an installed model a tap opens the model screen.
 - **Glide typing (D-532)** flips the persisted `d516_glide_typing` setting, its icon the same wavy dash the settings switch shows (G-09).
 - **Three-dot menu (D-713)**, for what is rarely needed. It opens downwards over the keys and moves up where the keyboard is too low for
   it; a tap beside it closes it without typing, and it is as wide as its longest entry. Its entries: the settings app; the session-only touch-zone visualisation (§17, T-06), and

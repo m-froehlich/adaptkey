@@ -21,6 +21,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 
 /** D-694: the order of the extra row's buttons, and that they never overlap on a narrow phone. */
@@ -105,6 +106,21 @@ class ExtraRowViewRoboTest {
             val button = (0 until content.childCount).map { content.getChildAt(it) as TextView }.single { it.text.toString() == CodeModeSign.TEXT }
             val contrast = ColorUtils.calculateContrast(button.currentTextColor, skin.extraRowButtonActive)
             assertTrue("$choice $contrast", contrast >= 4.5)
+        }
+    }
+    
+    /** D-732 */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun theLlmSignStaysOnOneLineWithAnyFontSize() {
+        for (scale in listOf(1f, 1.5f, 2f)) {
+            RuntimeEnvironment.setFontScale(scale)
+            val button = buttons(320, true).single { it.text.toString() == LlmSign.TEXT }
+            assertEquals("$scale", 1, button.lineCount)
+            assertEquals("$scale", 28f, button.layout.getLineWidth(0), 0.5f)
+            // The font of the glide sign leaves much room above and below the stroke, which itself fits.
+            val tooHigh = buttons(320, true).filter { it.layout.height > it.height }.map { it.text.toString() } - ExtraRowView.GLIDE_ICON
+            assertEquals("$scale", emptyList<String>(), tooHigh)
         }
     }
     

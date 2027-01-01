@@ -37356,3 +37356,12 @@ hinter dem Bindestrich gar nicht. Wer den Anmeldemodus am Satzanfang von Hand ei
 **Entscheidung des Nutzers (2027-01-01):** Ein gelöschter Großbuchstabe kommt in diesen Feldern weiterhin wieder (D-406), anders als im Code-Modus.
 
 **Geprüft:** Webadresse, E-Mail, beide Passwortarten und der Anmeldemodus von Hand im echten Service; gewöhnlicher Text behält Leerzeichen und Großschreibung. Vom Nutzer am selben Tag auf dem Handy bestätigt.
+
+## §753 - D-732: "LLM" als gezeichnetes Zeichen (1.6.75)
+
+**Anlass:** Bei sehr großer Systemschrift brach "LLM" auf seinem Knopf um. Vorschlag des Nutzers: ein Icon daraus machen, gern in etwas stilisierter Schrift.
+
+**Umsetzung:** Die Buchstaben sind fett und kursiv gezeichnet, immer gleich breit und weiter bernsteinfarben. Aus demselben Grund liefen die Emojis der
+Extra-Zeile über ihre Knöpfe hinaus; alle Zeichen wachsen nun nur noch bis 26 dp mit. Bei normaler Schriftgröße ändert sich dort nichts.
+
+**Geprüft:** Eine Zeile und volle Höhe im Knopf bei 1-, 1,5- und 2-facher Schrift, Bilder im hellen und dunklen Skin. Vom Nutzer am selben Tag auf dem Handy bestätigt.
