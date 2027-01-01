@@ -513,13 +513,35 @@ in every prompt.
   `build/repro/deep/nested/second-clone-v1.6.32/`, byte-identical (sha256 65a19677...75b188, 20,439,471 bytes), `check_release_apk.py`
   PASSED (955 entries, ten native libraries), cert `3201509b...ee3666e` unchanged. The GitHub asset `AdaptKey.apk` was downloaded again
   and is identical. F-Droid's bot is expected to add the entry for 787 itself.
+- **2027-01-01: v1.7.0 (`versionCode` 833) released by RELEASE RECIPE** - everything since 1.6.32 (787)
+  in one step, 129 commits (1.6.33-1.6.77 plus this minor bump): the split keyboard for tablets and
+  landscape (D-716), text snippets (D-677), code mode (D-729), the clipboard history with pinned texts
+  (D-676), emoji search in all installed languages and emoji chips (D-703/D-682), the Slovenian pack
+  (D-704), Bosnian and Croatian on QWERTZ (D-706/707), the pack quality rounds (D-679/705/708/709/710/
+  711), the touch-learning core rework with its one-time zone reset (D-712), own settings pages for the
+  mini-LLM and personal data plus the icon/cleanup rounds (D-713/714/715), the field-type test page and
+  the number-field fixes (D-717/718/719/720), the word-pair/name/singular corrections (D-721/722/723),
+  the c/k correction (D-724), the proofreading tips (D-725), the backup-import count fix (D-726), the
+  bracket popups (D-727/728), the long-press-character editor plan (D-730, deferred), the extra-row
+  sign rounds (D-731/732) and the no-cloud-backup exclusion (D-733) - the recipe's "must say" list is
+  emptied with this release. Tag `v1.7.0` (annotated, "AdaptKey 1.7.0") on `147c8a9f`, the bump commit
+  the user ordered (1.6.77 -> 1.7.0, versionCode 832 -> 833) with the suite green before it. Two fresh
+  origin clones per the recipe rule (the native build changed: sentence-scorer.cpp/form-scorer.h,
+  D-712): `build/release-v1.7.0/` and - at a deliberately different depth -
+  `build/repro/deep/nested/second-clone-v1.7.0/`, both `--no-build-cache --no-configuration-cache`
+  with TEMP/TMP at `D:\tmp` per the recipe's loopback note; keystore copied in and removed afterwards
+  from both. The two APKs are byte-identical (sha256 85c08d8e...b61b7d, 20,730,302 bytes) and
+  `python doc/recipes/check_release_apk.py <A> <B>` ended PASSED: 968 zip entries, ten native
+  libraries all clean (no absolute or backslash paths, no .comment, no build-id, 16-KB pages on arm64;
+  `libc++_shared.so` exempt). versionCode 833/versionName 1.7.0 (aapt2-verified), cert
+  `3201509b...ee3666e` unchanged (apksigner-verified), no vcs/dependency-metadata block.
+  `dictionaries/pack_checksum.py` ran clean after the push (32 packs match commit `2ef1d485`, D-680).
+  GitHub release `v1.7.0` live with the asset exactly `AdaptKey.apk` (re-downloaded and sha256-verified
+  byte-identical to the local build). F-Droid's bot is expected to generate the 833 entry MR on its
+  next run (`AutoUpdateMode: Version`).
 - **Still open:**
   - The next release: tag it and follow the RELEASE RECIPE above - F-Droid picks up new tags automatically
     (`AutoUpdateMode: Version`, `UpdateCheckMode: Tags`), no new MR needed.
-  - **The next release notes must say** (empty this list after the release):
-    - D-733 (No Cloud Backup): Android's cloud backup no longer contains anything of AdaptKey, so nothing comes back by itself after a
-      reinstallation; export first. The direct transfer to a new device still takes the data along.
-    - D-712 (Touch Learning Core): all learned touch zones start again once.
   - Optional cleanup, not urgent: the stray local-only tags `backup-before-bigram-fix-20260906`, `v1.0.24`
     and the superseded `v1.2.46` were never pushed and are invisible to F-Droid; delete or keep, no effect.
   - `de-DE` screenshots - RESOLVED (2026-09-17): recovered byte-identical from git history (`00a9cc6~1`,
