@@ -1311,20 +1311,18 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     }
     
     /**
-     * D-278: additive merge of one imported learned-word row (backup/export, §21) - adds [frequencyDelta] to
-     * whatever this store already holds for [word] (0 if not yet known), the same resolution [learn] itself
-     * uses, rather than overwriting outright. This is what lets two devices' independently-learned counts
-     * combine on import instead of one clobbering the other.
+     * D-278/D-726: merges one imported learned-word row (backup/export, §21). The higher of the two frequencies
+     * stays, so importing the same file again changes nothing and an old backup never lowers what was learned since.
      * 
      * @param word the word exactly as exported (canonical case)
-     * @param frequencyDelta the exported frequency to add
+     * @param importedFrequency the exported frequency
      * @param partsOfSpeech the exported tags, merged into whatever this store already has (D-404: possibly
      *        non-empty since [learn]'s own categoryHint can set one - kept for fidelity with the exported row)
      */
-    fun restoreLearnedWord(word: String, frequencyDelta: Long, partsOfSpeech: Set<PartOfSpeech>, lemma: String? = null) {
+    fun restoreLearnedWord(word: String, importedFrequency: Long, partsOfSpeech: Set<PartOfSpeech>, lemma: String? = null) {
         val existing = learnedEntryOf(word)
         val canonical = existing?.word ?: word
-        val frequency = (existing?.frequency ?: 0L) + frequencyDelta
+        val frequency = maxOf(existing?.frequency ?: 0L, importedFrequency)
         val mergedPos = (existing?.partsOfSpeech ?: emptySet()) + partsOfSpeech
         // D-641 M3: the lemma link travels with the row. A locally existing link is never overwritten -
         // the same caution as with manual editor corrections: the local link may
@@ -1336,16 +1334,16 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     }
     
     /**
-     * D-278: additive merge of one imported learned-bigram row (backup/export, §21), mirroring
-     * [restoreLearnedWord]'s own delta-merge resolution.
+     * D-278/D-726: merges one imported learned-bigram row (backup/export, §21); the higher count stays, as in
+     * [restoreLearnedWord].
      * 
      * @param previousWord the bigram's context word, exactly as exported
      * @param word the predicted word, exactly as exported
-     * @param countDelta the exported count to add
+     * @param importedCount the exported count
      * @param spelling D-723: the exported spelling, or null; one this store already has stays
      */
-    fun restoreLearnedBigram(previousWord: String, word: String, countDelta: Long, spelling: String? = null) {
-        val count = learnedBigramFrequency(previousWord, word) + countDelta
+    fun restoreLearnedBigram(previousWord: String, word: String, importedCount: Long, spelling: String? = null) {
+        val count = maxOf(learnedBigramFrequency(previousWord, word), importedCount)
         val existing = bigramSpelling(previousWord, word)
         putBigramInternal(
             TABLE_LEARNED_BIGRAMS, previousWord, word, count,
@@ -1354,17 +1352,17 @@ class SqliteDictionaryStore(context: Context, databaseName: String = DATABASE_NA
     }
     
     /**
-     * D-278: additive merge of one imported learned-trigram row (S-07, backup/export §21), mirroring
-     * [restoreLearnedWord]'s own delta-merge resolution.
+     * D-278/D-726: merges one imported learned-trigram row (S-07, backup/export §21); the higher count stays, as in
+     * [restoreLearnedWord].
      * 
      * @param previousPreviousWord the trigram's own first context word, exactly as exported
      * @param previousWord the trigram's own second context word, exactly as exported
      * @param word the predicted word, exactly as exported
-     * @param countDelta the exported count to add
+     * @param importedCount the exported count
      * @param spelling D-723: the exported spelling, or null; one this store already has stays
      */
-    fun restoreLearnedTrigram(previousPreviousWord: String, previousWord: String, word: String, countDelta: Long, spelling: String? = null) {
-        val count = trigramFrequency(previousPreviousWord, previousWord, word) + countDelta
+    fun restoreLearnedTrigram(previousPreviousWord: String, previousWord: String, word: String, importedCount: Long, spelling: String? = null) {
+        val count = maxOf(trigramFrequency(previousPreviousWord, previousWord, word), importedCount)
         val existing = trigramSpelling(previousPreviousWord, previousWord, word)
         putTrigramInternal(
             previousPreviousWord, previousWord, word, count,

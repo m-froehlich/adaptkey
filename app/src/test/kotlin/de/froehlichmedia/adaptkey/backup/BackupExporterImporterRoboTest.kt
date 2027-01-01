@@ -31,7 +31,7 @@ import org.robolectric.annotation.Config
 /**
  * Robolectric test (JVM, real SQLite/SharedPreferences) for the [BackupExporter]/[BackupImporter] round
  * trip (D-278, §21) - in particular the two direct user requirements from the design discussion: a re-import
- * merges additively rather than replacing, and a language section for a language not installed on *this*
+ * merges rather than replacing, and a language section for a language not installed on *this*
  * device is skipped rather than crashing or silently force-installing it.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -39,7 +39,7 @@ import org.robolectric.annotation.Config
 class BackupExporterImporterRoboTest {
     
     @Test
-    fun reimportingTheSameBundleAddsToAlreadyLearnedDataInsteadOfReplacingIt() {
+    fun reimportingTheSameBundleChangesNothing() {
         val context = RuntimeEnvironment.getApplication()
         InstalledLanguagesStore.add(context, Language.GERMAN)
         val germanStore = SqliteDictionaryStore(context, DictionaryLoader.databaseName(Language.GERMAN))
@@ -61,19 +61,19 @@ class BackupExporterImporterRoboTest {
         assertTrue(Language.GERMAN in result.importedLanguages)
         assertTrue(result.skippedLanguages.isEmpty())
         assertFalse(result.formatTooNew)
-        // Additive: the re-import doubled the frequency the export itself had already captured.
-        assertEquals(4L, germanStore.learnedWords().first { it.word == "Nachbar" }.frequency)
+        // D-726: the same uses must not count twice.
+        assertEquals(2L, germanStore.learnedWords().first { it.word == "Nachbar" }.frequency)
         // D-641 M3: the lemma link travelled with the row and survived the round-trip.
         assertEquals("nachbar", germanStore.learnedWords().first { it.word == "Nachbars" }.lemma)
         // Blacklisting/settings/credentials are idempotent upserts, so a re-import leaves them unchanged
-        // rather than duplicating - still correct, not a regression of the additive-merge requirement.
+        // rather than duplicating.
         // D-488: the backup round-trip also preserves the entry's provenance (origin AND timestamp).
         val blacklisted = germanStore.userBlacklistEntries().single()
         assertEquals("unwort", blacklisted.word)
         assertEquals(BlacklistOrigin.GESTURE_G04, blacklisted.origin)
         assertEquals(777L, blacklisted.addedAtMillis)
         assertEquals(6, SettingsStore.prefs(context).getInt(SettingsStore.KEY_MAX_SUGGESTIONS, -1))
-        assertEquals(2L, CredentialStore.all(context).single().frequency)
+        assertEquals(1L, CredentialStore.all(context).single().frequency)
     }
     
     @Test

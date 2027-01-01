@@ -102,10 +102,9 @@ object CredentialStore {
     
     /**
      * D-278: merges [imported] into whatever this store already holds, for the backup/export feature (§21).
-     * Matched by the same case-insensitive value identity [learn] uses; on a match, frequency is summed and
-     * [CredentialEntry.kind] takes the imported value (mirroring [learn]'s own "latest kind wins" rule), so
-     * two devices' independently-learned credential lists combine on import instead of one replacing the
-     * other outright.
+     * Matched by the same case-insensitive value identity [learn] uses; on a match, the higher frequency stays
+     * (D-726, so importing the same file again changes nothing) and [CredentialEntry.kind] takes the imported
+     * value (mirroring [learn]'s own "latest kind wins" rule).
      *
      * @param context any valid context (the input method service)
      * @param imported the entries read back from an imported backup bundle
@@ -116,7 +115,7 @@ object CredentialStore {
             val index = entries.indexOfFirst { it.value.equals(entry.value, ignoreCase = true) }
             if (index >= 0) {
                 val existing = entries[index]
-                entries[index] = existing.copy(value = entry.value, kind = entry.kind, frequency = existing.frequency + entry.frequency)
+                entries[index] = existing.copy(value = entry.value, kind = entry.kind, frequency = maxOf(existing.frequency, entry.frequency))
             } else {
                 entries.add(entry)
             }

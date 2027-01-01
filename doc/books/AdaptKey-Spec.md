@@ -3546,9 +3546,9 @@ bundled dictionary/bigram data and bundled/pre-1996-spelling blacklist entries (
 with the app or a language pack and would only bloat the file with data the target device already has by
 other means.
 
-Import is additive, never a wholesale replace, for every kind of data it touches - a learned word's or
-bigram's/trigram's count is summed with whatever this device already has for it (mirroring how the ordinary
-learning pipeline itself accumulates); a blacklist entry or setting is upserted; a still-pending blacklist
+Import never replaces wholesale, for every kind of data it touches - where this device already has a count for a
+learned word, bigram/trigram or saved username/email, the higher of the two stays (D-726), so importing the same
+file again changes nothing and an old file never lowers what was learned since; a blacklist entry or setting is upserted; a still-pending blacklist
 mark is only adopted when this device has no mark of its own yet for that word (so a re-import can never make
 an already-pending word look freshly marked, which would delay G-04's expiry window). A configurable
 parameter (§20) is the one exception where "import" and "overwrite" are the same operation, since a single-

@@ -150,7 +150,7 @@ class NgramSpellingRoboTest {
             store.restoreLearnedBigram("trade", "republic", 3L, "Republic")
             store.restoreLearnedTrigram("bei", "trade", "republic", 2L, "Republic")
             store.restoreLearnedBigram("trade", "republic", 3L, "REPUBLIC")
-            assertEquals(DictionaryAssetParser.Bigram("trade", "republic", 6L, "Republic"), store.learnedBigramEntries().single())
+            assertEquals(DictionaryAssetParser.Bigram("trade", "republic", 3L, "Republic"), store.learnedBigramEntries().single())
             assertEquals(TrigramEntry("bei", "trade", "republic", 2L, "Republic"), store.learnedTrigramEntries().single())
             store.learnContext("republic", "the", null, TYPED)
             store.recaseSpellings("Republic", "RePublic")

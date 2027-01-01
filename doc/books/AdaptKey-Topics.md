@@ -885,4 +885,6 @@ Conventions:
 
 | D-725 | Mini-LLM Promotion | users who set AdaptKey up before the mini-LLM became useful learn about it once: a card in "Try it out" and a tip in the suggestion bar that leads there | ← Plan `llm-promotion.md`, user request 2027-01-01 |
 
-**Next free number: D-726.** (Highest assigned: D-725.)
+| D-726 | Import Keeps Higher Count | importing a backup keeps the higher of both counts of a learned word, word pair, triple or saved username/email instead of adding them, so importing the same file twice changes nothing | ← D-278, user question 2027-01-01 |
+
+**Next free number: D-727.** (Highest assigned: D-726.)

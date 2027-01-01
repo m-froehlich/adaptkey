@@ -64,7 +64,7 @@ A minimal file:
 
 - The language must be installed, otherwise its section is skipped and reported.
 - Nothing is filtered: stock words, blacklisted words and noise are taken over as they are.
-- Counts are added, so importing the same file twice doubles them.
+- The higher count stays (since 1.6.71, D-726), so the file can be imported again without harm.
 - This is a way out for technically versed users, not a documented feature.
 
 ## 3. Corrections to the first version
@@ -76,7 +76,7 @@ A minimal file:
 | Virtually no keyboard can export | Gboard exports its personal dictionary as a ZIP with a text file (community sources, not tried out). |
 | Census by `adb shell content query` | The shell is not admitted. A refused caller gets an empty result, not an error, which looks like an empty dictionary. Look into Android's own "Personal dictionary" settings page instead. |
 | F4: trust the imported casing | An imported word that differs from the stock only in its first letter is deleted after the next dictionary update (D-691, `StockPurgeRule`), unless it is a name as defined there. |
-| F5: merge through the normal store API with `max` | `restoreLearnedWord` adds the counts, so a repeated import would inflate them. |
+| F5: merge through the normal store API with `max` | `restoreLearnedWord` added the counts at that time. Since 1.6.71 (D-726) it keeps the higher one, as the first version wanted. |
 
 Still valid: the system dictionary has no categories, no word sequences and no calibrated frequencies. It
 can never replace the bundled dictionaries.

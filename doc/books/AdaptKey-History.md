@@ -37281,3 +37281,17 @@ mit dem Kürzel, sonst hätte das nächste Wort es zu einem erfundenen Kompositu
 **Rückmeldung vom Handy (2027-01-01), 1.6.70:** Die Chips funktionieren einwandfrei. Das Leerzeichen hinter dem Text störte und ist weg: Ein Baustein ist
 fertiger Text, kein Wort. Ohne Leerzeichen hätte die Tastatur das letzte Wort wieder aufgenommen und beim nächsten Leerzeichen korrigiert und gelernt,
 das verhindert `isBehindInsertedSnippet`. Die Liste der Textbausteine zeigt nun den ganzen Text in einer Zeile, mit "↵" für Zeilenumbrüche. Vom Nutzer am selben Tag bestätigt.
+
+## §748 - D-726: Import behält den höheren Zähler (1.6.71)
+
+**Anlass:** Beim Zurückstellen von `user-dictionary-import.md` fiel auf, dass der Import eines Backups die Lernzähler auf die vorhandenen addierte
+(D-278). Der Nutzer fand das befremdlich: Ein Import ist keine Lern-Aktion.
+
+**Gefunden:** Dasselbe Backup zweimal eingespielt verdoppelte alle Zähler. Die App forderte sogar dazu auf, denn bei einem fehlenden Sprachpaket meldet
+sie "erst installieren, dann erneut importieren".
+
+**Entscheidung des Nutzers (2027-01-01):** Der höhere der beiden Zähler bleibt. Reines Überschreiben, sein erster Gedanke, hätte mit einem alten Backup
+inzwischen Gelerntes verloren. In Kauf genommen: Zwei Geräte mit je 10 Verwendungen ergeben 10 statt 20. Bereits verdoppelte Zähler bleiben, sie sind
+nicht zu erkennen.
+
+**Geprüft:** Wörter, Wortpaare, Dreierfolgen und Benutzernamen/E-Mail-Adressen, jeweils mit höherem und niedrigerem Wert, und ein doppelter Import.

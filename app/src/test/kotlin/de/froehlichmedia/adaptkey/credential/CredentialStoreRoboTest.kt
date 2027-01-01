@@ -138,14 +138,16 @@ class CredentialStoreRoboTest {
     }
     
     @Test
-    fun restoreAllSumsFrequencyWithAnAlreadyExistingEntry() {
+    fun restoreAllKeepsTheHigherFrequency() {
         val context = RuntimeEnvironment.getApplication()
         CredentialStore.learn(context, "user@example.com", LoginFieldKind.EMAIL)
         CredentialStore.learn(context, "user@example.com", LoginFieldKind.EMAIL)
         
         CredentialStore.restoreAll(context, listOf(CredentialEntry("user@example.com", LoginFieldKind.EMAIL, 5L)))
+        assertEquals(5L, CredentialStore.all(context).single().frequency)
         
-        assertEquals(7L, CredentialStore.all(context).single().frequency)
+        CredentialStore.restoreAll(context, listOf(CredentialEntry("user@example.com", LoginFieldKind.EMAIL, 3L)))
+        assertEquals(5L, CredentialStore.all(context).single().frequency)
     }
     
     @Test
@@ -156,6 +158,6 @@ class CredentialStoreRoboTest {
         CredentialStore.restoreAll(context, listOf(CredentialEntry("peter@example.com", LoginFieldKind.EMAIL, 2L)))
         
         assertEquals(1, CredentialStore.all(context).size)
-        assertEquals(3L, CredentialStore.all(context).single().frequency)
+        assertEquals(2L, CredentialStore.all(context).single().frequency)
     }
 }

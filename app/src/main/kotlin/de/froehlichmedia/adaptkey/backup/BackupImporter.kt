@@ -18,7 +18,8 @@ import de.froehlichmedia.adaptkey.snippet.SnippetStore
  * D-278: applies a decoded [BackupBundle] to this device (§21), the Android-facing counterpart to the pure
  * [BackupJsonCodec].
  *
- * Every merge is additive/non-destructive, never a wholesale replace - settings are the one exception, since
+ * Every merge is non-destructive, never a wholesale replace; where both sides have a count, the higher one
+ * stays (D-726) - settings are the one exception, since
  * a single-valued preference has no meaningful "merge" (the imported value simply wins, exactly as if the
  * user had changed it themselves). Direct user requirement: a language section whose language is not
  * currently installed on *this* device must never be force-applied (there is no store to write it into, and

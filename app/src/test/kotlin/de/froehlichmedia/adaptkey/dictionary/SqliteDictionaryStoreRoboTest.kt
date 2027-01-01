@@ -724,13 +724,16 @@ class SqliteDictionaryStoreRoboTest {
     }
     
     @Test
-    fun restoreLearnedWordAddsToAnAlreadyLearnedFrequencyInsteadOfOverwriting() {
+    fun restoreLearnedWordKeepsTheHigherFrequency() {
         val store = store("restore-learned-word.db")
         store.learn("aks", null)
         
         store.restoreLearnedWord("aks", 4L, emptySet())
+        store.restoreLearnedWord("aks", 4L, emptySet())
+        assertEquals(4L, store.learnedWords().single { it.word == "aks" }.frequency)
         
-        assertEquals(5L, store.learnedWords().single { it.word == "aks" }.frequency)
+        store.restoreLearnedWord("aks", 2L, emptySet())
+        assertEquals(4L, store.learnedWords().single { it.word == "aks" }.frequency)
         store.close()
     }
     
@@ -745,24 +748,26 @@ class SqliteDictionaryStoreRoboTest {
     }
     
     @Test
-    fun restoreLearnedBigramAddsToAnAlreadyLearnedCount() {
+    fun restoreLearnedBigramKeepsTheHigherCount() {
         val store = store("restore-learned-bigram.db")
         store.learn("Hund", "der")
         
         store.restoreLearnedBigram("der", "hund", 4L)
+        store.restoreLearnedBigram("der", "hund", 2L)
         
-        assertEquals(5L, store.bigramFrequency("der", "hund"))
+        assertEquals(4L, store.bigramFrequency("der", "hund"))
         store.close()
     }
     
     @Test
-    fun restoreLearnedTrigramAddsToAnAlreadyLearnedCount() {
+    fun restoreLearnedTrigramKeepsTheHigherCount() {
         val store = store("restore-learned-trigram.db")
         store.learn("Nachbar", "der", "ist")
         
         store.restoreLearnedTrigram("ist", "der", "nachbar", 4L)
+        store.restoreLearnedTrigram("ist", "der", "nachbar", 2L)
         
-        assertEquals(5L, store.trigramFrequency("ist", "der", "nachbar"))
+        assertEquals(4L, store.trigramFrequency("ist", "der", "nachbar"))
         store.close()
     }
     
@@ -1313,7 +1318,7 @@ class SqliteDictionaryStoreRoboTest {
         // overwritten (Tier3FamilyApplier's own caution, one call site later).
         fresh.restoreLearnedWord("Nachbar", 5L, setOf(PartOfSpeech.NOUN), "foreign-link")
         assertEquals("nachbar-base", fresh.learnedWords().single().lemma)
-        assertEquals(10L, fresh.learnedWords().single().frequency)
+        assertEquals(5L, fresh.learnedWords().single().frequency)
         store.close()
         fresh.close()
     }
