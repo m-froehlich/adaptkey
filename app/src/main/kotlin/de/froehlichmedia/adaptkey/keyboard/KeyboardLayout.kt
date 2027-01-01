@@ -255,14 +255,15 @@ object KeyboardLayout {
     val BASE_LEFT_CORNERS = mapOf('d' to "°", 'n' to "(", 'm' to ")", 'f' to "ƒ", 'c' to "+")
     
     /**
-     * D-727: the square and angle brackets in the popups of `n` and `m`, nearest to the round bracket first. They belong to
+     * D-727/D-728: the square, curly and angle brackets in the popups of `n` and `m`, nearest to the round bracket first. They belong to
      * the left corner, so they stay whatever letter a language pack puts on the key.
      */
-    private val LEFT_CORNER_EXTRAS = mapOf("(" to listOf("[", "<"), ")" to listOf("]", ">"))
+    private val LEFT_CORNER_EXTRAS = mapOf("(" to listOf("[", "{", "<"), ")" to listOf("]", "}", ">"))
     
     /** D-727: opening brackets extend a popup to the left, closing ones to the right. */
     private val BRACKET_SIDES = mapOf(
-        "[" to PopupSide.LEFT, "<" to PopupSide.LEFT, "]" to PopupSide.RIGHT, ">" to PopupSide.RIGHT
+        "[" to PopupSide.LEFT, "{" to PopupSide.LEFT, "<" to PopupSide.LEFT,
+        "]" to PopupSide.RIGHT, "}" to PopupSide.RIGHT, ">" to PopupSide.RIGHT
     )
     
     /**
@@ -673,8 +674,8 @@ object KeyboardLayout {
      * digit's superscript and specials in the middle, the right corner (pre-selected) last.
      *
      * Right-only digits (`4`/`8`/`9`) keep exactly the pre-reform popup shape `[corner, superscript]`
-     * (D-105), with the right corner pre-selected by the ordinary index-0 fallback. D-727: `9` has `<` and `[` ahead of its corner,
-     * `0` has `]` and `>` behind its superscript.
+     * (D-105), with the right corner pre-selected by the ordinary index-0 fallback. D-727/D-728: `9` has `<`, `{` and `[` ahead of its corner,
+     * `0` has `]`, `}` and `>` behind its superscript.
      *
      * D-382/D-417 kept: `2`'s apostrophe sits ahead of the superscript, its subscript `₂` last
      * (`" ' ² ₂ @`). D-498 kept: `7` still carries the backslash, now with the middle `÷` inserted
@@ -693,12 +694,12 @@ object KeyboardLayout {
         val extras = when (c) {
             '2' -> listOf("'", superscript, "₂")
             '7' -> listOf("÷", "\\", superscript)
-            '0' -> listOf(superscript, "]", ">")
+            '0' -> listOf(superscript, "]", "}", ">")
             else -> listOf(superscript)
         }
         val alternatives = when {
             left != null -> listOf(left) + extras + right
-            c == '9' -> listOf("<", "[", right) + extras
+            c == '9' -> listOf("<", "{", "[", right) + extras
             else -> listOf(right) + extras
         }
         return Key(

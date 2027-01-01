@@ -11,7 +11,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
-/** D-727 (Brackets in Popups): what the popups of 9, 0, n and m really show. */
+/** D-727 (Brackets in Popups) and D-728 (Curly Brackets in Popups): what the popups of 9, 0, n and m really show. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "mdpi")
 class BracketPopupRoboTest {
@@ -41,23 +41,29 @@ class BracketPopupRoboTest {
     @Test
     fun `the brackets extend the popups outward and the release default stays`() {
         for (width in listOf(360, 411)) {
-            assertEquals("< [ ( ⁹" to "(", popup('9', width))
-            assertEquals("> ] ⁰ = )" to ")", popup('0', width))
-            assertEquals("< [ ( ñ" to "ñ", popup('n', width))
+            assertEquals("< { [ ( ⁹" to "(", popup('9', width))
+            assertEquals("> } ] ⁰ = )" to ")", popup('0', width))
+            assertEquals("< { [ ( ñ" to "ñ", popup('n', width))
         }
-        assertEquals(") ] >" to ")", popup('m', 411))
     }
     
     @Test
-    fun `on a small phone the row of m turns around so the round bracket stays under the finger`() {
-        assertEquals("> ] )" to ")", popup('m', 360))
+    fun `on a phone the row of m turns around so the round bracket stays under the finger`() {
+        for (width in listOf(360, 411)) {
+            assertEquals("> } ] )" to ")", popup('m', width))
+        }
+    }
+    
+    @Test
+    fun `on a wide screen the row of m follows to the right`() {
+        assertEquals(") ] } >" to ")", popup('m', 800))
     }
     
     @Test
     fun `a letter of a language pack keeps its place beside the brackets`() {
         view.letterHints = mapOf('n' to "ń,ñ")
         
-        assertEquals("< [ ( ń ñ" to "ń", popup('n', 411))
+        assertEquals("< { [ ( ń ñ" to "ń", popup('n', 411))
     }
     
     @Test
@@ -68,7 +74,7 @@ class BracketPopupRoboTest {
             300f, key.alternatives, List(key.alternatives.size) { 40f }, 5f, 595f, key.extraSides
         )
         
-        assertEquals(listOf("=", ")", "⁰", "]", ">"), placement.alternatives)
+        assertEquals(listOf("=", ")", "⁰", "]", "}", ">"), placement.alternatives)
         assertEquals(1, placement.preSelectedIndex)
     }
 }

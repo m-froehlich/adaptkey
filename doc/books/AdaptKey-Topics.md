@@ -888,5 +888,6 @@ Conventions:
 | D-726 | Import Keeps Higher Count | importing a backup keeps the higher of both counts of a learned word, word pair, triple or saved username/email instead of adding them, so importing the same file twice changes nothing | ← D-278, user question 2027-01-01 |
 
 | D-727 | Brackets in Popups | the long press of `9` and `n` also offers `[` and `<`, that of `0` and `m` also `]` and `>`; the corner glyphs and what a plain long press types stay as they are | ← User proposal 2027-01-01 |
+| D-728 | Curly Brackets in Popups | the long press of `9` and `n` also offers `{`, that of `0` and `m` also `}`, between the square and the angle bracket | ← D-727, user proposal 2027-01-01 |
 
-**Next free number: D-728.** (Highest assigned: D-727.)
+**Next free number: D-729.** (Highest assigned: D-728.)

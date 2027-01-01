@@ -531,6 +531,12 @@ types what it did before (bold): `9` shows `< [` **`(`** `⁹`, `0` shows `> ] �
 On `n` and `m` the brackets belong to the left corner and stay whatever letter a language pack puts there (Polish: `< [ ( ń ñ`).
 The Azerbaijani letters have no such corners; Greek, Cyrillic and Azerbaijani get the brackets on `9` and `0` only.
 
+**D-728 addendum - curly brackets in the popups (user proposal, 2027-01-01).** For typing code, `{` and `}` join the same four
+popups, between the square and the angle bracket, the order of the symbols page. This replaces the rows above: `9` shows
+`< { [` **`(`** `⁹`, `0` shows `> } ] ⁰ =` **`)`**, `n` shows `< { [ (` **`ñ`**, `m` shows `> } ]` **`)`**. With four cells the
+row of `m` has no room on the right of any phone in portrait, so it turns around there; on a wide screen it is **`)`** `] } >`.
+Sides, pre-selection and the missing triangle on `m` follow D-727.
+
 Operationally this is a compiled-in universal BASE (the reformed German map, right corners + the per-key
 left corners as code) plus every pack's `hints.tsv` as a DELTA, merged by UNION - not the pre-reform
 whole-map replace: a delta entry's first variant becomes the right corner with the remaining variants as

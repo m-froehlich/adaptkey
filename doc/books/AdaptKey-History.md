@@ -37309,3 +37309,14 @@ Hochzahlen von der Klammer weggerückt. Auf m erscheint kein Dreieck, damit die 
 Tastenkante prüfte statt die vorausgewählte Zelle.
 
 **Geprüft:** Reihenfolge und Vorauswahl aller vier Popups in der echten View bei 360 und 411 dp, polnische Belegung auf n, Platz auf der rechten Seite. Vom Nutzer am selben Tag auf dem Handy bestätigt.
+
+## §750 - D-728: Geschweifte Klammern in den Popups (1.6.73)
+
+**Anlass:** Direkt nach D-727 wollte der Nutzer auch `{ }` in den Popups von 9, 0, n und m haben, weil sie beim Eintippen von Code unverzichtbar sind. In
+D-727 waren sie noch auf der Symbolseite geblieben.
+
+**Entscheidung des Nutzers (2027-01-01):** `{ }` liegen zwischen den eckigen und den spitzen Klammern, wie auf der Symbolseite: `< { [ ( ⁹`, `> } ] ⁰ = )`,
+`< { [ ( ñ` und `> } ] )`. `< >` rücken dafür eine Zelle nach außen. In Kauf genommen: Die Reihe von m hat mit vier Zellen auf keinem Handy im Hochformat
+mehr rechts Platz und dreht sich dort um; die runde Klammer bleibt unter dem Finger.
+
+**Geprüft:** Reihenfolge und Vorauswahl aller vier Popups in der echten View bei 360 und 411 dp, m zusätzlich bei 800 dp.

@@ -119,7 +119,7 @@ class AzertyLayoutTest {
         
         assertEquals("ñ", nKey.hint)
         assertEquals("(", nKey.leftHint)
-        assertEquals(listOf("(", "[", "<", "ñ"), nKey.alternatives)
+        assertEquals(listOf("(", "[", "{", "<", "ñ"), nKey.alternatives)
     }
     
     @Test
@@ -185,7 +185,7 @@ class AzertyLayoutTest {
         val numberRow = AzertyLayout.rows().first()
         
         assertEquals(listOf("~", "¹", "!"), numberRow.byChar('1').alternatives)
-        assertEquals(listOf("=", "⁰", "]", ">", ")"), numberRow.byChar('0').alternatives)
+        assertEquals(listOf("=", "⁰", "]", "}", ">", ")"), numberRow.byChar('0').alternatives)
         // D-498: the backslash rides along on the shared number-row builder, all layouts alike - now with
         // the middle division sign ahead of it and the ampersand as the release default.
         assertEquals(listOf("/", "÷", "\\", "⁷", "&"), numberRow.byChar('7').alternatives)

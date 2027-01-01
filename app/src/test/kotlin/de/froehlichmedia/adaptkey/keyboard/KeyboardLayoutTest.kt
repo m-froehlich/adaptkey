@@ -110,7 +110,7 @@ class KeyboardLayoutTest {
     fun `D-105 D-511 the 0 key offers equals and superscript around its closing-paren release default`() {
         val numberRow = KeyboardLayout.rows().first()
         
-        assertEquals(listOf("=", "⁰", "]", ">", ")"), numberRow.byChar('0').alternatives)
+        assertEquals(listOf("=", "⁰", "]", "}", ">", ")"), numberRow.byChar('0').alternatives)
     }
     
     @Test
@@ -119,7 +119,7 @@ class KeyboardLayoutTest {
         
         assertEquals(listOf("$", "⁴"), numberRow.byChar('4').alternatives)
         assertEquals(listOf("*", "⁸"), numberRow.byChar('8').alternatives)
-        assertEquals(listOf("<", "[", "(", "⁹"), numberRow.byChar('9').alternatives)
+        assertEquals(listOf("<", "{", "[", "(", "⁹"), numberRow.byChar('9').alternatives)
     }
     
     @Test
@@ -198,10 +198,10 @@ class KeyboardLayoutTest {
         // The dual-corner keys carry their corners as the straddle popup data (D-523: the d key is back
         // to the reform's exact °|$ - its currency attempt moved to the special-characters page).
         assertEquals(listOf("°", "$"), rows[2].byChar('d').alternatives)
-        assertEquals(listOf("(", "[", "<", "ñ"), rows[3].byChar('n').alternatives)
-        // m is left-corner-only: the left corner is the release default, the brackets of D-727 follow it.
+        assertEquals(listOf("(", "[", "{", "<", "ñ"), rows[3].byChar('n').alternatives)
+        // m is left-corner-only: the left corner is the release default, the brackets of D-727 and D-728 follow it.
         assertNull(rows[3].byChar('m').hint)
-        assertEquals(listOf(")", "]", ">"), rows[3].byChar('m').alternatives)
+        assertEquals(listOf(")", "]", "}", ">"), rows[3].byChar('m').alternatives)
         assertEquals(")", rows[3].byChar('m').defaultCornerHint)
         assertTrue(KeyboardLayout.hasLongPressAction(rows[3].byChar('m')))
         // D-605: the former + slot keys are plain corner-less letters again (y under QWERTZ, z under
@@ -247,7 +247,7 @@ class KeyboardLayoutTest {
         // The same collapse for the freed keys: a stale m=- under the reformed ( corner pair.
         val mKey = KeyboardLayout.rows(letterHints = mapOf('m' to "-"))[3].byChar('m')
         assertEquals("-", mKey.hint)
-        assertEquals(listOf(")", "]", ">", "-"), mKey.alternatives)
+        assertEquals(listOf(")", "]", "}", ">", "-"), mKey.alternatives)
     }
     
     @Test
@@ -351,7 +351,7 @@ class KeyboardLayoutTest {
         
         assertEquals("ñ", nKey.hint)
         assertEquals("(", nKey.leftHint)
-        assertEquals(listOf("(", "[", "<", "ñ"), nKey.alternatives)
+        assertEquals(listOf("(", "[", "{", "<", "ñ"), nKey.alternatives)
     }
     
     @Test
@@ -378,7 +378,7 @@ class KeyboardLayoutTest {
         // fixed per-key data, so the corners themselves remain the popup.
         assertEquals("!", nKey.hint)
         assertEquals("(", nKey.leftHint)
-        assertEquals(listOf("(", "[", "<", "!"), nKey.alternatives)
+        assertEquals(listOf("(", "[", "{", "<", "!"), nKey.alternatives)
     }
     
     @Test
