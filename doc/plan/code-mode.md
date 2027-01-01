@@ -157,6 +157,3 @@ In AdaptKey's own fields the line for the app is left out.
 ## 8. Not part of this plan
 
 - **Own key assignments:** `key-assignment-editor.md` (D-730).
-- **A connection to an Ollama server**, the third wish of the issue: **declined by the user on 2027-01-01.** Even through a
-  companion app, what is typed would leave the device, and that is exactly what AdaptKey promises never happens. Such an interface
-  would also be a target for a malicious app that docks on and reads everything.
