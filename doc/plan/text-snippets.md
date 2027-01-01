@@ -1,7 +1,11 @@
 # AdaptKey — Plan: Text Snippets (user-defined shortcut → expansion chips, D-677)
 
-**Status: OPEN — plan created 2026-12-22 (D-677). The design round (2026-12-21/22) is complete;
-the five core calls are settled (§2). Nothing implemented yet — awaiting the user's go.**
+**Status: OPEN — plan created 2026-12-22 (D-677), revised 2027-01-01 after a check against the
+code. Nothing implemented yet — awaiting the user's go.**
+
+The revision moved the trigger from "after the delimiter" to "while the shortcut is being typed":
+the delimiter gate of the first version is never reached by a typed word (§1/1). Code is named by
+function here, not by line, as line numbers go stale within days.
 
 Origin: the 2026-12-21 gap analysis `doc/analysis/feature-gap-vs-mainstream-keyboards.md`
 (Tier 2, "Text shortcuts / snippets", effort **M**) plus the design discussion of 2026-12-21/22.
@@ -13,13 +17,13 @@ The user's explicit calls are quoted in §2; everything else is the round's agre
 
 - The user defines snippets in a dedicated editor: a **shortcut** ("adr") with an **expansion**
   (the full address).
-- Typing the shortcut as a **standalone token** that **terminates with a delimiter** (space,
-  punctuation, Enter) offers a **tap-only chip** in the suggestion bar, **pinned ahead of every
-  ordinary suggestion**, labelled with the expansion's first-line preview.
-- Tapping the chip **replacement-commits the expansion over the committed token** (the
-  D-657 (Time Completion Chips) shape: deleteSurroundingText + commitText), arms the
-  **A-07 undo** (B-03 (Proactive Completion Of A Repeated Hyphen-Compound)'s dedicated
-  exception), and **learns nothing**.
+- As soon as the word being typed **is exactly the shortcut**, a **tap-only chip** appears in the
+  suggestion bar, **pinned ahead of every ordinary suggestion**, labelled with the expansion's
+  first-line preview. Typing on, including a space, removes it.
+- Tapping the chip **replaces the word being typed with the expansion** (the shape of B-03
+  (Proactive Completion Of A Repeated Hyphen-Compound)), arms the **A-07 undo**, and
+  **learns nothing**.
+- A shortcut is **never autocorrected and never learned** as a word.
 - **Never a silent auto-expand.** Chip-only is the feature's whole trigger semantics.
 - Snippets live in their **own global store** with their **own editor screen** — deliberately
   NOT the learned overlay, whose purge/decay machinery (D-186 (Learned-Overlay Flooding),
@@ -28,33 +32,23 @@ The user's explicit calls are quoted in §2; everything else is the round's agre
 - The expansion commits **verbatim** — never §6, never any casing transform. Multi-line
   expansions are allowed.
 - Backup format v3 → **v4** (top-level `snippets` section, import = upsert), one
-  **feature tip**, one **feature-catalog** entry, all strings in **all 32 string files**.
+  **feature tip**, one **feature-catalog** entry, all strings in **every string file**.
 
 ---
 
 ## 1. Findings — every anchor already exists
 
-1. **The trigger gate has room for a fifth sibling.** The delimiter branch of
-   `finalizeAndCommit` already reads the shared lookback (D-530 (Shared Lookback Read),
-   `AdaptKeyService.kt:7254`) and serves, in one short-circuiting disjunction
-   (`AdaptKeyService.kt:7259`): the calculator-eval chip, S-08's time "Uhr" suggestion
-   (D-137 (Digits Never Reached the Fix Path)), S-12's speed-unit completion (D-376), and the
-   time-completion chips (D-657 (Time Completion Chips)). The snippet trigger joins there —
-   synchronous to the delimiter keystroke, one short read plus one map lookup, no
-   composing-span architecture change. `TIME_LOOKBACK = 16` (`AdaptKeyService.kt:13057`) is
-   too short for arbitrary user shortcuts, so the snippet trigger reads its own
-   **`SNIPPET_LOOKBACK = 32`** at the same site: a full "left boundary + shortcut + space" is
-   at most 26 chars (§3.1's alphabet and caps), so a match is always completely verifiable
-   inside the window.
-2. **The chip plumbing is off-the-shelf.** `SuggestionController.Kind` already hosts the
-   direct-pushed chip family (CLIPBOARD, CREDENTIAL, LEARNED, COMPOUND, TIME_COMPLETION,
-   TIME_COMPLETION_BARE): built outside the controller, pushed straight to the bar, pinned,
-   never score-ranked. The tap commit rides a dedicated Kind branch in the service
-   (`AdaptKeyService.kt:12019` serves the D-657 kinds) with the deleteSurroundingText +
-   commitText replacement shape — A-07 undo armed, nothing learned.
-3. **The committed-token trigger keeps D-383 (Keep List Mode: Caret+Enter)'s property 4
-   satisfied by construction.** The chip exists only after the shortcut token has already
-   committed; no composing text is ever deleted-then-reinserted anywhere in this path.
+1. **The delimiter gate does not work for words.** The trigger chain in `finalizeAndCommit` that
+   serves the calculator, time and speed chips runs only when nothing is being composed. Digits
+   and punctuation get there; "adr" + space takes the ordinary word-commit path instead, where
+   autocorrect, split, fusion and learning may all change the token first.
+2. **The typing-time chip has a model.** `hyphenCompoundSuggestion()` derives the COMPOUND chip
+   from the composing text inside `showSuggestions()` and pins it in front. Because it is derived
+   anew on every render, a late mini-LLM answer or a deferred search cannot wipe it. The tap
+   replaces the composing text through `commitText`, arms the undo window and needs no
+   `deleteSurroundingText`.
+3. **No committed text is touched**, so D-383 (Keep List Mode: Caret+Enter) is not at risk, and the
+   delimiter variants (punctuation, Enter that submits the field) do not arise at all.
 4. **The learned store is a hostile home for permanent user content.** Its rows are
    machine-managed: the one-time overlay purge (D-186 (Learned-Overlay Flooding)), the
    generalized purge on every dictionary update (D-639 (Learned Purge On Dictionary Update)),
@@ -67,26 +61,31 @@ The user's explicit calls are quoted in §2; everything else is the round's agre
    ("learned-words editor + existing acronym machinery") on the store side; the
    editor-adjacent UI and the chip machinery stay.
 5. **The global personal-store pattern exists**: `credential/CredentialStore.kt` — its own
-   private file, JSON array, case-insensitive identity, read by the IME through an in-memory
-   snapshot. The list-screen pattern exists too (`LearnedWordsActivity`,
-   `BlacklistActivity`: alphanumeric list, search, per-entry dialog).
+   private file, JSON array, case-insensitive identity. It parses the JSON on every read; a lookup
+   per keystroke needs an in-memory snapshot on top. The list-screen pattern exists too
+   (`LearnedWordsActivity`, `BlacklistActivity`, `CredentialsActivity`).
 6. **The field shields exist**: `isPasswordField` (D-650 (Password Field Hygiene)) and the
    incognito-effective field mode (D-669 (Incognito Flag Compliance + Manual Incognito
    Toggle)) are exactly the two suppression gates this feature needs.
 7. **D-369 (Chip Space Does Not Grow)** enumerates the chip kinds its no-growth rule covers
    (`doc/books/AdaptKey-Spec.md` §41) — the new Kind joins that enumeration.
+8. **Protection from autocorrect has a model**: D-225 (Reclaim-Backspace Design Implemented) commits a token containing `_` through
+   `commitVerbatim( learn = false )` before any correction is computed.
 
 ---
 
-## 2. The settled calls (design round 2026-12-21/22)
+## 2. The settled calls (design round 2026-12-21/22, revised 2027-01-01)
 
 | # | Question | Call | Source |
 |---|---|---|---|
-| 1 | Trigger semantics | **Chip-only, delimiter-anchored; no silent auto-expand in this round** | the user's explicit call ("1) A Chip only", 2026-12-22) |
+| 1 | Trigger semantics | **Chip-only; no silent auto-expand in this round.** The chip shows while the shortcut is being typed, not after the delimiter | chip-only: the user's explicit call ("1) A Chip only", 2026-12-22); the moment: revised 2027-01-01 |
 | 2 | Data model | **Own global store + own editor screen** (not the learned overlay, not per-language) | the user's explicit call ("2) A", 2026-12-22) |
 | 3 | Expansion casing | **Verbatim, never §6-adapted** | the round's recommendation, adopted ("Ansonsten ... alles klar") |
 | 4 | Bar position | **Pinned ahead of ordinary suggestions**, dedicated Kind | the round's recommendation, adopted |
 | 5 | Scope defaults | No settings toggle (inert until the first snippet exists — D-665 (Emoji Favorites)'s zero-strings pattern); shortcut length 2–24; expansion cap 500 chars; 1:1 mapping; no per-snippet enable/disable; one feature tip + one catalog entry; backup v4 | stated as assumed defaults in the round; no objection |
+| 6 | Shortcut and autocorrect | **A shortcut is never corrected and never learned** | revised 2027-01-01 |
+| 7 | Leading digit | **Not allowed** ("2fa"); a digit later on is fine ("adr2") | revised 2027-01-01 |
+| 8 | Settings entry | **"Personal data"**, beside the saved usernames | revised 2027-01-01 |
 
 A silent auto-expand (opt-in) remains a possible follow-up topic — deliberately not designed
 here, not even sketched: it brings its own undo/never-list concept and was explicitly outside
@@ -98,33 +97,29 @@ the round's scope.
 
 ### 3.1 Trigger
 
-- Fires **at the delimiter keystroke** (the §1/1 gate): the lookback shows
-  `<token><delimiter>`; the snippet fires when `<token>` is a **complete standalone token** —
-  its left neighbour inside the window is a delimiter or the window's text start, and the
-  token consists only of letters, digits and underscore (the B-04 (Underscore as a
-  Word-Joining Character, Never a Separator)-joining class). Hyphen is a separator (B-01), so
-  shortcuts never contain one; the editor validates this alphabet.
-- **Identity is case-insensitive** (the learned store's fold discipline): "adr", "Adr" and
-  "ADR" all fire; the expansion commits exactly as stored. 1:1 on the folded key (§2 call 5).
-- **Mid-word never fires**: "xadr" is a different token. The email-shaped edge ("mail@adr " —
-  the token after "@" IS standalone in the text stream) can fire by construction; accepted,
-  documented, harmless: chip-only means the worst case is an ignorable chip. No special-case
-  code.
-- **Window**: offered while the delimiter is the last thing typed; the first keystroke of the
-  next token naturally breaks the anchored match — the same lifecycle the sibling chips have.
-  D-141 (Uhr Suggestion Too Early) settled the direction: never earlier than this moment.
-  Ordinary bar dismissal (D-144) applies unchanged.
-- **Disjoint triggers**: the calculator/time/speed/time-completion siblings all key on digit
-  shapes or typed delimiters inside the token; a letter/digit/underscore token matching a
-  stored snippet can never collide with them at the same keystroke.
+- The chip shows when the **whole composing token** equals a stored shortcut, compared
+  **case-insensitively**: "adr", "Adr" and "ADR" all match; the expansion commits exactly as
+  stored. A longer or shorter token never matches: "xadr" and "adre" show nothing.
+- The shortcut consists of **letters, digits and underscore and starts with a letter**. A leading
+  digit commits on its own and never becomes part of the composing token. Hyphen is a separator
+  (B-01). The editor validates this.
+- The character before the token must not be a letter or digit ("5adr" shows nothing).
+- **Underscore**: `refreshSuggestions` clears the bar early for a token containing `_` (D-225 (Reclaim-Backspace Design Implemented)); the
+  snippet check must come before that.
+- **Lifecycle**: derived from the composing text on every render, no state of its own. The next
+  letter, a space, punctuation or Enter removes the chip.
+- **Accepted cost**: a shortcut that begins a longer word ("adr" in "Adresse") flashes its chip
+  while that word is typed. The user picks the shortcuts, so this is theirs to avoid.
 
 ### 3.2 The chip
 
-- Kind **SNIPPET**, built and pushed directly to the bar (the CREDENTIAL/COMPOUND shape),
+- Kind **SNIPPET**, built in `showSuggestions()` beside the COMPOUND chip,
   **pinned ahead of every ordinary suggestion**; the field-concept chips (VERBATIM/CREDENTIAL)
   keep their established precedence — a snippet chip never displaces them in a recognised
-  login field. No ordering question against COMPOUND: that chip lives only while a composing
-  prefix matches (B-03), the snippet chip only after a delimiter commit — disjoint moments.
+  login field. If a COMPOUND chip matches as well, the snippet comes first: it is an exact match,
+  the compound only a prefix match. While an email address is typed, the bar belongs to
+  D-700 (Email Addresses in Ordinary Fields), so "mail@adr" shows no snippet.
+- It joins `STALE_BAR_WORD_KINDS`, as it acts on the composing text.
 - **Label**: the expansion's preview — its first line, truncated to the bar's display budget
   (the clipboard first-line discipline). **Ordinary chip colour**: amber stays LLM-reserved
   (D-648 (LLM Chips Amber)); no dim — D-657 (Time Completion Chips)'s dim marks the secondary
@@ -132,35 +127,38 @@ the round's scope.
 
 ### 3.3 The tap (expansion commit)
 
-- **Replacement commit over the committed token**: `deleteSurroundingText(<token length> + 1
-  when the trigger delimiter is a space)` + `commitText(expansion)` — the D-657 (Time
-  Completion Chips) shape. A punctuation or Enter delimiter stays in place. The trailing
-  space follows **D-369 (Chip Space Does Not Grow)** exactly: after a space delimiter the
-  expansion carries a real trailing space to continue typing, except when what already follows
-  makes one unwanted (the "hugs previous word" punctuation set, a hyphen) — and §41's kind
-  enumeration gains the SNIPPET kind.
-- **Verbatim** (§2 call 3): the expansion is never re-run through §6, the D-457 acronym
-  restore, or any casing transform — committed exactly as stored. The ordinary context
-  detection afterwards reads the committed expansion like any typed text: a snippet ending in
-  "." arms the next sentence start naturally; no special code.
-- **Multi-line expansions** commit with their `\n` (`commitText` carries them natively); with
-  nothing composing anywhere in this path, D-383 (Keep List Mode: Caret+Enter)'s property 4
-  is untouched by construction (§1/3).
-- **Undo**: the tap arms the **A-07-style undo window** — B-03 (Proactive Completion Of A
-  Repeated Hyphen-Compound)'s dedicated exception (a large, surprising insertion justifies an
-  undoable bar tap): an immediate Backspace restores the token (+ its space delimiter)
-  exactly. Nothing store-side needs reversing: **a snippet tap learns and reinforces
-  nothing** (the D-657 (Time Completion Chips) precedent — the learning pipeline never sees
-  the expansion); typing the expansion's words normally later learns them the ordinary way.
+- `commitText(expansion + trailing space)` replaces the composing token. The snippet is looked up
+  again from the composing text at tap time; without a match the tap does nothing. The trailing
+  space comes from `suggestionTrailingSpace()`, i.e. D-369 (Chip Space Does Not Grow).
+- **Verbatim** (§2 call 3): no §6, no acronym restore, no casing transform. Multi-line expansions
+  commit with their `\n`.
+- **Undo**: the tap arms the **A-07 undo window** in the COMPOUND shape: an immediate Backspace
+  brings the typed shortcut back, and it is not learned as a word.
+- **Nothing is learned**, neither the shortcut nor the expansion's words. The word context
+  (`previousWord`, `previousPreviousWord`) is cleared, so that the next word does not learn a pair
+  with the word before the snippet.
 
-### 3.4 Field gates
+### 3.4 Protection of the shortcut
+
+- A token that equals a stored shortcut commits exactly as typed, through
+  `commitVerbatim( learn = false )` beside the D-225 (Reclaim-Backspace Design Implemented) check: no autocorrect, diacritics, split,
+  fusion or learning. The word context is cleared here too.
+- The preview has to agree with the commit: no pending-correction chip and no split preview for
+  such a token.
+- The next word must not fuse with a shortcut before it; the cleared context ensures that.
+- **Accepted cost**: a shortcut that is also a common typo is no longer corrected, and one that is
+  a real word no longer gains frequency or capitalisation.
+- Without snippets nothing changes.
+
+### 3.5 Field gates
 
 - **Password fields**: no snippet chip, ever — D-650 (Password Field Hygiene)'s audit class.
+- **Login, URL and no-suggestion fields**: no snippet chip, as for the COMPOUND chip.
 - **Incognito-effective fields** (the platform `IME_FLAG_NO_PERSONALIZED_LEARNING` or the
   manual toggle): no snippet chip. The expansion is personal content the user authored —
   squarely inside D-669 (Incognito Flag Compliance + Manual Incognito Toggle)'s "READS
   nothing personal" shield, unlike that round's deliberately-kept generic D-657 (Time
-  Completion Chips) time chips.
+  Completion Chips) time chips. The protection of §3.4 rests here as well.
 
 ---
 
@@ -169,8 +167,8 @@ the round's scope.
 - **`snippet/SnippetStore.kt`** — mirroring `credential/CredentialStore.kt` (D-142 (Credentials:
   Save Immediately + Own List)): its own private file (JSON array: shortcut as typed, folded
   key, expansion, created/updated moments), entirely separate from every dictionary database
-  and every other store. Reads go through an in-memory snapshot refreshed on change (the
-  credential seam); writes happen only from the editor.
+  and every other store. Reads go through an in-memory snapshot keyed by the folded shortcut,
+  refreshed on change; writes happen only from the editor and the backup import.
 - Entry shape: **folded key (identity) → expansion (verbatim)**, plus the shortcut's display
   casing as first entered. **1:1**: a duplicate folded key replaces after an explicit confirm
   dialog — never a silent overwrite. No capacity cap in V1 beyond the editor's validation
@@ -185,13 +183,11 @@ the round's scope.
   `BlacklistActivity` list pattern: alphanumeric sort by shortcut (the D-388 default
   discipline; no recency sort, no frequency column — there is none), search field,
   add/edit per-entry dialog (shortcut field + multi-line expansion field, live validation of
-  the token alphabet and the length caps), delete with confirmation, duplicate-save confirm
+  the token alphabet, the leading letter and the length caps), delete with confirmation, duplicate-save confirm
   ("Replace?").
-- **Entry point**: the settings' dictionary/personal-data area, alongside the learned-words
-  entry. Coordination note: the settings shell is being rebuilt by `try-it-out-field.md`
-  (D-671 (Try-It-Out Field), the two-tab shell) and `onboarding-wizard.md` (D-672 (Einrichten
-  Accordion + Onboarding Wizard)); the activity itself is shell-independent and its entry row
-  joins wherever that structure settles.
+- **Entry point**: the "Personal data" settings page (`settings_personal_data.xml`), beside the
+  saved usernames; like them, snippets apply to all languages. The "Dictionary" page with the
+  learned words is per language.
 - **The feature is invisible keyboard-side until the first snippet exists** — zero chips, zero
   keyboard strings (D-665 (Emoji Favorites)'s zero-strings pattern); the editor is the
   feature's discoverable home.
@@ -199,7 +195,7 @@ the round's scope.
 ## 6. Backup (Y-01 (Export / Import (D-278))): v3 → v4
 
 - `BackupBundle` gains a **top-level `snippets` section** — the credentials precedent (global,
-  not per-language). `CURRENT_FORMAT_VERSION` 3 → **4** (`BackupBundle.kt:58`) with the
+  not per-language). `CURRENT_FORMAT_VERSION` 3 → **4** with the
   established shape discipline (v3 (D-606)'s own KDoc documents it): an older build cleanly
   rejects a v4 file via `formatVersion`; this build still reads v1–v3 (the missing section
   decodes as empty).
@@ -209,32 +205,33 @@ the round's scope.
 
 ## 7. Feature tip, catalog, strings
 
-- **One feature tip**: `FeatureTipId.SNIPPETS`, armed the first time a snippet chip is offered
-  (the CLIPBOARD_CHIPS arming precedent), chip string `d677_tip_snippet_chip`.
+- **One feature tip**: `FeatureTipId.SNIPPETS`, armed at the **first tap** on a snippet chip, chip
+  string `d677_tip_snippet_chip`. Not at the first showing: an active tip takes over the whole bar
+  and would hide the very chip it explains. The tip names the undo by Backspace.
 - **One catalog entry** (D-661 (Feature Overview Categories)'s shape, "Typing & comfort"
-  section): 42 → 43 entries.
-- **All new strings** (editor screen ~10, settings entry 2, tip 1, catalog 1) go into
-  **all 32 string files** (the `values` base plus the 31 locale dirs — the D-661 (Feature
-  Overview Categories) count).
+  section): one more than at the time of the work (47 on 2027-01-01).
+- **All new strings** (editor screen ~10, settings entry 2, tip 1, catalog 2) go into **every
+  string file** (33 on 2027-01-01: the `values` base plus 32 locale dirs).
 
 ## 8. Tests
 
-- **SnippetMatch** (pure object): token boundaries ("xadr" never; "mail@adr " fires — the
-  documented edge), space/punctuation/Enter delimiter variants, case-insensitive fold,
-  alphabet validation (underscore in, hyphen out), length bounds, the lookback-window boundary
-  (a 24-char shortcut fully verifiable in 32 chars).
+- **SnippetMatch** (pure object): exact match only ("xadr", "adre" never), case-insensitive fold,
+  left neighbour ("5adr" never), alphabet validation (underscore in, hyphen out, leading digit
+  out), length bounds.
 - **SnippetStore**: upsert / duplicate-fold replace / delete / validation; snapshot refresh.
-- **Service level**: chip appears at the delimiter and dies at the next keystroke; the tap
-  commits the expansion with the trailing-space rule (and no space before hugging punctuation
-  or a hyphen); undo restores token + delimiter; **nothing learned** (no learned-row writes
-  for any expansion word); password + incognito-effective suppression; verbatim commit (no §6
-  on any casing, no acronym restore).
+- **Service level**: the chip appears with the shortcut's last letter, survives a late mini-LLM
+  answer and disappears with the next letter or a space; it also shows for a shortcut with `_`; the
+  tap commits the expansion with the trailing-space rule (and no space before hugging punctuation
+  or a hyphen); undo brings the shortcut back; nothing is learned, no word pair across the snippet
+  either; a shortcut commits uncorrected, unsplit and unlearned; suppression in password, login,
+  URL and incognito-effective fields; verbatim commit.
 - **Backup**: v4 round-trip with upsert semantics; a v3 file without the section imports
   clean; the v4 shape refusal on the older reader path (codec level).
 
 ## 9. Out of scope (deliberate, this round)
 
 - **Silent auto-expand** (opt-in or default) — its own future topic if wanted.
+- The chip after a delimiter ("adr" + space): dropped with the revision of 2027-01-01.
 - Multiple expansions per shortcut (N:1), per-snippet enable/disable.
 - Per-language snippets, case-sensitive shortcut identity.
 - Snippet parameters/placeholders (date, clipboard insertion), Android UserDictionary shortcut
@@ -244,8 +241,8 @@ the round's scope.
 
 - **M1 — the feature's home**: `SnippetStore` + `SnippetsActivity` + their strings. The
   keyboard stays inert.
-- **M2 — keyboard-visible**: the trigger sibling, the SNIPPET kind, the commit/undo path, the
-  field gates.
+- **M2 — keyboard-visible**: the trigger, the SNIPPET kind, the commit/undo path, the
+  protection of the shortcut, the field gates.
 - **M3 — the plumbing around it**: backup v4, feature tip, catalog entry, remaining strings;
   full suite green (Debug variant).
 
