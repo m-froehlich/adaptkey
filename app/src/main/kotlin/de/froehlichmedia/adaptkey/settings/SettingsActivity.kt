@@ -286,10 +286,12 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         showRequestedPage(intent)
     }
     
-    /** Shows what [intent] asks for: the setup tab as it stands, one of its sub-screens, or nothing particular. */
+    /** Shows what [intent] asks for: one of the tabs as it stands, a sub-screen of the setup tab, or nothing particular. */
     private fun showRequestedPage(intent: Intent) {
         if (intent.getBooleanExtra(EXTRA_SHOW_SETUP, false)) {
             selectSetupTab()
+        } else if (intent.getBooleanExtra(EXTRA_SHOW_TRY_IT_OUT, false)) {
+            tabs.selectTab(tabs.getTabAt(TAB_TRY_IT_OUT))
         }
         openDeepLink(intent)
     }
@@ -445,10 +447,14 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         /** Whether to show the setup tab instead of the start tab, leaving its current screen as it is. */
         const val EXTRA_SHOW_SETUP = "de.froehlichmedia.adaptkey.settings.EXTRA_SHOW_SETUP"
         
+        /** Whether to show the start tab, also if the activity is already open on the setup tab (D-725). */
+        const val EXTRA_SHOW_TRY_IT_OUT = "de.froehlichmedia.adaptkey.settings.EXTRA_SHOW_TRY_IT_OUT"
+        
         private const val STATE_SEARCH_QUERY = "search_query"
         private const val STATE_TAB = "tab"
         
-        // The tab's position in activity_settings.xml; the start tab is the first one.
+        // The tabs' positions in activity_settings.xml.
+        private const val TAB_TRY_IT_OUT = 0
         private const val TAB_SETUP = 1
         
         private const val APP_ICON_DP = 32f

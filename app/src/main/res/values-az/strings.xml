@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Bərkidilmişlərdən başqa hamısını sil</string>
     <string name="d676_pins_full">Ən çoxu %1$d mətn bərkidilə bilər.</string>
     <string name="d676_tip">✨ Yapışdırmaq üçün mətnə toxunun. Bərkitmək və ya silmək üçün basıb saxlayın.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Yeni: mətn yoxlaması, tamamilə oflayn</string>
+    <string name="d725_title_typing">✨ Yeni: Mini-LLM yazmağa kömək edir</string>
+    <string name="d725_proofread">Mini-LLM istədiyiniz zaman bütün mətninizi yoxlayır 📝.</string>
+    <string name="d725_word_forms">Yazarkən uyğun söz formasını tapır.</string>
+    <string name="d725_brake">Səhv avtomatik düzəlişlərin qarşısını alır.</string>
+    <string name="d725_privacy">Mətniniz heç vaxt cihazdan çıxmır.</string>
+    <string name="d725_close">Bildirişi gizlət</string>
+    <string name="d725_tip_proofread">✨ Yeni: AdaptKey artıq mətni yoxlaya bilir. Ətraflı məlumat üçün toxunun.</string>
+    <string name="d725_tip_typing">✨ Yeni: Mini-LLM yazmağa kömək edir. Ətraflı məlumat üçün toxunun.</string>
+    <string name="d725_model_proofread">Mətn yoxlaması üçün AdaptKey-ə Mini-LLM lazımdır.</string>
 </resources>
 

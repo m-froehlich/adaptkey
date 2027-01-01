@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Elimina tutto tranne i testi fissati</string>
     <string name="d676_pins_full">Si possono fissare al massimo %1$d testi.</string>
     <string name="d676_tip">✨ Tocca un testo per incollarlo. Tienilo premuto per fissarlo o eliminarlo.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Novità: correzione del testo, completamente offline</string>
+    <string name="d725_title_typing">✨ Novità: il mini-LLM ti aiuta a scrivere</string>
+    <string name="d725_proofread">Il mini-LLM controlla tutto il tuo testo quando lo chiedi 📝.</string>
+    <string name="d725_word_forms">Mentre scrivi, trova la forma giusta della parola.</string>
+    <string name="d725_brake">Frena le correzioni automatiche sbagliate.</string>
+    <string name="d725_privacy">Il tuo testo non lascia mai il dispositivo.</string>
+    <string name="d725_close">Nascondi avviso</string>
+    <string name="d725_tip_proofread">✨ Novità: ora AdaptKey può correggere i testi. Tocca per saperne di più.</string>
+    <string name="d725_tip_typing">✨ Novità: il mini-LLM ti aiuta a scrivere. Tocca per saperne di più.</string>
+    <string name="d725_model_proofread">Per la correzione del testo AdaptKey ha bisogno del mini-LLM.</string>
 </resources>
 

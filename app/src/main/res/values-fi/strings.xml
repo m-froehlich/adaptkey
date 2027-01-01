@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Poista kaikki paitsi kiinnitetyt</string>
     <string name="d676_pins_full">Enintään %1$d tekstiä voi kiinnittää.</string>
     <string name="d676_tip">✨ Liitä teksti napauttamalla sitä. Kiinnitä tai poista se painamalla pitkään.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Uutta: oikoluku, täysin offline</string>
+    <string name="d725_title_typing">✨ Uutta: Mini-LLM auttaa kirjoittamisessa</string>
+    <string name="d725_proofread">Mini-LLM tarkistaa pyynnöstä koko tekstisi 📝.</string>
+    <string name="d725_word_forms">Kirjoittaessasi se löytää sopivan sanamuodon.</string>
+    <string name="d725_brake">Se estää vääriä automaattisia korjauksia.</string>
+    <string name="d725_privacy">Tekstisi ei koskaan poistu laitteesta.</string>
+    <string name="d725_close">Piilota ilmoitus</string>
+    <string name="d725_tip_proofread">✨ Uutta: AdaptKey osaa nyt oikolukea. Lue lisää napauttamalla.</string>
+    <string name="d725_tip_typing">✨ Uutta: Mini-LLM auttaa kirjoittamisessa. Lue lisää napauttamalla.</string>
+    <string name="d725_model_proofread">AdaptKey tarvitsee oikolukuun Mini-LLM:n.</string>
 </resources>
 

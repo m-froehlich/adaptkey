@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Dzēst visu, izņemot piespraustos</string>
     <string name="d676_pins_full">Var piespraust ne vairāk kā %1$d tekstus.</string>
     <string name="d676_tip">✨ Pieskarieties tekstam, lai to ielīmētu. Turiet nospiestu, lai to piespraustu vai dzēstu.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Jaunums: teksta pārbaude, pilnīgi bezsaistē</string>
+    <string name="d725_title_typing">✨ Jaunums: Mini-LLM palīdz rakstīt</string>
+    <string name="d725_proofread">Mini-LLM pēc pieprasījuma pārbauda visu tavu tekstu 📝.</string>
+    <string name="d725_word_forms">Rakstīšanas laikā tas atrod piemērotu vārda formu.</string>
+    <string name="d725_brake">Tas aiztur kļūdainus automātiskos labojumus.</string>
+    <string name="d725_privacy">Tavs teksts nekad neatstāj ierīci.</string>
+    <string name="d725_close">Paslēpt paziņojumu</string>
+    <string name="d725_tip_proofread">✨ Jaunums: AdaptKey tagad var pārbaudīt tekstu. Pieskaries, lai uzzinātu vairāk.</string>
+    <string name="d725_tip_typing">✨ Jaunums: Mini-LLM palīdz rakstīt. Pieskaries, lai uzzinātu vairāk.</string>
+    <string name="d725_model_proofread">Teksta pārbaudei AdaptKey ir nepieciešams Mini-LLM.</string>
 </resources>
 

@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Usuń wszystko oprócz przypiętych</string>
     <string name="d676_pins_full">Można przypiąć najwyżej %1$d tekstów.</string>
     <string name="d676_tip">✨ Dotknij tekstu, aby go wkleić. Przytrzymaj, aby go przypiąć lub usunąć.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Nowość: korekta, całkowicie offline</string>
+    <string name="d725_title_typing">✨ Nowość: Mini-LLM pomaga w pisaniu</string>
+    <string name="d725_proofread">Mini-LLM na życzenie sprawdza cały twój tekst 📝.</string>
+    <string name="d725_word_forms">Podczas pisania znajduje odpowiednią formę słowa.</string>
+    <string name="d725_brake">Powstrzymuje błędne autokorekty.</string>
+    <string name="d725_privacy">Twój tekst nigdy nie opuszcza urządzenia.</string>
+    <string name="d725_close">Ukryj informację</string>
+    <string name="d725_tip_proofread">✨ Nowość: AdaptKey potrafi teraz robić korektę tekstu. Dotknij, aby dowiedzieć się więcej.</string>
+    <string name="d725_tip_typing">✨ Nowość: Mini-LLM pomaga w pisaniu. Dotknij, aby dowiedzieć się więcej.</string>
+    <string name="d725_model_proofread">Do korekty AdaptKey potrzebuje Mini-LLM.</string>
 </resources>
 

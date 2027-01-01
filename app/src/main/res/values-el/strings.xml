@@ -682,5 +682,16 @@
     <string name="d676_clear_confirm">Διαγραφή όλων εκτός από τα καρφιτσωμένα</string>
     <string name="d676_pins_full">Μπορείτε να καρφιτσώσετε έως %1$d κείμενα.</string>
     <string name="d676_tip">✨ Αγγίξτε ένα κείμενο για να το επικολλήσετε. Πατήστε το παρατεταμένα για καρφίτσωμα ή διαγραφή.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Νέο: διόρθωση κειμένου, εντελώς εκτός σύνδεσης</string>
+    <string name="d725_title_typing">✨ Νέο: το μίνι-LLM βοηθά στην πληκτρολόγηση</string>
+    <string name="d725_proofread">Το μίνι-LLM ελέγχει ολόκληρο το κείμενό σου όποτε το ζητήσεις 📝.</string>
+    <string name="d725_word_forms">Όσο πληκτρολογείς, βρίσκει τον κατάλληλο τύπο της λέξης.</string>
+    <string name="d725_brake">Αποτρέπει λανθασμένες αυτόματες διορθώσεις.</string>
+    <string name="d725_privacy">Το κείμενό σου δεν φεύγει ποτέ από τη συσκευή.</string>
+    <string name="d725_close">Απόκρυψη σημείωσης</string>
+    <string name="d725_tip_proofread">✨ Νέο: το AdaptKey μπορεί πλέον να διορθώνει κείμενα. Πάτησε για περισσότερα.</string>
+    <string name="d725_tip_typing">✨ Νέο: το μίνι-LLM βοηθά στην πληκτρολόγηση. Πάτησε για περισσότερα.</string>
+    <string name="d725_model_proofread">Για τη διόρθωση κειμένου το AdaptKey χρειάζεται το μίνι-LLM.</string>
 </resources>
 

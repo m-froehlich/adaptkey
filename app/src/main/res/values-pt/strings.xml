@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Eliminar tudo exceto os fixados</string>
     <string name="d676_pins_full">Podem ser fixados no máximo %1$d textos.</string>
     <string name="d676_tip">✨ Toque num texto para o colar. Mantenha-o premido para o fixar ou eliminar.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Novo: revisão de texto, totalmente off-line</string>
+    <string name="d725_title_typing">✨ Novo: o mini-LLM ajuda-te a escrever</string>
+    <string name="d725_proofread">O mini-LLM verifica todo o teu texto quando pedires 📝.</string>
+    <string name="d725_word_forms">Enquanto escreves, encontra a forma adequada da palavra.</string>
+    <string name="d725_brake">Trava correções automáticas erradas.</string>
+    <string name="d725_privacy">O teu texto nunca sai do dispositivo.</string>
+    <string name="d725_close">Ocultar aviso</string>
+    <string name="d725_tip_proofread">✨ Novo: o AdaptKey já consegue rever textos. Toca para saber mais.</string>
+    <string name="d725_tip_typing">✨ Novo: o mini-LLM ajuda-te a escrever. Toca para saber mais.</string>
+    <string name="d725_model_proofread">O AdaptKey precisa do mini-LLM para a revisão de texto.</string>
 </resources>
 

@@ -5156,6 +5156,16 @@ screen. Back only pauses the wizard.
 introduction is not offered the wizard. A finished wizard stays finished when it is opened again through "Setup
 assistant", the first row of "Set up", which the settings search finds as well.
 
+**Promoting the mini-LLM** (D-725): whoever finished the setup before the mini-LLM became useful is told about it as long as no model is installed.
+In place of "AdaptKey is active", the card on "Try it out" says what the mini-LLM can do for the active language, with "Set up now" for
+the model page and a cross. While it is shown, its text is smaller and the box for the field type is hidden, so that the keyboard leaves
+room for the field on a small phone. It names only what is true for that language (`LlmAbilities`): proofreading with the 📝 of its button, fitting word forms, the
+brake for autocorrect. Languages without any of these (Estonian, Swahili, Uzbek) show no card. A single tip in the suggestion bar,
+served by `GestureTipQueue` ahead of the gesture tips, leads to the card; it is the only tip whose tap opens something. The promotion
+ends for good with the cross, with an installed model, even if that is removed later, and with the end of the wizard, as that user has
+just decided (`LlmPromotion`). The end is not part of a backup. Without a model, the page opened by the proofreading button says that
+proofreading needs it.
+
 ---
 
 ## 59. Foreign Words and the Second Language (D-684) [Multilingual Typing (DE+EN)]

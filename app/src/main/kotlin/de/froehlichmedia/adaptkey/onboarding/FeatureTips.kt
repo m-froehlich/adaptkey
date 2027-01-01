@@ -125,6 +125,12 @@ enum class FeatureTipId {
      * the keyboard. The no-voice-IME toast case never arms anything.
      */
     DICTATION,
+    
+    /**
+     * D-725: tells users who set AdaptKey up long ago about the mini-LLM. Served by [GestureTipQueue] ahead of the gestures while
+     * [LlmPromotion] has something to offer. The only tip whose tap leads somewhere: to the card in "Try it out".
+     */
+    LLM_PROMOTION,
 
     /**
      * D-626: the five gesture tips, served sequentially from [GestureTipQueue] for existing

@@ -89,6 +89,37 @@ class GestureTipQueueTest {
     }
     
     @Test
+    fun `a due promotion comes first and is asked about only when the slot is due`() {
+        val queue = GestureTipQueue(graceCommits = 2)
+        start(queue)
+        assertNull(queue.onWordCommitted(otherTipActive = false) { error("asked too early") })
+        assertEquals(FeatureTipId.LLM_PROMOTION, queue.onWordCommitted(otherTipActive = false) { true })
+        assertNull(queue.onWordCommitted(otherTipActive = false) { true })
+        
+        // The gestures follow in the next session.
+        start(queue, shown = setOf(FeatureTipId.LLM_PROMOTION))
+        queue.onWordCommitted(otherTipActive = false) { true }
+        assertEquals(FeatureTipId.GESTURE_PAGE_SWIPE, queue.onWordCommitted(otherTipActive = false) { true })
+    }
+    
+    @Test
+    fun `a promotion that is not due leaves the slot to the gestures`() {
+        val queue = GestureTipQueue(graceCommits = 1)
+        start(queue)
+        assertEquals(FeatureTipId.GESTURE_PAGE_SWIPE, queue.onWordCommitted(otherTipActive = false) { false })
+    }
+    
+    @Test
+    fun `the promotion is served when all gestures have been shown`() {
+        val queue = GestureTipQueue(graceCommits = 1)
+        start(queue, shown = GestureTipQueue.SESSION_ORDER.toSet())
+        assertEquals(FeatureTipId.LLM_PROMOTION, queue.onWordCommitted(otherTipActive = false) { true })
+        
+        start(queue, shown = GestureTipQueue.SESSION_ORDER.toSet())
+        assertNull(queue.onWordCommitted(otherTipActive = false) { false })
+    }
+    
+    @Test
     fun `an exhausted queue never serves again`() {
         val queue = queue()
         // Everything announced already - the session is a no-op.

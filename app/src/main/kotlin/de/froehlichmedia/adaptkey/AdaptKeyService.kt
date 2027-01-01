@@ -178,6 +178,7 @@ import de.froehlichmedia.adaptkey.onboarding.FeatureTipId
 import de.froehlichmedia.adaptkey.onboarding.FeatureTips
 import de.froehlichmedia.adaptkey.onboarding.FeatureTipStore
 import de.froehlichmedia.adaptkey.onboarding.GestureTipQueue
+import de.froehlichmedia.adaptkey.onboarding.LlmPromotion
 import de.froehlichmedia.adaptkey.prediction.AutocorrectBrake
 import de.froehlichmedia.adaptkey.prediction.CasusAssistant
 import de.froehlichmedia.adaptkey.prediction.CasusContext
@@ -195,6 +196,7 @@ import de.froehlichmedia.adaptkey.proofread.ProofreadChecker
 import de.froehlichmedia.adaptkey.proofread.ProofreadField
 import de.froehlichmedia.adaptkey.proofread.ProofreadFinding
 import de.froehlichmedia.adaptkey.proofread.ProofreadLanguage
+import de.froehlichmedia.adaptkey.proofread.ProofreadLanguages
 import de.froehlichmedia.adaptkey.proofread.ProofreadLearning
 import de.froehlichmedia.adaptkey.proofread.ProofreadPanelView
 import de.froehlichmedia.adaptkey.proofread.ProofreadReview
@@ -2970,9 +2972,9 @@ class AdaptKeyService : InputMethodService() {
         // the serving commit can never count toward the tip it just armed. At most once per session,
         // never while an event tip is active (event tips always outrank the queue), and only after
         // the session's grace commits; a missed slot lapses with the session.
-        val queuedTip = gestureTipQueue.onWordCommitted(featureTips.active != null)
+        val queuedTip = gestureTipQueue.onWordCommitted(featureTips.active != null) { LlmPromotion.offer(this, activeLanguage) != null }
         if (queuedTip != null) {
-            maybeArmFeatureTip(queuedTip, getString(gestureTipChipRes(queuedTip)))
+            maybeArmFeatureTip(queuedTip, getString(queuedTipChipRes(queuedTip)))
         }
     }
     
@@ -4941,6 +4943,10 @@ class AdaptKeyService : InputMethodService() {
                 // D-641 finding 3: no stale failure may outlive its model.
                 Tier3RuntimeState.clear(this)
             }
+        }
+        if (stamp != 0L) {
+            // D-725: also after the model has been removed again, there is nothing left to tell.
+            LlmPromotion.end(this)
         }
         if (stamp != llmModelStamp || !settings.llmEnabled) {
             llmModelStamp = stamp
@@ -7389,6 +7395,14 @@ class AdaptKeyService : InputMethodService() {
         }
     }
     
+    /** D-725: shows the card about the mini-LLM, which is on the "Try it out" tab. */
+    private fun openLlmPromotion() {
+        launchFromKeyboard(SettingsActivity::class.java) {
+            addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra(SettingsActivity.EXTRA_SHOW_TRY_IT_OUT, true)
+        }
+    }
+    
     /**
      * D-267 (was §69's extra-row button, moved into the suggestion bar itself): immediately wipes the
      * clipboard, reusing the same [clearClipboard] the D-36/D-38 quick-paste flow already calls after a
@@ -7648,12 +7662,7 @@ class AdaptKeyService : InputMethodService() {
     private val proofreadLanguages = HashMap<Language, ProofreadLanguage?>()
     
     private fun proofreadLanguage(): ProofreadLanguage? = proofreadLanguages.getOrPut(activeLanguage) {
-        val name = activeLanguage.code + ".tsv"
-        if (name in assets.list(PROOFREAD_ASSETS).orEmpty()) {
-            ProofreadLanguage.parse(assets.open("$PROOFREAD_ASSETS/$name").bufferedReader().use { it.readText() })
-        } else {
-            null
-        }
+        ProofreadLanguages.load(this, activeLanguage)
     }
     
     /** The button is there where the text can be proofread, with or without a model: the tap explains how to get one. */
@@ -11400,17 +11409,19 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * D-626: the chip text resource for a queued gesture tip - the gesture ids only ever reach
+     * D-626/D-725: the chip text resource for a queued tip - the ids only ever reach
      * this mapping through [GestureTipQueue.onWordCommitted]'s returns, so the `else` arm is a
      * programming-error guard, never a runtime path.
      */
-    private fun gestureTipChipRes(id: FeatureTipId): Int = when (id) {
+    private fun queuedTipChipRes(id: FeatureTipId): Int = when (id) {
+        FeatureTipId.LLM_PROMOTION ->
+            if (ProofreadLanguages.isSupported(this, activeLanguage)) R.string.d725_tip_proofread else R.string.d725_tip_typing
         FeatureTipId.GESTURE_PAGE_SWIPE -> R.string.d626_tip_gesture_page_swipe
         FeatureTipId.GESTURE_WORD_DELETE -> R.string.d626_tip_gesture_word_delete
         FeatureTipId.GESTURE_CURSOR_CONTROL -> R.string.d626_tip_gesture_cursor_control
         FeatureTipId.GESTURE_LANGUAGE_SWIPE -> R.string.d626_tip_gesture_language_swipe
         FeatureTipId.GESTURE_DISMISS -> R.string.d626_tip_gesture_dismiss
-        else -> error("not a gesture tip: $id")
+        else -> error("not a queued tip: $id")
     }
     
     /**
@@ -13264,8 +13275,12 @@ class AdaptKeyService : InputMethodService() {
             // for LEARNED; the open hyphen chain dropped in the head stays dropped, exactly the
             // D-617 contract every early-return branch already lives with.
             SuggestionController.Kind.FEATURE_TIP -> {
+                val tip = featureTips.active?.id
                 featureTips.onTap()
                 showNextWordPredictions()
+                if (tip == FeatureTipId.LLM_PROMOTION) {
+                    openLlmPromotion()
+                }
             }
             
             // D-414-followup: migrated from the extra row's own button - the identical, always-immediate,
@@ -14439,7 +14454,6 @@ class AdaptKeyService : InputMethodService() {
         private const val TIME_LOOKBACK = 16
         
         // D-673 (Proofread Panel).
-        private const val PROOFREAD_ASSETS = "proofread"
         private const val PROOFREAD_MAX_CHARS = 10_000
         
         /** More words than [PROOFREAD_MAX_CHARS] can hold. */

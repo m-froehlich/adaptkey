@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Sabitlenenler dışında tümünü sil</string>
     <string name="d676_pins_full">En fazla %1$d metin sabitlenebilir.</string>
     <string name="d676_tip">✨ Yapıştırmak için bir metne dokunun. Sabitlemek veya silmek için basılı tutun.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Yeni: metin düzeltme, tamamen çevrimdışı</string>
+    <string name="d725_title_typing">✨ Yeni: Mini-LLM yazmanıza yardımcı olur</string>
+    <string name="d725_proofread">Mini-LLM istediğinizde metninizin tamamını denetler 📝.</string>
+    <string name="d725_word_forms">Yazarken uygun sözcük biçimini bulur.</string>
+    <string name="d725_brake">Yanlış otomatik düzeltmeleri engeller.</string>
+    <string name="d725_privacy">Metniniz cihazdan asla çıkmaz.</string>
+    <string name="d725_close">Bildirimi gizle</string>
+    <string name="d725_tip_proofread">✨ Yeni: AdaptKey artık metin düzeltebiliyor. Daha fazlası için dokunun.</string>
+    <string name="d725_tip_typing">✨ Yeni: Mini-LLM yazmanıza yardımcı olur. Daha fazlası için dokunun.</string>
+    <string name="d725_model_proofread">AdaptKey, metin düzeltme için Mini-LLM’ye ihtiyaç duyar.</string>
 </resources>
 

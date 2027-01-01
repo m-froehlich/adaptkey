@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Slett alt unntatt festede</string>
     <string name="d676_pins_full">Høyst %1$d tekster kan festes.</string>
     <string name="d676_tip">✨ Trykk på en tekst for å lime den inn. Hold den inne for å feste eller slette den.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Nytt: korrekturlesing, helt frakoblet</string>
+    <string name="d725_title_typing">✨ Nytt: Mini-LLM hjelper deg å skrive</string>
+    <string name="d725_proofread">Mini-LLM sjekker hele teksten din når du ber om det 📝.</string>
+    <string name="d725_word_forms">Mens du skriver, finner den ordformen som passer.</string>
+    <string name="d725_brake">Den holder tilbake feil autokorrigeringer.</string>
+    <string name="d725_privacy">Teksten din forlater aldri enheten.</string>
+    <string name="d725_close">Skjul meldingen</string>
+    <string name="d725_tip_proofread">✨ Nytt: AdaptKey kan nå lese korrektur. Trykk for mer.</string>
+    <string name="d725_tip_typing">✨ Nytt: Mini-LLM hjelper deg å skrive. Trykk for mer.</string>
+    <string name="d725_model_proofread">AdaptKey trenger Mini-LLM til korrekturlesing.</string>
 </resources>
 

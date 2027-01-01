@@ -811,6 +811,9 @@ its note lives under Older Rounds). Never read this section in full - locate per
   Tests: `NumericFieldRoboTest` with real `EditText` fields. No plan, Spec L-07.
 - **D-721 [Singular Beside Plural] - DONE (1.6.64), closed by the user 2026-12-31:** `CasusEngine.Choice.keepsWord` keeps a typed noun's other
   number behind the right form, thresholds `MIN_NUMBER_LEAD` and `MIN_LEARNED_NUMBER_LEAD`. Full record in History §742.
+- **D-725 [Mini-LLM Promotion] - DONE (1.6.68), accepted by the user 2027-01-01:** `LlmPromotion` decides and remembers the end, `LlmAbilities` says what
+  a language gains, `ProofreadLanguages` took the file check out of the service; card in `TryItOutView`, tip `LLM_PROMOTION` in `GestureTipQueue`.
+  Tests: `LlmPromotionRoboTest`, `LlmPromotionServiceRoboTest`, `TryItOutViewRoboTest`, `GestureTipQueueTest`. Plan `llm-promotion.md`, History §746.
 - **D-724 [Sound-Alike Letters] - DONE (1.6.67), confirmed on the phone 2027-01-01:** `SoundAlikeLetters`, booked through
   `LanguageRules.soundAlikeLetters()`, lowers the cost in `DictionarySuggestionProvider.substitutionCost()`. Tests: `SoundAlikeLettersTest`,
   `DictionarySuggestionProviderTest`, `SoundAlikeEvaluationTest` with the real dictionaries. Plan `sound-alike-letters.md`, History §745.

@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Izbriši sve osim zakačenog</string>
     <string name="d676_pins_full">Najviše se može zakačiti %1$d tekstova.</string>
     <string name="d676_tip">✨ Dodirnite tekst da ga zalijepite. Dugo ga pritisnite da ga zakačite ili izbrišete.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Novo: lektura, potpuno offline</string>
+    <string name="d725_title_typing">✨ Novo: Mini-LLM pomaže pri kucanju</string>
+    <string name="d725_proofread">Mini-LLM na zahtjev provjerava cijeli vaš tekst 📝.</string>
+    <string name="d725_word_forms">Tokom kucanja pronalazi odgovarajući oblik riječi.</string>
+    <string name="d725_brake">Sprečava pogrešne automatske ispravke.</string>
+    <string name="d725_privacy">Vaš tekst nikada ne napušta uređaj.</string>
+    <string name="d725_close">Sakrij obavijest</string>
+    <string name="d725_tip_proofread">✨ Novo: AdaptKey sada može lektorisati tekst. Dodirnite za više.</string>
+    <string name="d725_tip_typing">✨ Novo: Mini-LLM pomaže pri kucanju. Dodirnite za više.</string>
+    <string name="d725_model_proofread">Za lekturu je AdaptKey-u potreban Mini-LLM.</string>
 </resources>
 

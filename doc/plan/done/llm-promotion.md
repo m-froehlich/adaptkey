@@ -1,6 +1,7 @@
 # AdaptKey: Plan: Telling Existing Users about the Mini-LLM (D-725)
 
-**Status: OPEN. Agreed with the user on 2027-01-01, nothing implemented yet.**
+**Status: DONE. Agreed with the user on 2027-01-01, built in 1.6.68, accepted and closed by the user the same day. The release notes
+(section 6, step 5) are written with the next release.**
 
 ## 1. Why
 
@@ -48,16 +49,18 @@ The text consists of a title and only those sentences that are true for the acti
 |---|---|---|---|
 | Title | can be proofread | ✨ Neu: Korrekturlesen, komplett offline | ✨ New: proofreading, completely offline |
 | Title | otherwise | ✨ Neu: Das Mini-LLM hilft beim Tippen | ✨ New: the mini-LLM helps you type |
-| Proofreading | can be proofread | Das Mini-LLM prüft auf Wunsch deinen ganzen Text. | The mini-LLM checks your whole text whenever you ask. |
+| Proofreading | can be proofread | Das Mini-LLM prüft auf Wunsch deinen ganzen Text 📝. | The mini-LLM checks your whole text whenever you ask 📝. |
 | Word forms | `caseProbe()` | Beim Tippen findet es die passende Wortform. | While you type, it finds the fitting word form. |
 | Brake | `llmBrakeLead()` | Es bremst falsche Autokorrekturen. | It holds back wrong autocorrections. |
 | Privacy | always | Dein Text verlässt nie das Gerät. | Your text never leaves the device. |
-| Button | always | Einrichten | Set up |
+| Button | always | Jetzt einrichten | Set up now |
 
 - **The size of the model is deliberately not mentioned** (user, 2027-01-01): it does not matter here, and the model page
   states it before anything is downloaded.
+- 📝 is the icon of the proofreading button in the extra row, so that the user recognizes the button (user, 2027-01-01).
 - The button opens `Tier3ModelActivity` with its introduction.
-- The tab opens the keyboard at once, so the card must leave room for the field on a small phone in portrait.
+- The tab opens the keyboard at once, so the card must leave room for the field on a small phone in portrait. Measured at 360 dp
+  of width, the field had next to none left, so the card uses smaller text and hides the box for the field type meanwhile.
 - `refresh()` already runs on resume and on regained window focus. So the card disappears by itself after an import.
 
 ## 4. The tip in the suggestion bar

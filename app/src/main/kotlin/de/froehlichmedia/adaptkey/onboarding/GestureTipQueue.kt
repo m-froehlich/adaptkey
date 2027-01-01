@@ -29,6 +29,7 @@ class GestureTipQueue(private val graceCommits: Int = SESSION_GRACE_COMMITS) {
     private var remaining: List<FeatureTipId> = emptyList()
     private var commitsInSession = 0
     private var servedThisSession = false
+    private var isPromotionOpen = false
     
     /**
      * Starts a new session: the remaining queue is [SESSION_ORDER] minus everything already shown
@@ -36,6 +37,7 @@ class GestureTipQueue(private val graceCommits: Int = SESSION_GRACE_COMMITS) {
      */
     fun onSessionStarted(shownIds: Set<FeatureTipId>) {
         remaining = SESSION_ORDER.filterNot { it in shownIds }
+        isPromotionOpen = FeatureTipId.LLM_PROMOTION !in shownIds
         commitsInSession = 0
         servedThisSession = false
     }
@@ -51,11 +53,13 @@ class GestureTipQueue(private val graceCommits: Int = SESSION_GRACE_COMMITS) {
      *
      * @param otherTipActive whether a tip is currently active ([FeatureTips.active] != null) -
      *        event tips always outrank the queue
-     * @return the gesture tip to arm NOW (the caller persists it via
+     * @param isPromotionDue D-725: whether the mini-LLM is to be promoted, which then comes before the gestures; only asked
+     *        when the slot is due
+     * @return the tip to arm NOW (the caller persists it via
      *         `FeatureTipStore.markShown` right after), or null when nothing may serve this commit
      */
-    fun onWordCommitted(otherTipActive: Boolean): FeatureTipId? {
-        if (remaining.isEmpty() || servedThisSession) {
+    fun onWordCommitted(otherTipActive: Boolean, isPromotionDue: () -> Boolean = { false }): FeatureTipId? {
+        if ((remaining.isEmpty() && !isPromotionOpen) || servedThisSession) {
             return null
         }
         commitsInSession++
@@ -67,7 +71,11 @@ class GestureTipQueue(private val graceCommits: Int = SESSION_GRACE_COMMITS) {
         if (otherTipActive) {
             return null
         }
-        val head = remaining.first()
+        if (isPromotionOpen && isPromotionDue()) {
+            isPromotionOpen = false
+            return FeatureTipId.LLM_PROMOTION
+        }
+        val head = remaining.firstOrNull() ?: return null
         remaining = remaining.drop(1)
         return head
     }

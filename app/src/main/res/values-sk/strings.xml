@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Vymazať všetko okrem pripnutých</string>
     <string name="d676_pins_full">Pripnúť možno najviac %1$d textov.</string>
     <string name="d676_tip">✨ Klepnutím text vložíte. Podržaním ho pripnete alebo vymažete.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Nové: korektúra, úplne offline</string>
+    <string name="d725_title_typing">✨ Nové: Mini-LLM pomáha pri písaní</string>
+    <string name="d725_proofread">Mini-LLM na požiadanie skontroluje celý váš text 📝.</string>
+    <string name="d725_word_forms">Pri písaní nájde vhodný tvar slova.</string>
+    <string name="d725_brake">Bráni chybným automatickým opravám.</string>
+    <string name="d725_privacy">Váš text nikdy neopustí zariadenie.</string>
+    <string name="d725_close">Skryť upozornenie</string>
+    <string name="d725_tip_proofread">✨ Nové: AdaptKey už vie robiť korektúru textu. Klepnite pre viac informácií.</string>
+    <string name="d725_tip_typing">✨ Nové: Mini-LLM pomáha pri písaní. Klepnite pre viac informácií.</string>
+    <string name="d725_model_proofread">Na korektúru potrebuje AdaptKey Mini-LLM.</string>
 </resources>
 

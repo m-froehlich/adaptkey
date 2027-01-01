@@ -22,8 +22,13 @@ import com.google.android.material.tabs.TabLayout
 import de.froehlichmedia.adaptkey.AdaptKeyService
 import de.froehlichmedia.adaptkey.IncognitoPolicy
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
+import de.froehlichmedia.adaptkey.language.Language
+import de.froehlichmedia.adaptkey.onboarding.LlmPromotion
 import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
 import de.froehlichmedia.adaptkey.onboarding.OnboardingWizardState
+import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
+import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -37,6 +42,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.io.File
 
 /** D-671: the setup card and the field of the try-it-out tab follow the enabled/selected state of AdaptKey. */
 @RunWith(RobolectricTestRunner::class)
@@ -110,7 +116,7 @@ class TryItOutViewRoboTest {
     fun `enabled, current and set up hides the buttons and opens the field`() {
         setEnabled(true)
         setDefault(true)
-        OnboardingStore.save(application, OnboardingWizardState(isFinished = true))
+        OnboardingStore.finish(application)
         val activity = launch()
         
         assertEquals(application.getString(R.string.try_it_out_status_ready), status(activity))
@@ -121,7 +127,7 @@ class TryItOutViewRoboTest {
     
     @Test
     fun `regaining window focus after the picker re-checks the card`() {
-        OnboardingStore.save(application, OnboardingWizardState(isFinished = true))
+        OnboardingStore.finish(application)
         setEnabled(true)
         setDefault(false)
         val activity = launch()
@@ -149,6 +155,109 @@ class TryItOutViewRoboTest {
     private fun setReady(ready: Boolean) {
         setEnabled(true)
         setDefault(ready)
+    }
+    
+    /** An installation that was set up before the mini-LLM was promoted (D-725). */
+    private fun setUpLongAgo(language: Language) {
+        setReady(true)
+        OnboardingStore.save(application, OnboardingWizardState(isFinished = true))
+        ActiveLanguageStore.save(application, language, explicit = true)
+    }
+    
+    private fun strings(vararg ids: Int): String = ids.joinToString(" ") { application.getString(it) }
+    
+    private fun close(activity: SettingsActivity): View = activity.findViewById(R.id.try_it_out_close)
+    
+    @Test
+    fun `the card tells what the mini-LLM can do for the language (D-725)`() {
+        setUpLongAgo(Language.GERMAN)
+        val title = application.getString(R.string.d725_title_proofread)
+        val german = strings(R.string.d725_proofread, R.string.d725_word_forms, R.string.d725_brake, R.string.d725_privacy)
+        assertEquals("$title\n$german", status(launch()))
+        // The icon of the proofreading button in the extra row.
+        assertTrue("📝" in german)
+        
+        setUpLongAgo(Language.ENGLISH)
+        assertEquals("$title\n${strings(R.string.d725_proofread, R.string.d725_brake, R.string.d725_privacy)}", status(launch()))
+        
+        setUpLongAgo(Language.BOSNIAN)
+        assertEquals("$title\n${strings(R.string.d725_proofread, R.string.d725_privacy)}", status(launch()))
+        
+        setUpLongAgo(Language.SERBIAN)
+        val serbian = strings(R.string.d725_word_forms, R.string.d725_brake, R.string.d725_privacy)
+        assertEquals("${application.getString(R.string.d725_title_typing)}\n$serbian", status(launch()))
+        
+        setUpLongAgo(Language.ESTONIAN)
+        assertEquals(application.getString(R.string.try_it_out_status_ready), status(launch()))
+    }
+    
+    @Test
+    fun `the card opens the model page and stays until it is closed (D-725)`() {
+        setUpLongAgo(Language.GERMAN)
+        val activity = launch()
+        assertEquals(application.getString(R.string.d725_close), close(activity).contentDescription)
+        action(activity).performClick()
+        assertEquals(Tier3ModelActivity::class.java.name, shadowOf(activity).nextStartedActivity?.component?.className)
+        assertEquals(View.VISIBLE, close(launch()).visibility)
+        
+        close(activity).performClick()
+        assertEquals(application.getString(R.string.try_it_out_status_ready), status(activity))
+        assertEquals(View.GONE, action(activity).visibility)
+        assertEquals(View.GONE, close(activity).visibility)
+        assertNull(LlmPromotion.offer(application))
+    }
+    
+    @Test
+    @Config(qualifiers = "de-w360dp-h740dp-xhdpi")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `the card leaves room for the field above the keyboard of a small phone (D-725)`() {
+        setUpLongAgo(Language.GERMAN)
+        val activity = launch()
+        val view = activity.findViewById<View>(R.id.try_it_out)
+        val density = activity.resources.displayMetrics.density
+        view.measure(
+            View.MeasureSpec.makeMeasureSpec((360 * density).toInt(), View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec((300 * density).toInt(), View.MeasureSpec.EXACTLY)
+        )
+        assertTrue("${field(activity).measuredHeight / density} dp", field(activity).measuredHeight >= 72 * density)
+        
+        close(activity).performClick()
+        assertEquals(View.VISIBLE, activity.findViewById<View>(R.id.try_it_out_type_row).visibility)
+    }
+    
+    @Test
+    fun `setup and wizard come before the card (D-725)`() {
+        setUpLongAgo(Language.GERMAN)
+        setDefault(false)
+        assertEquals(application.getString(R.string.keyboard_setup_switch_summary), status(launch()))
+        
+        setDefault(true)
+        OnboardingStore.save(application, OnboardingWizardState())
+        val activity = launch()
+        assertTrue(status(activity).startsWith(application.getString(R.string.onboarding_welcome_title)))
+        assertEquals(application.getString(R.string.wizard_close), close(activity).contentDescription)
+        
+        // Whoever closes the wizard is not shown the next card at once.
+        close(activity).performClick()
+        assertEquals(application.getString(R.string.try_it_out_status_ready), status(activity))
+    }
+    
+    @Test
+    fun `the card is gone after an import (D-725)`() {
+        setUpLongAgo(Language.GERMAN)
+        val controller = start()
+        File(Tier3ModelStorage.modelDir(application).apply { mkdirs() }, Tier3ModelFiles.MODEL_FILE).writeText("placeholder")
+        controller.pause().resume()
+        assertEquals(application.getString(R.string.try_it_out_status_ready), status(controller.get()))
+    }
+    
+    @Test
+    fun `the tip's extra leaves the setup tab (D-725)`() {
+        setUpLongAgo(Language.GERMAN)
+        val controller = start(Intent(application, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_SHOW_SETUP, true))
+        assertTrue(controller.get().isSetupShown)
+        controller.newIntent(Intent(application, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_SHOW_TRY_IT_OUT, true))
+        assertFalse(controller.get().isSetupShown)
     }
     
     @Test

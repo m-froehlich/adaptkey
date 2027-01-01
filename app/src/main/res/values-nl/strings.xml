@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Alles verwijderen behalve vastgezette teksten</string>
     <string name="d676_pins_full">Er kunnen hoogstens %1$d teksten worden vastgezet.</string>
     <string name="d676_tip">✨ Tik op een tekst om hem te plakken. Houd hem ingedrukt om hem vast te zetten of te verwijderen.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Nieuw: proeflezen, volledig offline</string>
+    <string name="d725_title_typing">✨ Nieuw: de mini-LLM helpt je bij het typen</string>
+    <string name="d725_proofread">De mini-LLM controleert op verzoek je hele tekst 📝.</string>
+    <string name="d725_word_forms">Tijdens het typen vindt hij de passende woordvorm.</string>
+    <string name="d725_brake">Hij houdt verkeerde autocorrecties tegen.</string>
+    <string name="d725_privacy">Je tekst verlaat nooit het apparaat.</string>
+    <string name="d725_close">Melding verbergen</string>
+    <string name="d725_tip_proofread">✨ Nieuw: AdaptKey kan nu proeflezen. Tik voor meer.</string>
+    <string name="d725_tip_typing">✨ Nieuw: de mini-LLM helpt je bij het typen. Tik voor meer.</string>
+    <string name="d725_model_proofread">AdaptKey heeft de mini-LLM nodig om te proeflezen.</string>
 </resources>
 

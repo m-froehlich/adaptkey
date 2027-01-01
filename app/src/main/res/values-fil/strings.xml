@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">I-delete ang lahat maliban sa naka-pin</string>
     <string name="d676_pins_full">Hanggang %1$d teksto lang ang puwedeng i-pin.</string>
     <string name="d676_tip">✨ I-tap ang teksto para i-paste ito. Pindutin nang matagal para i-pin o i-delete.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Bago: pagwawasto ng teksto, ganap na offline</string>
+    <string name="d725_title_typing">✨ Bago: tinutulungan ka ng mini-LLM sa pagta-type</string>
+    <string name="d725_proofread">Sinusuri ng mini-LLM ang buong teksto mo kapag hiniling mo 📝.</string>
+    <string name="d725_word_forms">Habang nagta-type ka, hinahanap nito ang angkop na anyo ng salita.</string>
+    <string name="d725_brake">Pinipigilan nito ang mga maling autocorrect.</string>
+    <string name="d725_privacy">Hindi kailanman umaalis sa device ang teksto mo.</string>
+    <string name="d725_close">Itago ang paalala</string>
+    <string name="d725_tip_proofread">✨ Bago: kaya na ng AdaptKey na magwasto ng teksto. I-tap para sa higit pa.</string>
+    <string name="d725_tip_typing">✨ Bago: tinutulungan ka ng mini-LLM sa pagta-type. I-tap para sa higit pa.</string>
+    <string name="d725_model_proofread">Kailangan ng AdaptKey ang mini-LLM para sa pagwawasto ng teksto.</string>
 </resources>
 

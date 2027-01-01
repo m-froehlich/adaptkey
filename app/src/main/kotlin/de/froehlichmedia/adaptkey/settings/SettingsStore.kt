@@ -629,7 +629,8 @@ object SettingsStore {
         KEY_CALIBRATION_OFFERED,
         KEY_LEGACY_RESORT_DELAY,
         de.froehlichmedia.adaptkey.onboarding.OnboardingStore.KEY_COMPLETED,
-        de.froehlichmedia.adaptkey.onboarding.OnboardingStore.KEY_STEP
+        de.froehlichmedia.adaptkey.onboarding.OnboardingStore.KEY_STEP,
+        de.froehlichmedia.adaptkey.onboarding.LlmPromotion.KEY_ENDED
     )
     
     /**
@@ -770,7 +771,8 @@ object SettingsStore {
      */
     val EXPORT_EXCLUDED_KEYS = setOf(
         KEY_DIAGNOSTIC_LOG_ENABLED, KEY_DIAGNOSTIC_LOG_INCOGNITO_LOGGING, KEY_CALIBRATION_OFFERED,
-        KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP, de.froehlichmedia.adaptkey.onboarding.OnboardingStore.KEY_STEP
+        KEY_LEARNED_WORD_EXPIRY_LAST_SWEEP, de.froehlichmedia.adaptkey.onboarding.OnboardingStore.KEY_STEP,
+        de.froehlichmedia.adaptkey.onboarding.LlmPromotion.KEY_ENDED
     )
     
     /**

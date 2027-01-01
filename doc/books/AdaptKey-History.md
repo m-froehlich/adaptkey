@@ -37247,3 +37247,17 @@ Die Suchen, die echte Nachbartasten meinen (Chip der Zweitsprache, D-687), kenne
 **Gemessen** mit den echten Wörterbüchern, still richtig korrigiert: c statt k im Deutschen 17 -> 90 %, im Englischen 17 -> 81 %, sonst 92 bis 97 %; k statt
 c 5 -> 51 % und 88 bis 94 %. Falsche Korrekturen wurden überall seltener. Dafür werden 0,4 bis 1,3 % der geprüften unbekannten Namen neu oder anders
 umgeschrieben, vorher waren es schon 6 bis 17 %. Am ehesten fällt das im Norwegischen auf ("Nick" -> "nikk", "Scott" -> "skott").
+
+## §746 - D-725: Werbung für das Mini-LLM (1.6.68)
+
+**Anlass:** Wer AdaptKey vor Qwen3 eingerichtet hat, erfährt nichts von Korrekturlesen, passenden Wortformen und der Bremse für die Autokorrektur.
+Ein Tipp allein war dem Nutzer zu unauffällig; er schlug eine Karte in "Ausprobieren" vor, die man wegklicken kann und die zur Einrichtung führt.
+Da nach der Einrichtung kaum jemand die App öffnet, führt zusätzlich ein einmaliger Tipp in der Leiste dorthin.
+
+**Entscheidungen des Nutzers (2027-01-01):** Karte, Tipp und ein Satz auf der Modellseite. Die Größe des Modells steht nicht auf der Karte: Sie ist dort
+unwichtig, und man erfährt sie früh genug.
+
+**Gefunden:** Frühere SmolLM-Nutzer haben ihr Modell beim Umstieg ohne Hinweis verloren, sie sehen nun ebenfalls die Karte. Estnisch, Swahili und
+Usbekisch haben nichts vom Mini-LLM, dort wirbt AdaptKey nicht dafür.
+
+**Geprüft:** Bedingung, Kartentext je Sprache, Vorrang von Einrichtung und Assistent, Tipp und Tap im echten Service.

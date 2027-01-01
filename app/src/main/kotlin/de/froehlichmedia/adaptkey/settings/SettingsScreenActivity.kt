@@ -68,7 +68,7 @@ abstract class SettingsScreenActivity : AppCompatActivity() {
     }
     
     private fun finishWizard() {
-        OnboardingStore.save(this, OnboardingStore.load(this).finished())
+        OnboardingStore.finish(this)
         finish()
     }
     

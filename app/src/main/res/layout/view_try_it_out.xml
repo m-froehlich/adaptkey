@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp" />
 
-        <!-- Ends the setup wizard for good (D-672). -->
+        <!-- Ends the setup wizard (D-672) or the card about the mini-LLM (D-725) for good. -->
         <Button
             android:id="@+id/try_it_out_close"
             style="?android:attr/buttonBarButtonStyle"
@@ -37,7 +37,9 @@
             android:visibility="gone" />
     </LinearLayout>
 
+    <!-- Makes way for the card about the mini-LLM (D-725). -->
     <LinearLayout
+        android:id="@+id/try_it_out_type_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"

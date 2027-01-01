@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Hapus semua kecuali yang disematkan</string>
     <string name="d676_pins_full">Maksimal %1$d teks dapat disematkan.</string>
     <string name="d676_tip">✨ Ketuk teks untuk menempelkannya. Tekan lama untuk menyematkan atau menghapusnya.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Baru: koreksi teks, sepenuhnya luring</string>
+    <string name="d725_title_typing">✨ Baru: Mini-LLM membantu Anda mengetik</string>
+    <string name="d725_proofread">Mini-LLM memeriksa seluruh teks Anda kapan pun diminta 📝.</string>
+    <string name="d725_word_forms">Saat Anda mengetik, Mini-LLM menemukan bentuk kata yang sesuai.</string>
+    <string name="d725_brake">Mini-LLM menahan koreksi otomatis yang salah.</string>
+    <string name="d725_privacy">Teks Anda tidak pernah meninggalkan perangkat.</string>
+    <string name="d725_close">Sembunyikan catatan</string>
+    <string name="d725_tip_proofread">✨ Baru: AdaptKey kini dapat mengoreksi teks. Ketuk untuk info lebih lanjut.</string>
+    <string name="d725_tip_typing">✨ Baru: Mini-LLM membantu Anda mengetik. Ketuk untuk info lebih lanjut.</string>
+    <string name="d725_model_proofread">AdaptKey memerlukan Mini-LLM untuk koreksi teks.</string>
 </resources>
 

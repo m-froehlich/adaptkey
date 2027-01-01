@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Radera allt utom fästa</string>
     <string name="d676_pins_full">Högst %1$d texter kan fästas.</string>
     <string name="d676_tip">✨ Tryck på en text för att klistra in den. Håll den nedtryckt för att fästa eller radera den.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Nytt: korrekturläsning, helt offline</string>
+    <string name="d725_title_typing">✨ Nytt: Mini-LLM hjälper dig att skriva</string>
+    <string name="d725_proofread">Mini-LLM granskar hela din text när du ber om det 📝.</string>
+    <string name="d725_word_forms">Medan du skriver hittar den rätt ordform.</string>
+    <string name="d725_brake">Den håller tillbaka felaktiga autokorrigeringar.</string>
+    <string name="d725_privacy">Din text lämnar aldrig enheten.</string>
+    <string name="d725_close">Dölj meddelandet</string>
+    <string name="d725_tip_proofread">✨ Nytt: AdaptKey kan nu korrekturläsa. Tryck för mer.</string>
+    <string name="d725_tip_typing">✨ Nytt: Mini-LLM hjälper dig att skriva. Tryck för mer.</string>
+    <string name="d725_model_proofread">AdaptKey behöver Mini-LLM för korrekturläsning.</string>
 </resources>
 

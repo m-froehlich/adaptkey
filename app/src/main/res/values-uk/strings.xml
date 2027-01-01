@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Видалити все, крім закріпленого</string>
     <string name="d676_pins_full">Можна закріпити щонайбільше %1$d текстів.</string>
     <string name="d676_tip">✨ Торкніться тексту, щоб вставити його. Утримуйте, щоб закріпити або видалити.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Нове: перевірка тексту, повністю офлайн</string>
+    <string name="d725_title_typing">✨ Нове: міні-LLM допомагає під час набору</string>
+    <string name="d725_proofread">Міні-LLM на ваш запит перевіряє весь текст 📝.</string>
+    <string name="d725_word_forms">Під час набору вона знаходить відповідну форму слова.</string>
+    <string name="d725_brake">Вона стримує помилкові автовиправлення.</string>
+    <string name="d725_privacy">Ваш текст ніколи не залишає пристрій.</string>
+    <string name="d725_close">Сховати повідомлення</string>
+    <string name="d725_tip_proofread">✨ Нове: AdaptKey тепер уміє перевіряти текст. Торкніться, щоб дізнатися більше.</string>
+    <string name="d725_tip_typing">✨ Нове: міні-LLM допомагає під час набору. Торкніться, щоб дізнатися більше.</string>
+    <string name="d725_model_proofread">Для перевірки тексту AdaptKey потрібна міні-LLM.</string>
 </resources>
 

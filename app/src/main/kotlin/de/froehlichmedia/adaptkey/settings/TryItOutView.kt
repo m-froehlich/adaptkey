@@ -6,10 +6,15 @@ package de.froehlichmedia.adaptkey.settings
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.graphics.Typeface
 import android.os.Bundle
 import android.os.Parcelable
 import android.provider.Settings
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.StyleSpan
 import android.util.AttributeSet
+import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
@@ -26,15 +31,18 @@ import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.widget.doAfterTextChanged
+import com.google.android.material.R as MaterialR
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.onboarding.LlmPromotion
 import de.froehlichmedia.adaptkey.onboarding.OnboardingStore
 import de.froehlichmedia.adaptkey.onboarding.OnboardingWizardState
 import de.froehlichmedia.adaptkey.onboarding.WizardStep
+import de.froehlichmedia.adaptkey.prediction.LlmAbilities
 
 /**
  * D-671: the settings app's "Try it out" tab - a text field that brings up the real keyboard with every
  * current setting, below a card that leads through enabling and selecting AdaptKey first and then offers the
- * setup wizard (D-672).
+ * setup wizard (D-672), or tells about the mini-LLM (D-725).
  *
  * The field asks for no personalized learning, so trying things out teaches the keyboard nothing. It fills the
  * tab and carries the app version as a watermark, which makes way for text that reaches it.
@@ -46,6 +54,7 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
     private val status: TextView
     private val action: Button
     private val close: View
+    private val typeRow: View
     private val typeBox: Spinner
     private val field: EditText
     private val version: TextView
@@ -60,6 +69,7 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
         status = findViewById(R.id.try_it_out_status)
         action = findViewById(R.id.try_it_out_action)
         close = findViewById(R.id.try_it_out_close)
+        typeRow = findViewById(R.id.try_it_out_type_row)
         typeBox = findViewById(R.id.try_it_out_type)
         field = findViewById(R.id.try_it_out_field)
         version = findViewById(R.id.try_it_out_version)
@@ -69,7 +79,8 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
             onActionClicked()
         }
         close.setOnClickListener {
-            OnboardingStore.save(context, OnboardingStore.load(context).finished())
+            // Ends the wizard or the promotion, whichever the card shows; the one includes the other.
+            OnboardingStore.finish(context)
             refresh()
         }
         typeBox.adapter = ArrayAdapter(
@@ -146,6 +157,31 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
         }
     }
     
+    /** D-725: lets the card tell what the mini-LLM can do for the active language. */
+    private fun showPromotion(abilities: LlmAbilities) {
+        val title = context.getString(if (abilities.canProofread) R.string.d725_title_proofread else R.string.d725_title_typing)
+        val sentences = listOfNotNull(
+            R.string.d725_proofread.takeIf { abilities.canProofread },
+            R.string.d725_word_forms.takeIf { abilities.fitsWordForms },
+            R.string.d725_brake.takeIf { abilities.brakesAutocorrect },
+            R.string.d725_privacy
+        ).joinToString(" ") { context.getString(it) }
+        status.text = SpannableString("$title\n$sentences").apply {
+            setSpan(StyleSpan(Typeface.BOLD), 0, title.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        action.setText(R.string.c06_model_pref_setup_now)
+    }
+    
+    /** The card about the mini-LLM has the longest text. Without this the keyboard would leave the field no room on a small phone. */
+    private fun showCompactly(isCompact: Boolean) {
+        typeRow.isVisible = !isCompact
+        val style = TypedValue()
+        val attribute = if (isCompact) MaterialR.attr.textAppearanceBodyMedium else MaterialR.attr.textAppearanceBodyLarge
+        if (context.theme.resolveAttribute(attribute, style, true)) {
+            status.setTextAppearance(style.resourceId)
+        }
+    }
+    
     /**
      * Re-reads whether AdaptKey is enabled and selected and updates card and field. To be called whenever that
      * may have changed: on resume, and on regained window focus, as the input-method picker is a mere dialog.
@@ -156,6 +192,7 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
         val ready = state == KeyboardSetupState.DONE
         val wizard = OnboardingStore.load(context)
         val offersWizard = ready && !wizard.isFinished
+        val promotion = if (ready) LlmPromotion.offer(context) else null
         when (state) {
             KeyboardSetupState.ENABLE -> {
                 status.setText(R.string.keyboard_setup_enable_summary)
@@ -165,10 +202,16 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
                 status.setText(R.string.keyboard_setup_switch_summary)
                 action.setText(R.string.keyboard_setup_switch_title)
             }
-            KeyboardSetupState.DONE -> if (offersWizard) showWizard(wizard) else status.setText(R.string.try_it_out_status_ready)
+            KeyboardSetupState.DONE -> when {
+                offersWizard -> showWizard(wizard)
+                promotion != null -> showPromotion(promotion)
+                else -> status.setText(R.string.try_it_out_status_ready)
+            }
         }
-        action.isVisible = !ready || offersWizard
-        close.isVisible = offersWizard
+        action.isVisible = !ready || offersWizard || promotion != null
+        close.isVisible = offersWizard || promotion != null
+        close.contentDescription = context.getString(if (offersWizard) R.string.wizard_close else R.string.d725_close)
+        showCompactly(promotion != null && !offersWizard)
         typeBox.isEnabled = ready
         if (field.isEnabled != ready) {
             field.isEnabled = ready
@@ -245,10 +288,12 @@ class TryItOutView @JvmOverloads constructor(context: Context, attrs: AttributeS
             KeyboardSetupState.SWITCH -> inputMethodManager()?.showInputMethodPicker()
             KeyboardSetupState.DONE -> {
                 val wizard = OnboardingStore.load(context)
-                if (wizard.isFinished) {
-                    refresh()
-                } else {
+                if (!wizard.isFinished) {
                     context.startActivity(SettingsScreenActivity.wizardIntent(context, wizard.openStep))
+                } else if (LlmPromotion.offer(context) != null) {
+                    context.startActivity(Intent(context, Tier3ModelActivity::class.java))
+                } else {
+                    refresh()
                 }
             }
         }

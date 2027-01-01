@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Padam semua kecuali yang disemat</string>
     <string name="d676_pins_full">Paling banyak %1$d teks boleh disemat.</string>
     <string name="d676_tip">✨ Sentuh teks untuk menampalnya. Tekan lama untuk menyemat atau memadamkannya.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Baharu: semakan teks, sepenuhnya luar talian</string>
+    <string name="d725_title_typing">✨ Baharu: Mini-LLM membantu anda menaip</string>
+    <string name="d725_proofread">Mini-LLM menyemak seluruh teks anda apabila diminta 📝.</string>
+    <string name="d725_word_forms">Semasa anda menaip, Mini-LLM mencari bentuk kata yang sesuai.</string>
+    <string name="d725_brake">Mini-LLM menghalang pembetulan automatik yang salah.</string>
+    <string name="d725_privacy">Teks anda tidak pernah meninggalkan peranti.</string>
+    <string name="d725_close">Sembunyikan nota</string>
+    <string name="d725_tip_proofread">✨ Baharu: AdaptKey kini boleh menyemak teks. Ketuk untuk maklumat lanjut.</string>
+    <string name="d725_tip_typing">✨ Baharu: Mini-LLM membantu anda menaip. Ketuk untuk maklumat lanjut.</string>
+    <string name="d725_model_proofread">AdaptKey memerlukan Mini-LLM untuk semakan teks.</string>
 </resources>
 

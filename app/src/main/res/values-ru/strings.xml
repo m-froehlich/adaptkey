@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Удалить всё, кроме закреплённого</string>
     <string name="d676_pins_full">Можно закрепить не более %1$d текстов.</string>
     <string name="d676_tip">✨ Коснитесь текста, чтобы вставить его. Удерживайте, чтобы закрепить или удалить.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Новое: проверка текста, полностью офлайн</string>
+    <string name="d725_title_typing">✨ Новое: мини-LLM помогает при наборе</string>
+    <string name="d725_proofread">Мини-LLM по запросу проверяет весь ваш текст 📝.</string>
+    <string name="d725_word_forms">При наборе она находит подходящую форму слова.</string>
+    <string name="d725_brake">Она сдерживает ошибочные автозамены.</string>
+    <string name="d725_privacy">Ваш текст никогда не покидает устройство.</string>
+    <string name="d725_close">Скрыть сообщение</string>
+    <string name="d725_tip_proofread">✨ Новое: AdaptKey теперь умеет проверять текст. Коснитесь, чтобы узнать больше.</string>
+    <string name="d725_tip_typing">✨ Новое: мини-LLM помогает при наборе. Коснитесь, чтобы узнать больше.</string>
+    <string name="d725_model_proofread">Для проверки текста AdaptKey нужна мини-LLM.</string>
 </resources>
 

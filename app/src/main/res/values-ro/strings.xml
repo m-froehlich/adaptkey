@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Șterge tot în afară de cele fixate</string>
     <string name="d676_pins_full">Pot fi fixate cel mult %1$d texte.</string>
     <string name="d676_tip">✨ Atinge un text pentru a-l lipi. Ține apăsat pentru a-l fixa sau șterge.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Nou: corectură, complet offline</string>
+    <string name="d725_title_typing">✨ Nou: Mini-LLM te ajută la scris</string>
+    <string name="d725_proofread">Mini-LLM verifică la cerere tot textul tău 📝.</string>
+    <string name="d725_word_forms">În timp ce scrii, găsește forma potrivită a cuvântului.</string>
+    <string name="d725_brake">Oprește autocorectările greșite.</string>
+    <string name="d725_privacy">Textul tău nu părăsește niciodată dispozitivul.</string>
+    <string name="d725_close">Ascunde nota</string>
+    <string name="d725_tip_proofread">✨ Nou: AdaptKey poate acum să corecteze texte. Atinge pentru detalii.</string>
+    <string name="d725_tip_typing">✨ Nou: Mini-LLM te ajută la scris. Atinge pentru detalii.</string>
+    <string name="d725_model_proofread">Pentru corectură, AdaptKey are nevoie de Mini-LLM.</string>
 </resources>
 

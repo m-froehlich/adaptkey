@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Futa yote isipokuwa yaliyobandikwa juu</string>
     <string name="d676_pins_full">Unaweza kubandika juu maandishi yasiyozidi %1$d.</string>
     <string name="d676_tip">✨ Gusa maandishi ili kuyaweka kwenye sehemu ya kuandika. Bonyeza kwa muda mrefu ili kuyabandika juu au kuyafuta.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Mpya: usahihishaji wa maandishi, nje ya mtandao kabisa</string>
+    <string name="d725_title_typing">✨ Mpya: Mini-LLM inakusaidia kuandika</string>
+    <string name="d725_proofread">Mini-LLM hukagua maandishi yako yote unapoomba 📝.</string>
+    <string name="d725_word_forms">Unapoandika, hupata umbo la neno linalofaa.</string>
+    <string name="d725_brake">Huzuia masahihisho ya otomatiki yasiyo sahihi.</string>
+    <string name="d725_privacy">Maandishi yako hayaondoki kamwe kwenye kifaa.</string>
+    <string name="d725_close">Ficha ujumbe</string>
+    <string name="d725_tip_proofread">✨ Mpya: AdaptKey sasa inaweza kusahihisha maandishi. Gusa kwa maelezo zaidi.</string>
+    <string name="d725_tip_typing">✨ Mpya: Mini-LLM inakusaidia kuandika. Gusa kwa maelezo zaidi.</string>
+    <string name="d725_model_proofread">AdaptKey inahitaji Mini-LLM kwa usahihishaji wa maandishi.</string>
 </resources>
 

@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Qadalganlardan boshqa hammasini o‘chirish</string>
     <string name="d676_pins_full">Ko‘pi bilan %1$d ta matnni qadash mumkin.</string>
     <string name="d676_tip">✨ Qo‘yish uchun matnga bosing. Qadash yoki o‘chirish uchun uni bosib turing.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Yangi: matnni tekshirish, butunlay oflayn</string>
+    <string name="d725_title_typing">✨ Yangi: Mini-LLM yozishga yordam beradi</string>
+    <string name="d725_proofread">Mini-LLM so‘rovingiz bo‘yicha butun matningizni tekshiradi 📝.</string>
+    <string name="d725_word_forms">Yozish paytida u mos so‘z shaklini topadi.</string>
+    <string name="d725_brake">U noto‘g‘ri avtotuzatishlarning oldini oladi.</string>
+    <string name="d725_privacy">Matningiz hech qachon qurilmadan chiqmaydi.</string>
+    <string name="d725_close">Xabarni yashirish</string>
+    <string name="d725_tip_proofread">✨ Yangi: AdaptKey endi matnni tekshira oladi. Batafsil ma’lumot uchun bosing.</string>
+    <string name="d725_tip_typing">✨ Yangi: Mini-LLM yozishga yordam beradi. Batafsil ma’lumot uchun bosing.</string>
+    <string name="d725_model_proofread">Matnni tekshirish uchun AdaptKey’ga Mini-LLM kerak.</string>
 </resources>
 

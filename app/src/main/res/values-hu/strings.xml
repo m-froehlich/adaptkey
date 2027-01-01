@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Minden törlése a rögzítettek kivételével</string>
     <string name="d676_pins_full">Legfeljebb %1$d szöveg rögzíthető.</string>
     <string name="d676_tip">✨ Koppints egy szövegre a beillesztéshez. Tartsd nyomva a rögzítéshez vagy törléshez.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Új: korrektúra, teljesen offline</string>
+    <string name="d725_title_typing">✨ Új: a mini-LLM segít a gépelésben</string>
+    <string name="d725_proofread">A mini-LLM kérésre a teljes szövegedet ellenőrzi 📝.</string>
+    <string name="d725_word_forms">Gépelés közben megtalálja a megfelelő szóalakot.</string>
+    <string name="d725_brake">Visszatartja a hibás automatikus javításokat.</string>
+    <string name="d725_privacy">A szöveged soha nem hagyja el az eszközt.</string>
+    <string name="d725_close">Értesítés elrejtése</string>
+    <string name="d725_tip_proofread">✨ Új: az AdaptKey már korrektúrázni is tud. Koppints a részletekért.</string>
+    <string name="d725_tip_typing">✨ Új: a mini-LLM segít a gépelésben. Koppints a részletekért.</string>
+    <string name="d725_model_proofread">A korrektúrához az AdaptKeynek szüksége van a mini-LLM-re.</string>
 </resources>
 

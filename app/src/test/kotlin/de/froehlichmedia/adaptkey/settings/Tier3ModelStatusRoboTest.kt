@@ -5,6 +5,7 @@ package de.froehlichmedia.adaptkey.settings
 
 import android.app.AlertDialog
 import android.content.DialogInterface
+import android.content.Intent
 import android.content.res.Configuration
 import android.os.Looper
 import android.text.Spanned
@@ -15,6 +16,8 @@ import android.widget.TextView
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
+import de.froehlichmedia.adaptkey.language.Language
 import de.froehlichmedia.adaptkey.prediction.LlmStatistics
 import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
@@ -58,6 +61,18 @@ class Tier3ModelStatusRoboTest {
         val dir = Tier3ModelStorage.modelDir(RuntimeEnvironment.getApplication())
         dir.mkdirs()
         File(dir, Tier3ModelFiles.MODEL_FILE).writeText("placeholder")
+    }
+
+    @Test
+    fun saysThatProofreadingNeedsTheModelWhereTheLanguageCanBeProofread() {
+        val app = RuntimeEnvironment.getApplication()
+        fun hint(intent: Intent? = null) =
+            Robolectric.buildActivity(Tier3ModelActivity::class.java, intent).setup().get().findViewById<View>(R.id.tier3_proofread).visibility
+        ActiveLanguageStore.save(app, Language.GERMAN, explicit = true)
+        assertEquals(View.VISIBLE, hint())
+        assertEquals(View.GONE, hint(Tier3ModelActivity.intentFromSettings(app)))
+        ActiveLanguageStore.save(app, Language.SERBIAN, explicit = true)
+        assertEquals(View.GONE, hint())
     }
 
     @Test

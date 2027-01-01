@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Ištrinti viską, išskyrus prisegtus</string>
     <string name="d676_pins_full">Daugiausia galima prisegti tekstų: %1$d.</string>
     <string name="d676_tip">✨ Palieskite tekstą, kad jį įklijuotumėte. Palaikykite, kad prisegtumėte arba ištrintumėte.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Nauja: teksto tikrinimas, visiškai be interneto</string>
+    <string name="d725_title_typing">✨ Nauja: Mini-LLM padeda rašyti</string>
+    <string name="d725_proofread">Mini-LLM jūsų prašymu patikrina visą tekstą 📝.</string>
+    <string name="d725_word_forms">Rašant jis randa tinkamą žodžio formą.</string>
+    <string name="d725_brake">Jis sulaiko klaidingus automatinius taisymus.</string>
+    <string name="d725_privacy">Jūsų tekstas niekada nepalieka įrenginio.</string>
+    <string name="d725_close">Slėpti pranešimą</string>
+    <string name="d725_tip_proofread">✨ Nauja: AdaptKey dabar gali tikrinti tekstą. Bakstelėkite, jei norite sužinoti daugiau.</string>
+    <string name="d725_tip_typing">✨ Nauja: Mini-LLM padeda rašyti. Bakstelėkite, jei norite sužinoti daugiau.</string>
+    <string name="d725_model_proofread">Teksto tikrinimui AdaptKey reikia Mini-LLM.</string>
 </resources>
 

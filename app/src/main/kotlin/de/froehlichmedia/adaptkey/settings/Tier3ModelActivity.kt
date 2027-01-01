@@ -31,12 +31,14 @@ import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.download.DownloadFileSupport
 import de.froehlichmedia.adaptkey.download.DownloadSources
 import de.froehlichmedia.adaptkey.download.bridge.BridgeDownload
+import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
 import de.froehlichmedia.adaptkey.prediction.GgufInfo
 import de.froehlichmedia.adaptkey.prediction.Tier3ModelFiles
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelImport
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelInstaller
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3ModelStorage
 import de.froehlichmedia.adaptkey.prediction.onnx.Tier3RuntimeState
+import de.froehlichmedia.adaptkey.proofread.ProofreadLanguages
 import java.io.File
 import java.util.Locale
 
@@ -113,7 +115,9 @@ class Tier3ModelActivity : SettingsScreenActivity() {
         
         statusView = findViewById(R.id.tier3_status)
         statusColors = statusView.textColors
-        findViewById<View>(R.id.tier3_intro).isVisible = !intent.getBooleanExtra(EXTRA_FROM_SETTINGS, false)
+        val showsIntro = !intent.getBooleanExtra(EXTRA_FROM_SETTINGS, false)
+        findViewById<View>(R.id.tier3_intro).isVisible = showsIntro
+        findViewById<View>(R.id.tier3_proofread).isVisible = showsIntro && ProofreadLanguages.isSupported(this, ActiveLanguageStore.load(this))
         modelView = findViewById(R.id.tier3_model)
         memoryView = findViewById(R.id.tier3_memory)
         progressBar = findViewById(R.id.tier3_progress)

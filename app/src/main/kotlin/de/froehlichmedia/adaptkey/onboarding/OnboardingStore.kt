@@ -40,4 +40,14 @@ object OnboardingStore {
             putString(KEY_STEP, state.reached?.name)
         }
     }
+    
+    /**
+     * Ends the setup wizard for good. The user has just decided about the mini-LLM, so it is not promoted any more (D-725).
+     *
+     * @param context any valid context
+     */
+    fun finish(context: Context) {
+        save(context, load(context).finished())
+        LlmPromotion.end(context)
+    }
 }

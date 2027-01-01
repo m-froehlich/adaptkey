@@ -685,5 +685,16 @@
     <string name="d676_clear_confirm">Alles außer Angeheftetem löschen</string>
     <string name="d676_pins_full">Höchstens %1$d Texte lassen sich anheften.</string>
     <string name="d676_tip">✨ Tippe auf einen Text, um ihn einzufügen. Halte ihn gedrückt, um ihn anzuheften oder zu löschen.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Neu: Korrekturlesen, komplett offline</string>
+    <string name="d725_title_typing">✨ Neu: Das Mini-LLM hilft beim Tippen</string>
+    <string name="d725_proofread">Das Mini-LLM prüft auf Wunsch deinen ganzen Text 📝.</string>
+    <string name="d725_word_forms">Beim Tippen findet es die passende Wortform.</string>
+    <string name="d725_brake">Es bremst falsche Autokorrekturen.</string>
+    <string name="d725_privacy">Dein Text verlässt nie das Gerät.</string>
+    <string name="d725_close">Hinweis ausblenden</string>
+    <string name="d725_tip_proofread">✨ Neu: AdaptKey kann jetzt Korrektur lesen. Tippen für mehr.</string>
+    <string name="d725_tip_typing">✨ Neu: Das Mini-LLM hilft beim Tippen. Tippen für mehr.</string>
+    <string name="d725_model_proofread">Zum Korrekturlesen braucht AdaptKey das Mini-LLM.</string>
 </resources>
 

@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Tout supprimer sauf les textes épinglés</string>
     <string name="d676_pins_full">Vous pouvez épingler %1$d textes au maximum.</string>
     <string name="d676_tip">✨ Touchez un texte pour le coller. Maintenez-le appuyé pour l\'épingler ou le supprimer.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Nouveau : relecture, entièrement hors ligne</string>
+    <string name="d725_title_typing">✨ Nouveau : le mini-LLM t\'aide à écrire</string>
+    <string name="d725_proofread">Le mini-LLM vérifie tout ton texte à la demande 📝.</string>
+    <string name="d725_word_forms">Pendant la saisie, il trouve la forme du mot qui convient.</string>
+    <string name="d725_brake">Il retient les corrections automatiques erronées.</string>
+    <string name="d725_privacy">Ton texte ne quitte jamais l\'appareil.</string>
+    <string name="d725_close">Masquer cette note</string>
+    <string name="d725_tip_proofread">✨ Nouveau : AdaptKey sait maintenant relire tes textes. Touche pour en savoir plus.</string>
+    <string name="d725_tip_typing">✨ Nouveau : le mini-LLM t\'aide à écrire. Touche pour en savoir plus.</string>
+    <string name="d725_model_proofread">AdaptKey a besoin du mini-LLM pour la relecture.</string>
 </resources>
 

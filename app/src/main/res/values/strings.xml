@@ -741,5 +741,16 @@
     <string name="d676_clear_confirm">Delete all except pinned</string>
     <string name="d676_pins_full">At most %1$d texts can be pinned.</string>
     <string name="d676_tip">✨ Tap a text to paste it. Long-press it to pin or delete it.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ New: proofreading, completely offline</string>
+    <string name="d725_title_typing">✨ New: the mini-LLM helps you type</string>
+    <string name="d725_proofread">The mini-LLM checks your whole text whenever you ask 📝.</string>
+    <string name="d725_word_forms">While you type, it finds the fitting word form.</string>
+    <string name="d725_brake">It holds back wrong autocorrections.</string>
+    <string name="d725_privacy">Your text never leaves the device.</string>
+    <string name="d725_close">Hide this note</string>
+    <string name="d725_tip_proofread">✨ New: AdaptKey can proofread now. Tap for more.</string>
+    <string name="d725_tip_typing">✨ New: the mini-LLM helps you type. Tap for more.</string>
+    <string name="d725_model_proofread">AdaptKey needs the mini-LLM for proofreading.</string>
 </resources>
 

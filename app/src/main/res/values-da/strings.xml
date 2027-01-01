@@ -623,5 +623,16 @@
     <string name="d676_clear_confirm">Slet alt undtagen fastgjorte</string>
     <string name="d676_pins_full">Højst %1$d tekster kan fastgøres.</string>
     <string name="d676_tip">✨ Tryk på en tekst for at indsætte den. Hold den nede for at fastgøre eller slette den.</string>
+    <!-- D-725: the card about the mini-LLM in "Try it out", its tip in the suggestion bar and the sentence on the model page. -->
+    <string name="d725_title_proofread">✨ Nyt: korrekturlæsning, helt offline</string>
+    <string name="d725_title_typing">✨ Nyt: Mini-LLM hjælper dig med at skrive</string>
+    <string name="d725_proofread">Mini-LLM tjekker hele din tekst, når du beder om det 📝.</string>
+    <string name="d725_word_forms">Mens du skriver, finder den den passende ordform.</string>
+    <string name="d725_brake">Den holder forkerte autokorrektioner tilbage.</string>
+    <string name="d725_privacy">Din tekst forlader aldrig enheden.</string>
+    <string name="d725_close">Skjul meddelelsen</string>
+    <string name="d725_tip_proofread">✨ Nyt: AdaptKey kan nu læse korrektur. Tryk for mere.</string>
+    <string name="d725_tip_typing">✨ Nyt: Mini-LLM hjælper dig med at skrive. Tryk for mere.</string>
+    <string name="d725_model_proofread">AdaptKey skal bruge Mini-LLM til korrekturlæsning.</string>
 </resources>
 

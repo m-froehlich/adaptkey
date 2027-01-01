@@ -132,7 +132,8 @@ class SetupWizardRoboTest {
     fun `whoever finished the former introduction is not offered the wizard`() {
         selectAdaptKey()
         PreferenceManager.getDefaultSharedPreferences(application).edit().putBoolean("onboarding_completed", true).commit()
-        assertEquals(View.GONE, action(openApp()).visibility)
+        // The card tells about the mini-LLM instead (D-725).
+        assertEquals(application.getString(R.string.c06_model_pref_setup_now), action(openApp()).text.toString())
     }
     
     @Test
