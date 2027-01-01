@@ -6,6 +6,7 @@ package de.froehlichmedia.adaptkey.language
 import de.froehlichmedia.adaptkey.dictionary.AdjectiveInflection
 import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
 import de.froehlichmedia.adaptkey.dictionary.RegularVerbInflection
+import de.froehlichmedia.adaptkey.suggestion.SoundAlikeLetters
 import de.froehlichmedia.adaptkey.suggestion.Umlaut
 
 /**
@@ -16,6 +17,8 @@ import de.froehlichmedia.adaptkey.suggestion.Umlaut
  * [LanguageRules]'s own KDoc and AdaptKey-History.md D-410 for the full background.
  */
 object GermanRules : LanguageRules {
+    
+    private val SOUND_ALIKE_LETTERS = SoundAlikeLetters("ck")
     
     override fun blocksAsSplitPrefix(candidate: String, frequency: Long): Boolean {
         return candidate in INSEPARABLE_PREFIXES && frequency <= PREFIX_COMMON_WORD_FREQUENCY_CEILING
@@ -60,6 +63,8 @@ object GermanRules : LanguageRules {
     override fun llmChoosesCorrection(): Boolean = true
     
     override fun correctsForeignNearMisses(): Boolean = true
+    
+    override fun soundAlikeLetters(): SoundAlikeLetters = SOUND_ALIKE_LETTERS
     
     override fun retiredConfusablesBlacklist(): Set<String> = setOf("due")
     

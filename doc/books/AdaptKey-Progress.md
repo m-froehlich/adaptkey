@@ -811,6 +811,9 @@ its note lives under Older Rounds). Never read this section in full - locate per
   Tests: `NumericFieldRoboTest` with real `EditText` fields. No plan, Spec L-07.
 - **D-721 [Singular Beside Plural] - DONE (1.6.64), closed by the user 2026-12-31:** `CasusEngine.Choice.keepsWord` keeps a typed noun's other
   number behind the right form, thresholds `MIN_NUMBER_LEAD` and `MIN_LEARNED_NUMBER_LEAD`. Full record in History §742.
+- **D-724 [Sound-Alike Letters] - DONE (1.6.67), confirmed on the phone 2027-01-01:** `SoundAlikeLetters`, booked through
+  `LanguageRules.soundAlikeLetters()`, lowers the cost in `DictionarySuggestionProvider.substitutionCost()`. Tests: `SoundAlikeLettersTest`,
+  `DictionarySuggestionProviderTest`, `SoundAlikeEvaluationTest` with the real dictionaries. Plan `sound-alike-letters.md`, History §745.
 - **D-723 [Word Pairs Keep Spelling] - DONE (1.6.66), confirmed on the phone 2027-01-01:** columns `spelling` and `rival` in both learned n-gram tables,
   rules in `NgramSpelling`, evidence from `AdaptKeyService.typedSpelling` and `recasedLastWord`, `Suggestion.isSpelled` keeps the capitals on screen.
   Tests: `NgramSpellingRoboTest`, `ForeignNameAndAcronymRoboTest`. No plan, full record in History §744.

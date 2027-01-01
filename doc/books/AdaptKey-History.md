@@ -37232,3 +37232,18 @@ sonst wären es drei Male gewesen. Nach Artikeln stehen Folgewörter nicht fest 
 Schreibweisen zur Wahl, die kleine zuerst.
 
 **Geprüft:** Regeln in beiden Speichern, Umbau einer alten Datenbank, Backup, und die Abläufe im echten Service.
+
+## §745 - D-724: Gleich klingende Buchstaben (1.6.67)
+
+**Anlass:** Der Nutzer war unsicher, ob man Fiskus mit c oder k schreibt. "Fiscus" ergab nur einen Chip weit hinten. Er schlug vor, c und k ohne das
+Mini-LLM als fast gleich zu behandeln.
+
+**Entscheidungen des Nutzers (2027-01-01):** Kein deutsches Feature, sondern eines, das jede Sprache bucht; zuerst Deutsch, Englisch, Niederländisch,
+Dänisch, Norwegisch und Schwedisch. V/W und V/F werden nicht gebucht, weil sie nach seiner Erfahrung keine solche Unsicherheit auslösen.
+
+**Regeln:** Der Tausch kostet so viel wie eine Nachbartaste und nicht nichts, bei Gleichstand gewinnt das häufigere Wort, bekannte Wörter bleiben stehen.
+Die Suchen, die echte Nachbartasten meinen (Chip der Zweitsprache, D-687), kennen den Tausch nicht.
+
+**Gemessen** mit den echten Wörterbüchern, still richtig korrigiert: c statt k im Deutschen 17 -> 90 %, im Englischen 17 -> 81 %, sonst 92 bis 97 %; k statt
+c 5 -> 51 % und 88 bis 94 %. Falsche Korrekturen wurden überall seltener. Dafür werden 0,4 bis 1,3 % der geprüften unbekannten Namen neu oder anders
+umgeschrieben, vorher waren es schon 6 bis 17 %. Am ehesten fällt das im Norwegischen auf ("Nick" -> "nikk", "Scott" -> "skott").

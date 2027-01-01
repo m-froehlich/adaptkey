@@ -1,6 +1,7 @@
 # AdaptKey — Plan: Sound-Alike Letters (D-724)
 
-**Status: OPEN. Designed on 2027-01-01, nothing implemented yet.**
+**Status: DONE. Implemented in 1.6.67 for all six languages of group A, confirmed on the phone on 2027-01-01. §9 records what was
+measured and where the implementation differs.**
 
 Origin: the user was unsure whether "Fiskus" is spelled with c or k, typed "Fiscus" and hoped for autocorrect. Only a chip
 far to the right appeared. Proposal: treat c and k as close letters without asking the mini-LLM, similar to umlauts.
@@ -142,7 +143,42 @@ On the phone: the examples above, and typing words with c and k at the start fee
 
 ## 8. Not part of this plan
 
-- **Other pairs.** f/v and d/t have far more real word pairs in German (Rad/Rat, seid/seit). Each pair needs its own measurement.
+- **v/w and v/f.** They sound alike in a similar way, but in the user's experience they do not cause this kind of uncertainty about
+  the spelling. Decided on 2027-01-01: they are not to be booked.
+- **c/q in English.** Noted for the record only, not a work item (user, 2027-01-01): the two can stand for the same sound in English as
+  well, but it is unknown how often English speakers really confuse them. Nothing has been measured.
+- **Other pairs.** d/t has far more real word pairs in German (Rad/Rat, seid/seit). Each pair needs its own measurement.
 - **Groups of letters** such as ph/f, ck/k or z/c ("Cirkus"). ck/k is a missing letter, not a swap.
 - **Completions while typing.** "consequen" does not yet offer "konsequent"; the correction starts once the word is nearly
   complete. A possible follow-up next to the prefix variants of D-328 and D-453.
+
+## 9. Result (2027-01-01)
+
+All of §7 is implemented, with German, English, Dutch, Danish, Norwegian and Swedish booked. Measured with the real
+`DictionarySuggestionProvider` and the real dictionaries, without context, mini-LLM and form layer; silent corrections, 700 words each:
+
+| Language | c typed for k: right | wrong | k typed for c: right | wrong | slips worse |
+|---|---|---|---|---|---|
+| German | 17 -> 90 % | 5.4 -> 1.1 % | 5 -> 51 % | 13.4 -> 4.4 % | 0 of 3,000 |
+| English | 17 -> 81 % | 24.4 -> 8.4 % | 25 -> 94 % | 5.5 -> 1.1 % | 0 of 3,000 |
+| Dutch | 34 -> 92 % | 10.8 -> 4.2 % | 23 -> 92 % | 2.2 -> 0.7 % | 0 of 3,000 |
+| Danish | 42 -> 97 % | 6.8 -> 1.5 % | 45 -> 94 % | 9.5 -> 2.7 % | 0 of 3,000 |
+| Norwegian | 47 -> 96 % | 8.4 -> 2.0 % | 38 -> 88 % | 15.7 -> 4.8 % | 0 of 3,000 |
+| Swedish | 34 -> 96 % | 7.2 -> 1.8 % | 37 -> 92 % | 8.2 -> 2.1 % | 1 of 3,000 |
+
+**Names.** Words with c or k tagged as a name in at least two other dictionaries, unknown to the language and not protected by English:
+
+| Language | names | rewritten before | newly or differently rewritten |
+|---|---|---|---|
+| German | 10,415 | 652 | 40 |
+| English | 11,184 | 863 | 81 |
+| Dutch | 3,961 | 276 | 19 |
+| Danish | 8,773 | 1,532 | 116 |
+| Norwegian | 7,249 | 915 | 92 |
+| Swedish | 5,767 | 602 | 52 |
+
+That is 0.4 to 1.3 %, small next to what autocorrect rewrites anyway, so the safeguard of §6 was not built. Common names are among
+them though: in Norwegian "Nick" -> "nikk", "Scott" -> "skott", "Marcus" -> "markus". The more lasting remedy is adding such names to the dictionaries.
+
+Differences from the plan: the evaluation stays as `SoundAlikeEvaluationTest` with 150 words per direction; the count of names and slips was
+a one-off. `cabel` keeps "Fabel" in `foreignNearMisses()`, as f is a real neighbour of c.

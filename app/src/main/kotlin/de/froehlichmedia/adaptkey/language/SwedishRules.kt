@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.language
 
 import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
+import de.froehlichmedia.adaptkey.suggestion.SoundAlikeLetters
 
 /**
  * D-450: the Swedish [LanguageRules] implementation - built via the Language Contribution Guide's own §8
@@ -19,6 +20,8 @@ import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
  * attempts.
  */
 object SwedishRules : LanguageRules {
+    
+    private val SOUND_ALIKE_LETTERS = SoundAlikeLetters("ck")
     
     override fun blocksAsSplitPrefix(candidate: String, frequency: Long): Boolean = false
     
@@ -49,4 +52,6 @@ object SwedishRules : LanguageRules {
     override fun decimalCommaGluesDigits(): Boolean = true
     
     override fun llmBrakeLead(): Float = 4f
+    
+    override fun soundAlikeLetters(): SoundAlikeLetters = SOUND_ALIKE_LETTERS
 }

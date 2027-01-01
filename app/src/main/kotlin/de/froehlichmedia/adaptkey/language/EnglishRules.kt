@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.language
 
 import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
+import de.froehlichmedia.adaptkey.suggestion.SoundAlikeLetters
 
 /**
  * D-number (this round): the English [LanguageRules] implementation - like
@@ -31,6 +32,8 @@ import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
  */
 object EnglishRules : LanguageRules {
     
+    private val SOUND_ALIKE_LETTERS = SoundAlikeLetters("ck")
+    
     override fun blocksAsSplitPrefix(candidate: String, frequency: Long): Boolean = false
     
     override fun blocksAsFeminineAgentException(rightHalf: String, leftHalf: String, leftIsNoun: Boolean): Boolean = false
@@ -56,6 +59,8 @@ object EnglishRules : LanguageRules {
     override fun llmBrakeLead(): Float = 4f
     
     override fun llmChoosesCorrection(): Boolean = true
+    
+    override fun soundAlikeLetters(): SoundAlikeLetters = SOUND_ALIKE_LETTERS
     
     /**
      * D-572: English's function words after which D-503's n-gram pinning is switched off entirely -

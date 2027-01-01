@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.language
 
 import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
+import de.froehlichmedia.adaptkey.suggestion.SoundAlikeLetters
 
 /**
  * D-447: the Dutch [LanguageRules] implementation - built via the Language Contribution Guide's own §8
@@ -18,6 +19,8 @@ import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
  * grammar is a separate, not-yet-started effort, not something this naive-fill round attempts.
  */
 object DutchRules : LanguageRules {
+    
+    private val SOUND_ALIKE_LETTERS = SoundAlikeLetters("ck")
     
     override fun blocksAsSplitPrefix(candidate: String, frequency: Long): Boolean = false
     
@@ -52,4 +55,6 @@ object DutchRules : LanguageRules {
     override fun decimalCommaGluesDigits(): Boolean = true
     
     override fun llmBrakeLead(): Float = 4f
+    
+    override fun soundAlikeLetters(): SoundAlikeLetters = SOUND_ALIKE_LETTERS
 }

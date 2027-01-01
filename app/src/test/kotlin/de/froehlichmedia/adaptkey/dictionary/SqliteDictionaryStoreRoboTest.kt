@@ -1317,4 +1317,17 @@ class SqliteDictionaryStoreRoboTest {
         store.close()
         fresh.close()
     }
+    
+    @Test
+    fun aRareWordIsFoundByAnInitialThatSoundsAlike() {
+        // D-724: 400 more frequent words with k would push "Kabel" out of a neighbour's bucket (300 seats).
+        val store = store("d724-initial.db")
+        for (i in 1..400) {
+            store.putWord(WordEntry("kq%03d".format(i), 900L, emptySet()))
+        }
+        store.putWord(WordEntry("Kabel", 588L, emptySet()))
+        
+        assertEquals("Kabel", DictionarySuggestionProvider(store, diacriticFolding = Umlaut).autocorrectFor("Cabel", null))
+        store.close()
+    }
 }

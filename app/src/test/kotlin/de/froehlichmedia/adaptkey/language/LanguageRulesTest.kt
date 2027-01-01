@@ -1126,4 +1126,10 @@ class LanguageRulesTest {
         )
         assertEquals(Language.entries.size - 14, with(4f).size)
     }
+    
+    @Test
+    fun `c and k sound alike only where both are common for the same sound`() {
+        val expected = setOf(Language.GERMAN, Language.ENGLISH, Language.DUTCH, Language.DANISH, Language.NORWEGIAN, Language.SWEDISH)
+        assertEquals(expected, Language.entries.filter { LanguageRulesRegistry.rulesFor(it).soundAlikeLetters().soundAlike('c', 'k') }.toSet())
+    }
 }

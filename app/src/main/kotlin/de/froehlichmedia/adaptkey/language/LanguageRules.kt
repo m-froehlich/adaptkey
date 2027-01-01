@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.language
 
 import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
+import de.froehlichmedia.adaptkey.suggestion.SoundAlikeLetters
 
 /**
  * D-410: the seam between language-agnostic core logic and the handful of genuinely language-specific
@@ -182,6 +183,14 @@ interface LanguageRules {
      * @return true where the word pairs have been reviewed
      */
     fun correctsForeignNearMisses(): Boolean = false
+    
+    /**
+     * D-724: the letters this language writes for the same sound. Swapping them in an unknown word counts as little as a
+     * neighbouring key.
+     *
+     * @return the pairs; only ones whose letters can really be mistaken for each other, not merely ones a dictionary could repair
+     */
+    fun soundAlikeLetters(): SoundAlikeLetters = SoundAlikeLetters.NONE
     
     /**
      * @return D-687: words that were on [bundledConfusablesBlacklist] in earlier versions and have to disappear from existing

@@ -14,6 +14,7 @@ import de.froehlichmedia.adaptkey.suggestion.ForeignNearMiss
 import de.froehlichmedia.adaptkey.suggestion.KeyboardProximity
 import de.froehlichmedia.adaptkey.suggestion.KeyboardProximityQwertz
 import de.froehlichmedia.adaptkey.suggestion.NoOpDiacriticFolding
+import de.froehlichmedia.adaptkey.suggestion.SoundAlikeLetters
 import de.froehlichmedia.adaptkey.suggestion.Suggestion
 import de.froehlichmedia.adaptkey.suggestion.SuggestionProvider
 import kotlin.math.pow
@@ -402,6 +403,12 @@ class DictionarySuggestionProvider(
         return compoundCandidate(word.lowercase(), null) != null
     }
     
+    // D-724: a known word is spelled as meant ("Sikh" is not "sich").
+    private fun soundAlikesFor(token: String): SoundAlikeLetters {
+        val letters = languageRules.soundAlikeLetters()
+        return if (letters.occursIn(token) && !isKnownWord(token)) letters else SoundAlikeLetters.NONE
+    }
+    
     /**
      * Close real-word neighbours of [token] for the suggestion bar (D-12): candidates within one edit of
      * the token once German umlauts / ß are folded on both sides, so a diacritic-less typing matches its
@@ -420,15 +427,20 @@ class DictionarySuggestionProvider(
      * 
      * @param token the lower-cased composing token
      * @param isCancelled polled once per candidate; true stops the scan early
+     * @param soundAlikes the letters whose swap counts like a neighbouring key (D-724)
      * @return the neighbouring known words in canonical case, each paired with its edit cost
      */
-    private fun fuzzyNeighbours(token: String, isCancelled: () -> Boolean): List<Pair<String, Int>> {
+    private fun fuzzyNeighbours(
+        token: String,
+        isCancelled: () -> Boolean,
+        soundAlikes: SoundAlikeLetters = soundAlikesFor(token)
+    ): List<Pair<String, Int>> {
         if (token.length < MIN_FUZZY_LENGTH) {
             return emptyList()
         }
         val folded = diacriticFolding.fold(token)
         val result = ArrayList<Pair<String, Int>>()
-        for (candidate in similarWords(token)) {
+        for (candidate in similarWords(token, soundAlikes)) {
             if (isCancelled()) {
                 break
             }
@@ -436,7 +448,7 @@ class DictionarySuggestionProvider(
             if (lower == token) {
                 continue
             }
-            val cost = correctionCost(folded, lower, MAX_CORRECTION_COST)
+            val cost = correctionCost(folded, lower, MAX_CORRECTION_COST, soundAlikes)
             // D-353: a candidate must still clear the chip-offer confidence floor - see this class's own
             // companion KDoc / CorrectionConfidence for why this is the same formula bestCorrection() uses
             // for its own (higher) auto-apply decision, just compared against the lower of the two
@@ -509,9 +521,10 @@ class DictionarySuggestionProvider(
         if (token.length < MIN_WIDE_FUZZY_LENGTH) {
             return emptyList()
         }
+        val soundAlikes = soundAlikesFor(token)
         val folded = diacriticFolding.fold(token)
         val result = ArrayList<Pair<String, Int>>()
-        for (candidate in similarWords(token)) {
+        for (candidate in similarWords(token, soundAlikes)) {
             if (isCancelled()) {
                 break
             }
@@ -519,7 +532,7 @@ class DictionarySuggestionProvider(
             if (lower == token) {
                 continue
             }
-            val cost = correctionCost(folded, lower, WIDE_CORRECTION_COST)
+            val cost = correctionCost(folded, lower, WIDE_CORRECTION_COST, soundAlikes)
             if (cost <= WIDE_CORRECTION_COST) {
                 result.add(candidate to cost)
             }
@@ -551,12 +564,19 @@ class DictionarySuggestionProvider(
      * The words that may be meant by [token]. The store finds them by their first letter; D-698 adds the one word whose first
      * two letters are swapped ("ide" for "die"), which it would miss.
      *
+     * D-724: a first letter that [soundAlikes] pairs with another one is also searched as that one ("cabel" for "Kabel"). These
+     * are searches of their own, as a store cuts off the rarer words of any initial but the token's own.
+     *
      * @param token the lower-cased token
+     * @param soundAlikes the letters that sound alike
      *
      * @return the words in their dictionary spelling, not yet checked for their distance
      */
-    private fun similarWords(token: String): List<String> {
-        val words = store.correctionCandidates(token, candidateFirstChars(token))
+    private fun similarWords(token: String, soundAlikes: SoundAlikeLetters = SoundAlikeLetters.NONE): List<String> {
+        var words = store.correctionCandidates(token, candidateFirstChars(token))
+        for (partner in token.firstOrNull()?.let(soundAlikes::partnersOf).orEmpty()) {
+            words = (words + store.correctionCandidates(partner + token.substring(1), setOf(partner))).distinct()
+        }
         if (token.length < 2 || token[0] == token[1]) {
             return words
         }
@@ -622,6 +642,14 @@ class DictionarySuggestionProvider(
     }
     
     
+    private fun substitutionCost(typed: Char, meant: Char, soundAlikes: SoundAlikeLetters): Int {
+        return when {
+            typed == meant -> 0
+            keyboardProximity.adjacent(typed, meant) || soundAlikes.soundAlike(typed, meant) -> ADJACENT_SUB_COST
+            else -> SUB_COST
+        }
+    }
+    
     /**
      * The proximity-aware weighted edit cost between the folded token and a candidate (D-28 / D-38): a
      * neighbouring-key substitution costs [ADJACENT_SUB_COST], any other substitution or an insert/delete
@@ -639,20 +667,20 @@ class DictionarySuggestionProvider(
      * @param foldedToken the umlaut-folded, lower-cased typed token
      * @param candidateLower the lower-cased candidate word
      * @param maxCost the same cost ceiling the caller will compare the result against
+     * @param soundAlikes the letters whose swap counts like a neighbouring key (D-724); none where only real neighbours may count
      * @return the total weighted edit cost, or a value guaranteed to exceed [maxCost] when the true cost does
      */
-    private fun correctionCost(foldedToken: String, candidateLower: String, maxCost: Int): Int {
+    private fun correctionCost(
+        foldedToken: String,
+        candidateLower: String,
+        maxCost: Int,
+        soundAlikes: SoundAlikeLetters = SoundAlikeLetters.NONE
+    ): Int {
         val foldedCandidate = diacriticFolding.fold(candidateLower)
         if (maxCost >= SWAP_COST && EditDistance.isSwap(foldedToken, foldedCandidate)) {
             return SWAP_COST
         }
-        return EditDistance.weightedDistance(foldedToken, foldedCandidate, INDEL_COST, maxCost) { x, y ->
-            when {
-                x == y -> 0
-                keyboardProximity.adjacent(x, y) -> ADJACENT_SUB_COST
-                else -> SUB_COST
-            }
-        }
+        return EditDistance.weightedDistance(foldedToken, foldedCandidate, INDEL_COST, maxCost) { x, y -> substitutionCost(x, y, soundAlikes) }
     }
     
     /**
@@ -676,19 +704,14 @@ class DictionarySuggestionProvider(
      * 
      * @param token the literally typed token, lower-cased, *not* diacritic-folded
      * @param candidateLower the candidate's own real spelling, lower-cased, *not* diacritic-folded
+     * @param soundAlikes the same letters as for [correctionCost], or a neighbouring key would win every tie with them (D-724)
      * @return the exact weighted edit distance between the two literal spellings
      */
-    private fun literalDistance(token: String, candidateLower: String): Int {
+    private fun literalDistance(token: String, candidateLower: String, soundAlikes: SoundAlikeLetters): Int {
         if (EditDistance.isSwap(token, candidateLower)) {
             return SWAP_COST
         }
-        return EditDistance.weightedDistance(token, candidateLower, INDEL_COST) { x, y ->
-            when {
-                x == y -> 0
-                keyboardProximity.adjacent(x, y) -> ADJACENT_SUB_COST
-                else -> SUB_COST
-            }
-        }
+        return EditDistance.weightedDistance(token, candidateLower, INDEL_COST) { x, y -> substitutionCost(x, y, soundAlikes) }
     }
     
     /**
@@ -1163,7 +1186,8 @@ class DictionarySuggestionProvider(
         // scan's winner is the lowest-cost candidate, so a known token never needs the wider budget.
         val tokenIsKnown = isKnownWord(token)
         val scanCost = if (tokenIsKnown) minOf(maxCost, ADJACENT_SUB_COST) else maxCost
-        val ranked = similarWords(token)
+        val soundAlikes = if (tokenIsKnown) SoundAlikeLetters.NONE else languageRules.soundAlikeLetters()
+        val ranked = similarWords(token, soundAlikes)
             .asSequence()
             .takeWhile { !isCancelled() }
             .filter { it.lowercase() != token }
@@ -1172,7 +1196,7 @@ class DictionarySuggestionProvider(
             // flagged fields (rare); the ordinary field's scan is untouched.
             .filter { !bundledOnly || store.isBundledWord(it) }
             .mapNotNull { candidate ->
-                val cost = correctionCost(folded, candidate.lowercase(), scanCost)
+                val cost = correctionCost(folded, candidate.lowercase(), scanCost, soundAlikes)
                 // D-220: the cost check runs before frequencyOf() is ever called, not after - the token's
                 // own first-character bucket is uncapped (D-209), so a common initial letter (e.g. H/G) can
                 // hold hundreds of candidates most of which the cheap, pure-CPU cost check alone already
@@ -1190,7 +1214,7 @@ class DictionarySuggestionProvider(
                 // D-356: only ever consulted as a tie-break (see compareBy below) - computed here, once per
                 // already cost-filtered candidate, rather than inside the comparator itself, which would
                 // otherwise re-run this DP on every pairwise comparison minWithOrNull makes.
-                val literalCost = literalDistance(token, candidate.lowercase())
+                val literalCost = literalDistance(token, candidate.lowercase(), soundAlikes)
                 CandidateCost(candidate, cost, literalCost, score(candidate, frequency, previousWord))
             }
             .sortedWith(compareBy({ it.cost }, { it.literalCost }, { -it.score }))
@@ -1342,7 +1366,7 @@ class DictionarySuggestionProvider(
     }
     
     override fun neighbouringKeyWords(input: String, bundledOnly: Boolean, isCancelled: () -> Boolean): List<Suggestion> {
-        return fuzzyNeighbours(languageRules.lowercase(input), isCancelled)
+        return fuzzyNeighbours(languageRules.lowercase(input), isCancelled, SoundAlikeLetters.NONE)
             .filter { (word, cost) -> cost <= ADJACENT_SUB_COST && !store.isBlacklisted(word) && (!bundledOnly || store.isBundledWord(word)) }
             .map { (word, cost) -> Suggestion(word, scoreWithCost(word, store.frequencyOf(word), null, null, cost, bundledOnly)) }
             .sortedByDescending { it.score }

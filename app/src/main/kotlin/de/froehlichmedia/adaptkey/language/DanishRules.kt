@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.language
 
 import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
+import de.froehlichmedia.adaptkey.suggestion.SoundAlikeLetters
 
 /**
  * D-450: the Danish [LanguageRules] implementation - built via the Language Contribution Guide's own §8
@@ -14,6 +15,8 @@ import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
  * inflection grammar with no Danish equivalent implemented yet.
  */
 object DanishRules : LanguageRules {
+    
+    private val SOUND_ALIKE_LETTERS = SoundAlikeLetters("ck")
     
     override fun blocksAsSplitPrefix(candidate: String, frequency: Long): Boolean = false
     
@@ -41,4 +44,6 @@ object DanishRules : LanguageRules {
     override fun decimalCommaGluesDigits(): Boolean = true
     
     override fun llmBrakeLead(): Float = 2f
+    
+    override fun soundAlikeLetters(): SoundAlikeLetters = SOUND_ALIKE_LETTERS
 }

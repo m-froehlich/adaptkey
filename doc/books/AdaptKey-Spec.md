@@ -4930,6 +4930,11 @@ That is every language but German and the six with many cases below; in ten othe
 - **Swapped letters** (D-698, without the mini-LLM): two neighbouring letters that changed places count as one slip with the cost of a
   missing letter, in autocorrect and in the bar ("nahc" gives "nach"), also at the start of a word ("ide" gives "die"). A slip to a
   neighbouring key still counts as closer, and a known word is never corrected this way.
+- **Letters that sound alike** (D-724, `LanguageRules.soundAlikeLetters`, without the mini-LLM): writing c for k or k for c in an unknown
+  word counts as little as a neighbouring key, in autocorrect and in the bar, also at the start of a word: "Fiscus" gives "Fiskus",
+  "Cabel" gives "Kabel". Against a neighbouring key the more frequent word wins ("Cragen" gives "Fragen"), and the mini-LLM may choose
+  the other one. A known word is never corrected this way, and the protection of foreign words (D-687) is not loosened by it. Each
+  language books its own pairs: c/k in German, English, Dutch, Danish, Norwegian and Swedish.
 - **Other languages** (D-697): glide typing and the brake need no word forms, but the model knows the languages differently well. Each
   language has its own measured limits (`LanguageRules.llmGlideLead`, `llmBrakeLead`); null switches the task off. Glide typing: German,
   English, Greek, French, Italian, Portuguese, Spanish, Romanian, Indonesian. The brake: all languages except Estonian, Uzbek, Tagalog,

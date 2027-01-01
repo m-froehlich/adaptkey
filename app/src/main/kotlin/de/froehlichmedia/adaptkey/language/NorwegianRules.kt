@@ -4,6 +4,7 @@
 package de.froehlichmedia.adaptkey.language
 
 import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
+import de.froehlichmedia.adaptkey.suggestion.SoundAlikeLetters
 
 /**
  * D-450: the Norwegian Bokmål [LanguageRules] implementation - built via the Language Contribution Guide's
@@ -16,6 +17,8 @@ import de.froehlichmedia.adaptkey.dictionary.CompoundSplit
  * German-specific compounding/inflection grammar with no Norwegian equivalent implemented yet.
  */
 object NorwegianRules : LanguageRules {
+    
+    private val SOUND_ALIKE_LETTERS = SoundAlikeLetters("ck")
     
     override fun blocksAsSplitPrefix(candidate: String, frequency: Long): Boolean = false
     
@@ -43,4 +46,6 @@ object NorwegianRules : LanguageRules {
     override fun decimalCommaGluesDigits(): Boolean = true
     
     override fun llmBrakeLead(): Float = 4f
+    
+    override fun soundAlikeLetters(): SoundAlikeLetters = SOUND_ALIKE_LETTERS
 }

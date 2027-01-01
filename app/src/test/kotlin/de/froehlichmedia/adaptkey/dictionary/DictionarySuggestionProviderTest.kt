@@ -3,8 +3,11 @@
 
 package de.froehlichmedia.adaptkey.dictionary
 
+import de.froehlichmedia.adaptkey.language.GermanRules
+import de.froehlichmedia.adaptkey.language.LanguageRules
 import de.froehlichmedia.adaptkey.language.NoOpLanguageRules
 import de.froehlichmedia.adaptkey.suggestion.Correction
+import de.froehlichmedia.adaptkey.suggestion.SoundAlikeLetters
 import de.froehlichmedia.adaptkey.suggestion.Umlaut
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -1834,5 +1837,68 @@ class DictionarySuggestionProviderTest {
         assertEquals("ETF", localProvider.nextWordSuggestions("die", null).single().word)
         assertEquals("etf", localProvider.nextWordSuggestions("die", null, bundledOnly = true).single().word)
         assertEquals("etf", localProvider.resolveSurfaceForNextWord("die", "etf", bundledOnly = true))
+    }
+    
+    private fun putFiscusWords(target: InMemoryDictionaryStore) {
+        target.putWord(WordEntry("Fiskus", 42L, setOf(PartOfSpeech.NOUN)))
+        target.putWord(WordEntry("Fischs", 7L, setOf(PartOfSpeech.NOUN)))
+        target.putWord(WordEntry("Kabel", 588L, setOf(PartOfSpeech.NOUN)))
+        target.putWord(WordEntry("Fabel", 390L, setOf(PartOfSpeech.NOUN)))
+        target.putWord(WordEntry("Campus", 434L, setOf(PartOfSpeech.NOUN)))
+        target.putWord(WordEntry("direkt", 4_772L))
+    }
+    
+    @Test
+    fun `D-724 c and k count like neighbouring keys, also at the start of a word`() {
+        putFiscusWords(store)
+        
+        assertEquals(Correction("Fiskus", true), provider.bestCorrectionFor("Fiscus", null))
+        assertEquals("Kabel", provider.autocorrectFor("Cabel", null))
+        assertEquals("Campus", provider.autocorrectFor("Kampus", null))
+        assertEquals("direkt", provider.autocorrectFor("direct", null))
+        assertEquals("Fiskus", provider.suggestionsFor("fiscus", null).first().word)
+    }
+    
+    @Test
+    fun `D-724 a language without such letters corrects as before`() {
+        putFiscusWords(store)
+        val rules = object : LanguageRules by GermanRules {
+            override fun soundAlikeLetters(): SoundAlikeLetters = SoundAlikeLetters.NONE
+        }
+        val without = DictionarySuggestionProvider(store, languageRules = rules, diacriticFolding = Umlaut)
+        
+        assertNull(without.autocorrectFor("Fiscus", null))
+        assertEquals("Fabel", without.autocorrectFor("Cabel", null))
+    }
+    
+    @Test
+    fun `D-724 a swap costs as much as a neighbouring key, so the more frequent word wins`() {
+        store.putWord(WordEntry("Front", 710L, setOf(PartOfSpeech.NOUN)))
+        store.putWord(WordEntry("krönt", 13L))
+        store.putWord(WordEntry("Fragen", 4_863L, setOf(PartOfSpeech.NOUN)))
+        store.putWord(WordEntry("Kragen", 178L, setOf(PartOfSpeech.NOUN)))
+        
+        assertEquals("Front", provider.autocorrectFor("cront", null))
+        assertEquals(Correction("Fragen", true, listOf("Kragen")), provider.bestCorrectionFor("cragen", null))
+    }
+    
+    @Test
+    fun `D-724 a known word is never replaced by one that sounds alike`() {
+        store.putWord(WordEntry("Sikh", 13L, setOf(PartOfSpeech.NOUN)))
+        store.putWord(WordEntry("sich", 159_213L))
+        store.putWord(WordEntry("Karl", 900_000L, setOf(PartOfSpeech.PROPER_NOUN)))
+        store.learn("Carl", null)
+        
+        assertNull(provider.autocorrectFor("Sikh", null))
+        assertNull(provider.autocorrectFor("Carl", null))
+    }
+    
+    @Test
+    fun `D-724 the searches for neighbouring keys ignore letters that sound alike`() {
+        putFiscusWords(store)
+        
+        assertEquals(listOf("Fischs"), provider.neighbouringKeyWords("fiscus").map { it.word })
+        assertEquals(emptyList<String>(), provider.foreignNearMisses("direct").map { it.word })
+        assertEquals(listOf("Fabel"), provider.foreignNearMisses("cabel").map { it.word })
     }
 }

@@ -881,6 +881,8 @@ Conventions:
 
 | D-723 | Word Pairs Keep Spelling | learned bigrams and trigrams store how the user writes their last word, so a word that is usually lower case is offered with its capital inside a name ("Trade Republic", "die Grünen") | ← User proposal 2027-01-01 |
 
-| D-724 | Sound-Alike Letters | swapping two letters that sound alike costs as little as a neighbouring key, so "Fiscus" becomes "Fiskus"; each language books its own pairs, German starts with c/k | ← Plan `sound-alike-letters.md`, user proposal 2027-01-01 |
+| D-724 | Sound-Alike Letters | swapping two letters that sound alike costs as little as a neighbouring key, so "Fiscus" becomes "Fiskus"; each language books its own pairs, so far c/k in German, English, Dutch, Danish, Norwegian and Swedish | ← Plan `sound-alike-letters.md`, user proposal 2027-01-01 |
 
-**Next free number: D-725.** (Highest assigned: D-724.)
+| D-725 | Mini-LLM Promotion | users who set AdaptKey up before the mini-LLM became useful learn about it once: a card in "Try it out" and a tip in the suggestion bar that leads there | ← Plan `llm-promotion.md`, user request 2027-01-01 |
+
+**Next free number: D-726.** (Highest assigned: D-725.)
