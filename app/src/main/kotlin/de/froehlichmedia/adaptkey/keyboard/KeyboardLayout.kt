@@ -255,6 +255,17 @@ object KeyboardLayout {
     val BASE_LEFT_CORNERS = mapOf('d' to "°", 'n' to "(", 'm' to ")", 'f' to "ƒ", 'c' to "+")
     
     /**
+     * D-727: the square and angle brackets in the popups of `n` and `m`, nearest to the round bracket first. They belong to
+     * the left corner, so they stay whatever letter a language pack puts on the key.
+     */
+    private val LEFT_CORNER_EXTRAS = mapOf("(" to listOf("[", "<"), ")" to listOf("]", ">"))
+    
+    /** D-727: opening brackets extend a popup to the left, closing ones to the right. */
+    private val BRACKET_SIDES = mapOf(
+        "[" to PopupSide.LEFT, "<" to PopupSide.LEFT, "]" to PopupSide.RIGHT, ">" to PopupSide.RIGHT
+    )
+    
+    /**
      * D-522: the `^` carried as the left corner of the caret slot - the top-row key sitting under the
      * digit row's 6 (the reform's remaining geometry-stable letter slot after D-605 retired the +
      * slot: `z` QWERTZ, `y` QWERTY, `y` AZERTY). Redundant to the number row's 6-right-corner `^` (C-09's
@@ -581,11 +592,13 @@ object KeyboardLayout {
         }
         val extras = variants?.takeIf { it.size >= 2 }?.drop(1)
             ?: BASE_HINT_EXTRAS[c]?.takeIf { it.first == hint }?.second
+        val cornerExtras = LEFT_CORNER_EXTRAS[leftCorner].orEmpty()
         // The pre-reform data contract (Key's own KDoc): a size of two or more triggers the popup,
         // otherwise the single default corner glyph applies immediately on long-press - so a lone hint
         // (or a lone left corner, which the default-corner rule covers) stays OUT of the alternatives
         // list and only a genuine multi-cell popup carries explicit data.
         val alternatives = when {
+            hint == null && leftCorner != null && cornerExtras.isNotEmpty() -> listOf(leftCorner) + cornerExtras
             hint == null || (leftCorner == null && extras == null) -> emptyList()
             leftCorner != null -> buildList {
                 add(leftCorner)
@@ -594,6 +607,7 @@ object KeyboardLayout {
                 // produce the same glyph twice in one row - extras never repeat a corner, and a hint
                 // equal to the left corner collapses into it.
                 extras?.filter { it != leftCorner }?.let { addAll(it) }
+                addAll(cornerExtras)
                 if (hint != leftCorner) {
                     add(hint)
                 }
@@ -610,6 +624,7 @@ object KeyboardLayout {
             hint = hint,
             leftHint = leftCorner,
             alternatives = alternatives,
+            extraSides = if (cornerExtras.isEmpty()) emptyMap() else BRACKET_SIDES,
             weight = weight
         )
     }
@@ -658,7 +673,8 @@ object KeyboardLayout {
      * digit's superscript and specials in the middle, the right corner (pre-selected) last.
      *
      * Right-only digits (`4`/`8`/`9`) keep exactly the pre-reform popup shape `[corner, superscript]`
-     * (D-105), with the right corner pre-selected by the ordinary index-0 fallback.
+     * (D-105), with the right corner pre-selected by the ordinary index-0 fallback. D-727: `9` has `<` and `[` ahead of its corner,
+     * `0` has `]` and `>` behind its superscript.
      *
      * D-382/D-417 kept: `2`'s apostrophe sits ahead of the superscript, its subscript `₂` last
      * (`" ' ² ₂ @`). D-498 kept: `7` still carries the backslash, now with the middle `÷` inserted
@@ -677,9 +693,22 @@ object KeyboardLayout {
         val extras = when (c) {
             '2' -> listOf("'", superscript, "₂")
             '7' -> listOf("÷", "\\", superscript)
+            '0' -> listOf(superscript, "]", ">")
             else -> listOf(superscript)
         }
-        val alternatives = if (left != null) listOf(left) + extras + right else listOf(right) + extras
-        return Key(label = c.toString(), code = KeyCode.CHAR, char = c, hint = right, leftHint = left, alternatives = alternatives)
+        val alternatives = when {
+            left != null -> listOf(left) + extras + right
+            c == '9' -> listOf("<", "[", right) + extras
+            else -> listOf(right) + extras
+        }
+        return Key(
+            label = c.toString(),
+            code = KeyCode.CHAR,
+            char = c,
+            hint = right,
+            leftHint = left,
+            alternatives = alternatives,
+            extraSides = if (c == '0') BRACKET_SIDES else emptyMap()
+        )
     }
 }

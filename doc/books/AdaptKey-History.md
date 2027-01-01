@@ -37295,3 +37295,17 @@ inzwischen Gelerntes verloren. In Kauf genommen: Zwei Geräte mit je 10 Verwendu
 nicht zu erkennen.
 
 **Geprüft:** Wörter, Wortpaare, Dreierfolgen und Benutzernamen/E-Mail-Adressen, jeweils mit höherem und niedrigerem Wert, und ein doppelter Import.
+
+## §749 - D-727: Eckige und spitze Klammern in den Popups (1.6.72)
+
+**Anlass:** Dem Nutzer fiel auf, dass `< [ ] >` auf der Hauptseite fehlen; erreichbar waren sie nur über den Long-Press der runden Klammern auf der
+Symbolseite. Sein Vorschlag: in die Popups von 9, 0, n und m, wo die runden Klammern schon liegen, aber nicht als Ecksymbol.
+
+**Entscheidungen des Nutzers (2027-01-01):** Die bisherigen Popups bleiben, wie sie sind, die neuen Zeichen hängen außen dran: `< [ ( ⁹`, `> ] ⁰ = )`,
+`< [ ( ñ` und `) ] >`. Der erste Entwurf folgte der vorhandenen Verteilung rechts/links und hätte bei n das `<` auf die andere Seite gelegt und die
+Hochzahlen von der Klammer weggerückt. Auf m erscheint kein Dreieck, damit die runde Klammer dort gut erkennbar bleibt. `{ }` bleiben auf der Symbolseite.
+
+**Gefunden:** Bei 411 dp, einer üblichen Handybreite, hätte sich die Reihe von m wegen eines Bruchteils eines dp umgedreht, weil die Randregel die
+Tastenkante prüfte statt die vorausgewählte Zelle.
+
+**Geprüft:** Reihenfolge und Vorauswahl aller vier Popups in der echten View bei 360 und 411 dp, polnische Belegung auf n, Platz auf der rechten Seite. Vom Nutzer am selben Tag auf dem Handy bestätigt.

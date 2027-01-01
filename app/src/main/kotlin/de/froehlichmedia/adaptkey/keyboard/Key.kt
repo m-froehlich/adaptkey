@@ -37,6 +37,9 @@ enum class KeyCode {
     TEXT
 }
 
+/** D-727: the side of the corner pair a popup cell is placed on. */
+enum class PopupSide { LEFT, RIGHT }
+
 /**
  * A single immutable key description.
  *
@@ -60,6 +63,8 @@ enum class KeyCode {
  *           corner-less - the key's own symbol) is deliberately not among the cells, so a straight
  *           long-press release commits it, while a slide commits whichever cell the finger
  *           reached. Only the special-characters page's currency key sets this.
+ * @property extraSides D-727: the popup cells of a dual-corner key that keep to one side of the corner pair instead of
+ *           alternating; they move to the other side only where theirs has no room
  * @property specialStyling D-527: whether the key wears the special function-key styling (the muted
  *           background every non-[KeyCode.CHAR] key gets - Shift, ABC, the calculator's sin/deg, the
  *           URL/email keys). The special-characters page's currency key is a §53 [KeyCode.TEXT] key
@@ -76,6 +81,7 @@ data class Key(
     val leftHint: String? = null,
     val alternatives: List<String> = emptyList(),
     val alternatingPopup: Boolean = false,
+    val extraSides: Map<String, PopupSide> = emptyMap(),
     val specialStyling: Boolean = true,
     val weight: Float = 1f,
     val idSuffix: String = ""

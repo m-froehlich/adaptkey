@@ -235,7 +235,8 @@ object HorizontalLongPressPopup {
      * D-510 (plan §2.11.3/4): the drift-gated clamp decision for a right-edge overflow, replacing D-282's
      * unconditional reversal. Centring is answered with [PopupRowStrategy.CENTRED] while it fits;
      * [PopupRowStrategy.DRIFT_CLAMPED] shifts the row left by exactly the missing pixels when that keeps
-     * the pre-selected cell's centre within the pressed key's own horizontal bounds (a leftward shift can
+     * the pre-selected cell's centre within the pressed key's own horizontal bounds, or at least the key's centre on
+     * that cell (D-727) (a leftward shift can
      * only carry that cell toward the key's interior, so only the key's left edge can be violated); and
      * only [PopupRowStrategy.REVERSED] - D-282's own purpose, kept as the last resort - when even the
      * drift would push it past the key's left edge (the p key's shape). A single-cell row is never
@@ -264,7 +265,9 @@ object HorizontalLongPressPopup {
             return PopupRowStrategy.CENTRED
         }
         val overflow = ideal - maxLeft
-        return if (cellWidths.size == 1 || keyCenterX - overflow >= keyLeft) {
+        // D-727: also while the finger is still on the pre-selected cell, which is wider than a key on most phones.
+        val staysOnCell = overflow <= cellWidths[index] / 2f
+        return if (cellWidths.size == 1 || staysOnCell || keyCenterX - overflow >= keyLeft) {
             // A single-cell row is never reversed (there is nothing to reorder); it keeps the plain clamp
             // it always had, which is exactly the position the drift produces.
             PopupRowStrategy.DRIFT_CLAMPED
@@ -361,6 +364,7 @@ object HorizontalLongPressPopup {
      * @param cellWidths the matching per-cell widths
      * @param minLeft the smallest allowed row-left (usually a small edge gap)
      * @param maxRight the largest allowed row-right (view width - the same edge gap)
+     * @param extraSides D-727: the extras that keep to one side, see [Key.extraSides]; they do not count for the alternation
      * @throws IllegalArgumentException when [alternatives] has fewer than two cells or the widths do not match
      */
     fun cornerRowPlacement(
@@ -368,7 +372,8 @@ object HorizontalLongPressPopup {
         alternatives: List<String>,
         cellWidths: List<Float>,
         minLeft: Float,
-        maxRight: Float
+        maxRight: Float,
+        extraSides: Map<String, PopupSide> = emptyMap()
     ): CornerRow {
         require(alternatives.size >= 2) { "a corner row carries both corners" }
         require(cellWidths.size == alternatives.size) { "every cell needs its own width" }
@@ -387,7 +392,9 @@ object HorizontalLongPressPopup {
         for (index in 1 until alternatives.lastIndex) {
             val extra = alternatives[index]
             val width = cellWidths[index]
-            val wantRight = (nextRight && !rightExhausted) || leftExhausted
+            val side = extraSides[extra]
+            val prefersRight = if (side != null) side == PopupSide.RIGHT else nextRight
+            val wantRight = (prefersRight && !rightExhausted) || leftExhausted
             val placedRight = if (wantRight) {
                 if (rightExtent + width <= maxRight) {
                     rights.addLast(extra)
@@ -422,7 +429,9 @@ object HorizontalLongPressPopup {
                     rightExtent += width
                 }
             }
-            nextRight = !nextRight
+            if (side == null) {
+                nextRight = !nextRight
+            }
         }
         val display = lefts.toList() + listOf(alternatives.first(), alternatives.last()) + rights.toList()
         val widths = leftWidths.toList() + listOf(cellWidths.first(), cellWidths.last()) + rightWidths.toList()

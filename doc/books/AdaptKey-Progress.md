@@ -811,6 +811,8 @@ its note lives under Older Rounds). Never read this section in full - locate per
   Tests: `NumericFieldRoboTest` with real `EditText` fields. No plan, Spec L-07.
 - **D-721 [Singular Beside Plural] - DONE (1.6.64), closed by the user 2026-12-31:** `CasusEngine.Choice.keepsWord` keeps a typed noun's other
   number behind the right form, thresholds `MIN_NUMBER_LEAD` and `MIN_LEARNED_NUMBER_LEAD`. Full record in History §742.
+- **D-727 [Brackets in Popups] - DONE (1.6.72), confirmed on the phone and closed by the user 2027-01-01:** data in `KeyboardLayout` (`LEFT_CORNER_EXTRAS`, `numberKey`), sides through
+  `Key.extraSides`, no triangle on `m` through `KeyCornerHints.showsMoreTriangle`. Tests: `BracketPopupRoboTest`. Full record in History §749.
 - **D-726 [Import Keeps Higher Count] - DONE (1.6.71), not yet tried on the phone:** `SqliteDictionaryStore.restoreLearned*` and
   `CredentialStore.restoreAll` keep the higher count instead of adding. Full record in History §748.
 - **D-677 [Text Snippets] - DONE (1.6.70), confirmed on the phone and closed by the user 2027-01-01:** package `snippet`: `Snippet` holds the rules, `SnippetStore` a file of its own;

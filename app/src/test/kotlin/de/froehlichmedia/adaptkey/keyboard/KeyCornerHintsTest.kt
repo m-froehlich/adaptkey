@@ -27,4 +27,15 @@ class KeyCornerHintsTest {
     fun `the combined symbol key never shows a corner`() {
         assertFalse(KeyCornerHints.visible(KeyCode.SYMBOL, showAltHints = true))
     }
+    
+    @Test
+    fun `D-727 a letter with a left corner shows no triangle beside it`() {
+        fun key(char: Char, leftHint: String?) =
+            Key(label = char.toString(), code = KeyCode.CHAR, char = char, leftHint = leftHint, alternatives = listOf("a", "b"))
+        
+        assertFalse(KeyCornerHints.showsMoreTriangle(key('m', ")")))
+        assertTrue(KeyCornerHints.showsMoreTriangle(key('/', "?")))
+        assertTrue(KeyCornerHints.showsMoreTriangle(key(',', null)))
+        assertFalse(KeyCornerHints.showsMoreTriangle(key(',', null).copy(alternatives = emptyList())))
+    }
 }

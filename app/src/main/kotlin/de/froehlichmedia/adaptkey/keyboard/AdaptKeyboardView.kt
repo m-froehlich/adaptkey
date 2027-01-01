@@ -1887,7 +1887,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
                     // misleading for this key - no popup ever appears. SIGN_FLIP_GLYPH ("±", the plus/minus
                     // ligature the user asked for) reads directly as "flips the sign" instead.
                     canvas.drawText(SIGN_FLIP_GLYPH, rect.right - dp6Px, rect.top + dp14Px, hintPaint)
-                } else if (key.alternatives.size >= 2) {
+                } else if (KeyCornerHints.showsMoreTriangle(key)) {
                     // D-98: a key with no corner glyph but a multi-alternative popup (D-01) - comma,
                     // period, the calculator page's ×/÷/=/currency keys, etc. - still gets a corner
                     // indicator instead of no visual cue at all, Gboard/AOSP-style.
@@ -3229,7 +3229,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
         // The pre-selection always stays the right-corner cell (the release default).
         if (HorizontalLongPressPopup.isDualCornerStraddle(key, alternatives)) {
             popupRowTop = rect.top - gapPx - popupCellHeightPx
-            val placement = HorizontalLongPressPopup.cornerRowPlacement(rect.centerX(), alternatives, cellWidthsRaw, gapPx, width - gapPx)
+            val placement = HorizontalLongPressPopup.cornerRowPlacement(rect.centerX(), alternatives, cellWidthsRaw, gapPx, width - gapPx, key.extraSides)
             popupRowLeft = placement.rowLeft
             popupAlternatives = placement.alternatives
             popupCellWidths = placement.cellWidths
@@ -3300,6 +3300,8 @@ class AdaptKeyboardView @JvmOverloads constructor(
      * locale-specific ccTLD suggestion (the one entry that is neither `.com` nor `.org`) at this key's own
      * historical, pre-URL-mode centre position, so it is pre-selected here the same way - falling back to
      * index 0 only when no such locale-specific entry exists at all (e.g. `en_US`).
+     *
+     * D-727: before that fallback comes the key's own corner glyph, as the 9 key has the square and angle bracket ahead of its `(`.
      */
     private fun preSelectedIndexFor(key: Key, alternatives: List<String>): Int {
         val self = key.char?.toString() ?: key.label
@@ -3316,7 +3318,7 @@ class AdaptKeyboardView @JvmOverloads constructor(
                 return ccTldIndex
             }
         }
-        return 0
+        return alternatives.indexOf(key.defaultCornerHint).coerceAtLeast(0)
     }
     
     private fun updatePopupSelection(pointerX: Float) {

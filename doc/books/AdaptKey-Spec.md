@@ -519,6 +519,18 @@ non-Latin layouts (Greek, Cyrillic, Azerbaijani) receive no letters-page reform 
 untouched, as is az's own pack data. A language-letter rot-guard pins the drop for every overlay
 pack (`merged f == *`), mirroring the D-513 §7.5 retirement pins.
 
+**D-727 addendum - brackets in the popups (user proposal, 2027-01-01).** The square and angle brackets join the popups that
+already hold the round ones, always on the outside, so the cells known before keep their places and a straight release
+types what it did before (bold): `9` shows `< [` **`(`** `⁹`, `0` shows `> ] ⁰ =` **`)`**, `n` shows `< [ (` **`ñ`**, `m` shows
+**`)`** `] >`. They are in no corner, and `m` shows no triangle either, so its `)` stays easy to read. Three rules carry this:
+- `Key.extraSides` keeps a popup cell on one side of the corner pair instead of the D-526 alternation: `[ <` left, `] >` right.
+  Where that side has no room, the cell goes to the other one, as on the `0` key at the right screen edge.
+- A popup that contains the key's own corner glyph pre-selects it, wherever it stands in the row (`9`).
+- A row that overflows at the right edge keeps its order as long as the key's centre is still on the pre-selected cell. On
+  screens narrower than about 400 dp `m` therefore turns around to `> ]` **`)`**.
+On `n` and `m` the brackets belong to the left corner and stay whatever letter a language pack puts there (Polish: `< [ ( ń ñ`).
+The Azerbaijani letters have no such corners; Greek, Cyrillic and Azerbaijani get the brackets on `9` and `0` only.
+
 Operationally this is a compiled-in universal BASE (the reformed German map, right corners + the per-key
 left corners as code) plus every pack's `hints.tsv` as a DELTA, merged by UNION - not the pre-reform
 whole-map replace: a delta entry's first variant becomes the right corner with the remaining variants as

@@ -20,4 +20,16 @@ object KeyCornerHints {
         // The combined `?123` key never shows a corner - it already reads "?123".
         return showAltHints && keyCode != KeyCode.SYMBOL
     }
+    
+    /**
+     * Whether a key without a right corner glyph shows the "◢" triangle there. A letter with a left corner does not (D-727): its
+     * corner already announces the long press.
+     *
+     * @param key the key
+     *
+     * @return true if the triangle is drawn
+     */
+    fun showsMoreTriangle(key: Key): Boolean {
+        return key.alternatives.size >= 2 && (key.leftHint == null || key.char?.isLetter() != true)
+    }
 }
