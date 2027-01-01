@@ -1,6 +1,7 @@
 package de.froehlichmedia.adaptkey.theme
 
 import de.froehlichmedia.adaptkey.keyboard.KeyCode
+import kotlin.math.abs
 
 /** The user-selectable keyboard skin (pref `d644_keyboard_skin`). */
 enum class KeyboardSkin(val key: String) {
@@ -113,6 +114,13 @@ data class Skin(
     /** Whether the keyboard surface is light (dark system-bar controls belong on top of it). */
     val isLight: Boolean
         get() = luminance(keyboardBackground) > 0.5f
+
+    /**
+     * D-729: the colour of a sign without colours of its own on a button that is on. That button is light in some dark skins as well, where
+     * the colour of the button at rest is easier to read than the one of its text.
+     */
+    val extraRowActiveText: Int
+        get() = listOf(extraRowButtonText, extraRowButton).maxBy { abs(luminance(it) - luminance(extraRowButtonActive)) }
 
     /**
      * The key's style role. [lettersSurface] limits [punctuationAsModifier] to the letters page, so the

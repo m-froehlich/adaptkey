@@ -104,6 +104,8 @@ object FeatureCatalog {
             Entry(R.string.d89_f55_title, R.string.d89_f55_desc),
             Entry(R.string.d89_f11_title, R.string.d89_f11_desc),
             Entry(R.string.d89_f26_title, R.string.d89_f26_desc),
+            // D-729: behind the extra row that holds its button. 48 entries became 49.
+            Entry(R.string.d89_f56_title, R.string.d89_f56_desc),
             Entry(R.string.d89_f21_title, R.string.d89_f21_desc),
         )),
         Section(R.string.d89_cat_05_title, listOf(

@@ -1,6 +1,6 @@
 # AdaptKey — Plan: Code Mode and the Mode Button (D-729)
 
-**Status: OPEN — agreed with the user on 2027-01-01, not started. Nothing has been built.**
+**Status: DONE — agreed with the user on 2027-01-01, built in 1.6.74 and confirmed on the phone the same day. Against section 4, the mode can outlast the change to another field on a web page; the user wants it that way.**
 
 Theme: **D-729 (Code Mode)**. Origin: GitHub issue 41 (<https://github.com/m-froehlich/adaptkey/issues/41>), which asks for a
 "coding / terminal mode", and the user's own frequent need to put a piece of code into ordinary text.

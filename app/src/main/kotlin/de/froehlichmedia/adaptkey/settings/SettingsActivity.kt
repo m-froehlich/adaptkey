@@ -62,6 +62,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout
 import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.clipboard.ClipboardHistoryStore
+import de.froehlichmedia.adaptkey.codemode.CodeModeAppStore
 import de.froehlichmedia.adaptkey.keyboard.ExtraRowView
 import de.froehlichmedia.adaptkey.language.ActiveLanguageStore
 import de.froehlichmedia.adaptkey.language.ForeignWordLevel
@@ -480,6 +481,7 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
         companion object {
             const val ARG_SCREEN = "screen"
             const val ARG_PREFERENCE_KEY = "preference_key"
+            private const val KEY_FORGET_CODE_MODE_APPS = "d729_forget_code_mode_apps"
             private const val STATE_PENDING_CONTACTS_TOGGLE = "pending_contacts_toggle"
             
             /** The [LabeledSeekBarPreference]s: key to (labels array, values array); also indexed by the settings search. */
@@ -1171,6 +1173,8 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
             // onCreatePreferences() alone would only ever show whatever was current the moment the screen
             // was first built.
             updateCalibrationSummary()
+            // D-729: an app may have been remembered or forgotten on the keyboard meanwhile.
+            showCodeModeApps()
             // D-433-followup: identical reasoning for Tier3ModelPreference's own status-aware setup button -
             // the install state only ever changes via the separate Tier3ModelActivity, so returning from it
             // must re-bind this row's view to pick up a fresh Tier3ModelStorage.isModelInstalled() read.
@@ -1379,6 +1383,19 @@ class SettingsActivity : SettingsScreenActivity(), PreferenceFragmentCompat.OnPr
                     // The keyboard does it as well, but it need not be running.
                     ClipboardHistoryStore.deleteFile(requireContext())
                 }
+                true
+            }
+        }
+        
+        /** D-729: forgets all apps that start in code mode, and shows how many there are. */
+        private fun showCodeModeApps() {
+            val preference = findPreference<Preference>(KEY_FORGET_CODE_MODE_APPS) ?: return
+            val apps = CodeModeAppStore.of(requireContext())
+            preference.summary = getString(R.string.d729_forget_summary, apps.size)
+            preference.isEnabled = apps.size > 0
+            preference.setOnPreferenceClickListener {
+                apps.clear()
+                showCodeModeApps()
                 true
             }
         }

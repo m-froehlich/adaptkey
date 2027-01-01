@@ -3082,7 +3082,7 @@ still winning.
 A focused field is incognito-effective when the app marks it private (`IME_FLAG_NO_PERSONALIZED_LEARNING`,
 read from `imeOptions` - deliberately NOT merged with `TYPE_TEXT_FLAG_NO_SUGGESTIONS`: the platform doc says
 an IME with a distinct personalized-learning concept keeps the two apart, and AdaptKey has that concept) or
-the user activates the extra row's incognito toggle (R-01; the manual session persists across field changes
+the user switches incognito on in the menu of the extra row's mode button (R-01; the manual session persists across field changes
 until tapped off, while a tap on a flag-pressed field only sets a per-field override that dies at the next
 field change). In an incognito-effective field nothing is learned - word/bigram/trigram writes, pending
 counts, credential capture, blacklist writes, and the D-646 casing migration behind a double-shift flip whose
@@ -3309,14 +3309,17 @@ An upward swipe anywhere on the keyboard reveals a row above the suggestion bar 
 swipe closes the row first, and a second one (with the row already closed) dismisses the keyboard (G-03). Activating a button does not
 close the row.
 
-**Buttons (D-713).** From the left: the emoji panel (no setting gates it - opening the panel is described under L-03), incognito, and
-proofreading where the text can be proofread (D-673), and the clipboard history while there is one (V-05, D-676). From the right: the three-dot menu, the mini-LLM and glide typing. Where the row is too
+**Buttons (D-713, D-729).** Functions are on the left, what switches a mode is on the right. From the left: the emoji panel (no setting
+gates it - opening the panel is described under L-03), proofreading where the text can be proofread (D-673), and the clipboard history
+while there is one (V-05, D-676). From the right: the three-dot menu, the mode button, the mini-LLM and glide typing. Where the row is too
 narrow for all buttons, the gaps shrink.
 
-- **Incognito (D-669)** is control and indicator of the incognito mode (§12, P-07): pressed whenever the mode is effective, whatever its
-  origin (the platform flag auto-presses it and auto-opens the row), with the row pinned open while effective (the swipe-down close steps
-  out of its way; except in the app's own try-it-out field, §57) and the deactivation tap closing it after a short visible beat so the
-  un-pressed button registers.
+- **Mode button (D-729)** opens a menu like that of the three dots, with a check mark at what is on: incognito (§12, P-07), code mode, and
+  code mode for this app (§62). It shows 🎭 while nothing is on; otherwise it looks pressed and shows 🕵️ for incognito, also together with
+  the code mode, `</>` for the code mode, or `</>` with a small lock if the app is remembered. A screen reader hears the active modes.
+- **Incognito (D-669)** shows on the mode button whenever it is effective, whatever its origin (the platform flag also opens the row). The
+  row is pinned open meanwhile, as the button's menu is the only off-switch (the swipe-down close steps out of its way; except in the
+  app's own try-it-out field, §57). Switching it off closes the row after a short visible beat, so that the change on the button registers.
 - **LLM (D-694)** switches the mini-LLM (C-06); without an installed model a tap opens the model screen.
 - **Glide typing (D-532)** flips the persisted `d516_glide_typing` setting, its icon the same wavy dash the settings switch shows (G-09).
 - **Three-dot menu (D-713)**, for what is rarely needed. It opens downwards over the keys and moves up where the keyboard is too low for
@@ -3332,8 +3335,9 @@ narrow for all buttons, the gaps shrink.
   the whole bar, including the key.
 - **Web address (globe):** in every URL field, pressed while the URL keyboard is on (§11, U-01). It stays after switching to the ordinary
   keyboard; the suggestions then have less room by its width.
+- **Code mode (`</>`, D-729):** only while that mode is on (§62); a tap switches it off for the field.
 
-Both are hidden while the emoji search or the cursor control uses the bar. The extra row no longer opens by itself in login and URL
+All are hidden while the emoji search or the cursor control uses the bar. The extra row no longer opens by itself in login and URL
 fields. The clear-clipboard button also sits in the suggestion bar (§16, V-03), as does the manual Reclaim chip (D-414, §5, S-10).
 
 **D-472: the emoji-panel button doubles as its own return button.** While the emoji panel is showing, the
@@ -3600,7 +3604,7 @@ offered" flag would silently suppress that one-time offer on a device that has n
 
 Stored and transmitted as plain, unencrypted JSON, by explicit user decision: a saved username/email alone is
 not considered sensitive enough to warrant it, and password values are never stored by this app in the first
-place regardless of this setting (P-02). Copied texts can be passwords, so the clipboard history (V-05) is never part of the file.
+place regardless of this setting (P-02). Copied texts can be passwords, so the clipboard history (V-05) is never part of the file, and neither are the apps remembered for the code mode (§62).
 
 ---
 
@@ -5270,6 +5274,36 @@ languages, are never cleaned up, and travel with a backup (§21).
 - **Not available** in password, login and web address fields, while an email address is typed, and in incognito fields, where the shortcut is an
   ordinary word.
 - The first tap brings a tip that explains how to take it back.
+
+---
+
+## 62. Code Mode (D-729) [Code Mode]
+
+A mode in which the text stays exactly as it is typed, for terminals, commands and code. It is switched on by hand in the menu of the extra
+row's mode button (§14, R-01), as no app says reliably that its field takes code (`TYPE_TEXT_FLAG_NO_SUGGESTIONS` is set by Google Keep as well,
+D-303). There are two forms:
+
+- **Code mode:** for the current field only, e.g. to put a piece of code into ordinary text. It ends with the field. An app that restarts
+  the same field, such as a messenger after sending, does not end it. On a web page it can outlast the change to another field of the page
+  (seen on the phone): a start that the app reports as a restart counts as the same field. The user wants it that way.
+- **Code mode for this app:** remembered until it is switched off. Every ordinary field of the app then starts with it. "Code mode" or the
+  `</>` button in the suggestion bar switches it off in the current field only; the app stays remembered.
+
+**Off while it is on:** autocorrection and every other repair of the text, automatic capitals (including one that comes back after a
+capital was deleted), suggestions of any kind and the mini-LLM, automatic spaces, the full stop from a double space, learning of words,
+word pairs and rejected words, glide typing, taking up a word the caret moves into, and proofreading. **Unchanged:** the keys and their
+long-press popups, a Shift tapped by hand, the clipboard, the cursor control, and the learning of touch zones, which records fingers and not
+text.
+
+- **Switching in the middle of a word** leaves the word as it stands, in both directions. After switching off, the word before the caret is
+  not taken up again, so a space behind it does not correct it. Otherwise code is ordinary text again: editing inside it can trigger a
+  correction, and proofreading reads it.
+- **Password, login and web address fields** keep their own behaviour; the two menu lines are left out there. In AdaptKey's own fields the
+  line for the app is left out.
+- **The remembered apps** are package names only, in one file in `noBackupFilesDir`: neither Android's own backup nor the export (§21)
+  contains them. "Personal data" > "Code mode" shows their number and forgets them all. There is no list with names, which would need package
+  visibility. In a browser the app is remembered as a whole, not the single website.
+- The first time the mode is switched on, a tip explains the way out.
 
 ---
 

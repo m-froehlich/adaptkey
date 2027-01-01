@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Foreslår det manglende mellemrum i sammenskrevne ord</string>
     <string name="d89_f25_desc">To ord skrevet uden mellemrum tilbydes tilbage adskilt, som et almindeligt tryk i forslagslinjen.</string>
     <string name="d89_f26_title">Stryg opad for ekstrarækken</string>
-    <string name="d89_f26_desc">Et stryg opad på tastaturet viser en række ekstra handlinger — emojipanelet, korrekturlæsning, inkognitotilstand, knapper til glide-indtastning og mini-LLM samt en menu med tre prikker med indstillingerne, visningen af dine berøringszoner og loginforslag. Med talrækken slået fra henter det samme stryg også cifrene tilbage.</string>
+    <string name="d89_f26_desc">Et stryg opad på tastaturet viser en række ekstra handlinger — emojipanelet, korrekturlæsning, en knap til inkognito- og kodetilstand, knapper til glide-indtastning og mini-LLM samt en menu med tre prikker med indstillingerne, visningen af dine berøringszoner og loginforslag. Med talrækken slået fra henter det samme stryg også cifrene tilbage.</string>
     <string name="d89_f27_title">Sikkerhedskopiér og gendan indstillinger</string>
     <string name="d89_f27_desc">Eksportér dine indstillinger, gemte brugernavne/e-mailadresser og alt, hvad tastaturet har lært, til én enkelt fil, og importér den igen på en anden enhed — adgangskoder er aldrig med, da de aldrig gemmes.</string>
     <string name="d89_f28_title">Installér flere sprog</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Tastatur til webadresser</string>
     <string name="d713_back_to_keyboard">Tilbage til tastaturet</string>
     <string name="d89_f50_title">Incognito-felter lærer ingenting</string>
-    <string name="d89_f50_desc">I et felt, som en app markerer som privat - eller et du selv markerer med inkognito-kontakten i ekstra-rækken - læres der ikke nyt, og intet personligt vises: forslag kommer udelukkende fra de indbyggede ordbøger, din skriveprofil og de lærte taster fungerer som sædvanlig (kun deres indlæring sættes på pause), mens ordbogskorrekturer og den offline mini-AI fortsætter med at virke. Intet personligt går ind, intet personligt kommer ud.</string>
+    <string name="d89_f50_desc">I et felt, som en app markerer som privat - eller et du selv markerer med knappen 🎭 i ekstra-rækken - læres der ikke nyt, og intet personligt vises: forslag kommer udelukkende fra de indbyggede ordbøger, din skriveprofil og de lærte taster fungerer som sædvanlig (kun deres indlæring sættes på pause), mens ordbogskorrekturer og den offline mini-AI fortsætter med at virke. Intet personligt går ind, intet personligt kommer ud.</string>
     <string name="d89_f51_title">Korrekturlæsning, helt offline</string>
     <string name="d89_f51_desc">Ét tryk på 📝 i ekstra-rækken, og mini-AI\'en kontrollerer hele teksten i feltet, sætning for sætning: tastefejl, forvekslede ord, forkerte ordformer, store og små bogstaver og forskudte mellemrum. Hver rettelse ses først i teksten og kan anvendes eller afvises, eller du kan selv skrive ordet. Mini-AI\'en vælger kun mellem givne varianter og finder aldrig på tekst, og teksten forlader aldrig enheden. Det kræver modellen, som importeres én gang.</string>
     <string name="d_diag_incognito_logging_title">Optag incognito-felter</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ Forkortelsen er blevet til din tekst. Tryk hurtigt to gange på Tilbage for at fortryde.</string>
     <string name="d89_f55_title">Tekststykker</string>
     <string name="d89_f55_desc">Gem længere tekster under en forkortelse, f.eks. “adr” for din adresse. Så snart du skriver forkortelsen, vises teksten i forslagslinjen; den indsættes først, når du trykker på den.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Tilstande</string>
+    <string name="d729_code_mode">Kodetilstand</string>
+    <string name="d729_code_mode_app">Kodetilstand for denne app</string>
+    <string name="d729_tip">✨ Kodetilstand skriver præcis det, du trykker på. &lt;/&gt; til venstre slår den fra.</string>
+    <string name="d729_forget">Glem alle apps</string>
+    <string name="d729_forget_summary">Apps, der altid starter i kodetilstand: %1$d. Listen bliver på denne enhed og er ikke med i nogen sikkerhedskopi.</string>
+    <string name="d89_f56_title">Kodetilstand</string>
+    <string name="d89_f56_desc">Til terminaler, kommandoer og kode: alt bliver præcis, som du skriver det, uden rettelser, automatiske store bogstaver, automatiske mellemrum eller forslag, og der læres intet. Knappen 🎭 i ekstra-rækken slår den til, kun for det aktuelle felt eller permanent for en app.</string>
 </resources>
 

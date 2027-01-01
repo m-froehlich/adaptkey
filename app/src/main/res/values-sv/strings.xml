@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Föreslår det saknade mellanslaget i ihopskrivna ord</string>
     <string name="d89_f25_desc">Två ord som skrivits utan mellanslag erbjuds tillbaka isär, som ett vanligt tryck i förslagsfältet.</string>
     <string name="d89_f26_title">Svep uppåt för extraraden</string>
-    <string name="d89_f26_desc">Ett svep uppåt på tangentbordet visar en rad med extra åtgärder — emojipanelen, korrekturläsning, inkognitoläge, knappar för glide-typing och mini-LLM samt en meny med tre punkter med inställningarna, vyn över dina beröringszoner och inloggningsförslag. Med sifferraden avstängd hämtar samma svep också siffrorna tillbaka.</string>
+    <string name="d89_f26_desc">Ett svep uppåt på tangentbordet visar en rad med extra åtgärder — emojipanelen, korrekturläsning, en knapp för inkognito- och kodläge, knappar för glide-typing och mini-LLM samt en meny med tre punkter med inställningarna, vyn över dina beröringszoner och inloggningsförslag. Med sifferraden avstängd hämtar samma svep också siffrorna tillbaka.</string>
     <string name="d89_f27_title">Säkerhetskopiera och återställ inställningar</string>
     <string name="d89_f27_desc">Exportera dina inställningar, sparade användarnamn/e-postadresser och allt tangentbordet lärt sig till en enda fil och importera den igen på en annan enhet — lösenord ingår aldrig, eftersom de aldrig sparas.</string>
     <string name="d89_f28_title">Installera ytterligare språk</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Tangentbord för webbadresser</string>
     <string name="d713_back_to_keyboard">Tillbaka till tangentbordet</string>
     <string name="d89_f50_title">Inkognito-fält lär ingenting</string>
-    <string name="d89_f50_desc">I ett fält som en app markerar som privat - eller ett du själv markerar med inkognito-brytaren i extra-raden - lärs ingenting nytt och ingenting personligt visas: förslag kommer enbart från de inbyggda ordbockerna, din skrivprofil och lärda zoner fungerar som vanligt (endast deras inlärning pausas), medan ordbokskorrigeringar och offline-mini-AI fortsätter att fungera. Ingenting personligt går in, ingenting personligt kommer ut.</string>
+    <string name="d89_f50_desc">I ett fält som en app markerar som privat - eller ett du själv markerar med knappen 🎭 i extra-raden - lärs ingenting nytt och ingenting personligt visas: förslag kommer enbart från de inbyggda ordbockerna, din skrivprofil och lärda zoner fungerar som vanligt (endast deras inlärning pausas), medan ordbokskorrigeringar och offline-mini-AI fortsätter att fungera. Ingenting personligt går in, ingenting personligt kommer ut.</string>
     <string name="d89_f51_title">Korrekturläsning, helt offline</string>
     <string name="d89_f51_desc">Ett tryck på 📝 i extra-raden, och mini-AI:n kontrollerar hela texten i fältet, mening för mening: skrivfel, förväxlade ord, felaktiga ordformer, stora och små bokstäver och förskjutna mellanslag. Varje rättelse syns först i texten och kan användas eller avvisas, eller så skriver du ordet själv. Mini-AI:n väljer bara mellan givna varianter och hittar aldrig på text, och texten lämnar aldrig enheten. Den behöver modellen, som importeras en gång.</string>
     <string name="d_diag_incognito_logging_title">Spela in inkognito-fält</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ Förkortningen har blivit din text. Tryck snabbt två gånger på Backsteg för att ångra.</string>
     <string name="d89_f55_title">Textsnuttar</string>
     <string name="d89_f55_desc">Spara längre texter under en förkortning, till exempel ”adr” för din adress. Så snart du skriver förkortningen visas texten i förslagsraden; den infogas först när du trycker på den.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Lägen</string>
+    <string name="d729_code_mode">Kodläge</string>
+    <string name="d729_code_mode_app">Kodläge för den här appen</string>
+    <string name="d729_tip">✨ Kodläget skriver exakt det du trycker på. &lt;/&gt; till vänster stänger av det.</string>
+    <string name="d729_forget">Glöm alla appar</string>
+    <string name="d729_forget_summary">Appar som alltid startar i kodläge: %1$d. Listan stannar på den här enheten och finns inte i någon säkerhetskopia.</string>
+    <string name="d89_f56_title">Kodläge</string>
+    <string name="d89_f56_desc">För terminaler, kommandon och kod: allt blir exakt som du skriver det, utan rättningar, automatiska versaler, automatiska mellanslag eller förslag, och inget lärs in. Knappen 🎭 i extra-raden slår på det, bara för det aktuella fältet eller permanent för en app.</string>
 </resources>
 

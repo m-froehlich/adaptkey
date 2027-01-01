@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Sugere o espaço que falta em palavras coladas</string>
     <string name="d89_f25_desc">Duas palavras digitadas sem espaço entre elas são oferecidas separadas, como um toque normal na barra de sugestões.</string>
     <string name="d89_f26_title">Deslizar para cima para a fileira extra</string>
-    <string name="d89_f26_desc">Um deslize para cima no teclado revela uma fileira de ações extras — o painel de emojis, a revisão de texto, o modo incógnito, botões para a escrita por gestos e o mini-LLM, e um menu de três pontos com as configurações, a visão das suas zonas de toque e as sugestões de login. Com a fileira de números desativada, o mesmo deslize traz também os dígitos de volta.</string>
+    <string name="d89_f26_desc">Um deslize para cima no teclado revela uma fileira de ações extras — o painel de emojis, a revisão de texto, um botão para os modos incógnito e código, botões para a escrita por gestos e o mini-LLM, e um menu de três pontos com as configurações, a visão das suas zonas de toque e as sugestões de login. Com a fileira de números desativada, o mesmo deslize traz também os dígitos de volta.</string>
     <string name="d89_f27_title">Backup e restauração das configurações</string>
     <string name="d89_f27_desc">Exporte suas configurações, os nomes de usuário/e-mails salvos e tudo o que o teclado aprendeu para um único arquivo, e importe-o de novo em outro dispositivo — as senhas nunca são incluídas, já que nunca são armazenadas.</string>
     <string name="d89_f28_title">Instalar idiomas adicionais</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Teclado para endereços da web</string>
     <string name="d713_back_to_keyboard">Voltar ao teclado</string>
     <string name="d89_f50_title">Campos incógnito não aprendem nada</string>
-    <string name="d89_f50_desc">Num campo que uma app marca como privado - ou num que você marca com o interruptor de incógnito da linha extra - nada de novo é aprendido e nada pessoal é mostrado: as sugestões vêm apenas dos dicionários incluídos, o seu perfil de escrita e as zonas aprendidas continuam a funcionar como sempre (só a aprendizagem fica em pausa), enquanto as correções do dicionário e a mini-IA offline continuam a funcionar. Nada pessoal entra, nada pessoal sai.</string>
+    <string name="d89_f50_desc">Num campo que uma app marca como privado - ou num que você marca com o botão 🎭 da fileira extra - nada de novo é aprendido e nada pessoal é mostrado: as sugestões vêm apenas dos dicionários incluídos, o seu perfil de escrita e as zonas aprendidas continuam a funcionar como sempre (só a aprendizagem fica em pausa), enquanto as correções do dicionário e a mini-IA offline continuam a funcionar. Nada pessoal entra, nada pessoal sai.</string>
     <string name="d89_f51_title">Revisão de texto, totalmente off-line</string>
     <string name="d89_f51_desc">Um toque em 📝 na linha extra e a mini-IA verifica todo o texto do campo, frase por frase: erros de digitação, palavras trocadas, formas erradas, maiúsculas e minúsculas e espaços fora do lugar. Cada correção aparece primeiro no texto e pode ser aplicada, rejeitada ou a palavra pode ser digitada manualmente. A mini-IA só escolhe entre variantes dadas e nunca inventa texto, e o texto nunca sai do dispositivo. Ela precisa do modelo, importado uma única vez.</string>
     <string name="d_diag_incognito_logging_title">Gravar campos incógnito</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ A abreviatura transformou-se no seu texto. Prima Backspace duas vezes rápido para anular.</string>
     <string name="d89_f55_title">Trechos de texto</string>
     <string name="d89_f55_desc">Guarde textos longos com uma abreviatura, como “adr” para a sua morada. Assim que a escrever, o texto aparece na barra de sugestões; só é inserido quando lhe tocar.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Modos</string>
+    <string name="d729_code_mode">Modo código</string>
+    <string name="d729_code_mode_app">Modo código para este app</string>
+    <string name="d729_tip">✨ O modo código escreve exatamente o que você toca. &lt;/&gt; à esquerda o desativa.</string>
+    <string name="d729_forget">Esquecer todos os apps</string>
+    <string name="d729_forget_summary">Apps que sempre começam no modo código: %1$d. A lista fica neste dispositivo e não está em nenhum backup.</string>
+    <string name="d89_f56_title">Modo código</string>
+    <string name="d89_f56_desc">Para terminais, comandos e código: tudo fica exatamente como você digita, sem correções, maiúsculas automáticas, espaços automáticos ou sugestões, e nada é aprendido. O botão 🎭 na fileira extra o ativa, só para o campo atual ou de forma permanente para um app.</string>
 </resources>
 

@@ -18,7 +18,8 @@ import de.froehlichmedia.adaptkey.R
 import de.froehlichmedia.adaptkey.theme.Skin
 
 /**
- * D-713: the menu behind the extra row's three dots, for functions that are needed too rarely for a button of their own.
+ * D-713: the menu behind the extra row's three dots, for functions that are needed too rarely for a button of their own. D-729: the
+ * mode button opens its modes in it as well.
  *
  * It is a layer over the whole keyboard in the keyboard's own window: a popup window that takes the focus could take it from the app,
  * and a tap beside one that does not would type a letter. Here a tap beside the menu only closes it.
@@ -30,12 +31,12 @@ class ExtraRowMenuView(context: Context) : FrameLayout(context) {
     /**
      * One line of the menu.
      *
-     * @property glyph the sign in front of the label
+     * @property glyph the sign in front of the label, which may be drawn by a span
      * @property label the text
      * @property checked whether the function is on, or null if it is not a switch
      * @property onClick what the tap does; the menu is closed before
      */
-    class Item(val glyph: String, val label: String, val checked: Boolean?, val onClick: () -> Unit)
+    class Item(val glyph: CharSequence, val label: String, val checked: Boolean?, val onClick: () -> Unit)
     
     init {
         visibility = View.GONE
@@ -53,7 +54,7 @@ class ExtraRowMenuView(context: Context) : FrameLayout(context) {
     }
     
     private fun itemView(item: Item, skin: Skin): View {
-        fun text(value: String) = TextView(context).apply {
+        fun text(value: CharSequence) = TextView(context).apply {
             text = value
             gravity = Gravity.CENTER_VERTICAL
             setTextColor(skin.keyText)
@@ -88,7 +89,7 @@ class ExtraRowMenuView(context: Context) : FrameLayout(context) {
         return line
     }
     
-    private fun cardOf(items: List<Item>, skin: Skin): LinearLayout {
+    private fun cardOf(items: List<Item>, skin: Skin, title: String): LinearLayout {
         val card = LinearLayout(context)
         card.orientation = LinearLayout.VERTICAL
         card.isClickable = true
@@ -99,7 +100,7 @@ class ExtraRowMenuView(context: Context) : FrameLayout(context) {
             cornerRadius = dp(8).toFloat()
         }
         card.elevation = dp(6).toFloat()
-        ViewCompat.setAccessibilityPaneTitle(card, context.getString(R.string.d713_menu))
+        ViewCompat.setAccessibilityPaneTitle(card, title)
         for (item in items) {
             card.addView(itemView(item, skin), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(ITEM_HEIGHT_DP)))
         }
@@ -110,13 +111,14 @@ class ExtraRowMenuView(context: Context) : FrameLayout(context) {
      * Opens the menu at the right end of the button's row, or moves it up where the keyboard is too low for it.
      *
      * @param items the lines from top to bottom
-     * @param anchorBottom the lower edge of the three-dot button's row, in this view's coordinates
+     * @param anchorBottom the lower edge of the button's row, in this view's coordinates
      * @param anchorRight the right end of that row
      * @param skin the colours
+     * @param title what a screen reader calls the menu
      */
-    fun show(items: List<Item>, anchorBottom: Int, anchorRight: Int, skin: Skin) {
+    fun show(items: List<Item>, anchorBottom: Int, anchorRight: Int, skin: Skin, title: String = context.getString(R.string.d713_menu)) {
         removeAllViews()
-        val card = cardOf(items, skin)
+        val card = cardOf(items, skin, title)
         val margin = dp(MARGIN_DP)
         val params = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END)
         // Not this view's own size: hidden views are not laid out, so it is 0 before the menu opens for the first time.

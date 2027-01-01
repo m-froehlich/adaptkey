@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Bitişik yazılmış sözcüklerdeki eksik boşluğu önerir</string>
     <string name="d89_f25_desc">Aralarında boşluk olmadan yazılmış iki sözcük, normal bir öneri çubuğu dokunuşu olarak yeniden ayrı sunulur.</string>
     <string name="d89_f26_title">Ek satır için yukarı kaydırma</string>
-    <string name="d89_f26_desc">Klavyede yukarı kaydırmak bir ek eylemler satırı açar — emoji paneli, metin denetimi, gizli mod, kaydırarak yazma ve mini-LLM düğmeleri ile ayarları, dokunma bölgelerinin görünümünü ve giriş bilgisi önerilerini içeren üç nokta menüsü. Sayı satırı kapalıyken aynı kaydırma rakamları da geri getirir.</string>
+    <string name="d89_f26_desc">Klavyede yukarı kaydırmak bir ek eylemler satırı açar — emoji paneli, metin denetimi, gizli mod ve kod modu düğmesi, kaydırarak yazma ve mini-LLM düğmeleri ile ayarları, dokunma bölgelerinin görünümünü ve giriş bilgisi önerilerini içeren üç nokta menüsü. Sayı satırı kapalıyken aynı kaydırma rakamları da geri getirir.</string>
     <string name="d89_f27_title">Ayarları yedekleme ve geri yükleme</string>
     <string name="d89_f27_desc">Ayarlarını, kayıtlı kullanıcı adlarını/e-postalarını ve klavyenin öğrendiği her şeyi tek bir dosyaya aktar ve başka bir cihazda yeniden içe aktar — parolalar asla dahil edilmez, çünkü hiçbir zaman saklanmaz.</string>
     <string name="d89_f28_title">Ek diller yükleme</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Web adresleri için klavye</string>
     <string name="d713_back_to_keyboard">Klavyeye dön</string>
     <string name="d89_f50_title">Gizli alanlar hiçbir şey öğrenmez</string>
-    <string name="d89_f50_desc">Bir uygulamanın özel olarak işaretlediği bir alanda - veya ekstra satırdaki gizli anahtarıyla kendinizin işaretlediği bir alanda - yeni bir şey öğrenilmez ve kişisel hiçbir şey gösterilmez: öneriler yalnızca yerleşik sözlüklerden gelir, yazma profiliniz ve öğrenilmiş bölgeleriniz her zamanki gibi çalışır (yalnızca öğrenmeleri duraklatılır), sözlük düzeltmeleri ve çevrimdışı mini-YZ çalışmaya devam eder. Kişisel hiçbir şey girmez, kişisel hiçbir şey çıkmaz.</string>
+    <string name="d89_f50_desc">Bir uygulamanın özel olarak işaretlediği bir alanda - veya ekstra satırdaki 🎭 düğmesiyle kendinizin işaretlediği bir alanda - yeni bir şey öğrenilmez ve kişisel hiçbir şey gösterilmez: öneriler yalnızca yerleşik sözlüklerden gelir, yazma profiliniz ve öğrenilmiş bölgeleriniz her zamanki gibi çalışır (yalnızca öğrenmeleri duraklatılır), sözlük düzeltmeleri ve çevrimdışı mini-YZ çalışmaya devam eder. Kişisel hiçbir şey girmez, kişisel hiçbir şey çıkmaz.</string>
     <string name="d89_f51_title">Metin düzeltme, tamamen çevrimdışı</string>
     <string name="d89_f51_desc">Ekstra satırdaki 📝 düğmesine bir dokunuşla mini-YZ alandaki tüm metni cümle cümle denetler: yazım hataları, karıştırılan sözcükler, yanlış sözcük biçimleri, büyük ve küçük harfler, kaymış boşluklar. Her düzeltme önce metinde görünür; uygulanabilir, reddedilebilir ya da sözcük elle yazılabilir. Mini-YZ yalnızca verilen seçenekler arasından seçer, asla metin uydurmaz ve metin cihazdan asla çıkmaz. Bir kez içe aktarılan model gerekir.</string>
     <string name="d_diag_incognito_logging_title">Gizli alanları kaydet</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ Kısaltma, metninize dönüştü. Geri almak için Geri Sil tuşuna hızlıca iki kez basın.</string>
     <string name="d89_f55_title">Metin parçaları</string>
     <string name="d89_f55_desc">Uzun metinleri bir kısaltmayla kaydedin, örneğin adresiniz için “adr”. Kısaltmayı yazar yazmaz metin öneri çubuğunda görünür; yalnızca dokunduğunuzda eklenir.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Modlar</string>
+    <string name="d729_code_mode">Kod modu</string>
+    <string name="d729_code_mode_app">Bu uygulama için kod modu</string>
+    <string name="d729_tip">✨ Kod modu tam olarak dokunduğunuzu yazar. Soldaki &lt;/&gt; modu kapatır.</string>
+    <string name="d729_forget">Tüm uygulamaları unut</string>
+    <string name="d729_forget_summary">Her zaman kod modunda başlayan uygulamalar: %1$d. Liste bu cihazda kalır ve hiçbir yedekte yer almaz.</string>
+    <string name="d89_f56_title">Kod modu</string>
+    <string name="d89_f56_desc">Terminaller, komutlar ve kod için: her şey tam yazdığınız gibi kalır; düzeltme, otomatik büyük harf, otomatik boşluk veya öneri yoktur ve hiçbir şey öğrenilmez. Ekstra satırdaki 🎭 düğmesi modu yalnızca geçerli alan için veya bir uygulama için kalıcı olarak açar.</string>
 </resources>
 

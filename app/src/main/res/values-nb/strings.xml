@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Foreslår det manglende mellomrommet i sammenskrevne ord</string>
     <string name="d89_f25_desc">To ord skrevet uten mellomrom tilbys tilbake fra hverandre, som et vanlig trykk i forslagslinjen.</string>
     <string name="d89_f26_title">Sveip opp for ekstraraden</string>
-    <string name="d89_f26_desc">Et sveip opp på tastaturet viser en rad med ekstra handlinger — emojipanelet, korrekturlesing, inkognitomodus, knapper for glide-tasting og mini-LLM samt en meny med tre prikker med innstillingene, visningen av berøringssonene dine og påloggingsforslag. Med tallraden avslått henter det samme sveipet også sifrene tilbake.</string>
+    <string name="d89_f26_desc">Et sveip opp på tastaturet viser en rad med ekstra handlinger — emojipanelet, korrekturlesing, en knapp for inkognito- og kodemodus, knapper for glide-tasting og mini-LLM samt en meny med tre prikker med innstillingene, visningen av berøringssonene dine og påloggingsforslag. Med tallraden avslått henter det samme sveipet også sifrene tilbake.</string>
     <string name="d89_f27_title">Sikkerhetskopier og gjenopprett innstillinger</string>
     <string name="d89_f27_desc">Eksporter innstillingene, lagrede brukernavn/e-postadresser og alt tastaturet har lært til én enkelt fil, og importer den igjen på en annen enhet — passord er aldri med, siden de aldri lagres.</string>
     <string name="d89_f28_title">Installer flere språk</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Tastatur for nettadresser</string>
     <string name="d713_back_to_keyboard">Tilbake til tastaturet</string>
     <string name="d89_f50_title">Inkognito-felt lærer ingenting</string>
-    <string name="d89_f50_desc">I et felt en app merker som privat - eller et du selv merker med inkognito-bryteren i ekstra-raden - læres ingenting nytt, og ingenting personlig vises: forslag kommer utelukkende fra de innebygde ordbøkene, skriveprofilen din og lærte soner fungerer som vanlig (bare læringen settes på pause), mens ordbokskorreksjoner og offline mini-AI fortsatt virker. Ingenting personlig går inn, ingenting personlig kommer ut.</string>
+    <string name="d89_f50_desc">I et felt en app merker som privat - eller et du selv merker med knappen 🎭 i ekstra-raden - læres ingenting nytt, og ingenting personlig vises: forslag kommer utelukkende fra de innebygde ordbøkene, skriveprofilen din og lærte soner fungerer som vanlig (bare læringen settes på pause), mens ordbokskorreksjoner og offline mini-AI fortsatt virker. Ingenting personlig går inn, ingenting personlig kommer ut.</string>
     <string name="d89_f51_title">Korrekturlesing, helt frakoblet</string>
     <string name="d89_f51_desc">Ett trykk på 📝 i ekstra-raden, og mini-AI-en kontrollerer hele teksten i feltet, setning for setning: tastefeil, forvekslede ord, feil ordformer, store og små bokstaver og forskjøvne mellomrom. Hver rettelse vises først i teksten og kan brukes eller avvises, eller du kan skrive ordet selv. Mini-AI-en velger bare mellom gitte varianter og dikter aldri opp tekst, og teksten forlater aldri enheten. Den trenger modellen, som importeres én gang.</string>
     <string name="d_diag_incognito_logging_title">Ta opp inkognito-felt</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ Forkortelsen er blitt til teksten din. Trykk raskt to ganger på Tilbake for å angre.</string>
     <string name="d89_f55_title">Tekstbiter</string>
     <string name="d89_f55_desc">Lagre lengre tekster under en forkortelse, for eksempel «adr» for adressen din. Så snart du skriver forkortelsen, vises teksten i forslagslinjen; den settes først inn når du trykker på den.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Moduser</string>
+    <string name="d729_code_mode">Kodemodus</string>
+    <string name="d729_code_mode_app">Kodemodus for denne appen</string>
+    <string name="d729_tip">✨ Kodemodus skriver nøyaktig det du trykker på. &lt;/&gt; til venstre slår den av.</string>
+    <string name="d729_forget">Glem alle apper</string>
+    <string name="d729_forget_summary">Apper som alltid starter i kodemodus: %1$d. Listen blir på denne enheten og er ikke med i noen sikkerhetskopi.</string>
+    <string name="d89_f56_title">Kodemodus</string>
+    <string name="d89_f56_desc">For terminaler, kommandoer og kode: alt blir nøyaktig slik du skriver det, uten rettelser, automatiske store bokstaver, automatiske mellomrom eller forslag, og ingenting læres. Knappen 🎭 i ekstra-raden slår den på, bare for det gjeldende feltet eller permanent for en app.</string>
 </resources>
 

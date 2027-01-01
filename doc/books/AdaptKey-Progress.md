@@ -811,6 +811,11 @@ its note lives under Older Rounds). Never read this section in full - locate per
   Tests: `NumericFieldRoboTest` with real `EditText` fields. No plan, Spec L-07.
 - **D-721 [Singular Beside Plural] - DONE (1.6.64), closed by the user 2026-12-31:** `CasusEngine.Choice.keepsWord` keeps a typed noun's other
   number behind the right form, thresholds `MIN_NUMBER_LEAD` and `MIN_LEARNED_NUMBER_LEAD`. Full record in History §742.
+- **D-729 [Code Mode] - DONE (1.6.74), confirmed on the phone and closed by the user 2027-01-01:** package `codemode`: `CodeModePolicy` decides, `CodeModeAppStore` keeps the
+  remembered apps in `noBackupFilesDir`, `CodeModeSign` draws `</>` and the lock in the text's colour. In `AdaptKeyService`, `isVerbatimField` now is the one
+  term for fields that take the text as typed; `isCodeMode` is part of it. Extra row: mode button `ExtraRowView.Modes` instead of the incognito button. Tip
+  `CODE_MODE`, catalog entry f56. Tests: `CodeModePolicyTest`, `CodeModeAppStoreRoboTest`, `CodeModeServiceRoboTest`, `CodeModePreferenceRoboTest`,
+  `ExtraRowViewRoboTest`. Plan `code-mode.md`, Spec §62, History §751.
 - **D-728 [Curly Brackets in Popups] - DONE (1.6.73), confirmed on the phone and closed by the user 2027-01-01:** `{ }` between the square and the angle brackets of D-727, same data in
   `KeyboardLayout`. Tests: `BracketPopupRoboTest`. Full record in History §750.
 - **D-727 [Brackets in Popups] - DONE (1.6.72), confirmed on the phone and closed by the user 2027-01-01:** data in `KeyboardLayout` (`LEFT_CORNER_EXTRAS`, `numberKey`), sides through

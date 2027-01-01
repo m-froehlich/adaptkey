@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Mencadangkan ruang yang hilang dalam perkataan yang bercantum</string>
     <string name="d89_f25_desc">Dua perkataan yang ditaip tanpa ruang di antaranya ditawarkan kembali secara berasingan, sebagai ketikan biasa pada bar cadangan.</string>
     <string name="d89_f26_title">Leret ke atas untuk baris tambahan</string>
-    <string name="d89_f26_desc">Leretan ke atas pada papan kekunci mendedahkan baris tindakan tambahan — panel emoji, semakan teks, mod inkognito, butang untuk taipan luncur dan mini-LLM, serta menu tiga titik dengan tetapan, paparan zon sentuh anda dan cadangan log masuk. Apabila baris angka dimatikan, leretan yang sama turut mengembalikan angka.</string>
+    <string name="d89_f26_desc">Leretan ke atas pada papan kekunci mendedahkan baris tindakan tambahan — panel emoji, semakan teks, butang untuk mod inkognito dan mod kod, butang untuk taipan luncur dan mini-LLM, serta menu tiga titik dengan tetapan, paparan zon sentuh anda dan cadangan log masuk. Apabila baris angka dimatikan, leretan yang sama turut mengembalikan angka.</string>
     <string name="d89_f27_title">Sandaran dan pulihkan tetapan anda</string>
     <string name="d89_f27_desc">Eksport tetapan anda, nama pengguna/e-mel yang disimpan, dan segala yang telah dipelajari papan kekunci ke satu fail, kemudian import semula pada peranti lain — kata laluan tidak pernah disertakan, kerana ia tidak pernah disimpan.</string>
     <string name="d89_f28_title">Pasang bahasa tambahan</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Papan kekunci untuk alamat web</string>
     <string name="d713_back_to_keyboard">Kembali ke papan kekunci</string>
     <string name="d89_f50_title">Medan incognito tidak mempelajari apa-apa</string>
-    <string name="d89_f50_desc">Dalam medan yang ditanda peribadi oleh aplikasi - atau yang anda tandakan sendiri dengan suis incognito di baris tambahan - tiada yang baru dipelajari dan tiada yang peribadi ditunjukkan: cadangan datang hanya dari kamus terbina dalam, profil taipan anda dan zon yang dipelajari berfungsi seperti biasa (hanya pembelajarannya dijeda), manakala pembetulan kamus dan mini-AI luar talian terus berfungsi. Tiada yang peribadi masuk, tiada yang peribadi keluar.</string>
+    <string name="d89_f50_desc">Dalam medan yang ditanda peribadi oleh aplikasi - atau yang anda tandakan sendiri dengan butang 🎭 di baris tambahan - tiada yang baru dipelajari dan tiada yang peribadi ditunjukkan: cadangan datang hanya dari kamus terbina dalam, profil taipan anda dan zon yang dipelajari berfungsi seperti biasa (hanya pembelajarannya dijeda), manakala pembetulan kamus dan mini-AI luar talian terus berfungsi. Tiada yang peribadi masuk, tiada yang peribadi keluar.</string>
     <string name="d89_f51_title">Semakan teks, sepenuhnya luar talian</string>
     <string name="d89_f51_desc">Satu ketikan pada 📝 di baris tambahan, dan mini-AI menyemak seluruh teks dalam medan, ayat demi ayat: kesilapan menaip, perkataan yang tertukar, bentuk kata yang salah, huruf besar dan kecil, serta jarak yang tersalah tempat. Setiap pembetulan dilihat dahulu dalam teks dan boleh digunakan, ditolak, atau perkataannya ditaip sendiri. Mini-AI hanya memilih antara varian yang diberikan dan tidak pernah mereka-reka teks, dan teks tidak pernah meninggalkan peranti. Ia memerlukan model yang diimport sekali.</string>
     <string name="d_diag_incognito_logging_title">Rakam medan incognito</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ Singkatan telah menjadi teks anda. Tekan Backspace dua kali dengan pantas untuk membuat asal.</string>
     <string name="d89_f55_title">Petikan teks</string>
     <string name="d89_f55_desc">Simpan teks panjang di bawah singkatan, seperti “adr” untuk alamat anda. Sebaik sahaja anda menaip singkatan itu, teks muncul di bar cadangan; teks hanya dimasukkan apabila anda mengetiknya.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Mod</string>
+    <string name="d729_code_mode">Mod kod</string>
+    <string name="d729_code_mode_app">Mod kod untuk aplikasi ini</string>
+    <string name="d729_tip">✨ Mod kod menulis tepat apa yang anda sentuh. &lt;/&gt; di kiri mematikannya.</string>
+    <string name="d729_forget">Lupakan semua aplikasi</string>
+    <string name="d729_forget_summary">Aplikasi yang sentiasa bermula dalam mod kod: %1$d. Senarai ini kekal pada peranti ini dan tiada dalam mana-mana sandaran.</string>
+    <string name="d89_f56_title">Mod kod</string>
+    <string name="d89_f56_desc">Untuk terminal, arahan dan kod: semuanya kekal tepat seperti yang anda taip, tanpa pembetulan, huruf besar automatik, ruang automatik atau cadangan, dan tiada apa yang dipelajari. Butang 🎭 di baris tambahan menghidupkannya, hanya untuk medan semasa atau secara kekal untuk sesebuah aplikasi.</string>
 </resources>
 

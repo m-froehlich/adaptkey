@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Javasolja a hiányzó szóközt az összeragadt szavakban</string>
     <string name="d89_f25_desc">A szóköz nélkül begépelt két szót újra szétválasztva kínálja fel, egy hagyományos javaslatsáv-érintésként.</string>
     <string name="d89_f26_title">Felfelé söprés a kiegészítő sorért</string>
-    <string name="d89_f26_desc">A billentyűzeten felfelé söprés további műveletek sorát tárja fel — az emojipanelt, a szövegellenőrzést, az inkognitó módot, a csúszó gépelés és a mini-LLM gombját, valamint egy hárompontos menüt a beállításokkal, az érintési zónák nézetével és a bejelentkezési javaslatokkal. Ha a számsor ki van kapcsolva, ugyanaz a söprés a számjegyeket is visszahozza.</string>
+    <string name="d89_f26_desc">A billentyűzeten felfelé söprés további műveletek sorát tárja fel — az emojipanelt, a szövegellenőrzést, az inkognitó és a kód mód gombját, a csúszó gépelés és a mini-LLM gombját, valamint egy hárompontos menüt a beállításokkal, az érintési zónák nézetével és a bejelentkezési javaslatokkal. Ha a számsor ki van kapcsolva, ugyanaz a söprés a számjegyeket is visszahozza.</string>
     <string name="d89_f27_title">Beállítások mentése és visszaállítása</string>
     <string name="d89_f27_desc">Exportáld a beállításaidat, a mentett felhasználóneveket/e-mail-címeket és mindent, amit a billentyűzet megtanult, egyetlen fájlba, és importáld újra egy másik eszközön — jelszavak soha nem kerülnek bele, mert soha nem tárolódnak.</string>
     <string name="d89_f28_title">További nyelvek telepítése</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Billentyűzet webcímekhez</string>
     <string name="d713_back_to_keyboard">Vissza a billentyűzethez</string>
     <string name="d89_f50_title">Az inkognitó mezők nem tanulnak semmit</string>
-    <string name="d89_f50_desc">Egy olyan mezőben, amelyet az alkalmazás privátnak jelöl - vagy amelyet a plusz sor inkognito kapcsolójával magad jelölsz meg - semmi új nem tanulódik, és semmi személyes nem jelenik meg: a javaslatok kizárólag a beépített szótárakból érkeznek, a gépelési profilod és a megtanult zónák a szokásos módon működnek (csak a tanulásuk szünetel), miközben a szótári javítások és az offline mini-AI tovább működik. Semmi személyes nem megy be, semmi személyes nem jön ki.</string>
+    <string name="d89_f50_desc">Egy olyan mezőben, amelyet az alkalmazás privátnak jelöl - vagy amelyet a plusz sor 🎭 gombjával magad jelölsz meg - semmi új nem tanulódik, és semmi személyes nem jelenik meg: a javaslatok kizárólag a beépített szótárakból érkeznek, a gépelési profilod és a megtanult zónák a szokásos módon működnek (csak a tanulásuk szünetel), miközben a szótári javítások és az offline mini-AI tovább működik. Semmi személyes nem megy be, semmi személyes nem jön ki.</string>
     <string name="d89_f51_title">Korrektúra, teljesen offline</string>
     <string name="d89_f51_desc">Egy koppintás a plusz sor 📝 gombjára, és a mini-AI mondatról mondatra ellenőrzi a mező teljes szövegét: elütések, összekevert szavak, hibás szóalakok, kis- és nagybetűk, elcsúszott szóközök. Minden javítás először a szövegben látszik; alkalmazható, elvethető, vagy a szó kézzel is beírható. A mini-AI csak megadott változatok közül választ, soha nem talál ki szöveget, és a szöveg soha nem hagyja el az eszközt. Az egyszer importált modell szükséges hozzá.</string>
     <string name="d_diag_incognito_logging_title">Inkognitó mezők rögzítése</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ A rövidítésből a te szöveged lett. Visszavonáshoz nyomd meg kétszer gyorsan a Backspace-t.</string>
     <string name="d89_f55_title">Szövegrészletek</string>
     <string name="d89_f55_desc">Ments el hosszabb szövegeket egy rövidítéssel, például „adr” a címedhez. Amint beírod a rövidítést, a szöveg megjelenik a javaslatsávban; csak akkor kerül be, ha rákoppintasz.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Módok</string>
+    <string name="d729_code_mode">Kód mód</string>
+    <string name="d729_code_mode_app">Kód mód ebben az alkalmazásban</string>
+    <string name="d729_tip">✨ A kód mód pontosan azt írja, amit megérintesz. A bal oldali &lt;/&gt; kikapcsolja.</string>
+    <string name="d729_forget">Összes alkalmazás elfelejtése</string>
+    <string name="d729_forget_summary">Mindig kód módban induló alkalmazások: %1$d. A lista ezen az eszközön marad, és egyetlen biztonsági mentésben sincs benne.</string>
+    <string name="d89_f56_title">Kód mód</string>
+    <string name="d89_f56_desc">Terminálokhoz, parancsokhoz és kódhoz: minden pontosan úgy marad, ahogy beírod, javítások, automatikus nagybetűk, automatikus szóközök és javaslatok nélkül, és semmi nem tanulódik meg. A plusz sor 🎭 gombja kapcsolja be, csak az aktuális mezőre vagy tartósan egy alkalmazásra.</string>
 </resources>
 

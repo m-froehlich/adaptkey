@@ -56,7 +56,7 @@ class SettingsHierarchyRoboTest {
         "d191_contact_names_enabled", "d508_backspace_repeat_speed_percent", "d644_keyboard_skin",
         "d691_thorough_stock_cleanup", "d673_show_original", "d679_fetchling",
         "d684_foreign_words", "d684_multilingual_second",
-        "d676_clipboard_history", "d676_clipboard_history_retention", "d677_snippets"
+        "d676_clipboard_history", "d676_clipboard_history_retention", "d677_snippets", "d729_forget_code_mode_apps"
     )
     
     /**
@@ -129,7 +129,7 @@ class SettingsHierarchyRoboTest {
     fun `personal data and the mini-LLM have screens of their own`() {
         fun groupsOf(screen: SettingsScreen) = SettingsScreens.entriesOf(context, screen).filter { it.isGroup }.map { it.key }
         assertEquals(listOf("cat_input_languages_group", "cat_learned_words_group"), groupsOf(SettingsScreens.DICTIONARY))
-        assertEquals(listOf("cat_credentials_contacts_group", "cat_snippets_group", "cat_clipboard_group"), groupsOf(SettingsScreens.PERSONAL_DATA))
+        assertEquals(listOf("cat_credentials_contacts_group", "cat_snippets_group", "cat_clipboard_group", "cat_code_mode_group"), groupsOf(SettingsScreens.PERSONAL_DATA))
         assertEquals(
             listOf("c06_model", "d694_llm_enabled", "d673_show_original"),
             SettingsScreens.entriesOf(context, SettingsScreens.LLM).filterNot { it.isGroup }.map { it.key }

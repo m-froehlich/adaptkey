@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Hupendekeza nafasi inayokosekana katika maneno yaliyoungana</string>
     <string name="d89_f25_desc">Maneno mawili yaliyoandikwa bila nafasi kati yake hutolewa tena yakiwa yametenganishwa, kama mguso wa kawaida kwenye upau wa mapendekezo.</string>
     <string name="d89_f26_title">Telezesha juu kwa safu ya ziada</string>
-    <string name="d89_f26_desc">Kutelezesha juu kwenye kibodi hufichua safu ya vitendo vya ziada — paneli ya emoji, ukaguzi wa maandishi, hali fiche, vitufe vya kuchapisha kwa kusogeza na mini-LLM, na menyu ya nukta tatu yenye mipangilio, mwonekano wa maeneo yako ya mguso na mapendekezo ya kuingia. Safu ya nambari ikiwa imezimwa, kutelezesha huko kunarejesha pia nambari.</string>
+    <string name="d89_f26_desc">Kutelezesha juu kwenye kibodi hufichua safu ya vitendo vya ziada — paneli ya emoji, ukaguzi wa maandishi, kitufe cha hali fiche na hali ya msimbo, vitufe vya kuchapisha kwa kusogeza na mini-LLM, na menyu ya nukta tatu yenye mipangilio, mwonekano wa maeneo yako ya mguso na mapendekezo ya kuingia. Safu ya nambari ikiwa imezimwa, kutelezesha huko kunarejesha pia nambari.</string>
     <string name="d89_f27_title">Hifadhi nakala na urejeshe mipangilio yako</string>
     <string name="d89_f27_desc">Hamisha mipangilio yako, majina ya mtumiaji/barua pepe zilizohifadhiwa, na kila kitu ambacho kibodi imejifunza kwenye faili moja, kisha liingize tena kwenye kifaa kingine — manenosiri hayajumuishwi kamwe, kwa sababu hayahifadhiwi kamwe.</string>
     <string name="d89_f28_title">Sakinisha lugha za ziada</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Kibodi ya anwani za wavuti</string>
     <string name="d713_back_to_keyboard">Rudi kwenye kibodi</string>
     <string name="d89_f50_title">Uga wa Uttambuzi haujifunzi kitu</string>
-    <string name="d89_f50_desc">Katika uga unaowekwa alama ya faragha na programu - au ujiweke alama mwenyewe kwa swichi ya Uttambuzi katika mstari wa ziada - hakuna kitu kipya kinachojifunza na hakuna kitu cha kibinafsi kinachoonyeshwa: mapendekezo yanatokana na kamusi zilizojumlishwa tu, wasifu wako wa kuandika na maeneo yaliyojifunzwa yanaendelea kufanya kazi kwa kawaida (ujifunzaji tu unapumzishwa), wakati marekebisho ya kamusi na mini-AI isiyo ya mtandao endelea kufanya kazi. Hakuna kitu cha kibinafsi kinachoingia, hakuna kitu cha kibinafsi kinachotoka.</string>
+    <string name="d89_f50_desc">Katika uga unaowekwa alama ya faragha na programu - au ujiweke alama mwenyewe kwa kitufe cha 🎭 katika safu ya ziada - hakuna kitu kipya kinachojifunza na hakuna kitu cha kibinafsi kinachoonyeshwa: mapendekezo yanatokana na kamusi zilizojumlishwa tu, wasifu wako wa kuandika na maeneo yaliyojifunzwa yanaendelea kufanya kazi kwa kawaida (ujifunzaji tu unapumzishwa), wakati marekebisho ya kamusi na mini-AI isiyo ya mtandao endelea kufanya kazi. Hakuna kitu cha kibinafsi kinachoingia, hakuna kitu cha kibinafsi kinachotoka.</string>
     <string name="d89_f51_title">Usahihishaji wa maandishi, nje ya mtandao kabisa</string>
     <string name="d89_f51_desc">Mguso mmoja kwenye 📝 katika mstari wa ziada, na mini-AI hukagua maandishi yote kwenye uga, sentensi kwa sentensi: makosa ya kuchapa, maneno yaliyochanganywa, maumbo yasiyo sahihi ya maneno, herufi kubwa na ndogo, na nafasi zilizokaa vibaya. Kila sahihisho huonekana kwanza ndani ya maandishi na linaweza kutumiwa, kukataliwa, au neno kuandikwa kwa mkono. Mini-AI huchagua tu kati ya chaguo zilizotolewa na kamwe haibuni maandishi, na maandishi hayaondoki kamwe kwenye kifaa. Inahitaji modeli inayoingizwa mara moja; bado haipatikani kwa Kiswahili.</string>
     <string name="d_diag_incognito_logging_title">Rekodi uga wa Uttambuzi</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ Kifupisho kimekuwa maandishi yako. Bonyeza Backspace mara mbili haraka ili kutendua.</string>
     <string name="d89_f55_title">Vipande vya maandishi</string>
     <string name="d89_f55_desc">Hifadhi maandishi marefu kwa kifupisho, kama vile “adr” kwa anwani yako. Mara tu unapoandika kifupisho, maandishi huonekana kwenye upau wa mapendekezo; huwekwa tu unapoyagusa.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Hali</string>
+    <string name="d729_code_mode">Hali ya msimbo</string>
+    <string name="d729_code_mode_app">Hali ya msimbo kwa programu hii</string>
+    <string name="d729_tip">✨ Hali ya msimbo huandika hasa unachogusa. &lt;/&gt; upande wa kushoto huizima.</string>
+    <string name="d729_forget">Sahau programu zote</string>
+    <string name="d729_forget_summary">Programu zinazoanza daima katika hali ya msimbo: %1$d. Orodha hubaki kwenye kifaa hiki na haimo katika nakala yoyote ya hifadhi.</string>
+    <string name="d89_f56_title">Hali ya msimbo</string>
+    <string name="d89_f56_desc">Kwa terminali, amri na msimbo: kila kitu hubaki hasa kama unavyokiandika, bila masahihisho, herufi kubwa za kiotomatiki, nafasi za kiotomatiki au mapendekezo, na hakuna kinachojifunzwa. Kitufe cha 🎭 katika safu ya ziada huiwasha, kwa uga wa sasa tu au kwa kudumu kwa programu.</string>
 </resources>
 

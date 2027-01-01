@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Nagmumungkahi ng nawawalang espasyo sa magkakadikit na salita</string>
     <string name="d89_f25_desc">Ang dalawang salitang na-type nang walang espasyo sa pagitan ay iniaalok muli nang magkahiwalay, bilang karaniwang tap sa suggestion bar.</string>
     <string name="d89_f26_title">Mag-swipe pataas para sa dagdag na hanay</string>
-    <string name="d89_f26_desc">Ang pag-swipe pataas sa keyboard ay naglalabas ng hanay ng mga karagdagang aksyon — ang emoji panel, pagsusuri ng teksto, mode na incognito, mga button para sa pag-slide sa pag-type at sa mini-LLM, at isang menu na may tatlong tuldok para sa mga setting, tanaw ng iyong mga touch zone at mga mungkahi sa pag-login. Kapag naka-off ang number row, ibinabalik din ng parehong swipe ang mga numero.</string>
+    <string name="d89_f26_desc">Ang pag-swipe pataas sa keyboard ay naglalabas ng hanay ng mga karagdagang aksyon — ang emoji panel, pagsusuri ng teksto, button para sa mode na incognito at mode na code, mga button para sa pag-slide sa pag-type at sa mini-LLM, at isang menu na may tatlong tuldok para sa mga setting, tanaw ng iyong mga touch zone at mga mungkahi sa pag-login. Kapag naka-off ang number row, ibinabalik din ng parehong swipe ang mga numero.</string>
     <string name="d89_f27_title">I-back up at ibalik ang mga setting mo</string>
     <string name="d89_f27_desc">I-export ang mga setting mo, mga naka-save na username/email, at lahat ng natutunan ng keyboard sa isang file, at i-import ito muli sa ibang device — hindi kailanman isinasama ang mga password, dahil hindi kailanman iniimbak ang mga ito.</string>
     <string name="d89_f28_title">Mag-install ng karagdagang wika</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Keyboard para sa mga web address</string>
     <string name="d713_back_to_keyboard">Bumalik sa keyboard</string>
     <string name="d89_f50_title">Ang mga incognito field ay walang natututunan</string>
-    <string name="d89_f50_desc">Sa field na minamarkahan ng app bilang pribado - o sa markahan mo mismo gamit ang incognito switch sa extra row - walang bagong natutunan at walang personal na ipinapakita: ang mga suhestiyon ay galing lang sa mga kasamang diksyunaryo, ang iyong typing profile at mga natutunang zone ay gumagana gaya ng dati (ang pagkatuto lamang ang humihinto), habang ang mga pagwawasto mula sa diksyunaryo at ang offline mini-AI ay nagpapatuloy. Walang personal na pumapasok, walang personal na lumalabas.</string>
+    <string name="d89_f50_desc">Sa field na minamarkahan ng app bilang pribado - o sa markahan mo mismo gamit ang button na 🎭 sa extra row - walang bagong natutunan at walang personal na ipinapakita: ang mga suhestiyon ay galing lang sa mga kasamang diksyunaryo, ang iyong typing profile at mga natutunang zone ay gumagana gaya ng dati (ang pagkatuto lamang ang humihinto), habang ang mga pagwawasto mula sa diksyunaryo at ang offline mini-AI ay nagpapatuloy. Walang personal na pumapasok, walang personal na lumalabas.</string>
     <string name="d89_f51_title">Pagwawasto ng teksto, ganap na offline</string>
     <string name="d89_f51_desc">Isang tap sa 📝 sa extra row, at sinusuri ng mini-AI ang buong teksto sa field, pangungusap bawat pangungusap: mga typo, napagpalit na salita, maling anyo ng salita, malaki at maliit na titik, at mga puwang na wala sa lugar. Makikita muna sa teksto ang bawat pagwawasto at maaari itong ilapat, tanggihan, o i-type mo mismo ang salita. Pumipili lang ang mini-AI sa mga ibinigay na opsyon at hindi kailanman nag-iimbento ng teksto, at hindi kailanman umaalis sa device ang teksto. Kailangan nito ang modelong isang beses ini-import.</string>
     <string name="d_diag_incognito_logging_title">I-record ang mga incognito field</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ Naging text mo ang pinaikling anyo. Pindutin nang dalawang beses nang mabilis ang Backspace para i-undo ito.</string>
     <string name="d89_f55_title">Mga text snippet</string>
     <string name="d89_f55_desc">I-save ang mahahabang text sa ilalim ng pinaikling anyo, gaya ng “adr” para sa address mo. Pagka-type mo nito, lalabas ang text sa suggestion bar; ilalagay lang ito kapag tinapik mo.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Mga mode</string>
+    <string name="d729_code_mode">Mode na code</string>
+    <string name="d729_code_mode_app">Mode na code para sa app na ito</string>
+    <string name="d729_tip">✨ Isinusulat ng mode na code ang eksaktong tina-tap mo. Ino-off ito ng &lt;/&gt; sa kaliwa.</string>
+    <string name="d729_forget">Kalimutan ang lahat ng app</string>
+    <string name="d729_forget_summary">Mga app na laging nagsisimula sa mode na code: %1$d. Nananatili ang listahan sa device na ito at wala sa anumang backup.</string>
+    <string name="d89_f56_title">Mode na code</string>
+    <string name="d89_f56_desc">Para sa mga terminal, command at code: nananatili ang lahat nang eksakto sa pag-type mo, walang pagwawasto, awtomatikong malaking titik, awtomatikong espasyo o suhestiyon, at walang natututunan. Ino-on ito ng button na 🎭 sa extra row, para lang sa kasalukuyang field o nang permanente para sa isang app.</string>
 </resources>
 

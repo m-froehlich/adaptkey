@@ -4,13 +4,17 @@
 package de.froehlichmedia.adaptkey.keyboard
 
 import android.graphics.drawable.GradientDrawable
+import android.text.Spanned
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.graphics.ColorUtils
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.codemode.CodeModeSign
 import de.froehlichmedia.adaptkey.theme.KeyboardSkin
 import de.froehlichmedia.adaptkey.theme.SkinResolver
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -43,7 +47,7 @@ class ExtraRowViewRoboTest {
     
     @Test
     fun theButtonsAreInTheirOrder() {
-        val expected = listOf("😊", ExtraRowView.INCOGNITO_ICON, "📝", ExtraRowView.GLIDE_ICON, "LLM", "⋮")
+        val expected = listOf("😊", "📝", ExtraRowView.GLIDE_ICON, "LLM", ExtraRowView.MODES_ICON, "⋮")
         assertEquals(expected, buttons(411, true).map { it.text.toString() })
         assertEquals(expected - "📝", buttons(411, false).map { it.text.toString() })
     }
@@ -51,6 +55,57 @@ class ExtraRowViewRoboTest {
     @Test
     fun everyButtonIsDescribed() {
         assertTrue(buttons(411, true).none { it.contentDescription.isNullOrBlank() })
+    }
+    
+    /** D-729 */
+    @Test
+    fun theModeButtonShowsTheModes() {
+        val context = RuntimeEnvironment.getApplication()
+        val skin = SkinResolver.original(context)
+        val row = ExtraRowView(context)
+        val content = row.getChildAt(0) as ViewGroup
+        val button = (0 until content.childCount).map { content.getChildAt(it) as TextView }.single { it.text.toString() == ExtraRowView.MODES_ICON }
+        val isLocked = { (button.text as Spanned).getSpans(0, button.text.length, CodeModeSign.SignSpan::class.java).single().isLocked }
+        val isHighlighted = { (button.background as GradientDrawable).color!!.defaultColor == skin.extraRowButtonActive }
+        assertFalse(isHighlighted())
+        assertEquals("Modes", button.contentDescription)
+        row.modes = ExtraRowView.Modes(isCode = true)
+        assertEquals(CodeModeSign.TEXT, button.text.toString())
+        assertFalse(isLocked())
+        assertTrue(isHighlighted())
+        assertEquals("Modes: Code mode", button.contentDescription)
+        row.modes = ExtraRowView.Modes(isCode = true, isCodeForApp = true)
+        assertTrue(isLocked())
+        row.applySkin(skin)
+        assertTrue(isHighlighted())
+        row.modes = ExtraRowView.Modes(isIncognito = true, isCode = true)
+        assertEquals(ExtraRowView.INCOGNITO_ICON, button.text.toString())
+        assertEquals("Modes: Incognito mode, Code mode", button.contentDescription)
+        row.modes = ExtraRowView.Modes()
+        assertEquals(ExtraRowView.MODES_ICON, button.text.toString())
+        assertFalse(isHighlighted())
+    }
+    
+    /** D-729 */
+    @Test
+    fun theCodeModeSignIsReadableInEverySkin() = assertSignIsReadable()
+    
+    @Test
+    @Config(qualifiers = "night")
+    fun theCodeModeSignIsReadableInEveryDarkSkin() = assertSignIsReadable()
+    
+    private fun assertSignIsReadable() {
+        val context = RuntimeEnvironment.getApplication()
+        for (choice in KeyboardSkin.entries) {
+            val skin = SkinResolver.resolve(choice, context)
+            val row = ExtraRowView(context)
+            row.modes = ExtraRowView.Modes(isCode = true)
+            row.applySkin(skin)
+            val content = row.getChildAt(0) as ViewGroup
+            val button = (0 until content.childCount).map { content.getChildAt(it) as TextView }.single { it.text.toString() == CodeModeSign.TEXT }
+            val contrast = ColorUtils.calculateContrast(button.currentTextColor, skin.extraRowButtonActive)
+            assertTrue("$choice $contrast", contrast >= 4.5)
+        }
     }
     
     @Test

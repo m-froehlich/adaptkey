@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Yopishib qolgan so‘zlarda yetishmayotgan probelni taklif qiladi</string>
     <string name="d89_f25_desc">Orasida probel yo‘q holda yozilgan ikki so‘z takliflar panelidagi oddiy bosish sifatida qayta alohida taklif qilinadi.</string>
     <string name="d89_f26_title">Qo‘shimcha qator uchun yuqoriga surish</string>
-    <string name="d89_f26_desc">Klaviaturada yuqoriga surish qo‘shimcha amallar qatorini ochadi — emoji paneli, matnni tekshirish, inkognito rejimi, sirg‘antirib yozish va mini-LLM tugmalari hamda sozlamalar, bosish zonalari ko‘rinishi va kirish ma’lumotlari takliflari joylashgan uch nuqtali menyu. Raqamlar qatori o‘chirilgan bo‘lsa, xuddi shu surish raqamlarni ham qaytaradi.</string>
+    <string name="d89_f26_desc">Klaviaturada yuqoriga surish qo‘shimcha amallar qatorini ochadi — emoji paneli, matnni tekshirish, inkognito va kod rejimi tugmasi, sirg‘antirib yozish va mini-LLM tugmalari hamda sozlamalar, bosish zonalari ko‘rinishi va kirish ma’lumotlari takliflari joylashgan uch nuqtali menyu. Raqamlar qatori o‘chirilgan bo‘lsa, xuddi shu surish raqamlarni ham qaytaradi.</string>
     <string name="d89_f27_title">Sozlamalaringizni zaxiralash va tiklash</string>
     <string name="d89_f27_desc">Sozlamalaringizni, saqlangan foydalanuvchi nomlari/e-pochtalarni va klaviatura o‘rgangan hamma narsani bitta faylga eksport qiling va boshqa qurilmaga import qiling — parollar hech qachon kiritilmaydi, chunki hech qachon saqlanmaydi.</string>
     <string name="d89_f28_title">Qo‘shimcha tillarni o‘rnatish</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Veb-manzillar uchun klaviatura</string>
     <string name="d713_back_to_keyboard">Klaviaturaga qaytish</string>
     <string name="d89_f50_title">Incognito maydonlari hech narsa o\'rganmaydi</string>
-    <string name="d89_f50_desc">Ilova xususiy deb belgilagan maydonda - yoki qo\'shimcha qatordagi incognito tugmasi bilan o\'zingiz belgilagan maydonda - yangi hech narsa o\'rganilmaydi va shaxsiy hech narsa ko\'rsatilmaydi: takliflar faqat o\'rnatilgan lug\'atlardan keladi, yozish profilingiz va o\'rganilgan zonalar odatdagidek ishlaydi (faqat ularning o\'rganishi to\'xtatiladi), lug\'at tuzatishlari va oflayn mini-AI esa ishlashda davom etadi. Shaxsiy hech narsa kirmaydi, shaxsiy hech narsa chiqmaydi.</string>
+    <string name="d89_f50_desc">Ilova xususiy deb belgilagan maydonda - yoki qo\'shimcha qatordagi 🎭 tugmasi bilan o\'zingiz belgilagan maydonda - yangi hech narsa o\'rganilmaydi va shaxsiy hech narsa ko\'rsatilmaydi: takliflar faqat o\'rnatilgan lug\'atlardan keladi, yozish profilingiz va o\'rganilgan zonalar odatdagidek ishlaydi (faqat ularning o\'rganishi to\'xtatiladi), lug\'at tuzatishlari va oflayn mini-AI esa ishlashda davom etadi. Shaxsiy hech narsa kirmaydi, shaxsiy hech narsa chiqmaydi.</string>
     <string name="d89_f51_title">Matnni tekshirish, butunlay oflayn</string>
     <string name="d89_f51_desc">Qo‘shimcha qatordagi 📝 tugmasiga bir marta tegilsa, mini-AI maydondagi butun matnni gapma-gap tekshiradi: yozuv xatolari, adashtirilgan so‘zlar, noto‘g‘ri so‘z shakllari, katta va kichik harflar, joyidan siljigan bo‘shliqlar. Har bir tuzatish avval matnda ko‘rinadi; uni qo‘llash, rad etish yoki so‘zni qo‘lda yozish mumkin. Mini-AI faqat berilgan variantlardan tanlaydi, hech qachon matn to‘qimaydi va matn hech qachon qurilmadan chiqmaydi. Bir marta import qilinadigan model kerak; o‘zbek tili uchun hali mavjud emas.</string>
     <string name="d_diag_incognito_logging_title">Incognito maydonlarini yozib olish</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ Qisqartma matningizga aylandi. Bekor qilish uchun Backspace’ni tez ikki marta bosing.</string>
     <string name="d89_f55_title">Matn parchalari</string>
     <string name="d89_f55_desc">Uzun matnlarni qisqartma bilan saqlang, masalan, manzilingiz uchun “adr”. Qisqartmani yozishingiz bilan matn takliflar panelida paydo bo‘ladi; u faqat bosganingizda kiritiladi.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Rejimlar</string>
+    <string name="d729_code_mode">Kod rejimi</string>
+    <string name="d729_code_mode_app">Bu ilova uchun kod rejimi</string>
+    <string name="d729_tip">✨ Kod rejimi aynan bosganingizni yozadi. Chapdagi &lt;/&gt; uni o‘chiradi.</string>
+    <string name="d729_forget">Barcha ilovalarni unutish</string>
+    <string name="d729_forget_summary">Doim kod rejimida boshlanadigan ilovalar: %1$d. Ro‘yxat shu qurilmada qoladi va hech bir zaxira nusxaga tushmaydi.</string>
+    <string name="d89_f56_title">Kod rejimi</string>
+    <string name="d89_f56_desc">Terminal, buyruqlar va kod uchun: hammasi siz yozgandek qoladi, tuzatishlar, avtomatik bosh harflar, avtomatik bo‘shliqlar va takliflarsiz, hech narsa o‘rganilmaydi. Uni qo‘shimcha qatordagi 🎭 tugmasi yoqadi, faqat joriy maydon uchun yoki ilova uchun doimiy.</string>
 </resources>
 

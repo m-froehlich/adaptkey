@@ -84,7 +84,7 @@
     <string name="d89_f25_title">Schlägt das fehlende Leerzeichen vor</string>
     <string name="d89_f25_desc">Zwei ohne Leerzeichen zusammengetippte Wörter werden als normaler Vorschlag wieder getrennt angeboten.</string>
     <string name="d89_f26_title">Nach oben wischen für die Extra-Zeile</string>
-    <string name="d89_f26_desc">Ein Wisch nach oben auf der Tastatur öffnet eine Zeile mit zusätzlichen Aktionen - Emoji-Auswahl, Korrekturlesen, Inkognito-Modus, Knöpfe für Glide-Typing und das Mini-LLM sowie ein Drei-Punkte-Menü mit den Einstellungen, der Ansicht deiner Tippzonen und den Anmeldevorschlägen. Bei ausgeschalteter Zahlenreihe holt derselbe Wisch auch die Ziffern zurück.</string>
+    <string name="d89_f26_desc">Ein Wisch nach oben auf der Tastatur öffnet eine Zeile mit zusätzlichen Aktionen - Emoji-Auswahl, Korrekturlesen, ein Knopf für Inkognito- und Code-Modus, Knöpfe für Glide-Typing und das Mini-LLM sowie ein Drei-Punkte-Menü mit den Einstellungen, der Ansicht deiner Tippzonen und den Anmeldevorschlägen. Bei ausgeschalteter Zahlenreihe holt derselbe Wisch auch die Ziffern zurück.</string>
     <string name="d89_f27_title">Einstellungen sichern und wiederherstellen</string>
     <string name="d89_f27_desc">Exportiere deine Einstellungen, gespeicherten Benutzernamen/E-Mails und alles, was die Tastatur gelernt hat, in eine einzige Datei, und importiere sie auf einem anderen Gerät wieder - Passwörter sind nie enthalten, da sie ohnehin nie gespeichert werden.</string>
     <string name="d89_f28_title">Weitere Sprachen installieren</string>
@@ -611,7 +611,7 @@
     <string name="d713_url_keyboard">Tastatur für Webadressen</string>
     <string name="d713_back_to_keyboard">Zurück zur Tastatur</string>
     <string name="d89_f50_title">Inkognito-Felder lernen nichts</string>
-    <string name="d89_f50_desc">In einem Feld, das eine App als privat markiert - oder das du selbst über den Inkognito-Umschalter in der Extra-Reihe markierst - wird nichts Neues gelernt und nichts Persönliches gezeigt: Vorschläge kommen nur aus den mitgelieferten Wörterbüchern, dein Tipp-Profil und die gelernten Tastenzonen wirken wie gewohnt (nur ihr Lernen pausiert), und die Offline-Mini-KI arbeitet weiter. Nichts Persönliches geht rein, nichts Persönliches kommt raus.</string>
+    <string name="d89_f50_desc">In einem Feld, das eine App als privat markiert - oder das du selbst über den Knopf 🎭 in der Extra-Zeile markierst - wird nichts Neues gelernt und nichts Persönliches gezeigt: Vorschläge kommen nur aus den mitgelieferten Wörterbüchern, dein Tipp-Profil und die gelernten Tastenzonen wirken wie gewohnt (nur ihr Lernen pausiert), und die Offline-Mini-KI arbeitet weiter. Nichts Persönliches geht rein, nichts Persönliches kommt raus.</string>
     <string name="d89_f51_title">Korrekturlesen, komplett offline</string>
     <string name="d89_f51_desc">Ein Tipp auf 📝 in der Extra-Reihe, und die Mini-KI prüft den ganzen Text im Feld, Satz für Satz: Tippfehler, verwechselte Wörter („das“/„dass“), falsche Wortformen, Groß- und Kleinschreibung und verrutschte Leerzeichen. Jede Korrektur siehst du zuerst im Text und kannst sie übernehmen, ablehnen oder das Wort selbst tippen. Die Mini-KI wählt nur zwischen vorgegebenen Varianten und erfindet nie etwas dazu, und dein Text verlässt das Gerät nicht. Nötig ist das einmalig importierte Modell.</string>
     <string name="d_diag_incognito_logging_title">Inkognito-Felder aufzeichnen</string>
@@ -712,5 +712,14 @@
     <string name="d677_tip_snippet_chip">✨ Aus dem Kürzel ist dein Text geworden. Drücke zweimal schnell die Rücktaste, um es rückgängig zu machen.</string>
     <string name="d89_f55_title">Textbausteine</string>
     <string name="d89_f55_desc">Speichere längere Texte unter einem Kürzel, zum Beispiel „adr“ für deine Adresse. Sobald du das Kürzel tippst, erscheint der Text in der Vorschlagsleiste; eingefügt wird er erst, wenn du ihn antippst.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Modi</string>
+    <string name="d729_code_mode">Code-Modus</string>
+    <string name="d729_code_mode_app">Code-Modus für diese App</string>
+    <string name="d729_tip">✨ Der Code-Modus schreibt genau, was du tippst. &lt;/&gt; links schaltet ihn aus.</string>
+    <string name="d729_forget">Alle Apps vergessen</string>
+    <string name="d729_forget_summary">Apps, die immer im Code-Modus starten: %1$d. Die Liste bleibt auf diesem Gerät und steht in keinem Backup.</string>
+    <string name="d89_f56_title">Code-Modus</string>
+    <string name="d89_f56_desc">Für Terminals, Befehle und Code: Alles bleibt genau so, wie du es tippst, ohne Korrekturen, automatische Großschreibung, automatische Leerzeichen oder Vorschläge, und nichts wird gelernt. Der Knopf 🎭 in der Extra-Zeile schaltet ihn ein, nur für das aktuelle Feld oder dauerhaft für eine App.</string>
 </resources>
 

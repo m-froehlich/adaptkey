@@ -22,11 +22,11 @@ import de.froehlichmedia.adaptkey.theme.SkinResolver
  * keyboard for web addresses. It looks like a button of the extra row and is hidden until the field needs it.
  *
  * @param context the keyboard's context
- * @param glyph the button's sign
+ * @param glyph the button's sign, which may be drawn by a span
  * @param description what a screen reader announces
  */
 @SuppressLint("ViewConstructor")
-class FieldModeButton(context: Context, glyph: String, description: String) : FrameLayout(context) {
+class FieldModeButton(context: Context, glyph: CharSequence, description: String) : FrameLayout(context) {
     
     private var skin: Skin = SkinResolver.original(context)
     
@@ -37,6 +37,13 @@ class FieldModeButton(context: Context, glyph: String, description: String) : Fr
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }
     
+    /** The button's sign. */
+    var glyph: CharSequence = glyph
+        set(value) {
+            field = value
+            face.text = value
+        }
+    
     private var flashAnimator: ValueAnimator? = null
     
     /** Whether the mode is on; the button's background shows it. */
@@ -44,7 +51,7 @@ class FieldModeButton(context: Context, glyph: String, description: String) : Fr
         set(value) {
             field = value
             isSelected = value
-            face.background = faceBackground()
+            showState()
         }
     
     init {
@@ -60,7 +67,11 @@ class FieldModeButton(context: Context, glyph: String, description: String) : Fr
     fun applySkin(newSkin: Skin) {
         skin = newSkin
         setBackgroundColor(newSkin.barBackground)
-        face.setTextColor(newSkin.extraRowButtonText)
+        showState()
+    }
+    
+    private fun showState() {
+        face.setTextColor(if (active) skin.extraRowActiveText else skin.extraRowButtonText)
         face.background = faceBackground()
     }
     

@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Iesaka trūkstošo atstarpi salipušos vārdos</string>
     <string name="d89_f25_desc">Divi bez atstarpes uzrakstīti vārdi tiek piedāvāti atpakaļ atsevišķi, kā parasts pieskāriens ieteikumu joslā.</string>
     <string name="d89_f26_title">Vilkšana uz augšu papildu rindai</string>
-    <string name="d89_f26_desc">Vilkšana uz augšu pa tastatūru atklāj papildu darbību rindu — emocijzīmju paneli, teksta pārbaudi, incognito režīmu, slīdošās rakstīšanas un mini-LLM pogas, kā arī trīs punktu izvēlni ar iestatījumiem, pieskāriena zonu skatu un pieteikšanās datu ieteikumiem. Ja ciparu rinda ir izslēgta, tā pati vilkšana atgriež arī ciparus.</string>
+    <string name="d89_f26_desc">Vilkšana uz augšu pa tastatūru atklāj papildu darbību rindu — emocijzīmju paneli, teksta pārbaudi, incognito un koda režīma pogu, slīdošās rakstīšanas un mini-LLM pogas, kā arī trīs punktu izvēlni ar iestatījumiem, pieskāriena zonu skatu un pieteikšanās datu ieteikumiem. Ja ciparu rinda ir izslēgta, tā pati vilkšana atgriež arī ciparus.</string>
     <string name="d89_f27_title">Iestatījumu dublēšana un atjaunošana</string>
     <string name="d89_f27_desc">Eksportējiet savus iestatījumus, saglabātos lietotājvārdus/e-pasta adreses un visu, ko tastatūra ir apguvusi, vienā failā un vēlreiz importējiet to citā ierīcē — paroles nekad netiek iekļautas, jo tās nekad netiek glabātas.</string>
     <string name="d89_f28_title">Papildu valodu instalēšana</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Tastatūra tīmekļa adresēm</string>
     <string name="d713_back_to_keyboard">Atpakaļ uz tastatūru</string>
     <string name="d89_f50_title">Incognito lauki neko neiemācās</string>
-    <string name="d89_f50_desc">Laukā, ko lietotne atzīmē kā privātu - vai arī tajā, ko pats atzīmējat ar inkognito slēdzi papildu rindā - nekas jauns nav mācīts un nekas personīgs netiek rādīts: ieteikumi nāk tikai no iebūvētajām vārdnīcām, jūsu rakstīšanas profils un iemācītās zonas darbojas kā ierasts (apstājas tikai to mācīšanās), kamēr vārdnīcas labojumi un bezsaistes mini-AI turpina strādāt. Nekas personīgs neiekļūst, nekas personīgs neiziet.</string>
+    <string name="d89_f50_desc">Laukā, ko lietotne atzīmē kā privātu - vai arī tajā, ko pats atzīmējat ar pogu 🎭 papildu rindā - nekas jauns nav mācīts un nekas personīgs netiek rādīts: ieteikumi nāk tikai no iebūvētajām vārdnīcām, jūsu rakstīšanas profils un iemācītās zonas darbojas kā ierasts (apstājas tikai to mācīšanās), kamēr vārdnīcas labojumi un bezsaistes mini-AI turpina strādāt. Nekas personīgs neiekļūst, nekas personīgs neiziet.</string>
     <string name="d89_f51_title">Teksta pārbaude, pilnīgi bezsaistē</string>
     <string name="d89_f51_desc">Viens pieskāriens 📝 papildu rindā, un mini-AI pārbauda visu lauka tekstu teikumu pa teikumam: drukas kļūdas, sajauktus vārdus, nepareizas vārdu formas, lielos un mazos burtus un nobīdījušās atstarpes. Katrs labojums vispirms ir redzams tekstā; to var lietot, noraidīt vai ierakstīt vārdu pašam. Mini-AI tikai izvēlas no dotajiem variantiem un nekad neizdomā tekstu, un teksts nekad neatstāj ierīci. Vajadzīgs modelis, ko importē vienu reizi.</string>
     <string name="d_diag_incognito_logging_title">Ierakstīt incognito laukus</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ Saīsinājums kļuva par jūsu tekstu. Lai to atsauktu, ātri divreiz nospiediet Atpakaļdzēsi.</string>
     <string name="d89_f55_title">Teksta fragmenti</string>
     <string name="d89_f55_desc">Saglabājiet garākus tekstus ar saīsinājumu, piemēram, “adr” savai adresei. Tiklīdz ierakstāt saīsinājumu, teksts parādās ieteikumu joslā; tas tiek ievietots tikai tad, kad tam pieskaraties.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Režīmi</string>
+    <string name="d729_code_mode">Koda režīms</string>
+    <string name="d729_code_mode_app">Koda režīms šajā lietotnē</string>
+    <string name="d729_tip">✨ Koda režīms raksta tieši to, kam pieskaraties. &lt;/&gt; pa kreisi to izslēdz.</string>
+    <string name="d729_forget">Aizmirst visas lietotnes</string>
+    <string name="d729_forget_summary">Lietotnes, kas vienmēr sāk koda režīmā: %1$d. Saraksts paliek šajā ierīcē un nav nevienā dublējumā.</string>
+    <string name="d89_f56_title">Koda režīms</string>
+    <string name="d89_f56_desc">Termināļiem, komandām un kodam: viss paliek tieši tā, kā uzrakstāt, bez labojumiem, automātiskiem lielajiem burtiem, automātiskām atstarpēm un ieteikumiem, un nekas netiek iemācīts. To ieslēdz poga 🎭 papildu rindā – tikai pašreizējam laukam vai pastāvīgi vienai lietotnei.</string>
 </resources>
 

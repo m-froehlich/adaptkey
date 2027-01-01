@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Predlaže razmak koji nedostaje u slijepljenim riječima</string>
     <string name="d89_f25_desc">Dvije riječi ukucane bez razmaka nude se nazad odvojeno, kao običan dodir na traci prijedloga.</string>
     <string name="d89_f26_title">Prevlačenje prema gore za dodatni red</string>
-    <string name="d89_f26_desc">Prevlačenje prema gore po tastaturi otkriva red dodatnih radnji — ploču s emotikonima, provjeru teksta, incognito režim, dugmad za klizno kucanje i mini-LLM te meni s tri tačke u kojem su postavke, prikaz zona dodira i prijedlozi podataka za prijavu. Kad je red brojeva isključen, isti potez vraća i brojke.</string>
+    <string name="d89_f26_desc">Prevlačenje prema gore po tastaturi otkriva red dodatnih radnji — ploču s emotikonima, provjeru teksta, dugme za incognito režim i režim za kod, dugmad za klizno kucanje i mini-LLM te meni s tri tačke u kojem su postavke, prikaz zona dodira i prijedlozi podataka za prijavu. Kad je red brojeva isključen, isti potez vraća i brojke.</string>
     <string name="d89_f27_title">Sigurnosna kopija i vraćanje postavki</string>
     <string name="d89_f27_desc">Izvezite postavke, sačuvana korisnička imena/e-adrese i sve što je tastatura naučila u jednu datoteku i ponovo je uvezite na drugom uređaju — lozinke nikad nisu uključene jer se nikad ne pohranjuju.</string>
     <string name="d89_f28_title">Instaliranje dodatnih jezika</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Tastatura za web-adrese</string>
     <string name="d713_back_to_keyboard">Nazad na tastaturu</string>
     <string name="d89_f50_title">Incognito polja ništa ne uče</string>
-    <string name="d89_f50_desc">U polju koje aplikacija označi kao privatno - ili u onom koje sami označite incognito prekidačem u dodatnom redu - ništa novo se ne uči i ništa lično se ne prikazuje: prijedlozi dolaze samo iz ugrađenih rječnika, vaš profil kucanja i naučene zone rade kao i obično (pauzira samo njihovo učenje), dok ispravke iz rječnika i offline mini-AI nastavljaju raditi. Ništa lično ne ulazi, ništa lično ne izlazi.</string>
+    <string name="d89_f50_desc">U polju koje aplikacija označi kao privatno - ili u onom koje sami označite dugmetom 🎭 u dodatnom redu - ništa novo se ne uči i ništa lično se ne prikazuje: prijedlozi dolaze samo iz ugrađenih rječnika, vaš profil kucanja i naučene zone rade kao i obično (pauzira samo njihovo učenje), dok ispravke iz rječnika i offline mini-AI nastavljaju raditi. Ništa lično ne ulazi, ništa lično ne izlazi.</string>
     <string name="d89_f51_title">Lektura, potpuno offline</string>
     <string name="d89_f51_desc">Jedan dodir na 📝 u dodatnom redu i mini-AI provjerava cijeli tekst u polju, rečenicu po rečenicu: greške u kucanju, pobrkane riječi, pogrešne oblike riječi, velika i mala slova i pomjerene razmake. Svaka ispravka se prvo vidi u tekstu i može se primijeniti, odbiti ili se riječ može upisati ručno. Mini-AI samo bira između ponuđenih varijanti i nikad ne izmišlja tekst, a tekst nikad ne napušta uređaj. Potreban je model koji se uvozi jednom.</string>
     <string name="d_diag_incognito_logging_title">Snimaj incognito polja</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ Skraćenica je zamijenjena vašim tekstom. Brzo dvaput pritisnite Backspace da to poništite.</string>
     <string name="d89_f55_title">Tekstualni isječci</string>
     <string name="d89_f55_desc">Sačuvajte duže tekstove pod skraćenicom, npr. „adr“ za svoju adresu. Čim upišete skraćenicu, tekst se pojavi u traci s prijedlozima; umeće se tek kada ga dodirnete.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Režimi</string>
+    <string name="d729_code_mode">Režim za kod</string>
+    <string name="d729_code_mode_app">Režim za kod u ovoj aplikaciji</string>
+    <string name="d729_tip">✨ Režim za kod piše tačno ono što dodirnete. &lt;/&gt; lijevo ga isključuje.</string>
+    <string name="d729_forget">Zaboravi sve aplikacije</string>
+    <string name="d729_forget_summary">Aplikacije koje uvijek počinju u režimu za kod: %1$d. Popis ostaje na ovom uređaju i nije ni u jednoj sigurnosnoj kopiji.</string>
+    <string name="d89_f56_title">Režim za kod</string>
+    <string name="d89_f56_desc">Za terminale, naredbe i kod: sve ostaje tačno onako kako otkucate, bez ispravki, automatskih velikih slova, automatskih razmaka i prijedloga, i ništa se ne uči. Uključuje ga dugme 🎭 u dodatnom redu, samo za trenutno polje ili trajno za aplikaciju.</string>
 </resources>
 

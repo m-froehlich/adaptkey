@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Suggère l\'espace manquant dans les mots collés</string>
     <string name="d89_f25_desc">Deux mots saisis sans espace entre eux sont proposés séparés, comme une suggestion normale de la barre à toucher.</string>
     <string name="d89_f26_title">Balayer vers le haut pour la rangée supplémentaire</string>
-    <string name="d89_f26_desc">Un balayage vers le haut sur le clavier révèle une rangée d\'actions supplémentaires — le panneau d\'émojis, la relecture, le mode incognito, des boutons pour la saisie gestuelle et le mini-LLM, et un menu à trois points avec les paramètres, la vue de vos zones de frappe et les suggestions d\'identifiants. Si la rangée de chiffres est désactivée, le même balayage ramène aussi les chiffres.</string>
+    <string name="d89_f26_desc">Un balayage vers le haut sur le clavier révèle une rangée d\'actions supplémentaires — le panneau d\'émojis, la relecture, un bouton pour les modes incognito et code, des boutons pour la saisie gestuelle et le mini-LLM, et un menu à trois points avec les paramètres, la vue de vos zones de frappe et les suggestions d\'identifiants. Si la rangée de chiffres est désactivée, le même balayage ramène aussi les chiffres.</string>
     <string name="d89_f27_title">Sauvegarder et restaurer vos paramètres</string>
     <string name="d89_f27_desc">Exportez vos paramètres, vos identifiants et e-mails enregistrés et tout ce que le clavier a appris dans un seul fichier, puis importez-le sur un autre appareil — les mots de passe n\'y figurent jamais, puisqu\'ils ne sont jamais enregistrés.</string>
     <string name="d89_f28_title">Installer des langues supplémentaires</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Clavier pour adresses web</string>
     <string name="d713_back_to_keyboard">Retour au clavier</string>
     <string name="d89_f50_title">Les champs incognito n\'apprennent rien</string>
-    <string name="d89_f50_desc">Dans un champ qu\'une app marque comme privé - ou dans celui que vous marquez vous-même avec le bouton incognito de la rangée supplémentaire - rien de nouveau n\'est appris et rien de personnel n\'est affiché : les suggestions viennent uniquement des dictionnaires intégrés, votre profil de frappe et les zones apprises fonctionnent comme d\'habitude (seul leur apprentissage est suspendu), tandis que les corrections du dictionnaire et la mini-IA hors ligne continuent de fonctionner. Rien de personnel n\'entre, rien de personnel ne sort.</string>
+    <string name="d89_f50_desc">Dans un champ qu\'une app marque comme privé - ou dans celui que vous marquez vous-même avec le bouton 🎭 de la rangée supplémentaire - rien de nouveau n\'est appris et rien de personnel n\'est affiché : les suggestions viennent uniquement des dictionnaires intégrés, votre profil de frappe et les zones apprises fonctionnent comme d\'habitude (seul leur apprentissage est suspendu), tandis que les corrections du dictionnaire et la mini-IA hors ligne continuent de fonctionner. Rien de personnel n\'entre, rien de personnel ne sort.</string>
     <string name="d89_f51_title">Relecture, entièrement hors ligne</string>
     <string name="d89_f51_desc">Un appui sur 📝 dans la rangée supplémentaire, et la mini-IA vérifie tout le texte du champ, phrase par phrase : fautes de frappe, mots confondus, formes incorrectes, majuscules et minuscules, espaces mal placées. Chaque correction s\'affiche d\'abord dans le texte ; vous pouvez l\'appliquer, la refuser ou saisir le mot vous-même. La mini-IA choisit seulement entre des variantes données et n\'invente jamais de texte, et votre texte ne quitte jamais l\'appareil. Elle nécessite le modèle, importé une seule fois.</string>
     <string name="d_diag_incognito_logging_title">Enregistrer les champs incognito</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ L\'abréviation est devenue votre texte. Appuyez deux fois rapidement sur Retour arrière pour annuler.</string>
     <string name="d89_f55_title">Extraits de texte</string>
     <string name="d89_f55_desc">Enregistrez des textes longs sous une abréviation, comme « adr » pour votre adresse. Dès que vous la saisissez, le texte apparaît dans la barre de suggestions ; il n\'est inséré que si vous le touchez.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Modes</string>
+    <string name="d729_code_mode">Mode code</string>
+    <string name="d729_code_mode_app">Mode code pour cette app</string>
+    <string name="d729_tip">✨ Le mode code écrit exactement ce que vous touchez. &lt;/&gt; à gauche le désactive.</string>
+    <string name="d729_forget">Oublier toutes les apps</string>
+    <string name="d729_forget_summary">Apps qui démarrent toujours en mode code : %1$d. La liste reste sur cet appareil et ne figure dans aucune sauvegarde.</string>
+    <string name="d89_f56_title">Mode code</string>
+    <string name="d89_f56_desc">Pour les terminaux, les commandes et le code : tout reste exactement comme vous le tapez, sans corrections, majuscules automatiques, espaces automatiques ni suggestions, et rien n\'est appris. Le bouton 🎭 de la rangée supplémentaire l\'active, pour le champ actuel seulement ou durablement pour une app.</string>
 </resources>
 

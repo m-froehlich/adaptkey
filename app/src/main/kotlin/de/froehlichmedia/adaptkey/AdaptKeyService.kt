@@ -79,6 +79,9 @@ import de.froehlichmedia.adaptkey.clipboard.ClipboardCapturePolicy
 import de.froehlichmedia.adaptkey.clipboard.ClipboardHistory
 import de.froehlichmedia.adaptkey.clipboard.ClipboardHistoryStore
 import de.froehlichmedia.adaptkey.clipboard.ClipboardPanelView
+import de.froehlichmedia.adaptkey.codemode.CodeModeAppStore
+import de.froehlichmedia.adaptkey.codemode.CodeModePolicy
+import de.froehlichmedia.adaptkey.codemode.CodeModeSign
 import de.froehlichmedia.adaptkey.credential.AddressLead
 import de.froehlichmedia.adaptkey.credential.CredentialEntry
 import de.froehlichmedia.adaptkey.credential.CredentialRanking
@@ -353,6 +356,7 @@ class AdaptKeyService : InputMethodService() {
     // D-713: to the left of suggestionBar, only in fields they belong to - see showFieldModeButtons().
     private var credentialModeButton: FieldModeButton? = null
     private var urlModeButton: FieldModeButton? = null
+    private var codeModeButton: FieldModeButton? = null
     private var proofreadPanel: ProofreadPanelView? = null
     
     /** The letters, the symbols and the emoji panel. */
@@ -600,6 +604,25 @@ class AdaptKeyService : InputMethodService() {
     // field) without ever matching an unrelated third-party field again.
     private var noSuggestionsField = false
     
+    /**
+     * D-729: whether the field takes what is typed as it stands: no correction, no automatic capitals, spaces or suggestions, nothing
+     * learned. Places that mean only some of these fields ask for those instead, such as [isPasswordField] or the layout's [urlMode].
+     */
+    private val isVerbatimField: Boolean
+        get() = loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || isCodeMode
+    
+    // D-729: the code mode as it was switched, and the field that belongs to. It outlives an input start that reports the same field again.
+    private var codeMode = CodeModePolicy.State()
+    private var codeModeField: CodeModePolicy.Field? = null
+    private val codeModeApps get() = CodeModeAppStore.of(this)
+    
+    /** D-729: password, login and web address fields and AdaptKey's own verbatim fields keep their own behaviour instead. */
+    private val isCodeModePossible: Boolean
+        get() = !isPasswordField && loginFieldKind == LoginFieldKind.NONE && !urlMode && !isUrlVariationField && !noSuggestionsField
+    
+    private val isCodeMode: Boolean
+        get() = isCodeModePossible && codeMode.effective
+    
     // D-351: whether the reactive D-62 reclaim-on-caret-move (reclaimWordAtCaretRunnable, D-350) is
     // suppressed for the currently-focused field - re-determined fresh per field in onStartInput. A
     // confirmed, Gemini-specific quirk (this exact field has behaved unusually around composing-state
@@ -634,7 +657,7 @@ class AdaptKeyService : InputMethodService() {
     // got the same rule. Typing-triggered reclaim (handleKey's CHAR branch) is unaffected: a token the
     // keyboard itself started stays owned by the keyboard.
     private val reclaimSuppressedForFieldKind: Boolean
-        get() = loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField
+        get() = isVerbatimField
     
     // D-158: whether the currently-focused field is a recognised email-address field - unlike urlMode,
     // this is *derived* from loginFieldKind (already reliably detected via InputType for D-142's own
@@ -654,7 +677,7 @@ class AdaptKeyService : InputMethodService() {
     // through LoginFieldDetector.classify - but held as its own property so the guards this round puts
     // behind it (the deferred auto-space materialisation, the double-shift case flip) state their intent
     // in field terms instead of re-deriving the classification at every site. Deliberately NARROWER than
-    // the file's usual `loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField` bypass
+    // the file's usual [isVerbatimField] bypass
     // condition: the D-650 scope is password fields - a username/email field's verbatim commit and a
     // URL field's own documented bypass behaviour are untouched (each site's own comment says which
     // condition it uses and why).
@@ -699,8 +722,7 @@ class AdaptKeyService : InputMethodService() {
     // the D-142/D-650 guards upstream, and restating them here changes nothing for those fields -
     // the term exists so the INCOGNITO state does not have to be spelled out at every site.
     private val learningSuppressed: Boolean
-        get() = isPasswordField || loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField ||
-            incognitoEffective
+        get() = isPasswordField || isVerbatimField || incognitoEffective
     
     private lateinit var emojiDataset: EmojiDataset
     
@@ -1114,8 +1136,11 @@ class AdaptKeyService : InputMethodService() {
     // resolution error) can be un-trained on undo. Null whenever the correction was not raw-coordinate-based.
     private var undoRawCorrection: OffsetModel.LearnedTap? = null
     
-    /** D-677: the text last inserted for a shortcut in this field; see [isBehindInsertedSnippet]. */
-    private var insertedSnippet = ""
+    /**
+     * The text before the caret whose last word is finished: the text last inserted for a shortcut in this field (D-677), or what stood there
+     * when the code mode ended (D-729). See [isBehindFinishedText].
+     */
+    private var finishedText = ""
     
     // D-403/D-359: armed by performAutocorrectUndo() with the exact text just reverted to - the very next
     // finalizeAndCommit() call for a matching token bypasses every correction mechanism (diacritic
@@ -1451,6 +1476,8 @@ class AdaptKeyService : InputMethodService() {
         config = settings.suggestionConfig
         controller = SuggestionController(config)
         clipboardHistory.configure(settings.clipboardRetention)
+        // D-729: read here, so that the first field does not have to wait for the file.
+        codeModeApps
         // D-626/D-627: a new keyboard session - the remaining gesture queue is derived from the
         // store's shown-flags (no separate queue persistence), and the grace counter resets.
         gestureTipQueue.onSessionStarted(FeatureTipStore.shownIds(this))
@@ -1556,7 +1583,7 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun canAskLlm(task: (LanguageRules) -> Boolean): Boolean {
         return settings.llmEnabled && llmModelStamp != 0L && !llmLoadFailed && !llmGenerationSuspended && !llmSession.isPaused &&
-            !isPasswordField && task(LanguageRulesRegistry.rulesFor(activeLanguage)) &&
+            !isPasswordField && !isCodeMode && task(LanguageRulesRegistry.rulesFor(activeLanguage)) &&
             (getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isPowerSaveMode != true
     }
     
@@ -2241,7 +2268,11 @@ class AdaptKeyService : InputMethodService() {
         val urlKeyboard = FieldModeButton(this, "🌐", getString(R.string.d713_url_keyboard))
         urlKeyboard.setOnClickListener { toggleUrlMode() }
         urlModeButton = urlKeyboard
-        for (button in listOf(credentialMode, urlKeyboard)) {
+        // D-729: the quick way out of the code mode.
+        val code = FieldModeButton(this, CodeModeSign.text(this, isForApp = false), getString(R.string.d729_code_mode))
+        code.setOnClickListener { toggleCodeMode() }
+        codeModeButton = code
+        for (button in listOf(credentialMode, urlKeyboard, code)) {
             suggestionRow.addView(button, LinearLayout.LayoutParams(SUGGESTION_BAR_HEIGHT_DP.dpToPx(), LinearLayout.LayoutParams.MATCH_PARENT))
         }
         suggestionRow.addView(bar, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
@@ -2266,8 +2297,7 @@ class AdaptKeyService : InputMethodService() {
         row.onLlmToggleClick = ExtraRowView.OnLlmToggleClickListener { toggleLlmFromExtraRow() }
         row.onProofreadClick = ExtraRowView.OnProofreadClickListener { startProofreading() }
         row.onClipboardClick = ExtraRowView.OnClipboardClickListener { toggleClipboardPanel() }
-        // D-669: the incognito toggle - the manual origin of the flag's field mode.
-        row.onIncognitoToggleClick = ExtraRowView.OnIncognitoToggleClickListener { toggleIncognitoFromExtraRow() }
+        row.onModeClick = ExtraRowView.OnModeClickListener { openModeMenu() }
         // D-144: a downward swipe on the row itself closes it too, not only on the keyboard body below.
         row.onSwipeDown = ExtraRowView.OnSwipeDownListener { dismissKeyboardOrCloseExtraRow() }
         extraRow = row
@@ -2710,6 +2740,7 @@ class AdaptKeyService : InputMethodService() {
         extraRow?.applySkin(skin)
         credentialModeButton?.applySkin(skin)
         urlModeButton?.applySkin(skin)
+        codeModeButton?.applySkin(skin)
         emojiPanel?.applySkin(skin)
         proofreadPanel?.applySkin(skin)
         clipboardPanel?.applySkin(skin)
@@ -3258,7 +3289,7 @@ class AdaptKeyService : InputMethodService() {
         capsMode = capsModeFor(info)
         clearUndo()
         revertSuppressedWord = null
-        insertedSnippet = ""
+        finishedText = ""
         keyboardView?.shifted = false
         // D-491: a fresh field must not inherit the previous field's manual-press guard - the new field's
         // own initial position derivation (onStartInputView's armShiftForNextWord, then its debounced
@@ -3274,8 +3305,7 @@ class AdaptKeyService : InputMethodService() {
         keyboardView?.urlMode = urlMode
         // D-293/D-303: one of THIS APP's OWN fields (e.g. the Learned Words casing-edit field) explicitly
         // declaring TYPE_TEXT_FLAG_NO_SUGGESTIONS is treated the same as a login/URL field for every §6/
-        // learning/suggestion bypass in this file - see each call site's own "|| noSuggestionsField" for
-        // exactly where. D-303: the package check is load-bearing, not defensive - see [noSuggestionsField]'s
+        // learning/suggestion bypass in this file, see [isVerbatimField]. D-303: the package check is load-bearing, not defensive - see [noSuggestionsField]'s
         // own field KDoc for the real-device regression (Google Keep) this guards against.
         noSuggestionsField = info != null && info.packageName == packageName &&
             (info.inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS) != 0
@@ -3315,7 +3345,8 @@ class AdaptKeyService : InputMethodService() {
         keyboardView?.touchLearningFieldAllowed = !incognitoEffective
         // D-675-followup: the log sink's suppression follows the field state at every entry.
         refreshIncognitoDiagnosticSuppression()
-        extraRow?.incognitoActive = incognitoEffective
+        startCodeMode(info, restarting)
+        showModes()
         extraRow?.swipeDownSuspended = incognitoRowPinned
         if (incognitoEffective) {
             diag("AdaptKey") {
@@ -3775,11 +3806,11 @@ class AdaptKeyService : InputMethodService() {
     }
     
     /**
-     * D-677: whether the caret stands right behind an inserted text snippet. Its last word is not taken up again there, or the next space
-     * would correct and learn it. A letter typed right behind it does continue the word.
+     * D-677, D-729: whether the caret stands right behind an inserted text snippet or behind code. Its last word is not taken up again
+     * there, or the next space would correct and learn it. A letter typed right behind it does continue the word.
      */
-    private fun isBehindInsertedSnippet(ic: InputConnection): Boolean {
-        return insertedSnippet.isNotEmpty() && ic.getTextBeforeCursor(insertedSnippet.length, 0)?.toString() == insertedSnippet
+    private fun isBehindFinishedText(ic: InputConnection): Boolean {
+        return finishedText.isNotEmpty() && ic.getTextBeforeCursor(finishedText.length, 0)?.toString() == finishedText
     }
     
     /**
@@ -3869,7 +3900,7 @@ class AdaptKeyService : InputMethodService() {
                 // and killed every double-space pair (log-confirmed: 183 ms between the presses, the
                 // second fell through as ordinary).
                 lastSpaceWriteTime = 0L
-                if (fromDoubleShift || !isBehindInsertedSnippet(ic)) {
+                if (fromDoubleShift || !isBehindFinishedText(ic)) {
                     reclaimSurroundingWord(ic, tap = null)
                 }
             }
@@ -4378,7 +4409,7 @@ class AdaptKeyService : InputMethodService() {
      * @return the address up to the caret, or null when there is none or the whole field has rules of its own
      */
     private fun addressBefore(ic: InputConnection): String? {
-        if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField) {
+        if (isVerbatimField) {
             return null
         }
         return EmailTokenPolicy.addressBefore(textBeforeForAddress(ic))
@@ -4401,7 +4432,7 @@ class AdaptKeyService : InputMethodService() {
     }
     
     private fun startsAddress(ic: InputConnection, delimiter: String): Boolean {
-        return delimiter == "@" && loginFieldKind == LoginFieldKind.NONE && !urlMode && !noSuggestionsField &&
+        return delimiter == "@" && !isVerbatimField &&
             EmailTokenPolicy.startsAddress(textBeforeForAddress(ic))
     }
     
@@ -4931,10 +4962,16 @@ class AdaptKeyService : InputMethodService() {
         showFieldModeButtons()
     }
     
+    /** D-729: shows the modes of the focused field on the mode button. */
+    private fun showModes() {
+        extraRow?.modes = ExtraRowView.Modes(incognitoEffective, isCodeMode, isCodeMode && codeMode.appRemembered)
+    }
+    
     /**
      * D-713: shows the login and the web address switch at the left of the suggestion bar in the fields they belong to. The login
      * switch is there once the field is known or suspected to be a login field, or the user has switched the mode on; in incognito it
-     * could do nothing. While the emoji search or the cursor control owns the bar, both are hidden.
+     * could do nothing. D-729: the switch of the code mode is there while that mode is on. While the emoji search or the cursor control
+     * owns the bar, all are hidden.
      */
     private fun showFieldModeButtons() {
         val isBarTaken = emojiSearchActive || cursorControlSessionActive
@@ -4944,6 +4981,17 @@ class AdaptKeyService : InputMethodService() {
             if (!isBarTaken && !incognitoEffective && (isLoginField || weakSignalKind != LoginFieldKind.NONE)) View.VISIBLE else View.GONE
         urlModeButton?.active = urlMode
         urlModeButton?.visibility = if (!isBarTaken && isUrlVariationField) View.VISIBLE else View.GONE
+        showModes()
+        codeModeButton?.let { button ->
+            val isOn = isCodeMode
+            if (button.active != isOn || button.tag != codeMode.appRemembered) {
+                button.active = isOn
+                button.tag = codeMode.appRemembered
+                button.glyph = CodeModeSign.text(this, codeMode.appRemembered)
+                button.contentDescription = getString(if (codeMode.appRemembered) R.string.d729_code_mode_app else R.string.d729_code_mode)
+            }
+            button.visibility = if (!isBarTaken && isOn) View.VISIBLE else View.GONE
+        }
     }
     
     /**
@@ -5391,8 +5439,7 @@ class AdaptKeyService : InputMethodService() {
                     val lookback = if (composing.isEmpty()) ic.getTextBeforeCursor(2, 0)?.toString() ?: "" else ""
                     if (DoubleSpacePeriodPolicy.shouldConvert(
                             featureEnabled = settings.doubleSpacePeriod,
-                            fieldAllowsConversion = loginFieldKind == LoginFieldKind.NONE && !urlMode &&
-                                !noSuggestionsField && !isPasswordField,
+                            fieldAllowsConversion = !isVerbatimField && !isPasswordField,
                             withinWindow = lastSpaceWriteTime != 0L && now - lastSpaceWriteTime <= settings.doubleTapDelayMs,
                             trailingChar = lookback.getOrNull(lookback.length - 1),
                             charBeforeTrailing = lookback.getOrNull(lookback.length - 2),
@@ -7499,27 +7546,110 @@ class AdaptKeyService : InputMethodService() {
         return items
     }
     
+    /** D-729: the lines of the mode button's menu. The code mode is left out where the field has a behaviour of its own. */
+    private fun modeMenuItems(): List<ExtraRowMenuView.Item> {
+        val items = mutableListOf(
+            ExtraRowMenuView.Item(ExtraRowView.INCOGNITO_ICON, getString(R.string.d669_extra_row_incognito), incognitoEffective) { toggleIncognito() }
+        )
+        if (isCodeModePossible) {
+            items += ExtraRowMenuView.Item(CodeModeSign.text(this, isForApp = false), getString(R.string.d729_code_mode), isCodeMode) { toggleCodeMode() }
+            val app = codeModeField?.packageName
+            if (app != null && app != packageName) {
+                items += ExtraRowMenuView.Item(CodeModeSign.text(this, isForApp = true), getString(R.string.d729_code_mode_app), codeMode.appRemembered) {
+                    toggleCodeModeForApp(app)
+                }
+            }
+        }
+        return items
+    }
+    
+    /** D-729: opens the menu of the mode button. */
+    private fun openModeMenu() = openRowMenu(modeMenuItems(), getString(R.string.d729_modes))
+    
     /** D-713: opens the menu of the extra row's three dots. */
-    private fun openExtraRowMenu() {
+    private fun openExtraRowMenu() = openRowMenu(extraRowMenuItems(), getString(R.string.d713_menu))
+    
+    private fun openRowMenu(items: List<ExtraRowMenuView.Item>, title: String) {
         val menu = extraRowMenu ?: return
         val row = extraRow ?: return
         val wrapper = inputWrapper ?: return
         val start = SystemClock.uptimeMillis()
         val bounds = Rect(0, 0, row.width, row.height)
         wrapper.offsetDescendantRectToMyCoords(row, bounds)
-        menu.show(extraRowMenuItems(), bounds.bottom, if (row.width > 0) bounds.right else wrapper.width, SkinResolver.resolve(settings.keyboardSkin, this))
-        diag("AdaptKey") { "openExtraRowMenu: tookMs=${SystemClock.uptimeMillis() - start}" }
+        menu.show(items, bounds.bottom, if (row.width > 0) bounds.right else wrapper.width, SkinResolver.resolve(settings.keyboardSkin, this), title)
+        diag("AdaptKey") { "openRowMenu: tookMs=${SystemClock.uptimeMillis() - start}" }
+    }
+    
+    /** D-729: takes over what is known about the mode into the field that starts now. */
+    private fun startCodeMode(info: EditorInfo?, restarting: Boolean) {
+        val next = CodeModePolicy.Field(info?.packageName, info?.fieldId ?: 0)
+        val isSameField = CodeModePolicy.isSameField(restarting, codeModeField, next)
+        codeMode = CodeModePolicy.onFieldStart(codeMode, isSameField, codeModeApps.contains(next.packageName))
+        codeModeField = next
+        if (codeMode.effective) {
+            diag("AdaptKey") { "startCodeMode: effective=$isCodeMode sameField=$isSameField $codeMode" }
+        }
+    }
+    
+    /** D-729: the code mode for the current field, from the mode button's menu or from the button in the suggestion bar. */
+    private fun toggleCodeMode() = changeCodeMode(CodeModePolicy.onToggle(codeMode))
+    
+    private fun toggleCodeModeForApp(app: String) {
+        val next = CodeModePolicy.onToggleApp(codeMode)
+        if (next.appRemembered) codeModeApps.add(app) else codeModeApps.remove(app)
+        changeCodeMode(next)
     }
     
     /**
-     * D-669: the extra row's incognito toggle - the manual origin of the same field mode the platform
+     * D-729: switches the code mode. The word being typed stays as it stands, in both directions, and nothing that came before the
+     * switch can change the text after it: neither a correction to be undone nor a space that is still due.
+     */
+    private fun changeCodeMode(next: CodeModePolicy.State) {
+        val ic = currentInputConnection
+        ic?.finishComposingText()
+        clearComposing()
+        casus.forget()
+        addressLead.close()
+        pendingMergeChar = null
+        resetWordEndShift()
+        clearUndo()
+        revertSuppressedWord = null
+        pendingSuggestionSpace = false
+        lastSpaceWriteTime = 0L
+        previousWord = null
+        previousPreviousWord = null
+        hyphenChain.clear()
+        codeMode = next
+        finishedText = if (isCodeMode) "" else ic?.getTextBeforeCursor(MAX_CONTEXT_LOOKBACK, 0)?.toString().orEmpty()
+        refreshGlideFieldAllowed()
+        showProofreadButton()
+        showWhetherLlmRuns()
+        clearSuggestions()
+        ic?.let { armShiftForNextWord(it) }
+        showFieldModeButtons()
+        if (isCodeMode && maybeArmFeatureTip(FeatureTipId.CODE_MODE, getString(R.string.d729_tip))) {
+            showSuggestions()
+        }
+        diag("AdaptKey") { "changeCodeMode: effective=$isCodeMode $codeMode" }
+    }
+    
+    /** D-729: the code mode offers nothing; only a tip may stand in the bar. */
+    private fun clearBarInCodeMode() {
+        clearSuggestions()
+        if (featureTips.active != null) {
+            showSuggestions()
+        }
+    }
+    
+    /**
+     * D-669: the incognito toggle of the mode button's menu - the manual origin of the same field mode the platform
      * flag auto-activates. The tap semantics are [IncognitoPolicy.onToggle]'s confirmed state machine
      * (the tap always flips the effective mode; where the mode came from decides what the tap moves).
      * The deactivation tap closes the row immediately (the confirmed call), the activation/override
      * paths keep it open and pressed; the view's touch-learning gate and the bar re-render follow the
      * new mode at once, so a mid-word toggle switches the visible candidate source without a keystroke.
      */
-    private fun toggleIncognitoFromExtraRow() {
+    private fun toggleIncognito() {
         val after = IncognitoPolicy.onToggle(
             IncognitoPolicy.State(incognitoSessionOn, incognitoFieldOverrideOff, incognitoFlagField)
         )
@@ -7527,7 +7657,7 @@ class AdaptKeyService : InputMethodService() {
         incognitoFieldOverrideOff = after.fieldOverrideOff
         applyIncognitoState()
         diag("AdaptKey") {
-            "toggleIncognitoFromExtraRow: effective=$incognitoEffective session=$incognitoSessionOn " +
+            "toggleIncognito: effective=$incognitoEffective session=$incognitoSessionOn " +
                 "override=$incognitoFieldOverrideOff flag=$incognitoFlagField"
         }
     }
@@ -7542,7 +7672,7 @@ class AdaptKeyService : InputMethodService() {
     private fun applyIncognitoState() {
         incognitoEffective = IncognitoPolicy.State(incognitoSessionOn, incognitoFieldOverrideOff, incognitoFlagField).effective
         keyboardView?.touchLearningFieldAllowed = !incognitoEffective
-        extraRow?.incognitoActive = incognitoEffective
+        showModes()
         extraRow?.swipeDownSuspended = incognitoRowPinned
         // D-675-followup: a mid-field toggle changes the log sink's suppression with the mode.
         refreshIncognitoDiagnosticSuppression()
@@ -7683,7 +7813,7 @@ class AdaptKeyService : InputMethodService() {
     
     /** The button is there where the text can be proofread, with or without a model: the tap explains how to get one. */
     private fun showProofreadButton() {
-        extraRow?.proofreadButtonVisible = !isPasswordField && !urlMode && !isUrlVariationField && proofreadLanguage() != null
+        extraRow?.proofreadButtonVisible = !isPasswordField && !isCodeMode && !urlMode && !isUrlVariationField && proofreadLanguage() != null
     }
     
     /**
@@ -8141,7 +8271,7 @@ class AdaptKeyService : InputMethodService() {
      * toggles and, D-700, when an e-mail address begins or ends.
      */
     private fun refreshGlideFieldAllowed() {
-        glideFieldAllowed = loginFieldKind == LoginFieldKind.NONE && !urlMode && !emailMode && !noSuggestionsField && !addressActive
+        glideFieldAllowed = !isVerbatimField && !emailMode && !addressActive
         keyboardView?.glideFieldAllowed = glideFieldAllowed
     }
     
@@ -8498,6 +8628,8 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun applyShiftAfterDelete(deleted: Char, ic: InputConnection) {
         when {
+            // D-729: no capital that was not asked for, also not the one just deleted.
+            isCodeMode -> keyboardView?.shifted = false
             deleted.isUpperCase() -> {
                 keyboardView?.shifted = true
                 shiftArmedByDelete = true
@@ -8621,7 +8753,7 @@ class AdaptKeyService : InputMethodService() {
             finalizeAndCommit(ic, raw.toString())
             return
         }
-        if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField) {
+        if (isVerbatimField) {
             finalizeAndCommit(ic, raw.toString())
             return
         }
@@ -8706,7 +8838,7 @@ class AdaptKeyService : InputMethodService() {
      * @return the snippet whose shortcut is exactly the composing token, or null
      */
     private fun composingSnippet(): Snippet? {
-        if (composing.isEmpty() || incognitoEffective || isPasswordField || loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField) {
+        if (composing.isEmpty() || incognitoEffective || isPasswordField || isVerbatimField) {
             return null
         }
         // "5adr" is not the shortcut "adr": a leading digit is committed on its own.
@@ -8784,7 +8916,7 @@ class AdaptKeyService : InputMethodService() {
         // field's own committed text (see captureCredentialIfLoginField), never here - a URL is simply
         // never learned into the dictionary at all, matching how it is never suggested from either
         // (refreshSuggestions).
-        if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField) {
+        if (isVerbatimField) {
             if (composing.isEmpty()) {
                 ic.commitText(delimiter, 1)
                 clearUndo()
@@ -9599,6 +9731,10 @@ class AdaptKeyService : InputMethodService() {
             ic.endBatchEdit()
         }
         clearUndo()
+        if (isCodeMode) {
+            // Here the tip's two words are counted, as the ordinary commit is never reached.
+            featureTips.onWordCommitted()
+        }
         return beforeText.length + delimiter.length
     }
     
@@ -10523,6 +10659,10 @@ class AdaptKeyService : InputMethodService() {
             clearSuggestions()
             return
         }
+        if (isCodeMode) {
+            clearBarInCodeMode()
+            return
+        }
         // D-142: a recognised login field replaces the entire ordinary pipeline below - offering a normal
         // dictionary word while entering a username/email is never useful, and a password field shows no
         // suggestions at all (see showCredentialSuggestions).
@@ -10999,7 +11139,7 @@ class AdaptKeyService : InputMethodService() {
     
     /** D-682: puts the emoji for the word at the caret into [items]. */
     private fun withEmojiChip(items: List<SuggestionController.DisplayItem>): List<SuggestionController.DisplayItem> {
-        if (!config.showEmojiChips || isPasswordField || loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || addressActive) {
+        if (!config.showEmojiChips || isPasswordField || isVerbatimField || addressActive) {
             return items
         }
         loadEmojiChipWords(activeLanguage)
@@ -11577,7 +11717,7 @@ class AdaptKeyService : InputMethodService() {
         // pipeline; the tap has its own fresh re-derivation, so a stale render can never commit.
         calcEvalChip?.let { chip ->
             val ic = currentInputConnection
-            val anchor = if (ic == null || loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || isPasswordField) {
+            val anchor = if (ic == null || isVerbatimField || isPasswordField) {
                 null
             } else {
                 ic.getTextBeforeCursor(MathTerm.LOOKBACK, 0)?.toString()?.let { MathTerm.anchor(it, chip.term) }
@@ -11591,7 +11731,7 @@ class AdaptKeyService : InputMethodService() {
         }
         timeCompletionItems?.let { items ->
             val ic = currentInputConnection
-            val fresh = if (ic == null || loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || isPasswordField) {
+            val fresh = if (ic == null || isVerbatimField || isPasswordField) {
                 null
             } else {
                 ic.getTextBeforeCursor(TIME_LOOKBACK, 0)?.let {
@@ -11765,7 +11905,7 @@ class AdaptKeyService : InputMethodService() {
      */
     private fun hyphenCompoundSuggestion(): SuggestionController.DisplayItem? {
         val input = composing.toString()
-        if (input.isEmpty() || loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField) {
+        if (input.isEmpty() || isVerbatimField) {
             return null
         }
         val compound = dictionaryStore.learnedHyphenCompoundsByPrefix(input, 1).firstOrNull() ?: return null
@@ -11943,6 +12083,10 @@ class AdaptKeyService : InputMethodService() {
      *        every ordinary call site, which keeps this function's prior behaviour unchanged.
      */
     private fun showNextWordPredictions(justPromoted: String? = null) {
+        if (isCodeMode) {
+            clearBarInCodeMode()
+            return
+        }
         handler.removeCallbacks(resortRunnable)
         showWhetherLlmRuns()
         val previous = previousWord
@@ -12128,7 +12272,7 @@ class AdaptKeyService : InputMethodService() {
      * @return true when a valid in-range run was found and the bar now shows the completion chips
      */
     private fun showTimeCompletionSuggestion(beforeCursor: CharSequence): Boolean {
-        if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || isPasswordField) {
+        if (isVerbatimField || isPasswordField) {
             return false
         }
         val suffixWord = LanguageRulesRegistry.rulesFor(activeLanguage).timeSuggestionWord()
@@ -12173,7 +12317,7 @@ class AdaptKeyService : InputMethodService() {
      * @return true when the bar now shows the chip
      */
     private fun showCalcEvalChip(): Boolean {
-        if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || isPasswordField) {
+        if (isVerbatimField || isPasswordField) {
             calcEvalChip = null
             return false
         }
@@ -13147,7 +13291,7 @@ class AdaptKeyService : InputMethodService() {
                     val shortcut = composing.toString()
                     // No space behind it: the text is finished as saved, and often a full stop or a new line follows.
                     ic.commitText(snippet.expansion, 1)
-                    insertedSnippet = snippet.expansion
+                    finishedText = snippet.expansion
                     clearComposing()
                     previousWord = null
                     previousPreviousWord = null
@@ -13542,7 +13686,7 @@ class AdaptKeyService : InputMethodService() {
         // for now - exactly like B-02's own pre-existing proper-noun exception already was, silently
         // capitalising at commit without ever live-arming Shift either.
         tokenShiftLiveArmed = tokenPreviousHyphenSegment != null && !tokenPreviousHyphenSegmentAtSentenceStart &&
-            tokenPreviousHyphenSegment?.firstOrNull()?.isUpperCase() == true && EmailTokenPolicy.addressBefore(before) == null
+            tokenPreviousHyphenSegment?.firstOrNull()?.isUpperCase() == true && !isCodeMode && EmailTokenPolicy.addressBefore(before) == null
         if (tokenShiftLiveArmed) {
             keyboardView?.shifted = true
             // D-404-followup: also arms the C-07 grace guard - a hyphen-chain segment capitalising only
@@ -13809,9 +13953,9 @@ class AdaptKeyService : InputMethodService() {
         // handler) - before any composing/commit logic ever runs, so "commit verbatim" alone could not save a
         // URL field's very first character from arriving pre-capitalised (reported directly: a browser
         // address bar auto-capitalising its first letter). Matches the exact
-        // `loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField` condition already used consistently at every
+        // [isVerbatimField] condition already used consistently at every
         // other §6-bypass point in this file (finalizeAndCommit, handlePunctuationDelimiter).
-        if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || addressActive) {
+        if (isVerbatimField || addressActive) {
             keyboardView?.shifted = false
             keyboardView?.pendingSpaceIndicator = false
             shiftGuardedArm = false
@@ -13873,7 +14017,7 @@ class AdaptKeyService : InputMethodService() {
      * it) - the space really is still pending at that point, only deferred past the quote, not resolved.
      */
     private fun updatePendingSpaceIndicator(ic: InputConnection) {
-        keyboardView?.pendingSpaceIndicator = loginFieldKind == LoginFieldKind.NONE && !urlMode && !noSuggestionsField &&
+        keyboardView?.pendingSpaceIndicator = !isVerbatimField &&
             composing.isEmpty() && selectionCollapsed &&
             pendingSentenceMark(ic.getTextBeforeCursor(2, 0)?.toString() ?: "") != null && addressBefore(ic) == null
     }
@@ -13915,7 +14059,7 @@ class AdaptKeyService : InputMethodService() {
      * moment later and hide it again. [reclaimPending] closes that gap directly.
      */
     private fun reclaimPossible(ic: InputConnection): Boolean {
-        if (loginFieldKind != LoginFieldKind.NONE || urlMode || noSuggestionsField || composing.isNotEmpty() || reclaimPending) {
+        if (isVerbatimField || composing.isNotEmpty() || reclaimPending) {
             return false
         }
         // Perf: our own settled commit already proved no word touches the caret - no read needed.
@@ -13928,7 +14072,7 @@ class AdaptKeyService : InputMethodService() {
         if (reclaimPossibleCacheEcho == selectionEchoSerial && reclaimPossibleCacheMutation == editorIpc.mutations) {
             return reclaimPossibleCacheValue
         }
-        if (isBehindInsertedSnippet(ic)) {
+        if (isBehindFinishedText(ic)) {
             return false
         }
         // Only the characters directly at the caret decide, so a one-character window suffices.
@@ -14064,8 +14208,8 @@ class AdaptKeyService : InputMethodService() {
                 // text - unlike the masked password case) but suppresses the store writes behind it:
                 // no casing override is learned, no entry recased, no override deleted. Deliberately
                 // the narrow [incognitoEffective], not the broad learningSuppressed - the login-field
-                // behaviour above is D-646's own confirmed semantics and stays untouched.
-                if (!incognitoEffective) {
+                // behaviour above is D-646's own confirmed semantics and stays untouched. D-729: code teaches nothing either.
+                if (!incognitoEffective && !isCodeMode) {
                     migrateLearnedCasing(preFlip, composing.toString())
                     contextInText(ic, composing.toString())?.previous?.let { decideSpelling(composing.toString(), it) }
                 }
@@ -14201,8 +14345,8 @@ class AdaptKeyService : InputMethodService() {
      * @return true when a real space should actually be committed before the next character
      */
     private fun shouldMaterializeSpace(pendingMark: Char?, ic: InputConnection): Boolean {
-        // D-700: the period inside an address owes nothing.
-        return (pendingMark == null || addressBefore(ic) == null) && DeferredSpacePolicy.shouldMaterializeSpace(
+        // D-700: the period inside an address owes nothing. D-729: in code mode nothing does, whoever wrote the mark.
+        return !isCodeMode && (pendingMark == null || addressBefore(ic) == null) && DeferredSpacePolicy.shouldMaterializeSpace(
             isPasswordField = isPasswordField,
             pendingMark = pendingMark,
             upperArmed = isUpperArmed(),

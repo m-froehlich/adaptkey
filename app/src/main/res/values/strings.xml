@@ -98,7 +98,7 @@
     <string name="d89_f25_title">Suggests the missing space in run-together words</string>
     <string name="d89_f25_desc">Two words typed without a space in between are offered back apart, as a normal suggestion-bar tap.</string>
     <string name="d89_f26_title">Swipe up for the extra row</string>
-    <string name="d89_f26_desc">An upward swipe on the keyboard reveals a row of extra actions — the emoji panel, proofreading, incognito mode, buttons for glide typing and the mini-LLM, and a three-dot menu with the settings, the view of your touch zones and login suggestions. With the number row switched off, it brings the digits row back as well.</string>
+    <string name="d89_f26_desc">An upward swipe on the keyboard reveals a row of extra actions — the emoji panel, proofreading, a button for incognito and code mode, buttons for glide typing and the mini-LLM, and a three-dot menu with the settings, the view of your touch zones and login suggestions. With the number row switched off, it brings the digits row back as well.</string>
     <string name="d89_f27_title">Back up and restore your settings</string>
     <string name="d89_f27_desc">Export your settings, saved usernames/emails, and everything the keyboard has learned to a single file, and import it again on another device — passwords are never included, since they\'re never stored in the first place.</string>
     <string name="d89_f28_title">Install additional languages</string>
@@ -664,7 +664,7 @@
     <string name="d713_url_keyboard">Keyboard for web addresses</string>
     <string name="d713_back_to_keyboard">Back to the keyboard</string>
     <string name="d89_f50_title">Incognito mode</string>
-    <string name="d89_f50_desc">In a field an app marks private - or one you mark yourself with the extra row\'s incognito toggle - nothing new is learned and nothing personal is shown: suggestions come from the built-in dictionaries alone, your typing profile and learned key zones keep working as usual (only their learning pauses), and the offline mini-AI keeps working. Nothing personal goes in, nothing personal comes out.</string>
+    <string name="d89_f50_desc">In a field an app marks private - or one you mark yourself with the 🎭 button in the extra row - nothing new is learned and nothing personal is shown: suggestions come from the built-in dictionaries alone, your typing profile and learned key zones keep working as usual (only their learning pauses), and the offline mini-AI keeps working. Nothing personal goes in, nothing personal comes out.</string>
     <string name="d89_f51_title">Proofreading, completely offline</string>
     <string name="d89_f51_desc">One tap on 📝 in the extra row, and the mini-AI checks the whole text in the field, sentence by sentence: typos, confused words ("your"/"you\'re"), wrong word forms, capitalisation and misplaced spaces. You see every correction in the text first and can apply it, reject it or type the word yourself. The mini-AI only chooses between given variants and never invents text, and your text never leaves the device. It needs the model, which is imported once.</string>
     <string name="d_diag_incognito_logging_title">Record incognito fields</string>
@@ -769,5 +769,14 @@
     <string name="d677_tip_snippet_chip">✨ The short form has become your text. Press Backspace twice quickly to undo it.</string>
     <string name="d89_f55_title">Text snippets</string>
     <string name="d89_f55_desc">Save longer texts under a short form, such as “adr” for your address. As soon as you type the short form, the text appears in the suggestion bar; it is only inserted when you tap it.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Modes</string>
+    <string name="d729_code_mode">Code mode</string>
+    <string name="d729_code_mode_app">Code mode for this app</string>
+    <string name="d729_tip">✨ Code mode types exactly what you tap. &lt;/&gt; on the left switches it off.</string>
+    <string name="d729_forget">Forget all apps</string>
+    <string name="d729_forget_summary">Apps that always start in code mode: %1$d. The list stays on this device and is in no backup.</string>
+    <string name="d89_f56_title">Code mode</string>
+    <string name="d89_f56_desc">For terminals, commands and code: everything stays exactly as you type it, without corrections, automatic capitals, automatic spaces or suggestions, and nothing is learned. The 🎭 button in the extra row switches it on, just for the current field or permanently for an app.</string>
 </resources>
 

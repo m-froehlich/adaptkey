@@ -37320,3 +37320,28 @@ D-727 waren sie noch auf der Symbolseite geblieben.
 mehr rechts Platz und dreht sich dort um; die runde Klammer bleibt unter dem Finger.
 
 **Geprüft:** Reihenfolge und Vorauswahl aller vier Popups in der echten View bei 360 und 411 dp, m zusätzlich bei 800 dp. Vom Nutzer am selben Tag auf dem Handy bestätigt.
+
+## §751 - D-729: Code-Modus und Modus-Knopf (1.6.74)
+
+**Anlass:** GitHub-Issue 41 wünscht einen Modus für Code und Terminal. Der Nutzer vermisst ihn selbst, vor allem um kurz Code in Fließtext einzubetten.
+
+**Entscheidungen des Nutzers (2027-01-01):** Ein Sammelknopf 🎭 für die Modi statt des Inkognito-Knopfs, rechts neben den drei Punkten: rechts die
+Modus-Umschalter, links die Funktionen. Zwei Formen, nur für das Feld und gemerkt für die App, damit ein eingebettetes Stück Code die App nicht merkt. Die
+gemerkte Form zeigt immer `</>` mit Schloss, nie das Schloss allein. Die gemerkten Apps stehen in keinem Backup.
+
+**Umsetzung:** Die Bedingung für Felder, die den Text unverändert nehmen, stand an 18 Stellen ausgeschrieben und ist nun `isVerbatimField`; der Code-Modus ist
+ein Teil davon. Das Merken der Apps liegt in einer eigenen Datei unter `noBackupFilesDir`, weil Android die SharedPreferences mitsichert.
+
+**Gefunden:** Die vorhandene Sonderbehandlung solcher Felder reichte für "genau wie getippt" nicht: Nach einem Bindestrich hinter einem Großbuchstaben
+("X-Foo") wurde der nächste groß, ein gelöschter Großbuchstabe schaltete Shift wieder ein, und ein Komma oder eine Abkürzung ("z.b") schob ein Leerzeichen
+ein. Im Code-Modus ist das aus; in den Feldern für Webadressen und Anmeldedaten bleibt es, wie es war. Nach dem Ausschalten hätte die Tastatur das letzte
+Wort wieder aufgenommen und beim nächsten Leerzeichen korrigiert; das verhindert dieselbe Sperre wie hinter einem Textbaustein (`isBehindFinishedText`). Auf dem
+aktiven Knopf war das helle `</>` im dunklen Skin kaum zu lesen; seine Farbe richtet sich nun nach dem Knopf (`Skin.extraRowActiveText`).
+
+**Geprüft:** Jede Zeile der Zustandstabellen, im echten Service Korrektur, Großschreibung, Leerzeichen, Lernen, Feldwechsel, gemerkte Apps und das Umschalten
+mitten im Wort.
+
+**Rückmeldung vom Handy (2027-01-01):** In Google Keep bleibt der Modus beim Tippen an und endet beim Wechsel in die Überschrift, für die App gemerkt bleibt
+er. In Signal übersteht er das Abschicken, in Termux funktioniert er, und die Zeichen passen. Auf einer Webseite überlebt er auch den Wechsel in ein
+anderes Feld. Das widerspricht der Annahme im Plan. Vermutlich meldet der Browser den Wechsel als Neustart desselben Felds (`restarting`), was ein
+Protokoll vom Handy erst noch belegen müsste. Der Nutzer findet das im Browser gut, es bleibt so.

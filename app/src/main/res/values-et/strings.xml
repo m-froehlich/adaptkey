@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Soovitab puuduvat tühikut kokkukirjutatud sõnades</string>
     <string name="d89_f25_desc">Kaks ilma tühikuta kirjutatud sõna pakutakse tagasi lahus, tavalise soovitusriba puudutusena.</string>
     <string name="d89_f26_title">Ülespühkimine lisarea jaoks</string>
-    <string name="d89_f26_desc">Klaviatuuril ülespoole pühkimine toob nähtavale lisatoimingute rea — emojipaneeli, teksti kontrolli, privaatse režiimi, libiseva kirjutamise ja mini-LLM-i nupud ning kolme punktiga menüü, kus on seaded, puutetsoonide vaade ja sisselogimisandmete soovitused. Kui numbririda on välja lülitatud, toob sama pühkimine ka numbrid tagasi.</string>
+    <string name="d89_f26_desc">Klaviatuuril ülespoole pühkimine toob nähtavale lisatoimingute rea — emojipaneeli, teksti kontrolli, privaatse ja koodirežiimi nupu, libiseva kirjutamise ja mini-LLM-i nupud ning kolme punktiga menüü, kus on seaded, puutetsoonide vaade ja sisselogimisandmete soovitused. Kui numbririda on välja lülitatud, toob sama pühkimine ka numbrid tagasi.</string>
     <string name="d89_f27_title">Seadete varundamine ja taastamine</string>
     <string name="d89_f27_desc">Ekspordi oma seaded, salvestatud kasutajanimed/e-posti aadressid ja kõik, mida klaviatuur on õppinud, ühte faili ning impordi see uuesti teises seadmes — paroole ei lisata kunagi, sest neid ei salvestata kunagi.</string>
     <string name="d89_f28_title">Lisakeelte installimine</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Klaviatuur veebiaadresside jaoks</string>
     <string name="d713_back_to_keyboard">Tagasi klaviatuurile</string>
     <string name="d89_f50_title">Privaatsed väljad ei õpi midagi</string>
-    <string name="d89_f50_desc">Väljal, mille rakendus märgib privaatsena - või mis märgid ise lisarea inkognito lülitiga - ei õpetata midagi uut ega näidata midagi isiklikku: soovitused tulevad ainult kaasasolevatest sõnaraamatutest, sinu kirjutamisprofiil ja õpitud tsoonid töötavad nagu tavaliselt (peatub ainult nende õppimine), samas kui sõnaraamatu parandused ja võrguühenduseta mini-AI töötavad edasi. Isiklikku ei satu sisse, isiklikku ei tule välja.</string>
+    <string name="d89_f50_desc">Väljal, mille rakendus märgib privaatsena - või mis märgid ise lisarea nupuga 🎭 - ei õpetata midagi uut ega näidata midagi isiklikku: soovitused tulevad ainult kaasasolevatest sõnaraamatutest, sinu kirjutamisprofiil ja õpitud tsoonid töötavad nagu tavaliselt (peatub ainult nende õppimine), samas kui sõnaraamatu parandused ja võrguühenduseta mini-AI töötavad edasi. Isiklikku ei satu sisse, isiklikku ei tule välja.</string>
     <string name="d89_f51_title">Korrektuur, täielikult võrguühenduseta</string>
     <string name="d89_f51_desc">Üks puudutus nupul 📝 lisareal ja mini-AI kontrollib kogu välja teksti lause haaval: trükivead, segi aetud sõnad, valed sõnavormid, suured ja väikesed tähed ning nihkunud tühikud. Iga parandus on enne tekstis näha ja selle saab rakendada, tagasi lükata või sõna ise kirjutada. Mini-AI valib ainult etteantud variantide vahel ega mõtle kunagi teksti välja, ja tekst ei lahku kunagi seadmest. Vaja on mudelit, mis imporditakse üks kord; eesti keele jaoks pole see veel saadaval.</string>
     <string name="d_diag_incognito_logging_title">Salvesta privaatseid välju</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ Lühendist sai sinu tekst. Tagasivõtmiseks vajuta kiiresti kaks korda Tagasilüket.</string>
     <string name="d89_f55_title">Tekstijupid</string>
     <string name="d89_f55_desc">Salvesta pikemad tekstid lühendi alla, näiteks „adr“ oma aadressi jaoks. Kohe, kui lühendi kirjutad, ilmub tekst soovituste ribale; see lisatakse alles siis, kui seda puudutad.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Režiimid</string>
+    <string name="d729_code_mode">Koodirežiim</string>
+    <string name="d729_code_mode_app">Koodirežiim selles rakenduses</string>
+    <string name="d729_tip">✨ Koodirežiim kirjutab täpselt seda, mida puudutad. Vasakul olev &lt;/&gt; lülitab selle välja.</string>
+    <string name="d729_forget">Unusta kõik rakendused</string>
+    <string name="d729_forget_summary">Rakendused, mis algavad alati koodirežiimis: %1$d. Loend jääb sellesse seadmesse ega ole üheski varukoopias.</string>
+    <string name="d89_f56_title">Koodirežiim</string>
+    <string name="d89_f56_desc">Terminalide, käskude ja koodi jaoks: kõik jääb täpselt nii, nagu sa kirjutad, ilma paranduste, automaatsete suurtähtede, automaatsete tühikute ja soovitusteta, ning midagi ei õpita. Selle lülitab sisse lisarea nupp 🎭, kas ainult praeguse välja või püsivalt ühe rakenduse jaoks.</string>
 </resources>
 

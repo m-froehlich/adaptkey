@@ -81,7 +81,7 @@
     <string name="d89_f25_title">Predlaga manjkajoči presledek med besedama</string>
     <string name="d89_f25_desc">Besedi, natipkani brez presledka, sta ponujeni ločeno kot običajen predlog v vrstici.</string>
     <string name="d89_f26_title">Poteg navzgor za dodatno vrstico</string>
-    <string name="d89_f26_desc">Poteg navzgor po tipkovnici odpre vrstico z dodatnimi dejanji: plošča z emodžiji, pregled besedila, način brez beleženja, gumba za tipkanje z drsenjem in mini-LLM ter meni s tremi pikami, v katerem so nastavitve, prikaz območij dotika in predlogi podatkov za prijavo. Če je vrstica s številkami izklopljena, prikliče nazaj tudi njo.</string>
+    <string name="d89_f26_desc">Poteg navzgor po tipkovnici odpre vrstico z dodatnimi dejanji: plošča z emodžiji, pregled besedila, gumb za način brez beleženja in način za kodo, gumba za tipkanje z drsenjem in mini-LLM ter meni s tremi pikami, v katerem so nastavitve, prikaz območij dotika in predlogi podatkov za prijavo. Če je vrstica s številkami izklopljena, prikliče nazaj tudi njo.</string>
     <string name="d89_f27_title">Varnostna kopija in obnovitev nastavitev</string>
     <string name="d89_f27_desc">Nastavitve, shranjena uporabniška imena in e-naslove ter vse, kar se je tipkovnica naučila, izvozite v eno datoteko in jo uvozite v drugi napravi. Gesla niso nikoli vključena, ker se sploh ne shranjujejo.</string>
     <string name="d89_f28_title">Namestitev dodatnih jezikov</string>
@@ -539,7 +539,7 @@
     <string name="d713_url_keyboard">Tipkovnica za spletne naslove</string>
     <string name="d713_back_to_keyboard">Nazaj na tipkovnico</string>
     <string name="d89_f50_title">Način brez beleženja</string>
-    <string name="d89_f50_desc">V polju, ki ga aplikacija označi kot zasebno ali ga tako označite sami s stikalom v dodatni vrstici, se nič novega ne nauči in nič osebnega ne prikaže: predlogi so samo iz vgrajenih slovarjev, vaš profil tipkanja in naučena območja tipk delujejo kot običajno (ustavi se le njihovo učenje), mini UI brez povezave pa deluje naprej. Nič osebnega noter, nič osebnega ven.</string>
+    <string name="d89_f50_desc">V polju, ki ga aplikacija označi kot zasebno ali ga tako označite sami z gumbom 🎭 v dodatni vrstici, se nič novega ne nauči in nič osebnega ne prikaže: predlogi so samo iz vgrajenih slovarjev, vaš profil tipkanja in naučena območja tipk delujejo kot običajno (ustavi se le njihovo učenje), mini UI brez povezave pa deluje naprej. Nič osebnega noter, nič osebnega ven.</string>
     <string name="d89_f51_title">Pregled besedila, povsem brez povezave</string>
     <string name="d89_f51_desc">En dotik 📝 v dodatni vrstici in mini UI stavek za stavkom preveri celotno besedilo v polju: zatipke, zamenjane besede, napačne oblike besed, velike začetnice in napačne presledke. Vsak popravek najprej vidite v besedilu in ga lahko uporabite, zavrnete ali besedo natipkate sami. Mini UI izbira samo med danimi možnostmi in si besedila nikoli ne izmišljuje, vaše besedilo pa nikoli ne zapusti naprave. Potrebuje model, ki ga uvozite enkrat.</string>
     <string name="d_diag_incognito_logging_title">Snemaj polja brez beleženja</string>
@@ -640,4 +640,13 @@
     <string name="d677_tip_snippet_chip">✨ Okrajšava je postala vaše besedilo. Za razveljavitev dvakrat hitro pritisnite vračalko.</string>
     <string name="d89_f55_title">Besedilni odlomki</string>
     <string name="d89_f55_desc">Shranite daljša besedila pod okrajšavo, na primer »adr« za svoj naslov. Takoj ko vnesete okrajšavo, se besedilo prikaže v vrstici s predlogi; vstavi se šele, ko se ga dotaknete.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Načini</string>
+    <string name="d729_code_mode">Način za kodo</string>
+    <string name="d729_code_mode_app">Način za kodo v tej aplikaciji</string>
+    <string name="d729_tip">✨ Način za kodo napiše natanko to, česar se dotaknete. Izklopi ga &lt;/&gt; na levi.</string>
+    <string name="d729_forget">Pozabi vse aplikacije</string>
+    <string name="d729_forget_summary">Aplikacije, ki se vedno začnejo v načinu za kodo: %1$d. Seznam ostane v tej napravi in ni v nobeni varnostni kopiji.</string>
+    <string name="d89_f56_title">Način za kodo</string>
+    <string name="d89_f56_desc">Za terminale, ukaze in kodo: vse ostane natanko tako, kot natipkate, brez popravkov, samodejnih velikih začetnic, samodejnih presledkov in predlogov, in nič se ne nauči. Vklopi ga gumb 🎭 v dodatni vrstici, samo za trenutno polje ali trajno za aplikacijo.</string>
 </resources>

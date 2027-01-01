@@ -67,4 +67,14 @@
 
     </PreferenceCategory>
 
+    <!-- D-729: a row without a list, as the names of the apps would need package visibility. A single app is removed in its own menu. -->
+    <PreferenceCategory android:key="cat_code_mode_group" android:title="@string/d729_code_mode">
+
+        <Preference
+            android:key="d729_forget_code_mode_apps"
+            android:title="@string/d729_forget"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
 </PreferenceScreen>

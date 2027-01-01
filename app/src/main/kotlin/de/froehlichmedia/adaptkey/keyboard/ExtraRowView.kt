@@ -18,6 +18,7 @@ import android.view.ViewConfiguration
 import android.widget.FrameLayout
 import android.widget.TextView
 import de.froehlichmedia.adaptkey.R
+import de.froehlichmedia.adaptkey.codemode.CodeModeSign
 import de.froehlichmedia.adaptkey.gesture.SwipeDirection
 import de.froehlichmedia.adaptkey.gesture.SwipeGesture
 import de.froehlichmedia.adaptkey.gesture.TouchSequenceTracker
@@ -105,11 +106,20 @@ class ExtraRowView @JvmOverloads constructor(
         fun onClipboardClick()
     }
     
-    /** D-669: invoked when the incognito toggle button is tapped. */
-    fun interface OnIncognitoToggleClickListener {
+    /** D-729: invoked when the mode button is tapped. */
+    fun interface OnModeClickListener {
         
-        fun onIncognitoToggleClick()
+        fun onModeClick()
     }
+    
+    /**
+     * D-729: the modes in effect for the focused field.
+     *
+     * @property isIncognito D-669: whether nothing is learned here, set by the app or by hand
+     * @property isCode whether the code mode is on
+     * @property isCodeForApp whether it is on because the app is remembered
+     */
+    data class Modes(val isIncognito: Boolean = false, val isCode: Boolean = false, val isCodeForApp: Boolean = false)
     
     /** D-144: invoked when a downward swipe anywhere on the row dismisses/closes, mirroring G-03. */
     fun interface OnSwipeDownListener {
@@ -125,7 +135,7 @@ class ExtraRowView @JvmOverloads constructor(
     
     var onLlmToggleClick: OnLlmToggleClickListener? = null
     
-    var onIncognitoToggleClick: OnIncognitoToggleClickListener? = null
+    var onModeClick: OnModeClickListener? = null
     
     var onProofreadClick: OnProofreadClickListener? = null
     
@@ -170,19 +180,18 @@ class ExtraRowView @JvmOverloads constructor(
             llmToggleButton.setTextColor(llmTextColor(value))
         }
     
-    /**
-     * D-669: reflects whether incognito is currently effective for the focused field (the platform flag
-     * or the manual session) - the button is control AND indicator, so this is pressed whatever the
-     * origin. The service sets it per field in onStartInput and again on every toggle tap.
-     */
-    var incognitoActive: Boolean = false
+    /** D-729: the modes in effect, whatever switched them on. The mode button shows them. */
+    var modes: Modes = Modes()
         set(value) {
+            if (field == value) {
+                return
+            }
             field = value
-            incognitoToggleButton.background = buttonBackground(value)
+            showModes()
         }
     
     /**
-     * D-669: while incognito is effective the row is pinned - the toggle is its only off-switch, so the
+     * D-669: while incognito is effective the row is pinned - the mode button's menu is its only off-switch, so the
      * D-144 swipe-down dismiss claims nothing here (the service's [dismissKeyboardOrCloseExtraRow]
      * counterpart skips its own row-close step as well). The emoji panel's D-507 escape is unaffected:
      * the service still dismisses from the panel, and this suspension only ever concerns this row's own
@@ -253,13 +262,8 @@ class ExtraRowView @JvmOverloads constructor(
         setTextColor(llmTextColor(false))
     }
     
-    // D-669: the incognito toggle. Glyph per the same precedent as GLIDE_ICON: a
-    // deliberate Unicode glyph instead of a bundled asset (no asset pipeline, no extra licence) - the
-    // dark sunglasses, the one incognito-shaped glyph every user already knows from the browsers that
-    // SEND this very flag. The device check confirms the rendering; a vector drawable is the fallback
-    // if it renders inconsistently.
-    private val incognitoToggleButton =
-        buttonFor(INCOGNITO_ICON, R.string.d669_extra_row_incognito) { onIncognitoToggleClick?.onIncognitoToggleClick() }
+    // D-729: opens the menu with the modes, in the place of D-669's incognito toggle.
+    private val modeButton = buttonFor(MODES_ICON, R.string.d729_modes) { onModeClick?.onModeClick() }
     
     private val proofreadButton = buttonFor(PROOFREAD_ICON, R.string.d673_title) { onProofreadClick?.onProofreadClick() }.apply {
         visibility = View.GONE
@@ -270,10 +274,10 @@ class ExtraRowView @JvmOverloads constructor(
     }
     
     /** From the left edge inwards. */
-    private val startButtons = listOf(emojiButton, incognitoToggleButton, proofreadButton, clipboardButton)
+    private val startButtons = listOf(emojiButton, proofreadButton, clipboardButton)
     
-    /** From the right edge inwards. */
-    private val endButtons = listOf(menuButton, llmToggleButton, glideToggleButton)
+    /** From the right edge inwards: what switches a mode, while functions are on the left (D-729). */
+    private val endButtons = listOf(menuButton, modeButton, llmToggleButton, glideToggleButton)
     
     private val content = FrameLayout(context)
     
@@ -556,6 +560,24 @@ class ExtraRowView @JvmOverloads constructor(
         }
     }
     
+    /** D-729: incognito comes first, as it is about privacy; the code mode still shows in the suggestion bar then. */
+    private fun showModes() {
+        modeButton.text = when {
+            modes.isIncognito -> INCOGNITO_ICON
+            modes.isCode -> CodeModeSign.text(context, modes.isCodeForApp)
+            else -> MODES_ICON
+        }
+        val isActive = modes.isIncognito || modes.isCode
+        modeButton.setTextColor(if (isActive) skin.extraRowActiveText else skin.extraRowButtonText)
+        modeButton.background = buttonBackground(isActive)
+        val active = listOfNotNull(
+            R.string.d669_extra_row_incognito.takeIf { modes.isIncognito },
+            (if (modes.isCodeForApp) R.string.d729_code_mode_app else R.string.d729_code_mode).takeIf { modes.isCode }
+        )
+        val title = context.getString(R.string.d729_modes)
+        modeButton.contentDescription = if (active.isEmpty()) title else active.joinToString(prefix = "$title: ") { context.getString(it) }
+    }
+    
     /** The mini-LLM's amber, darker on a light button so that the small letters stay readable. */
     private fun llmTextColor(active: Boolean): Int {
         val isLight = Skin.luminance(if (active) skin.extraRowButtonActive else skin.extraRowButton) > 0.5f
@@ -598,11 +620,11 @@ class ExtraRowView @JvmOverloads constructor(
         menuButton.background = buttonBackground(touchZoneVisible)
         glideToggleButton.background = buttonBackground(glideTypingActive)
         llmToggleButton.background = buttonBackground(llmActive)
-        incognitoToggleButton.background = buttonBackground(incognitoActive)
-        for (button in listOf(menuButton, glideToggleButton, incognitoToggleButton)) {
+        for (button in listOf(menuButton, glideToggleButton)) {
             button.setTextColor(newSkin.extraRowButtonText)
         }
         llmToggleButton.setTextColor(llmTextColor(llmActive))
+        showModes()
     }
     
     /**
@@ -664,6 +686,9 @@ class ExtraRowView @JvmOverloads constructor(
         
         /** D-694: the same in every language. */
         private const val LLM_LABEL = "LLM"
+        
+        /** D-729: the mode button while no mode is on. */
+        internal const val MODES_ICON = "🎭"
         // D-669: the incognito icon - the dark sunglasses (U+1F576), the one incognito-shaped glyph every
         // user already knows from the private tabs that SEND the platform flag. Same deliberate-Unicode-
         // glyph precedent as GLIDE_ICON (no asset pipeline, no extra licence); the device list checks the

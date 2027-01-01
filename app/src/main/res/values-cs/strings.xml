@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Navrhne chybějící mezeru ve slepených slovech</string>
     <string name="d89_f25_desc">Dvě slova napsaná bez mezery se nabídnou zpět odděleně jako běžné klepnutí na liště návrhů.</string>
     <string name="d89_f26_title">Přejetí nahoru pro další řadu</string>
-    <string name="d89_f26_desc">Přejetí nahoru po klávesnici odkryje řadu dalších akcí — panel emoji, kontrolu textu, režim inkognito, tlačítka pro tažení prstem a mini-LLM a nabídku se třemi tečkami, kde jsou nastavení, zobrazení zón dotyku a návrhy přihlašovacích údajů. Při vypnuté řadě číslic vrátí stejné přejetí i číslice.</string>
+    <string name="d89_f26_desc">Přejetí nahoru po klávesnici odkryje řadu dalších akcí — panel emoji, kontrolu textu, tlačítko pro režim inkognito a režim kódu, tlačítka pro tažení prstem a mini-LLM a nabídku se třemi tečkami, kde jsou nastavení, zobrazení zón dotyku a návrhy přihlašovacích údajů. Při vypnuté řadě číslic vrátí stejné přejetí i číslice.</string>
     <string name="d89_f27_title">Záloha a obnovení nastavení</string>
     <string name="d89_f27_desc">Exportujte nastavení, uložená uživatelská jména/e-maily a vše, co se klávesnice naučila, do jediného souboru a znovu ho importujte na jiném zařízení — hesla nejsou nikdy zahrnuta, protože se nikdy neukládají.</string>
     <string name="d89_f28_title">Instalace dalších jazyků</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Klávesnice pro webové adresy</string>
     <string name="d713_back_to_keyboard">Zpět na klávesnici</string>
     <string name="d89_f50_title">Pola inkognito se nic neučí</string>
-    <string name="d89_f50_desc">V poli, které aplikace označí jako soukromé - nebo v tom, které si sami označíte přepínačem inkognito v přídavném řádku - se nic nového neučí a nic osobního se nezobrazuje: návrhy přicházejí pouze z vestavěných slovníků, váš profil psaní a naučené zóny fungují jako obvykle (pauzuje jen jejich učení), zatímco opravy ze slovníku i offline mini-AI dál fungují. Nic osobního nevstoupí, nic osobního nevyjde.</string>
+    <string name="d89_f50_desc">V poli, které aplikace označí jako soukromé - nebo v tom, které si sami označíte tlačítkem 🎭 v přídavném řádku - se nic nového neučí a nic osobního se nezobrazuje: návrhy přicházejí pouze z vestavěných slovníků, váš profil psaní a naučené zóny fungují jako obvykle (pauzuje jen jejich učení), zatímco opravy ze slovníku i offline mini-AI dál fungují. Nic osobního nevstoupí, nic osobního nevyjde.</string>
     <string name="d89_f51_title">Korektura, zcela offline</string>
     <string name="d89_f51_desc">Jedno klepnutí na 📝 v přídavném řádku a mini-AI zkontroluje celý text v poli, větu po větě: překlepy, zaměněná slova, chybné tvary slov, velká a malá písmena i posunuté mezery. Každá oprava je nejdřív vidět v textu a lze ji použít, odmítnout nebo slovo napsat ručně. Mini-AI jen vybírá mezi danými variantami a nikdy si text nevymýšlí a text nikdy neopustí zařízení. Je potřeba model, který se importuje jednou.</string>
     <string name="d_diag_incognito_logging_title">Zaznamenávat pole inkognito</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ Ze zkratky se stal váš text. Chcete-li to vrátit, stiskněte dvakrát rychle Backspace.</string>
     <string name="d89_f55_title">Textové zkratky</string>
     <string name="d89_f55_desc">Uložte si delší texty pod zkratkou, například „adr“ pro svou adresu. Jakmile zkratku napíšete, text se objeví v liště návrhů; vloží se, až když na něj klepnete.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Režimy</string>
+    <string name="d729_code_mode">Režim kódu</string>
+    <string name="d729_code_mode_app">Režim kódu pro tuto aplikaci</string>
+    <string name="d729_tip">✨ Režim kódu píše přesně to, na co klepnete. &lt;/&gt; vlevo ho vypne.</string>
+    <string name="d729_forget">Zapomenout všechny aplikace</string>
+    <string name="d729_forget_summary">Aplikace, které vždy začínají v režimu kódu: %1$d. Seznam zůstává v tomto zařízení a není v žádné záloze.</string>
+    <string name="d89_f56_title">Režim kódu</string>
+    <string name="d89_f56_desc">Pro terminály, příkazy a kód: všechno zůstane přesně tak, jak to napíšete, bez oprav, automatických velkých písmen, automatických mezer a návrhů, a nic se neučí. Zapíná ho tlačítko 🎭 v přídavném řádku, jen pro aktuální pole nebo trvale pro aplikaci.</string>
 </resources>
 

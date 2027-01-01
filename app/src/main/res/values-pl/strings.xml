@@ -77,7 +77,7 @@
     <string name="d89_f25_title">Podpowiada brakującą spację w sklejonych wyrazach</string>
     <string name="d89_f25_desc">Dwa wyrazy wpisane bez spacji są proponowane z powrotem osobno, jako zwykłe dotknięcie na pasku sugestii.</string>
     <string name="d89_f26_title">Przesunięcie w górę dla dodatkowego rzędu</string>
-    <string name="d89_f26_desc">Przesunięcie w górę po klawiaturze odsłania rząd dodatkowych akcji — panel emoji, sprawdzanie tekstu, tryb incognito, przyciski pisania gestami i mini-LLM oraz menu z trzema kropkami, w którym są ustawienia, podgląd stref dotyku i podpowiedzi danych logowania. Przy wyłączonym rzędzie cyfr to samo przesunięcie przywraca też cyfry.</string>
+    <string name="d89_f26_desc">Przesunięcie w górę po klawiaturze odsłania rząd dodatkowych akcji — panel emoji, sprawdzanie tekstu, przycisk trybów incognito i kodu, przyciski pisania gestami i mini-LLM oraz menu z trzema kropkami, w którym są ustawienia, podgląd stref dotyku i podpowiedzi danych logowania. Przy wyłączonym rzędzie cyfr to samo przesunięcie przywraca też cyfry.</string>
     <string name="d89_f27_title">Kopia zapasowa i przywracanie ustawień</string>
     <string name="d89_f27_desc">Wyeksportuj ustawienia, zapisane nazwy użytkownika/e-maile i wszystko, czego nauczyła się klawiatura, do jednego pliku i zaimportuj go ponownie na innym urządzeniu — haseł nigdy w nim nie ma, bo nigdy nie są zapisywane.</string>
     <string name="d89_f28_title">Instalowanie dodatkowych języków</string>
@@ -549,7 +549,7 @@
     <string name="d713_url_keyboard">Klawiatura do adresów internetowych</string>
     <string name="d713_back_to_keyboard">Wróć do klawiatury</string>
     <string name="d89_f50_title">Pola incognito niczego się nie uczą</string>
-    <string name="d89_f50_desc">W polu oznaczonym przez aplikację jako prywatne - lub w takim, które sam oznaczysz przełącznikiem incognito w dodatkowym rzędzie - niczego nowego się nie uczono i nic osobistego nie jest pokazywane: sugestie pochodzą wyłącznie z wbudowanych słowników, twój profil pisania i nauczane strefy działają jak zwykle (pauzuje tylko ich nauka), a poprawki słownikowe i offline\'owa mini-AI dalej działają. Nic osobistego nie wchodzi, nic osobistego nie wychodzi.</string>
+    <string name="d89_f50_desc">W polu oznaczonym przez aplikację jako prywatne - lub w takim, które sam oznaczysz przyciskiem 🎭 w dodatkowym rzędzie - niczego nowego się nie uczono i nic osobistego nie jest pokazywane: sugestie pochodzą wyłącznie z wbudowanych słowników, twój profil pisania i nauczane strefy działają jak zwykle (pauzuje tylko ich nauka), a poprawki słownikowe i offline\'owa mini-AI dalej działają. Nic osobistego nie wchodzi, nic osobistego nie wychodzi.</string>
     <string name="d89_f51_title">Korekta, całkowicie offline</string>
     <string name="d89_f51_desc">Jedno dotknięcie 📝 w dodatkowym rzędzie, a mini-SI sprawdza cały tekst w polu, zdanie po zdaniu: literówki, pomylone słowa, błędne formy wyrazów, wielkie i małe litery oraz przesunięte spacje. Każdą poprawkę widać najpierw w tekście i można ją zastosować, odrzucić albo wpisać słowo samodzielnie. Mini-SI tylko wybiera spośród podanych wariantów i nigdy nie wymyśla tekstu, a tekst nigdy nie opuszcza urządzenia. Potrzebny jest model importowany jeden raz.</string>
     <string name="d_diag_incognito_logging_title">Zapisuj pola incognito</string>
@@ -650,5 +650,14 @@
     <string name="d677_tip_snippet_chip">✨ Skrót zmienił się w Twój tekst. Aby to cofnąć, szybko naciśnij dwa razy Backspace.</string>
     <string name="d89_f55_title">Fragmenty tekstu</string>
     <string name="d89_f55_desc">Zapisuj dłuższe teksty pod skrótem, na przykład „adr” dla swojego adresu. Gdy tylko wpiszesz skrót, tekst pojawi się na pasku podpowiedzi; zostanie wstawiony dopiero po dotknięciu.</string>
+    <!-- D-729: the code mode: the mode button and its menu, the tip, the row that forgets the apps, the feature overview. -->
+    <string name="d729_modes">Tryby</string>
+    <string name="d729_code_mode">Tryb kodu</string>
+    <string name="d729_code_mode_app">Tryb kodu w tej aplikacji</string>
+    <string name="d729_tip">✨ Tryb kodu wpisuje dokładnie to, czego dotkniesz. &lt;/&gt; po lewej go wyłącza.</string>
+    <string name="d729_forget">Zapomnij wszystkie aplikacje</string>
+    <string name="d729_forget_summary">Aplikacje, które zawsze zaczynają w trybie kodu: %1$d. Lista pozostaje na tym urządzeniu i nie ma jej w żadnej kopii zapasowej.</string>
+    <string name="d89_f56_title">Tryb kodu</string>
+    <string name="d89_f56_desc">Do terminali, poleceń i kodu: wszystko zostaje dokładnie tak, jak wpiszesz, bez poprawek, automatycznych wielkich liter, automatycznych spacji i podpowiedzi, i niczego się nie uczy. Włącza go przycisk 🎭 w dodatkowym rzędzie, tylko dla bieżącego pola albo na stałe dla aplikacji.</string>
 </resources>
 
