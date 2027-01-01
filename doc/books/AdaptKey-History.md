@@ -37319,4 +37319,4 @@ D-727 waren sie noch auf der Symbolseite geblieben.
 `< { [ ( ñ` und `> } ] )`. `< >` rücken dafür eine Zelle nach außen. In Kauf genommen: Die Reihe von m hat mit vier Zellen auf keinem Handy im Hochformat
 mehr rechts Platz und dreht sich dort um; die runde Klammer bleibt unter dem Finger.
 
-**Geprüft:** Reihenfolge und Vorauswahl aller vier Popups in der echten View bei 360 und 411 dp, m zusätzlich bei 800 dp.
+**Geprüft:** Reihenfolge und Vorauswahl aller vier Popups in der echten View bei 360 und 411 dp, m zusätzlich bei 800 dp. Vom Nutzer am selben Tag auf dem Handy bestätigt.
