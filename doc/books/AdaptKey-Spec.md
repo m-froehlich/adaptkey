@@ -3031,6 +3031,10 @@ while still inside a URL field (e.g. to type a search query in a browser's addre
 whenever a URL field is entered and resets per field visit. Autocorrect and suggestions are fully suppressed
 (the bar holds nothing but that toggle), but the clipboard-paste chip (§16, V-01) is not suppressed.
 
+D-731: here and in every login or password field (§12, P-01) no mark owes a space and no capital is set automatically, also not behind a
+hyphen ("a,b", "X-foo"). Switching such a mode by hand re-derives Shift, unless the user has tapped it. Only a capital that was deleted
+comes back with the next letter (the user's decision; in code mode, §62, it does not).
+
 ---
 
 ## 12. Credential & Privacy Management

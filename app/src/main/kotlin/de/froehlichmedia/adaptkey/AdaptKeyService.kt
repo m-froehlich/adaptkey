@@ -7528,9 +7528,17 @@ class AdaptKeyService : InputMethodService() {
             loginFieldKind = weakSignalKind.takeIf { it != LoginFieldKind.NONE } ?: LoginFieldKind.USERNAME
             credentialModeManuallyActivated = true
         }
+        rearmShiftForFieldMode()
         showFieldModeButtons()
         refreshGlideFieldAllowed()
         refreshSuggestions()
+    }
+    
+    /** D-731: an automatic capital does not outlast the switch to a mode without any, and comes back after it. A Shift tapped by hand stays. */
+    private fun rearmShiftForFieldMode() {
+        if (composing.isEmpty() && !shiftPressed) {
+            currentInputConnection?.let { armShiftForNextWord(it) }
+        }
     }
     
     /** D-713: the lines of the menu behind the extra row's three dots. The login entry is only there where it has an effect. */
@@ -7719,6 +7727,7 @@ class AdaptKeyService : InputMethodService() {
     private fun toggleUrlMode() {
         urlMode = !urlMode
         keyboardView?.urlMode = urlMode
+        rearmShiftForFieldMode()
         showFieldModeButtons()
         refreshGlideFieldAllowed()
         refreshSuggestions()
@@ -13686,7 +13695,7 @@ class AdaptKeyService : InputMethodService() {
         // for now - exactly like B-02's own pre-existing proper-noun exception already was, silently
         // capitalising at commit without ever live-arming Shift either.
         tokenShiftLiveArmed = tokenPreviousHyphenSegment != null && !tokenPreviousHyphenSegmentAtSentenceStart &&
-            tokenPreviousHyphenSegment?.firstOrNull()?.isUpperCase() == true && !isCodeMode && EmailTokenPolicy.addressBefore(before) == null
+            tokenPreviousHyphenSegment?.firstOrNull()?.isUpperCase() == true && !isVerbatimField && EmailTokenPolicy.addressBefore(before) == null
         if (tokenShiftLiveArmed) {
             keyboardView?.shifted = true
             // D-404-followup: also arms the C-07 grace guard - a hyphen-chain segment capitalising only
@@ -14345,8 +14354,8 @@ class AdaptKeyService : InputMethodService() {
      * @return true when a real space should actually be committed before the next character
      */
     private fun shouldMaterializeSpace(pendingMark: Char?, ic: InputConnection): Boolean {
-        // D-700: the period inside an address owes nothing. D-729: in code mode nothing does, whoever wrote the mark.
-        return !isCodeMode && (pendingMark == null || addressBefore(ic) == null) && DeferredSpacePolicy.shouldMaterializeSpace(
+        // D-700: the period inside an address owes nothing. D-729, D-731: in a field that takes the text as typed nothing does, whoever wrote the mark.
+        return !isVerbatimField && (pendingMark == null || addressBefore(ic) == null) && DeferredSpacePolicy.shouldMaterializeSpace(
             isPasswordField = isPasswordField,
             pendingMark = pendingMark,
             upperArmed = isUpperArmed(),

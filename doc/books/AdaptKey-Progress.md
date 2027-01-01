@@ -811,6 +811,9 @@ its note lives under Older Rounds). Never read this section in full - locate per
   Tests: `NumericFieldRoboTest` with real `EditText` fields. No plan, Spec L-07.
 - **D-721 [Singular Beside Plural] - DONE (1.6.64), closed by the user 2026-12-31:** `CasusEngine.Choice.keepsWord` keeps a typed noun's other
   number behind the right form, thresholds `MIN_NUMBER_LEAD` and `MIN_LEARNED_NUMBER_LEAD`. Full record in History §742.
+- **D-731 [Verbatim Fields Stay Verbatim] - DONE (1.6.75), confirmed on the phone and closed by the user 2027-01-01:** `shouldMaterializeSpace` and `captureTokenContext` in
+  `AdaptKeyService` ask `isVerbatimField`, `rearmShiftForFieldMode` follows the login and URL switches. Tests: `VerbatimFieldRoboTest`. No plan, Spec §11
+  and §12, History §752.
 - **D-729 [Code Mode] - DONE (1.6.74), confirmed on the phone and closed by the user 2027-01-01:** package `codemode`: `CodeModePolicy` decides, `CodeModeAppStore` keeps the
   remembered apps in `noBackupFilesDir`, `CodeModeSign` draws `</>` and the lock in the text's colour. In `AdaptKeyService`, `isVerbatimField` now is the one
   term for fields that take the text as typed; `isCodeMode` is part of it. Extra row: mode button `ExtraRowView.Modes` instead of the incognito button. Tip

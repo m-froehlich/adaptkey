@@ -37345,3 +37345,14 @@ mitten im Wort.
 er. In Signal übersteht er das Abschicken, in Termux funktioniert er, und die Zeichen passen. Auf einer Webseite überlebt er auch den Wechsel in ein
 anderes Feld. Das widerspricht der Annahme im Plan. Vermutlich meldet der Browser den Wechsel als Neustart desselben Felds (`restarting`), was ein
 Protokoll vom Handy erst noch belegen müsste. Der Nutzer findet das im Browser gut, es bleibt so.
+
+## §752 - D-731: Felder ohne Korrektur bleiben wirklich unverändert (1.6.75)
+
+**Anlass:** Beim Bau von D-729 fiel auf, dass in einem Webadressfeld aus `a,b X-foo` ein `a, b X-Foo` wurde.
+
+**Gefunden:** Dasselbe geschah in Feldern für E-Mail, Benutzername und Passwort. Das fällige Leerzeichen war nur für Passwörter gesperrt, der Großbuchstabe
+hinter dem Bindestrich gar nicht. Wer den Anmeldemodus am Satzanfang von Hand einschaltete, behielt außerdem das schon gesetzte Shift.
+
+**Entscheidung des Nutzers (2027-01-01):** Ein gelöschter Großbuchstabe kommt in diesen Feldern weiterhin wieder (D-406), anders als im Code-Modus.
+
+**Geprüft:** Webadresse, E-Mail, beide Passwortarten und der Anmeldemodus von Hand im echten Service; gewöhnlicher Text behält Leerzeichen und Großschreibung. Vom Nutzer am selben Tag auf dem Handy bestätigt.
