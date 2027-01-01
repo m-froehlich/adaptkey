@@ -881,4 +881,6 @@ Conventions:
 
 | D-723 | Word Pairs Keep Spelling | learned bigrams and trigrams store how the user writes their last word, so a word that is usually lower case is offered with its capital inside a name ("Trade Republic", "die Grünen") | ← User proposal 2027-01-01 |
 
-**Next free number: D-724.** (Highest assigned: D-723.)
+| D-724 | Sound-Alike Letters | swapping two letters that sound alike costs as little as a neighbouring key, so "Fiscus" becomes "Fiskus"; each language books its own pairs, German starts with c/k | ← Plan `sound-alike-letters.md`, user proposal 2027-01-01 |
+
+**Next free number: D-725.** (Highest assigned: D-724.)
